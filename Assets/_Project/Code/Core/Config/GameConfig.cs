@@ -1648,7 +1648,7 @@ namespace HiddenHarbours.Core
                  "St Peters fisher once the dory is mended (Resources/Arrangements), fished under his licence.")]
         public PotStarterEntry[] StarterPotKit =
         {
-            new PotStarterEntry("trap.crab", 1),
+            new PotStarterEntry("trap.crab", 1, "bait.fish_scrap", 6),
         };
 
         [Header("Player zoom (the wheel is the player's eye — owner ruling 2026-08-19)")]
@@ -3529,10 +3529,19 @@ namespace HiddenHarbours.Core
         [Tooltip("How many of this pot the starter kit grants. 0 disables the entry.")]
         public int Count;
 
-        public PotStarterEntry(string trapDefId, int count)
+        [Tooltip("The bait that comes with the pot, by BaitDef id: the one she takes. Empty = none.")]
+        public string BaitId;
+
+        [Min(0)]
+        [Tooltip("How many of that bait.")]
+        public int BaitCount;
+
+        public PotStarterEntry(string trapDefId, int count, string baitId = "", int baitCount = 0)
         {
             TrapDefId = trapDefId;
             Count = count;
+            BaitId = baitId;
+            BaitCount = baitCount;
         }
     }
 

@@ -85,9 +85,46 @@ namespace HiddenHarbours.Fishing
         public static bool RollNip(uint nipHash, float nipChance01)
             => U01(nipHash) < Mathf.Clamp01(nipChance01);
 
-        /// <summary>The sort verdict: a keeper is at legal size and NOT berried. (An animal whose species
-        /// has no rule never reaches here — it's an always-keeper by convention.)</summary>
+        /// <summary>The size as the gauge reads it and the words say it: whole millimetres, a half up.</summary>
+        public static int ShownMm(float sizeMm) => Mathf.FloorToInt(sizeMm + 0.5f);
+
+        /// <summary>The sort verdict: a keeper is at legal size and NOT berried. The size compared is the one he
+        /// is told (<see cref="ShownMm"/>): 36 mm at a 36 mm limit is a keeper. (An animal whose species has no
+        /// rule never reaches here — it's an always-keeper by convention.)</summary>
         public static bool IsKeeper(float sizeMm, bool berried, float minKeepSizeMm)
-            => !berried && sizeMm >= minKeepSizeMm;
+            => !berried && ShownMm(sizeMm) >= minKeepSizeMm;
+
+        /// <summary>
+        /// The share of a deck job's full time this animal takes: the lightest of its kind
+        /// <paramref name="lightShare01"/> of it, the biggest all of it, times the kind's own scale (a crab is
+        /// quicker in the hand than a lobster; 0 reads as 1, an unauthored rule).
+        /// </summary>
+        public static float Handling(float size01, float lightShare01, float kindScale)
+            => Mathf.Lerp(Mathf.Clamp01(lightShare01), 1f, Mathf.Clamp01(size01)) * (kindScale > 0f ? kindScale : 1f);
+
+        /// <summary>How much of its time a job takes on the <paramref name="run"/>-th job in a row without a pause
+        /// (0 = the first): each one a step quicker, down to the floor.</summary>
+        public static float Pace01(int run, float step01, float floor01)
+            => Mathf.Max(Mathf.Clamp01(floor01), 1f - Mathf.Max(0, run) * Mathf.Clamp01(step01));
+
+        /// <summary>
+        /// Where a waiting keeper lies, measured from the pot, for a boat pointing along <paramref name="axis"/>
+        /// (unit, plan). The row runs along the deck on the side of the pot nearer her middle and fans both ways
+        /// from the first, so it stays short; nothing lies farther from the pot than
+        /// <paramref name="furthest"/>. Pure.
+        /// </summary>
+        public static Vector2 KeeperPlace(int slot, Vector2 axis, Vector2 potOffset, Vector2 rowOffset,
+                                          float spacingUpDeck, float spacingAcrossScreen, float furthest)
+        {
+            var cross = new Vector2(axis.y, -axis.x);
+            float side = Vector2.Dot(potOffset, cross) > 0.01f ? -1f : 1f;
+            float aft = Vector2.Dot(potOffset, axis) < -0.01f ? -1f : 1f;   // her middle lies that way from the pot
+            int s = Mathf.Max(0, slot);
+            float fan = (s + 1) / 2 * (s % 2 == 1 ? -aft : aft);
+            // A body is long across the screen and flat up it, so the row needs its length only when it runs across.
+            float spacing = Mathf.Lerp(spacingUpDeck, spacingAcrossScreen, Mathf.Abs(axis.x));
+            Vector2 place = cross * (side * rowOffset.x) + axis * (aft * rowOffset.y + fan * spacing);
+            return Vector2.ClampMagnitude(place, furthest);
+        }
     }
 }

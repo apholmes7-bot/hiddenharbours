@@ -66,8 +66,139 @@ namespace HiddenHarbours.Fishing
         /// 0 when no source is registered or nothing is aboard.</summary>
         public int AboardPotCount(string trapDefId) => _aboardPotCounter?.Invoke(trapDefId) ?? 0;
 
-        private void Awake() => EventBus.Subscribe<GameLoaded>(OnGameLoaded);
-        private void OnDestroy() => EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+        private void Awake()
+        {
+            EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Subscribe<RegionReported>(OnRegionReported);
+        }
+
+        private void OnDestroy()
+        {
+            EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Unsubscribe<RegionReported>(OnRegionReported);
+            // The buoys outlive this scene, so they are taken up with it: on the way back to the title, last
+            // game's floats would otherwise ride on in the next one.
+            foreach (string id in _marked) EventBus.Publish(new TrapRemoved(id));
+            _marked.Clear();
+        }
+
+        // The pots whose buoys are shown. Each region has its own water over the same coordinates, so a pot is
+        // marked, and can be hauled, only in the region it was set in.
+        private readonly HashSet<string> _marked = new();
+
+        /// <summary>Does this pot lie in the water he is on? True with no region reported, or on a pot that
+        /// names none.</summary>
+        public static bool IsInThisWater(PlacedTrap trap)
+        {
+            if (trap == null) return false;
+            string here = GameServices.CurrentRegionId;
+            return string.IsNullOrEmpty(here) || string.IsNullOrEmpty(trap.RegionId) || trap.RegionId == here;
+        }
+
+        /// <summary>He is in another region: take up the marks of the pots left behind, and put out the marks of
+        /// the ones that lie here. Public so a test can drive it.</summary>
+        public void OnRegionReported(RegionReported _)
+        {
+            _spotsDue = true;
+            for (int i = 0; i < _live.Count; i++)
+                if (_live[i] != null) Mark(_live[i], IsInThisWater(_live[i]));
+        }
+
+        private void Mark(PlacedTrap trap, bool shown)
+        {
+            if (shown == _marked.Contains(trap.InstanceId)) return;
+            if (shown)
+            {
+                _marked.Add(trap.InstanceId);
+                Vector2 at = trap.transform.position;
+                EventBus.Publish(new TrapPlaced(trap.InstanceId, at.x, at.y));
+            }
+            else
+            {
+                _marked.Remove(trap.InstanceId);
+                EventBus.Publish(new TrapRemoved(trap.InstanceId));
+            }
+        }
+
+        // ---- pots that lie where there is no water ----------------------------------------------
+
+        /// <summary>Frames a region's ground must stand unchanged before the pots in it are looked at, so a region
+        /// that is only half switched on is never read.</summary>
+        public const int SettleFrames = 30;
+        /// <summary>How much shoaler than the kind's least depth a spot must be, at the highest tide, to count as no
+        /// water: more than any rounding between the set and the look.</summary>
+        private const float ShoalMarginMeters = 0.1f;
+
+        private bool _spotsDue;
+        private int _settled;
+        private string _settlingRegion;
+        private ITidalTerrain _settlingGround;
+
+        private void Update() => TickSpots();
+
+        /// <summary>Once after each entry into a region or load: when its ground has stood still for
+        /// <see cref="SettleFrames"/> and the game is being played, look at the pots there. Public so a test can
+        /// step it.</summary>
+        public void TickSpots()
+        {
+            if (!_spotsDue) return;
+            string here = GameServices.CurrentRegionId;
+            ITidalTerrain ground = GameServices.TidalTerrain;
+            if (string.IsNullOrEmpty(here) || ground == null || ShellFlow.AtTitle) { _settled = 0; return; }
+            if (here != _settlingRegion || !ReferenceEquals(ground, _settlingGround))
+            {
+                _settlingRegion = here;
+                _settlingGround = ground;
+                _settled = 0;
+                return;
+            }
+            if (++_settled < SettleFrames) return;
+            _spotsDue = false;
+            _settled = 0;
+            _settlingRegion = null;
+            _settlingGround = null;
+            ReturnPotsOutOfTheWater();
+        }
+
+        /// <summary>
+        /// Older games wrote every pot down as St Peters', wherever it was set. Read there, such a pot can lie on
+        /// land, where nobody can haul it and it still counts as set. So a pot of THIS region whose spot has too
+        /// little water for its kind even at the highest tide goes back to the locker with its bait, and he is told
+        /// once. A spot any tide covers deep enough is never touched, so a pot he set himself stays: he could only
+        /// set it with that much water over the ground. Returns how many went back.
+        /// </summary>
+        public int ReturnPotsOutOfTheWater()
+        {
+            string here = GameServices.CurrentRegionId;
+            ITidalTerrain ground = GameServices.TidalTerrain;
+            IEnvironmentService env = GameServices.Environment;
+            List<PlacedTrapDto> rows = GameServices.Save?.Current?.PlacedTraps;
+            if (string.IsNullOrEmpty(here) || ground == null || env == null || rows == null) return 0;
+
+            TideProfile tide = env.ActiveTideProfile;
+            float highest = Mathf.Max(tide.MeanLevel + Mathf.Abs(tide.Amplitude),
+                                      env.WaterLevelAt(GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0));
+            int back = 0;
+            bool baited = false;
+            for (int i = _live.Count - 1; i >= 0; i--)
+            {
+                PlacedTrap trap = _live[i];
+                if (trap == null || trap.Trap == null || trap.RegionId != here) continue;
+                float depth = TidalExposure.WaterDepth(highest, ground.ElevationAt(trap.transform.position));
+                if (float.IsNaN(depth) || float.IsInfinity(depth)) continue;   // no ground to read: not a reason
+                if (depth + ShoalMarginMeters >= trap.Trap.MinSoakDepthMeters) continue;
+                int row = rows.FindIndex(d => d.InstanceId == trap.InstanceId);
+                if (row < 0) continue;
+                string bait = rows[row].BaitId;
+                RemoveTrap(trap);
+                back++;
+                if (string.IsNullOrEmpty(bait)) continue;
+                PutBaitBack(bait);
+                baited = true;
+            }
+            if (back > 0) EventBus.Publish(new DevNotice(FishingStrings.PotsBackFromDryGround(back, baited)));
+            return back;
+        }
 
         private Transform Parent => _trapParent != null ? _trapParent : transform;
 
@@ -132,7 +263,7 @@ namespace HiddenHarbours.Fishing
                 if (consumeBait && bait != null) ConsumeOneBait(save, bait.Id);
             }
 
-            EventBus.Publish(new TrapPlaced(instanceId, position.x, position.y));
+            Mark(trap, true);
 
             // A fresh set hits the water — the owner's painted splash at the drop point (data on the
             // trap; empty slot = no splash). Deliberately HERE and not in SpawnTrap: the save-restore
@@ -248,17 +379,39 @@ namespace HiddenHarbours.Fishing
         }
 
         /// <summary>
-        /// Which kind of pot a fresh set puts over: <paramref name="usual"/> while he has one spare, else the first
-        /// registered kind he does have. With none of any kind it is still <paramref name="usual"/>, so the
-        /// refusal names the ordinary reason.
+        /// Which kind of pot a fresh set puts over: one he has spare AND can bait, <paramref name="usual"/> before
+        /// the other registered kinds; with bait for none of them, the first he has spare in the same order, so
+        /// the refusal names the bait that is missing. With none of any kind it is still <paramref name="usual"/>,
+        /// so the refusal names the ordinary reason.
         /// </summary>
         public TrapDef PotToSet(TrapDef usual, string actorKey)
         {
-            if (_trapRegistry == null || (usual != null && HasSparePot(usual.Id, actorKey))) return usual;
-            for (int i = 0; i < _trapRegistry.Length; i++)
-                if (_trapRegistry[i] != null && HasSparePot(_trapRegistry[i].Id, actorKey)) return _trapRegistry[i];
-            return usual;
+            if (_trapRegistry == null) return usual;
+            TrapDef spare = null;
+            for (int i = -1; i < _trapRegistry.Length; i++)
+            {
+                TrapDef kind = i < 0 ? usual : _trapRegistry[i];
+                if (kind == null || !HasSparePot(kind.Id, actorKey)) continue;
+                if (HasBaitFor(kind)) return kind;
+                if (spare == null) spare = kind;
+            }
+            return spare != null ? spare : usual;
         }
+
+        /// <summary>Is the bait this kind takes aboard? True for a kind that takes none.</summary>
+        public bool HasBaitFor(TrapDef trap)
+            => trap != null && (string.IsNullOrEmpty(trap.RequiredBaitId)
+                                || HasBaitInStock(GameServices.Save?.Current, trap.RequiredBaitId));
+
+        /// <summary>The bait this kind takes, as it is said in a sentence ("herring").</summary>
+        public string BaitWord(TrapDef trap)
+        {
+            BaitDef bait = trap != null ? FindBait(trap.RequiredBaitId) : null;
+            return FishingStrings.InASentence(bait != null ? bait.DisplayName : "bait");
+        }
+
+        /// <summary>One bait back into the locker: a pot baited on deck that was never set.</summary>
+        public void PutBaitBack(string baitId) => TackleBox.AddBait(GameServices.Save?.Current, baitId, 1);
 
         /// <summary>
         /// Set a Build-7 <b>pre-baited</b> deck pot: the same depth gate as <see cref="TryPlaceGated"/>,
@@ -348,6 +501,7 @@ namespace HiddenHarbours.Fishing
             if (trap == null) return;
             string id = trap.InstanceId;
             _live.Remove(trap);
+            _marked.Remove(id);
 
             var save = GameServices.Save?.Current;
             if (save?.PlacedTraps != null && !string.IsNullOrEmpty(id))
@@ -372,6 +526,8 @@ namespace HiddenHarbours.Fishing
         public void RestoreFromSave(SaveData data)
         {
             ClearLive();
+            _spotsDue = true;
+            _settled = 0;
             if (data?.PlacedTraps == null) return;
 
             for (int i = 0; i < data.PlacedTraps.Count; i++)
@@ -388,8 +544,7 @@ namespace HiddenHarbours.Fishing
                 PlacedTrap trap = SpawnTrap(trapDef, bait, dto.InstanceId, dto.Region,
                                             dto.PlacementGameTimeSeconds, data.WorldSeed,
                                             new Vector2(dto.PosX, dto.PosY));
-                if (trap != null)
-                    EventBus.Publish(new TrapPlaced(dto.InstanceId, dto.PosX, dto.PosY));
+                if (trap != null && IsInThisWater(trap)) Mark(trap, true);
             }
         }
 
@@ -418,6 +573,7 @@ namespace HiddenHarbours.Fishing
                 DestroyTrapObject(t.gameObject);
             }
             _live.Clear();
+            _marked.Clear();
         }
 
         /// <summary>Destroy a trap GameObject, edit-mode-safe: <c>Destroy</c> at runtime, <c>DestroyImmediate</c>

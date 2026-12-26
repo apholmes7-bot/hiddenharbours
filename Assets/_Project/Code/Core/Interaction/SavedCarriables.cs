@@ -44,6 +44,25 @@ namespace HiddenHarbours.Core
         private static readonly Dictionary<string, ISavedCarriable> _live =
             new Dictionary<string, ISavedCarriable>(System.StringComparer.Ordinal);
 
+        private static readonly HashSet<ISavedCarriable> _setDown = new HashSet<ISavedCarriable>();
+
+        /// <summary>Counts every thing that has registered: a change means something may have to be put back.</summary>
+        public static int Arrivals { get; private set; }
+
+        /// <summary>Remember (or forget) that this thing lies ashore where he left it, not at its scene spot. A
+        /// second copy of it from a region that loads again is then turned away.</summary>
+        public static void MarkSetDown(ISavedCarriable thing, bool down)
+        {
+            if (thing == null) return;
+            if (down) _setDown.Add(thing); else _setDown.Remove(thing);
+        }
+
+        /// <summary>True while <see cref="MarkSetDown"/> says so.</summary>
+        public static bool IsSetDown(ISavedCarriable thing) => thing != null && _setDown.Contains(thing);
+
+        /// <summary>Forget every mark: another game's rows are about to be laid out.</summary>
+        public static void ClearSetDown() => _setDown.Clear();
+
         /// <summary>How many are registered. For tests.</summary>
         public static int Count => _live.Count;
 
@@ -58,8 +77,9 @@ namespace HiddenHarbours.Core
             string id = thing.SaveInstanceId;
             if (string.IsNullOrEmpty(id)) return true;
             if (_live.TryGetValue(id, out ISavedCarriable other) && Alive(other) && !ReferenceEquals(other, thing))
-                return !other.AwayFromItsSpot;   // two at their spots: the first keeps the id
+                return !other.AwayFromItsSpot && !IsSetDown(other);   // two at their spots: the first keeps the id
             _live[id] = thing;
+            Arrivals++;
             return true;
         }
 
@@ -67,6 +87,7 @@ namespace HiddenHarbours.Core
         public static void Unregister(ISavedCarriable thing)
         {
             if (thing == null) return;
+            _setDown.Remove(thing);
             string id = thing.SaveInstanceId;
             if (string.IsNullOrEmpty(id)) return;
             if (_live.TryGetValue(id, out ISavedCarriable mine) && ReferenceEquals(mine, thing)) _live.Remove(id);
@@ -82,9 +103,42 @@ namespace HiddenHarbours.Core
             return true;
         }
 
+        /// <summary>Put <paramref name="item"/> into the nearest container within <paramref name="reach"/> metres of
+        /// <paramref name="at"/> that takes it: in his hands, on the deck or on the ground. Ties go by id. False
+        /// when none does. Event time only.</summary>
+        public static bool TryStowNear(CatchItem item, UnityEngine.Vector2 at, float reach)
+        {
+            _refused.Clear();
+            while (true)
+            {
+                ISavedCarriable best = null;
+                float bestSqr = reach * reach;
+                foreach (KeyValuePair<string, ISavedCarriable> pair in _live)
+                {
+                    ISavedCarriable c = pair.Value;
+                    if (!Alive(c) || !(c is IHold) || c.Transform == null || !c.Transform.gameObject.activeInHierarchy
+                        || _refused.Contains(c)) continue;
+                    float sqr = ((UnityEngine.Vector2)c.Transform.position - at).sqrMagnitude;
+                    if (sqr > bestSqr || (sqr == bestSqr && best != null
+                        && string.CompareOrdinal(c.SaveInstanceId, best.SaveInstanceId) > 0)) continue;
+                    best = c;
+                    bestSqr = sqr;
+                }
+                if (best == null) return false;
+                if (((IHold)best).TryAdd(item)) return true;
+                _refused.Add(best);
+            }
+        }
+
+        private static readonly List<ISavedCarriable> _refused = new List<ISavedCarriable>();
+
         /// <summary>Forget everything (teardown, tests; and on entering play mode with domain reload off).</summary>
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
-        public static void Reset() => _live.Clear();
+        public static void Reset()
+        {
+            _live.Clear();
+            _setDown.Clear();
+        }
 
         private static bool Alive(ISavedCarriable c) => !(c is UnityEngine.Object o && o == null);
     }

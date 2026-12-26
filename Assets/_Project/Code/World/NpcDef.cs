@@ -41,6 +41,11 @@ namespace HiddenHarbours.World
                  "Empty = no flag. Drives the warmer 'met before' variant and the onboarding nudges.")]
         public string CompletionFlag = "";
 
+        [Tooltip("Someone who only walks by: a figure on the pavement with a day of their own, no name a player " +
+                 "ever sees, nothing to say and nothing to press. Append-only; leave it off for everyone a " +
+                 "player can talk to. Content validation holds both kinds to it.")]
+        public bool PasserBy;
+
         [Tooltip("How this person's speech bubble FILLS — their cadence, and the tick that fills it is " +
                  "the sound of them talking (design/dialogue-and-knowledge.md §2). Optional and " +
                  "append-only: leave it empty and they fill at DialogueVoice.Default, which is a " +
