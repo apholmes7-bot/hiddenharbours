@@ -220,6 +220,9 @@ namespace HiddenHarbours.Tests.Audio
             yield return Expect(() => { EventBus.Publish(new DialogueOpened("npc.someone")); EventBus.Publish(new DialogueClosed("npc.someone")); });
             yield return Expect(() => EventBus.Publish(new QuestStepCompleted("quest.test", 0, false)), "cue.pencil_line");
             yield return Expect(() => EventBus.Publish(new PhotoTaken("player.test", 1)), "cue.camera_shutter");
+            // Taken before it is named: at the press, and not again with the name.
+            yield return Expect(() => EventBus.Publish(new PhotoShutterClicked()), "cue.camera_shutter");
+            yield return Expect(() => EventBus.Publish(new PhotoTaken("player.test", 2, true)));
 
             // A sale away from the store: the chime alone, no till.
             yield return Expect(() => EventBus.Publish(new CatchSold(10, 1)));

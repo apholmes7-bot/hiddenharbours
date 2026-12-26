@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.Art;
+using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Tools.RigBaking;
 
@@ -151,6 +152,32 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.IsTrue(set.PostUnit.FlatTones, "the bracket post must draw in flat tones");
             Assert.Greater(set.MountToleranceMetres, 0f);
             Assert.Greater(set.LightToleranceMetres, 0f);
+        }
+
+        /// <summary>The dory's all-round white stands right behind whoever has her tiller, so it is drawn smaller there.
+        /// Every other lamp in the fleet takes the lamp look's size for its kind.</summary>
+        [Test]
+        public void OnlyTheDorysWhiteLight_HasASizeOfItsOwn()
+        {
+            BoatLampFittingSet set = Set();
+            NavLampLook shared = BoatLampLook.Current.For(HullLampKind.Masthead);
+            int sized = 0;
+            foreach (HullMeshDef hull in LampedHulls())
+                foreach (HullLamp lamp in hull.Lamps)
+                {
+                    Vector2 own = set.LampSizeFor(hull.Id, lamp.Kind);
+                    if (hull.Id == "hullmesh.dory_iso" && lamp.Kind == HullLampKind.Masthead)
+                    {
+                        sized++;
+                        Assert.AreEqual(new Vector2(0.1875f, 0.09375f), own, "six art pixels of glow, three of bright middle");
+                        Assert.Less(own.x, shared.HaloRadiusMetres);
+                    }
+                    else Assert.AreEqual(Vector2.zero, own, $"{hull.Id} {lamp.Kind} must keep the fleet's size");
+                }
+            Assert.AreEqual(1, sized, "the dory's white light was not found");
+            Assert.AreEqual(1, set.LampSizes.Length, "a size for a lamp nobody carries");
+            Assert.AreEqual(0.3125f, shared.HaloRadiusMetres, 1e-6f, "the fleet's own size is left alone");
+            Assert.AreEqual(0.09375f, shared.CoreRadiusMetres, 1e-6f);
         }
 
         [Test]
@@ -396,7 +423,7 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void TheDorysLantern_StandsOnItsPost_OnHerForwardThwart()
+        public void EveryLantern_StandsOnItsPost_OnHerThwart()
         {
             BoatLampFittingSet set = Set();
             Assert.IsTrue(set.TryWorkFitting(BoatLampFittingSet.WorkLightKind.Lantern, out var fit), "the lantern body is not baked");
@@ -420,6 +447,36 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.AreEqual(1, work.Count, $"{w.HullId}: the lantern is not one fitting");
                 Assert.AreEqual(Vector3.zero, work[0].BracketMetres, $"{w.HullId}: the lantern has an extension post");
             }
+        }
+
+        /// <summary>
+        /// The dory's lantern stands on her MIDDLE thwart: behind the rower's back and near enough that its light falls
+        /// on him (on her bow thwart it lit nobody). Clear of him at the oars, of the fish tub between the thwarts, and
+        /// of the rowing oars, whose looms pass inboard of the tholes well aft of it.
+        /// </summary>
+        [Test]
+        public void TheDorysLantern_StandsBehindTheRower_InReachOfHim_ClearOfOarsAndCatch()
+        {
+            BoatLampFittingSet set = Set();
+            BoatLampFittingSet.WorkLight w = set.WorkLights.Single(x => x.HullId == "hullmesh.dory_iso" && x.Kind == BoatLampFittingSet.WorkLightKind.Lantern);
+            Assert.IsTrue(set.TryWorkFitting(BoatLampFittingSet.WorkLightKind.Lantern, out var fit));
+            var her = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/DoryIso.asset");
+            var choice = set.WorkLightChoices.Single(c => c.HullId == w.HullId && c.Kind == w.Kind);
+            WorkLightProbe.Result measured = WorkLightProbe.Lantern(SidelightMountProbe.HullShape.Of(her.HullMesh.Mesh),
+                fit.BackMetres, fit.BackHalfSizeMetres.x, choice.StationShare);
+            Assert.IsTrue(measured.Found, measured.Note);
+            Assert.Less(Vector3.Distance(measured.Lens, w.LensMetres), 1e-3f, $"re-bake: the table says {w.LensMetres:F3}, her mesh says {measured.Lens:F3}");
+            float half = Mathf.Max(fit.Mesh.Mesh.bounds.extents.x, fit.Mesh.Mesh.bounds.extents.y);
+            float foot = w.LensMetres.y - half;
+            const float LeanBack = 0.6f;     // how far toward the bow of his seat his back and head come at the end of a stroke
+            const float TubForwardEnd = -0.14f + 0.35f;   // the rig's fish tub stands at -0.14, between the thwarts
+            Assert.Greater(foot, her.Rowing.SeatLocalMeters.y + LeanBack, "the lantern is in the rower's back");
+            Assert.Greater(foot, TubForwardEnd, "the lantern stands in the catch");
+            Assert.Greater(foot, her.OarPortMesh.PivotLocalMeters.y + her.Rowing.LoomInboardMeters, "an oar's loom can swing into the lantern");
+            Vector3 chest = her.Rowing.SeatLocalMeters + Vector3.forward * 0.5f;
+            var look = Resources.Load<HiddenHarbours.Art.BoatLampGlowLook>(HiddenHarbours.Art.BoatLampGlowLook.ResourcePath);
+            Assert.Less(Vector3.Distance(w.LensMetres, chest), look.ForWork(BoatLampFittingSet.WorkLightKind.Lantern, out _).ReachMetres,
+                "the lantern's light does not reach the rower");
         }
 
         /// <summary>

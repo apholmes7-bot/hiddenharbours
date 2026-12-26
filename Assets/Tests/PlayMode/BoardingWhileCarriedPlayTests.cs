@@ -2,11 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using HiddenHarbours.Core;
 using HiddenHarbours.App;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Player;
+using HiddenHarbours.Tests.Support;
 using HiddenHarbours.World;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -89,6 +91,54 @@ namespace HiddenHarbours.Tests.PlayMode
         private GameObject _playerGo;
         private ControlSwitcher _switcher;
         private BoatController _dory;
+
+        // Her synthetic passage lies on plain water. A test that ran before may have left a whole region loaded, and
+        // on St Peters the line from RouteStart to RouteBerth goes through a yard's wall and the general store: she
+        // lay against the wall until the time was up. So every scene but an empty one of this class's is put away.
+        private const string PlainWater = "BoardingWhileCarriedWater";
+        private const float HerHalfWidth = 3f;       // the cape's half beam and the metre or two she wanders
+
+        [UnitySetUp]
+        public IEnumerator ClearTheWater()
+        {
+            Scene water = SceneManager.GetSceneByName(PlainWater);
+            if (!water.IsValid() || !water.isLoaded) water = SceneManager.CreateScene(PlainWater);
+            foreach (Object o in _spawned)
+                if (o is GameObject go && go.transform.parent == null) SceneManager.MoveGameObjectToScene(go, water);
+            SceneManager.SetActiveScene(water);
+            for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+            {
+                Scene left = SceneManager.GetSceneAt(i);
+                if (left == water || !left.isLoaded || left.name.StartsWith("InitTestScene")) continue;
+                yield return SceneSettle.Unload(left);
+            }
+            Assert.AreEqual("", InHerWay(), "premise: nothing solid lies on her passage");
+        }
+
+        // What is solid between RouteStart and RouteBerth, by name.
+        private static string InHerWay()
+        {
+            Physics2D.SyncTransforms();
+            var names = new List<string>();
+            foreach (Collider2D c in Physics2D.OverlapBoxAll((RouteStart + RouteBerth) / 2f,
+                         new Vector2(2f * HerHalfWidth, (RouteStart - RouteBerth).magnitude), 0f))
+                if (!c.isTrigger) names.Add(c.name + " in " + c.gameObject.scene.name);
+            return string.Join(", ", names);
+        }
+
+        // Where the skipper's boat is and what she lies against, for a passage that did not end.
+        private static string WhereSheIs()
+        {
+            foreach (Rigidbody2D body in Object.FindObjectsByType<Rigidbody2D>())
+            {
+                if (!body.name.StartsWith("ArrivalBoat_")) continue;
+                var touched = new List<Collider2D>();
+                body.GetContacts(touched);
+                return $"she is at {body.position}, making {body.linearVelocity.magnitude:F2} m/s, against: "
+                       + (touched.Count == 0 ? "nothing" : string.Join(", ", touched.ConvertAll(c => c.name)));
+            }
+            return "her boat is gone";
+        }
 
         [SetUp]
         public void SetUp()
@@ -281,6 +331,23 @@ namespace HiddenHarbours.Tests.PlayMode
         //  3. ⭐ the journey — the real ArrivalOpening carrying her past her own moored boat
         // =============================================================================================
 
+        /// <summary>What another test left loaded is put away before she sets out.</summary>
+        [UnityTest]
+        public IEnumerator AWallAnotherTestLeftOnHerPassage_IsPutAwayFirst()
+        {
+            Scene left = SceneManager.CreateScene("LeftByAnotherTest");
+            var wall = new GameObject("Wall");
+            SceneManager.MoveGameObjectToScene(wall, left);
+            wall.transform.position = (RouteStart + RouteBerth) / 2f;
+            wall.AddComponent<BoxCollider2D>().size = new Vector2(20f, 1f);
+            Assert.AreNotEqual("", InHerWay(), "premise: a wall is in her way");
+
+            yield return ClearTheWater();
+
+            Assert.IsFalse(left.isLoaded, "the other test's scene is gone");
+            Assert.IsTrue(_playerGo != null && _dory != null, "and what this test stands on is still there");
+        }
+
         /// <summary>
         /// ⭐ <b>The whole passage, with a finger on E the entire way.</b> The tests above drive the
         /// signal by hand; this one lets the real <see cref="ArrivalOpening"/> publish it, carries the
@@ -332,7 +399,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             Assert.AreEqual(ArrivalOpening.Phase.Moored, opening.Current,
-                "she never tied up, so the passage this test watched is not the whole passage");
+                "she never tied up, so the passage this test watched is not the whole passage; " + WhereSheIs());
             Assert.Less(closest, BoardReach,
                 $"the carry never brought her within board reach of the dory (closest {closest:F2} m " +
                 $"against a {BoardReach:F2} m reach), so this run could not have caught the defect even " +

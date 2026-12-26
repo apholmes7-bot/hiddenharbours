@@ -380,6 +380,7 @@ namespace HiddenHarbours.Audio
             EventBus.Subscribe<NotebookShown>(OnNotebookShown);
             EventBus.Subscribe<NotebookPageTurned>(OnNotebookPageTurned);
             EventBus.Subscribe<PhotoTaken>(OnPhotoTaken);
+            EventBus.Subscribe<PhotoShutterClicked>(OnPhotoShutterClicked);
             _subscribed = true;
         }
 
@@ -408,6 +409,7 @@ namespace HiddenHarbours.Audio
             EventBus.Unsubscribe<NotebookShown>(OnNotebookShown);
             EventBus.Unsubscribe<NotebookPageTurned>(OnNotebookPageTurned);
             EventBus.Unsubscribe<PhotoTaken>(OnPhotoTaken);
+            EventBus.Unsubscribe<PhotoShutterClicked>(OnPhotoShutterClicked);
             _subscribed = false;
         }
 
@@ -1453,7 +1455,13 @@ namespace HiddenHarbours.Audio
 
         private void OnNotebookPageTurned(NotebookPageTurned e) => FireFlat(OneShotMoment.NotebookPage, "");
 
-        private void OnPhotoTaken(PhotoTaken e) => FireFlat(OneShotMoment.PhotoTaken, "");
+        private void OnPhotoTaken(PhotoTaken e)
+        {
+            if (!e.Clicked) FireFlat(OneShotMoment.PhotoTaken, "");
+        }
+
+        // Taken before it is named: the same shutter, at the press.
+        private void OnPhotoShutterClicked(PhotoShutterClicked e) => FireFlat(OneShotMoment.PhotoTaken, "");
 
         /// <summary>The wall clock the one-shot cues are spaced on (presentation only: never saved or read by game state).</summary>
         private static double OneShotNow() => Time.unscaledTimeAsDouble;

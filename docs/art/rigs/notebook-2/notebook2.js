@@ -21,12 +21,15 @@ const animal = (id) => BOOK.animals.find((a) => a.id === id);
 /* ---- pictures, always by file name ---- */
 const cache = {};
 function picture(rel) { return cache[rel] || (cache[rel] = (() => { const img = PX.read(path.join(RIGS, rel)); return { rel, img, r: PX.bounds(img) }; })()); }
+const ownPlates = (a) => require('./lib/animals.cjs').files(a.plate).map((f) => 'notebook-2/pieces/' + f);   /* drawn here, from the animal's rig */
 function platesOf(a) {                                  /* largest first; the icon is the last resort */
+  if (a.own) return ownPlates(a);
   if (a.chapter === 'fish') return ['sea-life-finfish-1/plates/FishPlate_' + a.plate + '_large.png', 'sea-life-finfish-1/plates/FishPlate_' + a.plate + '_small.png', iconOf(a)];
   if (a.chapter === 'seen') return ['sea-mammals-1/plates/' + a.plate + '_plate.png'].concat(a.middle ? ['notebook-2/pieces/' + a.middle] : [], 'sea-mammals-1/plates/' + a.plate + '_plate_small.png');
   return ['large', 'small'].map((s) => 'sea-life-shell-1/sheets/ShellPlate_' + a.plate + '_' + s + '.png').concat(iconOf(a));
 }
 function iconOf(a) {
+  if (a.own) return ownPlates(a).pop();
   if (a.chapter === 'fish') return 'sea-life-finfish-1/icon-cells/FishIconCell_' + a.plate + '.png';
   if (a.chapter === 'seen') return 'sea-mammals-1/plates/' + a.plate + '_plate_small.png';
   return 'sea-life-shell-1/sheets/ShellIcon_' + a.plate + '.png';

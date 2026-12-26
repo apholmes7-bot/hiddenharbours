@@ -180,6 +180,15 @@ namespace HiddenHarbours.Art
             return r;
         }
 
+        /// <summary>Each of <paramref name="lights"/>' strength from the owner's table (0 = the look's own), same order.</summary>
+        public static float[] WorkStrengthOf(BoatLampFittingSet set, string hullId, BoatLampFittingSet.WorkLight[] lights)
+        {
+            if (lights == null || lights.Length == 0) return System.Array.Empty<float>();
+            var s = new float[lights.Length];
+            for (int i = 0; i < s.Length; i++) s[i] = set != null ? set.WorkStrengthFor(hullId, lights[i].Kind) : 0f;
+            return s;
+        }
+
         /// <summary>The lens point of a lamp's fitting, in her rig metres: the lamp point itself (the
         /// fitting's origin is its lens). The one statement of the convention the lights read too.</summary>
         public static Vector3 LensRigMetres(HullLamp lamp) => lamp.RigLocalMetres;

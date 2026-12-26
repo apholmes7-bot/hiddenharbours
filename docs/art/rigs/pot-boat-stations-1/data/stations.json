@@ -1,0 +1,229 @@
+{
+  "about": "Metres. A station’s frame: 0 on the deck under the middle of its footprint, +y the way the worker faces, +x to their right, z up. The worker stands at stand, facing +y. px: the same point in pixels from the sheet’s pivot, one for each column. catch_lies: where the game puts its own animals; heading in degrees clockwise from the way the worker faces. catch_lies_by_number, for the live crate: n animals take the first n places of the list their number belongs to. reserve: x0, x1, y0, y1 in the boat’s frame.",
+  "states": ["empty","worked","full"],
+  "stations": {
+    "bait": {
+      "name": "Bait table and tub",
+      "jobs": ["bait"],
+      "footprint": [1.1,0.5],
+      "work_height": 0.84,
+      "holds": {"empty":"clean board, empty bags at hand, empty tub","worked":"tub half down, herring on the board, one bag filled","full":"tub brim full, four filled bags in a row"},
+      "stands": {"stand":{"at":[-0.04,-0.47,0],"px":[[-1,10],[-12,6],[-15,-1],[-10,-7],[1,-10],[12,-6],[15,1],[10,7]],"clips":["deckBait"]}},
+      "catch_lies": {"empty":[],"worked":[],"full":[]}
+    },
+    "rail": {
+      "name": "Rail and pot hauler",
+      "jobs": ["haul","land","pick"],
+      "footprint": [1.1,0.56],
+      "work_height": 0.72,
+      "holds": {"empty":"bare table, warp coiled","worked":"warp in the block, the pot under water or on its way up","full":"the pot on the table"},
+      "stands": {
+        "stand": {"at":[-0.54,-0.51,0],"px":[[-17,10],[-24,0],[-16,-11],[1,-15],[17,-10],[24,0],[16,11],[-1,15]],"clips":["deckHaul"]},
+        "stand2": {"at":[0.1,-0.51,0],"px":[[3,10],[-9,9],[-16,2],[-14,-6],[-3,-10],[9,-9],[16,-2],[14,6]],"clips":["deckPick"]},
+        "stand3": {"at":[-0.14,-0.51,0],"px":[[-4,10],[-15,5],[-16,-3],[-8,-9],[4,-10],[15,-5],[16,3],[8,9]],"clips":["deckLand"]}
+      },
+      "catch_lies": {"empty":[],"worked":[],"full":[]},
+      "points": {"drum":[-0.532,-0.127,0.85],"block":[-0.512,0.553,1.64],"table":[-0.372,0.379,-0.277,0.279,0.72],"potX":0.2,"coil":[0.66,-0.13],"hang":0.8,"sea":0,"clear":0.42}
+    },
+    "sort": {
+      "name": "Sorting table and measure",
+      "jobs": ["measure","throw_back"],
+      "footprint": [0.8,0.46],
+      "work_height": 0.8,
+      "holds": {"empty":"clean table, measure on its hook","worked":"measure in use, a lobster and a crab to go through","full":"five animals waiting"},
+      "stands": {"stand":{"at":[0,-0.48,0],"px":[[0,10],[-11,7],[-15,0],[-11,-7],[0,-10],[11,-7],[15,0],[11,7]],"clips":["deckMeasure","deckThrowBack"]}},
+      "catch_lies": {
+        "empty": [],
+        "worked": [
+          {"at":[-0.18,0.02,0.8],"heading":90,"kind":"lobster","size_mm":105,"pose":"out","bands":0},
+          {"at":[0.24,0.1,0.8],"heading":180,"kind":"crab","size_mm":130,"pose":"out","bands":0}
+        ],
+        "full": [
+          {"at":[-0.08,0.13,0.8],"heading":90,"kind":"lobster","size_mm":140,"pose":"out","bands":0},
+          {"at":[-0.19,-0.03,0.8],"heading":270,"kind":"lobster","size_mm":83,"pose":"out","bands":0},
+          {"at":[0.06,-0.05,0.8],"heading":90,"kind":"lobster","size_mm":105,"pose":"out","bands":0},
+          {"at":[0.28,0,0.8],"heading":180,"kind":"crab","size_mm":130,"pose":"out","bands":0},
+          {"at":[-0.17,-0.15,0.8],"heading":90,"kind":"lobster","size_mm":62,"pose":"out","bands":0}
+        ]
+      }
+    },
+    "band": {
+      "name": "Banding table",
+      "jobs": ["band"],
+      "footprint": [0.7,0.43],
+      "work_height": 0.84,
+      "holds": {"empty":"bands in their tray, tool laid by","worked":"one lobster, one claw banded","full":"four banded and waiting for the crate"},
+      "stands": {"stand":{"at":[0,-0.47,0],"px":[[0,10],[-11,7],[-15,0],[-11,-7],[0,-10],[11,-7],[15,0],[11,7]],"clips":["deckBand"]}},
+      "catch_lies": {
+        "empty": [],
+        "worked": [{"at":[-0.05,-0.03,0.84],"heading":0,"kind":"lobster","size_mm":105,"pose":"out","bands":1}],
+        "full": [
+          {"at":[-0.25,-0.06,0.84],"heading":0,"kind":"lobster","size_mm":105,"pose":"tuck","bands":2},
+          {"at":[-0.1,-0.06,0.84],"heading":0,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.05,-0.06,0.84],"heading":0,"kind":"lobster","size_mm":105,"pose":"tuck","bands":2},
+          {"at":[0.18,-0.07,0.84],"heading":0,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2}
+        ]
+      }
+    },
+    "keep": {
+      "name": "Live crates",
+      "jobs": ["stow"],
+      "footprint": [0.72,0.56],
+      "work_height": 0.8,
+      "holds": {"empty":"an open crate with nothing in it, on a shut one","worked":"the open crate part full","full":"the open crate full to the brim"},
+      "stands": {"stand":{"at":[0,-0.54,0],"px":[[0,11],[-12,8],[-17,0],[-12,-8],[0,-11],[12,-8],[17,0],[12,8]],"clips":["deckStow"]}},
+      "catch_lies": {
+        "empty": [],
+        "worked": [
+          {"at":[-0.17,0.15,0.662],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0.13,0.662],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,0.02,0.672],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0,0.662],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2}
+        ],
+        "full": [
+          {"at":[-0.17,0.17,0.742],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0.15,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,0.06,0.752],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0.04,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,-0.05,0.742],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,-0.07,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,-0.16,0.752],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,-0.18,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2}
+        ]
+      },
+      "catch_lies_by_number": {
+        "up_to_6": [
+          {"at":[-0.17,0.15,0.662],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0.13,0.662],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,0.02,0.672],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0,0.662],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,-0.13,0.662],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,-0.11,0.662],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2}
+        ],
+        "7_or_8": [
+          {"at":[-0.17,0.17,0.742],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0.15,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,0.06,0.752],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,0.04,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,-0.05,0.742],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,-0.07,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[-0.17,-0.16,0.752],"heading":90,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2},
+          {"at":[0.17,-0.18,0.742],"heading":270,"kind":"lobster","size_mm":83,"pose":"tuck","bands":2}
+        ]
+      }
+    },
+    "stack": {
+      "name": "Stack of pots",
+      "jobs": ["stack"],
+      "footprint": [1.2,0.69],
+      "work_height": 0.44,
+      "holds": {"empty":"two stops on the deck","worked":"two pots","full":"four pots"},
+      "stands": {"stand":{"at":[0,-0.62,0],"px":[[0,13],[-14,9],[-20,0],[-14,-9],[0,-13],[14,-9],[20,0],[14,9]],"clips":["deckStack1","deckStack2","deckStack3","deckStack4"]}},
+      "catch_lies": {"empty":[],"worked":[],"full":[]},
+      "pot": [1.128,0.689,0.51],
+      "step": 0.44,
+      "tiers": {"empty":0,"worked":2,"full":4}
+    },
+    "wheel": {
+      "name": "Wheel",
+      "jobs": ["steer"],
+      "footprint": [0.4,0.2],
+      "work_height": 0.79,
+      "holds": {"empty":"the wheel free","worked":"someone steering, seated: rig 13 has the clip already (drive_helm_express_cruiser: this seat and wheel height)","full":"the wheel held by its becket"},
+      "stands": {
+        "stand": {"at":[0,0,0],"px":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"clips":[]},
+        "sit": {"at":[0,0.687,0],"px":[[0,-14],[16,-10],[22,0],[16,10],[0,14],[-16,10],[-22,0],[-16,-10]],"clips":["drive_helm_express_cruiser"]}
+      },
+      "catch_lies": {"empty":[],"worked":[],"full":[]},
+      "points": {"hub":[0,1.087,0.79],"cleat":[0.24,1.18,0.42]}
+    }
+  },
+  "boats": {
+    "lobster_inshore_hardtop_northumberland": {
+      "about": "foot points in pixels from the boat’s own pivot, x to the right, y down; faces: the way the worker is turned on the screen",
+      "stations": {
+        "bait": {"at":[0.52,-3.79,0.44],"facing":180,"reserve":[-0.03,1.07,-4.04,-3.54],"stands":{"stand":[0.56,-3.32,0.44]}},
+        "rail": {"at":[1.19,-1.76,0.44],"facing":90,"reserve":[0.91,1.47,-2.31,-1.21],"stands":{"stand":[0.68,-1.22,0.44],"stand2":[0.68,-1.86,0.44],"stand3":[0.68,-1.62,0.44]}},
+        "sort": {"at":[1.12,-0.43,0.44],"facing":90,"reserve":[0.89,1.35,-0.83,-0.03],"stands":{"stand":[0.64,-0.43,0.44]}},
+        "band": {"at":[-1.13,-1.16,0.44],"facing":270,"reserve":[-1.345,-0.915,-1.51,-0.81],"stands":{"stand":[-0.66,-1.16,0.44]}},
+        "keep": {"at":[-1.04,-1.93,0.44],"facing":270,"reserve":[-1.32,-0.76,-2.29,-1.57],"stands":{"stand":[-0.5,-1.93,0.44]}},
+        "stack": {"at":[-0.84,-2.94,0.44],"facing":270,"reserve":[-1.185,-0.495,-3.54,-2.34],"stands":{"stand":[-0.22,-2.94,0.44]}},
+        "wheel": {"at":[0,0.633,0.44],"facing":0,"reserve":[-0.2,0.2,0.533,0.733],"stands":{"stand":[0,0.633,0.44],"sit":[0,1.32,0.44]}}
+      },
+      "headings": {
+        "N": {
+          "bait": {"station":[17,67],"worker":[18,58],"faces":"S"},
+          "rail": {"station":[38,25],"worker":[22,14],"faces":"E"},
+          "sort": {"station":[36,-2],"worker":[20,-2],"faces":"E"},
+          "band": {"station":[-36,13],"worker":[-21,13],"faces":"W"},
+          "keep": {"station":[-33,29],"worker":[-16,29],"faces":"W"},
+          "stack": {"station":[-27,50],"worker":[-7,50],"faces":"W"},
+          "wheel": {"station":[0,-24],"worker":[0,-38],"faces":"N"}
+        },
+        "NE": {
+          "bait": {"station":[-74,52],"worker":[-62,46],"faces":"SW"},
+          "rail": {"station":[-13,32],"worker":[-12,17],"faces":"SE"},
+          "sort": {"station":[16,12],"worker":[5,5],"faces":"SE"},
+          "band": {"station":[-52,-10],"worker":[-41,-4],"faces":"NW"},
+          "keep": {"station":[-67,2],"worker":[-55,10],"faces":"NW"},
+          "stack": {"station":[-86,20],"worker":[-72,29],"faces":"NW"},
+          "wheel": {"station":[14,-20],"worker":[30,-30],"faces":"NE"}
+        },
+        "E": {
+          "bait": {"station":[-121,0],"worker":[-106,1],"faces":"W"},
+          "rail": {"station":[-56,14],"worker":[-39,3],"faces":"S"},
+          "sort": {"station":[-14,12],"worker":[-14,2],"faces":"S"},
+          "band": {"station":[-37,-34],"worker":[-37,-24],"faces":"N"},
+          "keep": {"station":[-62,-32],"worker":[-62,-21],"faces":"N"},
+          "stack": {"station":[-94,-28],"worker":[-94,-15],"faces":"N"},
+          "wheel": {"station":[20,-11],"worker":[42,-11],"faces":"E"}
+        },
+        "SE": {
+          "bait": {"station":[-98,-58],"worker":[-88,-51],"faces":"NW"},
+          "rail": {"station":[-67,-19],"worker":[-43,-19],"faces":"SW"},
+          "sort": {"station":[-35,-1],"worker":[-24,-8],"faces":"SW"},
+          "band": {"station":[-1,-44],"worker":[-11,-37],"faces":"NE"},
+          "keep": {"station":[-20,-54],"worker":[-32,-46],"faces":"NE"},
+          "stack": {"station":[-48,-66],"worker":[-62,-57],"faces":"NE"},
+          "wheel": {"station":[14,-2],"worker":[30,8],"faces":"SE"}
+        },
+        "S": {
+          "bait": {"station":[-17,-89],"worker":[-18,-79],"faces":"N"},
+          "rail": {"station":[-38,-47],"worker":[-22,-36],"faces":"W"},
+          "sort": {"station":[-36,-20],"worker":[-20,-20],"faces":"W"},
+          "band": {"station":[36,-35],"worker":[21,-35],"faces":"E"},
+          "keep": {"station":[33,-50],"worker":[16,-50],"faces":"E"},
+          "stack": {"station":[27,-71],"worker":[7,-71],"faces":"E"},
+          "wheel": {"station":[0,2],"worker":[0,16],"faces":"S"}
+        },
+        "SW": {
+          "bait": {"station":[74,-73],"worker":[62,-67],"faces":"NE"},
+          "rail": {"station":[13,-54],"worker":[12,-38],"faces":"NW"},
+          "sort": {"station":[-16,-33],"worker":[-5,-26],"faces":"NW"},
+          "band": {"station":[52,-11],"worker":[41,-18],"faces":"SE"},
+          "keep": {"station":[67,-24],"worker":[55,-32],"faces":"SE"},
+          "stack": {"station":[86,-41],"worker":[72,-50],"faces":"SE"},
+          "wheel": {"station":[-14,-2],"worker":[-30,8],"faces":"SW"}
+        },
+        "W": {
+          "bait": {"station":[121,-21],"worker":[106,-22],"faces":"E"},
+          "rail": {"station":[56,-35],"worker":[39,-25],"faces":"N"},
+          "sort": {"station":[14,-34],"worker":[14,-24],"faces":"N"},
+          "band": {"station":[37,12],"worker":[37,3],"faces":"S"},
+          "keep": {"station":[62,11],"worker":[62,-1],"faces":"S"},
+          "stack": {"station":[94,6],"worker":[94,-6],"faces":"S"},
+          "wheel": {"station":[-20,-11],"worker":[-42,-11],"faces":"W"}
+        },
+        "NW": {
+          "bait": {"station":[98,37],"worker":[88,29],"faces":"SE"},
+          "rail": {"station":[67,-2],"worker":[43,-3],"faces":"NE"},
+          "sort": {"station":[35,-21],"worker":[24,-14],"faces":"NE"},
+          "band": {"station":[1,23],"worker":[11,16],"faces":"SW"},
+          "keep": {"station":[20,32],"worker":[32,25],"faces":"SW"},
+          "stack": {"station":[48,44],"worker":[62,35],"faces":"SW"},
+          "wheel": {"station":[-14,-20],"worker":[-30,-30],"faces":"NW"}
+        }
+      }
+    }
+  }
+}

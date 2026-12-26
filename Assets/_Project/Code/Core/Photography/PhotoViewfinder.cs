@@ -16,12 +16,23 @@ namespace HiddenHarbours.Core
         /// <summary>The picture's number in that album.</summary>
         public readonly int Number;
 
-        public PhotoTaken(string playerKey, int number)
+        /// <summary>Its shutter was heard already, at the press (<see cref="PhotoShutterClicked"/>).</summary>
+        public readonly bool Clicked;
+
+        public PhotoTaken(string playerKey, int number, bool clicked = false)
         {
             PlayerKey = playerKey;
             Number = number;
+            Clicked = clicked;
         }
     }
+
+    /// <summary>
+    /// Raised at the press when a picture is taken but not yet named, so that the shutter is heard at once. The
+    /// <see cref="PhotoTaken"/> that follows says so. Never for a press that is refused, by an album that is full too. Such a press can click and then find
+    /// nothing in the frame, when the only animal in it turns out to be hidden: then no <see cref="PhotoTaken"/> follows.
+    /// </summary>
+    public readonly struct PhotoShutterClicked { }
 
     /// <summary>
     /// <b>What the viewfinder shows right now</b>: whether the camera is up, the patch of world it takes in
