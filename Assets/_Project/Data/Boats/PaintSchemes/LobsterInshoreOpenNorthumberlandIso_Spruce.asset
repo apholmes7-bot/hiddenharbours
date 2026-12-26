@@ -17,9 +17,37 @@ MonoBehaviour:
   Note: "Dark spruce topsides over a black bottom, cream cove \u2014 the old wooden-boat
     scheme."
   HullMeshId: hullmesh.lobster_inshore_open_northumberland_iso
-  SourceRigPath: docs/art/rigs/lobsterBoatVariantsIsoRig.js
+  SourceRigPath: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
   RigPaintId: spruce
   Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278717703
+    - serializedVersion: 2
+      rgba: 4279112717
+    - serializedVersion: 2
+      rgba: 4279638805
+    - serializedVersion: 2
+      rgba: 4280099612
+    - serializedVersion: 2
+      rgba: 4280625956
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283988613
+    - serializedVersion: 2
+      rgba: 4285304216
+    - serializedVersion: 2
+      rgba: 4286620076
+    - serializedVersion: 2
+      rgba: 4288001472
+    - serializedVersion: 2
+      rgba: 4289448661
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4279512069
@@ -36,18 +64,36 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4284052049
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4278717703
+      rgba: 4279505166
     - serializedVersion: 2
-      rgba: 4279112717
+      rgba: 4280359703
     - serializedVersion: 2
-      rgba: 4279638805
+      rgba: 4281477667
     - serializedVersion: 2
-      rgba: 4280099612
-    - serializedVersion: 2
-      rgba: 4280625956
+      rgba: 4282793011
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4284441951
+    - serializedVersion: 2
+      rgba: 4285758582
+    - serializedVersion: 2
+      rgba: 4287206029
+    - serializedVersion: 2
+      rgba: 4288522146
+    - serializedVersion: 2
+      rgba: 4289772470
+    - serializedVersion: 2
+      rgba: 4290956488
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4285759620
@@ -64,20 +110,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4293062642
     Offset: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4284441951
-    - serializedVersion: 2
-      rgba: 4285758582
-    - serializedVersion: 2
-      rgba: 4287206029
-    - serializedVersion: 2
-      rgba: 4288522146
-    - serializedVersion: 2
-      rgba: 4289772470
-    - serializedVersion: 2
-      rgba: 4290956488
-    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4281284403
@@ -92,6 +126,24 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4284838767
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281551451
+    - serializedVersion: 2
+      rgba: 4282869114
+    - serializedVersion: 2
+      rgba: 4284253082
+    - serializedVersion: 2
+      rgba: 4285965499
+    - serializedVersion: 2
+      rgba: 4288201686
+    - serializedVersion: 2
+      rgba: 4290436328
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4280359955
@@ -104,18 +156,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4288778603
     Offset: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4283988613
-    - serializedVersion: 2
-      rgba: 4285304216
-    - serializedVersion: 2
-      rgba: 4286620076
-    - serializedVersion: 2
-      rgba: 4288001472
-    - serializedVersion: 2
-      rgba: 4289448661
-    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4282925370
@@ -130,37 +172,33 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4293848550
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4279505166
+      rgba: 4279111754
     - serializedVersion: 2
-      rgba: 4280359703
+      rgba: 4279639162
     - serializedVersion: 2
-      rgba: 4281477667
+      rgba: 4280298664
     - serializedVersion: 2
-      rgba: 4282793011
+      rgba: 4281419215
+    - serializedVersion: 2
+      rgba: 4282144738
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4278717703
+      rgba: 4280035852
     - serializedVersion: 2
-      rgba: 4279112717
+      rgba: 4281025044
     - serializedVersion: 2
-      rgba: 4279638805
+      rgba: 4282409759
     - serializedVersion: 2
-      rgba: 4280099612
+      rgba: 4283992623
     - serializedVersion: 2
-      rgba: 4280625956
-    Offset: -1
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4278717703
-    - serializedVersion: 2
-      rgba: 4279112717
-    - serializedVersion: 2
-      rgba: 4279638805
-    - serializedVersion: 2
-      rgba: 4280099612
-    - serializedVersion: 2
-      rgba: 4280625956
-    Offset: -2
+      rgba: 4286428504
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0

@@ -257,7 +257,7 @@ function checkHull(boat, C, flot) {
   });
 
   check('A9 cell: PX, W, H, pivot, defaultElev', () => {
-    const c = G.cell || {}, ok = Number.isInteger(H.PX) && Number.isInteger(H.W) && Number.isInteger(H.H) && H.W > 0 && H.H > 0 &&
+    const c = G.cell || H.cell || {}, ok = Number.isInteger(H.PX) && Number.isInteger(H.W) && Number.isInteger(H.H) && H.W > 0 && H.H > 0 &&
       fin(H.pivot.x) && fin(H.pivot.y) && H.pivot.x >= 0 && H.pivot.x < H.W && H.pivot.y >= 0 && H.pivot.y < H.H && fin(H.defaultElev) &&
       c.W === H.W && c.H === H.H && c.PX === H.PX && same(c.pivot, H.pivot) && c.defaultElev === H.defaultElev;
     return [ok, H.PX + ' px/m, ' + H.W + ' x ' + H.H + ', pivot (' + H.pivot.x + ', ' + H.pivot.y + '), elevation ' + H.defaultElev + '°'];

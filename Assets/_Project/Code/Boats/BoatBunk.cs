@@ -91,6 +91,7 @@ namespace HiddenHarbours.Boats
         private BoatInterior _cabin;
         private BoatController _boat;
         private Vector3 _reachPoint;
+        private float _ownReach;   // metres; 0 = the shared setting
 
         // The #193 guard's live half: what the deck loop and the trap haul last said. Held from the bus
         // rather than polled, because Boats may not reference the Fishing controllers that own them.
@@ -119,6 +120,7 @@ namespace HiddenHarbours.Boats
         {
             get
             {
+                if (_ownReach > 0f) return _ownReach;
                 GameConfig config = GameServices.Config;
                 return config != null ? config.BunkReachMetres : GameConfig.DefaultBunkReachMetres;
             }
@@ -150,8 +152,10 @@ namespace HiddenHarbours.Boats
 
         /// <summary>Wire this bunk. Public so the installer never reaches a field, and so a test stands
         /// one up with no scene.</summary>
-        public void Configure(BoatInterior cabin, BoatController boat, string id, Vector3 reachPoint)
+        public void Configure(BoatInterior cabin, BoatController boat, string id, Vector3 reachPoint,
+                              float ownReachMetres = 0f)
         {
+            _ownReach = ownReachMetres;
             _cabin = cabin;
             _boat = boat;
             _id = string.IsNullOrEmpty(id) ? _id : id;

@@ -370,8 +370,10 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void BaitingWithAnEmptyLocker_Refuses_NothingSpentNothingBaited()
+        public void WithNoneOfHerBaitAboard_TheEmptyPotIsPutAway_AndHeIsToldWhichBait()
         {
+            _save.PotStock?.Clear();
+            PotLocker.AddOwned(_save, _trap.Id, 1);
             var svc = MakeService();
             svc.PlaceTrap(_trap, _bait, new Vector2(1f, 1f), "region.st_peters");   // greybox drop: no stock, still places
             _clock.Seconds = PlaceTime + SoakSpan;
@@ -380,13 +382,144 @@ namespace HiddenHarbours.Tests.EditMode
             HaulToSurface(haul);
             var deck = DeckOf(haul);
             deck.OnControlModeChanged(new ControlModeChanged(ControlMode.OnDeck));
+            string told = "";
+            void OnNotice(DevNotice n) => told = n.Text;
+            EventBus.Subscribe<DevNotice>(OnNotice);
 
             Work(deck, 1.0f);   // pick
             Work(deck, 1.0f);   // band
             Assert.IsTrue(deck.Pot.NeedsBait);
-            Work(deck, 1.2f);   // try to bait — the locker is empty
-            Assert.IsFalse(deck.Pot.Baited, "no bait aboard → the pot stays unbaited (cozy refusal)");
-            Assert.AreEqual(PotDeckWorkController.DeckSetState.Unbaited, deck.SetState);
+            StringAssert.Contains("herring", told, "as she is emptied he is told which bait is missing");
+            Assert.AreEqual(PotDeckWorkController.DeckVerb.PutAway, deck.ResolveVerb());
+            Assert.AreEqual(0, PotLocker.AvailableCount(_save, _trap.Id, svc.AboardPotCount(_trap.Id)), "on the deck, so not spare");
+            Work(deck, 1.2f);
+            EventBus.Unsubscribe<DevNotice>(OnNotice);
+            Assert.IsFalse(deck.HasPotAboard, "she never stands in the way for want of bait");
+            Assert.AreEqual(1, PotLocker.AvailableCount(_save, _trap.Id, svc.AboardPotCount(_trap.Id)), "one pot, spare again");
+            Assert.AreEqual(1, hold.UsedUnits, "and the catch is kept");
+        }
+
+        [Test]
+        public void ASoakedPotWithNothingInHer_ComesAboard_ToBeBaitedOrPutAway()
+        {
+            GrantBait(2);
+            var svc = MakeService();
+            svc.PlaceTrap(_trap, _bait, new Vector2(1f, 1f), "region.st_peters");
+            _clock.Seconds = PlaceTime + SoakSpan;
+            FishSpeciesRegistry.Reset();   // nothing here goes into a pot
+            var haul = MakeHaul(svc, new FakeHold(), new Vector2(1f, 1f));
+            HaulToSurface(haul);
+            var deck = DeckOf(haul);
+            Assert.IsTrue(deck.HasPotAboard, "left on the bottom she could never be got back");
+            Assert.AreEqual(0, deck.Pot.Animals.Count);
+            deck.OnControlModeChanged(new ControlModeChanged(ControlMode.OnDeck));
+            Work(deck, 1.2f);
+            Assert.IsTrue(deck.Pot.ReadyToSet);
+        }
+
+        [Test]
+        public void ABaitedPotSquaredAway_GivesTheBaitBack()
+        {
+            GrantBait(2);
+            var svc = MakeService();
+            svc.PlaceTrap(_trap, _bait, new Vector2(1f, 1f), "region.st_peters");
+            _clock.Seconds = PlaceTime + SoakSpan;
+            var haul = MakeHaul(svc, new FakeHold(), new Vector2(1f, 1f));
+            HaulToSurface(haul);
+            var deck = DeckOf(haul);
+            deck.OnControlModeChanged(new ControlModeChanged(ControlMode.OnDeck));
+            Work(deck, 1.0f); Work(deck, 1.0f); Work(deck, 1.2f);
+            Assert.AreEqual(0, BaitCount(_save, _bait.Id));
+            deck.AutoResolvePot();
+            Assert.AreEqual(1, BaitCount(_save, _bait.Id), "baited and never set: the bait is his");
+        }
+
+        // ---- a full hold -----------------------------------------------------------------------------
+
+        /// <summary>The pot aboard, her one keeper on the deck, and a hold with no room in it.</summary>
+        private PotDeckWorkController KeeperOnDeckAndNoRoom(out FakeHold hold)
+        {
+            GrantBait(3);
+            var svc = MakeService();
+            svc.PlaceTrap(_trap, _bait, new Vector2(1f, 1f), "region.st_peters");
+            _clock.Seconds = PlaceTime + SoakSpan;
+            hold = new FakeHold { Capacity = 0 };
+            var haul = MakeHaul(svc, hold, new Vector2(1f, 1f));
+            HaulToSurface(haul);
+            var deck = DeckOf(haul);
+            deck.OnControlModeChanged(new ControlModeChanged(ControlMode.OnDeck));
+            Work(deck, 1.0f);
+            Assert.AreEqual(1, deck.Pot.OnDeckCount);
+            return deck;
+        }
+
+        [Test]
+        public void AFullHold_ASecondLongerHoldLetsTheKeeperGo_AndTheWorkGoesOn()
+        {
+            PotDeckWorkController deck = KeeperOnDeckAndNoRoom(out _);
+            Work(deck, 0.75f);
+            Assert.AreEqual(1, deck.Pot.OnDeckCount, "the first hold only tells him: nothing is lost by accident");
+            deck.TickWork(0.02f, false);
+            deck.TickWork(0.75f, true);
+            Assert.AreEqual(1, deck.Pot.OnDeckCount, "nor by a hold no longer than banding");
+            deck.TickWork(0.5f, true);
+            Assert.AreEqual(0, deck.Pot.OnDeckCount, "held on: over the side");
+            Assert.AreEqual(1, deck.Pot.ReturnedCount);
+            Assert.IsTrue(deck.Pot.NeedsBait, "and the pot can be baited: nobody is stuck");
+        }
+
+        [Test]
+        public void AFullHold_TheKeeperGoesIntoABucketWithinReach_NotIntoOneFarOff()
+        {
+            PotDeckWorkController deck = KeeperOnDeckAndNoRoom(out FakeHold hold);
+            var go = new GameObject("Bucket"); _spawned.Add(go);
+            var bucket = go.AddComponent<CarriableBucket>();
+            bucket.Configure(4, go.AddComponent<SpriteRenderer>(), "container.test.bucket");
+            SavedCarriables.Register(bucket);
+            try
+            {
+                go.transform.position = new Vector3(40f, 1f, 0f);
+                Work(deck, 0.75f);
+                Assert.AreEqual(0, bucket.UsedUnits, "forty metres off is not close by");
+                go.transform.position = new Vector3(1.4f, 1f, 0f);
+                Work(deck, 0.75f);
+                Assert.AreEqual(1, bucket.UsedUnits, "a bucket set beside him takes it on the next hold");
+                Assert.AreEqual(1, deck.Pot.BandedCount);
+                Assert.AreEqual(0, hold.UsedUnits);
+            }
+            finally { SavedCarriables.Unregister(bucket); }
+        }
+
+        // ---- the water she lies in ---------------------------------------------------------------------
+
+        [Test]
+        public void APotInAnotherRegion_IsNotAlongside_ThoughTheSpotIsTheSame()
+        {
+            var svc = MakeService();
+            GameServices.CurrentRegionId = "region.nine_mile_creek";
+            svc.PlaceTrap(_trap, _bait, new Vector2(1f, 1f), "region.nine_mile_creek");
+            _clock.Seconds = PlaceTime + SoakSpan;
+            var haul = MakeHaul(svc, new FakeHold(), new Vector2(1f, 1f));
+            GameServices.CurrentRegionId = "region.st_peters";
+            Assert.IsFalse(haul.TryStartHaul(), "she lies at the creek, not here");
+            GameServices.CurrentRegionId = "region.nine_mile_creek";
+            Assert.IsTrue(haul.TryStartHaul());
+        }
+
+        [Test]
+        public void APot_FishesTheCatchListOfTheWaterSheLiesIn()
+        {
+            FishSpeciesDef crab = MakeSpecies("fish.green_crab", "Green Crab");
+            crab.RegionIds = new[] { "region.nine_mile_creek" };
+            FishSpeciesRegistry.Register(crab);
+            _trap.AllowedCatchFishIds = new[] { "fish.lobster", "fish.green_crab" };
+            var svc = MakeService();
+            GameServices.CurrentRegionId = "region.nine_mile_creek";
+            svc.PlaceTrap(_trap, _bait, new Vector2(1f, 1f), "region.nine_mile_creek");
+            _clock.Seconds = PlaceTime + SoakSpan;
+            var haul = MakeHaul(svc, new FakeHold(), new Vector2(1f, 1f));   // authored for coddle cove, the lobster's
+            HaulToSurface(haul);
+            Assert.AreEqual("fish.green_crab", DeckOf(haul).Pot.Animals[0].Item.SpeciesId);
         }
 
         // ---- (3) one pot at a time -----------------------------------------------------------------

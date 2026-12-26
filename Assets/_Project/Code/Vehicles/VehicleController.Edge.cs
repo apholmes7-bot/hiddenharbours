@@ -82,10 +82,11 @@ namespace HiddenHarbours.Vehicles
             _speed = 0f;
         }
 
-        // The nearest place along the edge she came over where both her axles stand dry and no building stands; if there is none,
+        // The nearest place along the edge she came over where both her axles stand dry and no building or vehicle stands; if there is none,
         // the nearest dry place; the nearest place at all if none is dry.
         private Vector2 DryAlong(Rect room, Vector2 was, Vector2 at)
         {
+            FindOthers();
             bool Dry(Vector2 there) => Kind == VehicleKind.AmphibiousVehicle || StandsDry(there);
             if (Along(room, was, at, there => Dry(there) && StandsClear(there), out Vector2 clear)) return clear;
             return Along(room, was, at, Dry, out Vector2 dry) ? dry : at;
@@ -122,8 +123,36 @@ namespace HiddenHarbours.Vehicles
                 Rigidbody2D body = s_standing[i].attachedRigidbody;
                 if (body == null || (body != _rb && body.bodyType == RigidbodyType2D.Static)) return false;
             }
+            VehicleFootprint.Write(mesh.ColliderMinMeters, mesh.ColliderMaxMeters, 0f, transform.up, s_outline);
+            for (int first = 0; first < s_others.Count; first += VehicleFootprint.CornerCount)
+                if (VehicleFootprint.Separation(s_outline, at, s_others, first, VehicleFootprint.CornerCount, 0f, out _) <= 0f) return false;
             return true;
         }
+
+        // A vehicle is solid to walls and not to another vehicle, so physics cannot tell where the others stand: their own ground
+        // outlines do. Asked once for a put-back, which is rare. What she tows comes with her and is not in her way.
+        private void FindOthers()
+        {
+            s_others.Clear();
+            foreach (ParkedVehicle other in FindObjectsByType<ParkedVehicle>(FindObjectsSortMode.None))
+                if (other.gameObject != gameObject && other.Vehicle != null) AddOther(other.transform, other.Vehicle.Mesh);
+            foreach (VehicleController other in FindObjectsByType<VehicleController>(FindObjectsSortMode.None))
+                if (other != this && other.Vehicle != null && other.GetComponent<ParkedVehicle>() == null) AddOther(other.transform, other.Vehicle.Mesh);
+            foreach (TowedBody other in FindObjectsByType<TowedBody>(FindObjectsSortMode.None))
+                if (other != Towed) AddOther(other.transform, other.Mesh);
+            foreach (BallTrailer other in FindObjectsByType<BallTrailer>(FindObjectsSortMode.None))
+                if (Ball == null || other != Ball.Trailer) AddOther(other.transform, other.Body);
+        }
+
+        private static void AddOther(Transform where, VehicleMeshDef mesh)
+        {
+            if (mesh == null || !mesh.HasCollider) return;
+            VehicleFootprint.Write(mesh.ColliderMinMeters, mesh.ColliderMaxMeters, 0f, where.up, s_outline);
+            foreach (Vector2 corner in s_outline) s_others.Add(corner + (Vector2)where.position);
+        }
+
+        private static readonly Vector2[] s_outline = new Vector2[VehicleFootprint.CornerCount];
+        private static readonly System.Collections.Generic.List<Vector2> s_others = new System.Collections.Generic.List<Vector2>();
 
         private static readonly Collider2D[] s_standing = new Collider2D[16];
 

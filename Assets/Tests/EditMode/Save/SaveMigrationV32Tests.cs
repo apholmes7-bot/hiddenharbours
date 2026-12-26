@@ -284,6 +284,36 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(5, PlayerPotStacks.Unplaced(save, Lobster), "the rest stay his, in the locker");
         }
 
+        /// <summary>A game saved with 64 pots on the Cape's deck, which holds 45 now: none is lost. The 19 over are in
+        /// his locker, come out again at his wharf, or go over the side from there.</summary>
+        [Test]
+        public void AGameWithMorePotsAboardThanHerDeckHolds_KeepsThemAll_TheRestInTheLocker()
+        {
+            const int had = 64, holds = 45;
+            string deckId = PlayerPotStacks.DeckSpotOf(Hull);
+            SaveData save = SaveSerialization.FromJson(V31File);
+            save.ActiveHullId = Hull;
+            save.PlacedTraps.Clear();
+            save.PotStock[0] = new PotStock(Lobster, had);
+            save.PotStacks = new List<PotStackRecord> { new PotStackRecord(deckId, Lobster, had) };
+            Play(save);
+            _def.LicenceTier = 1;
+            IPotStackSpot deck = Spot(deckId, true, holds, new Vector2(212f, 1f));
+            Assert.AreEqual(holds, PlayerPotStacks.State.CountAt(deckId), "as many as she holds");
+            Assert.AreEqual(had - holds, PlayerPotStacks.Unplaced(save, Lobster), "the rest are in the locker");
+            Assert.AreEqual(had, PotLocker.OwnedCount(save, Lobster), "and every one is still his");
+            PlayerPotStacks.WriteTo(save);
+            Assert.AreEqual(holds, save.PotStacks[0].Count, "the next save says the same");
+
+            IPotStackSpot wharf = Spot(Wharf, false, 40, new Vector2(205f, 4f));
+            BringOut(wharf, had - holds);
+            Assert.AreEqual(0, PlayerPotStacks.Unplaced(save, Lobster), "all brought out at his wharf");
+            Assert.AreEqual(had, PlayerPotStacks.State.StackedPots);
+            for (int i = 0; i < holds; i++)
+                Assert.IsTrue(PlayerPotStacks.State.RemoveDirect(deckId, Lobster), $"pot {i + 1} of her deck can always be taken");
+            Assert.IsNotNull(deck);
+        }
+
         [Test]
         public void APotInHisArms_AtASave_IsWrittenBackOnItsStack_AndStaysInHisArms()
         {

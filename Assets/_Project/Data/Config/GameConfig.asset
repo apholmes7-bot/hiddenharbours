@@ -753,6 +753,8 @@ MonoBehaviour:
   StarterPotKit:
   - TrapDefId: trap.crab
     Count: 1
+    BaitId: bait.fish_scrap
+    BaitCount: 6
   PlayerZoom:
     DefaultWorldHeightMeters: 11.25
     WheelEnabled: 1

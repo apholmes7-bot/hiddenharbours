@@ -29,6 +29,8 @@ namespace HiddenHarbours.App.Editor
         const float PaneReachMetres = 4.5f, ShopReachMetres = 5.5f, PaneStrength = 1.2f, ShopStrength = 1.8f, PaneGlass = 1f, ShopGlass = 5f, SillMetres = 1.5f;
         // The lamp by a door, the shed's over its platform, the crane's over the apron.
         const float DoorReachMetres = 4f, YardReachMetres = 7f, HighMetres = 4.5f, SignGlowMetres = 0.3f, DoorGlowMetres = 0.36f;
+        // The game's lamps leave what is drawn with this alone: the upper part of a building, whose roof a street behind it would light.
+        public const string UnlitMaterial = "Assets/_Project/Art/Materials/LitKeySceneBuilding.mat";
         // The street's posts stand nine to eleven metres apart: their pools meet and do not add up. The mast lights the freight apron.
         const float PostReachMetres = 6.4f, PostStrength = 0.85f, MastReachMetres = 12f;
 
@@ -125,10 +127,10 @@ namespace HiddenHarbours.App.Editor
         static void Building(Transform street, Json row, Json pictures)
         {
             var go = Child(street, row.Get("id").Text, Point(row.Get("at")));
-            var drawn = go.AddComponent<SpriteRenderer>();
-            drawn.sprite = Picture(pictures.Get(row.Get("picture").Text).Get("file").Text);
-            drawn.sortingOrder = SortingBands.DecorFloor;
-            go.AddComponent<YSortSprite>().SortPivotYOffset = row.Has("sort") ? Number(row.Get("sort")) : 0f;
+            var picture = pictures.Get(row.Get("picture").Text);
+            float sort = row.Has("sort") ? Number(row.Get("sort")) : 0f;
+            Draw(go, picture, sort, picture.Has("unlit"));
+            if (picture.Has("upper")) Draw(Child(go.transform, "Upper", Vector2.zero), picture.Get("upper"), sort, true);
 
             var boxes = row.Get("solid").Items.Select(b => b.Items.Select(Number).ToArray()).ToArray();
             var solid = boxes.Length > 0 ? go.AddComponent<PolygonCollider2D>() : null;
@@ -150,6 +152,15 @@ namespace HiddenHarbours.App.Editor
             }
             if (row.Has("spills")) foreach (var spill in row.Get("spills").Items) WindowPool(go.transform, spill);
             foreach (var lamp in row.Get("lamps").Items) Lamp(go.transform, lamp);
+        }
+
+        static void Draw(GameObject go, Json picture, float sort, bool unlit)
+        {
+            var drawn = go.AddComponent<SpriteRenderer>();
+            drawn.sprite = Picture(picture.Get("file").Text);
+            if (unlit) drawn.sharedMaterial = FinnigansLandingWays.Load<Material>(UnlitMaterial);
+            drawn.sortingOrder = SortingBands.DecorFloor;
+            go.AddComponent<YSortSprite>().SortPivotYOffset = sort;
         }
 
         /// <summary>A street window's light on the walk. The window spill is a light out of a wall, so none of it climbs the front.</summary>

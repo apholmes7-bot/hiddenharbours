@@ -39,12 +39,15 @@ namespace HiddenHarbours.World
             return ChatterPlace.Any;
         }
 
+        /// <summary>Somebody with a voice: a passer-by has none, whatever the place they stand at is called.</summary>
+        public static bool MayChat(NpcDef npc) => npc != null && !npc.PasserBy;
+
         internal static bool Context(VillagerRoutine v, out ChatterPlace place, out ChatterActivity activity)
         {
             place = ChatterPlace.Any;
             activity = ChatterActivity.Any;
             if (v == null || !v.isActiveAndEnabled || !v.ChatterVisible || !v.IsLiving || v.Today == null
-                || v.Routine == null || v.Routine.Npc == null || v.Pose.Walking) return false;
+                || v.Routine == null || !MayChat(v.Routine.Npc) || v.Pose.Walking) return false;
             int block = v.Pose.BlockIndex;
             if (block < 0 || block >= v.Today.StationIds.Length) return false;
             place = PlaceAt(v.Today.StationIds[block]);

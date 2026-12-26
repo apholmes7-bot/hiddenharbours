@@ -159,7 +159,7 @@ namespace HiddenHarbours.Tools.RigBaking
             // hull-specific (10 materials, where the punt and lobster hold 11 and the console 13),
             // which is the whole reason the prefixes exist.
             new PaintedHull("capeIslander", "hullmesh.cape_islander_iso", "CapeIslanderIso", "paint.cape_",
-                            matsExpr: "palette({scheme:{0}}).mats",
+                            matsExpr: WalkMats("cape_islander"),
                             schemeListExpr: "schemeIds.map(function(id){var s={G}.SCHEMES[id];" +
                                             "return [id,s.name||'',s.note||''];})",
                             defaultSchemeExpr: "defaultScheme"),
@@ -404,18 +404,19 @@ namespace HiddenHarbours.Tools.RigBaking
         /// </summary>
         static PaintedHull Painted(LobsterVariant v) =>
             new PaintedHull(v.Key, v.MeshId, v.AssetName, v.PaintIdPrefix,
-                            matsExpr: "matsFor({0}).MATS",
+                            matsExpr: v.Redrawn ? WalkMats(v.HullId) : "matsFor({0}).MATS",
                             schemeListExpr: "PAINTS.map(function(p){return [p.id,p.label||'',p.note||''];})",
                             defaultSchemeExpr: "resolve({}).paint",
-                            shimSymbols: new[] { "matsFor" });
+                            shimSymbols: v.Redrawn ? null : new[] { "matsFor" });
 
         /// <summary>Paints use the selected hull's public palette and the extractor's scheme-stable grouping.</summary>
         static PaintedHull Painted(SportFisherHull h) =>
             PublishedWalkPaint(h.Key, h.MeshId, h.AssetName, h.PaintIdPrefix, h.Hull);
 
-        static PaintedHull PublishedWalkPaint(string key, string meshId, string asset, string prefix, string hull) =>
-            new PaintedHull(key, meshId, asset, prefix,
-                matsExpr: "schemeIds.slice(0,1).reduce(function(t){" +
+        /// <summary>A hull-layout boat's paint table: one ramp per group of materials that no scheme tells
+        /// apart, in the order her faces first use them (the mesh is packed the same way).</summary>
+        static string WalkMats(string hull) =>
+                "schemeIds.slice(0,1).reduce(function(t){" +
                           "var H={G}.byId('" + hull + "'),D=H.matsFor().MATS,M=H.matsFor({0}).MATS," +
                           "A=H.schemeIds.map(function(s){return H.matsFor(s).MATS;})," +
                           "F=H.faceList({}).concat(H.doorFaces(0)),u={},g={},r={};" +
@@ -423,7 +424,11 @@ namespace HiddenHarbours.Tools.RigBaking
                           "Object.keys(D).forEach(function(n){if(u[n]){" +
                           "var k=JSON.stringify(A.map(function(m){return [m[n].off||0,m[n].ramp];}));" +
                           "g[n]=k;if(!r[k])r[k]=n;}});" +
-                          "F.forEach(function(f){var n=r[g[f.mat]];if(!t[n])t[n]=M[n];});return t;},{})",
+                          "F.forEach(function(f){var n=r[g[f.mat]];if(!t[n])t[n]=M[n];});return t;},{})";
+
+        static PaintedHull PublishedWalkPaint(string key, string meshId, string asset, string prefix, string hull) =>
+            new PaintedHull(key, meshId, asset, prefix,
+                matsExpr: WalkMats(hull),
                 schemeListExpr: "byId('" + hull + "').PAINTS.map(function(p){return [p.id,p.label,p.note||''];})",
                 defaultSchemeExpr: "byId('" + hull + "').defaultScheme");
 

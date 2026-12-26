@@ -80,7 +80,7 @@ namespace HiddenHarbours.App.Editor
         static float Number(Json v) => v.Float("the city's ways");
         static Vector2 Point(Json v) => new(Number(v.Items[0]), Number(v.Items[1]));
 
-        static T Load<T>(string path) where T : Object
+        internal static T Load<T>(string path) where T : Object
             => AssetDatabase.LoadAssetAtPath<T>(path) ?? throw new FileNotFoundException("Missing " + path);
 
         static GameObject Child(Transform parent, string name, Vector2 local)

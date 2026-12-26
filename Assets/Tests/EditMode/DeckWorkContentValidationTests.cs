@@ -122,6 +122,30 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheAnimalsBySize_HaveEveryPose_AndNeverLookTheWrongSideOfTheGauge()
+        {
+            foreach (var d in LoadAll<DeckWorkDef>())
+                foreach (var rule in d.SpeciesRules)
+                {
+                    string at = $"{AssetDatabase.GetAssetPath(d)}/{rule.SpeciesId}";
+                    if (rule.Sizes == null || rule.Sizes.Length == 0) continue;
+                    foreach (var row in rule.Sizes)
+                    {
+                        Assert.IsTrue(row.Still != null && row.Rear != null && row.Defend != null, $"{at} from {row.FromSizeMm}: a pose is missing");
+                        Assert.AreEqual(rule.CrawlFrames.Length, row.Crawl.Length, $"{at} from {row.FromSizeMm}: the crawl");
+                        CollectionAssert.DoesNotContain(row.Crawl, null);
+                    }
+                    int limit = DeckWork.ShownMm(rule.MinKeepSizeMm);
+                    Assert.IsTrue(rule.TryGetArt(limit, false, out var keeper), at);
+                    Assert.IsTrue(rule.TryGetArt(limit - 1, false, out var small), at);
+                    if (rule.Sizes.Length > 1)
+                        Assert.AreNotSame(keeper.Still, small.Still, $"{at}: a short one must not look like a keeper");
+                    if (rule.CanBeBerried)
+                        Assert.IsTrue(rule.TryGetArt(limit, true, out var hen) && hen.Berried, $"{at}: a hen with eggs shows them");
+                }
+        }
+
+        [Test]
         public void TheShippedPots_OptIntoDeckWork()
         {
             // The owner's ask: the trap loop's pots work the deck. Both shipped pots must reference a

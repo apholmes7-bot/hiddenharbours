@@ -296,7 +296,7 @@ namespace HiddenHarbours.Boats
                 bunkAnchor.Configure(transform, a.ReachPoint, exteriorCcw, elevation);
 
                 var bunk = bunkGo.AddComponent<BoatBunk>();
-                bunk.Configure(Interior, controller, $"fixture.boat.{def.Id}.{anchorId}", a.ReachPoint);
+                bunk.Configure(Interior, controller, $"fixture.boat.{def.Id}.{anchorId}", a.ReachPoint, a.ReachMetres);
                 _bunks.Add(bunk);
             }
         }
