@@ -324,7 +324,7 @@ namespace HiddenHarbours.Art
             EnsureMaterials();
             EnsurePool();
             _mpb ??= new MaterialPropertyBlock();
-            if (reselect) Select();
+            if (reselect) Select(camera);
             Pose(camera);
         }
 
@@ -338,7 +338,7 @@ namespace HiddenHarbours.Art
 
         // ---- the pairing (throttled) -------------------------------------------------------------
 
-        private void Select()
+        private void Select(Camera camera)
         {
             LampShadowProfile p = _profile;
             _active = 0;
@@ -390,11 +390,17 @@ namespace HiddenHarbours.Art
                 _liveReachSq = new float[n];
                 _liveCarrier = new Transform[n];
             }
+            // As the pools (LampPoolSystem): a lamp whose light cannot reach the screen takes no shadow, so a town
+            // of three hundred lamps spends its slots on the ones in frame, and only those are paired.
+            bool cull = p.PoolsOnlyInView && camera != null && camera.orthographic;
+            Vector2 eye = cull ? (Vector2)camera.transform.position : Vector2.zero;
+            Vector2 half = cull ? new Vector2(camera.orthographicSize * camera.aspect, camera.orthographicSize) : Vector2.zero;
             int live = 0;
             for (int li = 0; li < lightCount; li++)
             {
                 SceneLight light = Lights[li];
                 if (!LightIsLive(light, luma, cycleActive, out float gate)) continue;
+                if (cull && !LightMath.PoolInView(light.WorldOrigin, ShadowReachOf(light), eye, half)) continue;
                 // ⭐ THE CARRIER: a lamp never throws the silhouette of a caster it is MOUNTED ON.
                 //
                 // Until the land lamp posts (LampPosts) there was no such caster — every lamp in the game

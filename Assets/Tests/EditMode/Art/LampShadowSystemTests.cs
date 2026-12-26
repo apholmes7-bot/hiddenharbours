@@ -126,6 +126,27 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // ---- the pairing ----------------------------------------------------------------------------
 
         [Test]
+        public void AStrongerLampOffTheScreen_TakesNoShadowFromTheOneInView()
+        {
+            _cam.orthographicSize = 5.6f; _cam.aspect = 16f / 9f;
+            _system.Profile.MaxShadows = 1;
+            Lamp(Vector2.zero, range: 6f);
+            FakeCaster seen = Caster(new Vector2(3f, 0f));
+            Lamp(new Vector2(60f, 0f), range: 6f).Intensity = 3f;
+            FakeCaster away = Caster(new Vector2(60.5f, 0f));
+
+            _system.Profile.PoolsOnlyInView = false;
+            _system.PublishFrame(_cam);
+            Assert.AreSame(away, _system.SlotCaster(0), "with the rule off the stronger pair wins, wherever it is");
+            _system.Profile.PoolsOnlyInView = true;
+            _system.PublishFrame(_cam);
+            Assert.AreSame(seen, _system.SlotCaster(0), "with it on the slot goes to what the player sees");
+            _cam.transform.position = new Vector3(60f, 0f, -10f);
+            _system.PublishFrame(_cam);
+            Assert.AreSame(away, _system.SlotCaster(0), "and it follows the camera");
+        }
+
+        [Test]
         public void ACasterInsideALampsRange_GetsAShadow_AndOneOutsideDoesNot()
         {
             Lamp(Vector2.zero, range: 9f);
