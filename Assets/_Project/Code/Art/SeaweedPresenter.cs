@@ -330,6 +330,7 @@ namespace HiddenHarbours.Art
                 Active = true,
                 BedRect = new Rect(def.BedCenter - def.BedSize * 0.5f, def.BedSize),
                 Pos = new Vector2[n],
+                Bed = new float[n],
                 State = new byte[n],
                 Tier = new int[n],
                 RespawnAt = new double[n],
@@ -405,13 +406,15 @@ namespace HiddenHarbours.Art
             {
                 Vector2 p = SeaweedMath.SpawnPoint(bed.Seed, i, bed.SpawnCounter++, bed.BedRect);
 
-                float depth = waterLevel - (terrain != null ? terrain.ElevationAt(p) : float.NegativeInfinity);
+                float seabed = terrain != null ? terrain.ElevationAt(p) : float.NegativeInfinity;
+                float depth = waterLevel - seabed;
                 if (terrain != null && depth < def.MinSpawnDepthMeters) continue;
                 if (NearestTarget(p, def.BuoySnagRadiusMeters) >= 0) continue;   // snagging is for drifters
 
                 int key = (int)bed.Seed + i * 8191 + bed.SpawnCounter;
                 var palette = def.Palette != null && def.Palette.Length > 0 ? def.Palette : null;
                 bed.Pos[i] = p;
+                bed.Bed[i] = seabed;
                 bed.State[i] = SeaweedMath.StateDrifting;
                 bed.Tier[i] = 0;
                 bed.BornAt[i] = now;
@@ -482,8 +485,9 @@ namespace HiddenHarbours.Art
                             Recycle(bed, i, now);
                             break;
                         }
+                        if (_tickTerrain != null) bed.Bed[i] = _tickTerrain.ElevationAt(bed.Pos[i]);
                         if (_tickTerrain != null &&
-                            SeaweedMath.NextStranded(false, _tickWaterLevel - _tickTerrain.ElevationAt(bed.Pos[i]),
+                            SeaweedMath.NextStranded(false, _tickWaterLevel - bed.Bed[i],
                                                      def.StrandDepthMeters, def.RefloatDepthMeters))
                         {
                             bed.State[i] = SeaweedMath.StateStranded;   // beached until a higher tide
@@ -552,6 +556,7 @@ namespace HiddenHarbours.Art
             }
 
             bed.State[i] = SeaweedMath.StateSnagged;
+            if (_tickTerrain != null) bed.Bed[i] = _tickTerrain.ElevationAt(contact);   // it rides where the buoy rides
             bed.SnagId[i] = _targetIds[hit];
             bed.SnagUntil[i] = now + def.SnagReleaseSeconds;
         }
@@ -674,7 +679,9 @@ namespace HiddenHarbours.Art
                     rotation = bed.BaseRotDeg[i] + wobble;
                 }
 
-                t.position = new Vector3(bed.Pos[i].x, bed.Pos[i].y + bob, -def.CameraZOffset);
+                // The tide draws weed where it draws a buoy: up-screen on the flood, on the ground where it lies dry.
+                float rise = TidalRide.SurfaceRiseNow(bed.Bed[i]);
+                t.position = new Vector3(bed.Pos[i].x, bed.Pos[i].y + rise + bob, -def.CameraZOffset);
                 t.localRotation = Quaternion.Euler(0f, 0f, rotation);
 
                 float fade = def.FadeInSeconds > 0f
@@ -843,6 +850,7 @@ namespace HiddenHarbours.Art
             public int SpawnCounter;          // session-local attempt salt (decor — recreated per session)
 
             public Vector2[] Pos;
+            public float[] Bed;               // seabed elevation under each piece, read when it moves
             public byte[] State;              // SeaweedMath.State*
             public int[] Tier;
             public double[] RespawnAt;

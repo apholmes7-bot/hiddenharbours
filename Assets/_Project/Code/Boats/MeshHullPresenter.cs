@@ -54,6 +54,9 @@ namespace HiddenHarbours.Boats
             _driver != null ? DirectionalBoatSprite.HeadingDegreesFromBow(_driver.transform.up) : 0f;
 
         /// <inheritdoc/>
+        public float ThrownYawDegrees => _driver != null ? _driver.DrawnYawDegrees : 0f;
+
+        /// <inheritdoc/>
         public int FacingCellIndex => 0;
 
         /// <inheritdoc/>

@@ -321,8 +321,13 @@ namespace HiddenHarbours.Boats
         /// LateUpdate, same as <see cref="DirectionalBoatSprite.CurrentFacingIndex"/>.</summary>
         public float CurrentDirUnits =>
             HullMeshMath.HeadingToDirUnits(
-                DirectionalBoatSprite.HeadingDegreesFromBow(transform.up),
+                DirectionalBoatSprite.HeadingDegreesFromBow(transform.up) + DrawnYawDegrees,
                 _zeroHeadingDegrees, _azimuthCounterClockwise);
+
+        /// <summary>Degrees her picture's head is thrown off her true heading, clockwise: a boat jerking at her line
+        /// (<see cref="MooredTug"/>). What is drawn aboard her turns by it too, through
+        /// <see cref="DrawnHull"/>; her body does not. 0 but for a hard wind at a mooring.</summary>
+        public float DrawnYawDegrees { get; set; }
 
         /// <summary>
         /// Wire the driver — the skinner's path. <paramref name="renderer"/> is the Art-side

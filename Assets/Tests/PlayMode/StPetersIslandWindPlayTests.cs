@@ -24,7 +24,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para>Nothing here renders, so it runs without a graphics device. The scene boots to the title and the
     /// fixture never leaves it, so no save is written.</para>
     /// </summary>
-    public class StPetersIslandWindPlayTests
+    public partial class StPetersIslandWindPlayTests
     {
         private const string SceneName = "StPeters";
         private const string Island = "region.st_peters";

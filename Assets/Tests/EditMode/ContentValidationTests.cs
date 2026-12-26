@@ -174,10 +174,11 @@ namespace HiddenHarbours.Tests.EditMode
             var lights = LoadAll<LightPostDef>(); var lots = LoadAll<LotDef>();
             var commons = LoadAll<CommonsDef>(); var routes = LoadAll<RouteDef>();
             // Hall Square's 25 fittings include six posts. Eleven more line the wharf road
-            // and seven bridge the gaps between the village walks, for 24 posts in all.
-            Assert.That(lights.Count, Is.EqualTo(43), "V1 guard 24: lights");
+            // and seven bridge the gaps between the village walks. Six more light the way home to
+            // the camper, the bait store, the bluff path and the keepers, for 30 posts in all.
+            Assert.That(lights.Count, Is.EqualTo(49), "V1 guard 24: lights");
             Assert.That(lights.FindAll(light => light.KitPiece == "lanternPost").Count,
-                Is.EqualTo(24), "V1 guard 24: lantern posts");
+                Is.EqualTo(30), "V1 guard 24: lantern posts");
             var seen = new Dictionary<string, string>();
             foreach (var light in lights)
             {

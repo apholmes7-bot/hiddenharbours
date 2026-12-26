@@ -27,7 +27,7 @@ MonoBehaviour:
   Length: 38
   HalfBeam: 4.8
   Draught: 4.2
-  Roads: {x: -46, y: -146}
+  Roads: {x: -32, y: -92}
   Deck:
     serializedVersion: 2
     x: 0
@@ -36,9 +36,11 @@ MonoBehaviour:
     height: 0
   Working:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 0
-    height: 0
+    x: -69.539
+    y: -116.086
+    width: 38
+    height: 9.6
   LipElevation: 3.4
   WallBearing: 27.9
+  WorkingBearing: 18.8
+  LaidAt: {fileID: 11400000, guid: 6fba3945220042a4b7a577573fee20c4, type: 2}
