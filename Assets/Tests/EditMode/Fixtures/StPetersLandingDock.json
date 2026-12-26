@@ -50,6 +50,6 @@
     "station.st_peters.slip_lantern"
   ],
   "outsidePocketTexelsSha256": "677948531292f46fc9505a26d01df9f148c20dbfbae011e2cfa4da9b6b46d553",
-  "expectedWharfDocuments": 168,
+  "expectedWharfDocuments": 182,
   "expectedOutsideTexels": 1580478
 }

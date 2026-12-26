@@ -53,6 +53,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>Two art pixels at 32 px/m: what a flat sea may leave between two hulls' pictures.</summary>
         private const float SameHeightMetres = 2f / 32f;
+        private const float ArrivalDriftMetres = 0.3f;
 
         /// <summary>The deck view's half height at 1080 lines, five screen pixels to an art pixel (the framing
         /// the follow settles on when he stands on her deck).</summary>

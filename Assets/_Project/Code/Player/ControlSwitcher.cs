@@ -365,7 +365,23 @@ namespace HiddenHarbours.Player
             => !_carriedAboard
                && Player != null && Boat != null
                && Boat.gameObject.activeInHierarchy   // a boat kept out of the world cannot be boarded
-               && Vector2.Distance(Player.position, NearestPointOnHull(BerthPlanSide)) <= BoardReachMetres;
+               && (ReachToHull() <= BoardReachMetres || AtTheTopOfHerLadder());
+
+        // The way up from her at a wall is also the way down, however far the wall as drawn keeps her off.
+        private bool AtTheTopOfHerLadder()
+            => Mode == ControlMode.OnFoot && LadderAlongside(out Vector3 top)
+               && Vector2.Distance(Player.position, InsideTheDrawnEdge(top)) <= StepAshoreReachMetres;
+
+        /// <summary>From him to her side. On a wharf drawn above its plan he stands as far from her as that plan
+        /// says, not as far as the drawn wall is high.</summary>
+        private float ReachToHull()
+        {
+            Vector2 at = Player.position, plan = PlanFoot(at);
+            float reach = Vector2.Distance(at, NearestPointOnHull(at, BerthPlanSide));
+            return plan == at ? reach : Mathf.Min(reach, Vector2.Distance(plan, NearestPointOnHull(plan, BerthPlanSide)));
+        }
+
+        private static Vector2 PlanFoot(Vector2 ashore) => ashore + Vector2.down * StandableSurfaces.DrawnLiftNow(ashore);
 
         /// <summary>
         /// ⭐ <b>The nearest point of the boat's OUTLINE to where the player stands</b> — her rail, not
@@ -388,12 +404,12 @@ namespace HiddenHarbours.Player
         /// <para>Falls back to the boat's origin when there is no deck walk to ask (a bare rig, an
         /// unbound hull), which is exactly the behaviour that predates this.</para>
         /// </summary>
-        private Vector3 NearestPointOnHull(Vector2 planSide)
+        private Vector3 NearestPointOnHull(Vector2 from, Vector2 planSide)
         {
             if (Boat == null) return Vector3.zero;
             var deck = DeckWalk;
             if (deck != null && Player != null
-                && deck.TryDeckPointWorldOn(Boat, (Vector2)(Player.position - Boat.position) - planSide,
+                && deck.TryDeckPointWorldOn(Boat, from - (Vector2)Boat.position - planSide,
                                             includeWashboards: true, out Vector3 rail))
                 return rail + (Vector3)planSide;
             return Boat.position + (Vector3)planSide;
@@ -843,7 +859,7 @@ namespace HiddenHarbours.Player
         /// somewhere neither of them meant.</para></summary>
         public bool CanStepAshore() =>
             !_carriedAboard && !BelowDecksOnTheActiveHull()
-            && (InDockZone() || PlanksWithinReach(out _) || OnLand());
+            && (InDockZone() || LadderAlongside(out _) || PlanksWithinReach(out _) || OnLand());
 
         /// <summary>
         /// ⭐ <b>Stepping ashore is a FACING, not a fallback</b> (owner playtest 2026-09-07):
@@ -991,12 +1007,15 @@ namespace HiddenHarbours.Player
                         Vector2 station = alongKeel
                             ? new Vector2(centre.x + sign * edge, centre.y + t)
                             : new Vector2(centre.x + t, centre.y + sign * edge);
+                        if (!walk.TryDeckFramePointWorld(Boat, station, out Vector3 from)
+                            || !walk.TryDeckFramePointWorld(Boat, station + outward, out Vector3 off)) continue;
+                        // Her picture shortens a metre up the screen; the wharf's plan and this reach do not.
+                        off -= from;
+                        off.y = Mathf.Sign(off.y) * Mathf.Sqrt(Mathf.Max(0f, 1f - off.x * off.x));
 
                         for (int s = 1; s <= PlankProbeSteps; s++)
                         {
-                            Vector2 deckPoint = station + outward * (reach * s / PlankProbeSteps);
-                            if (!walk.TryDeckFramePointWorld(Boat, deckPoint, out Vector3 at)) continue;
-                            at += planSide;
+                            Vector3 at = from + off * (reach * s / PlankProbeSteps) + planSide;
                             if (!StandableSurfaces.TryGetDeckElevationNow(at, out float deckY)) continue;
                             if (deckY < water) continue;        // awash — not somewhere to stand
                             _plankFound = true;
@@ -1277,13 +1296,13 @@ namespace HiddenHarbours.Player
             => Mode == ControlMode.OnFoot
                && Mooring != null && Mooring.IsMoored
                && Player != null && Boat != null
-               && Vector2.Distance(Player.position, LineReachPoint()) <= _moorReach;
+               && ReachToLine() <= _moorReach;
 
         // Letting go counts to her nearest side: from the usual landing a wide hull's middle is out of reach.
         // Taking the line up again counts to her middle, which is what the painter's length holds him to.
-        private Vector2 LineReachPoint() => Mooring.IsHeld
-            ? (Vector2)NearestPointOnHull(BerthPlanSide)
-            : (Vector2)Boat.position + BerthPlanSide;
+        private float ReachToLine() => Mooring.IsHeld
+            ? ReachToHull()
+            : Vector2.Distance(PlanFoot(Player.position), (Vector2)Boat.position + BerthPlanSide);
 
         /// <summary>
         /// Toggle HOLD ⇄ ROOT the rope (the root key). Held → root the line at the player's feet (the boat
@@ -1485,15 +1504,110 @@ namespace HiddenHarbours.Player
         /// </summary>
         private bool TryShoreLanding(out Vector3 world)
         {
-            if (InDockZone() && _disembarkPoint != null) { world = _disembarkPoint.position; return true; }
+            if (InDockZone() && _disembarkPoint != null) { world = InsideTheDrawnEdge(_disembarkPoint.position); return true; }
             // ⭐ The planks she is lying against, when there is no authored landing for this berth
-            // (2026-09-03). Second on purpose: where a region HAS authored a disembark point, that tidy
+            // (2026-09-03). Last on purpose: where a region HAS authored a disembark point, that tidy
             // spot stays the answer — a probed point is a fallback for berths nobody hand-placed one at,
             // not a replacement for one somebody did.
-            if (PlanksWithinReach(out Vector3 planks)) { world = planks; return true; }
+            if (LadderAlongside(out Vector3 top)) { world = InsideTheDrawnEdge(top); return true; }
+            if (PlanksWithinReach(out Vector3 planks)) { world = InsideTheDrawnEdge(planks); return true; }
             world = Vector3.zero;
             return false;
         }
+
+        // The last answer stands while the step-off it was found for has hardly moved: a boat stirring at her
+        // berth neither searches every frame nor shifts his landing under him in the middle of a step.
+        private const float LandingKeptMetres = 0.3f;
+        private const float LandingStepMetres = 0.1f;
+
+        /// <summary>
+        /// The top of the wharf ladder she lies at: the way up from her at a wall, wherever along it she lies, and
+        /// before a gangway or a float that passes her side. A wall drawn above its plan keeps her off it by as
+        /// much as it is drawn high, so the reach there is that much longer.
+        /// </summary>
+        private bool LadderAlongside(out Vector3 top)
+        {
+            top = Vector3.zero;
+            if (Boat == null || BoardingLadders.Count == 0) return false;
+            Vector2 planSide = BerthPlanSide, near = (Vector2)Boat.position + planSide;
+            if (!BoardingLadders.TryFindNearestNow(near, float.MaxValue, out IBoardingLadder ladder)) return false;
+            float face = ladder.FaceHeadingDegrees * Mathf.Deg2Rad;
+            Vector2 on = ladder.WorldPosition - new Vector2(Mathf.Sin(face), Mathf.Cos(face)) * LandingKeptMetres;
+            float reach = StepAshoreReachMetres;
+            if (StandableSurfaces.TryGetDeckElevationNow(on, out _)) reach += StandableSurfaces.DrawnLiftNow(on);
+            if (Vector2.Distance(ladder.WorldPosition, NearestPointOnHull(ladder.WorldPosition, planSide)) > reach) return false;
+            if (GameServices.Environment != null && ladder.TopElevationMeters < GameServices.Environment.WaterLevelAt(
+                    GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0)) return false;
+            top = on;
+            return true;
+        }
+        private const int LandingBearings = 16, EdgeBearings = 8;
+        private Vector2 _landingAsked = new Vector2(float.NaN, float.NaN), _landingFound;
+
+        /// <summary>
+        /// The nearest spot to a step-off where he is SEEN on the wharf's top: deck drawn under his boots and for
+        /// <see cref="GameConfig.StepAshoreInsideEdgeMetres"/> round them, and nothing solid standing there. A
+        /// step-off that is already such a spot, one that is on no deck, and one with no such spot in reach all
+        /// stand as they are.
+        /// </summary>
+        private Vector3 InsideTheDrawnEdge(Vector3 stepOff)
+        {
+            Vector2 asked = stepOff;
+            if (!StandableSurfaces.TryGetDeckElevationNow(asked, out float deck)) return stepOff;
+            if ((asked - _landingAsked).sqrMagnitude <= LandingKeptMetres * LandingKeptMetres
+                && StandsClearOnTop(_landingFound, deck))
+                return new Vector3(_landingFound.x, _landingFound.y, stepOff.z);
+
+            Vector2 found = asked;
+            bool any = StandsClearOnTop(asked, deck);
+            float farthest = StandableSurfaces.DrawnLiftNow(asked) + StepAshoreReachMetres;
+            for (float away = LandingStepMetres; !any && away <= farthest; away += LandingStepMetres)
+                for (int i = 0; !any && i < LandingBearings; i++)
+                {
+                    float bearing = i * 2f * Mathf.PI / LandingBearings;
+                    found = asked + new Vector2(Mathf.Sin(bearing), Mathf.Cos(bearing)) * away;
+                    any = StandsClearOnTop(found, deck);
+                }
+            if (!any) return stepOff;
+            _landingAsked = asked;
+            _landingFound = found;
+            return new Vector3(found.x, found.y, stepOff.z);
+        }
+
+        private bool StandsClearOnTop(Vector2 at, float deck)
+        {
+            if (!OnThisFloor(at, deck)) return false;
+            float inside = GameServices.Config != null ? GameServices.Config.StepAshoreInsideEdgeMetres : 0.5f;
+            for (int i = 0; i < EdgeBearings; i++)
+            {
+                float bearing = i * 2f * Mathf.PI / EdgeBearings;
+                Vector2 beside = at + new Vector2(Mathf.Sin(bearing), Mathf.Cos(bearing)) * inside;
+                if (!OnThisFloor(beside, deck) && !GroundMeetsTheDeck(beside, deck)) return false;
+            }
+            if (_playerWalk == null || !_playerWalk.TryGetComponent(out CircleCollider2D feet)) return true;
+            // Neither the circle that stops him walking nor his drawn boots, which stand above it.
+            Vector2 stand = FeetAt(feet, at, out float radius);
+            return ClearOfSolids(stand, radius) && ClearOfSolids(at, radius);
+        }
+
+        private bool ClearOfSolids(Vector2 at, float radius)
+        {
+            Physics2D.OverlapCircle(at, radius, new ContactFilter2D { useTriggers = false }, _stepOffSolids);
+            foreach (var solid in _stepOffSolids)
+                if (solid != null && !solid.transform.IsChildOf(_playerWalk.transform)
+                    && (Boat == null || !solid.transform.IsChildOf(Boat))) return false;
+            return true;
+        }
+
+        private static bool OnThisFloor(Vector2 at, float deck)
+            => StandableSurfaces.IsDrawnUnderfootNow(at) && StandableSurfaces.TryGetDeckElevationNow(at, out float here)
+               && Mathf.Abs(here - deck) <= GroundMeetsDeckMetres;
+
+        // The landward side of a wharf is no edge: the ground runs level into it.
+        private const float GroundMeetsDeckMetres = 0.3f;
+        private static bool GroundMeetsTheDeck(Vector2 at, float deck)
+            => !StandableSurfaces.TryGetDeckElevationNow(at, out _) && GameServices.TidalTerrain != null
+               && GameServices.TidalTerrain.ElevationAt(at) >= deck - GroundMeetsDeckMetres;
 
         // ---- driving a road vehicle (ADR 0035 — the third station, on land) ------------------
         //
@@ -1712,10 +1826,7 @@ namespace HiddenHarbours.Player
         {
             if (_playerWalk == null || !_playerWalk.TryGetComponent(out CircleCollider2D feet)) return true;
 
-            Vector3 scale = feet.transform.lossyScale;
-            float radius = feet.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y))
-                           - Physics2D.defaultContactOffset;     // touching a wall is standing beside it
-            Vector2 stand = door + Vector2.Scale(feet.offset, scale);     // her feet, not the middle of her
+            Vector2 stand = FeetAt(feet, door, out float radius);
             var solids = new ContactFilter2D { useTriggers = false };
 
             Physics2D.OverlapCircle(stand, radius, solids, _stepOffSolids);
@@ -1725,6 +1836,15 @@ namespace HiddenHarbours.Player
             // A solid that line STARTS in was put down on her, and is not between her and the ground.
             Physics2D.Linecast(seat.Root.position, stand, solids, _stepOffHits);
             return !_stepOffHits.Exists(h => h.distance > 0f && InTheWay(h.collider, seat));
+        }
+
+        // Where her feet would be, not the middle of her.
+        private static Vector2 FeetAt(CircleCollider2D feet, Vector2 at, out float radius)
+        {
+            Vector3 scale = feet.transform.lossyScale;
+            radius = feet.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y))
+                     - Physics2D.defaultContactOffset;     // touching a wall is standing beside it
+            return at + Vector2.Scale(feet.offset, scale);
         }
 
         private readonly List<Collider2D> _stepOffSolids = new List<Collider2D>();
@@ -2346,7 +2466,7 @@ namespace HiddenHarbours.Player
             // Where the fisher is trying to get across, in plan. _moveShoreWorld is the WHARF end of the
             // arc whichever way the move runs (see its own field doc), and the wharf is the side a ladder
             // is bolted to — so one read serves boarding and stepping ashore alike.
-            if (!BoardingLadders.TryFindNearestNow((Vector2)_moveShoreWorld, cfg.LadderReachMetres,
+            if (!BoardingLadders.TryFindNearestNow(PlanFoot(_moveShoreWorld), cfg.LadderReachMetres,
                                                    out IBoardingLadder ladder))
             {
                 if (StandableSurfaces.TryGetDeckElevationNow(_moveShoreWorld, out float top)
@@ -2421,7 +2541,7 @@ namespace HiddenHarbours.Player
             else if (!TryShoreLanding(out shore)) return false;
             var cfg = GameServices.LadderBoarding;
             return !OnlyAuthoredLanding()
-                && !BoardingLadders.TryFindNearestNow(shore, cfg.LadderReachMetres, out _)
+                && !BoardingLadders.TryFindNearestNow(PlanFoot(shore), cfg.LadderReachMetres, out _)
                 && StandableSurfaces.TryGetDeckElevationNow(shore, out float top)
                 && LadderBoardingMath.NeedsLadder(top - BoatDeckElevationNow(), cfg.BoardClampMetres);
         }
@@ -3594,7 +3714,7 @@ namespace HiddenHarbours.Player
                         id = ControlStrings.IdStepAshore;
                         // Planks read as planks whichever route found them — the authored dock zone or
                         // the probe that spots a wharf deck alongside a berth nobody marked (2026-09-03).
-                        label = InDockZone() || PlanksWithinReach(out _)
+                        label = InDockZone() || LadderAlongside(out _) || PlanksWithinReach(out _)
                             ? ControlStrings.Dock : ControlStrings.StepAshore;
                         if (NoLadderAtTheLanding()) label = NoticeNoLadder;
                     }
