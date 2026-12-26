@@ -33,9 +33,9 @@ for (const [c, x, y, tx, ty] of [['c_sacks', -38.4, 55, -35.3, 47.9], ['c_hand_t
 const LOW = 1.3;
 /* the plan's own lamps leave the walks across the road, the side streets and the apron black: more of the same posts and masts, [y, [x …]] in local metres.
    A pool is six metres across the ground, and a player's view is to hold fewer than twenty of them. */
-const MORE = { s_lamp_basket: [[40.75, [-144.3, -126.6, -114.3, -106.2, -95.4, -85.7, -75.7, -65.7, -55.5, -46.5]]],
+const MORE = { s_lamp_basket: [[40.75, [-144.3, -134.3, -126.6, -114.3, -106.2, -95.4, -85.7, -75.7, -65.7, -55.5, -46.5]]],
   s_lamp_post: [[34.1, [-99.8, -66]]],
-  s_lamp_acorn: [[54, [-123.7]], [67, [-142.9, -133.6, -104.6, -72.4, -56, -29.4]], [60.85, [-151.6, -137, -127.2, -104, -93, -73.4, -59, -47, -34.5]], [55.5, [-153.4]], [75.5, [-122.6]], [54.8, [-82.6]], [75.6, [-89.4]], [74.4, [-81.8]], [73.6, [-67.8]]],
+  s_lamp_acorn: [[54, [-123.7]], [67, [-142.9, -133.6, -104.6, -72.4, -56, -29.4]], [60.85, [-151.6, -127.2, -104, -93, -73.4, -59, -47, -34.5]], [55.5, [-153.4]], [75.5, [-122.6]], [54.8, [-82.6]], [75.6, [-89.4]], [74.4, [-81.8]], [73.6, [-67.8]]],
   floodmast: [[38.8, [-34]], [46.6, [-9.8]]] };
 for (const [c, rows] of Object.entries(MORE)) for (const [y, xs] of rows) for (const x of xs) { const [ox, oy] = at(0, 0); stood.push({ c, x: x - ox, y: oy - y, group: 'FinnigansLamps' }); }
 /* the game's own trees, which have their seasons: the nearest of them in shape to the one the plan draws, at the size a street tree is kept */
