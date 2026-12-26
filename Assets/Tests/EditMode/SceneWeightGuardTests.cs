@@ -162,7 +162,9 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_699_804;   // 2026-12-20: the households batch (nine villagers, 23 places,
+            const long MeasuredStPetersSceneBytes = 5_811_530;   // 2026-12-26: the night lamps along the paths, the
+            // wharf and the doors (+53,280 over main's 5,758,250), measured on the applied scene file
+            // 5,699,804 on 2026-12-20: the households batch (nine villagers, 23 places,
             // four junctions, four outfit colourings) together with the wharf extension, the moved berths, the re-dressed
             // entrance marks and the dory at the new head
             // 5,654,796 on 2026-12-19: the households alone (+58,478 over main's 5,596,318)
