@@ -1,8 +1,11 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using UnityEditor;
 using UnityEditor.Build;
@@ -214,6 +217,50 @@ namespace HiddenHarbours.Tools.Editor
                 if (!File.Exists(Path.Combine(root, "RoadFloor.json")) ||
                     Directory.GetFiles(root, "*.png").Length == 0)
                     throw new BuildFailedException("Run tools/build/build-windows.ps1 to bake the road floor first: " + root);
+                else
+                {
+                    string[] wrong = WrongRoadPictures(root);
+                    if (wrong.Length > 0)
+                        throw new BuildFailedException(wrong.Length + " road pictures are missing or from an older bake (" +
+                            string.Join(", ", wrong.Take(5)) + "): bake the road floor again, " + root);
+                }
+        }
+
+        /// <summary>The pictures the bake's record names that are not there, or do not hold the pixels it was written with.</summary>
+        public static string[] WrongRoadPictures(string root)
+        {
+            var record = RoadFloorManifest.Parse(File.ReadAllText(Path.Combine(root, "RoadFloor.json")));
+            return record.chunks.SelectMany(c => new[]
+                {
+                    (file: c.name + "_normal.png", want: c.sha256.normal), (file: c.name + "_light.png", want: c.sha256.light),
+                    (file: c.name + "_detail.png", want: c.sha256.detail)
+                })
+                .AsParallel().AsOrdered().Where(p => PixelHash(Path.Combine(root, p.file)) != p.want).Select(p => p.file).ToArray();
+        }
+
+        /// <summary>The sha256 of a baked picture's pixels, rows top down, as the baker hashes them: it writes one IDAT with no row filter.</summary>
+        static string PixelHash(string path)
+        {
+            if (!File.Exists(path)) return null;
+            try
+            {
+                byte[] file = File.ReadAllBytes(path);
+                int Int(int at) => file[at] << 24 | file[at + 1] << 16 | file[at + 2] << 8 | file[at + 3];
+                int width = Int(16), height = Int(20), at = 8;
+                while (Encoding.ASCII.GetString(file, at + 4, 4) != "IDAT") at += Int(at) + 12;
+                // Two bytes of zlib header, then the deflated rows, each behind its filter byte.
+                using var rows = new BufferedStream(new DeflateStream(new MemoryStream(file, at + 10, Int(at) - 2), CompressionMode.Decompress), 1 << 16);
+                var pixels = new byte[width * height * 4];
+                for (int y = 0; y < height; y++)
+                {
+                    if (rows.ReadByte() != 0) return null;
+                    for (int got = 0, n; got < width * 4; got += n)
+                        if ((n = rows.Read(pixels, y * width * 4 + got, width * 4 - got)) <= 0) return null;
+                }
+                using var sha = SHA256.Create();
+                return BitConverter.ToString(sha.ComputeHash(pixels)).Replace("-", "").ToLowerInvariant();
+            }
+            catch (Exception e) when (e is InvalidDataException || e is IndexOutOfRangeException || e is ArgumentException) { return null; }
         }
 
         static void WriteReport(string output, BuildReport report, string[] scenes)
