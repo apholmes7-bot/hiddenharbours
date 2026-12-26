@@ -8,8 +8,8 @@ Metres throughout; +x starboard, +y bow, +z up, origin amidships at the keel’s
 
 | Yacht | Length x beam | Draws | Height over the sea | Rooms | Beds for | Triangles outside / rooms | About |
 |---|---|---|---|---|---|---|---|
-| Superyacht, 58 m | 58 x 10.2 | 3 | 17.37 | 46 rooms | 15 | 11218 / 15465 | 2.46 MB |
-| Superyacht, 78 m | 78 x 13 | 3.8 | 22.75 | 61 rooms | 19 | 18585 / 30119 | 4.47 MB |
+| Superyacht, 58 m | 58 x 10.2 | 3 | 17.37 | 46 rooms | 15 | 11286 / 15465 | 2.47 MB |
+| Superyacht, 78 m | 78 x 13 | 3.8 | 22.75 | 61 rooms | 19 | 18645 / 30003 | 4.47 MB |
 | Great yacht, 104 m | 104 x 15.2 | 4.4 | 29.3 | 89 rooms | 27 | 24110 / 30738 | 5.07 MB |
 
 | Small craft | Length x beam x height | Draws | Seats | Triangles | Carried by |
