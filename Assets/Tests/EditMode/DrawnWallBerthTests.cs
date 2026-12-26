@@ -18,6 +18,9 @@ namespace HiddenHarbours.Tests.EditMode
         const string Creek = "region.nine_mile_creek", RicePoint = "region.rice_point";
         const string BerthFolder = "Assets/_Project/Data/Resources/PlayerBerths/";
         const string FacePath = "Assets/_Project/Data/Regions/Fenders/FenderRun_RicePointFace.asset";
+        const string EndPath = "Assets/_Project/Data/Regions/Fenders/FenderRun_RicePointEnd.asset";
+        /// <summary>The water asked for between his boat and the trawler when both are home.</summary>
+        const float ClearOfTheTrawlerMetres = 2f;
 
         /// <summary>Two art pixels at 32 px/m.</summary>
         const float DrawnTolerance = 2f / 32f;
@@ -166,9 +169,9 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Dory")]
         [TestCase("LobsterBoat")]
         [TestCase("CapeIslander")]
-        public void AtRicePoint_SheLiesAlongTheSlantedFace_ClearOfThePlanks(string asset)
+        public void AtRicePoint_SheLiesAlongTheWharfsEnd_ClearOfThePlanks(string asset)
         {
-            var run = AssetDatabase.LoadAssetAtPath<WharfFenderRunDef>(FacePath);
+            var run = AssetDatabase.LoadAssetAtPath<WharfFenderRunDef>(EndPath);
             var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/" + asset + ".asset");
             var arrival = AssetDatabase.LoadAssetAtPath<LandScenePlanDef>(RicePointBuilder.PlanPath).BoatStart;
             var go = new GameObject();
@@ -188,9 +191,68 @@ namespace HiddenHarbours.Tests.EditMode
                         nearest = Mathf.Min(nearest, (foot - at.y) / Mathf.Sqrt(1f + run.LipSlope * run.LipSlope));
                     }
                 Assert.That(nearest, Is.EqualTo(0f).Within(DrawnTolerance),
-                    $"{asset} lies {nearest:0.00} m off the drawn foot of the face");
+                    $"{asset} lies {nearest:0.00} m off the drawn foot of the wall");
             }
             finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void AtRicePoint_HisBoatAndTheTrawler_LieClearOfEachOther()
+        {
+            var chart = new BerthChart();
+            var end = Slot("RicePointEnd");
+            var day = Resources.Load<NpcTrawlFleet>(NpcTrawlFleet.ResourcesPath).Trawlers[0];
+            var hers = HullFootprint.FromHeading(day.Day.BerthPosition, day.Day.BerthHeadingDegrees, day.Hull.LengthMeters,
+                HullPresence.HalfBeamOf(day.Hull));
+            var field = RicePointBuilder.LoadPlan().Ground.Field;
+            var go = new GameObject();
+            int laid = 0, atTheRoads = 0;
+            float closest = float.PositiveInfinity;
+            var faults = new List<string>();
+            try
+            {
+                foreach (var hull in Hulls())
+                {
+                    // The pool is seven metres deep: a coaster or a tanker has no business in this harbour at all.
+                    if (hull.LengthMeters > day.Hull.LengthMeters) continue;
+                    // However she comes to be along the trawler's face, a load or an arrival takes her off it.
+                    go.transform.SetPositionAndRotation(day.Day.BerthPosition, Quaternion.Euler(0f, 0f, -day.Day.BerthHeadingDegrees));
+                    bool fits = chart.FitAtMark(go.transform, hull, false, RicePoint);
+                    Assert.AreEqual(end.Fits(hull), fits, hull.Id);
+                    if (fits) laid++; else atTheRoads++;
+                    var his = HullFootprint.FromBowDirection(go.transform.position, go.transform.up, hull.LengthMeters,
+                        HullPresence.HalfBeamOf(hull));
+                    float gap = his.SignedGapTo(hers);
+                    TestContext.WriteLine($"{hull.Id} at {his.Center}, {gap:0.00} m");
+                    closest = Mathf.Min(closest, gap);
+                    if (gap < ClearOfTheTrawlerMetres) faults.Add($"{hull.Id} lies {gap:0.00} m from the trawler");
+                    if (chart.IntersectsDeck(RicePoint, go.transform, hull)) faults.Add($"{hull.Id} is laid where the chart refuses her");
+                    if (!fits && -2.2f - field.ElevationAt(his.Center) < hull.DraughtMeters) faults.Add($"{hull.Id} is aground at the roads");
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+            TestContext.WriteLine($"{laid} hulls at the wharf's end, {atTheRoads} at the roads, nearest {closest:0.00} m from the trawler");
+            Assert.GreaterOrEqual(laid, 20);
+            Assert.Greater(atTheRoads, 0);
+            Assert.IsEmpty(faults, string.Join("\n", faults));
+        }
+
+        [Test]
+        public void AtRicePoint_TheRoadsLieOffTheTrawlersTrack()
+        {
+            var end = Slot("RicePointEnd");
+            var trawler = Resources.Load<NpcTrawlFleet>(NpcTrawlFleet.ResourcesPath).Trawlers[0];
+            float beam = HullPresence.HalfBeamOf(trawler.Hull);
+            Vector2 mark = RicePointLayer.RoadsMarkAt(end);
+            foreach (var track in new[] { trawler.Day.HarbourHome, trawler.Day.HarbourOut })
+                for (int i = 1; i < track.Length; i++)
+                    foreach (Vector2 at in new[] { end.Roads, mark })
+                    {
+                        Vector2 along = track[i] - track[i - 1];
+                        float t = Mathf.Clamp01(Vector2.Dot(at - track[i - 1], along) / along.sqrMagnitude);
+                        Assert.That(Vector2.Distance(at, track[i - 1] + along * t), Is.GreaterThan(beam + ClearOfTheTrawlerMetres),
+                            $"{at} on the leg {track[i - 1]} to {track[i]}");
+                    }
         }
 
         [Test]
@@ -260,6 +322,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(rice.LipElevation, Is.EqualTo(run.DeckElevationMetres));
             Assert.That(rice.Face.y, Is.EqualTo(run.LipYAt(rice.Face.x)).Within(0.02f), "the berth's mark is on the lip");
             Assert.That(Mathf.Tan((90f - rice.WallBearing) * Mathf.Deg2Rad), Is.EqualTo(run.LipSlope).Within(0.01f));
+            var end = Slot("RicePointEnd");
+            run = AssetDatabase.LoadAssetAtPath<WharfFenderRunDef>(EndPath);
+            Assert.AreSame(end, rice.LaidAt, "the trawler has the face; he is laid at the end");
+            Assert.That(end.LipElevation, Is.EqualTo(run.DeckElevationMetres));
+            Assert.That(end.Face.y, Is.EqualTo(run.LipYAt(end.Face.x)).Within(0.02f), "the berth's mark is on the lip");
+            Assert.That(Mathf.Tan((90f - end.WallBearing) * Mathf.Deg2Rad), Is.EqualTo(run.LipSlope).Within(0.01f));
             foreach (string timber in new[] { "StPetersHead", "StPetersLadder" })
                 Assert.IsFalse(Slot(timber).HasDrawnWall, timber + " is a timber pier, drawn at its plan");
         }

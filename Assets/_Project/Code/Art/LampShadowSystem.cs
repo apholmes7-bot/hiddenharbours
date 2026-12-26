@@ -139,6 +139,11 @@ namespace HiddenHarbours.Art
             public bool HullMaterial;
             /// <summary>The score of this caster's strongest lamp past its K (0 = none turned away).</summary>
             public float CasterCut;
+            public float Score;
+            /// <summary>Chosen at the last pairing; a slot that is not fades out and is given back.</summary>
+            public bool Wanted;
+            /// <summary>Its share of its own strength, 0..1, moving toward its place in the budget.</summary>
+            public float Weight;
         }
 
         private struct Pair
@@ -272,7 +277,7 @@ namespace HiddenHarbours.Art
         /// <summary>Is slot <paramref name="i"/> drawing with the hull-silhouette material? Tests.</summary>
         public bool SlotIsHull(int i) => i >= 0 && i < _slots.Length && _slots[i].HullMaterial;
         /// <summary>The score slot <paramref name="i"/> was chosen at (0 when idle). Tests and the budget plate.</summary>
-        public float SlotScore(int i) => i >= 0 && i < _active ? _chosen[i].Score : 0f;
+        public float SlotScore(int i) => i >= 0 && i < _active ? _slots[i].Score : 0f;
         /// <summary>The strongest score the pool turned away at the last pairing (0 = nothing). Tests.</summary>
         public float GlobalCut => _globalCut;
 
@@ -310,22 +315,26 @@ namespace HiddenHarbours.Art
             _timer -= Time.unscaledDeltaTime;
             bool reselect = _timer <= 0f;
             if (reselect) _timer = p.RefreshHz > 0f ? 1f / p.RefreshHz : 0.1f;
-            PublishFrame(ResolveCamera(), reselect);
+            Step(ResolveCamera(), reselect, Time.unscaledDeltaTime);
         }
 
         /// <summary>
         /// One frame of the system: (re)pair lamps with casters when <paramref name="reselect"/>,
         /// then pose every chosen shadow against <paramref name="camera"/>. Public so a fixture can
-        /// drive a deterministic frame without a play session.
+        /// drive a deterministic frame without a play session: it has no hand-over, every shadow jumps to its strength.
         /// </summary>
-        public void PublishFrame(Camera camera, bool reselect = true)
+        public void PublishFrame(Camera camera, bool reselect = true) => Step(camera, reselect, -1f);
+
+        /// <summary>One frame, the hand-over advanced by <paramref name="fadeDeltaSeconds"/> (negative = none, the fixture's frame).</summary>
+        internal void Step(Camera camera, bool reselect, float fadeDeltaSeconds)
         {
             EnsureProfile();
             EnsureMaterials();
             EnsurePool();
             _mpb ??= new MaterialPropertyBlock();
-            if (reselect) Select();
-            Pose(camera);
+            bool snap = fadeDeltaSeconds < 0f || _profile.PoolHandOverSeconds <= 0f;
+            if (reselect) Select(camera, snap);
+            Pose(camera, snap ? 1f : fadeDeltaSeconds / _profile.PoolHandOverSeconds);
         }
 
         /// <summary>Stand every shadow down (a stopped session, a disabled system, strength 0).</summary>
@@ -336,13 +345,24 @@ namespace HiddenHarbours.Art
             for (int i = 0; i < _slots.Length; i++) SetEnabled(ref _slots[i], false);
         }
 
+        /// <summary>Give slot <paramref name="i"/> back: the last one in use takes its place, so the used slots stay together.</summary>
+        private void Release(int i)
+        {
+            SetEnabled(ref _slots[i], false);
+            _slots[i].Light = null;
+            _slots[i].Caster = null;
+            _active--;
+            if (i != _active) (_slots[i], _slots[_active]) = (_slots[_active], _slots[i]);
+        }
+
         // ---- the pairing (throttled) -------------------------------------------------------------
 
-        private void Select()
+        private void Select(Camera camera, bool atOnce)
         {
             LampShadowProfile p = _profile;
-            _active = 0;
             _globalCut = 0f;
+            if (atOnce || p.Strength <= 0f) _active = 0;
+            for (int i = 0; i < _active; i++) _slots[i].Wanted = false;
             if (p.Strength <= 0f || Lights.Count == 0 || Casters.Count == 0) return;
 
             // Gather every caster's state ONCE per tick; each lamp then reads the scratch, not the
@@ -390,6 +410,12 @@ namespace HiddenHarbours.Art
                 _liveReachSq = new float[n];
                 _liveCarrier = new Transform[n];
             }
+            // As the pools (LampPoolSystem): what cannot be seen takes no slot, so a town of three hundred lamps
+            // spends its slots on the shadows in frame. Asked of the SHADOW and not of the lamp: a tree beside a lamp
+            // just off the screen throws one that runs far past the lamp's own light.
+            bool cull = p.PoolsOnlyInView && camera != null && camera.orthographic;
+            Vector2 eye = cull ? (Vector2)camera.transform.position : Vector2.zero;
+            Vector2 half = cull ? new Vector2(camera.orthographicSize * camera.aspect, camera.orthographicSize) + Vector2.one * p.ShadowViewMarginMetres : Vector2.zero;
             int live = 0;
             for (int li = 0; li < lightCount; li++)
             {
@@ -459,11 +485,19 @@ namespace HiddenHarbours.Art
             // The roofed rooms the cutaway shows now (Core's list; the buildings are World's). A caster on a shown
             // floor is thrown only by the room's own lamps: see LampShadowMath.ReachesThroughWalls.
             bool anyRoom = ShownRoofedRooms.Count > 0;
+            float longest = Mathf.Max(p.MaxLength, p.IndoorMaxLength);
             int count = 0;
             for (int ci = 0; ci < casterCount; ci++)
             {
                 ref LampShadowCasterState s = ref _casterScratch[ci];
                 if (!s.IsValid) continue;
+                if (cull)
+                {
+                    // The furthest its shadow could fall whatever lamp throws it: most of a town is out of the question here.
+                    Vector2 low = s.Foot - s.RectMin, high = s.RectMax - s.Foot;
+                    float away = (Mathf.Max(Mathf.Abs(low.x), Mathf.Abs(high.x)) + Mathf.Max(Mathf.Abs(low.y), Mathf.Abs(high.y))) * (1f + longest);
+                    if (Mathf.Abs(s.Foot.x - eye.x) > half.x + away || Mathf.Abs(s.Foot.y - eye.y) > half.y + away) continue;
+                }
                 Vector2 foot = snap ? LampShadowMath.SnapToPixels(s.Foot, ppu) : s.Foot;
                 Transform ct = _casterCarrier[ci];
                 int inRoom = anyRoom ? -1 : 0;   // -1 = not asked yet: only a lamp in reach pays for the test
@@ -490,18 +524,55 @@ namespace HiddenHarbours.Art
                 float casterCut = top > k ? _topScore[k] : 0f;
                 int keep = Mathf.Min(top, k);
                 for (int j = 0; j < keep; j++)
+                {
+                    if (cull)
+                    {
+                        Shape(p, _topLight[j], s, _topLight[j].WorldOrigin, foot, out _, out _, out _, out Vector2 min, out Vector2 max);
+                        if (min.x > eye.x + half.x || max.x < eye.x - half.x || min.y > eye.y + half.y || max.y < eye.y - half.y) continue;
+                    }
                     count = Insert(_topLight[j], Casters[ci], _topScore[j], casterCut, count);
+                }
             }
 
             int pool = _slots.Length;
             _globalCut = count > pool ? _chosen[pool].Score : 0f;
-            _active = Mathf.Min(count, pool);
-            for (int i = 0; i < _active; i++)
+            count = Mathf.Min(count, pool);
+            // A pair that had a slot keeps it and its weight; a new one takes a free slot and fades in, or waits for
+            // the next pairing while every slot is busy. The slots stay in the order of their scores, best first.
+            int filled = 0;   // the places given out so far: fewer than the pairs looked at once one of them has to wait
+            for (int i = 0; i < count; i++)
             {
-                _slots[i].Light = _chosen[i].Light;
-                _slots[i].Caster = _chosen[i].Caster;
-                _slots[i].CasterCut = _chosen[i].CasterCut;
+                ref Pair pair = ref _chosen[i];
+                int at = filled;
+                while (at < _active && (_slots[at].Light != pair.Light || !ReferenceEquals(_slots[at].Caster, pair.Caster))) at++;
+                if (at >= _active)
+                {
+                    if (_active >= pool) continue;
+                    at = _active++;
+                    _slots[at].Light = pair.Light;
+                    _slots[at].Caster = pair.Caster;
+                    _slots[at].Weight = 0f;
+                }
+                _slots[at].CasterCut = pair.CasterCut;
+                _slots[at].Score = pair.Score;
+                _slots[at].Wanted = true;
+                if (at != filled) (_slots[at], _slots[filled]) = (_slots[filled], _slots[at]);
+                filled++;
             }
+        }
+
+        /// <summary>Where a caster's shadow from a lamp lies: its direction, its length in heights, and the box round it.</summary>
+        private static void Shape(LampShadowProfile p, SceneLight light, in LampShadowCasterState s, Vector2 lamp, Vector2 foot,
+                                  out Vector2 dir, out float len, out float lay, out Vector2 bmin, out Vector2 bmax)
+        {
+            dir = LampShadowMath.ShadowDirection(lamp, foot, light.Shape == SceneLight.LightShape.Radial ? Vector2.down : light.BeamDirection);
+            float elevation = LampShadowMath.LampElevation(light.LampHeightMeters, (foot - lamp).magnitude, p.MinLampHeightMeters);
+            len = LampShadowMath.ShadowLengthMultiple(elevation, p.LengthAtNoon, p.LengthAtHorizon,
+                                                      LampShadowMath.MaxLengthFor(light.Indoor, p.MaxLength, p.IndoorMaxLength));
+            // A room's lamp lays its shadow down toward the floor (LampShadowMath.ClampLayDown); 0 elsewhere.
+            lay = LampShadowMath.LayDownFor(light.Indoor, p.IndoorLayDown, p.MinShearDenominator);
+            len = LampShadowMath.ClampShearFold(dir, len, p.MinShearDenominator, lay);
+            LampShadowMath.ShearedBounds(s.RectMin, s.RectMax, foot, dir, len, lay, out bmin, out bmax);
         }
 
         /// <summary>
@@ -593,7 +664,7 @@ namespace HiddenHarbours.Art
 
         // ---- the pose (every frame) --------------------------------------------------------------
 
-        private void Pose(Camera camera)
+        private void Pose(Camera camera, float weightStep)
         {
             LampShadowProfile p = _profile;
             float z = PinnedDepth(camera);
@@ -609,42 +680,37 @@ namespace HiddenHarbours.Art
 
                 SceneLight light = slot.Light;
                 ILampShadowCaster caster = slot.Caster;
+                if (!slot.Wanted && slot.Weight <= 0f) { Release(i--); continue; }
                 if (!LightIsLive(light, luma, cycleActive, out float gate) ||
                     caster == null || (caster is Object uo && uo == null) ||
                     !caster.TryGetLampShadowCaster(out LampShadowCasterState s) || !s.IsValid)
                 {
+                    slot.Weight = 0f;
                     SetEnabled(ref slot, false);
                     continue;
                 }
 
                 Vector2 lamp = light.WorldOrigin;
                 Vector2 foot = p.PixelSnap ? LampShadowMath.SnapToPixels(s.Foot, p.PixelsPerUnit) : s.Foot;
-                bool radial = light.Shape == SceneLight.LightShape.Radial;
                 float shape = ShapeAtFoot(light, lamp, foot);
                 float alpha = LampShadowMath.ShadowAlpha(
                     p.Strength, shape, gate, LampShadowMath.IntensityShare(light.Intensity))
                     * LampShadowMath.StrengthFor(light.Indoor, p.IndoorShadowStrength);
                 // The eased edge: a pair near the strongest one the pool (or its caster's K) turned away
                 // fades toward nothing, read against the LIVE score so it eases between the pairing ticks.
-                if (alpha > 0f && (_globalCut > 0f || slot.CasterCut > 0f))
+                float place = slot.Wanted ? 1f : 0f;
+                if (slot.Wanted && (_globalCut > 0f || slot.CasterCut > 0f))
                 {
                     float score = LampShadowMath.PairScore(light.Intensity, shape, gate);
-                    alpha *= LampShadowMath.BudgetFade(score, _globalCut, p.BudgetFadeWidth)
-                           * LampShadowMath.BudgetFade(score, slot.CasterCut, p.BudgetFadeWidth);
+                    place = LampShadowMath.BudgetFade(score, _globalCut, p.BudgetFadeWidth)
+                          * LampShadowMath.BudgetFade(score, slot.CasterCut, p.BudgetFadeWidth);
                 }
+                // The cuts themselves move when the view does, so the place is walked to, never jumped to.
+                slot.Weight = Mathf.MoveTowards(slot.Weight, place, weightStep);
+                alpha *= slot.Weight;
                 if (alpha <= 0f) { SetEnabled(ref slot, false); continue; }
 
-                Vector2 fallbackDir = radial ? Vector2.down : light.BeamDirection;
-                Vector2 dir = LampShadowMath.ShadowDirection(lamp, foot, fallbackDir);
-                float dist = (foot - lamp).magnitude;
-                float elevation = LampShadowMath.LampElevation(light.LampHeightMeters, dist, p.MinLampHeightMeters);
-                float len = LampShadowMath.ShadowLengthMultiple(elevation, p.LengthAtNoon, p.LengthAtHorizon,
-                                                                LampShadowMath.MaxLengthFor(light.Indoor, p.MaxLength, p.IndoorMaxLength));
-                // A room's lamp lays its shadow down toward the floor (LampShadowMath.ClampLayDown); 0 elsewhere.
-                float lay = LampShadowMath.LayDownFor(light.Indoor, p.IndoorLayDown, p.MinShearDenominator);
-                len = LampShadowMath.ClampShearFold(dir, len, p.MinShearDenominator, lay);
-
-                LampShadowMath.ShearedBounds(s.RectMin, s.RectMax, foot, dir, len, lay, out Vector2 bmin, out Vector2 bmax);
+                Shape(p, light, s, lamp, foot, out Vector2 dir, out float len, out float lay, out Vector2 bmin, out Vector2 bmax);
                 if (p.PixelSnap)
                 {
                     // Floor the corner and ceil the far edge to the grid so the quad always covers the

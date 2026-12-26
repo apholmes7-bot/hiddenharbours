@@ -15,9 +15,9 @@ using static HiddenHarbours.App.Editor.StPetersLayerRefresh;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// St Peters' pier at night: its two lanterns take their strength and pool from the wharf lighting record
+    /// St Peters' pier at night: its lanterns take their strength and pool from the wharf lighting record
     /// (<c>lighting.stp_wharf</c>), tuned as Nine Mile Creek's wall lanterns are, while the shared lantern preset every
-    /// village lantern burns stays as it was. The pier stays lit at both ends and dark in the middle.
+    /// village lantern burns stays as it was. The pier is lit from root to head.
     /// </summary>
     public class StpWharfLampsTests
     {
@@ -57,7 +57,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var look = LightPresets.For(Kind);
             var lanterns = PierLanterns();
-            Assert.That(lanterns, Has.Count.EqualTo(StPetersWharf.LampPostSites().Count + StPetersWharf.ExtensionLampPostSites().Count),
+            Assert.That(lanterns, Has.Count.EqualTo(StPetersWharf.AllLampPostSites().Count),
                         "one lantern per pier site, the extension's among them");
             foreach (Doc go in lanterns)
             {
@@ -108,12 +108,13 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void ThePierStaysLitAtBothEnds_AndDarkInTheMiddle()
+        public void ThePierIsLitFromRootToHead_ByFiveLanterns()
         {
-            var xs = StPetersWharf.LampPostSites().Select(s => s.Position.x).OrderBy(x => x).ToArray();
-            Assert.That(xs, Has.Length.EqualTo(2), "a head lamp and a root lamp, not a run (municipal-infrastructure.md 3.4)");
-            Assert.That(xs[1] - xs[0], Is.GreaterThan(2f * Lighting.LanternReachMetres),
-                "the two pools must not meet: a community wharf is lit at its ends and dark in its middle");
+            var xs = StPetersWharf.AllLampPostSites().Select(s => s.Position.x).OrderBy(x => x).ToArray();
+            Assert.That(xs, Has.Length.EqualTo(5), "the ends, the extension's ladder and the two between them");
+            for (int i = 1; i < xs.Length; i++)
+                Assert.That(xs[i] - xs[i - 1], Is.InRange(Lighting.LanternReachMetres, 2f * Lighting.LanternReachMetres + .001f),
+                    "each pool meets the next, and no two stand in one another's");
         }
 
         [Test]
@@ -252,10 +253,10 @@ namespace HiddenHarbours.Tests.EditMode
             // The head lantern went shadowless because the red can stood 4 m off it and its silhouette was thrown
             // across open water. The can has moved out to the entrance's mouth with the berth; the setting is kept so
             // the night look does not change. The rule it served still holds for every lantern that casts.
-            Assert.That(Lighting.LanternsWithoutShadows, Is.EqualTo(new[] { "lanternPost_0" }), "only the head lantern");
+            Assert.That(Lighting.LanternsWithoutShadows, Is.EqualTo(new[] { "lanternPost_0", "lanternPost_3", "lanternPost_4" }), "the head lantern, and the two between the ends: their shadows would take the player's own");
             Assert.That(Lighting.LanternCastsShadows("lanternPost_1"), Is.True, "the root lantern still casts (the 11-25 ruling)");
             string text = File.ReadAllText(ScenePath).Replace("\r\n", "\n");
-            var sites = StPetersWharf.LampPostSites().Concat(StPetersWharf.ExtensionLampPostSites()).ToList();
+            var sites = StPetersWharf.AllLampPostSites();
             for (int i = 0; i < sites.Count; i++)
             {
                 string lantern = "lanternPost_" + i;

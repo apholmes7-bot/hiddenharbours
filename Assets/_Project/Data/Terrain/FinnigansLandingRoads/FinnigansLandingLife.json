@@ -81,11 +81,11 @@
     ],
     [
      -116.3,
-     49.6
+     49.9
     ],
     [
      -122.3,
-     49.6
+     49.9
     ]
    ]
   },
@@ -112,11 +112,11 @@
     ],
     [
      -82.7,
-     49.6
+     49.9
     ],
     [
      -88.6,
-     49.6
+     49.9
     ]
    ]
   },
@@ -142,12 +142,12 @@
      38.2
     ],
     [
-     -123.6,
-     41
+     -124,
+     40.4
     ],
     [
-     -122.9,
-     47
+     -124,
+     47.6
     ]
    ]
   },
@@ -216,11 +216,20 @@
   {
    "name": "main_corner",
    "at": [
-    -123.1,
+    -124.8,
     67.75
    ],
    "parent": "water_corner",
-   "via": []
+   "via": [
+    [
+     -124.8,
+     60.2
+    ],
+    [
+     -123.1,
+     58.8
+    ]
+   ]
   },
   {
    "name": "post",
@@ -229,6 +238,41 @@
     67.75
    ],
    "parent": "main_corner",
+   "via": []
+  },
+  {
+   "name": "main_shops",
+   "at": [
+    -109.8,
+    67.75
+   ],
+   "parent": "main_corner",
+   "via": [
+    [
+     -115.5,
+     67.9
+    ],
+    [
+     -115.5,
+     69.25
+    ],
+    [
+     -123.15,
+     69.25
+    ],
+    [
+     -123.15,
+     67.9
+    ]
+   ]
+  },
+  {
+   "name": "customs",
+   "at": [
+    -98.4,
+    67.75
+   ],
+   "parent": "main_shops",
    "via": []
   }
  ],
@@ -299,6 +343,26 @@
    "why": "at the bread stall"
   },
   {
+   "id": "station.finnigans.bread_stall_2",
+   "at": [
+    -140.6,
+    35.15
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the bread stall"
+  },
+  {
+   "id": "station.finnigans.bread_stall_3",
+   "at": [
+    -142.6,
+    35.15
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the bread stall"
+  },
+  {
    "id": "station.finnigans.produce_stall",
    "at": [
     -145.4,
@@ -309,9 +373,49 @@
    "why": "at the produce stall"
   },
   {
+   "id": "station.finnigans.produce_stall_2",
+   "at": [
+    -144.4,
+    35.05
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the produce stall"
+  },
+  {
+   "id": "station.finnigans.produce_stall_3",
+   "at": [
+    -146.4,
+    35.05
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the produce stall"
+  },
+  {
    "id": "station.finnigans.fish_stall",
    "at": [
     -125,
+    35.05
+   ],
+   "heading": 0,
+   "node": "promenade_west",
+   "why": "at the fish stall"
+  },
+  {
+   "id": "station.finnigans.fish_stall_2",
+   "at": [
+    -124,
+    35.05
+   ],
+   "heading": 0,
+   "node": "promenade_west",
+   "why": "at the fish stall"
+  },
+  {
+   "id": "station.finnigans.fish_stall_3",
+   "at": [
+    -126,
     35.05
    ],
    "heading": 0,
@@ -344,7 +448,17 @@
     -133,
     67.9
    ],
-   "heading": 180,
+   "heading": 135,
+   "node": "main_corner",
+   "why": "on the walk, looking down Main Street"
+  },
+  {
+   "id": "station.finnigans.main_kerb_2",
+   "at": [
+    -132,
+    67.9
+   ],
+   "heading": 225,
    "node": "main_corner",
    "why": "on the walk, looking down Main Street"
   },
@@ -352,6 +466,16 @@
    "id": "station.finnigans.stores_window",
    "at": [
     -131.4,
+    48.6
+   ],
+   "heading": 0,
+   "node": "shops",
+   "why": "at the hardware window"
+  },
+  {
+   "id": "station.finnigans.stores_window_2",
+   "at": [
+    -130.4,
     48.6
    ],
    "heading": 0,
@@ -369,12 +493,42 @@
    "why": "outside the hotel, looking at the harbour"
   },
   {
+   "id": "station.finnigans.hotel_walk_2",
+   "at": [
+    -98.5,
+    48.7
+   ],
+   "heading": 225,
+   "node": "hotel",
+   "why": "outside the hotel, looking at the harbour"
+  },
+  {
+   "id": "station.finnigans.hotel_walk_3",
+   "at": [
+    -100.5,
+    48.7
+   ],
+   "heading": 135,
+   "node": "hotel",
+   "why": "outside the hotel, looking at the harbour"
+  },
+  {
    "id": "station.finnigans.chapel_walk",
    "at": [
     -73.4,
     48.3
    ],
-   "heading": 180,
+   "heading": 135,
+   "node": "chapel",
+   "why": "at the foot of the chapel steps"
+  },
+  {
+   "id": "station.finnigans.chapel_walk_2",
+   "at": [
+    -72.4,
+    48.3
+   ],
+   "heading": 225,
    "node": "chapel",
    "why": "at the foot of the chapel steps"
   },
@@ -384,7 +538,17 @@
     -54.2,
     48.3
    ],
-   "heading": 180,
+   "heading": 135,
+   "node": "exchange",
+   "why": "outside the exchange"
+  },
+  {
+   "id": "station.finnigans.exchange_walk_2",
+   "at": [
+    -53.2,
+    48.3
+   ],
+   "heading": 225,
    "node": "exchange",
    "why": "outside the exchange"
   },
@@ -409,6 +573,16 @@
    "why": "at the rail, watching the water"
   },
   {
+   "id": "station.finnigans.rail_middle_2",
+   "at": [
+    -89,
+    33.5
+   ],
+   "heading": 180,
+   "node": "promenade_middle",
+   "why": "at the rail, watching the water"
+  },
+  {
    "id": "station.finnigans.rail_east",
    "at": [
     -61,
@@ -419,6 +593,268 @@
    "why": "at the rail, watching the water"
   },
   {
+   "id": "station.finnigans.tap_window",
+   "at": [
+    -149.6,
+    48.6
+   ],
+   "heading": 0,
+   "node": "shops_west",
+   "why": "at the public house window"
+  },
+  {
+   "id": "station.finnigans.tap_window_2",
+   "at": [
+    -148.6,
+    48.6
+   ],
+   "heading": 0,
+   "node": "shops_west",
+   "why": "at the public house window"
+  },
+  {
+   "id": "station.finnigans.stores_walk",
+   "at": [
+    -135.6,
+    48.7
+   ],
+   "heading": 225,
+   "node": "shops",
+   "why": "outside the general stores, watching the street"
+  },
+  {
+   "id": "station.finnigans.stores_walk_2",
+   "at": [
+    -136.6,
+    48.7
+   ],
+   "heading": 135,
+   "node": "shops",
+   "why": "outside the general stores, watching the street"
+  },
+  {
+   "id": "station.finnigans.hardware_walk",
+   "at": [
+    -126.6,
+    48.6
+   ],
+   "heading": 135,
+   "node": "water_corner",
+   "why": "on the walk by the hardware"
+  },
+  {
+   "id": "station.finnigans.hardware_walk_2",
+   "at": [
+    -125.6,
+    48.6
+   ],
+   "heading": 225,
+   "node": "water_corner",
+   "why": "on the walk by the hardware"
+  },
+  {
+   "id": "station.finnigans.hotel_window",
+   "at": [
+    -106.6,
+    48.6
+   ],
+   "heading": 0,
+   "node": "hotel",
+   "why": "reading the board by the hotel"
+  },
+  {
+   "id": "station.finnigans.hotel_window_2",
+   "at": [
+    -105.6,
+    48.6
+   ],
+   "heading": 0,
+   "node": "hotel",
+   "why": "reading the board by the hotel"
+  },
+  {
+   "id": "station.finnigans.hotel_window_3",
+   "at": [
+    -107.6,
+    48.6
+   ],
+   "heading": 0,
+   "node": "hotel",
+   "why": "reading the board by the hotel"
+  },
+  {
+   "id": "station.finnigans.hotel_kerb",
+   "at": [
+    -94.4,
+    48.6
+   ],
+   "heading": 135,
+   "node": "hotel_corner",
+   "why": "at the kerb by the hotel, waiting"
+  },
+  {
+   "id": "station.finnigans.hotel_kerb_2",
+   "at": [
+    -93.4,
+    48.6
+   ],
+   "heading": 225,
+   "node": "hotel_corner",
+   "why": "at the kerb by the hotel, waiting"
+  },
+  {
+   "id": "station.finnigans.chapel_bench",
+   "at": [
+    -70.6,
+    48.35
+   ],
+   "heading": 135,
+   "node": "chapel",
+   "why": "by the bench at the chapel"
+  },
+  {
+   "id": "station.finnigans.chapel_bench_2",
+   "at": [
+    -69.6,
+    48.35
+   ],
+   "heading": 225,
+   "node": "chapel",
+   "why": "by the bench at the chapel"
+  },
+  {
+   "id": "station.finnigans.news_boxes",
+   "at": [
+    -60.6,
+    48.05
+   ],
+   "heading": 0,
+   "node": "exchange",
+   "why": "at the news boxes"
+  },
+  {
+   "id": "station.finnigans.exchange_corner",
+   "at": [
+    -47.4,
+    48.3
+   ],
+   "heading": 180,
+   "node": "exchange",
+   "why": "on the corner, looking at the freight quay"
+  },
+  {
+   "id": "station.finnigans.exchange_door",
+   "at": [
+    -50.6,
+    49.2
+   ],
+   "heading": 180,
+   "node": "exchange",
+   "why": "in at the exchange",
+   "hidden": true
+  },
+  {
+   "id": "station.finnigans.grocer_window",
+   "at": [
+    -126.2,
+    68.05
+   ],
+   "heading": 0,
+   "node": "main_corner",
+   "why": "at the green grocer's window"
+  },
+  {
+   "id": "station.finnigans.chandlery_window",
+   "at": [
+    -136.2,
+    68.1
+   ],
+   "heading": 0,
+   "node": "post",
+   "why": "at the chandlery window"
+  },
+  {
+   "id": "station.finnigans.chandlery_window_2",
+   "at": [
+    -135.2,
+    68.1
+   ],
+   "heading": 0,
+   "node": "post",
+   "why": "at the chandlery window"
+  },
+  {
+   "id": "station.finnigans.chart_window",
+   "at": [
+    -108.2,
+    68.1
+   ],
+   "heading": 0,
+   "node": "main_shops",
+   "why": "at the chart shop window"
+  },
+  {
+   "id": "station.finnigans.customs_walk",
+   "at": [
+    -96.8,
+    67.9
+   ],
+   "heading": 180,
+   "node": "customs",
+   "why": "outside the customs house"
+  },
+  {
+   "id": "station.finnigans.customs_door",
+   "at": [
+    -98.4,
+    68.3
+   ],
+   "heading": 180,
+   "node": "customs",
+   "why": "in at the customs house",
+   "hidden": true
+  },
+  {
+   "id": "station.finnigans.wares_stall",
+   "at": [
+    -134.6,
+    35.05
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the wares stall"
+  },
+  {
+   "id": "station.finnigans.wares_stall_2",
+   "at": [
+    -133.6,
+    35.05
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the wares stall"
+  },
+  {
+   "id": "station.finnigans.market_rail",
+   "at": [
+    -139,
+    33.6
+   ],
+   "heading": 180,
+   "node": "market",
+   "why": "at the rail behind the market"
+  },
+  {
+   "id": "station.finnigans.market_rail_2",
+   "at": [
+    -138,
+    33.6
+   ],
+   "heading": 180,
+   "node": "market",
+   "why": "at the rail behind the market"
+  },
+  {
    "id": "station.finnigans.bus_stop",
    "at": [
     -71.4,
@@ -427,6 +863,56 @@
    "heading": 180,
    "node": "promenade_east",
    "why": "by the bus shelter"
+  },
+  {
+   "id": "station.finnigans.post_walk",
+   "at": [
+    -144.4,
+    67.9
+   ],
+   "heading": 135,
+   "node": "post",
+   "why": "talking by the post office"
+  },
+  {
+   "id": "station.finnigans.post_walk_2",
+   "at": [
+    -143.4,
+    67.9
+   ],
+   "heading": 225,
+   "node": "post",
+   "why": "talking by the post office"
+  },
+  {
+   "id": "station.finnigans.grocer_walk",
+   "at": [
+    -128.6,
+    67.9
+   ],
+   "heading": 135,
+   "node": "main_corner",
+   "why": "talking by the grocer's"
+  },
+  {
+   "id": "station.finnigans.grocer_walk_2",
+   "at": [
+    -127.6,
+    67.9
+   ],
+   "heading": 225,
+   "node": "main_corner",
+   "why": "talking by the grocer's"
+  },
+  {
+   "id": "station.finnigans.chart_walk",
+   "at": [
+    -105.6,
+    67.9
+   ],
+   "heading": 180,
+   "node": "main_shops",
+   "why": "standing by the chart shop"
   }
  ],
  "people": [
@@ -434,6 +920,17 @@
   "FinnigansPasserBy2",
   "FinnigansPasserBy3",
   "FinnigansPasserBy4",
-  "FinnigansPasserBy5"
+  "FinnigansPasserBy5",
+  "FinnigansPasserBy6",
+  "FinnigansPasserBy7",
+  "FinnigansPasserBy8",
+  "FinnigansPasserBy9",
+  "FinnigansPasserBy10",
+  "FinnigansPasserBy11",
+  "FinnigansPasserBy12",
+  "FinnigansPasserBy13",
+  "FinnigansPasserBy14",
+  "FinnigansPasserBy15",
+  "FinnigansPasserBy16"
  ]
 }

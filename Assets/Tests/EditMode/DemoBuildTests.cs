@@ -17,6 +17,55 @@ namespace HiddenHarbours.Tests.EditMode
 {
     public class DemoBuildTests
     {
+        /// <summary>A build that reuses an old bake must not ship last month's street under this month's record.</summary>
+        [Test]
+        public void ARoadPictureFromAnOlderBake_IsNamed()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "road-floor-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(root);
+            try
+            {
+                byte[] pixels = { 1, 2, 3, 255, 4, 5, 6, 255 };
+                using var sha = System.Security.Cryptography.SHA256.Create();
+                string hash = BitConverter.ToString(sha.ComputeHash(pixels)).Replace("-", "").ToLowerInvariant();
+                File.WriteAllText(Path.Combine(root, "RoadFloor.json"), "{\"version\":1,\"chunks\":[{\"name\":\"c1_2\",\"sha256\":{\"normal\":\"" +
+                    hash + "\",\"light\":\"" + hash + "\",\"detail\":\"" + hash + "\"}}]}");
+                foreach (string kind in new[] { "normal", "light", "detail" }) WritePicture(Path.Combine(root, "c1_2_" + kind + ".png"), pixels);
+                Assert.That(WrongRoadPictures(root), Is.Empty);
+                pixels[0] = 9;
+                WritePicture(Path.Combine(root, "c1_2_light.png"), pixels);
+                File.Delete(Path.Combine(root, "c1_2_detail.png"));
+                Assert.That(WrongRoadPictures(root), Is.EqualTo(new[] { "c1_2_light.png", "c1_2_detail.png" }));
+            }
+            finally { Directory.Delete(root, true); }
+        }
+
+        static string[] WrongRoadPictures(string root) => (string[])Type.GetType("HiddenHarbours.Tools.Editor.PlayerBuild, HiddenHarbours.Tools.Editor", true)
+            .GetMethod("WrongRoadPictures").Invoke(null, new object[] { root });
+
+        /// <summary>One row of pixels as the road baker writes it (the checksums at the chunk ends are left zero).</summary>
+        static void WritePicture(string path, byte[] rgba)
+        {
+            using var packed = new MemoryStream();
+            packed.WriteByte(0x78); packed.WriteByte(0xda);
+            using (var deflate = new System.IO.Compression.DeflateStream(packed, System.IO.Compression.CompressionLevel.Optimal, true))
+            {
+                deflate.WriteByte(0);
+                deflate.Write(rgba, 0, rgba.Length);
+            }
+            packed.Write(new byte[4], 0, 4);
+            using var file = File.Create(path);
+            void Int(int v) { for (int s = 24; s >= 0; s -= 8) file.WriteByte((byte)(v >> s)); }
+            void Chunk(string kind, byte[] data)
+            {
+                Int(data.Length); file.Write(System.Text.Encoding.ASCII.GetBytes(kind), 0, 4); file.Write(data, 0, data.Length); Int(0);
+            }
+            file.Write(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }, 0, 8);
+            Chunk("IHDR", new byte[] { 0, 0, 0, (byte)(rgba.Length / 4), 0, 0, 0, 1, 8, 6, 0, 0, 0 });
+            Chunk("IDAT", packed.ToArray());
+            Chunk("IEND", new byte[0]);
+        }
+
         [TestCase("Assets/_Project/Art/Boats/Interiors/TankerIsoInterior3.png", true)]
         [TestCase("Assets/_Project/Art/Resources/HouseSnow/NmcCreek_creekHouse_d4.png", true)]
         [TestCase(@"Assets\StreamingAssets\RoadFloor\NineMileCreek\RoadFloor.json", true)]

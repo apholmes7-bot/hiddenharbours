@@ -17,7 +17,7 @@ MonoBehaviour:
   CommonsId: "commons.st_peters.square"
   RouteId: "route.stpeters.green_walk"
   KitPiece: "lanternPost"
-  Position: {x: -0.3, y: 20.5}
+  Position: {x: -0.35, y: 21.4}
   Preset: "HungLantern"
   LitBy: "dusk, by Marguerite, closing up"
   Reach: 12

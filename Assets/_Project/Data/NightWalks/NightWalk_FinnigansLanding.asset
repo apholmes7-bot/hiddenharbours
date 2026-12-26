@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f544d3269a8c423dbc9ed516038d22eb, type: 3}
+  m_Name: NightWalk_FinnigansLanding
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NightWalkDef
+  Id: night_walk.finnigans_landing
+  RegionId: region.finnigans_landing
+  Ways:
+  - Id: walk.finnigans_hardware
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the shops on Water Street'
+  - Id: walk.finnigans_shops
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the shops on Water Street'
+  - Id: walk.finnigans_shops_west
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the shops on Water Street'
+  - Id: walk.finnigans_hotel
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'over Spindle Hill to the hotel'
+  - Id: walk.finnigans_hotel_corner
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the hotel'
+  - Id: walk.finnigans_chapel
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'over Chapel Lane to the chapel'
+  - Id: walk.finnigans_exchange
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the exchange'
+  - Id: walk.finnigans_promenade_west
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'over Water Street to the market'
+  - Id: walk.finnigans_market
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the market'
+  - Id: walk.finnigans_promenade_hotel
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the promenade'
+  - Id: walk.finnigans_promenade_middle
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'over Water Street to the promenade'
+  - Id: walk.finnigans_promenade_east
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the promenade'
+  - Id: walk.finnigans_main_corner
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'Spindle Hill'
+  - Id: walk.finnigans_post
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'the post office on Main Street'
+  - Id: walk.finnigans_main_shops
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'over Spindle Hill on Main Street'
+  - Id: walk.finnigans_customs
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'behind the harbour hotel on the screen: no lamp there would be seen'
+  - Id: quay.finnigans_rail
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points:
+    - {x: -145, y: 33.5}
+    - {x: -58, y: 33.5}
+    Why: 'along the rail over the water'
+  - Id: quay.finnigans_freight
+    Lit: 1
+    AllNight: 1
+    FromMetres: 0
+    ToMetres: 0
+    Points:
+    - {x: -52, y: 48.1}
+    - {x: -44, y: 48.1}
+    - {x: -44, y: 36}
+    - {x: -20, y: 36}
+    Why: 'the freight quay, in under the crane'
+  Sights:
+  - Id: door.finnigans_stores
+    Position: {x: -137, y: 49.7}
+    AllNight: 0
+  - Id: door.finnigans_hardware
+    Position: {x: -128.2, y: 49.7}
+    AllNight: 0
+  - Id: door.finnigans_hotel
+    Position: {x: -102.4, y: 50.2}
+    AllNight: 1
+  - Id: door.finnigans_chandlery
+    Position: {x: -138.8, y: 68.3}
+    AllNight: 0
+  - Id: door.finnigans_grocer
+    Position: {x: -129, y: 68.3}
+    AllNight: 0
+  - Id: door.finnigans_exchange
+    Position: {x: -50.6, y: 49.2}
+    AllNight: 0
+  Why: 'The middle of the city: its street lamps burn until morning. The streets with no houses on them yet are not on the list.'

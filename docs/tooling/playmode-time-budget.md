@@ -7,12 +7,13 @@ the report was interrupted or unavailable. Only playmode-budget.txt proves
 the soft deadline fired. A playmode-hang.txt verdict identifies the stalled
 test or gap. Otherwise compare Actions clocks and editor logs as below.
 
-* A UTC deadline set just before PlayMode gives it 175 minutes, 40.5 min
-  (30%) above the slow local suite for startup, variation and growth.
+* A UTC deadline set just before PlayMode gives it 215 minutes, 43 min
+  (25%) above the slowest whole online run, 172 minutes in run 51804655567.
+  It was 175 until 2026-12-25, when run 51817234349 was cut with nothing red.
   The existing watchdog checks it while armed. Its per-test hang check
-  takes precedence. The 180-minute step covers stalls outside play mode.
+  takes precedence. The 220-minute step covers stalls outside play mode.
 * EditMode gets 90 minutes (previously only the job cap, 53.9 observed
-  in run 47405812355). The 330-minute job allows 25 for setup, 5 for gdb,
+  in run 47405812355). The 355-minute job, five short of the hosted runner's own limit, allows 25 for setup, 5 for gdb,
   both test caps and 30 for everything else. Healthy runs pay only elapsed
   time. A progressing PlayMode run can use 45 extra machine minutes before
   the soft stop or 50 at the hard stop. The worst job ceiling rises by 120.

@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: FinnigansPasserBy8Routine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.finnigans_passer_by_8
+  RegionId: region.finnigans_landing
+  Npc: {fileID: 11400000, guid: 98db5004641e2bf9d11ed5d3de9c5c21, type: 2}
+  Entries:
+  - StartHour: 9
+    StationId: station.finnigans.chandlery_window
+    Activity: 3
+    Why: at the chandlery window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 11.5
+    StationId: station.finnigans.tap_window
+    Activity: 3
+    Why: at the public house window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 14
+    StationId: station.finnigans.market_rail
+    Activity: 3
+    Why: at the rail behind the market
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 16.5
+    StationId: station.finnigans.stores_window
+    Activity: 2
+    Why: at the hardware window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 19
+    StationId: station.finnigans.tap_window_2
+    Activity: 3
+    Why: at the public house window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 21
+    StationId: station.finnigans.stores_door
+    Activity: 0
+    Why: in at the door beside the general stores
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 0.9
+  ScheduleJitterMinutes: 12
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays:
+  - Weekday: 4
+    Why: the market's day
+    DayJitterMinutes: 8
+    Entries:
+    - StartHour: 8.5
+      StationId: station.finnigans.market_rail
+      Activity: 3
+      Why: at the rail behind the market
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 11.5
+      StationId: station.finnigans.tap_window
+      Activity: 3
+      Why: at the public house window
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 14
+      StationId: station.finnigans.wares_stall
+      Activity: 2
+      Why: at the wares stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 16.5
+      StationId: station.finnigans.stores_window
+      Activity: 2
+      Why: at the hardware window
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 19
+      StationId: station.finnigans.tap_window_2
+      Activity: 3
+      Why: at the public house window
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 21
+      StationId: station.finnigans.stores_door
+      Activity: 0
+      Why: in at the door beside the general stores
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0

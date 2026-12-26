@@ -51,6 +51,7 @@ MonoBehaviour:
   _maxShadows: 48
   _maxShadowsPerCaster: 2
   _budgetFadeWidth: 0.5
+  _shadowViewMarginMetres: 2
   _refreshHz: 10
   _groundArtBelowFootFraction: 0.5
   _lengthAtNoon: 0.35

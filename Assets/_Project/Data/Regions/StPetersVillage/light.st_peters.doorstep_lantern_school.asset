@@ -23,3 +23,4 @@ MonoBehaviour:
   Reach: 8
   IntensityScale: 1
   CastsShadow: 1
+  OutAtHour: 23.25
