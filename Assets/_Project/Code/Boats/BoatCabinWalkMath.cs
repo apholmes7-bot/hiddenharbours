@@ -63,6 +63,24 @@ namespace HiddenHarbours.Boats
         /// this size.</summary>
         public const double WalkGridCellMetres = 0.02;
 
+        /// <summary>How far aside she is stood when a piece of furniture holds the place she would get down to: a step,
+        /// from a wheel to the floor beside its chair. A place farther than this from any clear side is no place on this
+        /// floor, and she is stood in the middle of the floor instead.</summary>
+        public const float FarthestAsideMetres = 1f;
+
+        /// <summary>The longest piece of a step taken at once, metres. A slow frame's step is longer than her furniture is
+        /// deep: taken whole it ends beyond a console, or inside one, and the clamp puts her out at its far side, on
+        /// floor she never walked to. In pieces, every frame length walks her the way short frames do. Longer than any
+        /// step at 60 frames a second, so those are taken whole.</summary>
+        public const float LongestStrideMetres = 0.05f;
+
+        /// <summary>How many equal pieces a step this long is taken in; never under one.</summary>
+        public static int StridesIn(float stepMetres)
+            => Mathf.Clamp(Mathf.CeilToInt(stepMetres / LongestStrideMetres), 1, MostStrides);
+
+        /// <summary>The most pieces one step is taken in: a tick that long is a stall, not a walk.</summary>
+        private const int MostStrides = 64;
+
         // ---- the frame -------------------------------------------------------------------------------
 
         /// <summary>
@@ -153,7 +171,52 @@ namespace HiddenHarbours.Boats
 
             // Still wedged. Keep what we had: a walker who cannot be placed is a walker who does not move,
             // and there is no arrangement of furniture in which that is worse than standing in a locker.
-            return IsStandable(level, fallback) ? fallback : p;
+            if (IsStandable(level, fallback)) return fallback;
+            // Nor was she anywhere before (got down from a wheel whose chair stands against the console): out by the
+            // nearest side of a piece that has floor beside it, if that is a step away. Farther than a step the place
+            // asked for is not on this floor, and she stands in its middle, or on the clear floor nearest where the clamp
+            // left her when the middle is taken. Never nowhere, while there is any floor to stand on.
+            Vector2 best = p;
+            float bestSqr = float.PositiveInfinity;
+            foreach (BoatInteriorObstruction piece in level.Obstructions)
+            {
+                if (!Blocks(piece)) continue;
+                Vector2 middle = CentroidOf(piece.Footprint);
+                for (int i = 0; i < piece.Footprint.Length; i++)
+                {
+                    Vector2 a = piece.Footprint[i], b = piece.Footprint[(i + 1) % piece.Footprint.Length];
+                    Vector2 side = DeckAreaMath.ClosestPointOnSegment(a, b, wanted), along = (b - a).normalized;
+                    Vector2 outward = new Vector2(-along.y, along.x);
+                    if (Vector2.Dot(outward, side - middle) < 0f) outward = -outward;
+                    Vector2 beside = side + outward * ClearEpsilonMetres;
+                    float sqr = (beside - wanted).sqrMagnitude;
+                    if (sqr >= bestSqr || !IsStandable(level, beside)) continue;
+                    best = beside;
+                    bestSqr = sqr;
+                }
+            }
+            if (bestSqr <= FarthestAsideMetres * FarthestAsideMetres) return best;
+            Vector2 centre = CentroidOf(level.Outline);
+            return IsStandable(level, centre) ? centre : NearestClearFloor(level, p);
+        }
+
+        /// <summary>The clear place nearest <paramref name="from"/> on a net of strides laid over the whole floor;
+        /// <paramref name="from"/> itself where the net finds none.</summary>
+        private static Vector2 NearestClearFloor(BoatInteriorLevel level, Vector2 from)
+        {
+            Vector4 bounds = DeckAreaMath.BoundsOf(level.Outline);
+            Vector2 best = from;
+            float bestSqr = float.PositiveInfinity;
+            for (float x = bounds.x + 0.5f * LongestStrideMetres; x < bounds.z; x += LongestStrideMetres)
+                for (float y = bounds.y + 0.5f * LongestStrideMetres; y < bounds.w; y += LongestStrideMetres)
+                {
+                    var at = new Vector2(x, y);
+                    float sqr = (at - from).sqrMagnitude;
+                    if (sqr >= bestSqr || !IsStandable(level, at)) continue;
+                    best = at;
+                    bestSqr = sqr;
+                }
+            return best;
         }
 
         /// <summary>
@@ -187,6 +250,10 @@ namespace HiddenHarbours.Boats
             Vector2 inward = sqr > 1e-12f ? edge - p : CentroidOf(outline) - edge;
             if (inward.sqrMagnitude <= 1e-12f) return edge;
             Vector2 nearest = edge + inward.normalized * ClearEpsilonMetres;
+            // In a sharp corner the hair further in, along the way she came, can land outside the other wall: there it goes
+            // toward the middle of the floor.
+            if (!DeckAreaMath.Contains(outline, nearest))
+                nearest = edge + (CentroidOf(outline) - edge).normalized * ClearEpsilonMetres;
             if (sqr <= 1e-12f || HasStandingRoom(outline, nearest, inward)) return nearest;
 
             // Every edge in order, the first of equally near ones kept: a function of the data.
@@ -216,7 +283,13 @@ namespace HiddenHarbours.Boats
         private static Vector2 PushClearOf(Vector2[] footprint, Vector2 inside)
         {
             Vector2 edge = DeckAreaMath.ClosestPointOnOutline(footprint, inside, out float sqr);
-            if (sqr <= 1e-12f) return edge;   // already on the boundary: nothing to point away along
+            if (sqr <= 1e-12f)
+            {
+                // On the face itself there is no way back to point along, and left there she would be refused every
+                // step the same way. Off it, then, from the middle of the piece.
+                Vector2 off = edge - CentroidOf(footprint);
+                return off.sqrMagnitude <= 1e-12f ? edge : edge + off.normalized * ClearEpsilonMetres;
+            }
             return edge + (edge - inside).normalized * ClearEpsilonMetres;
         }
 
@@ -271,9 +344,10 @@ namespace HiddenHarbours.Boats
         public static Vector2 StepHeld(BoatInteriorLevel level, Vector2 cabinLocal, Vector2 heldHullLocal,
                                        float speedMetresPerSecond, float deltaSeconds)
         {
-            Vector2 wanted = cabinLocal + heldHullLocal * (Mathf.Max(0f, speedMetresPerSecond) *
-                                                           Mathf.Max(0f, deltaSeconds));
-            return ClampTheStep(level, cabinLocal, wanted);
+            Vector2 step = heldHullLocal * (Mathf.Max(0f, speedMetresPerSecond) * Mathf.Max(0f, deltaSeconds));
+            int strides = StridesIn(step.magnitude);
+            for (int i = 0; i < strides; i++) cabinLocal = ClampTheStep(level, cabinLocal, cabinLocal + step / strides);
+            return cabinLocal;
         }
 
         /// <summary>
@@ -296,7 +370,14 @@ namespace HiddenHarbours.Boats
             if (level == null || !level.IsUsable() || step <= 0f)
                 return StepHeld(level, cabinLocal, heldHullLocal, speedMetresPerSecond, deltaSeconds);
 
-            Vector2 direction = heldHullLocal.normalized;
+            int strides = StridesIn(step);
+            for (int i = 0; i < strides; i++)
+                cabinLocal = StrideRound(level, cabinLocal, heldHullLocal.normalized, step / strides);
+            return cabinLocal;
+        }
+
+        private static Vector2 StrideRound(BoatInteriorLevel level, Vector2 cabinLocal, Vector2 direction, float step)
+        {
             Vector2 wanted = cabinLocal + direction * step;
             int blocking = IndexOfBlockingObstruction(level, wanted);
             if (blocking >= 0)
@@ -306,7 +387,8 @@ namespace HiddenHarbours.Boats
                 Vector2 away = sqr > 1e-12f ? cabinLocal - face : cabinLocal - CentroidOf(footprint);
                 if (away.sqrMagnitude > 1e-12f)
                 {
-                    Vector2 along = new Vector2(-away.y, away.x).normalized;
+                    // By hand: Vector2.normalized is zero under 1e-5 m, and a step can stop her that near a face.
+                    Vector2 along = new Vector2(-away.y, away.x) / away.magnitude;
                     float lean = Vector2.Dot(along, direction);
                     if (Mathf.Abs(lean) <= 1e-4f) lean = Vector2.Dot(along, Vector2.right);   // starboard
                     wanted = cabinLocal + (lean >= 0f ? along : -along) * step;

@@ -14,10 +14,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.DeckPotStowageDef
   Id: potstowage.lobster_inshore_open_northumberland
   Deck: {fileID: 11400000, guid: 50f04fae57f61874eafb9b4447d95f68, type: 2}
-  SourceSidecar: docs/art/rigs/gameplay/lobsterInshoreOpenNorthumberlandIso.gameplay.json
+  SourceSidecar: docs/art/rigs/gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_open_northumberland.walk.json
   ReserveRule: 'House: y >= her house''s aft end. Walkway: the 0.6 m across the house front (the door), and a 0.6 m lane inboard of the starboard cockpit edge from the transom to the house (door to hauler to bait). Hauler station: 0.9 m inboard of her hauler anchor, 0.9 m fore and aft of it (where she stands and a pot lands). Bait and crates: the starboard 1.4 m of the 0.9 m forward of the transom. The lane is kept clear on the sole only; the washboard above it may take stacks. Read off the sidecar''s hull.houseSpan and ANCHORS.hauler and the deck''s own cockpit bounds.'
   AreaIds:
   - cockpit
+  SoleOutlineMeters:
+  - {x: 1.108, y: -4.3}
+  - {x: 1.237, y: -3.632}
+  - {x: 1.339, y: -2.963}
+  - {x: 1.388, y: -2.295}
+  - {x: 1.385, y: -1.626}
+  - {x: 1.364, y: -0.958}
+  - {x: 1.312, y: -0.289}
+  - {x: 1.218, y: 0.379}
+  - {x: 1.091, y: 1.048}
+  - {x: 0.901, y: 1.716}
+  - {x: 0.686, y: 2.385}
+  - {x: 0.436, y: 3.053}
+  - {x: -0.436, y: 3.053}
+  - {x: -0.686, y: 2.385}
+  - {x: -0.901, y: 1.716}
+  - {x: -1.091, y: 1.048}
+  - {x: -1.218, y: 0.379}
+  - {x: -1.312, y: -0.289}
+  - {x: -1.364, y: -0.958}
+  - {x: -1.385, y: -1.626}
+  - {x: -1.388, y: -2.295}
+  - {x: -1.339, y: -2.963}
+  - {x: -1.237, y: -3.632}
+  - {x: -1.108, y: -4.3}
   Reserves:
   - Kind: 0
     Min: {x: -9, y: 0.17}

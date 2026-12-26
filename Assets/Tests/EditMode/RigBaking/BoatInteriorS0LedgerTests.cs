@@ -141,8 +141,8 @@ namespace HiddenHarbours.Tests.RigBaking
         [Test]
         public void TheCommittedLedgerCoversEveryHullFamilyInTheKit()
         {
-            Assert.AreEqual(5, Committed().Count,
-                            "five remaining kit families after both sport fishers, both stern trawlers and the side dragger moved to walks");
+            Assert.AreEqual(4, Committed().Count,
+                            "four remaining kit families after both sport fishers, both stern trawlers, the side dragger and the Cape Islander moved to walks");
         }
 
         [Test]
@@ -185,12 +185,12 @@ namespace HiddenHarbours.Tests.RigBaking
                 "no hull is on a forked rig any more — the cape's merge closed the last fork");
 
             CollectionAssert.AreEqual(
-                new[] { "capeIslanderIsoRig", "coastalPacketIsoRig", "lobsterBoatIsoRig",
+                new[] { "coastalPacketIsoRig", "lobsterBoatIsoRig",
                         "lobsterBoatVariantsIsoRig",
                         "tankerIsoRig" },
                 byVerdict[BoatInteriorS0Verdict.Clean],
-                "five remaining families clear — 22 sidecars once the eighteen " +
-                "lobster variants are counted");
+                "four remaining families clear — 19 sidecars once the sixteen " +
+                "lobster variants still on the kit are counted");
         }
 
         [Test]
@@ -215,26 +215,15 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void TheCapeIsCleanAndTheAskSheClearedOnWasAMergeNotAReMeasure()
+        public void TheCapeLeftTheLedgerWhenHerWalkTookOver()
         {
-            // Until 2026-08-27 this test pinned her FORKED-RIG refusal — a distinction that cost a
-            // wrong verdict to learn (her rooms were SOUND; "stale" would have sent upstream to
-            // re-measure, which could not even be done: boatInteriorRig.js drops a hull whose rig
-            // has no loft). The rig merge the ask demanded landed as the third sha 60d127c3… —
-            // repo main as the base, the kit's aft door and published loft re-applied — and the
-            // verdict flipped to CLEAN in the ledger's dated _corrections entry. This now pins the
-            // DISCHARGED state, and that the recorded ask is still the historical merge ask: if the
-            // ledger ever re-refuses her, or the ask is rewritten into a re-measure, this reds.
-            BoatInteriorS0Entry cape = BoatInteriorS0Ledger.For(Committed(), "capeIslanderIsoRig");
-
-            Assert.AreEqual(BoatInteriorS0Verdict.Clean, cape.Verdict,
-                            "the cape's fork was closed by the rig merge (third sha 60d127c3…) — " +
-                            "a non-CLEAN verdict here means she regressed or the ledger was rewritten");
-            Assert.IsTrue(cape.IsClean, "clean builds — the merged rig is main's and the kit's, byte for byte");
-            StringAssert.Contains("merge", cape.UpstreamAsk.ToLowerInvariant(),
-                                  "the ask she cleared on was a rig merge, and it stays recorded as one");
-            Assert.IsFalse(cape.UpstreamAsk.ToLowerInvariant().Contains("re-measure against main"),
-                           "main's rig published no loft then — measuring against it would have deleted her from the kit");
+            // The ledger clears interior sidecars. She has none since she was redrawn on the hull layout: a row
+            // left behind would clear bytes that no longer exist.
+            Assert.IsFalse(Committed().ContainsKey("capeIslanderIsoRig"));
+            Assert.IsFalse(File.Exists(Path.Combine(RepoRoot,
+                "docs/art/rigs/boat-interiors-kit/capeIslanderIsoRig.interior.json")));
+            Assert.IsTrue(File.Exists(Path.Combine(RepoRoot,
+                "docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json")));
         }
 
         [Test]
