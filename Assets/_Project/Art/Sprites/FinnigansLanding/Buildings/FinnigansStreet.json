@@ -1336,7 +1336,7 @@
      "id": "street.finnigans_lamp_basket_1",
      "picture": "LampBasket",
      "at": [
-      -144.3,
+      -134.3,
       40.75
      ],
      "solid": [
@@ -1368,7 +1368,7 @@
      "id": "street.finnigans_lamp_basket_2",
      "picture": "LampBasket",
      "at": [
-      -134.3,
+      -126.6,
       40.75
      ],
      "solid": [
@@ -1400,7 +1400,7 @@
      "id": "street.finnigans_lamp_basket_3",
      "picture": "LampBasket",
      "at": [
-      -126.6,
+      -114.3,
       40.75
      ],
      "solid": [
@@ -1432,7 +1432,7 @@
      "id": "street.finnigans_lamp_basket_4",
      "picture": "LampBasket",
      "at": [
-      -114.3,
+      -106.2,
       40.75
      ],
      "solid": [
@@ -1464,7 +1464,7 @@
      "id": "street.finnigans_lamp_basket_5",
      "picture": "LampBasket",
      "at": [
-      -106.2,
+      -95.4,
       40.75
      ],
      "solid": [
@@ -1496,7 +1496,7 @@
      "id": "street.finnigans_lamp_basket_6",
      "picture": "LampBasket",
      "at": [
-      -95.4,
+      -85.7,
       40.75
      ],
      "solid": [
@@ -1528,7 +1528,7 @@
      "id": "street.finnigans_lamp_basket_7",
      "picture": "LampBasket",
      "at": [
-      -85.7,
+      -75.7,
       40.75
      ],
      "solid": [
@@ -1560,7 +1560,7 @@
      "id": "street.finnigans_lamp_basket_8",
      "picture": "LampBasket",
      "at": [
-      -75.7,
+      -65.7,
       40.75
      ],
      "solid": [
@@ -1592,38 +1592,6 @@
      "id": "street.finnigans_lamp_basket_9",
      "picture": "LampBasket",
      "at": [
-      -65.7,
-      40.75
-     ],
-     "solid": [
-      [
-       -0.25,
-       -0.16,
-       0.25,
-       0.16
-      ]
-     ],
-     "lamps": [
-      {
-       "kind": "post",
-       "x": 0,
-       "y": 0,
-       "z": 3.26,
-       "ground": true
-      }
-     ],
-     "glass": {
-      "file": "FinnigansLampBasketGlass.png",
-      "w": 8,
-      "h": 8,
-      "px": 4,
-      "py": 84
-     }
-    },
-    {
-     "id": "street.finnigans_lamp_basket_10",
-     "picture": "LampBasket",
-     "at": [
       -55.5,
       40.75
      ],
@@ -1653,7 +1621,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_11",
+     "id": "street.finnigans_lamp_basket_10",
      "picture": "LampBasket",
      "at": [
       -46.5,
@@ -1738,7 +1706,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_12",
+     "id": "street.finnigans_lamp_basket_11",
      "picture": "LampBasket",
      "at": [
       -142.6,
@@ -1770,7 +1738,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_13",
+     "id": "street.finnigans_lamp_basket_12",
      "picture": "LampBasket",
      "at": [
       -132.4,
@@ -1802,7 +1770,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_14",
+     "id": "street.finnigans_lamp_basket_13",
      "picture": "LampBasket",
      "at": [
       -126,
@@ -1834,7 +1802,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_15",
+     "id": "street.finnigans_lamp_basket_14",
      "picture": "LampBasket",
      "at": [
       -111,
@@ -1866,7 +1834,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_16",
+     "id": "street.finnigans_lamp_basket_15",
      "picture": "LampBasket",
      "at": [
       -93.8,
@@ -1898,7 +1866,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_17",
+     "id": "street.finnigans_lamp_basket_16",
      "picture": "LampBasket",
      "at": [
       -78,
@@ -1930,7 +1898,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_18",
+     "id": "street.finnigans_lamp_basket_17",
      "picture": "LampBasket",
      "at": [
       -67,
@@ -1962,7 +1930,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_19",
+     "id": "street.finnigans_lamp_basket_18",
      "picture": "LampBasket",
      "at": [
       -56.6,
@@ -1994,7 +1962,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_basket_20",
+     "id": "street.finnigans_lamp_basket_19",
      "picture": "LampBasket",
      "at": [
       -44.6,
@@ -2125,70 +2093,6 @@
      "id": "street.finnigans_lamp_acorn_4",
      "picture": "LampAcorn",
      "at": [
-      -116.4,
-      57
-     ],
-     "solid": [
-      [
-       -0.25,
-       -0.16,
-       0.25,
-       0.16
-      ]
-     ],
-     "lamps": [
-      {
-       "kind": "post",
-       "x": 0,
-       "y": 0,
-       "z": 4.57,
-       "ground": true
-      }
-     ],
-     "glass": {
-      "file": "FinnigansLampAcornGlass.png",
-      "w": 14,
-      "h": 17,
-      "px": 7,
-      "py": 121
-     }
-    },
-    {
-     "id": "street.finnigans_lamp_acorn_5",
-     "picture": "LampAcorn",
-     "at": [
-      -88.8,
-      57.6
-     ],
-     "solid": [
-      [
-       -0.25,
-       -0.16,
-       0.25,
-       0.16
-      ]
-     ],
-     "lamps": [
-      {
-       "kind": "post",
-       "x": 0,
-       "y": 0,
-       "z": 4.57,
-       "ground": true
-      }
-     ],
-     "glass": {
-      "file": "FinnigansLampAcornGlass.png",
-      "w": 14,
-      "h": 17,
-      "px": 7,
-      "py": 121
-     }
-    },
-    {
-     "id": "street.finnigans_lamp_acorn_6",
-     "picture": "LampAcorn",
-     "at": [
       -151.6,
       60.85
      ],
@@ -2218,7 +2122,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_7",
+     "id": "street.finnigans_lamp_acorn_5",
      "picture": "LampAcorn",
      "at": [
       -137,
@@ -2250,7 +2154,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_8",
+     "id": "street.finnigans_lamp_acorn_6",
      "picture": "LampAcorn",
      "at": [
       -127.2,
@@ -2282,39 +2186,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_9",
-     "picture": "LampAcorn",
-     "at": [
-      -115.9,
-      60.85
-     ],
-     "solid": [
-      [
-       -0.25,
-       -0.16,
-       0.25,
-       0.16
-      ]
-     ],
-     "lamps": [
-      {
-       "kind": "post",
-       "x": 0,
-       "y": 0,
-       "z": 4.57,
-       "ground": true
-      }
-     ],
-     "glass": {
-      "file": "FinnigansLampAcornGlass.png",
-      "w": 14,
-      "h": 17,
-      "px": 7,
-      "py": 121
-     }
-    },
-    {
-     "id": "street.finnigans_lamp_acorn_10",
+     "id": "street.finnigans_lamp_acorn_7",
      "picture": "LampAcorn",
      "at": [
       -104,
@@ -2331,7 +2203,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_11",
+     "id": "street.finnigans_lamp_acorn_8",
      "picture": "LampAcorn",
      "at": [
       -93,
@@ -2348,7 +2220,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_12",
+     "id": "street.finnigans_lamp_acorn_9",
      "picture": "LampAcorn",
      "at": [
       -73.4,
@@ -2365,7 +2237,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_13",
+     "id": "street.finnigans_lamp_acorn_10",
      "picture": "LampAcorn",
      "at": [
       -59,
@@ -2382,7 +2254,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_14",
+     "id": "street.finnigans_lamp_acorn_11",
      "picture": "LampAcorn",
      "at": [
       -47,
@@ -2399,7 +2271,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_15",
+     "id": "street.finnigans_lamp_acorn_12",
      "picture": "LampAcorn",
      "at": [
       -34.5,
@@ -2431,7 +2303,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_16",
+     "id": "street.finnigans_lamp_acorn_13",
      "picture": "LampAcorn",
      "at": [
       -124,
@@ -2463,7 +2335,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_17",
+     "id": "street.finnigans_lamp_acorn_14",
      "picture": "LampAcorn",
      "at": [
       -114.8,
@@ -2495,7 +2367,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_18",
+     "id": "street.finnigans_lamp_acorn_15",
      "picture": "LampAcorn",
      "at": [
       -150.8,
@@ -2527,7 +2399,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_19",
+     "id": "street.finnigans_lamp_acorn_16",
      "picture": "LampAcorn",
      "at": [
       -142.9,
@@ -2559,7 +2431,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_20",
+     "id": "street.finnigans_lamp_acorn_17",
      "picture": "LampAcorn",
      "at": [
       -133.6,
@@ -2591,7 +2463,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_21",
+     "id": "street.finnigans_lamp_acorn_18",
      "picture": "LampAcorn",
      "at": [
       -104.6,
@@ -2608,7 +2480,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_22",
+     "id": "street.finnigans_lamp_acorn_19",
      "picture": "LampAcorn",
      "at": [
       -90,
@@ -2640,7 +2512,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_23",
+     "id": "street.finnigans_lamp_acorn_20",
      "picture": "LampAcorn",
      "at": [
       -81.2,
@@ -2672,7 +2544,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_24",
+     "id": "street.finnigans_lamp_acorn_21",
      "picture": "LampAcorn",
      "at": [
       -72.4,
@@ -2689,7 +2561,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_25",
+     "id": "street.finnigans_lamp_acorn_22",
      "picture": "LampAcorn",
      "at": [
       -64.6,
@@ -2721,7 +2593,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_26",
+     "id": "street.finnigans_lamp_acorn_23",
      "picture": "LampAcorn",
      "at": [
       -56,
@@ -2753,7 +2625,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_27",
+     "id": "street.finnigans_lamp_acorn_24",
      "picture": "LampAcorn",
      "at": [
       -40,
@@ -2785,7 +2657,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_28",
+     "id": "street.finnigans_lamp_acorn_25",
      "picture": "LampAcorn",
      "at": [
       -29.4,
@@ -2851,7 +2723,7 @@
      "lamps": []
     },
     {
-     "id": "street.finnigans_lamp_acorn_29",
+     "id": "street.finnigans_lamp_acorn_26",
      "picture": "LampAcorn",
      "at": [
       -67.8,
@@ -2883,7 +2755,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_30",
+     "id": "street.finnigans_lamp_acorn_27",
      "picture": "LampAcorn",
      "at": [
       -81.8,
@@ -2915,7 +2787,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_31",
+     "id": "street.finnigans_lamp_acorn_28",
      "picture": "LampAcorn",
      "at": [
       -122.6,
@@ -2947,7 +2819,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_32",
+     "id": "street.finnigans_lamp_acorn_29",
      "picture": "LampAcorn",
      "at": [
       -89.4,
@@ -2979,7 +2851,7 @@
      }
     },
     {
-     "id": "street.finnigans_lamp_acorn_33",
+     "id": "street.finnigans_lamp_acorn_30",
      "picture": "LampAcorn",
      "at": [
       -10.4,
@@ -3043,7 +2915,7 @@
        "x": 0,
        "y": 0,
        "z": 1.22,
-       "ground": true
+       "ground": false
       },
       {
        "kind": "lamp #ffcf8a",
@@ -3089,7 +2961,7 @@
        "x": 0,
        "y": 0,
        "z": 1.22,
-       "ground": true
+       "ground": false
       },
       {
        "kind": "lamp #ffcf8a",
@@ -3135,7 +3007,7 @@
        "x": 0,
        "y": 0,
        "z": 1.22,
-       "ground": true
+       "ground": false
       },
       {
        "kind": "lamp #ffcf8a",
@@ -3181,7 +3053,7 @@
        "x": 0,
        "y": 0,
        "z": 1.22,
-       "ground": true
+       "ground": false
       },
       {
        "kind": "lamp #ffcf8a",
@@ -3244,7 +3116,7 @@
        "x": 0,
        "y": 0,
        "z": 1.22,
-       "ground": true
+       "ground": false
       },
       {
        "kind": "lamp #ffcf8a",
@@ -3290,7 +3162,7 @@
        "x": 0,
        "y": 0,
        "z": 1.22,
-       "ground": true
+       "ground": false
       },
       {
        "kind": "lamp #ffcf8a",

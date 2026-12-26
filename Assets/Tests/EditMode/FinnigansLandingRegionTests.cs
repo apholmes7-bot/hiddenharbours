@@ -228,7 +228,7 @@ namespace HiddenHarbours.Tests.EditMode
             finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene); }
             var held = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(Plan.ScenePath);
             try { Assert.That(FinnigansLandingBuildings.Check(held), Is.EqualTo("31 buildings in 3 rows, 29 with lit glass, 28 window pools, 44 building lamps"));
-                  Assert.That(FinnigansLandingBuildings.CheckStreet(held), Is.EqualTo("148 street pieces, 37 trees, 94 street lamps")); }
+                  Assert.That(FinnigansLandingBuildings.CheckStreet(held), Is.EqualTo("144 street pieces, 37 trees, 90 street lamps")); }
             finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(held); }
             Assert.That(EditorBuildSettings.scenes.Any(s => s.path == Plan.ScenePath && s.enabled), Is.True);
         }
