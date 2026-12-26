@@ -27,7 +27,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 11
-    StationId: station.finnigans.flower_stall_2
+    StationId: station.finnigans.flower_stall
     Activity: 2
     Why: at the flower stall
     Uninterruptible: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 15
-    StationId: station.finnigans.exchange_walk_2
+    StationId: station.finnigans.exchange_walk
     Activity: 1
     Why: outside the exchange
     Uninterruptible: 0

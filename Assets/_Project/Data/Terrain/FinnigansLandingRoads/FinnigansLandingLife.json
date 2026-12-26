@@ -353,6 +353,16 @@
    "why": "at the bread stall"
   },
   {
+   "id": "station.finnigans.bread_stall_3",
+   "at": [
+    -142.6,
+    35.15
+   ],
+   "heading": 0,
+   "node": "market",
+   "why": "at the bread stall"
+  },
+  {
    "id": "station.finnigans.produce_stall",
    "at": [
     -145.4,
@@ -423,16 +433,6 @@
    "why": "at the flower stall"
   },
   {
-   "id": "station.finnigans.flower_stall_2",
-   "at": [
-    -65.6,
-    35.2
-   ],
-   "heading": 0,
-   "node": "promenade_east",
-   "why": "at the flower stall"
-  },
-  {
    "id": "station.finnigans.post_window",
    "at": [
     -146.2,
@@ -488,7 +488,7 @@
     -99.5,
     48.7
    ],
-   "heading": 135,
+   "heading": 180,
    "node": "hotel",
    "why": "outside the hotel, looking at the harbour"
   },
@@ -499,6 +499,16 @@
     48.7
    ],
    "heading": 225,
+   "node": "hotel",
+   "why": "outside the hotel, looking at the harbour"
+  },
+  {
+   "id": "station.finnigans.hotel_walk_3",
+   "at": [
+    -100.5,
+    48.7
+   ],
+   "heading": 135,
    "node": "hotel",
    "why": "outside the hotel, looking at the harbour"
   },
@@ -678,7 +688,17 @@
     -94.4,
     48.6
    ],
-   "heading": 180,
+   "heading": 135,
+   "node": "hotel_corner",
+   "why": "at the kerb by the hotel, waiting"
+  },
+  {
+   "id": "station.finnigans.hotel_kerb_2",
+   "at": [
+    -93.4,
+    48.6
+   ],
+   "heading": 225,
    "node": "hotel_corner",
    "why": "at the kerb by the hotel, waiting"
   },
@@ -706,16 +726,6 @@
    "id": "station.finnigans.news_boxes",
    "at": [
     -60.6,
-    48.05
-   ],
-   "heading": 0,
-   "node": "exchange",
-   "why": "at the news boxes"
-  },
-  {
-   "id": "station.finnigans.news_boxes_2",
-   "at": [
-    -59.6,
     48.05
    ],
    "heading": 0,
@@ -757,6 +767,16 @@
    "id": "station.finnigans.chandlery_window",
    "at": [
     -136.2,
+    68.1
+   ],
+   "heading": 0,
+   "node": "post",
+   "why": "at the chandlery window"
+  },
+  {
+   "id": "station.finnigans.chandlery_window_2",
+   "at": [
+    -135.2,
     68.1
    ],
    "heading": 0,
@@ -870,7 +890,17 @@
     -128.6,
     67.9
    ],
-   "heading": 180,
+   "heading": 135,
+   "node": "main_corner",
+   "why": "talking by the grocer's"
+  },
+  {
+   "id": "station.finnigans.grocer_walk_2",
+   "at": [
+    -127.6,
+    67.9
+   ],
+   "heading": 225,
    "node": "main_corner",
    "why": "talking by the grocer's"
   },

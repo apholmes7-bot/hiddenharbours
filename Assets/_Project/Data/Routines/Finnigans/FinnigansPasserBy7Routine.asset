@@ -105,7 +105,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 10
-      StationId: station.finnigans.bread_stall_2
+      StationId: station.finnigans.bread_stall_3
       Activity: 2
       Why: at the bread stall
       Uninterruptible: 0
@@ -115,9 +115,9 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 12.5
-      StationId: station.finnigans.hotel_window
+      StationId: station.finnigans.hardware_walk
       Activity: 3
-      Why: reading the board by the hotel
+      Why: on the walk by the hardware
       Uninterruptible: 0
       RegionId: 
       CrossingCarrierId: 
@@ -145,7 +145,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 18
-      StationId: station.finnigans.hotel_walk
+      StationId: station.finnigans.hotel_walk_2
       Activity: 3
       Why: outside the hotel, looking at the harbour
       Uninterruptible: 0

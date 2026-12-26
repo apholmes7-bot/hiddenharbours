@@ -115,7 +115,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 16
-      StationId: station.finnigans.chandlery_window
+      StationId: station.finnigans.chandlery_window_2
       Activity: 2
       Why: at the chandlery window
       Uninterruptible: 0

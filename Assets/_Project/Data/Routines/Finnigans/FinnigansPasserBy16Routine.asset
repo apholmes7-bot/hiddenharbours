@@ -17,9 +17,9 @@ MonoBehaviour:
   Npc: {fileID: 11400000, guid: ee54c2bbe2da1fb51a40fd022d0a5e25, type: 2}
   Entries:
   - StartHour: 0.8
-    StationId: station.finnigans.exchange_corner
+    StationId: station.finnigans.chapel_walk
     Activity: 1
-    Why: on the corner, looking at the freight quay
+    Why: on the walk by the chapel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
