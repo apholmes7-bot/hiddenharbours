@@ -52,7 +52,7 @@ MonoBehaviour:
   StringStart: {x: 262, y: 16}
   StringBearingDegrees: 0
   PotCount: 6
-  StringPots: 80
+  StringPots: 63
   PotsPerTrip: 45
   ReloadSecondsPerPot: 4
   ShoreStack:
