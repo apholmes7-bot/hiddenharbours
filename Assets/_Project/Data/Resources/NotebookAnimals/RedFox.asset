@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: RedFox
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.red_fox
+  SubjectId: wildlife.red_fox
+  Name: 'Red Fox'
+  Chapter: 3
+  WaitsForAGoodPicture: 1
+  Order: 6
+  GrownCm: 105
+  CmAtOneKg: 0
+  Measure: 0
+  SpanFrom: 0
+  SpanTo: 1
+  ShortText:
+  - 'Dawn and evening.'
+  - 'Mind the wind.'
+  LongText:
+  - 'Field edges, at dawn and evening.'
+  - 'Listens in the grass, then leaps.'
+  Plates:
+  - Key: NotebookPages/RedFox_plate
+    Drawn:
+      x: 3
+      y: 3
+      width: 131
+      height: 66
+  - Key: NotebookPages/RedFox_plate_middle
+    Drawn:
+      x: 3
+      y: 3
+      width: 82
+      height: 42
+  - Key: NotebookPages/RedFox_plate_small
+    Drawn:
+      x: 3
+      y: 3
+      width: 52
+      height: 26
+  Icon:
+    Key: NotebookPages/RedFox_plate_small
+    Drawn:
+      x: 3
+      y: 3
+      width: 52
+      height: 26

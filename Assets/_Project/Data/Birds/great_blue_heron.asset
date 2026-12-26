@@ -798,3 +798,58 @@ MonoBehaviour:
   - {fileID: 21301018, guid: 77ef98c3483056e4054d2e6a91897d3a, type: 3}
   - {fileID: 21301020, guid: 77ef98c3483056e4054d2e6a91897d3a, type: 3}
   - {fileID: 21301022, guid: 77ef98c3483056e4054d2e6a91897d3a, type: 3}
+  Photo:
+  - State: fly
+    Pose: 2
+    Moment:
+  - State: glide
+    Pose: 2
+    Moment:
+  - State: takeoff
+    Pose: 2
+    Moment:
+  - State: land
+    Pose: 2
+    Moment:
+  - State: stand
+    Pose: 3
+    Moment: moment.heron_fishing
+  - State: stalk
+    Pose: 3
+    Moment: moment.heron_fishing
+  - State: settle
+    Pose: 3
+    Moment: moment.heron_fishing
+  - State: poise
+    Pose: 3
+    Moment: moment.heron_poise
+  - State: strike
+    Pose: 3
+    Moment: moment.heron_strike
+  - State: swallow
+    Pose: 3
+    Moment: moment.heron_strike
+  - State: roost
+    Pose: 0
+    Moment:
+  - State: stand_dry
+    Pose: 0
+    Moment:
+  - State: walk_dry
+    Pose: 0
+    Moment:
+  - State: preen
+    Pose: 0
+    Moment:
+  - State: alert
+    Pose: 1
+    Moment:
+  - State: alert_dry
+    Pose: 1
+    Moment:
+  - State: crouch
+    Pose: 1
+    Moment:
+  - State: alarm
+    Pose: 1
+    Moment:

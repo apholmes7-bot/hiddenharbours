@@ -8,14 +8,14 @@ and checked in Node. Places are in `layouts.json`, words in `data/`. Words, note
 | Page | Saved or known already | Not there yet |
 |---|---|---|
 | Animal, caught | `CaughtSpeciesDto`: id, name, count, weight of the best one. Length comes out of the weight (`CatchSize.LengthMeters`) | **Day, hour and place of the best one.** Until the save has them, leave out those two lines (`review/9-with-what-is-saved-today-1x.png`) |
-| Animal, seen | `PhotoRecordDto`: subjects, game time, place. Count the pictures, take the earliest | A subject for each animal. `PhotoCamera.asset` names only the grey seal, and only at St Peters |
+| Animal, seen | `PhotoRecordDto`: subjects, game time, place. Count the pictures, take the earliest | Nothing. The fox, the hare and the five birds have a subject and a page, and theirs waits for a good picture (`WaitsForAGoodPicture`) |
 | Index | The same two lists | The order first caught is not saved; use the order of `data/animals.json` |
 | Tide | All of it, worked out from the time: `TideModel.Height`, `TideAlmanac.FindTurns`. The flats are bare under the soft-shell clam's highest tide (0 m) | Nothing |
 | Album | Picture 48 x 34, day, place, subjects; up to 60 pictures | **Who asked for it.** The record has no such field. Without one, draw no ribbon and no third line |
 | How-to | Nothing needed, five fixed pages | A rule for when each page appears. Lean: when the thing is first in the hands |
 | Island map | | An empty spread is kept, tab MAP. The map is separate work |
 
-There is no page for animals put back, though `ReleasedCount` is saved. Whales, porpoise and seals are in SEEN and nowhere else; the words are
+There is no page for animals put back, though `ReleasedCount` is saved. Whales, porpoise, seals, the fox, the hare and the birds are in SEEN and nowhere else; the words are
 "Seen, never caught", the length is that of a grown animal, and no weight is shown.
 
 **Two lengths.** The game has one number for every fish (0.477 m for one kilogram). `data/animals.json` has one per animal: the fish from the
