@@ -128,21 +128,6 @@
    ]
   },
   {
-   "region": "region.coddle_cove",
-   "name": "Coddle Cove",
-   "kind": null,
-   "atM": null,
-   "where": "To be placed by hand.",
-   "placed": "to be placed by hand",
-   "why": [
-    "The first sketch of the cove. Its file gives no size and it is not on the world map, so there is nothing to measure."
-   ],
-   "readFrom": [
-    "Assets/_Project/Data/Regions/CoddleCove.asset",
-    "docs/architecture/world-frame.md"
-   ]
-  },
-  {
    "region": "region.east_water",
    "name": "The East Water (working name)",
    "sizeM": [760, 520],

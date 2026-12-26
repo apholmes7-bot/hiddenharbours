@@ -107,7 +107,7 @@ The rule is one marked place in each region, 16 x 16 m, in three kinds: a mown f
 
 It must lie clear of roofs, trees, wires and boats' masts, and a player must be able to walk from the gate to the road.
 
-Seven spots are proposed so far, five of them in the game as it is. Coddle Cove and Harbour Mouth are still to choose. The six far ports (East Point, Martin Islands, Hollett’s Harbour, Port Harding, Port St. Aubin, Kingsbridge) have none yet, because their plans are still open; where the world chart puts a runway, the end of it will do. The reasons, and what is still to be looked at, are in `docs/art/rigs/superyachts-1/landing/sites.json`. None has been walked in the game.
+Seven spots are proposed so far, five of them in the game as it is. Harbour Mouth is still to choose. The six far ports (East Point, Martin Islands, Hollett’s Harbour, Port Harding, Port St. Aubin, Kingsbridge) have none yet, because their plans are still open; where the world chart puts a runway, the end of it will do. The reasons, and what is still to be looked at, are in `docs/art/rigs/superyachts-1/landing/sites.json`. None has been walked in the game.
 
 | Region | Kind | Middle of the circle | Where |
 |---|---|---|---|
@@ -118,7 +118,7 @@ Seven spots are proposed so far, five of them in the game as it is. Coddle Cove 
 | St Peters Island | field | (-12, -24) | the meadow between the Storm Pond and the Heath Path; not in a south-west gale |
 | New Scotland (planned) | gravel | (-153, 147) | the west heath above the shore road, clear of the city plan too |
 | West River (planned) | field | (4, 8) | the mill field |
-| Harbour Mouth (planned), Coddle Cove | - | still to choose | nothing to measure yet, or only crops |
+| Harbour Mouth (planned) | - | still to choose | nothing to measure yet, or only crops |
 | The three waters | - | none | open sea: she lands on a yacht |
 
 No region needs the quay corner yet. It is drawn for a port that has no field.

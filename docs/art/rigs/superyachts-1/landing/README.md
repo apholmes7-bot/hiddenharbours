@@ -43,7 +43,7 @@ node landing/look.mjs             judging pictures, into landing/review (not kep
 
 ## Still to do or to choose
 
-- Coddle Cove and Harbour Mouth are left to be placed by hand; the waters need none; the six far ports have none yet, because their plans are still open. No spot has been walked in the game.
+- Harbour Mouth is left to be placed by hand; the waters need none; the six far ports have none yet, because their plans are still open. No spot has been walked in the game.
 - The height of the ground was measured only at Finnigan's Landing, New Scotland and West River; elsewhere the sheets are not in the repository.
 - Snow covers the place itself, not the field round it: that is the game's own snow.
 - The quay's face and the water in the review sheets are stand-ins.
