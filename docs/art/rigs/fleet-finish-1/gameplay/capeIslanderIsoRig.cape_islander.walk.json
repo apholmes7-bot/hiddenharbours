@@ -5,7 +5,7 @@
  "hull": "cape_islander",
  "label": "Cape boat",
  "kind": "cabin",
- "derivedFromRigSha256": "56f6ba0a5681934b77bfa2a95eefbb0670ba5f9069fe215b294f6911d481deb8",
+ "derivedFromRigSha256": "6554f99f93d5aa01b6cc52851e916d5b9872be646432f0c198249c050a84ef56",
  "authoring": "Written by the rig: CapeIslanderIso.byId('cape_islander').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

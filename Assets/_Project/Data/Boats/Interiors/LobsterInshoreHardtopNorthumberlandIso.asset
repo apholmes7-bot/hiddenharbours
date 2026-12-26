@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/lobsterBoatVariantsIsoRig.lobster_inshore_hardtop_northumberland.walk.json
   SourceInteriorRig: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
   SourceHullRig: docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js
-  InteriorRigSha256: b4c97efd7a339250f4bc782aba72a1f934f57621034127030cdb7d525b664a6f
-  HullRigSha256: b4c97efd7a339250f4bc782aba72a1f934f57621034127030cdb7d525b664a6f
+  InteriorRigSha256: 1586d7f35d7a3880b21d49a8cf87a7c16965c55747b9e91554bbf44c159eb941
+  HullRigSha256: 1586d7f35d7a3880b21d49a8cf87a7c16965c55747b9e91554bbf44c159eb941
   PixelsPerMetre: 32
   CellPixels: {x: 480, y: 420}
   PivotPixels: {x: 240, y: 232}
@@ -237,7 +237,7 @@ MonoBehaviour:
     FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: cooler
     Action: food_storage
-    ReachPoint: {x: -0.3, y: 1.6, z: 0.44}
+    ReachPoint: {x: -0.3, y: 1.5, z: 0.44}
     ReachMetres: 0
     VisibleFacings: []
     BunkLevel: 

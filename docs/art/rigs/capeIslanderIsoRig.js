@@ -1020,7 +1020,7 @@
         { id:'prep', action:'prep', label:'Prep board', prompt:'Prepare food', at:at([(U.stove.x0+U.stove.x1)/2,lerp(U.stove.y0,U.stove.y1,0.80),DECK+0.92]), reach:near('house',U.stove.x1+R,cy[2]), area:'house' },
         { id:'pantry_locker', action:'food_storage', kitchen_storage:'kitchen_storage.pantry_locker', label:'Cupboard', prompt:'Open', at:at([U.stove.x1,lerp(U.stove.y0,U.stove.y1,0.27),DECK+0.45]), reach:near('house',U.stove.x1+R,cy[0]), area:'house' },
         { id:'locker', action:'storage', label:'Locker', prompt:'Open the locker', at:at(mid(U.locker,DECK+(U.locker.under?0.2:1))), reach:near('house',U.locker.x0-R,U.locker.under?U.locker.y1-0.12:(U.locker.y0+U.locker.y1)/2), area:'house' },
-        { id:'cooler', action:'food_storage', kitchen_storage:'kitchen_storage.cooler', label:'Cooler', prompt:'Open', at:at(mid(U.cooler,DECK+0.43)), reach:near('house',U.cooler.x0-R,(U.cooler.y0+U.cooler.y1)/2), area:'house' },
+        { id:'cooler', action:'food_storage', kitchen_storage:'kitchen_storage.cooler', label:'Cooler', prompt:'Open', at:at(mid(U.cooler,DECK+0.43)), reach:near('house',U.cooler.x0-R,U.berth?Math.min((U.cooler.y0+U.cooler.y1)/2,U.console.y0-R-0.11):(U.cooler.y0+U.cooler.y1)/2), area:'house' },   // with a berth across the house: a step aft of the berth's own place
         { id:'seat', action:'sit', furniture:rect(V.seat[0]-V.seatHalf,V.seat[1]-V.seatHalf,V.seat[0]+V.seatHalf,V.seat[1]+V.seatHalf).map((p)=>p.map(q3)), label:'Chair', prompt:'Sit', at:at(V.seat), reach:near('house',V.seat[0]-0.5,cy[3]), area:'house', waitsOn:['sit'] },
         { id:'anchor', action:'anchor', label:'Anchor', prompt:'Let go · weigh', at:at(bow), reach:near('foredeck',0,bow[1]-0.5), area:'foredeck' } ];
       const _excluded=[
