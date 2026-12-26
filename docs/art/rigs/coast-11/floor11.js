@@ -129,9 +129,12 @@
   }
   function sand(step) {
     const S = sheet(), s = 6500 + step * 47;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) S.put(x, y, noise(x, y, 90, 34, s + 1) > [.60, .55, .5][step] ? 'sand2' : 'sand', 2, noise(x, y, 90, 34, s + 1) * 2);
-    /* a few low ripples: long, two rows, one pale over one a shade down; they lie in families and fade at the ends */
-    for (let f = 0; f < [2, 5, 11][step]; f++) { const x0 = hash2(f, 1, s) * N, y0 = hash2(f, 2, s) * N; for (let q = 0; q < 3; q++) { const len = 22 + FL(hash2(f, q + 5, s) * 40), y1 = y0 + q * 9, xs = x0 + (hash2(f, q + 9, s) - .5) * 20;
+    /* damp lies in long low tongues, many and alike: one large patch of its own shape is found again every 8 m */
+    const damp = (x, y) => noise(x, y, 64, 9, s + 1, 1) * .8 + noise(x, y, 21, 7, s + 2, 1) * .2;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const v = damp(x, y); S.put(x, y, v > [.66, .64, .60][step] ? 'sand2' : 'sand', 2, v * 2); }
+    /* a few low ripples: long, two rows, one pale over one a shade down; they lie in families, spread over the tile, and fade at the ends */
+    const fam = [3, 6, 12][step], cols = [2, 2, 3][step], rows = Math.ceil(fam / cols);
+    for (let f = 0; f < fam; f++) { const x0 = (f % cols + .15 + .7 * hash2(f, 1, s)) * N / cols, y0 = (FL(f / cols) + .1 + .6 * hash2(f, 2, s)) * N / rows, n = 1 + FL(hash2(f, 4, s) * 3); for (let q = 0; q < n; q++) { const len = 18 + FL(hash2(f, q + 5, s) * 34), y1 = y0 + q * 8 + hash2(f, q + 20, s) * 3, xs = x0 + (hash2(f, q + 9, s) - .5) * 26;
       for (let d = 0; d < len; d++) { const y = RD(y1 + Math.sin((d / len + hash2(f, 3, s)) * 4) * 2), x = RD(xs + d); S.put(x, y, 'sand', 3); if (d > 3 && d < len - 3) S.put(x, y + 1, 'sand2', 2); } } }
     return { S, relief: 1.2 };
   }

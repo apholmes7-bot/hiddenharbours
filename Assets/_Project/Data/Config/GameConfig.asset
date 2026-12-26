@@ -1192,6 +1192,7 @@ MonoBehaviour:
   FreezerFishOriginMeters: {x: -0.26, y: 0.3}
   FreezerFishPitchMeters: {x: 0.52, y: 0.2}
   RegionCrossingHysteresisMetres: 0.25
+  VehicleRegionEdgeMetres: 1.25
   RegionPreloadDistanceMetres: 40
   RegionPreloadMinHeadingSpeed: 0.5
   RegionPreloadHeadingSeconds: 0.25

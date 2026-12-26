@@ -174,6 +174,51 @@ namespace HiddenHarbours.Tests.EditMode
                 "the same owned pot sets again — nothing was consumed, only relocated");
         }
 
+        // ---- which pot goes over ----------------------------------------------------------------------
+
+        [Test]
+        public void TheSetKey_PutsOverThePotHeHas_WithThatPotsBait()
+        {
+            // A new game owns one CRAB pot. The key used to offer only the lobster pot, so it could never be set.
+            var crab = ScriptableObject.CreateInstance<TrapDef>();
+            crab.Id = "trap.crab"; crab.DisplayName = "Crab Pot"; crab.RequiredBaitId = "bait.fish_scrap";
+            crab.SoakHours = 8f; crab.MinSoakDepthMeters = 1f; crab.MaxSoakDepthMeters = 20f;
+            _spawned.Add(crab);
+            var scrap = ScriptableObject.CreateInstance<BaitDef>();
+            scrap.Id = "bait.fish_scrap"; scrap.DisplayName = "Fish scrap";
+            _spawned.Add(scrap);
+            PotLocker.AddOwned(_save, crab.Id, 1);
+
+            var go = new GameObject("PlacedTrapService"); _spawned.Add(go);
+            var svc = go.AddComponent<PlacedTrapService>();
+            svc.Configure(new[] { _trap, crab }, new[] { _bait, scrap }, go.transform);
+            var dev = go.AddComponent<DevTrapInput>();
+            dev.Configure(svc, go.transform, _trap, _bait, "region.st_peters");
+
+            Assert.AreEqual(PlacedTrapService.PlaceResult.NoBait, dev.DropTrap(), "the crab pot wants its own bait, not the herring");
+            _save.BaitStock.Add(new BaitStock(scrap.Id, 1));
+            Assert.AreEqual(PlacedTrapService.PlaceResult.Placed, dev.DropTrap());
+            Assert.AreEqual(crab.Id, _save.PlacedTraps[0].TrapDefId);
+            Assert.AreEqual(scrap.Id, _save.PlacedTraps[0].BaitId);
+            Assert.AreEqual(10, _save.BaitStock[0].Count, "the herring is untouched");
+
+            PotLocker.AddOwned(_save, _trap.Id, 1);
+            PotLocker.AddOwned(_save, crab.Id, 1);
+            Assert.AreSame(_trap, svc.PotToSet(_trap, SavePlayerKeys.Local), "with both kinds spare the lobster pot goes first, as before");
+        }
+
+        [Test]
+        public void ASetPot_BelongsToTheRegionHeIsIn()
+        {
+            PotLocker.AddOwned(_save, _trap.Id, 1);
+            var svc = MakeService();
+            var dev = svc.gameObject.AddComponent<DevTrapInput>();
+            dev.Configure(svc, svc.transform, _trap, _bait, "region.st_peters");
+            GameServices.CurrentRegionId = "region.nine_mile_creek";
+            Assert.AreEqual(PlacedTrapService.PlaceResult.Placed, dev.DropTrap());
+            Assert.AreEqual("region.nine_mile_creek", _save.PlacedTraps[0].Region);
+        }
+
         // ---- the pot ABOARD counts against the locker -------------------------------------------------
 
         [Test]

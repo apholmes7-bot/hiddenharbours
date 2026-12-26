@@ -50,7 +50,9 @@ namespace HiddenHarbours.Tests.EditMode
                 if (stand == plain) continue;
                 moved++;
                 Assert.Less(stand.y, deck.HelmStationLocalMeters.y, $"{owner.Id}: aft of her helm, out of her house");
-                Assert.AreEqual(deck.HelmStationLocalMeters.x, stand.x, 1e-4f, $"{owner.Id}: on her helm's fore-and-aft line");
+                // A well in the deck there (the lease scow's engine) puts him beside it; any other hull keeps him on the line.
+                if (OnDeck(deck, new Vector2(deck.HelmStationLocalMeters.x, stand.y)))
+                    Assert.AreEqual(deck.HelmStationLocalMeters.x, stand.x, 1e-4f, $"{owner.Id}: on her helm's fore-and-aft line");
             }
             Debug.Log("[MooredSkipperStand]\n" + log);
             Assert.Greater(checkedHulls, 0, "at least one moored hull carries a skipper");

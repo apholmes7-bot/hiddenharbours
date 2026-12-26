@@ -28,7 +28,8 @@ namespace HiddenHarbours.Tools.Editor
             "Assets/_Project/Scenes/RicePoint.unity",
             "Assets/_Project/Scenes/Cumberland.unity",
             "Assets/_Project/Scenes/EastWater.unity",
-            "Assets/_Project/Scenes/SouthWater.unity"
+            "Assets/_Project/Scenes/SouthWater.unity",
+            "Assets/_Project/Scenes/FinnigansLanding.unity"
         };
 
         [MenuItem("Hidden Harbours/Build/Windows Player (slot required)")]
@@ -200,12 +201,19 @@ namespace HiddenHarbours.Tools.Editor
                 throw new BuildFailedException("The cliff face bake is incomplete.");
         }
 
+        /// <summary>The baked street floors. Their pictures are never committed, so a build bakes them first.</summary>
+        internal static readonly string[] RoadFloors =
+        {
+            "Assets/StreamingAssets/RoadFloor/NineMileCreek",
+            "Assets/StreamingAssets/RoadFloor/FinnigansLanding",
+        };
+
         static void EnsureRoadBake()
         {
-            const string root = "Assets/StreamingAssets/RoadFloor/NineMileCreek";
-            if (!File.Exists(Path.Combine(root, "RoadFloor.json")) ||
-                Directory.GetFiles(root, "*.png").Length == 0)
-                throw new BuildFailedException("Run tools/build/build-windows.ps1 to bake the road floor first.");
+            foreach (string root in RoadFloors)
+                if (!File.Exists(Path.Combine(root, "RoadFloor.json")) ||
+                    Directory.GetFiles(root, "*.png").Length == 0)
+                    throw new BuildFailedException("Run tools/build/build-windows.ps1 to bake the road floor first: " + root);
         }
 
         static void WriteReport(string output, BuildReport report, string[] scenes)

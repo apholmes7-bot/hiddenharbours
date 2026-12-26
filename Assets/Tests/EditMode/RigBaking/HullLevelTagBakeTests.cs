@@ -69,10 +69,16 @@ namespace HiddenHarbours.Tests.RigBaking
             finally { Object.DestroyImmediate(built.Mesh); }
         }
 
-        [Test]
-        public void MainHullWithoutRoles_KeepsTwoWideUvAndCommittedMeshBytes()
+        /// <summary>
+        /// A boat baked with today's bake keeps every byte. The Cape Islander was baked before a panel that begins with
+        /// three corners on one line took its facing from the whole panel (<see cref="RigMeshBuilder.FaceNormal"/>), so
+        /// on those panels alone her stored facing is laid into the fresh mesh first; every other byte still counts.
+        /// </summary>
+        [TestCase("lobsterBoat", 0)]
+        [TestCase("capeIslander", 1)]
+        public void MainHullWithoutRoles_KeepsTwoWideUvAndCommittedMeshBytes(string key, int oldFacings)
         {
-            var hull = Pass3Hulls.First();
+            var hull = Pass3Hulls.First(h => h.Key == key);
             var data = Extract(hull, out var host);
             using (host)
             {
@@ -87,10 +93,31 @@ namespace HiddenHarbours.Tests.RigBaking
                 {
                     Assert.That(built.Mesh.GetVertexAttributeDimension(VertexAttribute.TexCoord1), Is.EqualTo(2));
                     var committed = AssetDatabase.LoadAssetAtPath<HullMeshDef>(hull.MeshAssetPath);
+                    if (oldFacings > 0) Assert.That(LayInOldFacings(data, committed.Mesh, built.Mesh), Is.LessThanOrEqualTo(oldFacings),
+                        "panels baked before the cure; none is left once she is baked again");
                     Assert.That(RigMeshAssetBaker.MeshBytesEqual(committed.Mesh, built.Mesh), Is.True, hull.MeshId);
                 }
                 finally { Object.DestroyImmediate(built.Mesh); }
             }
+        }
+
+        /// <summary>Copies the stored facing of the panels that begin on one line into the fresh mesh; how many differed.</summary>
+        static int LayInOldFacings(RigMeshData data, Mesh committed, Mesh fresh)
+        {
+            Vector3[] old = committed.normals, now = fresh.normals;
+            Assert.That(old.Length, Is.EqualTo(now.Length));
+            int v = 0, differed = 0;
+            foreach (var face in data.Faces)
+            {
+                if (RigMeshBuilder.BeginsOnOneLine(face.V))
+                {
+                    if (old[v] != now[v]) differed++;
+                    System.Array.Copy(old, v, now, v, face.V.Length);
+                }
+                v += face.V.Length;
+            }
+            fresh.normals = now;
+            return differed;
         }
 
         /// <summary>

@@ -327,10 +327,10 @@ namespace HiddenHarbours.Tools.RigBaking
             int faceIndex = 0;
             foreach (var f in data.Faces)
             {
-                // The SAME normal the builder stores on every vertex of this face (first three
-                // verts, the rig's own convention) — the side LABEL the guard pass will decode
+                // The SAME normal the builder stores on every vertex of this face
+                // (FaceNormal) — the side LABEL the guard pass will decode
                 // against, so it must be this one and no recomputation of it.
-                faceNormals.Add(RigMeshBuilder.ObjectNormal(f.V[0], f.V[1], f.V[2]).ToVector3());
+                faceNormals.Add(RigMeshBuilder.FaceNormal(f.V).ToVector3());
                 for (int t = 1; t + 1 < f.V.Length; t++)
                 {
                     triA.Add(f.V[0].ToVector3());

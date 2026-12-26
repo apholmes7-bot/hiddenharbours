@@ -63,6 +63,8 @@ namespace HiddenHarbours.App
             EventBus.Unsubscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Unsubscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+            _boundVehicle?.LetGo();
+            _boundVehicle = null;
             // A rig switched off mid-fade must never leave the screen black: drop the fade and clear the cover.
             _seamFade.Reset();
             GameServices.SeamCoverAlpha = 0f;
@@ -478,6 +480,7 @@ namespace HiddenHarbours.App
             EnsureWorldFrame();
             WorldFrame frame = GameServices.WorldFrame;
             string here = GameServices.CurrentRegionId;
+            HoldDrivenVehicle(frame, here);                     // before the walker's and the boat's own rules
             if (frame == null || !frame.Contains(here)) return; // no frame, or a region off the map
             OpenSharedEdgesOnce(frame, here);                   // before anyone can reach a seam
             if (!TryGetMover(out Transform mover, out bool boatIsMover))
@@ -598,8 +601,25 @@ namespace HiddenHarbours.App
             return opened;
         }
 
+        IRegionBoundVehicle _boundVehicle;
+
+        /// <summary>
+        /// The vehicle the player is driving stays inside the region, on every side (<see cref="RegionDriveBounds"/> says how far,
+        /// and is where a later vehicle crossing opens an edge). Only hers: a parked, towed or carried vehicle is never told.
+        /// </summary>
+        void HoldDrivenVehicle(WorldFrame frame, string here)
+        {
+            IDriveSeat seat = _switcher != null && _switcher.Mode == ControlMode.Driving ? _switcher.DrivenSeat : null;
+            IRegionBoundVehicle driven = seat != null && seat.IsAlive && seat.Root != null
+                ? seat.Root.GetComponent<IRegionBoundVehicle>() : null;
+            if (!RegionDriveBounds.TryGet(frame, here, out Rect bounds)) driven = null;
+            if (_boundVehicle != null && !ReferenceEquals(_boundVehicle, driven)) _boundVehicle.LetGo();
+            _boundVehicle = driven;
+            driven?.KeepInside(bounds);
+        }
+
         /// <summary>Who is moving through the world: the walker on foot, or the boat with him aboard.
-        /// Driving is not handled here (a vehicle crossing is its own seam, not built).</summary>
+        /// Driving is not handled here: a driven vehicle does not cross (<see cref="HoldDrivenVehicle"/>).</summary>
         bool TryGetMover(out Transform mover, out bool boatIsMover)
         {
             mover = null;
