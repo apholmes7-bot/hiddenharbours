@@ -1,0 +1,6 @@
+'use strict';
+/* THE OIL STORE: one cell. The drawing is in ../pieces/oilstore.js. Steel gets no shine at dusk: what has one colour by day has one at dusk, as in the great yard */
+const { piece } = require('../build.cjs'), rig = 'new-scotland-2/lib/pieces/oilstore.js', L = { n2_oil_store: { storeys: [2.75], lampKind: 'door lamp', keepBare: /^(bar|valve|hose|bucket|lamp|win|door)\./ } };
+function even(c) { const N = c.w * c.h, by = new Map(), g = c.maps.normal, key = (a) => (c.day[a] << 16 | c.day[a + 1] << 8 | c.day[a + 2]) * 4096 + ((g[a] >> 4) << 8 | (g[a + 1] >> 4) << 4 | g[a + 2] >> 4); for (let i = 0; i < N; i++) { const a = i * 4; if (!c.day[a + 3]) continue; const k = key(a), v = c.dusk[a] << 16 | c.dusk[a + 1] << 8 | c.dusk[a + 2]; let m = by.get(k); if (!m) by.set(k, m = new Map()); m.set(v, (m.get(v) || 0) + 1); }
+  const to = new Map(); for (const [k, m] of by) { let best = 0, n = -1; for (const [v, q] of m) if (q > n || q === n && v < best) { n = q; best = v; } to.set(k, best); } for (let i = 0; i < N; i++) { const a = i * 4; if (!c.day[a + 3]) continue; const v = to.get(key(a)); c.dusk[a] = v >> 16; c.dusk[a + 1] = v >> 8 & 255; c.dusk[a + 2] = v & 255; } return c; }
+module.exports = { list: () => Object.keys(L), make: (n) => even(piece(n, n, {}, Object.assign({ rig, glass: () => 'on' }, L[n]))) };
