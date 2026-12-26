@@ -1,0 +1,21 @@
+{
+  "about": "Metres, measured on the drawn bodies: claws in, legs and feelers not counted. size_mm: the back shell as a gauge reads it (lobster: from the eye to the shell’s end; crab: across). out: lying, claws stretched; tuck: lying, claws drawn in; held: hanging from the hand.",
+  "beside": {"player":{"crown_m":1.782},"monique_landry":{"crown_m":1.565},"angus_gillis":{"crown_m":1.848},"junior_poirier":{"crown_m":1.762},"rene_chiasson":{"crown_m":1.945}},
+  "kinds": {
+    "lobster": [
+      {"size_mm":62,"out":{"long":0.223,"wide":0.098,"high":0.034},"tuck":{"long":0.222,"wide":0.092,"high":0.04},"held":{"long":0.158,"wide":0.119,"high":0.08}},
+      {"size_mm":83,"out":{"long":0.308,"wide":0.136,"high":0.047},"tuck":{"long":0.297,"wide":0.124,"high":0.054},"held":{"long":0.219,"wide":0.165,"high":0.108}},
+      {"size_mm":105,"out":{"long":0.418,"wide":0.189,"high":0.062},"tuck":{"long":0.376,"wide":0.156,"high":0.068},"held":{"long":0.299,"wide":0.227,"high":0.147}},
+      {"size_mm":140,"out":{"long":0.696,"wide":0.315,"high":0.093},"tuck":{"long":0.501,"wide":0.2,"high":0.089},"held":{"long":0.503,"wide":0.375,"high":0.243}}
+    ],
+    "crab": [
+      {"size_mm":70,"out":{"long":0.085,"wide":0.075,"high":0.025},"tuck":{"long":0.068,"wide":0.071,"high":0.025},"held":{"long":0.077,"wide":0.094,"high":0.056}},
+      {"size_mm":102,"out":{"long":0.124,"wide":0.109,"high":0.037},"tuck":{"long":0.099,"wide":0.104,"high":0.037},"held":{"long":0.112,"wide":0.136,"high":0.081}},
+      {"size_mm":130,"out":{"long":0.156,"wide":0.137,"high":0.047},"tuck":{"long":0.124,"wide":0.133,"high":0.047},"held":{"long":0.143,"wide":0.165,"high":0.103}}
+    ],
+    "greencrab": [
+      {"size_mm":45,"out":{"long":0.068,"wide":0.049,"high":0.016},"tuck":{"long":0.062,"wide":0.045,"high":0.016},"held":{"long":0.058,"wide":0.054,"high":0.038}},
+      {"size_mm":80,"out":{"long":0.122,"wide":0.087,"high":0.029},"tuck":{"long":0.11,"wide":0.08,"high":0.029},"held":{"long":0.102,"wide":0.096,"high":0.068}}
+    ]
+  }
+}
