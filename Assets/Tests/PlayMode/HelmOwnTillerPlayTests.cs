@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
@@ -640,6 +641,49 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Greater(ArtPieces(), 0, "and the strip on screen still draws");
             if (bare != null) Object.Destroy(bare);
             if (dash != null) Object.Destroy(dash);
+        }
+#endif
+
+#if UNITY_EDITOR
+        /// <summary>A change of region drops what nothing uses. The shared strips must still be known after it, or
+        /// stepping off the next boat would free the wheel and gauges they draw from.</summary>
+        [UnityTest]
+        public IEnumerator AfterAChangeOfRegion_SteppingOffStillLeavesTheSharedStripsTheirPieces()
+        {
+            yield return Aboard("CapeIslander");
+            yield return Ashore();
+
+            Scene before = SceneManager.GetActiveScene(), next = SceneManager.CreateScene("OwnTillerNextRegion");
+            SceneManager.SetActiveScene(next);
+            yield return Resources.UnloadUnusedAssets();
+
+            yield return Aboard("CapeIslander");
+            Assert.IsNotNull(_host.Dash, "premise: she has a dash of her own");
+            HelmBandLayoutDef[] strips = HelmBandLayoutDef.Shipped;
+            Assert.IsNotEmpty(strips, "premise: there are shared strips");
+            yield return Ashore();
+            Assert.IsNull(_host.Dash, "premise: her dash is let go");
+            foreach (HelmBandLayoutDef strip in strips)
+            {
+                Assert.IsTrue(System.Linq.Enumerable.Any(HelmBandLayoutDef.Loaded, l => ReferenceEquals(l, strip)), strip.Id + ": known");
+                Assert.AreEqual(1, LoadedTextures(strip.WheelArt.Body.name), strip.Id + ": her wheel is in memory");
+                foreach (HelmBandSlot slot in System.Linq.Enumerable.Concat(strip.LeftOfWheel, strip.RightOfWheel))
+                    Assert.IsTrue(ReferenceEquals(slot.Art, null) || slot.Art != null, $"{strip.Id} {slot.Kind}: her piece is in memory");
+            }
+            SceneManager.SetActiveScene(before);
+            yield return SceneManager.UnloadSceneAsync(next);
+        }
+
+        private IEnumerator Ashore()
+        {
+            GameServices.Helm.SetPilotedHull(null);
+            GameServices.Helm.SetPlayersBoat(null);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+            yield return null;
+            foreach (GameObject go in _spawned) if (go != null && go != _host.gameObject) Object.Destroy(go);
+            _boat = null;
+            _relay = null;
+            yield return null;
         }
 #endif
 

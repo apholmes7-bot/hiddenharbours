@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using HiddenHarbours.App;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
@@ -570,20 +571,70 @@ namespace HiddenHarbours.Tests.EditMode
         // What a dash adds is counted beside the shared strips, as in play, where every hull that names one keeps it
         // loaded. HelmDashLibrary.OwnArt can only leave out what a strip in memory holds, and in a long run they may
         // have been dropped before this: her count then took in the parts all boats share as well.
-        private static void HoldTheSharedStrips()
+        // Returns every sheet they draw from.
+        private static HashSet<Texture2D> HoldTheSharedStrips()
         {
             HelmBandLayoutDef.ResetShipped();
             Assert.IsNotEmpty(HelmBandLayoutDef.Shipped, "premise: there are shared strips");
+            var sheets = new HashSet<Texture2D>();
             foreach (HelmBandLayoutDef strip in HelmBandLayoutDef.Shipped)
-                Assert.IsTrue(HelmBandLayoutDef.Loaded.Contains(strip), "premise: held: " + strip.Id);
+            {
+                // By reference: a dead entry of the same strip would pass for her.
+                Assert.IsTrue(HelmBandLayoutDef.Loaded.Any(l => ReferenceEquals(l, strip)), "held: " + strip.Id + ", among " + ListOfLoaded());
+                foreach (HelmPieceDef piece in strip.LeftOfWheel.Concat(strip.RightOfWheel).Select(s => s.Art).Append(strip.WheelArt).Where(p => p != null))
+                    sheets.UnionWith(piece.Parts.Select(p => p.Sheet).Append(piece.Body).Append(piece.Overlay).Where(s => s != null));
+            }
+            Assert.IsNotEmpty(sheets, "premise: the shared strips draw from sheets");
+            return sheets;
+        }
+
+        private static string ListOfLoaded()
+            => string.Join(", ", HelmBandLayoutDef.Loaded.Select(l => l != null ? l.Id + " (live)" : l.Id + " (dead)"));
+
+        private static string Named(IEnumerable<Texture2D> sheets)
+            => string.Join("\n", sheets.OrderBy(s => s.name, System.StringComparer.Ordinal)
+                .Select(s => $"  {s.name} {s.width}x{s.height}{(s.isReadable ? ", and a copy" : "")}"));
+
+        /// <summary>The engine can drop a layout without calling its OnDisable; the entry it leaves is dead, but equal
+        /// to the same asset loaded again. Letting a dash go must still spare what the live one draws from.</summary>
+        [Test]
+        public void AStripLoadedAgain_TakesThePlaceOfItsDeadEntry_AndKeepsItsPieces()
+        {
+            const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+            var wheel = ScriptableObject.CreateInstance<HelmPieceDef>();
+            var strip = ScriptableObject.CreateInstance<HelmBandLayoutDef>();
+            var dash = ScriptableObject.CreateInstance<HelmDashDef>();
+            _made.AddRange(new Object[] { wheel, strip, dash });
+            strip.Id = "helm_band.test_again";
+            strip.WheelArt = wheel;
+            dash.Wheel = wheel;
+
+            var dead = (HelmBandLayoutDef)typeof(object).GetMethod("MemberwiseClone", Hidden).Invoke(strip, null);
+            typeof(Object).GetField("m_CachedPtr", Hidden).SetValue(dead, System.IntPtr.Zero);
+            Assert.IsTrue(dead == null && dead.Equals(strip), "premise: dead, and still equal to the live one");
+            var loaded = (List<HelmBandLayoutDef>)typeof(HelmBandLayoutDef).GetField("s_loaded", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            loaded.RemoveAll(l => ReferenceEquals(l, strip));
+            loaded.Add(dead);
+
+            typeof(HelmBandLayoutDef).GetMethod("OnEnable", Hidden).Invoke(strip, null);       // the asset is loaded again
+            try
+            {
+                Assert.IsTrue(loaded.Any(l => ReferenceEquals(l, strip)), "the live strip is listed");
+                Assert.IsFalse(loaded.Any(l => ReferenceEquals(l, dead)), "its dead entry is gone");
+                var own = new HashSet<Object>();
+                HelmDashLibrary.OwnArt(dash, own);
+                Assert.IsFalse(own.Contains(wheel), "the wheel both use is the strip's: letting the dash go must not free it");
+            }
+            finally { loaded.RemoveAll(l => ReferenceEquals(l, dead)); }
         }
 
         [Test]
         public void EachDash_HoldsOnlyWhatItDraws()
         {
-            HoldTheSharedStrips();
+            HashSet<Texture2D> shared = HoldTheSharedStrips();
             var fleet = new HashSet<Object>();
             long most = 0;
+            string heaviest = "";
             foreach (HelmDashDef dash in Hulls().Select(h => HelmDashLibrary.Load(h.Id)).Distinct())
             {
                 var own = new HashSet<Object>();
@@ -599,11 +650,13 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (HelmDashStrip strip in dash.Strips)
                     foreach (Texture2D t in strip.Ledges.Select(l => l.Things.Sheet).Concat(new[] { strip.Panel.Sheet, strip.Sill.Sheet, strip.Trim.Sheet, strip.HullLine.Sheet, dash.Tile.Sheet, dash.Caps.Sheet, dash.PlateSheet }))
                         Assert.IsTrue(t == null || !t.isReadable, dash.Id + ": her own pictures are held once");
+                Assert.IsEmpty(Named(own.OfType<Texture2D>().Where(shared.Contains)), dash.Id + ": counts sheets of the shared strips as her own. Loaded: " + ListOfLoaded());
                 fleet.UnionWith(own);
+                if (gpu + cpu > most) heaviest = dash.Id + " holds:\n" + Named(own.OfType<Texture2D>());
                 most = System.Math.Max(most, gpu + cpu);
                 Debug.Log($"[own dash] {dash.Id}: {gpu / 1048576f:0.00} MB of pictures and {cpu / 1048576f:0.00} MB of copies, {own.OfType<Texture2D>().Count()} sheets");
             }
-            Assert.LessOrEqual(most, MostOneDashHolds, "what one boat holds while she is steered");
+            Assert.LessOrEqual(most, MostOneDashHolds, "what one boat holds while she is steered: " + heaviest);
             // One dash is held at a time (HelmOwnTillerPlayTests), so the fleet's sum is a figure for the log alone.
             Debug.Log($"[own dash] all of them: {fleet.OfType<Texture2D>().Sum(t => (long)t.width * t.height * 4) / 1048576f:0.0} MB of pictures if ever "
                       + $"held together, {fleet.OfType<Texture2D>().Count()} sheets; the heaviest one alone {most / 1048576f:0.0} MB with its copies");
