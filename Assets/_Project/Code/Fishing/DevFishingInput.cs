@@ -81,6 +81,9 @@ namespace HiddenHarbours.Fishing
         public const string NoticeCastNeedsRod =
             "Pick up a rod first with " + KeyNames.Interact + " — then hold " + KeyNames.LeftMouse + " or " + KeyNames.Space + " and flick to cast.";
 
+        /// <inheritdoc cref="NoticeCastAtHelm"/>
+        public const string NoticeCastOnAnothersDeck = "No casting from somebody else's boat.";
+
         /// <summary>The handline FSM this drives (required sibling). Resolved lazily + cached so it works
         /// whether Awake has run (play mode) or not (EditMode AddComponent doesn't fire Awake).</summary>
         private FishingController Fishing => _fishing != null ? _fishing : (_fishing = GetComponent<FishingController>());
@@ -107,10 +110,23 @@ namespace HiddenHarbours.Fishing
             // transition (and the region-arrival re-assert) republishes the mode, which keeps this correct
             // across boarding, the helm and scene hops.
             _mode = ControlMode.OnFoot;
+            _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
         }
 
-        private void OnDisable() => EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+        private void OnDisable()
+        {
+            EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
+        }
+
+        // On somebody else's deck the mode reads OnDeck, but a fish landed from here would go into HIS boat's
+        // hold, wherever she lies. The rod stands down there, as the pot and haul keys do.
+        private bool _carried;
+
+        /// <summary>Public so tests can drive the carried gate through the same path the bus uses.</summary>
+        public void OnCarriedAboardChanged(CarriedAboardChanged e) => _carried = e.Carried;
 
         /// <summary>Public so tests can drive the mode gate through the same path the bus uses.</summary>
         public void OnControlModeChanged(ControlModeChanged e) => _mode = e.Mode;
@@ -121,6 +137,7 @@ namespace HiddenHarbours.Fishing
         /// the cast gesture throws a mooring line, not a handline — see <see cref="CastActionClaim"/>).
         /// Public + input-free so the gate itself is EditMode-testable.</summary>
         public bool FishingLive => (_mode == ControlMode.OnFoot || _mode == ControlMode.OnDeck)
+                                   && !_carried
                                    && !InteractionGate.IsBlocked
                                    && !CastActionClaim.IsClaimed
                                    && !(Haul != null && Haul.IsHauling)
@@ -292,6 +309,11 @@ namespace HiddenHarbours.Fishing
             if (InteractionGate.IsBlocked || ShellFlow.WorldInputBlocked || CastActionClaim.IsClaimed) return;
 
             bool rodInHand = RodInHand;
+            if (_carried)
+            {
+                if (rodInHand) EventBus.Publish(new DevNotice(NoticeCastOnAnothersDeck));
+                return;
+            }
             if (_mode == ControlMode.Aboard)
             {
                 if (rodInHand) EventBus.Publish(new DevNotice(NoticeCastAtHelm));
