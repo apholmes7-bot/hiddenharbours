@@ -10,6 +10,9 @@ namespace HiddenHarbours.Art
         public float Waterline;
         public Sprite[] Cells;
 
+        [Tooltip("What each clip is to his camera.")]
+        public BirdPhotoState[] Photo;
+
         // Rows clockwise from north. Columns follow the profile's clip order.
         public Sprite Cell(in BirdPose pose)
         {

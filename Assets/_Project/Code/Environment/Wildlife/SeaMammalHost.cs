@@ -6,7 +6,7 @@ namespace HiddenHarbours.Environment
 {
     /// <summary>One persistent producer. It hands the tracker the clock, the sea and the hulls, and
     /// draws and reports what comes back.</summary>
-    public sealed class SeaMammalHost : MonoBehaviour, IWildlifePresence
+    public sealed class SeaMammalHost : MonoBehaviour, IWildlifePresence, IWildlifePictures
     {
         static bool _installed;
         public int Count { get; private set; }
@@ -231,6 +231,13 @@ namespace HiddenHarbours.Environment
             Vector2 back = pivot + SwimPoint.Forward(pose.Heading).World * (float)clip.Ahead[pose.Frame];
             back.y += TidalRide.ScreenRise((float)clip.Up[pose.Frame], 0);
             return new WildlifeSighting(species.Id, back, WildlifePose.Swimming, key);
+        }
+
+        public int CopyPictures(string subjectId, int key, Renderer[] into, int count)
+        {
+            if (_pictures == null || _place == null || key < 0 || key >= _pictures.Length ||
+                !string.Equals(subjectId, _place.Species.Id, System.StringComparison.Ordinal)) return count;
+            return _pictures[key].CopyTo(into, count);
         }
 
         public int CopySightings(WildlifeSighting[] into)

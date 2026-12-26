@@ -107,12 +107,13 @@ namespace HiddenHarbours.Tools.RigBaking
         public const float FloorWindowMetres = 0.5f;
 
         /// <summary>
-        /// The dory's lantern: on its own short post, standing on her FORWARD THWART on the centreline. Down
+        /// A dory's lantern: on its own short post, standing on one of her THWARTS on the centreline. Down
         /// her centreline, a thwart is a raised run of up-facing tops with her bottom boards lower on both
-        /// sides of it (the stem's breasthook, which runs into the bow, is not); the forward-most such run
-        /// carries the post's foot at its middle.
+        /// sides of it (the stem's breasthook, which runs into the bow, is not); the run nearest
+        /// <paramref name="stationShare"/> along her (0 = her transom, 1 = her stem) carries the post's foot at its
+        /// middle; a share of 0 is the forward-most run.
         /// </summary>
-        public static Result Lantern(SidelightMountProbe.HullShape s, float footDepth, float postHalf)
+        public static Result Lantern(SidelightMountProbe.HullShape s, float footDepth, float postHalf, float stationShare = 0f)
         {
             float y0 = s.Bounds.min.y + EndClear, y1 = s.Bounds.max.y - EndClear;
             int n = Mathf.Max(2, Mathf.CeilToInt((y1 - y0) / Step) + 1);
@@ -138,23 +139,27 @@ namespace HiddenHarbours.Tools.RigBaking
                     if (!float.IsNaN(h[k])) local = Mathf.Min(local, h[k]);
                 raised[i] = !float.IsNaN(h[i]) && h[i] >= local + ThwartRise;
             }
+            float wanted = stationShare > 0f ? Mathf.Lerp(s.Bounds.min.y, s.Bounds.max.y, stationShare) : float.MaxValue;
+            float nearest = float.MaxValue;
             int best0 = -1, best1 = -1;
             for (int i = 1; i < n; i++)
             {
                 if (!raised[i] || raised[i - 1]) continue;   // a run starts
                 int j = i;
                 while (j + 1 < n && raised[j + 1]) j++;
-                if (j + 1 < n) { best0 = i; best1 = j; }   // closed on both sides: a thwart, not the stem
+                float off = Mathf.Abs(wanted - (y0 + (i + j) * 0.5f * Step));
+                // Closed on both sides: a thwart, not the stem. With no station given the last, forward-most, stays.
+                if (j + 1 < n && (stationShare <= 0f || off < nearest)) { best0 = i; best1 = j; nearest = off; }
                 i = j;
             }
             if (best0 < 0) return new Result { Note = "no thwart found down her centreline" };
             int mid = (best0 + best1) / 2;
             float yc = y0 + mid * Step;
             float run = (best1 - best0 + 1) * Step;
-            if (run < postHalf * 2f) return new Result { Note = $"her forward thwart is narrower ({run:F2} m) than the post" };
+            if (run < postHalf * 2f) return new Result { Note = $"her thwart is narrower ({run:F2} m) than the post" };
             var foot = new Vector3(0f, yc, h[mid]);
             return new Result { Found = true, Mount = foot, Lens = foot + new Vector3(0f, 0f, footDepth),
-                                Note = $"on her forward thwart at {yc:F2} m ({run:F2} m wide), {h[mid]:F2} m up" };
+                                Note = $"on her thwart at {yc:F2} m ({run:F2} m wide), {h[mid]:F2} m up" };
         }
 
         /// <summary>
