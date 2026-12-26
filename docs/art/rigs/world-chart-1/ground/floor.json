@@ -1,0 +1,266 @@
+{
+ "what": "planned heights in metres about mean sea; row 0 is the north edge, a dot stands at its middle",
+ "perMetre": 0.5,
+ "range": [
+  -200,
+  20
+ ],
+ "regions": [
+  {
+   "id": "STW",
+   "name": "Strait West",
+   "rect": [
+    2280,
+    60,
+    3520,
+    1100
+   ],
+   "texels": [
+    620,
+    520
+   ],
+   "lowest": -32.6,
+   "highest": 0.2
+  },
+  {
+   "id": "STE",
+   "name": "Strait East",
+   "rect": [
+    3320,
+    -1180,
+    4360,
+    60
+   ],
+   "texels": [
+    520,
+    620
+   ],
+   "lowest": -55.7,
+   "highest": -5.7
+  },
+  {
+   "id": "SNK",
+   "name": "Shag Rocks",
+   "rect": [
+    380,
+    -1480,
+    1900,
+    -460
+   ],
+   "texels": [
+    760,
+    510
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "SMO",
+   "name": "Bell Bank",
+   "rect": [
+    1900,
+    -1480,
+    3320,
+    -460
+   ],
+   "texels": [
+    710,
+    510
+   ],
+   "lowest": -62.3,
+   "highest": -4
+  },
+  {
+   "id": "BNK",
+   "name": "The Banks",
+   "rect": [
+    3520,
+    60,
+    5460,
+    1100
+   ],
+   "texels": [
+    970,
+    520
+   ],
+   "lowest": -197.3,
+   "highest": -13.6
+  },
+  {
+   "id": "IRB",
+   "name": "Gannet Head",
+   "rect": [
+    3320,
+    1100,
+    4720,
+    2200
+   ],
+   "texels": [
+    700,
+    550
+   ],
+   "lowest": -97.8,
+   "highest": 5.8
+  },
+  {
+   "id": "DRL",
+   "name": "Cobb's Flats",
+   "rect": [
+    -3220,
+    -1980,
+    -2020,
+    -980
+   ],
+   "texels": [
+    600,
+    500
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "RIP",
+   "name": "Fraser's Passage",
+   "rect": [
+    -2020,
+    -2280,
+    -1020,
+    -1480
+   ],
+   "texels": [
+    500,
+    400
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "FRE",
+   "name": "Timber Bay",
+   "rect": [
+    -3060,
+    -980,
+    -2020,
+    260
+   ],
+   "texels": [
+    520,
+    620
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "SSH",
+   "name": "Burnt Point Shore",
+   "rect": [
+    380,
+    -2000,
+    2280,
+    -1480
+   ],
+   "texels": [
+    950,
+    260
+   ],
+   "lowest": -70,
+   "highest": 6
+  },
+  {
+   "id": "SAN",
+   "name": "Martin Islands",
+   "rect": [
+    2280,
+    1100,
+    3320,
+    2300
+   ],
+   "texels": [
+    520,
+    600
+   ],
+   "lowest": -24.6,
+   "highest": 6
+  },
+  {
+   "id": "OUT",
+   "name": "Hollett's Harbour",
+   "rect": [
+    3640,
+    2200,
+    4440,
+    2760
+   ],
+   "texels": [
+    400,
+    280
+   ],
+   "lowest": -40.1,
+   "highest": 6
+  },
+  {
+   "id": "GTD",
+   "name": "Port Harding",
+   "rect": [
+    -4020,
+    -1820,
+    -3220,
+    -1260
+   ],
+   "texels": [
+    400,
+    280
+   ],
+   "lowest": -5.4,
+   "highest": 6
+  },
+  {
+   "id": "RIV",
+   "name": "Port St. Aubin",
+   "rect": [
+    -4020,
+    -160,
+    -3060,
+    400
+   ],
+   "texels": [
+    480,
+    280
+   ],
+   "lowest": -8.2,
+   "highest": 6
+  },
+  {
+   "id": "NSG",
+   "name": "New Scotland, the city",
+   "rect": [
+    4360,
+    -652,
+    5640,
+    -92
+   ],
+   "texels": [
+    640,
+    280
+   ],
+   "lowest": -116,
+   "highest": 16.1
+  },
+  {
+   "id": "KNG",
+   "name": "Kingsbridge",
+   "rect": [
+    -4340,
+    -980,
+    -3060,
+    -160
+   ],
+   "texels": [
+    640,
+    410
+   ],
+   "lowest": -10.2,
+   "highest": 6
+  }
+ ]
+}
