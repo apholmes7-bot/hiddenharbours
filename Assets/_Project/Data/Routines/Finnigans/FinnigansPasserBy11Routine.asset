@@ -27,7 +27,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 10.5
-    StationId: station.finnigans.exchange_walk
+    StationId: station.finnigans.exchange_walk_2
     Activity: 3
     Why: outside the exchange
     Uninterruptible: 0
@@ -37,7 +37,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 12.5
-    StationId: station.finnigans.chapel_walk
+    StationId: station.finnigans.chapel_walk_2
     Activity: 3
     Why: at the foot of the chapel steps
     Uninterruptible: 0

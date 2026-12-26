@@ -125,7 +125,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 14
-      StationId: station.finnigans.market_rail
+      StationId: station.finnigans.market_rail_2
       Activity: 3
       Why: at the rail behind the market
       Uninterruptible: 0

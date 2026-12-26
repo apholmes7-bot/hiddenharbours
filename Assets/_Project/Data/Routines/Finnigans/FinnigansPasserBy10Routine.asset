@@ -77,7 +77,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 18
-    StationId: station.finnigans.main_kerb
+    StationId: station.finnigans.main_kerb_2
     Activity: 3
     Why: on the walk, looking down Main Street
     Uninterruptible: 0

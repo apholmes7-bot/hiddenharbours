@@ -67,7 +67,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 19
-    StationId: station.finnigans.rail_middle
+    StationId: station.finnigans.rail_middle_2
     Activity: 3
     Why: at the rail, watching the water
     Uninterruptible: 0

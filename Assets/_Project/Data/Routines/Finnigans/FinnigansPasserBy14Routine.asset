@@ -27,7 +27,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 9.5
-    StationId: station.finnigans.stores_window
+    StationId: station.finnigans.stores_window_2
     Activity: 2
     Why: at the hardware window
     Uninterruptible: 0
@@ -37,7 +37,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 11
-    StationId: station.finnigans.chapel_bench
+    StationId: station.finnigans.chapel_bench_2
     Activity: 3
     Why: by the bench at the chapel
     Uninterruptible: 0
@@ -47,9 +47,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 12.5
-    StationId: station.finnigans.hardware_walk
+    StationId: station.finnigans.post_walk
     Activity: 3
-    Why: on the walk by the hardware
+    Why: talking by the post office
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -67,9 +67,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 15.5
-    StationId: station.finnigans.stores_walk
+    StationId: station.finnigans.grocer_walk
     Activity: 2
-    Why: outside the general stores, watching the street
+    Why: talking by the grocer's
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -77,7 +77,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 17
-    StationId: station.finnigans.chapel_walk
+    StationId: station.finnigans.chapel_walk_2
     Activity: 3
     Why: at the foot of the chapel steps
     Uninterruptible: 0
@@ -87,7 +87,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 18.8
-    StationId: station.finnigans.stores_walk
+    StationId: station.finnigans.stores_walk_2
     Activity: 3
     Why: outside the general stores, watching the street
     Uninterruptible: 0

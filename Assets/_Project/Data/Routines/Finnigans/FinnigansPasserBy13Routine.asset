@@ -27,9 +27,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 9
-    StationId: station.finnigans.hardware_walk
+    StationId: station.finnigans.post_walk
     Activity: 3
-    Why: on the walk by the hardware
+    Why: talking by the post office
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -67,7 +67,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 18
-    StationId: station.finnigans.hotel_walk
+    StationId: station.finnigans.hotel_walk_2
     Activity: 3
     Why: outside the hotel, looking at the harbour
     Uninterruptible: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 11.5
-      StationId: station.finnigans.produce_stall
+      StationId: station.finnigans.produce_stall_3
       Activity: 2
       Why: at the produce stall
       Uninterruptible: 0
@@ -155,7 +155,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 18
-      StationId: station.finnigans.hotel_walk
+      StationId: station.finnigans.hotel_walk_2
       Activity: 3
       Why: outside the hotel, looking at the harbour
       Uninterruptible: 0

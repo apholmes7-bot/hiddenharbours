@@ -47,7 +47,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 13
-    StationId: station.finnigans.hotel_window
+    StationId: station.finnigans.hotel_window_2
     Activity: 3
     Why: reading the board by the hotel
     Uninterruptible: 0
@@ -57,7 +57,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 15
-    StationId: station.finnigans.news_boxes
+    StationId: station.finnigans.news_boxes_2
     Activity: 2
     Why: at the news boxes
     Uninterruptible: 0
@@ -105,7 +105,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 9.5
-      StationId: station.finnigans.produce_stall
+      StationId: station.finnigans.produce_stall_2
       Activity: 2
       Why: at the produce stall
       Uninterruptible: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 11.5
-      StationId: station.finnigans.fish_stall
+      StationId: station.finnigans.fish_stall_3
       Activity: 2
       Why: at the fish stall
       Uninterruptible: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 13
-      StationId: station.finnigans.wares_stall
+      StationId: station.finnigans.wares_stall_2
       Activity: 2
       Why: at the wares stall
       Uninterruptible: 0
@@ -135,7 +135,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 15
-      StationId: station.finnigans.news_boxes
+      StationId: station.finnigans.news_boxes_2
       Activity: 2
       Why: at the news boxes
       Uninterruptible: 0

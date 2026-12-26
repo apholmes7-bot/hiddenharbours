@@ -47,9 +47,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 13.5
-    StationId: station.finnigans.chapel_walk
+    StationId: station.finnigans.chart_walk
     Activity: 3
-    Why: at the foot of the chapel steps
+    Why: standing by the chart shop
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
