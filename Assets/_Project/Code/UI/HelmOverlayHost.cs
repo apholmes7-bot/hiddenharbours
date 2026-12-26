@@ -109,6 +109,11 @@ namespace HiddenHarbours.UI
         private float _helmSeconds;                 // how long she has been steered: the drawn screens' own clock
         private readonly HelmBandController _bandCtl = new HelmBandController();
         private bool _bandShown;
+        // The plain strip of her helm, shown at the wheel while her own is still coming. It has a painter of its own,
+        // so that hers goes on being painted behind it and takes its place whole, in one frame.
+        private readonly HelmBandController _standIn = new HelmBandController();
+        private HelmBandController _applied;         // whose pictures the images show
+        private HelmBand _artKept;                   // the strip whose pixel copies were last kept
 
         // Her own dash: the hull it was looked up for (null = no boat), what was found, and its card.
         private HelmTillerCard _tillerCard;
@@ -141,6 +146,9 @@ namespace HiddenHarbours.UI
 
         /// <summary>The band's painter and controls (test seam: pieces, wheel angle, steer session).</summary>
         public HelmBandController BandController => _bandCtl;
+
+        /// <summary>True while the plain strip of her helm stands in at the wheel for her own, which is still coming.</summary>
+        public bool StandInShown { get; private set; }
 
         /// <summary>The live host instance (test seam — the bootstrap spawns exactly one).</summary>
         public static HelmOverlayHost Instance => _instance;
@@ -269,6 +277,7 @@ namespace HiddenHarbours.UI
             if (_texture != null) Destroy(_texture);
             foreach (Texture2D picture in _cardButtonPictures) if (picture != null) Destroy(picture);
             _bandCtl.ReleaseTextures();
+            _standIn.ReleaseTextures();
             LeaveDash();
         }
 
@@ -337,22 +346,22 @@ namespace HiddenHarbours.UI
         }
 
         // Lay the band out for this fit, read what it shows and paint what changed.
-        private void PaintBand(IHelmControl helm, IHelmInstruments seat, in HelmFit fit, bool own, int sw, int sh,
-                               in HelmOverlaySettings cfg, int sentAtMost = int.MaxValue)
+        private void PaintBand(HelmBandController band, IHelmControl helm, IHelmInstruments seat, in HelmFit fit, bool own,
+                               int sw, int sh, in HelmOverlaySettings cfg, int sentAtMost = int.MaxValue)
         {
-            _bandCtl.Layout(fit.Rig, fit.BandLayout, sw, sh);
-            if (!ReferenceEquals(_bandCtl.Band, _appliedBand)) _bandCtl.KeepOnlyItsArt();
+            band.Layout(fit.Rig, fit.BandLayout, sw, sh);
+            if (band == _bandCtl && !ReferenceEquals(band.Band, _artKept)) { band.KeepOnlyItsArt(); _artKept = band.Band; }
             HelmBandGlance glance = own || HelmDashGeometry.IsPilothouse(fit.Rig) ? Glance(seat) : HelmBandGlance.None;
             glance = WithFuel(in glance, seat);
             // One kinematics sample feeds the compass and the speed log.
             float heading = SampleHeadingDegrees(out BoatKinematics motion);
             // The wind and the speed are read only for a band that carries a piece to show them.
-            if (_bandCtl.ReadsWind) glance = WithWind(in glance, seat);
-            if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
-            _helmSeconds += Time.deltaTime;
-            if (own) _bandCtl.ReadScreens(seat, in fit, heading, _helmSeconds, in cfg);
-            _bandCtl.MostSentAFrame = own ? Mathf.Min(sentAtMost, cfg.PicturesSentAFrame) : 0;
-            _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
+            if (band.ReadsWind) glance = WithWind(in glance, seat);
+            if (band.ReadsSpeed) glance = WithSpeed(in glance, in motion);
+            if (band == _bandCtl) _helmSeconds += Time.deltaTime;
+            if (own) band.ReadScreens(seat, in fit, heading, _helmSeconds, in cfg);
+            band.MostSentAFrame = own ? Mathf.Min(sentAtMost, cfg.PicturesSentAFrame) : 0;
+            band.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
         }
 
         // Her own strip, painted, sent and laid out out of sight while he walks up to her or stands on her deck, so
@@ -365,7 +374,7 @@ namespace HiddenHarbours.UI
             HelmBandLayoutDef layout = _ownStrip.Layout;
             if (layout == null || !slot.TryHelmToMakeReady(out IHelmControl helm, out IHelmInstruments seat)) return true;
             int sw = HudScreen.Width, sh = HudScreen.Height;
-            if (_bandShown && _appliedOwn && _bandCtl.Shown(layout) && ReferenceEquals(_bandCtl.Band, _appliedBand)
+            if (_bandShown && _appliedOwn && _applied == _bandCtl && _bandCtl.Shown(layout) && ReferenceEquals(_bandCtl.Band, _appliedBand)
                 && _bandCtl.NightShown == HelmPanelLight.IsNight() && sw == _appliedW && sh == _appliedH) return true;
             HelmFit fit = helm.Fit;
             if (!HelmBandGeometry.CanDraw(fit.Rig, layout)) return true;
@@ -378,9 +387,9 @@ namespace HiddenHarbours.UI
                 if (_aheadStep++ > 0) _bandCtl.ReadScreens(seat, in fit, SampleHeadingDegrees(out _), _helmSeconds, in cfg);
                 return false;
             }
-            PaintBand(helm, seat, in fit, true, sw, sh, in cfg, sentAtMost: 1);
+            PaintBand(_bandCtl, helm, seat, in fit, true, sw, sh, in cfg, sentAtMost: 1);
             if (!_bandCtl.Whole) return false;
-            ApplyBand(sw, sh, true);
+            ApplyBand(_bandCtl, sw, sh, true);
             _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown, seat);
             return true;
         }
@@ -400,18 +409,32 @@ namespace HiddenHarbours.UI
             _bandShown = band;
         }
 
-        // Nothing half drawn at the wheel: no card, but the strip's room on screen is hers already.
-        private void NotYetUp(IHelmControl helm, HelmControlStyle style)
+        // Nothing half drawn at the wheel: her own strip is no card yet. The plain one stands in its room till then; it
+        // only shows, and is worked by the keys.
+        private void NotYetUp(IHelmControl helm, IHelmInstruments seat, HelmControlStyle style, in HelmOverlaySettings cfg)
         {
             if (_dragging) { helm.EndDrag(); _dragging = false; }
             _bandCtl.Deactivate(helm);
             _shownStyle = HelmControlStyle.None;
             CardKind = HelmCardKind.None;
             if (_cardGo.activeSelf) _cardGo.SetActive(false);
-            if (_bandGo.activeSelf) _bandGo.SetActive(false);
+            StandInShown = style == HelmControlStyle.Lever && DrawStandIn(helm, seat, in cfg);
+            if (_bandGo.activeSelf != StandInShown) _bandGo.SetActive(StandInShown);
             _tillerCard.Hide();
             PublishFootprint(style == HelmControlStyle.Lever
                 ? FootprintOf(HelmCardKind.Band, default, HudScreen.Height) : HelmFootprintArea.None);
+        }
+
+        private bool DrawStandIn(IHelmControl helm, IHelmInstruments seat, in HelmOverlaySettings cfg)
+        {
+            HelmFit fit = helm.Fit;
+            if (!HelmBandGeometry.CanDraw(fit.Rig, fit.BandLayout) && !HelmBandGeometry.HasBand(fit.Rig)) return false;
+            int sw = HudScreen.Width, sh = HudScreen.Height;
+            PaintBand(_standIn, helm, seat, in fit, false, sw, sh, in cfg);
+            ApplyBand(_standIn, sw, sh, false);
+            _ownStrip.Show(false);
+            ShowCardButtons(_standIn, in fit);
+            return true;
         }
 
         private void Update()
@@ -438,6 +461,7 @@ namespace HiddenHarbours.UI
                 PublishFootprint(HelmFootprintArea.None);
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
                 if (_bandGo.activeSelf) _bandGo.SetActive(false);
+                StandInShown = false;
                 _tillerCard.Hide();
                 HelmReady = GetReady(seat != null ? seat.HullId : slot.BoatToMakeReadyId) && _dashHull != null
                             && PaintedAhead(slot);
@@ -448,9 +472,9 @@ namespace HiddenHarbours.UI
             HelmReady = GetReady(seat != null ? seat.HullId : "");
             if (!HelmReady)
             {
-                // He went straight to the wheel: she steers at once, and her dash comes up when it is all there. The
-                // strip's room on screen is hers already, so the camera does not move twice.
-                NotYetUp(helm, style);
+                // He went straight to the wheel: she steers at once, and the plain strip of her helm stands there till her
+                // own is all there. The room on screen is the same, so the camera does not move twice.
+                NotYetUp(helm, seat, style, in cfg);
                 return;
             }
 
@@ -467,16 +491,17 @@ namespace HiddenHarbours.UI
             if (band)
             {
                 int sw = HudScreen.Width, sh = HudScreen.Height;
-                PaintBand(helm, seat, in fit, own, sw, sh, in cfg);
-                if (!_bandCtl.Whole) { NotYetUp(helm, style); return; }      // up in a frame or two, and then whole
+                PaintBand(_bandCtl, helm, seat, in fit, own, sw, sh, in cfg);
+                if (!_bandCtl.Whole) { NotYetUp(helm, seat, style, in cfg); return; }      // up in a frame or two, and then whole
                 CardKind = HelmCardKind.Band;
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
                 _tillerCard.Hide();
                 if (!_bandGo.activeSelf) _bandGo.SetActive(true);
-                ApplyBand(sw, sh, own);
+                ApplyBand(_bandCtl, sw, sh, own);
+                StandInShown = false;
                 if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown, seat);
                 else _ownStrip.Show(false);
-                ShowCardButtons(in fit);
+                ShowCardButtons(_bandCtl, in fit);
 
                 _bandUp = true;
                 PublishFootprint(FootprintOf(HelmCardKind.Band, default, sh));
@@ -580,11 +605,11 @@ namespace HiddenHarbours.UI
 
         // Hand the band's pieces to their images: rects only when the screen or the rig moved,
         // textures only when something was uploaded, tints only when the panel lights switched.
-        private void ApplyBand(int sw, int sh, bool own)
+        private void ApplyBand(HelmBandController band, int sw, int sh, bool own)
         {
-            int count = _bandCtl.PieceCount;
-            bool moved = sw != _appliedW || sh != _appliedH || _bandCtl.Rig != _appliedRig || _bandCtl.Band != _appliedBand
-                         || own != _appliedOwn;
+            int count = band.PieceCount;
+            bool moved = sw != _appliedW || sh != _appliedH || band.Rig != _appliedRig || band.Band != _appliedBand
+                         || own != _appliedOwn || band != _applied;
             if (moved)
             {
                 Place(_panelRect, HelmBandLayout.BandRect(sw, sh));
@@ -592,55 +617,56 @@ namespace HiddenHarbours.UI
                 for (int i = 0; i < _pieceImages.Length; i++)
                 {
                     // Her end caps are cut from her own sheet, behind the pieces.
-                    bool on = i < count && _bandCtl.Shows(i) && !(own && _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap);
+                    bool on = i < count && band.Shows(i) && !(own && band.Piece(i).Kind == HelmBandPieceKind.Cap);
                     GameObject go = _pieceImages[i].gameObject;
                     if (go.activeSelf != on) go.SetActive(on);
                     if (!on) continue;
-                    Place(_pieceRects[i], _bandCtl.PieceRect(i));
-                    bool cap = TintedCap(i);
+                    Place(_pieceRects[i], band.PieceRect(i));
+                    bool cap = TintedCap(band, i);
                     if (cap) _pieceImages[i].texture = null;
                     else _pieceImages[i].color = Color.white;
                 }
                 _appliedW = sw;
                 _appliedH = sh;
-                _appliedRig = _bandCtl.Rig;
-                _appliedBand = _bandCtl.Band;
+                _appliedRig = band.Rig;
+                _appliedBand = band.Band;
+                _applied = band;
                 _appliedOwn = own;
                 _appliedUploads = -1;
                 _appliedNight = -1;
             }
 
-            if (_bandCtl.UploadCount != _appliedUploads)
+            if (band.UploadCount != _appliedUploads)
             {
                 for (int i = 0; i < count; i++)
                 {
-                    if (TintedCap(i)) continue;
-                    Texture2D t = _bandCtl.TextureOf(i);
+                    if (TintedCap(band, i)) continue;
+                    Texture2D t = band.TextureOf(i);
                     if (_pieceImages[i].texture != t) _pieceImages[i].texture = t;
                 }
-                _appliedUploads = _bandCtl.UploadCount;
+                _appliedUploads = band.UploadCount;
             }
 
-            int night = _bandCtl.NightShown ? 1 : 0;
+            int night = band.NightShown ? 1 : 0;
             if (night != _appliedNight)
             {
                 bool lit = night == 1;
                 _panel.color = HelmBandPlateRender.Panel(lit);
                 Color32 capTint = HelmBandPlateRender.Cap(lit);
                 for (int i = 0; i < count; i++)
-                    if (TintedCap(i)) _pieceImages[i].color = capTint;
+                    if (TintedCap(band, i)) _pieceImages[i].color = capTint;
                 _appliedNight = night;
             }
         }
 
         // The buttons of the instruments a narrow screen has no room for: made when the first is needed.
-        private void ShowCardButtons(in HelmFit fit)
+        private void ShowCardButtons(HelmBandController band, in HelmFit fit)
         {
-            int night = _bandCtl.NightShown ? 1 : 0;
+            int night = band.NightShown ? 1 : 0;
             for (int b = 0; b < _cardButtons.Length; b++)
             {
                 RawImage image = _cardButtons[b];
-                Rect at = _bandCtl.CardButton(b == 0 ? HelmBandPieceKind.RadarPlate : HelmBandPieceKind.GpsPlate, in fit);
+                Rect at = band.CardButton(b == 0 ? HelmBandPieceKind.RadarPlate : HelmBandPieceKind.GpsPlate, in fit);
                 bool on = at.width > 0f;
                 if (image.gameObject.activeSelf != on) image.gameObject.SetActive(on);
                 if (!on) continue;
@@ -658,8 +684,8 @@ namespace HiddenHarbours.UI
 
         // An end cap with no art of its own is an untextured quad, tinted by the panel lights; a cap the
         // layout names art for is drawn like any other piece.
-        private bool TintedCap(int i)
-            => _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap && !_bandCtl.ArtShown(i);
+        private static bool TintedCap(HelmBandController band, int i)
+            => band.Piece(i).Kind == HelmBandPieceKind.Cap && !band.ArtShown(i);
 
         private static void Place(RectTransform rt, Rect r)
         {
