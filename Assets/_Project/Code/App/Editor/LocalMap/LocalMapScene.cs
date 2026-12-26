@@ -58,7 +58,7 @@ namespace HiddenHarbours.App.Editor
             ReadDecks(whole);
             ReadSigns(whole, regionId);
             ReadWays(whole, regionId);
-            stands = Lines(whole);
+            stands = GroundLines() + Lines(whole);
             ReadTrees(whole);
             if (Frame(whole))
             {
@@ -69,8 +69,9 @@ namespace HiddenHarbours.App.Editor
             return Cut(whole);
         }
 
-        /// <summary>What the map of the open scene is drawn from, one line for each sign, building, wharf and road, to the
-        /// metre: the same as when it was drawn, or the map must be drawn again.</summary>
+        /// <summary>What the map of the open scene is drawn from: one line each for the height of its ground and for the paint on it,
+        /// then one for each sign, building, wharf and road, to the metre. The same as when it was drawn, or the map must be
+        /// drawn again. A building is what it is and where it stands; its name in the scene is not asked.</summary>
         public static string Stands(string regionId)
         {
             var plan = new LocalMapPlan { Width = SheetWidth, Height = SheetHeight };
@@ -78,15 +79,64 @@ namespace HiddenHarbours.App.Editor
             ReadDecks(plan);
             ReadSigns(plan, regionId);
             ReadWays(plan, regionId);
-            return Lines(plan);
+            return GroundLines() + Lines(plan);
+        }
+
+        /// <summary>How the line begins that gives the fingerprint of the ground's height (and so of the shore), and of its paint.</summary>
+        public const string HeightLine = "height of the ground ", PaintLine = "paint of the ground ";
+
+        /// <summary>The files and measures <see cref="Ground"/> reads, as two fingerprints.</summary>
+        static string GroundLines()
+        {
+            var so = new SerializedObject(Surface());
+            string Measure(string field)
+            {
+                SerializedProperty p = so.FindProperty(field);
+                Vector2 v = p.propertyType == SerializedPropertyType.Vector2 ? p.vector2Value : new Vector2(p.floatValue, 0f);
+                return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}={1:0.###},{2:0.###};", field, v.x, v.y);
+            }
+            string Print(string text, IEnumerable<byte[]> files)
+            {
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                {
+                    foreach (byte[] file in files.Append(System.Text.Encoding.UTF8.GetBytes(text))) sha.TransformBlock(file, 0, file.Length, null, 0);
+                    sha.TransformFinalBlock(Array.Empty<byte>(), 0, 0);
+                    return string.Concat(sha.Hash.Take(8).Select(b => b.ToString("x2")));
+                }
+            }
+            byte[] File(string field)
+            {
+                Object texture = so.FindProperty(field)?.objectReferenceValue;
+                return texture == null ? Array.Empty<byte>() : System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(texture));
+            }
+            string place = Measure("_worldCenter") + Measure("_worldSize");
+            string floors = Measure("_floorGrass") + Measure("_floorMarram") + Measure("_islandCenter") + Measure("_weatherFacing") + Measure("_islandAspect");
+            // The later cover is text, whose line ends a checkout may change.
+            TextAsset cover = Cover(so);
+            string covered = cover == null ? "" : cover.text.Replace("\r", "").Trim();
+            return HeightLine + Print(place + Measure("_heightMin") + Measure("_heightMax"), new[] { File("_heightTexture") }) + "\n" +
+                   PaintLine + Print(place + floors + covered, "ABCDEF".Select(c => File("_splat" + c))) + "\n";
+        }
+
+        static TerrainSplatSurface Surface()
+        {
+            var surface = Object.FindAnyObjectByType<TerrainSplatSurface>();
+            if (surface == null) throw new InvalidOperationException("[local map] the scene has no painted ground.");
+            return surface;
+        }
+
+        static TextAsset Cover(SerializedObject surface)
+        {
+            Object first = surface.FindProperty("_splatA").objectReferenceValue;
+            return first == null ? null : Resources.Load<TextAsset>("GroundPaint/" + first.name);
         }
 
         static string Lines(LocalMapPlan plan)
         {
             string Metres(params LocalMapPoint[] points) => string.Join(" ", points.Select(p => Mathf.RoundToInt(p.X) + "," + Mathf.RoundToInt(p.Y)));
             IEnumerable<string> lines = plan.Signs.Select(s => $"sign {(LocalPlaceKind)s.Kind}{(s.Also > 0 ? "+" + (LocalPlaceKind)s.Also : "")} '{s.Name}' at {Metres(s.At)}")
-                .Concat(plan.Buildings.Select(b => "building " + b.Name + ": " + Metres(b.Corners)))
-                .Concat(plan.Decks.Select(d => "wharf " + d.Name + ": " + Metres(d.Corners)))
+                .Concat(plan.Buildings.Select(b => "building: " + Metres(b.Corners)))
+                .Concat(plan.Decks.Select(d => "wharf: " + Metres(d.Corners)))
                 .Concat(plan.Ways.Select(w => $"{w.Kind} {Mathf.RoundToInt(w.Width * 10f)} dm wide: {Metres(w.Points)}"));
             return string.Join("\n", lines.OrderBy(l => l, StringComparer.Ordinal)) + "\n";
         }
@@ -228,9 +278,7 @@ namespace HiddenHarbours.App.Editor
 
             public Ground()
             {
-                var surface = Object.FindAnyObjectByType<TerrainSplatSurface>();
-                if (surface == null) throw new InvalidOperationException("[local map] the scene has no painted ground.");
-                var so = new SerializedObject(surface);
+                var so = new SerializedObject(Surface());
                 Centre = so.FindProperty("_worldCenter").vector2Value;
                 Size = so.FindProperty("_worldSize").vector2Value;
                 Low = so.FindProperty("_heightMin").floatValue;
@@ -242,8 +290,7 @@ namespace HiddenHarbours.App.Editor
                 _middle = so.FindProperty("_islandCenter").vector2Value;
                 _weather = so.FindProperty("_weatherFacing").vector2Value;
                 _aspect = so.FindProperty("_islandAspect").floatValue;
-                Object first = so.FindProperty("_splatA").objectReferenceValue;
-                TextAsset encoded = first == null ? null : Resources.Load<TextAsset>("GroundPaint/" + first.name);
+                TextAsset encoded = Cover(so);
                 if (encoded == null) return;
                 using (var bytes = new System.IO.MemoryStream(Convert.FromBase64String(encoded.text)))
                 using (var stream = new System.IO.Compression.GZipStream(bytes, System.IO.Compression.CompressionMode.Decompress))
@@ -535,9 +582,9 @@ namespace HiddenHarbours.App.Editor
             foreach (LocalPlaceDef place in Assets<LocalPlaceDef>())
             {
                 if (place.RegionId != regionId) continue;
-                if (string.IsNullOrWhiteSpace(place.Name)) throw new InvalidOperationException($"[local map] '{place.Id}' has no name.");
                 if (place.Kind == LocalPlaceKind.Store) throw new InvalidOperationException($"[local map] '{place.Id}' is drawn as a store, but only a seller's own counter may be.");
-                AddSign(plan, place.Kind, place.Name, WhereIs(FindByPath(place)));
+                if (string.IsNullOrWhiteSpace(place.Name)) plan.Signs.Add(new LocalMapSign { Kind = (int)place.Kind, Name = "", At = P(OnIts(plan.Buildings, WhereIs(FindByPath(place)))) });
+                else AddSign(plan, place.Kind, place.Name, WhereIs(FindByPath(place)));
             }
             foreach (Vector2 at in buyers)
             {

@@ -138,8 +138,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Plate("cumberland-1-the-church");
             yield return Stand(At(town, "Lodge") + Vector2.down * 14f);
             yield return Plate("cumberland-2-the-lodge");
-            yield return Stand(At(town, "Store") + Vector2.left * 8f);
-            yield return Plate("cumberland-3-the-store");
+            yield return Stand(At(town, "") + Vector2.left * 8f);
+            yield return Plate("cumberland-3-the-shut-store");
             foreach (string been in new[] { "st_peters", "nine_mile_creek", "rice_point", "cumberland" })
                 Assert.IsTrue(save.GetFlag("region_reached.region." + been), been);
             yield return Leafed("cumberland-4-leafed-on-by-gamepad");

@@ -113,12 +113,12 @@ MonoBehaviour:
     Height: 236
     Signs:
     - Kind: 0
-      Name: Canteen
-      At: {x: 31, y: -240}
+      Name: 
+      At: {x: -179, y: -122}
       Words:
-        x: 336
-        y: 46
-        width: 46
+        x: 181
+        y: 166
+        width: 9
         height: 9
       Number: 0
       Tag:
@@ -134,12 +134,12 @@ MonoBehaviour:
         width: 0
         height: 0
     - Kind: 0
-      Name: Store
-      At: {x: -179, y: -122}
+      Name: Canteen
+      At: {x: 31, y: -240}
       Words:
-        x: 176
-        y: 154
-        width: 36
+        x: 336
+        y: 54
+        width: 46
         height: 9
       Number: 0
       Tag:
@@ -160,6 +160,27 @@ MonoBehaviour:
     Width: 448
     Height: 236
     Signs:
+    - Kind: 0
+      Name: 
+      At: {x: -179, y: -122}
+      Words:
+        x: 42
+        y: 66
+        width: 9
+        height: 9
+      Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
     - Kind: 8
       Name: Church
       At: {x: -98, y: -31.19987}
@@ -230,27 +251,6 @@ MonoBehaviour:
         x: 310
         y: 124
         width: 76
-        height: 9
-      Number: 0
-      Tag:
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-      BedId: 
-      Picture: 
-      Area:
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-    - Kind: 0
-      Name: Store
-      At: {x: -179, y: -122}
-      Words:
-        x: 38
-        y: 54
-        width: 36
         height: 9
       Number: 0
       Tag:

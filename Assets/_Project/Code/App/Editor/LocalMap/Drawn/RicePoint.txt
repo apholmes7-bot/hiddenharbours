@@ -1,3 +1,5 @@
+height of the ground aef12258cbdc9462
+paint of the ground b839059b77244673
 Lane 30 dm wide: -130,-37 -130,-30
 Lane 30 dm wide: -142,-44 -147,-36
 Lane 30 dm wide: -153,-59 -163,-50
@@ -9,20 +11,20 @@ Lane 31 dm wide: -104,-36 -126,-37 -140,-42 -150,-55 -162,-69 -165,-71
 Lane 31 dm wide: -60,3 -75,12 -100,14 -130,10 -160,6 -190,1 -220,-3 -250,-7 -280,-10 -300,-12
 Lane 35 dm wide: 252,-42 252,-30 252,18 252,100 252,170
 Lane 58 dm wide: 380,-42 366,-45 340,-48 310,-48 280,-46 240,-40 200,-32 160,-22 120,-10 80,2 40,12 19,15 -10,16 -45,10 -75,-4 -96,-22 -106,-40 -110,-55 -110,-61
-building LandRegion/RicePointExteriors/keyscene.rpt_harbour_works/shed.rpt_store: -114,-89 -102,-89 -102,-81 -114,-81
-building LandRegion/RicePointExteriors/keyscene.rpt_harbour_works/structure.rpt_net_loft: -135,-71 -127,-71 -127,-57 -135,-57
-building LandRegion/RicePointExteriors/keyscene.rpt_point_ledges/structure.rpt_point_house: -170,-82 -160,-82 -160,-74 -170,-74
-building LandRegion/RicePointExteriors/keyscene.rpt_road_in/structure.rpt_brook_house: 74,37 82,37 82,47 74,47
-building LandRegion/RicePointExteriors/keyscene.rpt_road_in/structure.rpt_cove_house: 136,-48 144,-48 144,-40 136,-40
-building LandRegion/RicePointExteriors/keyscene.rpt_road_in/structure.rpt_marsh_cottage: -44,-5 -36,-5 -36,1 -44,1
-building LandRegion/RicePointExteriors/keyscene.rpt_road_in/structure.rpt_strand_house: 294,-66 306,-66 306,-58 294,-58
-building LandRegion/RicePointExteriors/keyscene.rpt_road_in/structure.rpt_wharf_house: -96,-61 -88,-61 -88,-53 -96,-53
-building LandRegion/RicePointExteriors/keyscene.rpt_wharf/shed.rpt_head_shed: -57,-95 -51,-95 -51,-90 -57,-90
-building LandRegion/RicePointExteriors/keyscene.rpt_wharf/structure.rpt_ice_house: -66,-108 -59,-108 -59,-101 -66,-101
+building: -114,-89 -102,-89 -102,-81 -114,-81
+building: -135,-71 -127,-71 -127,-57 -135,-57
+building: -170,-82 -160,-82 -160,-74 -170,-74
+building: -44,-5 -36,-5 -36,1 -44,1
+building: -57,-95 -51,-95 -51,-90 -57,-90
+building: -66,-108 -59,-108 -59,-101 -66,-101
+building: -96,-61 -88,-61 -88,-53 -96,-53
+building: 136,-48 144,-48 144,-40 136,-40
+building: 294,-66 306,-66 306,-58 294,-58
+building: 74,37 82,37 82,47 74,47
 sign Ruin 'Old trawler' at -120,-124
 sign Wharf 'Trawler wharf' at -61,-114
 sign Works 'Gear store' at -108,-85
 sign Works 'Ice house' at -62,-104
 sign Works 'Net loft' at -131,-64
-wharf LandRegion/RicePointExteriors/keyscene.rpt_wharf/crib.rpt_approach: -98,-83 -65,-100 -61,-93 -95,-76
-wharf LandRegion/RicePointExteriors/keyscene.rpt_wharf/crib.rpt_head: -64,-125 -47,-92 -57,-86 -75,-120
+wharf: -64,-125 -47,-92 -57,-86 -75,-120
+wharf: -98,-83 -65,-100 -61,-93 -95,-76

@@ -113,6 +113,27 @@ MonoBehaviour:
     Height: 236
     Signs:
     - Kind: 0
+      Name: 
+      At: {x: -160, y: 236.00975}
+      Words:
+        x: 131
+        y: 188
+        width: 9
+        height: 9
+      Number: 0
+      Tag:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      BedId: 
+      Picture: 
+      Area:
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+    - Kind: 0
       Name: Antiques
       At: {x: -249, y: 247.11}
       Words:
@@ -138,33 +159,12 @@ MonoBehaviour:
       At: {x: -148.4, y: 235.9}
       Words:
         x: 332
-        y: 107
-        width: 106
-        height: 9
-      Number: 11
-      Tag:
-        x: 154
-        y: 188
-        width: 9
-        height: 7
-      BedId: 
-      Picture: 
-      Area:
-        x: 0
-        y: 0
-        width: 0
-        height: 0
-    - Kind: 0
-      Name: Chandlery
-      At: {x: -160, y: 236.00975}
-      Words:
-        x: 332
         y: 118
-        width: 56
+        width: 106
         height: 9
       Number: 10
       Tag:
-        x: 131
+        x: 154
         y: 188
         width: 9
         height: 7
@@ -327,10 +327,10 @@ MonoBehaviour:
       At: {x: 92.68333, y: 127.7}
       Words:
         x: 332
-        y: 96
+        y: 107
         width: 71
         height: 9
-      Number: 12
+      Number: 11
       Tag:
         x: 383
         y: 61

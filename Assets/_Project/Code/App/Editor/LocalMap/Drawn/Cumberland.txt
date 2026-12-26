@@ -1,3 +1,5 @@
+height of the ground d8df7b45c0577c44
+paint of the ground dd6bea760547c289
 Footpath 16 dm wide: 192,-62 178,-66 160,-80 142,-98 130,-114 126,-126
 Footpath 16 dm wide: 218,-46 220,-24 224,4 226,14 232,40 236,54
 Footpath 16 dm wide: 225,-66 225,-80 222,-92 222,-104
@@ -26,77 +28,77 @@ Lane 50 dm wide: 232,9 232,-20 226,-40 225,-46
 Lane 50 dm wide: 232,9 234,30 240,55
 Road 58 dm wide: -181,-318 -186,-280 -189,-260 -191,-240 -194,-220 -196,-200 -198,-180 -199,-160 -200,-140 -200,-120 -200,-100 -200,-60 -199,-20 -198,20 -197,60 -198,100 -202,140 -206,180 -210,220 -212,260 -213,290
 Road 58 dm wide: -200,-110 -190,-100 -176,-88 -160,-76 -140,-64 -115,-54 -85,-46 -55,-40 -25,-36 5,-33 35,-31 60,-30 85,-27 110,-19 135,-8 160,0 190,5 220,8 250,10 280,12 310,14 340,16 380,18 420,20
-building CumberlandExteriors/keyscene.cmb_clubhouse/structure.cmb_clubhouse: 223,56 237,55 243,55 249,56 256,58 256,66 249,67 223,67
-building CumberlandExteriors/keyscene.cmb_fork/structure.cmb_north_farm_barn: -284,142 -264,142 -261,145 -260,146 -260,146 -261,147 -264,150 -284,150
-building CumberlandExteriors/keyscene.cmb_fork/structure.cmb_north_farmhouse: -244,118 -237,118 -237,120 -237,122 -237,124 -238,126 -244,126
-building CumberlandExteriors/keyscene.cmb_fork/structure.cmb_south_farm_barn: -309,-172 -283,-172 -283,-164 -309,-164
-building CumberlandExteriors/keyscene.cmb_fork/structure.cmb_south_farmhouse: -266,-154 -260,-154 -260,-146 -266,-146
-building CumberlandExteriors/keyscene.cmb_fork/structure.cmb_store: -183,-127 -175,-127 -175,-117 -183,-117
-building CumberlandExteriors/keyscene.cmb_marina_ashore/structure.cmb_marina_office: 189,-115 203,-115 203,-109 189,-109
-building CumberlandExteriors/keyscene.cmb_marina_ashore/structure.cmb_marina_shed: 236,-117 260,-117 260,-107 236,-107
-building CumberlandExteriors/keyscene.cmb_marina_ashore/structure.cmb_marina_washrooms: 183,-122 189,-122 189,-119 183,-119
-building CumberlandExteriors/keyscene.cmb_resort/structure.cmb_resort_cottage_1: 294,-99 302,-99 302,-96 294,-96
-building CumberlandExteriors/keyscene.cmb_resort/structure.cmb_resort_cottage_2: 315,-86 321,-86 321,-82 315,-82
-building CumberlandExteriors/keyscene.cmb_resort/structure.cmb_resort_cottage_3: 296,-68 296,-70 301,-70 304,-70 304,-66 296,-66
-building CumberlandExteriors/keyscene.cmb_resort/structure.cmb_resort_cottage_4: 322,-55 330,-55 330,-52 322,-52
-building CumberlandExteriors/keyscene.cmb_resort/structure.cmb_resort_lodge: 193,-65 209,-65 257,-65 257,-51 193,-51
-building CumberlandExteriors/keyscene.cmb_route_91/structure.cmb_route_garage_1: -176,-243 -168,-243 -168,-240 -176,-240
-building CumberlandExteriors/keyscene.cmb_route_91/structure.cmb_route_house_1: -179,-235 -168,-235 -168,-228 -176,-228 -179,-233
-building CumberlandExteriors/keyscene.cmb_route_91/structure.cmb_route_house_2: -230,-200 -226,-201 -218,-201 -218,-195 -226,-195 -230,-196
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_church: -102,-34 -100,-36 -96,-36 -94,-34 -94,-24 -102,-24
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_garage_1: -113,-82 -108,-82 -108,-78 -113,-78
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_garage_2: -63,-66 -58,-66 -58,-62 -63,-62
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_garage_3: -33,-18 -28,-18 -28,-14 -33,-14
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_garage_4: -3,-60 2,-60 2,-56 -3,-56
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_garage_5: 27,-14 32,-14 32,-10 27,-10
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_hall: -160,-53 -152,-54 -148,-54 -140,-53 -140,-47 -160,-47
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_house_1: -125,-83 -122,-85 -118,-85 -115,-83 -115,-77 -125,-77
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_house_2: -78,-66 -75,-67 -65,-67 -65,-61 -75,-61 -78,-62
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_house_3: -46,-19 -34,-19 -34,-13 -46,-13
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_house_4: -15,-61 -13,-63 -7,-63 -5,-61 -5,-55 -15,-55
-building CumberlandExteriors/keyscene.cmb_village/structure.cmb_house_5: 14,-15 18,-15 22,-15 26,-15 26,-9 14,-9
+building: -102,-34 -100,-36 -96,-36 -94,-34 -94,-24 -102,-24
+building: -113,-82 -108,-82 -108,-78 -113,-78
+building: -125,-83 -122,-85 -118,-85 -115,-83 -115,-77 -125,-77
+building: -15,-61 -13,-63 -7,-63 -5,-61 -5,-55 -15,-55
+building: -160,-53 -152,-54 -148,-54 -140,-53 -140,-47 -160,-47
+building: -176,-243 -168,-243 -168,-240 -176,-240
+building: -179,-235 -168,-235 -168,-228 -176,-228 -179,-233
+building: -183,-127 -175,-127 -175,-117 -183,-117
+building: -230,-200 -226,-201 -218,-201 -218,-195 -226,-195 -230,-196
+building: -244,118 -237,118 -237,120 -237,122 -237,124 -238,126 -244,126
+building: -266,-154 -260,-154 -260,-146 -266,-146
+building: -284,142 -264,142 -261,145 -260,146 -260,146 -261,147 -264,150 -284,150
+building: -3,-60 2,-60 2,-56 -3,-56
+building: -309,-172 -283,-172 -283,-164 -309,-164
+building: -33,-18 -28,-18 -28,-14 -33,-14
+building: -46,-19 -34,-19 -34,-13 -46,-13
+building: -63,-66 -58,-66 -58,-62 -63,-62
+building: -78,-66 -75,-67 -65,-67 -65,-61 -75,-61 -78,-62
+building: 14,-15 18,-15 22,-15 26,-15 26,-9 14,-9
+building: 183,-122 189,-122 189,-119 183,-119
+building: 189,-115 203,-115 203,-109 189,-109
+building: 193,-65 209,-65 257,-65 257,-51 193,-51
+building: 223,56 237,55 243,55 249,56 256,58 256,66 249,67 223,67
+building: 236,-117 260,-117 260,-107 236,-107
+building: 27,-14 32,-14 32,-10 27,-10
+building: 294,-99 302,-99 302,-96 294,-96
+building: 296,-68 296,-70 301,-70 304,-70 304,-66 296,-66
+building: 315,-86 321,-86 321,-82 315,-82
+building: 322,-55 330,-55 330,-52 322,-52
 sign Church 'Church' at -98,-31
 sign Golf 'Golf clubhouse' at 242,60
 sign Hall 'Hall' at -150,-51
+sign House '' at -179,-122
 sign House 'Canteen' at 31,-240
 sign House 'Lodge' at 222,-59
 sign House 'Marina office' at 196,-112
-sign House 'Store' at -179,-122
 sign House 'Washrooms' at 186,-120
-wharf CumberlandExteriors/keyscene.cmb_course/structure.cmb_cart_bridge/structure.cmb_cart_bridge.deck: 43,133 48,133 48,134 43,134
-wharf CumberlandExteriors/keyscene.cmb_course/structure.cmb_cart_bridge/structure.cmb_cart_bridge.rampNorth: 48,133 49,133 49,134 48,134
-wharf CumberlandExteriors/keyscene.cmb_course/structure.cmb_cart_bridge/structure.cmb_cart_bridge.rampSouth: 42,133 43,133 43,134 42,134
-wharf CumberlandExteriors/keyscene.cmb_course/structure.cmb_fairway_footbridge/structure.cmb_fairway_footbridge.deck: 41,105 47,105 47,107 41,107
-wharf CumberlandExteriors/keyscene.cmb_course/structure.cmb_fairway_footbridge/structure.cmb_fairway_footbridge.rampNorth: 47,105 48,105 48,107 47,107
-wharf CumberlandExteriors/keyscene.cmb_course/structure.cmb_fairway_footbridge/structure.cmb_fairway_footbridge.rampSouth: 40,105 41,105 41,107 40,107
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_bar_float: 253,-146 263,-146 263,-128 253,-128
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_east_finger_1: 243,-129 251,-129 251,-128 243,-128
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_east_finger_2: 243,-134 251,-134 251,-132 243,-132
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_east_finger_3: 243,-138 251,-138 251,-137 243,-137
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_east_finger_4: 243,-142 251,-142 251,-142 243,-142
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_east_finger_5: 243,-147 251,-147 251,-146 243,-146
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_east_pier: 251,-148 253,-148 253,-126 251,-126
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_main_finger_1: 212,-129 224,-129 224,-128 212,-128
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_main_finger_2: 212,-136 224,-136 224,-134 212,-134
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_main_finger_3: 212,-142 224,-142 224,-141 212,-141
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_main_finger_4: 212,-148 224,-148 224,-148 212,-148
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_main_finger_5: 212,-155 224,-155 224,-154 212,-154
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_main_pier: 224,-142 226,-142 226,-126 224,-126
-wharf CumberlandExteriors/keyscene.cmb_marina/dock.cmb_t_head: 202,-160 252,-160 252,-156 202,-156
-wharf CumberlandExteriors/keyscene.cmb_marina/structure.cmb_jetty_deck_0: 179,-130 182,-130 182,-122 179,-122
-wharf CumberlandExteriors/keyscene.cmb_marina/structure.cmb_jetty_deck_1: 180,-138 182,-138 182,-130 180,-130
-wharf CumberlandExteriors/keyscene.cmb_marina/structure.cmb_jetty_deck_2: 180,-146 183,-146 183,-138 180,-138
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_00/Walk: 193,-61 185,-63 185,-65 193,-63
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_01/Walk: 185,-63 177,-66 178,-67 185,-65
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_02/Walk: 177,-66 171,-70 172,-72 178,-67
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_03/Walk: 171,-71 164,-75 165,-77 172,-72
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_04/Walk: 164,-75 158,-81 159,-82 165,-77
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_05/Walk: 158,-81 152,-86 154,-88 159,-82
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_06/Walk: 152,-86 147,-92 148,-93 154,-88
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_07/Walk: 147,-92 141,-98 142,-99 148,-93
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_08/Walk: 141,-98 136,-104 137,-105 142,-99
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_09/Walk: 136,-104 131,-111 133,-112 138,-105
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_10/Walk: 131,-111 127,-118 129,-119 132,-111
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_boardwalk_11/Walk: 128,-118 125,-126 127,-126 129,-119
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_marina_steps/structure.cmb_marina_steps.flight1: 221,-92 226,-92 226,-85 221,-85
-wharf CumberlandExteriors/keyscene.cmb_resort/structure.cmb_marina_steps/structure.cmb_marina_steps.flight2: 221,-100 223,-100 223,-92 221,-92
+wharf: 128,-118 125,-126 127,-126 129,-119
+wharf: 131,-111 127,-118 129,-119 132,-111
+wharf: 136,-104 131,-111 133,-112 138,-105
+wharf: 141,-98 136,-104 137,-105 142,-99
+wharf: 147,-92 141,-98 142,-99 148,-93
+wharf: 152,-86 147,-92 148,-93 154,-88
+wharf: 158,-81 152,-86 154,-88 159,-82
+wharf: 164,-75 158,-81 159,-82 165,-77
+wharf: 171,-71 164,-75 165,-77 172,-72
+wharf: 177,-66 171,-70 172,-72 178,-67
+wharf: 179,-130 182,-130 182,-122 179,-122
+wharf: 180,-138 182,-138 182,-130 180,-130
+wharf: 180,-146 183,-146 183,-138 180,-138
+wharf: 185,-63 177,-66 178,-67 185,-65
+wharf: 193,-61 185,-63 185,-65 193,-63
+wharf: 202,-160 252,-160 252,-156 202,-156
+wharf: 212,-129 224,-129 224,-128 212,-128
+wharf: 212,-136 224,-136 224,-134 212,-134
+wharf: 212,-142 224,-142 224,-141 212,-141
+wharf: 212,-148 224,-148 224,-148 212,-148
+wharf: 212,-155 224,-155 224,-154 212,-154
+wharf: 221,-100 223,-100 223,-92 221,-92
+wharf: 221,-92 226,-92 226,-85 221,-85
+wharf: 224,-142 226,-142 226,-126 224,-126
+wharf: 243,-129 251,-129 251,-128 243,-128
+wharf: 243,-134 251,-134 251,-132 243,-132
+wharf: 243,-138 251,-138 251,-137 243,-137
+wharf: 243,-142 251,-142 251,-142 243,-142
+wharf: 243,-147 251,-147 251,-146 243,-146
+wharf: 251,-148 253,-148 253,-126 251,-126
+wharf: 253,-146 263,-146 263,-128 253,-128
+wharf: 40,105 41,105 41,107 40,107
+wharf: 41,105 47,105 47,107 41,107
+wharf: 42,133 43,133 43,134 42,134
+wharf: 43,133 48,133 48,134 43,134
+wharf: 47,105 48,105 48,107 47,107
+wharf: 48,133 49,133 49,134 48,134

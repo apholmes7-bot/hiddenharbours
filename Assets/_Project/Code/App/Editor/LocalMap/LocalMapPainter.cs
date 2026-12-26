@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 
 namespace HiddenHarbours.App.Editor
@@ -95,6 +96,7 @@ namespace HiddenHarbours.App.Editor
             }
             it.Report();
             it.Trees();
+            it.DrawSilent();
             it.DrawNumbers();
             it.DrawSigns(false);
             it.DrawFrame();
@@ -468,7 +470,10 @@ namespace HiddenHarbours.App.Editor
         Spot[] _spots;
 
         static int TextWidth(string s) => string.IsNullOrEmpty(s) ? 0 : s.Length * 5 - 1;
-        static int SignWidth(LocalMapSign s) => LocalMapSigns.Size + (s.Also >= 0 ? LocalMapSigns.Size + 2 : 0) + 3 + TextWidth(s.Name);
+        static int SignWidth(LocalMapSign s) => LocalMapSigns.Size + (s.Also >= 0 ? LocalMapSigns.Size + 2 : 0) + (string.IsNullOrEmpty(s.Name) ? 0 : 3 + TextWidth(s.Name));
+
+        /// <summary>A sign without words. It is small, so it stands close to its place as a number does, on the ground of a yard or a road if need be.</summary>
+        bool Silent(int n) => string.IsNullOrEmpty(_p.Signs[n].Name);
 
         // The signs that are numbers on the sheet and rows in its list.
         readonly List<int> _numbered = new List<int>();
@@ -479,10 +484,10 @@ namespace HiddenHarbours.App.Editor
         /// <summary>Adds the places whose words found no room near enough. False when there is none to add.</summary>
         bool TooFar(List<int> numbered)
         {
-            if (numbered.Count == 0 && Array.TrueForAll(_spots, s => s != null && s.Gap <= LongestLine)) return false;
+            if (numbered.Count == 0 && Enumerable.Range(0, _spots.Length).All(n => Silent(n) || _spots[n] != null && _spots[n].Gap <= LongestLine)) return false;
             int before = numbered.Count;
             for (int n = 0; n < _spots.Length; n++)
-                if (!numbered.Contains(n) && _p.Signs[n].Live == null && (_spots[n] == null || _spots[n].Gap > LongLine)) numbered.Add(n);
+                if (!numbered.Contains(n) && _p.Signs[n].Live == null && !Silent(n) && (_spots[n] == null || _spots[n].Gap > LongLine)) numbered.Add(n);
             // From the top of the sheet down, and from left to right, so a number is soon found.
             numbered.Sort((a, b) =>
             {
@@ -513,13 +518,14 @@ namespace HiddenHarbours.App.Editor
         /// <summary>A number stands in its own building where that is large enough, or else on bare ground beside it.</summary>
         void PlaceTags()
         {
-            var tags = new Box?[_numbered.Count];
-            for (int row = 0; row < _numbered.Count; row++)
+            List<int> places = Enumerable.Range(0, _p.Signs.Count).Where(Silent).Concat(_numbered).ToList();
+            var tags = new Box?[places.Count];
+            for (int at = 0; at < places.Count; at++)
             {
-                int n = _numbered[row], w = row >= 9 ? 9 : 4, h = 7;
+                int n = places[at], w = Silent(n) ? SignWidth(_p.Signs[n]) : _numbered.IndexOf(n) >= 9 ? 9 : 4, h = Silent(n) ? LocalMapSigns.Size : 7;
                 Box own = OwnBox(_p.Signs[n]);
                 bool deck = _holds[Within(own.Y + own.H / 2, _h) * _w + Within(own.X + own.W / 2, _w)] == Deck;
-                if (!deck && own.W >= w + 4 && own.H >= h + 2) { _tags[n] = new Box(own.X + (own.W - w) / 2, own.Y + (own.H - h) / 2, w, h); continue; }
+                if (!deck && !Silent(n) && own.W >= w + 4 && own.H >= h + 2) { _tags[n] = new Box(own.X + (own.W - w) / 2, own.Y + (own.H - h) / 2, w, h); continue; }
                 Spot best = null;
                 int cx = own.X + own.W / 2, cy = own.Y + own.H / 2;
                 for (int y = Math.Max(Frame + Margin, own.Y - 40); y <= Math.Min(_h - Frame - Margin - h, own.Y + own.H + 40); y++)
@@ -534,9 +540,9 @@ namespace HiddenHarbours.App.Editor
                         if (best == null || cost < best.Cost)
                             best = new Spot { Box = box, Cost = cost, Gap = Math.Max(gapX, gapY), Led = gapX > 3 || gapY > 3, FromX = Math.Min(Math.Max(cx, x), x + w - 1), FromY = y > cy ? y - 2 : y + h + 1, ToX = cx, ToY = cy };
                     }
-                if (best == null) { _report.Append("NO ROOM for the number of ").Append(_p.Signs[n].Name).Append('\n'); continue; }
+                if (best == null) { _report.Append("NO ROOM for the number of ").Append(Silent(n) ? "a sign without words" : _p.Signs[n].Name).Append('\n'); continue; }
                 _tags[n] = best.Box;
-                tags[row] = best.Box;
+                tags[at] = best.Box;
                 _kept.Add(best.Box);
                 if (best.Led) _tagLines[n] = best;
             }
@@ -572,17 +578,36 @@ namespace HiddenHarbours.App.Editor
                 if (!_tags.TryGetValue(n, out Box tag)) continue;
                 (s.TagX, s.TagY, s.TagWidth, s.TagHeight) = (tag.X, tag.Y, tag.W, tag.H);
                 bool inside = tag.Meets(OwnBox(s), 0);
-                if (_tagLines.TryGetValue(n, out Spot line))
-                {
-                    Box own = OwnBox(s);
-                    Walk(line, (x, y) => { if (x <= own.X || y <= own.Y || x >= own.X + own.W - 1 || y >= own.Y + own.H - 1) _px[y * _w + x] = Ink; });
-                }
+                DrawTagLine(n);
                 // The lines of the sea make way for a number; it stands on nothing else that is drawn.
                 for (int y = -1; y <= tag.H && !inside; y++)
                     for (int x = -1; x <= tag.W; x++)
                         if (!Inked(tag.X + x, tag.Y + y, 1, 1)) Bare(tag.X + x, tag.Y + y);
                 Words(number, tag.X, tag.Y + tag.H - 1, inside ? Paper : Ink);
             }
+        }
+
+        void DrawSilent()
+        {
+            foreach (int n in Enumerable.Range(0, _p.Signs.Count).Where(Silent))
+            {
+                if (!_tags.TryGetValue(n, out Box tag)) continue;
+                LocalMapSign s = _p.Signs[n];
+                (s.WordsX, s.WordsY, s.WordsWidth, s.WordsHeight) = (tag.X, tag.Y, tag.W, tag.H);
+                DrawTagLine(n);
+                for (int y = -1; y <= tag.H; y++)
+                    for (int x = -1; x <= tag.W; x++)
+                        if (!Inked(tag.X + x, tag.Y + y, 1, 1)) Bare(tag.X + x, tag.Y + y);
+                Row(s, tag.X, tag.Y + tag.H - 1);
+                _report.AppendFormat(CultureInfo.InvariantCulture, "a sign without words at {0:0.0}, {1:0.0}; drawn at {2}, {3}\n", s.At.X, s.At.Y, tag.X, tag.Y);
+            }
+        }
+
+        void DrawTagLine(int n)
+        {
+            if (!_tagLines.TryGetValue(n, out Spot line)) return;
+            Box own = OwnBox(_p.Signs[n]);
+            Walk(line, (x, y) => { if (x <= own.X || y <= own.Y || x >= own.X + own.W - 1 || y >= own.Y + own.H - 1) _px[y * _w + x] = Ink; });
         }
 
         void Row(LocalMapSign s, int x, int top)
@@ -597,6 +622,7 @@ namespace HiddenHarbours.App.Editor
             for (int n = 0; n < _spots.Length; n++)
             {
                 LocalMapSign s = _p.Signs[n];
+                if (Silent(n)) continue;
                 if (_numbered.Contains(n)) { _report.AppendFormat(CultureInfo.InvariantCulture, "{0} at {1:0.0}, {2:0.0}; number {3}\n", s.Name, s.At.X, s.At.Y, s.Number); continue; }
                 if (_spots[n] == null) { _report.Append("NO ROOM for ").Append(s.Name).Append('\n'); continue; }
                 Box box = _spots[n].Box;
@@ -611,7 +637,7 @@ namespace HiddenHarbours.App.Editor
         void PlaceSigns()
         {
             var spots = new List<Spot>[_p.Signs.Count];
-            for (int n = 0; n < spots.Length; n++) spots[n] = _numbered.Contains(n) ? new List<Spot>() : SpotsFor(_p.Signs[n]);
+            for (int n = 0; n < spots.Length; n++) spots[n] = Silent(n) || _numbered.Contains(n) ? new List<Spot>() : SpotsFor(_p.Signs[n]);
             _spots = new Spot[spots.Length];
             var random = new Random(7);
             var order = new int[spots.Length];
@@ -644,7 +670,7 @@ namespace HiddenHarbours.App.Editor
                         if (c < cost) { cost = c; pick = spot; }
                     }
                     chosen[n] = pick;
-                    total += pick != null ? cost : _numbered.Contains(n) ? 0f : 1000f;
+                    total += pick != null ? cost : Silent(n) || _numbered.Contains(n) ? 0f : 1000f;
                     if (total >= best) break;
                 }
                 if (total < best) { best = total; _spots = chosen; }
@@ -919,7 +945,7 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>Where this sheet lies among the region's others: the whole shore, small, and every sheet's frame on
-        /// it with its number, this one filled in.</summary>
+        /// it, this one filled in. It carries no numbers: those on a map are its places.</summary>
         void KeyOfSheets()
         {
             if (_p.Sheets.Count < 2) return;
@@ -947,25 +973,6 @@ namespace HiddenHarbours.App.Editor
                             if (rim) Set(x0 + x, y0 + y, pass == 1 ? Ink : Faint);
                             else if (pass == 1) Set(x0 + x, y0 + y, Red);
                         }
-                    // Its number stands where the fewest other frames run.
-                    int bestX = x0 + across / 2 - 2, bestY = y0 + up / 2 - 3;
-                    float least = float.MaxValue;
-                    for (int y = y0 + 2; y <= y0 + up - 9 && pass == 0; y++)
-                        for (int x = x0 + 2; x <= x0 + across - 6; x++)
-                        {
-                            if (x <= key.X + 1 || y <= key.Y + 1 || x + 5 >= key.X + key.W || y + 8 >= key.Y + key.H) continue;
-                            float cost = 0.1f * (Math.Abs(x - (x0 + across / 2 - 2)) + Math.Abs(y - (y0 + up / 2 - 3)));
-                            for (int o = 0; o < _p.Sheets.Count; o++)
-                            {
-                                if (o == n) continue;
-                                int ox = key.X + 2 + (int)Math.Round((_p.Sheets[o].X - _p.WholeOrigin.X) / _p.WholeScale), oy = key.Y + 2 + (int)Math.Round((_p.Sheets[o].Y - _p.WholeOrigin.Y) / _p.WholeScale);
-                                bool meets = x - 1 < ox + across && x + 5 > ox && y - 1 < oy + up && y + 8 > oy;
-                                bool within = x - 1 > ox && x + 5 < ox + across - 1 && y - 1 > oy && y + 8 < oy + up - 1;
-                                if (meets) cost += o == _p.Sheet ? 1000f : within ? 5f : 100f;
-                            }
-                            if (cost < least) { least = cost; bestX = x; bestY = y; }
-                        }
-                    Words((n + 1).ToString(CultureInfo.InvariantCulture), bestX, bestY + 6, pass == 1 ? Paper : Ink);
                 }
         }
 

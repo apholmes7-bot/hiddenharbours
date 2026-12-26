@@ -53,7 +53,7 @@ namespace HiddenHarbours.World
 
         public LocalPlaceKind Kind;
 
-        [Tooltip("What people call it, as it is written on the map.")]
+        [Tooltip("What people call it, as it is written on the map. Left empty, its sign stands there without words: for a place whose name another one already has.")]
         public string Name;
     }
 }

@@ -56,12 +56,58 @@ namespace HiddenHarbours.Tests.EditMode
                 string[] now = Lines(LocalMapScene.Stands(region)), drawn = Lines(System.IO.File.ReadAllText(LocalMapBaker.DrawnFrom(region)));
                 Debug.Log($"[local map] {region}: opened in {opened} ms, read in {watch.ElapsedMilliseconds - opened} ms, {now.Length} things");
                 string[] gone = drawn.Except(now).ToArray(), come = now.Except(drawn).ToArray();
-                Assert.IsTrue(gone.Length + come.Length == 0, $"The map of {region} is out of date. Draw it again: menu Hidden Harbours > World > Draw The Local Maps.\n" +
-                    $"{gone.Length} drawn and no longer so:\n  {string.Join("\n  ", gone.Take(12))}\n{come.Length} not drawn yet:\n  {string.Join("\n  ", come.Take(12))}");
+                Assert.IsTrue(gone.Length + come.Length == 0, OutOfDate(region, gone, come));
             }
             finally { UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene); }
+        }
 
-            string[] Lines(string text) => text.Replace("\r", "").Split(new[] { '\n' }, System.StringSplitOptions.RemoveEmptyEntries);
+        static string[] Lines(string text) => text.Replace("\r", "").Split(new[] { '\n' }, System.StringSplitOptions.RemoveEmptyEntries);
+
+        static string OutOfDate(string region, string[] gone, string[] come) =>
+            $"The map of {region} is out of date: draw the local maps again (menu Hidden Harbours > World > Draw The Local Maps).\n" +
+            (gone.Any(l => l.StartsWith(LocalMapScene.HeightLine)) ? "The shore or the height of its ground has changed.\n" : "") +
+            (gone.Any(l => l.StartsWith(LocalMapScene.PaintLine)) ? "The paint on its ground has changed.\n" : "") +
+            $"{gone.Length} drawn and no longer so:\n  {string.Join("\n  ", gone.Take(12))}\n{come.Length} not drawn yet:\n  {string.Join("\n  ", come.Take(12))}";
+
+        /// <summary>A new shore and new paint each show in the check, and a building's new name in the scene does not.</summary>
+        [Test]
+        public void AChangedGroundPutsItsMapOutOfDate_AndARenamedBuildingDoesNot()
+        {
+            const string Region = "region.rice_point";
+            try
+            {
+                LocalMapBaker.Open(Region);
+                string[] drawn = Lines(System.IO.File.ReadAllText(LocalMapBaker.DrawnFrom(Region)));
+                Assert.IsTrue(drawn[0].StartsWith(LocalMapScene.HeightLine) && drawn[1].StartsWith(LocalMapScene.PaintLine), "both are written down when it is drawn");
+
+                Transform house = GameObject.Find("structure.rpt_brook_house").transform;
+                house.name = "structure.the_house_by_the_brook";
+                house.parent.name = "another group";
+                string[] renamed = Lines(LocalMapScene.Stands(Region));
+                CollectionAssert.AreEquivalent(drawn, renamed, "the same building in the same place");
+
+                var surface = new UnityEditor.SerializedObject(Object.FindAnyObjectByType<HiddenHarbours.Art.TerrainSplatSurface>());
+                UnityEditor.SerializedProperty height = surface.FindProperty("_heightTexture"), paint = surface.FindProperty("_splatA");
+                Object shore = height.objectReferenceValue;
+                height.objectReferenceValue = paint.objectReferenceValue;
+                surface.ApplyModifiedPropertiesWithoutUndo();
+                CheckOnly(LocalMapScene.HeightLine);
+
+                height.objectReferenceValue = shore;
+                paint.objectReferenceValue = surface.FindProperty("_splatB").objectReferenceValue;
+                surface.ApplyModifiedPropertiesWithoutUndo();
+                CheckOnly(LocalMapScene.PaintLine);
+
+                void CheckOnly(string line)
+                {
+                    string[] now = Lines(LocalMapScene.Stands(Region)), gone = drawn.Except(now).ToArray(), come = now.Except(drawn).ToArray();
+                    Assert.AreEqual(1, gone.Length, string.Join("\n", gone));
+                    Assert.AreEqual(1, come.Length, string.Join("\n", come));
+                    StringAssert.StartsWith(line, gone[0]);
+                    StringAssert.Contains("draw the local maps again", OutOfDate(Region, gone, come));
+                }
+            }
+            finally { UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene); }
         }
 
         [Test]
@@ -72,6 +118,26 @@ namespace HiddenHarbours.Tests.EditMode
             string[] kept = files.Where(f => !(bool)excluded.Invoke(null, new object[] { f })).ToArray();
             CollectionAssert.AreEquivalent(files.Where(f => f.Contains("/StPeters")), kept);
             Assert.AreEqual(3, kept.Length, "her map, its picture and her bed");
+        }
+
+        /// <summary>One name on a map is one place. The chandlery on the main street stands there without a counter, so its sign has
+        /// no words, and only the shop on the wharf road is called The Chandlery.</summary>
+        [Test]
+        public void NoTwoPlacesOfARegion_HaveNamesThatCouldBeMixedUp()
+        {
+            foreach (LocalMapDef map in Maps)
+            {
+                // A sign that stands on two sheets is one place.
+                var places = map.Sheets.SelectMany(s => s.Signs).Where(s => s.Name.Length > 0).GroupBy(s => (s.Name, s.At)).Select(g => Plain(g.Key.Name)).ToArray();
+                CollectionAssert.AllItemsAreUnique(places, map.Id);
+            }
+            LocalMapDef creek = Maps.Single(m => m.RegionId == "region.nine_mile_creek");
+            Assert.AreEqual(1, creek.Sheets.SelectMany(s => s.Signs).Where(s => s.Name.Contains("Chandlery")).Select(s => s.At).Distinct().Count());
+            LocalMapDef.Sign[] silent = creek.Sheets.SelectMany(s => s.Signs).Where(s => s.Name.Length == 0).ToArray();
+            Assert.IsNotEmpty(silent, "the one on the main street still has its sign");
+            Assert.IsTrue(silent.All(s => s.Number == 0 && s.Words.width == LocalMapSigns.Size), "no words, so no row in the list");
+
+            string Plain(string name) => name.ToLowerInvariant().StartsWith("the ") ? name.ToLowerInvariant().Substring(4) : name.ToLowerInvariant();
         }
 
         /// <summary>The store's sign promises that one can buy something there today.</summary>
@@ -104,6 +170,7 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         Assert.Greater(sign.Words.width, 0, sign.Name);
                         if (sign.Number > 0) continue;      // a row of the list, which is laid over the drawing with its own frame
+                        if (sign.Name.Length == 0) continue; // a sign without words stands close, as a number does
                         int lines = 0;
                         for (int y = sign.Words.yMin - LocalMapPainter.Bared; y < sign.Words.yMax + LocalMapPainter.Bared; y++)
                             for (int x = sign.Words.xMin - LocalMapPainter.Bared; x < sign.Words.xMax + LocalMapPainter.Bared; x++)

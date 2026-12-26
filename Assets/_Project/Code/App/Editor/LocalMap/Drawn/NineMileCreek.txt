@@ -1,3 +1,5 @@
+height of the ground faa8046b6ea5a1ea
+paint of the ground f6db6ea0186b37e5
 Footpath 10 dm wide: -143,-153 -143,-154 -142,-155 -142,-155
 Footpath 10 dm wide: -144,-155 -147,-156
 Footpath 10 dm wide: -165,-158 -166,-160
@@ -255,81 +257,81 @@ Road 80 dm wide: -139,135 -130,135
 Road 90 dm wide: -189,-147 -189,-155
 Road 90 dm wide: -194,92 -177,92
 Road 90 dm wide: -256,87 -262,87 -262,120
-building CreekFuel/Route91FuelStop/station.nmc_store: -164,133 -146,133 -146,145 -164,145
-building CreekHouses/redSaltbox: -149,200 -154,196 -147,192 -142,196
-building CreekHouses/sageCottage: -212,62 -212,58 -204,58 -204,62
-building NmcBuildings/NmcBoatGearWholesaler: -154,233 -142,233 -142,239 -154,239
-building NmcBuildings/NmcChandlery: -164,234 -156,234 -156,238 -164,238
-building NmcBuildings/NmcCommunityHall: -159,57 -147,57 -147,68 -159,68
-building NmcBuildings/NmcFishPlant: -289,-49 -241,-49 -241,-31 -289,-31
-building NmcBuildings/NmcFishingGearWholesaler: -310,121 -292,121 -292,129 -310,129
-building NmcBuildings/NmcHouseCentreGable: -236,-130 -224,-130 -224,-126 -236,-126
-building NmcBuildings/NmcHouseHipBungalow: -210,-126 -198,-126 -198,-122 -210,-122
-building NmcBuildings/NmcHouseShoreLaneSaltbox: -202,-165 -195,-165 -195,-159 -202,-159
-building NmcBuildings/NmcPostOffice: -201,270 -192,270 -192,276 -201,276
-building NmcKeyScene_nmc_campground/camper.nmc_camp_a20: -17,-82 -11,-82 -11,-79 -17,-79
-building NmcKeyScene_nmc_campground/camper.nmc_camp_a21: -21,-71 -11,-71 -11,-68 -21,-68
-building NmcKeyScene_nmc_campground/camper.nmc_camp_a22: -21,-59 -12,-59 -12,-57 -21,-57
-building NmcKeyScene_nmc_campground/camper.nmc_camp_a25: -21,-26 -13,-26 -13,-24 -21,-24
-building NmcKeyScene_nmc_campground/camper.nmc_camp_a7: -5,-48 5,-48 5,-45 -5,-45
-building NmcKeyScene_nmc_campground/structure.nmc_camp_comfort_a: -10,-69 -2,-69 -2,-63 -10,-63
-building NmcKeyScene_nmc_main_street/structure.nmc_bandstand: -208,253 -202,253 -202,259 -208,259
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_antiques: -252,242 -246,242 -246,253 -252,253
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_corner_block: -200,241 -189,241 -189,254 -200,254
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_captains: -130,231 -118,231 -118,242 -130,242
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_corner: -173,234 -165,234 -165,246 -173,246
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_decker: -139,231 -131,231 -131,243 -139,243
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_east_row: -172,258 -150,258 -150,268 -172,268
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_flowers: -258,241 -252,241 -252,252 -258,252
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_gallery: -246,270 -234,270 -234,280 -246,280
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_outfitter: -266,241 -258,241 -258,252 -266,252
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_pharmacy: -233,270 -223,270 -223,280 -233,280
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_visitor: -214,270 -202,270 -202,280 -214,280
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_west_block: -246,242 -233,242 -233,254 -246,254
-building NmcKeyScene_nmc_main_street/structure.nmc_main_street_wine: -222,270 -214,270 -214,280 -222,280
-building NmcKeyScene_nmc_main_street/structure.nmc_restaurant_bar: -233,245 -227,243 -225,243 -222,244 -219,245 -219,262 -233,262
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_6_garage: -27,216 -21,216 -21,224 -27,224
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_1: -79,260 -75,258 -69,258 -58,262 -58,269 -79,269
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_2: -52,259 -40,259 -36,260 -36,265 -40,267 -52,267
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_3: -30,255 -24,255 -14,256 -7,259 -7,266 -26,266 -30,264
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_4: -8,257 -2,254 4,253 10,253 14,254 14,263 -8,263
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_5: -72,217 -64,216 -52,216 -52,226 -64,226 -72,225
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_6: -38,214 -26,214 -26,223 -38,223
-building NmcKeyScene_nmc_north_creek/structure.nmc_waterfront_house_7: -12,212 0,212 6,214 6,222 -12,222
-building NmcKeyScene_nmc_shore_lane/structure.nmc_shore_lane_7: -176,-166 -168,-166 -168,-156 -176,-156
-building NmcKeyScene_nmc_shore_lane/structure.nmc_shore_lane_8: -155,-165 -145,-165 -142,-165 -142,-161 -145,-157 -155,-157
-building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_1: -358,-154 -337,-156 -334,-156 -332,-154 -332,-144 -353,-144 -358,-148
-building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_2: -320,-148 -312,-148 -298,-148 -292,-147 -291,-144 -291,-142 -292,-139 -298,-138 -312,-138 -320,-139
-building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_4: -371,-106 -363,-106 -335,-104 -335,-97 -340,-96 -349,-96 -363,-96 -371,-96
-building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_5: -323,-106 -309,-106 -303,-104 -303,-96 -309,-96 -323,-96
-building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_house_6: -284,-99 -277,-100 -269,-100 -263,-99 -263,-91 -269,-90 -277,-90 -284,-91
-building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_pool_2: -311,-159 -299,-159 -299,-154 -311,-154
-building NmcKeyScene_nmc_south_shore/structure.nmc_south_shore_pool_6: -278,-110 -268,-110 -268,-105 -278,-105
-building NmcTownFurniture/structure.nmc_bandstand.bare: -208,253 -202,253 -202,259 -208,259
-building NmcTownFurniture/structure.nmc_bandstand.midwinter: -208,253 -202,253 -202,259 -208,259
-building NmcWharfBoatYard/structure.nmc_yard_hard_a: 185,101 198,101 198,106 185,106
-building NmcWharfBoatYard/structure.nmc_yard_hard_b: 200,111 208,111 208,115 200,115
-building NmcWharfLandSide/structure.nmc_bait_shed: 133,128 140,128 140,134 133,134
-building NmcWharfLandSide/structure.nmc_cold_store: 59,94 69,94 69,104 59,104
-building NmcWharfLandSide/structure.nmc_fish_market: 88,125 94,125 96,127 96,129 94,130 88,130
-building NmcWharfLandSide/structure.nmc_harbourmaster: 82,111 84,110 86,110 92,112 92,114 90,114 82,114
-building NmcWharfLandSide/structure.nmc_shed_alma: 116,129 121,129 121,133 116,133
-building NmcWharfLandSide/structure.nmc_shed_celeste: 108,129 113,129 113,133 108,133
-building NmcWharfLandSide/structure.nmc_shed_dan: 124,129 128,129 128,133 124,133
-building NmcWharfLandSide/structure.nmc_shed_hughie: 158,100 162,100 162,104 158,104
-building NmcWharfLandSide/structure.nmc_shed_leo: 97,98 105,98 105,105 97,105
-building NmcWharfLandSide/structure.nmc_shed_marie: 116,100 121,100 121,104 116,104
-building NmcWharfLandSide/structure.nmc_shed_ross: 147,99 152,99 152,104 147,104
-building NmcWharfLandSide/structure.nmc_shed_yvette: 131,99 136,99 136,104 131,104
-building NmcWharfLandSide/structure.nmc_trap_store: 148,128 156,128 156,135 148,135
+building: -10,-69 -2,-69 -2,-63 -10,-63
+building: -12,212 0,212 6,214 6,222 -12,222
+building: -130,231 -118,231 -118,242 -130,242
+building: -139,231 -131,231 -131,243 -139,243
+building: -149,200 -154,196 -147,192 -142,196
+building: -154,233 -142,233 -142,239 -154,239
+building: -155,-165 -145,-165 -142,-165 -142,-161 -145,-157 -155,-157
+building: -159,57 -147,57 -147,68 -159,68
+building: -164,133 -146,133 -146,145 -164,145
+building: -164,234 -156,234 -156,238 -164,238
+building: -17,-82 -11,-82 -11,-79 -17,-79
+building: -172,258 -150,258 -150,268 -172,268
+building: -173,234 -165,234 -165,246 -173,246
+building: -176,-166 -168,-166 -168,-156 -176,-156
+building: -200,241 -189,241 -189,254 -200,254
+building: -201,270 -192,270 -192,276 -201,276
+building: -202,-165 -195,-165 -195,-159 -202,-159
+building: -208,253 -202,253 -202,259 -208,259
+building: -208,253 -202,253 -202,259 -208,259
+building: -208,253 -202,253 -202,259 -208,259
+building: -21,-26 -13,-26 -13,-24 -21,-24
+building: -21,-59 -12,-59 -12,-57 -21,-57
+building: -21,-71 -11,-71 -11,-68 -21,-68
+building: -210,-126 -198,-126 -198,-122 -210,-122
+building: -212,62 -212,58 -204,58 -204,62
+building: -214,270 -202,270 -202,280 -214,280
+building: -222,270 -214,270 -214,280 -222,280
+building: -233,245 -227,243 -225,243 -222,244 -219,245 -219,262 -233,262
+building: -233,270 -223,270 -223,280 -233,280
+building: -236,-130 -224,-130 -224,-126 -236,-126
+building: -246,242 -233,242 -233,254 -246,254
+building: -246,270 -234,270 -234,280 -246,280
+building: -252,242 -246,242 -246,253 -252,253
+building: -258,241 -252,241 -252,252 -258,252
+building: -266,241 -258,241 -258,252 -266,252
+building: -27,216 -21,216 -21,224 -27,224
+building: -278,-110 -268,-110 -268,-105 -278,-105
+building: -284,-99 -277,-100 -269,-100 -263,-99 -263,-91 -269,-90 -277,-90 -284,-91
+building: -289,-49 -241,-49 -241,-31 -289,-31
+building: -30,255 -24,255 -14,256 -7,259 -7,266 -26,266 -30,264
+building: -310,121 -292,121 -292,129 -310,129
+building: -311,-159 -299,-159 -299,-154 -311,-154
+building: -320,-148 -312,-148 -298,-148 -292,-147 -291,-144 -291,-142 -292,-139 -298,-138 -312,-138 -320,-139
+building: -323,-106 -309,-106 -303,-104 -303,-96 -309,-96 -323,-96
+building: -358,-154 -337,-156 -334,-156 -332,-154 -332,-144 -353,-144 -358,-148
+building: -371,-106 -363,-106 -335,-104 -335,-97 -340,-96 -349,-96 -363,-96 -371,-96
+building: -38,214 -26,214 -26,223 -38,223
+building: -5,-48 5,-48 5,-45 -5,-45
+building: -52,259 -40,259 -36,260 -36,265 -40,267 -52,267
+building: -72,217 -64,216 -52,216 -52,226 -64,226 -72,225
+building: -79,260 -75,258 -69,258 -58,262 -58,269 -79,269
+building: -8,257 -2,254 4,253 10,253 14,254 14,263 -8,263
+building: 108,129 113,129 113,133 108,133
+building: 116,100 121,100 121,104 116,104
+building: 116,129 121,129 121,133 116,133
+building: 124,129 128,129 128,133 124,133
+building: 131,99 136,99 136,104 131,104
+building: 133,128 140,128 140,134 133,134
+building: 147,99 152,99 152,104 147,104
+building: 148,128 156,128 156,135 148,135
+building: 158,100 162,100 162,104 158,104
+building: 185,101 198,101 198,106 185,106
+building: 200,111 208,111 208,115 200,115
+building: 59,94 69,94 69,104 59,104
+building: 82,111 84,110 86,110 92,112 92,114 90,114 82,114
+building: 88,125 94,125 96,127 96,129 94,130 88,130
+building: 97,98 105,98 105,105 97,105
 sign BoatYard 'Boatyard' at 198,124
 sign Buyer 'Wharf Market' at 93,128
 sign Camp 'Campground' at -6,-66
 sign Fuel 'Route 91 Service Station' at -149,111
 sign Fuel 'Wharf Pumps' at 60,84
 sign Hall 'Community hall' at -153,62
+sign House '' at -160,236
 sign House 'Antiques' at -249,247
-sign House 'Chandlery' at -160,236
 sign House 'Flowers' at -255,247
 sign House 'Gallery' at -240,275
 sign House 'Outfitter' at -262,247
@@ -347,37 +349,37 @@ sign Store 'The Chandlery' at -206,116
 sign Washroom 'Showers' at 90,108
 sign Wharf 'Wharf' at 137,91
 sign Works 'Fish plant' at -265,-40
-wharf NineMileCreekBridges/CampBrookBridge: -73,-70 -53,-70 -53,-64 -73,-64
-wharf NineMileCreekBridges/CampPondCulvert: -85,6 -80,6 -80,11 -85,11
-wharf NineMileCreekBridges/Route91RiverBridge: -182,187 -172,187 -172,223 -182,223
-wharf NineMileCreekWharf/NorthWall: 78,86 212,86 212,86 78,86
-wharf NineMileCreekWharf/WestWall: 50,76 78,76 78,76 50,76
-wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_1/structure.nmc_creek_dock_1.walk: -76,249 -68,249 -68,251 -76,251
-wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_2/structure.nmc_creek_dock_2.walk: -50,246 -42,246 -42,248 -50,248
-wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_3/structure.nmc_creek_dock_3.walk: -24,243 -16,243 -16,245 -24,245
-wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_4/structure.nmc_creek_dock_4.walk: 2,241 10,241 10,243 2,243
-wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_5/structure.nmc_creek_dock_5.walk: -62,234 -54,234 -54,236 -62,236
-wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_6/structure.nmc_creek_dock_6.walk: -36,231 -28,231 -28,233 -36,233
-wharf NmcKeyScene_nmc_north_creek/structure.nmc_creek_dock_7/structure.nmc_creek_dock_7.walk: -10,229 -2,229 -2,230 -10,230
-wharf NmcWharfBoatYard/pierE/walk0: 203,67 205,67 205,86 203,86
-wharf NmcWharfBoatYard/pierW/walk0: 191,67 193,67 193,86 191,86
-wharf NmcWharfBoatYard/shed/walk0: 194,126 204,126 204,137 194,137
-wharf NmcWharfBoatYard/slab/walk0: 184,96 212,96 212,126 184,126
-wharf NmcWharfBoatYard/yardFront/walk0: 184,86 212,86 212,96 184,96
-wharf NmcWharfWaterSide/apron.walk: 78,88 50,88 50,76 78,76
-wharf NmcWharfWaterSide/conc.walk: 162,96 112,96 112,86 162,86
-wharf NmcWharfWaterSide/crib.walk: 112,96 78,96 78,86 112,86
-wharf NmcWharfWaterSide/e0.walk: 208,86 208,53 216,53 216,86
-wharf NmcWharfWaterSide/e1.walk: 208,53 208,20 216,20 216,53
-wharf NmcWharfWaterSide/e2.walk: 210,24 183,11 187,3 214,16
-wharf NmcWharfWaterSide/e3.walk: 183,11 156,-2 160,-10 187,3
-wharf NmcWharfWaterSide/east.walk: 184,96 162,96 162,86 184,86
-wharf NmcWharfWaterSide/float.nmc_finger_a: 108,44 111,44 111,71 108,71
-wharf NmcWharfWaterSide/float.nmc_finger_b: 141,44 144,44 144,71 141,71
-wharf NmcWharfWaterSide/float.nmc_recreation: 165,69 186,69 186,71 165,71
-wharf NmcWharfWaterSide/float.nmc_working: 49,59 73,59 73,61 49,61
-wharf NmcWharfWaterSide/rampLower.walk: 42,66 42,46 46,46 46,66
-wharf NmcWharfWaterSide/rampUpper.walk: 42,86 42,66 46,66 46,86
-wharf NmcWharfWaterSide/w0.walk: 38,-2 64,-2 64,6 38,6
-wharf NmcWharfWaterSide/w1.walk: 64,-2 90,-2 90,6 64,6
-wharf NmcWharfWaterSide/w2.walk: 90,-2 116,-2 116,6 90,6
+wharf: -10,229 -2,229 -2,230 -10,230
+wharf: -182,187 -172,187 -172,223 -182,223
+wharf: -24,243 -16,243 -16,245 -24,245
+wharf: -36,231 -28,231 -28,233 -36,233
+wharf: -50,246 -42,246 -42,248 -50,248
+wharf: -62,234 -54,234 -54,236 -62,236
+wharf: -73,-70 -53,-70 -53,-64 -73,-64
+wharf: -76,249 -68,249 -68,251 -76,251
+wharf: -85,6 -80,6 -80,11 -85,11
+wharf: 108,44 111,44 111,71 108,71
+wharf: 112,96 78,96 78,86 112,86
+wharf: 141,44 144,44 144,71 141,71
+wharf: 162,96 112,96 112,86 162,86
+wharf: 165,69 186,69 186,71 165,71
+wharf: 183,11 156,-2 160,-10 187,3
+wharf: 184,86 212,86 212,96 184,96
+wharf: 184,96 162,96 162,86 184,86
+wharf: 184,96 212,96 212,126 184,126
+wharf: 191,67 193,67 193,86 191,86
+wharf: 194,126 204,126 204,137 194,137
+wharf: 2,241 10,241 10,243 2,243
+wharf: 203,67 205,67 205,86 203,86
+wharf: 208,53 208,20 216,20 216,53
+wharf: 208,86 208,53 216,53 216,86
+wharf: 210,24 183,11 187,3 214,16
+wharf: 38,-2 64,-2 64,6 38,6
+wharf: 42,66 42,46 46,46 46,66
+wharf: 42,86 42,66 46,66 46,86
+wharf: 49,59 73,59 73,61 49,61
+wharf: 50,76 78,76 78,76 50,76
+wharf: 64,-2 90,-2 90,6 64,6
+wharf: 78,86 212,86 212,86 78,86
+wharf: 78,88 50,88 50,76 78,76
+wharf: 90,-2 116,-2 116,6 90,6
