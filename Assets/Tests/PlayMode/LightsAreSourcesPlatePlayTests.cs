@@ -99,6 +99,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_rt != null) { _rt.Release(); Object.DestroyImmediate(_rt); _rt = null; }
             foreach (Object o in _spawned) if (o != null) Object.Destroy(o);
             _spawned.Clear();
+            ReleaseSunShadows();
             RestoreGulls();   // before the first yield, so the birds come back whatever the unload does
 
             // ⚠️ PUT THE WORLD BACK. A PlayMode run shares one player loop, and leaving St Peters resident
@@ -272,6 +273,11 @@ namespace HiddenHarbours.Tests.PlayMode
             // below, and a bird that moves between two of them is counted against the lamps (the arms
             // differed by 1,217 px against a 1,094 px floor on 10-15). Stood down for this control alone;
             // the teardown puts them back.
+            // The sun-shadow installer looks round every two seconds of real time and then gives everything
+            // near the camera its shadow. The camera has just moved here, so that look used to fall between
+            // two of the captures and the whole pier's shadows came on at once (2,096 px, one run in three).
+            // It looks now, before the first capture, and not again until the teardown.
+            HoldSunShadows();
             StandDownGulls();
 
             SetLampsEnabled(lamps, false);
@@ -848,6 +854,23 @@ namespace HiddenHarbours.Tests.PlayMode
             _installedFlock.enabled = false;
             foreach (var saved in _gullShadows) saved.Shadow.enabled = false;
             foreach (var saved in _gullRenderers) saved.Renderer.enabled = false;
+        }
+
+        SunCasterInstaller _heldSun;
+
+        /// <summary>Lets the sun-shadow installer finish its look round, then stops it looking again.</summary>
+        void HoldSunShadows()
+        {
+            _heldSun = SunCasterInstaller.Instance;
+            if (_heldSun == null) return;
+            _heldSun.ScanLoadedScenes();
+            _heldSun.enabled = false;
+        }
+
+        void ReleaseSunShadows()
+        {
+            if (_heldSun != null) _heldSun.enabled = true;
+            _heldSun = null;
         }
 
         /// <summary>Puts back exactly what <see cref="StandDownGulls"/> saved; nothing when no case stood the
