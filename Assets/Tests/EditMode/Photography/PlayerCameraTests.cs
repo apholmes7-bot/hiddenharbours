@@ -798,13 +798,14 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(cam.ValidationError(), Is.Null);
             // Keep the shipped subject list tied to real species assets.
             var species = new HashSet<string>(
-                new[] { SpeciesDefTypeName, nameof(LandSpeciesDef), "SeaMammalDef" }
+                new[] { SpeciesDefTypeName, nameof(LandSpeciesDef), "SeaMammalDef", "BirdSpeciesDef" }
                     .SelectMany(type => AssetDatabase.FindAssets("t:" + type, new[] { "Assets/_Project/Data" }))
                     .Select(g => AssetDatabase.LoadAssetAtPath<ScriptableObject>(AssetDatabase.GUIDToAssetPath(g)))
                     .Where(a => a != null)
                     .Select(a => new SerializedObject(a).FindProperty("Id"))
                     .Where(p => p != null)
                     .Select(p => p.stringValue));
+            species.Add(HiddenHarbours.Art.GullConfig.Default.SpeciesId);   // the gull lives in its haunts' data
             Assert.That(species, Does.Contain(Seal), "the grey seal species def under Assets/_Project/Data");
             foreach (PhotoSubjectEntry s in cam.Subjects)
                 Assert.That(species, Does.Contain(s.SubjectId), $"the camera names {s.SubjectId}, which no species def has");
@@ -812,7 +813,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void ShippedLandAnimalsHaveTheirOwnWordsAndKeepTheWidePrint()
+        public void ShippedLandAnimalsHaveTheirOwnWordsAndANearPrint()
         {
             var camera = PhotoCameraDef.Load();
             const string fox = "wildlife.red_fox", hare = "wildlife.snowshoe_hare";
@@ -820,9 +821,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("bounding", camera.PoseWord(hare, WildlifePose.Sliding));
             foreach (var id in new[] { fox, hare })
             {
-                Assert.AreEqual(0, camera.Subject(id).CropWidthMetres);
-                Assert.AreEqual(0, camera.Subject(id).CropHeightMetres);
+                Assert.AreEqual(3f, camera.Subject(id).CropWidthMetres, "an art pixel to a pixel of the print");
+                Assert.AreEqual(2.125f, camera.Subject(id).CropHeightMetres);
             }
+            Assert.AreEqual(1.5f, camera.Subject("bird.common_eider").CropWidthMetres, "a duck is as small as a gull");
+            Assert.AreEqual(1.0625f, camera.Subject("bird.common_eider").CropHeightMetres);
             Assert.AreEqual("moment.fox_pounce", camera.Subject(fox).Moments.Single().Id);
             Assert.AreEqual(1, camera.Subject(fox).Moments.Single().Quality);
         }

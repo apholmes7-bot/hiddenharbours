@@ -179,7 +179,7 @@ namespace HiddenHarbours.Core
         {
             /// <summary>A flood under the after edge of her wheelhouse roof, aimed down at the working deck.</summary>
             DeckLight = 0,
-            /// <summary>A small lantern on its own short post, standing on a thwart near the bow (a dory's light).</summary>
+            /// <summary>A small lantern on its own short post, standing on one of her thwarts (a dory's light).</summary>
             Lantern = 1,
             /// <summary>A flood head on its own pole, standing on her open working deck aft of her helm, lens aft:
             /// the deck light of a working boat with no roof to hang one under.</summary>
@@ -198,8 +198,12 @@ namespace HiddenHarbours.Core
             [Tooltip("How far this hull's work light reaches, metres: 0 = the glow look's own reach for its kind. " +
                      "A deck light hung high over a long working deck (an offshore hardtop) needs more to reach it.")]
             [Min(0f)] public float ReachMetres;
+            [Tooltip("How strong this hull's work light is, against the night: 0 = the glow look's own strength for its kind. " +
+                     "A dory's lantern stands two metres from the hand on her tiller and needs more to show him.")]
+            [Min(0f)] public float Strength;
             [Tooltip("A pole flood only: where along her length its pole is looked for first (0 = her transom, 1 = her stem); " +
-                     "the bake steps aft from there to the first clear spot on her deck. 0 = the set's own station.")]
+                     "the bake steps aft from there to the first clear spot on her deck. 0 = the set's own station. " +
+                     "A lantern: the thwart nearest that far along her carries its post. 0 = her forward-most thwart.")]
             [Range(0f, 1f)] public float StationShare;
         }
 
@@ -217,6 +221,17 @@ namespace HiddenHarbours.Core
             return 0f;
         }
 
+        /// <summary>The strength this hull's work light of this kind is given in the table; 0 when the table gives
+        /// none (the glow look's own strength then).</summary>
+        public float WorkStrengthFor(string hullId, WorkLightKind kind)
+        {
+            if (WorkLightChoices == null || hullId == null) return 0f;
+            for (int i = 0; i < WorkLightChoices.Length; i++)
+                if (WorkLightChoices[i].HullId == hullId && WorkLightChoices[i].Kind == kind)
+                    return Mathf.Max(0f, WorkLightChoices[i].Strength);
+            return 0f;
+        }
+
         /// <summary>Where one work light was measured onto her, rig metres.</summary>
         [Serializable]
         public struct WorkLight
@@ -231,6 +246,36 @@ namespace HiddenHarbours.Core
 
         [Tooltip("Measured by the bake from each hull's mesh: never typed.")]
         public WorkLight[] WorkLights = Array.Empty<WorkLight>();
+
+        /// <summary>One hull's own size for one of her navigation lamps.</summary>
+        [Serializable]
+        public struct LampSize
+        {
+            public string HullId;
+            public HullLampKind Kind;
+            [Tooltip("Outer radius of her lamp's glow, metres. The lamp stays on its fitting; only the drawn glow changes.")]
+            [Min(0f)] public float GlowRadiusMetres;
+            [Tooltip("Radius of the bright middle, metres. Smaller than the glow.")]
+            [Min(0f)] public float MiddleRadiusMetres;
+        }
+
+        [Tooltip("Hulls whose lamp is drawn at a size of its own. A hull or lamp with no row here takes the lamp look's " +
+                 "size for its kind, like the rest of the fleet.")]
+        public LampSize[] LampSizes = Array.Empty<LampSize>();
+
+        /// <summary>This hull's own size for a lamp of this kind: x the glow's radius, y the bright middle's, metres;
+        /// zero when the table gives none (the lamp look's own size then).</summary>
+        public Vector2 LampSizeFor(string hullId, HullLampKind kind)
+        {
+            if (LampSizes == null || hullId == null) return Vector2.zero;
+            for (int i = 0; i < LampSizes.Length; i++)
+                if (LampSizes[i].HullId == hullId && LampSizes[i].Kind == kind)
+                {
+                    float glow = Mathf.Max(0f, LampSizes[i].GlowRadiusMetres);
+                    return new Vector2(glow, Mathf.Clamp(LampSizes[i].MiddleRadiusMetres, 0f, glow));
+                }
+            return Vector2.zero;
+        }
 
         [Tooltip("The deck light's fitting: lens facing down, its flat back on the roof's underside.")]
         public FlushFitting DeckLight;

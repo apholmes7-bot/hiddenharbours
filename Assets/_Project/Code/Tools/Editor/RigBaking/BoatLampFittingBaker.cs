@@ -39,6 +39,10 @@ namespace HiddenHarbours.Tools.RigBaking
             ("poleFlood",     "LampPoleFloodPropMesh",          "hullprop.lamp_pole_flood",          "Flood head on a pole over an open working deck, lens aft"),
         };
 
+        /// <summary>How far along her the first table looks for the dory's lantern (0 = her transom, 1 = her stem):
+        /// her middle thwart. Right forward it lit nobody; here it is behind the rower's back.</summary>
+        public const float DoryLanternShare = 0.6f;
+
         /// <summary>
         /// The first table of work lights, written into the set only when its own table is EMPTY (then the
         /// owner's). Deck lights go on the boats that are WORKED from an open after deck under a wheelhouse
@@ -62,7 +66,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_standard_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_standard_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.canoe_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A canoe carries no wiring: a lantern on a short post on her forward seat."),
-            ("hullmesh.dory_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A dory carries no wiring: a lantern on a short post on her forward thwart."),
+            ("hullmesh.dory_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A dory carries no wiring: a lantern on a short post on her middle thwart, behind the rower's back, near enough to light him."),
             ("hullmesh.purse_seiner_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Sets and pumps her net over the after deck at night."),
             ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Shucks on deck through the night."),
             ("hullmesh.lobster_inshore_open_fundy_iso", BoatLampFittingSet.WorkLightKind.PoleFlood, "Open lobster boat: no roof to hang a deck light under, so the flood stands on a pole aft of her helm over the trap deck."),
@@ -208,7 +212,8 @@ namespace HiddenHarbours.Tools.RigBaking
             set.PoleFlood = baked["poleFlood"];
             if (set.WorkLightChoices == null || set.WorkLightChoices.Length == 0)
                 set.WorkLightChoices = Array.ConvertAll(FirstWorkTable, c => new BoatLampFittingSet.WorkLightChoice
-                    { HullId = c.HullId, Kind = c.Kind, Reason = c.Reason });
+                    { HullId = c.HullId, Kind = c.Kind, Reason = c.Reason,
+                      StationShare = c.HullId == "hullmesh.dory_iso" ? DoryLanternShare : 0f });
             set.Mounts = MeasureMounts(set);
             set.WorkLights = MeasureWorkLights(set);
             set.Drops = MeasureDrops(set);
@@ -324,7 +329,7 @@ namespace HiddenHarbours.Tools.RigBaking
                                      : WorkLightProbe.DeckLight(shape, hull.Lamps[room].RigLocalMetres, fit.BackMetres, fit.BackHalfSizeMetres);
                         break;
                     case BoatLampFittingSet.WorkLightKind.Lantern:
-                        r = WorkLightProbe.Lantern(shape, fit.BackMetres, fit.BackHalfSizeMetres.x);
+                        r = WorkLightProbe.Lantern(shape, fit.BackMetres, fit.BackHalfSizeMetres.x, c.StationShare);
                         break;
                     case BoatLampFittingSet.WorkLightKind.PoleFlood:
                     {
