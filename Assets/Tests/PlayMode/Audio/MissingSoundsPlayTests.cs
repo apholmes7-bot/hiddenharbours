@@ -127,7 +127,7 @@ namespace HiddenHarbours.Tests.Audio
             Assert.IsNotNull(director.MeadowVoice, "the shipped set fills the slot");
             MeadowWindTuning m = Resources.Load<AudioClipSetDef>("AudioClipSet").Outdoor.Meadow;
             Transform ears = Ears();
-            var weather = new FootstepsRainHearthPlayTests.TestWeather { Visibility = 1f, Wind = m.WindFullMs + 1f };
+            var weather = new FootstepsRainHearthPlayTests.TestWeather { Visibility = 1f, Wind = m.WindFullMs };
             GameServices.Environment = weather;
             GameServices.TidalTerrain = new Shelving();
             _zones = new FootstepsRainHearthPlayTests.StripZones { From = new[] { -1000f, 0f }, Zone = new[] { "dirt", "grass" } };
@@ -148,6 +148,13 @@ namespace HiddenHarbours.Tests.Audio
             Assert.AreEqual(m.Gain, director.MeadowLevel, 0.02f, "full in a fresh breeze in the field");
             Assert.That(director.MeadowVoice.isPlaying, "playing");
             Assert.Greater(director.MeadowVoice.volume, 0f);
+
+            // From here the rising-wind warning sounds, and the grass steps back under it.
+            Assert.LessOrEqual(m.WindFullMs, AudioDirectorLogic.TellOnsetMs, "full before the warning begins");
+            weather.Wind = AudioDirectorLogic.TellOnsetMs + 1f;
+            yield return FootstepsRainHearthPlayTests.Seconds(m.FollowSeconds + 1f);
+            Assert.Less(director.MeadowLevel, m.Gain * 0.9f, "gives way to the warning");
+            Assert.Greater(director.MeadowLevel, 0f, "but is still there");
 
             weather.Wind = 0f;
             yield return FootstepsRainHearthPlayTests.Seconds(m.FollowSeconds + 1.5f);
