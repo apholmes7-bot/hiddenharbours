@@ -57,9 +57,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 15
-    StationId: station.finnigans.news_boxes_2
+    StationId: station.finnigans.hotel_kerb_2
     Activity: 2
-    Why: at the news boxes
+    Why: waiting by the hotel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -135,9 +135,9 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 15
-      StationId: station.finnigans.news_boxes_2
+      StationId: station.finnigans.hotel_kerb_2
       Activity: 2
-      Why: at the news boxes
+      Why: waiting by the hotel
       Uninterruptible: 0
       RegionId: 
       CrossingCarrierId: 
@@ -145,9 +145,9 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 17
-      StationId: station.finnigans.stores_walk
+      StationId: station.finnigans.hotel_walk
       Activity: 3
-      Why: outside the general stores, watching the street
+      Why: on the walk before the hotel
       Uninterruptible: 0
       RegionId: 
       CrossingCarrierId: 

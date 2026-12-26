@@ -57,7 +57,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 15
-    StationId: station.finnigans.hotel_window
+    StationId: station.finnigans.hotel_window_3
     Activity: 3
     Why: reading the board by the hotel
     Uninterruptible: 0
@@ -145,7 +145,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 16
-      StationId: station.finnigans.hotel_window
+      StationId: station.finnigans.hotel_window_2
       Activity: 3
       Why: reading the board by the hotel
       Uninterruptible: 0
@@ -155,7 +155,7 @@ MonoBehaviour:
       Doing: {fileID: 0}
       ArriveByStartHour: 0
     - StartHour: 18
-      StationId: station.finnigans.hotel_walk_2
+      StationId: station.finnigans.hotel_walk_3
       Activity: 3
       Why: outside the hotel, looking at the harbour
       Uninterruptible: 0

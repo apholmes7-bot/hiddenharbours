@@ -240,6 +240,46 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(caught, Is.Empty);
         }
 
+        /// <summary>
+        /// A walk longer than its block ends in a jump to the next walk's start. So every one fits, with a quarter of an hour to stand, however the
+        /// shifts fall: the longest delay of its own hour together with the earliest the next can come.
+        /// </summary>
+        [Test]
+        public void EveryWalk_FitsItsBlock_WhateverTheShift()
+        {
+            const float Stay = 0.25f;
+            var config = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            float perHour = config.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            var lanes = _life.GetComponentInChildren<RoutineLanes>(true);
+            var stations = _life.GetComponentInChildren<RoutineStations>(true);
+            var late = new SortedSet<string>(StringComparer.Ordinal);
+            int walks = 0;
+            foreach (var routine in _life.GetComponentsInChildren<VillagerRoutine>(true).Select(w => w.Routine))
+                foreach (int day in new[] { 0, config.MarketDayIndex })
+                {
+                    var entries = RoutineLegs.EntriesFor(routine, day, config.DaysPerWeek, out int weekly);
+                    var hours = entries.Select(e => e.StartHour).ToArray();
+                    int n = hours.Length;
+                    float Shift(int i)
+                    {
+                        float room = Mathf.Max(0f, Mathf.Min(RoutineSchedule.GapHours(hours, (i - 1 + n) % n), RoutineSchedule.GapHours(hours, i)) * 0.5f - RoutineSchedule.MinBlockMarginHours);
+                        float own = Mathf.Min(routine.ScheduleJitterMinutes / 60f, room);
+                        return weekly < 0 ? own : own + Mathf.Min(routine.WeeklyDays[weekly].DayJitterMinutes / 60f, RoutineLegs.DayShiftRoomHours(hours, i, routine.ScheduleJitterMinutes));
+                    }
+                    var stops = RoutinePlanner.OwnRegionStops(routine, entries, hours, stations, out string problem);
+                    Assert.That(stops, Is.Not.Null, problem);
+                    var plan = RoutinePlanner.BuildFromStops(routine.Id, stops, lanes, routine.WalkSpeedMetresPerSecond, routine.CatchUpSpeedMetresPerSecond, out _, out problem, perHour);
+                    Assert.That(plan, Is.Not.Null, problem);
+                    for (int i = 0; i < n; i++, walks++)
+                    {
+                        float has = RoutineSchedule.GapHours(hours, i) - Shift(i) - Shift((i + 1) % n), needs = plan.TravelHours(i, perHour);
+                        if (needs + Stay > has) late.Add(routine.Id + ", day " + day + ", " + hours[i] + " to " + entries[i].StationId + ": " + needs.ToString("0.00") + " h of walking in " + has.ToString("0.00"));
+                    }
+                }
+            Assert.That(walks, Is.GreaterThan(200));
+            Assert.That(late, Is.Empty);
+        }
+
         /// <summary>Two who stand at the same thing stand beside one another. Every minute of ordinary days, market days and either with a gale, the daily shift counted in.</summary>
         [Test]
         public void NobodyStandsInsideAnybodyElse()

@@ -17,9 +17,9 @@ MonoBehaviour:
   Npc: {fileID: 11400000, guid: c992dbaf4d8a01a1258996b643ca932a, type: 2}
   Entries:
   - StartHour: 8.5
-    StationId: station.finnigans.bus_stop
+    StationId: station.finnigans.hotel_kerb
     Activity: 2
-    Why: by the bus shelter
+    Why: waiting by the hotel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -85,9 +85,9 @@ MonoBehaviour:
     DayJitterMinutes: 8
     Entries:
     - StartHour: 8.5
-      StationId: station.finnigans.flower_stall
+      StationId: station.finnigans.bread_stall_2
       Activity: 2
-      Why: at the flower stall
+      Why: at the bread stall
       Uninterruptible: 0
       RegionId: 
       CrossingCarrierId: 

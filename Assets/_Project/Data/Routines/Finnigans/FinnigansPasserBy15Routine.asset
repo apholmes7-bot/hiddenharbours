@@ -17,9 +17,9 @@ MonoBehaviour:
   Npc: {fileID: 11400000, guid: cac3a061af6115987bef5d3babdb706c, type: 2}
   Entries:
   - StartHour: 8.5
-    StationId: station.finnigans.grocer_walk
+    StationId: station.finnigans.hotel_window
     Activity: 3
-    Why: talking by the grocer's
+    Why: reading the board by the hotel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -27,16 +27,6 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 10
-    StationId: station.finnigans.news_boxes_2
-    Activity: 2
-    Why: at the news boxes
-    Uninterruptible: 0
-    RegionId: 
-    CrossingCarrierId: 
-    CrossingSpeedMetresPerSecond: 0
-    Doing: {fileID: 0}
-    ArriveByStartHour: 0
-  - StartHour: 11.5
     StationId: station.finnigans.grocer_walk
     Activity: 2
     Why: talking by the grocer's
@@ -46,10 +36,20 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+  - StartHour: 11.5
+    StationId: station.finnigans.chart_walk
+    Activity: 2
+    Why: standing by the chart shop
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
   - StartHour: 13
-    StationId: station.finnigans.exchange_corner
+    StationId: station.finnigans.hotel_walk
     Activity: 3
-    Why: on the corner, looking at the freight quay
+    Why: on the walk before the hotel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -57,7 +57,7 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 14.5
-    StationId: station.finnigans.hotel_window_3
+    StationId: station.finnigans.hotel_window
     Activity: 3
     Why: reading the board by the hotel
     Uninterruptible: 0

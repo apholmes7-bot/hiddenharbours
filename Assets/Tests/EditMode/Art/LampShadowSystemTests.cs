@@ -161,6 +161,47 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(_system.ActiveShadowCount, Is.Zero, "and out of view its place is given back");
         }
 
+        /// <summary>Every place taken and a stronger lamp comes: it waits for the weakest one's place, and nobody else loses theirs meanwhile.</summary>
+        [Test]
+        public void AStrongerLampInAFullPool_TakesTheWeakestPlace_AndTheOthersKeepTheirStrength()
+        {
+            const float Frame = 1f / 60f;
+            _system.Profile.PoolHandOverSeconds = 0.35f;
+            _system.Profile.PoolsOnlyInView = false;
+            _system.Profile.MaxShadows = 4;
+            SceneLight One(float x, float intensity)
+            {
+                SceneLight lamp = Lamp(new Vector2(x, 0f));
+                lamp.Intensity = intensity;
+                Caster(new Vector2(x + 3f, 0f));
+                return lamp;
+            }
+            var kept = new[] { One(0f, 1.4f), One(40f, 1.2f), One(80f, 1f) };
+            One(120f, 0.3f);
+            var block = new MaterialPropertyBlock();
+            float Strength(SceneLight lamp)
+            {
+                for (int i = 0; i < _system.ActiveShadowCount; i++)
+                    if (_system.SlotLight(i) == lamp && _system.SlotRenderer(i).enabled)
+                    {
+                        _system.SlotRenderer(i).GetPropertyBlock(block);
+                        return block.GetColor("_ShadowColor").a;
+                    }
+                return 0f;
+            }
+            for (int i = 0; i < 60; i++) _system.Step(_cam, i % 6 == 0, Frame);
+            Assert.That(_system.ActiveShadowCount, Is.EqualTo(4), "every place is taken");
+            float[] before = System.Array.ConvertAll(kept, l => Strength(l));
+            Assert.That(before, Has.All.GreaterThan(0.05f));
+            SceneLight late = One(160f, 1.5f);
+            for (int i = 0; i < 90; i++)
+            {
+                _system.Step(_cam, i % 6 == 0, Frame);
+                for (int k = 0; k < kept.Length; k++) Assert.That(Strength(kept[k]), Is.EqualTo(before[k]).Within(1e-4f), "lamp " + k + ", frame " + i);
+            }
+            Assert.That(Strength(late), Is.GreaterThan(0.05f), "and the new one has the weakest one's place");
+        }
+
         [Test]
         public void ALampPutOutWhileItsShadowFades_GivesItsPlaceBack()
         {

@@ -37,9 +37,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 11
-    StationId: station.finnigans.chapel_bench_2
+    StationId: station.finnigans.grocer_walk_2
     Activity: 3
-    Why: by the bench at the chapel
+    Why: talking by the grocer's
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -57,9 +57,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 14
-    StationId: station.finnigans.exchange_walk
+    StationId: station.finnigans.chandlery_window
     Activity: 3
-    Why: outside the exchange
+    Why: at the chandlery window
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -67,9 +67,9 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 15.5
-    StationId: station.finnigans.grocer_walk
+    StationId: station.finnigans.hardware_walk_2
     Activity: 2
-    Why: talking by the grocer's
+    Why: on the walk by the hardware
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 

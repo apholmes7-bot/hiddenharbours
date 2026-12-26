@@ -539,10 +539,11 @@ namespace HiddenHarbours.Art
             count = Mathf.Min(count, pool);
             // A pair that had a slot keeps it and its weight; a new one takes a free slot and fades in, or waits for
             // the next pairing while every slot is busy. The slots stay in the order of their scores, best first.
+            int filled = 0;   // the places given out so far: fewer than the pairs looked at once one of them has to wait
             for (int i = 0; i < count; i++)
             {
                 ref Pair pair = ref _chosen[i];
-                int at = i;
+                int at = filled;
                 while (at < _active && (_slots[at].Light != pair.Light || !ReferenceEquals(_slots[at].Caster, pair.Caster))) at++;
                 if (at >= _active)
                 {
@@ -555,7 +556,8 @@ namespace HiddenHarbours.Art
                 _slots[at].CasterCut = pair.CasterCut;
                 _slots[at].Score = pair.Score;
                 _slots[at].Wanted = true;
-                if (at != i) (_slots[at], _slots[i]) = (_slots[i], _slots[at]);
+                if (at != filled) (_slots[at], _slots[filled]) = (_slots[filled], _slots[at]);
+                filled++;
             }
         }
 
