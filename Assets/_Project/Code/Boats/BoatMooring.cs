@@ -136,6 +136,8 @@ namespace HiddenHarbours.Boats
         private BoatController _boat;
         private LineRenderer _rope;
         private Transform _madeFastVisual;
+        private MooredTug _tug;   // how her picture is thrown about at her line in a hard wind
+        private BoatCleats _cleats;
         private IConstrainedWalker _heldWalker;
         private Rigidbody2D _heldBody;
         private Vector2 _lastHullPosition;
@@ -182,6 +184,11 @@ namespace HiddenHarbours.Boats
 
         public float RopeLength => _boat != null && _boat.Hull != null && _boat.Hull.PainterLengthMeters > 0f
             ? Mathf.Max(0f, _boat.Hull.PainterLengthMeters) : Mathf.Max(0f, _ropeLength);
+
+        // The line is measured from her middle but leads from her side: stepping off a big hull he pays out what
+        // the step took, up to half her length more, or it would haul him back over the edge he stepped onto.
+        private float _paidOut;
+        private float LineOut => Mathf.Max(RopeLength, _paidOut);
 
         // ---- made-fast reads (M2-38) ----------------------------------------------------------------
 
@@ -245,9 +252,14 @@ namespace HiddenHarbours.Boats
         public Vector2 ConstrainWalk(Vector2 destination)
         {
             EnsureRefs();
-            return IsHeld && _rb != null
-                ? ConstrainToRope(destination, _rb.position + PlanSide, RopeLength, 0f) : destination;
+            if (!IsHeld || _rb == null) return destination;
+            Vector2 lift = DrawnLift(destination);
+            return ConstrainToRope(destination - lift, _rb.position + PlanSide, LineOut, 0f) + lift;
         }
+
+        // The same standoff ashore: a wharf drawn above its plan carries the man on it up the screen, and the
+        // line between them is as long as the plan says.
+        private static Vector2 DrawnLift(Vector2 ashore) => Vector2.up * StandableSurfaces.DrawnLiftNow(ashore);
 
         /// <summary>Use the existing depth law. An ebb may ground her in place, but she cannot
         /// move across dry, level bottom while aground, or enter less than her draught while afloat.</summary>
@@ -372,6 +384,13 @@ namespace HiddenHarbours.Boats
             }
             _anchor = new TransformAnchor(player);
             State = MooringState.HeldByPlayer;
+            _paidOut = 0f;
+            if (player != null && _rb != null && _boat != null && _boat.Hull != null)
+            {
+                Vector2 hand = player.position;
+                _paidOut = Mathf.Min((hand - DrawnLift(hand) - _rb.position - PlanSide).magnitude,
+                                     RopeLength + _boat.Hull.LengthMeters * 0.5f);
+            }
             if (_boat != null) _boat.Stop();   // drop velocity + held input; the rope keeps her here
             GuardWater();
             UpdateRopeVisual();
@@ -673,6 +692,7 @@ namespace HiddenHarbours.Boats
                 : default;
 
             Vector2 tie = _anchor.Position - PlanSide;
+            if (State != MooringState.MadeFastToCleat) tie -= DrawnLift(_anchor.Position);
 
             // --- The sea works on the idle hull: wind + tide drift (deterministic), in every moored state. ---
             // Reads the hull's own drag/windage stats (data, not code) — the same model the helm uses.
@@ -702,7 +722,7 @@ namespace HiddenHarbours.Boats
             // centred so that the BOAT'S CLEAT, not her origin, is the end being held. Shifting the tie
             // by the cleat's own offset is exactly equivalent to constraining the cleat point, and it
             // lets the tested tether/clamp helpers below stay untouched.
-            float reach = RopeLength;
+            float reach = LineOut;
             bool hanging = false;
             if (State == MooringState.MadeFastToCleat)
             {
@@ -872,6 +892,13 @@ namespace HiddenHarbours.Boats
 
         private Vector2[] _curveBuffer;
 
+        /// <summary>Her line is drawn on the physics tick; while the wind throws her about, its end is put on her
+        /// picture every frame.</summary>
+        private void LateUpdate()
+        {
+            if (_tug != null && (_tug.Offset != Vector2.zero || _tug.YawDegrees != 0f)) UpdateRopeVisual();
+        }
+
         private void UpdateRopeVisual()
         {
             if (_rope == null) return;
@@ -881,6 +908,7 @@ namespace HiddenHarbours.Boats
 
             Vector2 tie = _anchor.Position;
             Vector2 boat = transform.position;
+            if (_tug == null) _tug = GetComponent<MooredTug>();
 
             // A MADE-FAST line is drawn between the two FITTINGS — from the hull's own cleat to the
             // bollard, not from the middle of the boat to the middle of the wharf. And its sag is graded
@@ -890,19 +918,21 @@ namespace HiddenHarbours.Boats
             float slack;
             if (State == MooringState.MadeFastToCleat && _boatCleat != null && _shoreCleat != null)
             {
-                boat = _boatCleat.WorldPosition;
-                // The plan cleat stays put for span and reach. Only the drawn end follows
-                // the vertical displacement already applied to the hull by BoatWaveMotion.
+                // The plan cleat stays put for span and reach. Only the drawn end follows the picture: the throw
+                // and swing of a hard wind, and the vertical displacement BoatWaveMotion has put on the hull.
+                if (_cleats == null) TryGetComponent(out _cleats);
+                if (_cleats == null || !_cleats.TryPicturedAt(_boatCleat, out boat)) boat = _boatCleat.WorldPosition;
                 if (_madeFastVisual != null)
-                    boat.y += _madeFastVisual.position.y - transform.position.y;
+                    boat.y += _madeFastVisual.position.y - DrawnHull.RootOf(transform).y;
                 tie = _shoreCleat.WorldPosition;
                 slack = Mathf.Clamp01(1f - _load01);
             }
             else
             {
-                slack = Slack01((boat + PlanSide - tie).magnitude, RopeLength);
+                slack = Slack01((boat + PlanSide - tie + DrawnLift(tie)).magnitude, LineOut);
                 // As above: the drawn end is on the drawn hull, wherever the tide has her.
                 boat.y += PictureRise;
+                if (_tug != null) boat += _tug.Offset;
             }
 
             int n = Mathf.Max(2, _ropeSegments);

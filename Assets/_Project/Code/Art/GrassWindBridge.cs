@@ -34,6 +34,7 @@ namespace HiddenHarbours.Art
     public sealed class GrassWindBridge : MonoBehaviour
     {
         private static readonly int IdWindWorld = Shader.PropertyToID("_WindWorld");
+        private static readonly int IdGaleBend = Shader.PropertyToID("_GaleBend");
 
         [Tooltip("Wind speed (m/s) that maps to FULL grass sway (saturates here). A breeze barely stirs the " +
                  "grass; a gale lays it over. Mirrors the water's wind-for-full-roughness so the two read off " +
@@ -45,6 +46,8 @@ namespace HiddenHarbours.Art
         [Min(0.5f)] [SerializeField] private float _refreshHz = 8f;
 
         private float _timer;
+        private static readonly int IdSwaySeconds = Shader.PropertyToID("_SwaySeconds");
+        private float _swaySeconds;   // the plants' own running time: it stops when the game does
 
         /// <summary>
         /// Spawn the single self-installing host before the first scene. Guarded so it never double-installs
@@ -70,6 +73,9 @@ namespace HiddenHarbours.Art
 
         private void Update()
         {
+            // Every frame, so nothing jumps: in a pause it stands, and afterwards goes on from the same moment.
+            if (!AmbientGlobals.GameHeld) Shader.SetGlobalFloat(IdSwaySeconds, _swaySeconds += Time.deltaTime);
+
             _timer -= Time.deltaTime;
             if (_timer > 0f) return;
             _timer = _refreshHz > 0f ? 1f / _refreshHz : 0.2f;
@@ -81,8 +87,14 @@ namespace HiddenHarbours.Art
             var env = GameServices.Environment;
             if (env == null) return;   // no sim (EditMode / pre-boot / bare demo) — leave the idle baseline alone
 
-            Vector2 v = WindToShaderVector(env.Sample().WindVector, _windForFullSway);
-            Shader.SetGlobalVector(IdWindWorld, new Vector4(v.x, v.y, 0f, 0f));
+            Vector2 wind = LocalWeather.Shade(env.Sample()).WindVector;   // an authored local storm bends them too
+            Vector2 v = WindToShaderVector(wind, _windForFullSway);
+            // z: how much of a gale it is (0 under a fresh breeze). xy stops growing at a stiff breeze, so without
+            // it a gale and a breeze bend a plant the same.
+            GaleLookSettings look = GameServices.GaleLook;
+            Shader.SetGlobalVector(IdWindWorld, new Vector4(v.x, v.y, look.Strength01(wind.magnitude), 0f));
+            Shader.SetGlobalVector(IdGaleBend, new Vector4(look.PlantLeanMetres, look.PlantShakeMetres,
+                                                           look.TreeLeanMetres, look.TreeShakeMetres));
         }
 
         // ==== PURE mapping (testable headless; no Unity scene needed) =====================================

@@ -191,6 +191,12 @@ MonoBehaviour:
   - "light.st_peters_lantern_post_hollow"
   - "light.st_peters_lantern_post_bend"
   - "light.st_peters_lantern_post_wood"
+  - "light.st_peters_lantern_post_ginny_gate"
+  - "light.st_peters_lantern_post_ginny_lane"
+  - "light.st_peters_lantern_post_camper"
+  - "light.st_peters_lantern_post_bait_store"
+  - "light.st_peters_lantern_post_bluff"
+  - "light.st_peters_lantern_post_keepers"
   - "light.st_peters_lantern_post_rise"
   - "light.st_peters_lantern_post_loft"
   - "light.st_peters_lantern_post_rail"
@@ -1495,7 +1501,7 @@ MonoBehaviour:
   - Id: "light.st_peters.lantern_post_green_walk"
     Kit: "wharfDecor"
     Piece: "lanternPost"
-    Position: {x: -0.3, y: 20.5}
+    Position: {x: -0.35, y: 21.4}
     Z: 6
     Dir: 4
     Pending: 0
@@ -1652,6 +1658,66 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_ginny_gate"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 75.7, y: 27.4}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"Ginny\"}}"
+  - Id: "light.st_peters_lantern_post_ginny_lane"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 80, y: 35.9}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"Ginny\"}}"
+  - Id: "light.st_peters_lantern_post_camper"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 88.2, y: 40.6}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"Ginny\"}}"
+  - Id: "light.st_peters_lantern_post_bait_store"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 187.9, y: -7.2}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":8,\"when\":\"dusk\",\"whoLights\":\"whoever buys bait last\"}}"
+  - Id: "light.st_peters_lantern_post_bluff"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: -4.9, y: 34.7}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":8,\"when\":\"dusk\",\"whoLights\":\"Dougie\"}}"
+  - Id: "light.st_peters_lantern_post_keepers"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 209.3, y: 56.2}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":9,\"when\":\"dusk\",\"whoLights\":\"Alban\"}}"
   - Id: "light.st_peters_lantern_post_rise"
     Kit: "wharfDecor"
     Piece: "lanternPost"

@@ -18,5 +18,7 @@ namespace HiddenHarbours.World
         public float Reach;
         [Min(0f)] public float IntensityScale = 1f;
         public bool CastsShadow;
+        [Tooltip("The hour somebody puts it out on the way to bed, 0..24 (0.5 = half past midnight). Zero = it burns until morning.")]
+        [Range(0f, 24f)] public float OutAtHour;
     }
 }
