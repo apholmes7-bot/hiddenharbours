@@ -26,7 +26,17 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 12
+  - StartHour: 10.5
+    StationId: station.finnigans.chapel_bench
+    Activity: 3
+    Why: by the bench at the chapel
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 13
     StationId: station.finnigans.rail_middle
     Activity: 3
     Why: at the rail, watching the water
@@ -36,7 +46,17 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 17
+  - StartHour: 15.5
+    StationId: station.finnigans.hardware_walk
+    Activity: 2
+    Why: on the walk by the hardware
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 17.5
     StationId: station.finnigans.main_kerb
     Activity: 3
     Why: on the walk, looking down Main Street
@@ -59,3 +79,68 @@ MonoBehaviour:
   WalkSpeedMetresPerSecond: 0.95
   ScheduleJitterMinutes: 12
   CatchUpSpeedMultiplier: 1.6
+  WeeklyDays:
+  - Weekday: 4
+    Why: the market's day
+    DayJitterMinutes: 8
+    Entries:
+    - StartHour: 8.5
+      StationId: station.finnigans.flower_stall
+      Activity: 2
+      Why: at the flower stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 10.5
+      StationId: station.finnigans.fish_stall
+      Activity: 2
+      Why: at the fish stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 13.5
+      StationId: station.finnigans.market_rail
+      Activity: 3
+      Why: at the rail behind the market
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 15.5
+      StationId: station.finnigans.hardware_walk
+      Activity: 2
+      Why: on the walk by the hardware
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 17.5
+      StationId: station.finnigans.main_kerb
+      Activity: 3
+      Why: on the walk, looking down Main Street
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 19.5
+      StationId: station.finnigans.grocer_door
+      Activity: 0
+      Why: in at the door beside the green grocer
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0

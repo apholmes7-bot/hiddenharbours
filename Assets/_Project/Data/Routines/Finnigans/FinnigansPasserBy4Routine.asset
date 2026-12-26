@@ -26,7 +26,17 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 10
+  - StartHour: 9
+    StationId: station.finnigans.chart_window
+    Activity: 1
+    Why: at the chart shop window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 11
     StationId: station.finnigans.produce_stall
     Activity: 2
     Why: at the produce stall
@@ -36,10 +46,30 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 14
+  - StartHour: 13
     StationId: station.finnigans.stores_window
     Activity: 2
     Why: at the hardware window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 15
+    StationId: station.finnigans.grocer_window
+    Activity: 2
+    Why: at the green grocer's window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 17
+    StationId: station.finnigans.tap_window
+    Activity: 3
+    Why: at the public house window
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -59,3 +89,68 @@ MonoBehaviour:
   WalkSpeedMetresPerSecond: 1.3
   ScheduleJitterMinutes: 12
   CatchUpSpeedMultiplier: 1.6
+  WeeklyDays:
+  - Weekday: 4
+    Why: the market's day
+    DayJitterMinutes: 8
+    Entries:
+    - StartHour: 7
+      StationId: station.finnigans.main_kerb
+      Activity: 3
+      Why: on the walk, looking down Main Street
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 9
+      StationId: station.finnigans.produce_stall
+      Activity: 2
+      Why: at the produce stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 12
+      StationId: station.finnigans.stores_window
+      Activity: 2
+      Why: at the hardware window
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 14
+      StationId: station.finnigans.market_rail
+      Activity: 3
+      Why: at the rail behind the market
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 17
+      StationId: station.finnigans.tap_window
+      Activity: 3
+      Why: at the public house window
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 19
+      StationId: station.finnigans.chandlery_door
+      Activity: 0
+      Why: in at the door beside the chandlery
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0

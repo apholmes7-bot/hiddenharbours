@@ -32,7 +32,7 @@ namespace HiddenHarbours.App.Editor
         // The game's lamps leave what is drawn with this alone: the upper part of a building, whose roof a street behind it would light.
         public const string UnlitMaterial = "Assets/_Project/Art/Materials/LitKeySceneBuilding.mat";
         // The street's posts stand nine to eleven metres apart: their pools meet and do not add up. The mast lights the freight apron.
-        const float PostReachMetres = 6.4f, PostStrength = 0.85f, MastReachMetres = 12f;
+        const float PostReachMetres = 6.4f, PostStrength = 1.3f, MastReachMetres = 12f;
 
         [MenuItem("Hidden Harbours/Regions/Finnigan's Landing/Apply Buildings")]
         public static void Apply()
@@ -192,8 +192,8 @@ namespace HiddenHarbours.App.Editor
             preset.Preset = mast ? LightPresets.Kind.Floodlight : ground && !post ? LightPresets.Kind.WindowGlow : LightPresets.Kind.Lightpost;
             preset.ReachOverrideMetres = mast ? MastReachMetres : post ? PostReachMetres : height > HighMetres ? YardReachMetres : DoorReachMetres;
             preset.FittingWidthMetres = ground ? DoorGlowMetres : SignGlowMetres;
-            if (!post) return;
-            preset.IntensityScale = PostStrength;
+            if (!post && !mast) return;
+            if (post) preset.IntensityScale = PostStrength;
             preset.FittingColour = FinnigansLandingWays.StreetColour;
         }
     }

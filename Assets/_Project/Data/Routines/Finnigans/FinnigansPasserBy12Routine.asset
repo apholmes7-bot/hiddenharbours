@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: FinnigansPasserBy12Routine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.finnigans_passer_by_12
+  RegionId: region.finnigans_landing
+  Npc: {fileID: 11400000, guid: eace66137982802e6c8d09b531657291, type: 2}
+  Entries:
+  - StartHour: 8
+    StationId: station.finnigans.post_window
+    Activity: 2
+    Why: at the post office window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 10
+    StationId: station.finnigans.grocer_window
+    Activity: 2
+    Why: at the green grocer's window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 12
+    StationId: station.finnigans.customs_walk
+    Activity: 3
+    Why: outside the customs house
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 14
+    StationId: station.finnigans.main_kerb
+    Activity: 3
+    Why: on the walk, looking down Main Street
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 16
+    StationId: station.finnigans.chandlery_window
+    Activity: 2
+    Why: at the chandlery window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 18.5
+    StationId: station.finnigans.chandlery_door
+    Activity: 0
+    Why: in at the door beside the chandlery
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.05
+  ScheduleJitterMinutes: 12
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays:
+  - Weekday: 4
+    Why: the market's day
+    DayJitterMinutes: 8
+    Entries:
+    - StartHour: 8
+      StationId: station.finnigans.post_window
+      Activity: 2
+      Why: at the post office window
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 10
+      StationId: station.finnigans.wares_stall
+      Activity: 2
+      Why: at the wares stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 13
+      StationId: station.finnigans.bread_stall
+      Activity: 2
+      Why: at the bread stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 16
+      StationId: station.finnigans.chandlery_window
+      Activity: 2
+      Why: at the chandlery window
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 18.5
+      StationId: station.finnigans.chandlery_door
+      Activity: 0
+      Why: in at the door beside the chandlery
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0

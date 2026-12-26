@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: FinnigansPasserBy10Routine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.finnigans_passer_by_10
+  RegionId: region.finnigans_landing
+  Npc: {fileID: 11400000, guid: 160feece34e533b7a0699f4f4ca980d2, type: 2}
+  Entries:
+  - StartHour: 7
+    StationId: station.finnigans.customs_walk
+    Activity: 1
+    Why: outside the customs house
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 8.5
+    StationId: station.finnigans.customs_door
+    Activity: 1
+    Why: in at the customs house
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 11.5
+    StationId: station.finnigans.chart_window
+    Activity: 3
+    Why: at the chart shop window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 12.5
+    StationId: station.finnigans.grocer_window
+    Activity: 2
+    Why: at the green grocer's window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 14
+    StationId: station.finnigans.post_window
+    Activity: 2
+    Why: at the post office window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 16
+    StationId: station.finnigans.chart_window
+    Activity: 1
+    Why: at the chart shop window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 18
+    StationId: station.finnigans.main_kerb
+    Activity: 3
+    Why: on the walk, looking down Main Street
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 20
+    StationId: station.finnigans.customs_door
+    Activity: 0
+    Why: in at the customs house
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.35
+  ScheduleJitterMinutes: 12
+  CatchUpSpeedMultiplier: 1.6

@@ -6,42 +6,62 @@
   "QuayCrane": {
    "file": "FinnigansQuayCrane.png",
    "w": 591,
-   "h": 724,
+   "h": 469,
    "px": 386,
-   "py": 427,
+   "py": 172,
    "metres": {
     "w": 10.8,
     "d": 9.4,
     "h": 20.5
    },
    "rig": "main-port-city-kit/scene/cityLandmarks.js on plaza-stores/nmcStores.js",
-   "unlit": 1
+   "upper": {
+    "file": "FinnigansQuayCraneUpper.png",
+    "w": 591,
+    "h": 255,
+    "px": 386,
+    "py": 427
+   }
   },
   "PublicHouse": {
    "file": "FinnigansPublicHouse.png",
    "w": 336,
-   "h": 400,
+   "h": 88,
    "px": 168,
-   "py": 390,
+   "py": 78,
    "metres": {
     "w": 10,
     "d": 10,
     "h": 10.95
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs",
+   "upper": {
+    "file": "FinnigansPublicHouseUpper.png",
+    "w": 336,
+    "h": 312,
+    "px": 168,
+    "py": 390
+   }
   },
   "GeneralStore": {
    "file": "FinnigansGeneralStore.png",
    "w": 305,
-   "h": 387,
+   "h": 88,
    "px": 152,
-   "py": 377,
+   "py": 78,
    "metres": {
     "w": 9,
     "d": 9,
     "h": 10.95
    },
-   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs"
+   "rig": "main-street/nmcMainStreet.js msBlock + main-port-city-kit/frontages.cjs",
+   "upper": {
+    "file": "FinnigansGeneralStoreUpper.png",
+    "w": 305,
+    "h": 299,
+    "px": 152,
+    "py": 377
+   }
   },
   "Hardware": {
    "file": "FinnigansHardware.png",

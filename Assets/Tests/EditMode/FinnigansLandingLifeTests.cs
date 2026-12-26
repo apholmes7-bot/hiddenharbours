@@ -198,7 +198,7 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                 }
             Assert.That(wrong, Is.Empty);
-            Assert.That(used.Count, Is.EqualTo(5), "the crossings they use");
+            Assert.That(used.Count, Is.EqualTo(6), "the crossings they use");
         }
 
         /// <summary>Every person, on an ordinary day and on their weekly one, with a gale come on at any hour of it: nobody is out in it, at the rail or on the way home.</summary>
@@ -244,7 +244,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void PassersBy_AreNobodyWeKnow_HaveNothingToSay_AndGoHome()
         {
             var walkers = _life.GetComponentsInChildren<VillagerRoutine>(true);
-            Assert.That(walkers.Length, Is.EqualTo(5));
+            Assert.That(walkers.Length, Is.EqualTo(16));
             Assert.That(_life.GetComponentsInChildren<Interactable>(true), Is.Empty, "nobody here can be spoken to");
             var ours = walkers.Select(w => w.Routine.Npc).ToArray();
             var others = AssetDatabase.FindAssets("t:NpcDef", new[] { "Assets/_Project/Data" }).Select(AssetDatabase.GUIDToAssetPath)
@@ -258,12 +258,49 @@ namespace HiddenHarbours.Tests.EditMode
             }
             Assert.That(ours.Select(n => string.Join("|", n.Build.Preset, n.Build.Skin, n.Build.Hair, n.Build.Outfit, n.Build.Shirt, n.Build.HatCol)).Distinct().Count(), Is.EqualTo(ours.Length));
             foreach (var walker in walkers)
-            {
-                var last = walker.Routine.Entries[^1];
-                Assert.That(last.Activity, Is.EqualTo(RoutineActivity.Home), walker.name);
-                Assert.That(stations.Single(s => s.Id == last.StationId).OutOfSight, Is.True, walker.name + " goes in at a door");
-            }
-            Assert.That(FinnigansLandingLife.Check(_scene), Is.EqualTo("3 parked vehicles, 5 passers-by"));
+                foreach (var day in new[] { walker.Routine.Entries }.Concat(walker.Routine.WeeklyDays.Select(w => w.Entries)))
+                {
+                    Assert.That(day[^1].Activity, Is.EqualTo(RoutineActivity.Home), walker.name);
+                    Assert.That(day[^1].StationId, Is.EqualTo(walker.Routine.Entries[^1].StationId), walker.name + " has one home");
+                    Assert.That(stations.Single(s => s.Id == day[^1].StationId).OutOfSight, Is.True, walker.name + " goes in at a door");
+                }
+            Assert.That(FinnigansLandingLife.Check(_scene), Is.EqualTo("3 parked vehicles, 16 passers-by"));
+        }
+
+        /// <summary>The streets out, hour by hour, by the days as they are written; the walks between are left out of the count.</summary>
+        [Test]
+        public void TheStreets_AreFullestByDay_ThinnestAtNight_AndTheMarketHasItsDay()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            var days = _life.GetComponentsInChildren<VillagerRoutine>(true).Select(w => w.Routine).ToArray();
+            var hidden = new HashSet<string>(_life.GetComponentInChildren<RoutineStations>(true).Stations.Where(s => s.OutOfSight).Select(s => s.Id));
+            string[] stalls = { "bread_stall", "produce_stall", "fish_stall", "wares_stall", "market_rail" };
+            string[] Out(int day, float hour) => days.Select(r => RoutineLegs.EntriesFor(r, day, config.DaysPerWeek, out _))
+                .Select(e => e[RoutineSchedule.BlockIndexAt(hour, e.Select(x => x.StartHour).ToArray())].StationId).Where(s => !hidden.Contains(s)).ToArray();
+            for (float hour = 10f; hour < 18f; hour += 0.5f) Assert.That(Out(0, hour).Length, Is.InRange(11, 16), "by day, " + hour);
+            for (float hour = 0f; hour < 6f; hour += 0.5f) Assert.That(Out(0, hour).Length, Is.LessThanOrEqualTo(1), "at night, " + hour);
+            int AtStalls(int day) => Enumerable.Range(20, 16).Sum(h => Out(day, h / 2f).Count(s => stalls.Any(s.EndsWith)));
+            Assert.That(AtStalls(config.MarketDayIndex), Is.GreaterThan(AtStalls(0) * 2), "the market on its day");
+            Assert.That(Out(0, 20.75f).Count(s => s.Contains("hotel") || s.Contains("rail_") || s.EndsWith("bus_stop")), Is.GreaterThanOrEqualTo(3), "the hotel and the harbour rail in the evening");
+        }
+
+        /// <summary>The game draws only so many pools of light at once, those nearest the middle of the view first: past that a lamp in sight would have none.</summary>
+        [Test]
+        public void NoViewOfTheStreets_HoldsTwentyPoolsOfLight()
+        {
+            const float High = HiddenHarbours.App.CameraFollow.OnFootWorldHeightMeters, Wide = High * 16f / 9f;
+            var lamps = _scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<HiddenHarbours.Art.SceneLight>(true)).Where(l => l.ReachMetres > 0f && l.LampHeightMeters > 0f && l.GetComponentInParent<ParkedVehicle>() == null)
+                .Select(l => ((Vector2)l.transform.position, l.ReachMetres, l.name)).ToArray();
+            Assert.That(lamps.Length, Is.GreaterThan(100));
+            var most = (count: 0, at: Vector2.zero);
+            for (float x = -155f; x <= -8f; x += 1f)
+                for (float y = 33f; y <= 86f; y += 1f)
+                {
+                    int n = lamps.Count(l => { float dx = Mathf.Max(0f, Mathf.Abs(l.Item1.x - x) - Wide / 2f), dy = Mathf.Max(0f, Mathf.Abs(l.Item1.y - y) - High / 2f); return dx * dx + dy * dy < l.ReachMetres * l.ReachMetres; });
+                    if (n > most.count) most = (n, new Vector2(x, y));
+                }
+            Debug.Log("[finnigans] most pools in a view: " + most.count + " at " + most.at);
+            Assert.That(most.count, Is.LessThan(20), "about " + most.at);
         }
 
         [Test]
@@ -276,11 +313,10 @@ namespace HiddenHarbours.Tests.EditMode
             int parted = 0;
             foreach (var front in buildings)
             {
-                bool crane = front.name.Contains("crane");
-                Assert.That(Unlit(front), Is.EqualTo(crane), front.name);
+                Assert.That(Unlit(front), Is.False, front.name);
                 var upper = front.transform.Find("Upper");
+                if (front.name.Contains("crane")) Assert.That(upper, Is.Not.Null, "her legs stand among the lamps, her top does not");
                 if (upper == null) continue;
-                Assert.That(crane, Is.False);
                 parted++;
                 var above = upper.GetComponent<SpriteRenderer>();
                 Assert.That(Unlit(above), Is.True, front.name);

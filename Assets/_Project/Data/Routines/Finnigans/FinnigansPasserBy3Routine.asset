@@ -36,6 +36,16 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+  - StartHour: 13
+    StationId: station.finnigans.chapel_bench
+    Activity: 3
+    Why: by the bench at the chapel
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
   - StartHour: 15
     StationId: station.finnigans.exchange_walk
     Activity: 1
@@ -50,6 +60,16 @@ MonoBehaviour:
     StationId: station.finnigans.rail_middle
     Activity: 3
     Why: at the rail, watching the water
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 20.5
+    StationId: station.finnigans.hotel_window
+    Activity: 3
+    Why: reading the board by the hotel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
