@@ -21,6 +21,20 @@ MonoBehaviour:
   Ramps:
   - Colors:
     - serializedVersion: 2
+      rgba: 4280951313
+    - serializedVersion: 2
+      rgba: 4281148949
+    - serializedVersion: 2
+      rgba: 4281346328
+    - serializedVersion: 2
+      rgba: 4281543707
+    - serializedVersion: 2
+      rgba: 4286346853
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
       rgba: 4283121921
     - serializedVersion: 2
       rgba: 4284436992
@@ -35,34 +49,20 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4290360700
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4280951313
+      rgba: 4278476638
     - serializedVersion: 2
-      rgba: 4281148949
+      rgba: 4279797135
     - serializedVersion: 2
-      rgba: 4281346328
+      rgba: 4282753983
     - serializedVersion: 2
-      rgba: 4281543707
-    - serializedVersion: 2
-      rgba: 4286346853
-    Offset: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4283656804
-    - serializedVersion: 2
-      rgba: 4285236095
-    - serializedVersion: 2
-      rgba: 4286617751
-    - serializedVersion: 2
-      rgba: 4287999406
-    - serializedVersion: 2
-      rgba: 4289315270
-    - serializedVersion: 2
-      rgba: 4290565081
-    - serializedVersion: 2
-      rgba: 4291617255
-    Offset: 0
+      rgba: 4286566129
+    Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4281023050
@@ -79,6 +79,54 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4288987853
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283656804
+    - serializedVersion: 2
+      rgba: 4285236095
+    - serializedVersion: 2
+      rgba: 4286617751
+    - serializedVersion: 2
+      rgba: 4287999406
+    - serializedVersion: 2
+      rgba: 4289315270
+    - serializedVersion: 2
+      rgba: 4290565081
+    - serializedVersion: 2
+      rgba: 4291617255
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279704084
+    - serializedVersion: 2
+      rgba: 4280232224
+    - serializedVersion: 2
+      rgba: 4281482543
+    - serializedVersion: 2
+      rgba: 4283061571
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281551451
+    - serializedVersion: 2
+      rgba: 4282869114
+    - serializedVersion: 2
+      rgba: 4284253082
+    - serializedVersion: 2
+      rgba: 4285965499
+    - serializedVersion: 2
+      rgba: 4288201686
+    - serializedVersion: 2
+      rgba: 4290436328
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4280425748
@@ -91,83 +139,49 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4288712810
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4278476638
+      rgba: 4279111754
     - serializedVersion: 2
-      rgba: 4279797135
+      rgba: 4279639162
     - serializedVersion: 2
-      rgba: 4282753983
+      rgba: 4280298664
     - serializedVersion: 2
-      rgba: 4286566129
-    Offset: -1
-  - Colors:
+      rgba: 4281419215
     - serializedVersion: 2
-      rgba: 4279704084
-    - serializedVersion: 2
-      rgba: 4280232224
-    - serializedVersion: 2
-      rgba: 4281482543
-    - serializedVersion: 2
-      rgba: 4283061571
+      rgba: 4282144738
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4279702288
+      rgba: 4280035852
     - serializedVersion: 2
-      rgba: 4280754461
+      rgba: 4281025044
     - serializedVersion: 2
-      rgba: 4282004011
+      rgba: 4282409759
     - serializedVersion: 2
-      rgba: 4283319613
+      rgba: 4283992623
     - serializedVersion: 2
-      rgba: 4284701778
-    - serializedVersion: 2
-      rgba: 4286281323
-    - serializedVersion: 2
-      rgba: 4288255114
+      rgba: 4286428504
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4279702288
+      rgba: 4282925370
     - serializedVersion: 2
-      rgba: 4280754461
+      rgba: 4284899158
     - serializedVersion: 2
-      rgba: 4282004011
+      rgba: 4287399290
     - serializedVersion: 2
-      rgba: 4283319613
+      rgba: 4289833887
     - serializedVersion: 2
-      rgba: 4284701778
+      rgba: 4292005571
     - serializedVersion: 2
-      rgba: 4286281323
-    - serializedVersion: 2
-      rgba: 4288255114
-    Offset: -2
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279702288
-    - serializedVersion: 2
-      rgba: 4280754461
-    - serializedVersion: 2
-      rgba: 4282004011
-    - serializedVersion: 2
-      rgba: 4283319613
-    - serializedVersion: 2
-      rgba: 4284701778
-    - serializedVersion: 2
-      rgba: 4286281323
-    - serializedVersion: 2
-      rgba: 4288255114
-    Offset: -3
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279511674
-    - serializedVersion: 2
-      rgba: 4279777958
-    - serializedVersion: 2
-      rgba: 4280308687
-    - serializedVersion: 2
-      rgba: 4281234152
-    - serializedVersion: 2
-      rgba: 4283603699
+      rgba: 4293848550
     Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0

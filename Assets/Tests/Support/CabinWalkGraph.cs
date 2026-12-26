@@ -19,7 +19,7 @@ namespace HiddenHarbours.Tests.Support
         {
             string json = File.ReadAllText(Path.Combine(projectRoot, sidecar));
             string rig = DeckSidecarReader.ResolveRigFileName(Path.GetFileName(sidecar), json);
-            string rigPath = DeckSidecarReader.ResolveRigPath(projectRoot, rig);
+            string rigPath = HullMeshFleet.RigPathOfSidecar(json, rig, projectRoot);
             if (rigPath == null) throw new FileNotFoundException("walk's declared rig is missing", rig);
             HullWalkRead walk = HullWalkSidecarReader.Read(json, sidecar, File.ReadAllBytes(rigPath));
             if (!walk.Ok) throw new FormatException(string.Join("; ", walk.Errors));

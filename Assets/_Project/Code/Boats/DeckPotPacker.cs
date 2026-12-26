@@ -21,6 +21,9 @@ namespace HiddenHarbours.Boats
         /// <summary>The surface it stands on.</summary>
         public DeckStackSurface Surface;
 
+        /// <summary>It stands on the lid of a casing on her deck: loaded last, taken first.</summary>
+        public bool OnLid;
+
         /// <summary>The half extents of its plan in the hull frame (x abeam, y along).</summary>
         public Vector2 HalfExtentsMeters;
 
@@ -57,6 +60,15 @@ namespace HiddenHarbours.Boats
                     if (!r.DeckOnly) railReserves.Add(q);
                 }
 
+            // Her casings (the engine under its lid) stand on the deck: no stack goes through one.
+            var withoutCasings = new List<Rect>(reserves);
+            Vector2 clear = stowage.ClearanceMeters * Vector2.one;
+            foreach (DeckCasing casing in deck.Casings ?? Array.Empty<DeckCasing>())
+            {
+                if (casing == null) continue;
+                reserves.Add(new Rect(casing.PlanRect.position - clear, casing.PlanRect.size + 2f * clear));
+            }
+
             var all = new List<PotColumn>();
             for (int a = 0; a < deck.Areas.Length; a++)
             {
@@ -66,7 +78,8 @@ namespace HiddenHarbours.Boats
                 var holes = new List<Vector2[]>();
                 if (area.Holes != null) foreach (DeckAreaHole h in area.Holes) if (h?.Outline != null && h.Outline.Length >= 3) holes.Add(h.Outline);
                 int index = a;
-                all.AddRange(PackArea(area.Outline, holes, p => deck.HeightAt(index, p), reserves, pot.FootprintMeters,
+                bool measured = stowage.SoleOutlineMeters != null && stowage.SoleOutlineMeters.Length >= 3;
+                all.AddRange(PackArea(measured ? stowage.SoleOutlineMeters : area.Outline, measured ? null : holes, p => deck.HeightAt(index, p), reserves, pot.FootprintMeters,
                                       stowage.ClearanceMeters, stowage.Orientation, pot.MaxTiersOn(DeckStackSurface.Deck),
                                       stowage.EdgeInsetMeters));
             }
@@ -82,7 +95,30 @@ namespace HiddenHarbours.Boats
                 all.AddRange(PackWashboard(area.Outline, p => deck.HeightAt(index, p), railReserves, all.GetRange(0, deckColumns),
                                            pot.FootprintMeters, stowage.ClearanceMeters, pot.MaxTiersOn(DeckStackSurface.Washboard)));
             }
+
+            foreach (DeckCasing casing in deck.Casings ?? Array.Empty<DeckCasing>())
+                if (casing != null && Array.IndexOf(stowage.LidCasingIds ?? Array.Empty<string>(), casing.Id) >= 0)
+                    all.AddRange(PackLid(deck, casing, withoutCasings, stowage, pot));
             return all;
+        }
+
+        /// <summary>
+        /// The stacks on a casing's lid: whole on the lid, clear of every reserve, and as many pots lower than a deck
+        /// stack as the casing is pots high, so their tops stand level.
+        /// </summary>
+        private static List<PotColumn> PackLid(BoatDeckDef deck, DeckCasing casing, IReadOnlyList<Rect> reserves,
+                                               DeckPotStowageDef stowage, PotStackDef pot)
+        {
+            Rect r = casing.PlanRect;
+            int area = Array.FindIndex(deck.Areas, x => x != null && x.Kind == DeckAreaKind.Deck && Array.IndexOf(stowage.AreaIds, x.Id) >= 0);
+            float high = area >= 0 ? casing.TopMeters - deck.HeightAt(area, r.center) : 0f;
+            int tiers = pot.MaxTiersOn(DeckStackSurface.Deck) - Mathf.Max(0, Mathf.RoundToInt(high / Mathf.Max(0.01f, pot.StepMeters)));
+            if (area < 0 || tiers <= 0) return new List<PotColumn>();
+            var outline = new[] { new Vector2(r.xMin, r.yMin), new Vector2(r.xMax, r.yMin), new Vector2(r.xMax, r.yMax), new Vector2(r.xMin, r.yMax) };
+            List<PotColumn> lid = PackArea(outline, null, _ => casing.TopMeters, reserves, pot.FootprintMeters,
+                                           stowage.ClearanceMeters, stowage.Orientation, tiers);
+            for (int i = 0; i < lid.Count; i++) { PotColumn c = lid[i]; c.OnLid = true; lid[i] = c; }
+            return lid;
         }
 
         /// <summary>Half the width of the strip down a washboard's middle a rail stack's runners must stand on, metres.</summary>
@@ -318,7 +354,8 @@ namespace HiddenHarbours.Boats
         /// How many pots stand in each column when <paramref name="pots"/> are aboard. The deck is loaded from its
         /// middle out and set from the edges in: deck stacks nearest the middle of the deck's stacks fill first,
         /// the rail (washboard) stacks last, so as she sets, the stacks at the rails and the transom go first and
-        /// the last ones aboard stand well inboard. Ties go to the stack farther from the hauler, then to the earlier
+        /// the last ones aboard stand well inboard. A stack on a casing's lid comes after them all: up to there the lid
+        /// is free, and it is the first to go. Ties go to the stack farther from the hauler, then to the earlier
         /// column. Each column fills to its cap before the next.
         /// </summary>
         public static int[] Fill(IReadOnlyList<PotColumn> columns, Vector2 haulerLocal, int pots)
@@ -331,10 +368,11 @@ namespace HiddenHarbours.Boats
             Vector2 middle = Vector2.zero;
             int onDeck = 0;
             for (int i = 0; i < n; i++)
-                if (columns[i].Surface != DeckStackSurface.Washboard) { middle += (Vector2)columns[i].BaseLocalMeters; onDeck++; }
+                if (columns[i].Surface != DeckStackSurface.Washboard && !columns[i].OnLid) { middle += (Vector2)columns[i].BaseLocalMeters; onDeck++; }
             if (onDeck > 0) middle /= onDeck;
             Array.Sort(order, (a, b) =>
             {
+                if (columns[a].OnLid != columns[b].OnLid) return columns[a].OnLid ? 1 : -1;
                 bool ra = columns[a].Surface == DeckStackSurface.Washboard, rb = columns[b].Surface == DeckStackSurface.Washboard;
                 if (ra != rb) return ra ? 1 : -1;
                 float ma = Mathf.Round(((Vector2)columns[a].BaseLocalMeters - middle).sqrMagnitude * 1000f);

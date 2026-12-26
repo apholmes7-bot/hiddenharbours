@@ -63,7 +63,6 @@ namespace HiddenHarbours.Tools.RigBaking
                 // because `sportSkiffMk2IsoRig` would collide conceptually with the v1's two visuals.
                 ["sportSkiffMk2Iso"]      = new[] { "SportSkiffMk2Iso" },
                 ["lobsterBoatIsoRig"]     = new[] { "LobsterBoatIso" },
-                ["capeIslanderIsoRig"]    = new[] { "CapeIslanderIso" },
                 ["coastalPacketIsoRig"]   = new[] { "CoastalPacketIso" },
                 ["tankerIsoRig"]          = new[] { "TankerIso" },
             };
@@ -73,8 +72,9 @@ namespace HiddenHarbours.Tools.RigBaking
             // different case or suffix. Restating eighteen rows by hand would be eighteen chances to
             // wire a hull to her neighbour's deck — a defect that draws a plausible boat and is
             // invisible until somebody walks off the edge of one.
+            // A redrawn boat has a walk sidecar instead, which wires her deck itself.
             foreach (LobsterVariant v in LobsterVariantFleet.All)
-                wiring[v.SidecarStem] = new[] { v.AssetName };
+                if (!v.Redrawn) wiring[v.SidecarStem] = new[] { v.AssetName };
 
             // The same argument, for the two families ADR 0022 phase 8's second half adds. The
             // sport skiff Mk2 is deliberately NOT here: she is one hull per rig and her sidecar stem

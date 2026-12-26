@@ -32,23 +32,24 @@ namespace HiddenHarbours.Tests.RigBaking
     ///
     /// <para><b>Noise floor.</b> Same metric and reasoning as the lobster's fixture: largest connected
     /// cluster of differing inked pixels, floors MEASURED on her own render (RTX 4060, D3D12, warm
-    /// shader cache, 2026-09-02) and then pinned — the lobster's table is the SHAPE of this one, not
+    /// shader cache, 2026-12-24, her redrawn hull) and then pinned — the lobster's table is the SHAPE of this one, not
     /// its numbers:
     /// <code>
-    ///   cell  0 (0°,      cardinal)   2.23%  cluster 66
-    ///   cell  8 (90°,     cardinal)   2.42%  cluster 159   ← beam-on, longest straight edges
-    ///   cell 16 (180°,    cardinal)   2.42%  cluster 100
-    ///   cell 24 (270°,    cardinal)   2.43%  cluster 159
-    ///   cell  3 (33.75°,  fractional) 2.22%  cluster 56
-    ///   cell 13 (146.25°, fractional) 2.30%  cluster 52
-    ///   cell 22 (247.5°,  fractional) 2.49%  cluster 72
-    ///   cell 29 (326.25°, fractional) 2.34%  cluster 56
+    ///   cell  0 (0°,      cardinal)   5.06%  cluster 135
+    ///   cell  8 (90°,     cardinal)   5.86%  cluster 194   ← beam-on, longest straight edges
+    ///   cell 16 (180°,    cardinal)   4.05%  cluster 116
+    ///   cell 24 (270°,    cardinal)   5.70%  cluster 160
+    ///   cell  3 (33.75°,  fractional) 5.03%  cluster 66
+    ///   cell 13 (146.25°, fractional) 4.69%  cluster 89
+    ///   cell 22 (247.5°,  fractional) 5.15%  cluster 99
+    ///   cell 29 (326.25°, fractional) 4.80%  cluster 92
     /// </code>
-    /// All of it is ADR 0022's facet-/dither-boundary single-step class, and every cell sits
-    /// BELOW the lobster's (her cardinal twins 159 vs the lobster's 253). Cardinal floor 200 and
-    /// fractional floor 100 each sit ~a quarter to a third above the worst measured cell of their
-    /// class and TWO-TO-THREE ORDERS below the flipped-azimuth sabotage (measured 49,101 at East). Sheet oracle pinned at bake: <c>CapeIslanderIso.png</c>
-    /// LFS oid <c>6bf2f11370a8409dc7b6de321cd21ab56510d1e01bd75c3ed2a18d1241805523</c> — check THAT first when this reddens, before theorising about the
+    /// All of it is ADR 0022's facet-/dither-boundary single-step class. The redrawn boat has a planked
+    /// deck and strakes, so she has many more such boundaries: the share of pixels doubled (it was
+    /// 2.2 to 2.5%), while no patch grew past the floors the plain hull was given. Those floors, 200
+    /// cardinal and 100 fractional, are kept; they are close now, and still far below the
+    /// flipped-azimuth sabotage (measured 48,595 at East, 25.7%). Sheet oracle pinned at bake: <c>CapeIslanderIso.png</c>
+    /// LFS oid <c>5ea1550251ce835367b3a286d21a5846358c1ba55c6a5dc5ca8747b2f30797dd</c> — check THAT first when this reddens, before theorising about the
     /// mesh (the lobster's red was the oracle, five hypotheses deep). CI has no GPU: every test gates
     /// on <see cref="RequireAGraphicsDevice"/> and skips loudly.</para>
     ///
@@ -63,11 +64,11 @@ namespace HiddenHarbours.Tests.RigBaking
         const int ProbeLayer = 31;
 
         /// <summary>Cardinal floor — long axis-aligned edges, the measured worst class (see doc).</summary>
-        const int MaxCardinalNoiseCluster = 200;   // measured worst 159 (cells 8/24, beam-on twins)
+        const int MaxCardinalNoiseCluster = 200;   // measured worst 194 (cell 8, beam-on)
         /// <summary>Fractional-heading floor (see doc).</summary>
-        const int MaxFractionalNoiseCluster = 100;   // measured worst 72 (cell 22)
-        /// <summary>Whole-cell backstop, comparability with ADR 0022's 1.3–4.4% band.</summary>
-        const double MaxPercent = 5.0;   // ADR 0022's band backstop; measured worst 2.49%
+        const int MaxFractionalNoiseCluster = 100;   // measured worst 99 (cell 22)
+        /// <summary>Whole-cell backstop. ADR 0022's band (1.3–4.4%) is for unplanked hulls; hers is planked.</summary>
+        const double MaxPercent = 7.0;   // measured worst 5.86%; the flipped mapping measures 25.7%
 
         GameConfig _keylineConfig;
         GameConfig _prevConfig;

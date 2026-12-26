@@ -206,6 +206,11 @@ namespace HiddenHarbours.Core
         [Tooltip("Where the player stands to reach it, hull-local metres.")]
         public Vector3 ReachPoint = Vector3.zero;
 
+        [Tooltip("For a bunk: how close the player must stand to be offered it, metres. 0 = the shared setting " +
+                 "(GameConfig, Bunk Reach Metres). Smaller in a one-room house, where the shared reach covers " +
+                 "the door and the wheel as well.")]
+        [Min(0f)] public float ReachMetres;
+
         [Tooltip("The facings this reads from — the kit's own 8-facing names. Empty means every facing.")]
         public string[] VisibleFacings = Array.Empty<string>();
 
