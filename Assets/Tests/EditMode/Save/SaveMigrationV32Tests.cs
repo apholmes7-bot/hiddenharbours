@@ -298,7 +298,19 @@ namespace HiddenHarbours.Tests.EditMode
             save.PotStacks = new List<PotStackRecord> { new PotStackRecord(deckId, Lobster, had) };
             Play(save);
             _def.LicenceTier = 1;
-            IPotStackSpot deck = Spot(deckId, true, holds, new Vector2(212f, 1f));
+            var told = new List<string>();
+            void Hear(DevNotice n) => told.Add(n.Text);
+            EventBus.Subscribe<DevNotice>(Hear);
+            IPotStackSpot deck;
+            try
+            {
+                deck = Spot(deckId, true, holds, new Vector2(212f, 1f));
+                PotStackSpots.Register(deck);
+                PlayerPotStacks.CapToLiveSpots();
+            }
+            finally { EventBus.Unsubscribe<DevNotice>(Hear); }
+            CollectionAssert.AreEqual(new[] { "19 pots would not fit aboard. They are in your pot locker." }, told, "told once");
+            Assert.AreEqual("1 pot would not fit aboard. It is in your pot locker.", PlayerPotStacks.NotAboardNotice(1));
             Assert.AreEqual(holds, PlayerPotStacks.State.CountAt(deckId), "as many as she holds");
             Assert.AreEqual(had - holds, PlayerPotStacks.Unplaced(save, Lobster), "the rest are in the locker");
             Assert.AreEqual(had, PotLocker.OwnedCount(save, Lobster), "and every one is still his");

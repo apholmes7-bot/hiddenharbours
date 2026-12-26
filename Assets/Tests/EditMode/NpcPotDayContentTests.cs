@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -7,6 +8,7 @@ using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.World;
+using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.EditMode
 {
@@ -151,7 +153,52 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                 }
             }
+            // The longest day she can have: the latest she ever casts off, on a plain day and on the day the whole string goes out.
+            foreach (var def in LoadAll())
+            {
+                NpcPotDayDef latest = AtHerLatest(def);
+                foreach (int seed in Seeds)
+                {
+                    for (int day = 0; day < DaysProbed; day++)
+                    {
+                        AssertHomeBeforeMidnight(latest, NpcPotDay.Build(latest, seed, day, GameConfig.DefaultSecondsPerDay), "a plain day", seed, day);
+                        AssertHomeBeforeMidnight(latest, NpcPotDay.BuildSettingDay(latest, seed, day, GameConfig.DefaultSecondsPerDay), "setting day", seed, day);
+                    }
+                }
+                Object.DestroyImmediate(latest);
+            }
         }
+
+        /// <summary>Marie sets her whole string in one day, in two trips, and is home by about nine at the latest.</summary>
+        [Test]
+        public void MarieGallant_IsHomeByNine_OnTheDaySheSetsHerString()
+        {
+            const double homeBy = 21.5;   // "about nine", with her latest morning allowed for
+            NpcPotDayDef latest = AtHerLatest(LoadAll().Single(d => d.Id == "potday.nmc_gallant_marie"));
+            foreach (int seed in Seeds)
+            {
+                NpcPotDay day = NpcPotDay.BuildSettingDay(latest, seed, 98, GameConfig.DefaultSecondsPerDay);
+                Assert.AreEqual(NpcPotDay.StringPotsOf(latest), day.TripLoad.Sum(), "every pot goes out");
+                Assert.LessOrEqual(HomeHour(day), homeBy, $"seed {seed}");
+            }
+            Object.DestroyImmediate(latest);
+        }
+
+        /// <summary>The same day, always at the latest end of her departure's spread.</summary>
+        private static NpcPotDayDef AtHerLatest(NpcPotDayDef def)
+        {
+            NpcPotDayDef d = Object.Instantiate(def);
+            d.DepartHour += d.DepartJitterMinutes / 60f;
+            if (d.SecondTripDepartHour > 0f) d.SecondTripDepartHour += d.DepartJitterMinutes / 60f;
+            d.DepartJitterMinutes = 0f;
+            return d;
+        }
+
+        private static double HomeHour(NpcPotDay d) => 24.0 * (d.ActiveUntilSeconds - d.DayStartSeconds) / GameConfig.DefaultSecondsPerDay;
+
+        private static void AssertHomeBeforeMidnight(NpcPotDayDef def, NpcPotDay d, string what, int seed, int day)
+            => Assert.That(d.FitsTheDay(GameConfig.DefaultSecondsPerDay), Is.True,
+                           $"{def.Id} seed {seed} day {day}, {what}, cast off at her latest: done at {HomeHour(d):F2} h");
 
         [Test]
         public void SheFloats_TheWholeDay_AtSpringLow()
