@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.cape_islander_iso
   SourceSidecar: docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json
   SourceRig: docs/art/rigs/capeIslanderIsoRig.js
-  DerivedFromRigSha256: 60f2aa5c52e8f0cf4cc125daf6e173ab2d93ee038c2480a37e5997e43b6992c6
+  DerivedFromRigSha256: 6554f99f93d5aa01b6cc52851e916d5b9872be646432f0c198249c050a84ef56
   LoaMeters: 12.8
   Areas:
   - Id: cockpit
@@ -198,6 +198,12 @@ MonoBehaviour:
   - Id: stern_star
     Type: cleat
     PositionMeters: {x: 1.33, y: -6.05, z: 1.42}
+  Casings:
+  - Id: engine_casing
+    Kind: engine
+    Min: {x: -0.66, y: -2.01}
+    Max: {x: 0.66, y: -0.49}
+    TopMeters: 1.17
   HasHelmStation: 1
   HelmStationLocalMeters: {x: 0, y: 1.35, z: 0.74}
   HelmStationSource: anchors.helm

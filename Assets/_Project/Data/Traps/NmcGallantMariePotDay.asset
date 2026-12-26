@@ -53,7 +53,7 @@ MonoBehaviour:
   StringBearingDegrees: 0
   PotCount: 6
   StringPots: 80
-  PotsPerTrip: 64
+  PotsPerTrip: 45
   ReloadSecondsPerPot: 4
   ShoreStack:
     NoStack: 0

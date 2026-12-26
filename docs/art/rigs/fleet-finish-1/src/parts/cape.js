@@ -41,9 +41,11 @@
     const xl=c.x1-0.14; pen.bar([xl,y0-0.02,zt-0.24],[xl,y0-0.10,zt-0.02],0.02,'steel',0.6,0.01); pen.block([xl,y0-0.10,zt],[0.035,0.035,0.035],'joinery',1.4,0.01);
     pen.bar([0,hub[1]+0.02,hub[2]-0.01],[0,y0+0.02,hub[2]+0.03],0.03,'steel',0,0); }
 
+  // the engine casing on the working deck: its lid (what a thing stands on) and how far the lid hangs over the sides
+  const ENGINE_CASING={ x0:-0.66, x1:0.66, y0:-2.01, y1:-0.49, h:0.45, lid:0.05, over:0.04 };
   function gear(pen, K){ const t=ROOFZ+0.105, tube=(A,B,r,m,b,db)=>pen.bar(A,B,r,m,b,db||0);
     pen.at('main_deck','fit');                                                             // the engine casing, its lid, two hinges
-    pen.span(-0.62,0.62,-1.97,-0.53,DECK,DECK+0.40,'cream',-0.2,0); pen.span(-0.66,0.66,-2.01,-0.49,DECK+0.40,DECK+0.45,'wood',0.6,0);
+    const E=ENGINE_CASING; pen.span(E.x0+E.over,E.x1-E.over,E.y0+E.over,E.y1-E.over,DECK,DECK+E.h-E.lid,'cream',-0.2,0); pen.span(E.x0,E.x1,E.y0,E.y1,DECK+E.h-E.lid,DECK+E.h,'wood',0.6,0);
     pen.face([[-0.016,-2.01,DECK+0.453],[0.016,-2.01,DECK+0.453],[0.016,-0.49,DECK+0.453],[-0.016,-0.49,DECK+0.453]],'wood',-1,0.01,[0,0,1]);
     for(const y of [-1.65,-0.85]) pen.block([-0.67,y,DECK+0.41],[0.02,0.06,0.03],'iron',1.2,0.01);
     pen.face([[-0.40,-1.975,DECK+0.12],[0.40,-1.975,DECK+0.12],[0.40,-1.975,DECK+0.28],[-0.40,-1.975,DECK+0.28]],'iron',0.2,0.01,[0,-1,0]);    // its louvre
@@ -74,13 +76,16 @@
     P:{ bow:[0,5.55,station(0.965).kz+station(0.965).dep-0.05+0.05], stern:[[-(1.55-0.22),-6.05,1.42],[1.55-0.22,-6.05,1.42]], nav:{ port:[-0.3024,5.752,3.224], stern:[0,-6.35,1.49], mast:[0,2.36,4.46] }, search:[0,2.4,3.206],
       hauler:[HAULER.x,HAULER.y,HAULER.z], glow:[0,1.52,2.21], cabin:[0,1.52,2.72], helm:[0,1.35,DECK], tubs:TUBS.map((p)=>[p.x,p.y,p.z]), bait:[-1.05,-5.0,DECK], pots:[-0.25,-5.9,DECK] },
     seat:[0,1.18,DECK+0.51], hub:[0,1.60,DECK+0.79], seatHalf:0.21, mastMount:'the head of the mast on the wheelhouse roof',
-    solids:[[-0.66,-2.01,0.66,-0.49],[0.74,0.20,0.98,0.44]],
+    solids:[[ENGINE_CASING.x0,ENGINE_CASING.y0,ENGINE_CASING.x1,ENGINE_CASING.y1],[0.74,0.20,0.98,0.44]],
     fit:(inner)=>{ const w=(a,b)=>Math.min(inner(a,DECK+0.02),inner(b,DECK+0.02))-0.012, wn=w(1.58,2.40);
       return { console:{ x0:-0.50, x1:0.50, y0:1.70, y1:2.06, h:1.10 }, stove:{ x0:-w(0.60,1.18), x1:-w(0.60,1.18)+0.40, y0:0.60, y1:1.18 }, locker:{ x0:w(0.7,1.48)-0.40, x1:w(0.7,1.48), y0:0.70, y1:1.48, h:1.14 }, cooler:{ x0:wn-0.32, x1:wn, y0:1.56, y1:2.02 }, bunk:null }; },
     /* the way below is clear of the console, ahead of the port aisle: a man coming up meets the stove if he walks straight aft, and passes it walking aft and to starboard */ cuddy:{ x0:-1.20, x1:-0.60, z1:1.80, y0:FYb, y1:5.55, soleZ:0.30, single:false, b0:3.40, b1:5.30 },
     drawConsole:corkConsole, gear };
 
-  const BOAT = cabinBoat(V, painter, TABLES), byId = (id)=>id===V.id?BOAT:null, _o=(o)=>(typeof o==='number'?{elev:o}:(o||{})), at=(P,dir,o)=>painter.at(P,dir,o), DOOR=BOAT.geometry().door;
+  const BOAT = cabinBoat(V, painter, TABLES), walkOf=BOAT.walk, mm=(v)=>Math.round(v*1000)/1000;
+  // what stands on the working deck and nothing may be stowed through; the lid must be free wherever the engine is ever opened
+  BOAT.walk=()=>Object.assign(walkOf(),{ casings:[{ id:'engine_casing', kind:'engine', min:[ENGINE_CASING.x0,ENGINE_CASING.y0,DECK], max:[ENGINE_CASING.x1,ENGINE_CASING.y1,mm(DECK+ENGINE_CASING.h)], note:'the engine under its lid: pots may stand on it, and it must be free if the engine is ever opened there' }] });
+  const byId = (id)=>id===V.id?BOAT:null, _o=(o)=>(typeof o==='number'?{elev:o}:(o||{})), at=(P,dir,o)=>painter.at(P,dir,o), DOOR=BOAT.geometry().door;
   root.CapeIslanderIso = Object.assign({}, BOAT, { DIRS:8, order:ORDER.slice(), HULL, BOOT, CREAM, WOOD, GLAS, GOLD, IRON, MOTO, KEY, SCHEMES, palette, rampFrom, chipWall, C_CAP,
     byId, hullIds:[V.id], defaultHull:V.id, rock:rockMotion, HELM, HAULER, TUBS, DOOR,
     helmSeat:(dir,o)=>at([HELM.x,HELM.y,HELM.z],dir,o), haulerMount:(dir,o)=>at([HAULER.x,HAULER.y,HAULER.z],dir,o), tubMounts:(dir,o)=>TUBS.map((p)=>at([p.x,p.y,p.z],dir,o)),

@@ -79,6 +79,11 @@ namespace HiddenHarbours.Boats
         [Tooltip("The patches of those areas kept clear.")]
         public PotStowageReserve[] Reserves = Array.Empty<PotStowageReserve>();
 
+        [Tooltip("The casings of her deck (BoatDeckDef.Casings ids) whose lid takes stacks, as high as the deck stacks beside " +
+                 "them. Every casing is kept clear on the deck by itself. A lid stack is loaded last and taken first: an " +
+                 "engine's lid must be free wherever the engine is ever opened.")]
+        public string[] LidCasingIds = Array.Empty<string>();
+
         [Tooltip("Where she hauls and sets, hull-local metres: stacks nearest it are set first, so a deck is " +
                  "loaded from the far end and emptied from the near one.")]
         public Vector2 HaulerLocalMeters;

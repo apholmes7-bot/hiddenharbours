@@ -144,6 +144,13 @@ namespace HiddenHarbours.Tools.RigBaking
                 return new DeckCleat { Id = HullLayoutJson.Text(c, "id"), Type = HullLayoutJson.Text(c, "type"),
                     PositionMeters = HullLayoutJson.Triple(c["pos"], "cleats.pos") };
             }).ToArray();
+            deck.Casings = (walk.Fields.ContainsKey("casings") ? HullLayoutJson.Array(walk.Fields, "casings") : new List<object>()).Select(raw =>
+            {
+                var b = HullLayoutJson.Object(raw, "casings");
+                return new DeckCasing { Id = HullLayoutJson.Text(b, "id"), Kind = HullLayoutJson.Text(b, "kind"),
+                    Min = HullLayoutJson.Triple(b["min"], "casings.min"), Max = HullLayoutJson.Triple(b["max"], "casings.max"),
+                    TopMeters = HullLayoutJson.Triple(b["max"], "casings.max").z };
+            }).ToArray();
             var deckPoints = deck.Areas.Where(a => a.Kind == DeckAreaKind.Deck).SelectMany(a => a.Outline).ToArray();
             Vector4 bounds = DeckAreaMath.BoundsOf(deckPoints);
             deck.WalkCenter = new Vector2((bounds.x + bounds.z) / 2, (bounds.y + bounds.w) / 2);
