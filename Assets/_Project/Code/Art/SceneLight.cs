@@ -764,7 +764,52 @@ namespace HiddenHarbours.Art
         }
 
         // The pose follows the carrier every frame (a boat turns/moves faster than the throttle); cheap, no alloc.
-        private void LateUpdate() => PoseQuad();
+        // A lamp nobody can see, or one the day has put out, is left where it hangs: its quad is its own child.
+        private void LateUpdate()
+        {
+            if (_quad != null && (!Application.isPlaying || Shows())) PoseQuad();
+        }
+
+        /// <summary>How far outside the view a glow is still placed, metres: the camera may move after the lamps have.</summary>
+        const float ViewMarginMetres = 2f;
+
+        // The camera, its view and the night, looked up once a frame for every lamp together.
+        static int s_viewFrame = -1;
+        static Camera s_viewCamera;
+        static Vector2 s_viewEye, s_viewHalf;
+        static float s_viewLuminance;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ForgetView() { s_viewFrame = -1; s_viewCamera = null; }
+
+        static Camera FrameCamera()
+        {
+            if (!Application.isPlaying) return ResolveCamera();
+            if (s_viewFrame == Time.frameCount && s_viewCamera != null) return s_viewCamera;
+            s_viewFrame = Time.frameCount;
+            s_viewCamera = ResolveCamera();
+            s_viewLuminance = LightMath.Luminance(Shader.GetGlobalColor(IdViewTint));
+            if (s_viewCamera != null)
+            {
+                float high = s_viewCamera.orthographicSize;
+                s_viewEye = s_viewCamera.transform.position;
+                s_viewHalf = new Vector2(high * s_viewCamera.aspect, high) + Vector2.one * ViewMarginMetres;
+            }
+            return s_viewCamera;
+        }
+        static readonly int IdViewTint = Shader.PropertyToID("_DayNightTint");
+
+        /// <summary>Is any of this lamp's glow, or its streak on the water, lit and in the camera's view this frame?</summary>
+        private bool Shows()
+        {
+            Camera cam = FrameCamera();
+            if (cam == null || !cam.orthographic) return true;
+            if (NightGateNow(s_viewLuminance, s_viewLuminance >= LampShadowSystem.CycleActiveLuminance) <= 0f) return false;
+            float round = _range + _originOffset.magnitude + _bloomLiftMetres;
+            if (_shape != LightShape.Radial) round += ConeWorldWidth(_range) * 0.5f;
+            if (_streak.IsOn) round += _streak.DropMetres + _streak.HeightShare * _lampHeightMeters * SpriteLightMath.HeightScale + _streak.LengthMetres;
+            return LightMath.PoolInView(transform.position, round, s_viewEye, s_viewHalf);
+        }
 
         internal void RefreshMount() => PoseQuad();
 
@@ -1096,7 +1141,7 @@ namespace HiddenHarbours.Art
         private Vector3 PinDepthToCamera(Vector3 worldPos)
         {
             if (_cameraDepthOffset <= 0f) return worldPos;
-            Camera cam = ResolveCamera();
+            Camera cam = FrameCamera();
             if (cam == null) return worldPos;
             // Depth along the view axis: place the quad _cameraDepthOffset metres in front of the camera, keeping
             // its X/Y. The pure depth math lives in LightMath.CameraDepthZ (unit-tested headless); for a 2D ortho
