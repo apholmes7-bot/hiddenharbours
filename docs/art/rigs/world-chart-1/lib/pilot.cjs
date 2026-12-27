@@ -1,0 +1,11 @@
+'use strict';
+/* pilot.cjs: how the land appears from the sea, drawn the way old pilot books did it: a profile in flat washes along a hard horizon, two dots thick.
+   pilot({ w, h, sky, layers: [{ y(x) height in dots over the horizon, c, lip, base }], sea, marks(S, x0, horizon) }) -> Sheet twice as large */
+const { Sheet } = require('./sheet.cjs'), { hash, soft } = require('./land.cjs');
+function pilot(o) { const w = o.w || 784, h = o.h || 84, sky = o.sky || ['#d9d6c6', '#cfd0c5', '#c3cac4'], hz = o.hz || h - 16, S = new Sheet(w, h, sky[0]); sky.forEach((c, i) => { if (i) S.fill(0, Math.round(hz * (i / sky.length + .12)), w, h, c); });
+  if (o.clouds) for (let x = 0; x < w; x++) { const t = Math.round((soft(x / 70, 1, 301) - .45) * 26); if (t > 0) S.fill(x, 10 - (t >> 1), 1, t, sky[2]); }
+  for (const l of o.layers) for (let x = 0; x < w; x++) { const y = Math.round(l.y(x)); if (y <= 0) continue; S.fill(x, hz - y, 1, y, l.c); if (l.lip) S.fill(x, hz - y, 1, Math.min(y, l.lip[1]), l.lip[0]); if (l.foot) S.fill(x, hz - Math.min(y, l.foot[1]), 1, Math.min(y, l.foot[1]), l.foot[0]); if (l.shade && y - Math.round(l.y(x + 2)) > 0) S.fill(x, hz - y, 1, Math.min(y, 2 + (y >> 1)), l.shade); }
+  const sea = o.sea || ['#5d7f84', '#4d6f77']; S.fill(0, hz, w, h - hz, sea[0]); S.fill(0, hz + 5, w, h, sea[1]); for (let i = 0; i < w / 5; i++) S.fill(Math.floor(hash(i, 1, 302) * w), hz + 2 + Math.floor(hash(i, 2, 302) * (h - hz - 3)), 4 + Math.floor(hash(i, 3, 302) * 12), 1, hash(i, 4, 302) > .5 ? sea[2] || '#7c9a9b' : sea[1]); if (o.surf) for (let x = 0; x < w; x++) if (soft(x / 9, 2, 303) > .42) S.fill(x, hz - (soft(x / 5, 3, 303) > .6 ? 1 : 0), 1, 2, '#e4e7dd'); if (o.marks) o.marks(S, hz); return S.times(2); }
+/** a row of pointed trees standing on a profile */
+const pines = (y, s, a, b) => { const T = []; for (let i = 0; i < 1400; i++) T.push([i * 2.7 + hash(i, 1, s) * 3, a + hash(i, 2, s) * (b - a), 1.6 + hash(i, 3, s) * 2]); return x => { let m = y(x); if (m <= 0) return 0; const i0 = Math.max(0, Math.floor(x / 2.7) - 4); for (let i = i0; i < i0 + 9 && i < T.length; i++) { const [tx, th, tw] = T[i], d = Math.abs(x - tx); if (d < tw) m = Math.max(m, y(tx) + th * (1 - d / tw)); } return m; }; };
+module.exports = { pilot, pines };
