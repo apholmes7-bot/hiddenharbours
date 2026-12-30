@@ -76,6 +76,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["boat.sea_kayak"] = Form.SmallOpen,
             ["boat.canoe"] = Form.SmallOpen,
             // Sail: a small rise she holds.
+            ["boat.sailing_dinghy"] = Form.Sail,
             ["boat.sloop_30"] = Form.Sail,
             ["boat.sloop_88"] = Form.Sail,
             // Ships: level.

@@ -218,6 +218,15 @@ namespace HiddenHarbours.Tools.RigBaking
         const string DinghyLevels =
             ".map(function(f){var ids=DinghyIso.geometry().ids,n=null;for(var k in ids)if(ids[k]===f.lv)n=k;" +
             "return Object.assign({},f,{lv:n});})";
+        // Only the paints these faces wear: her whole table is longer than a fitting's ramp slots.
+        const string DinghyPaints =
+            ".reduce(function(o,f){o[f.mat]=DinghyIso.matsFor().MATS[f.mat];return o;},{})";
+        const string DinghyRudderFaces = "byId('sailing_dinghy').partFaces('rudder',{hoist:1})" +
+                                         ".filter(function(f){return f.mat!=='spar';})";
+        const string DinghySailFaces =
+            "byId('sailing_dinghy').partFaces('sail'," + DinghySailBakeState + ")" +
+            ".concat(DinghyIso.byId('sailing_dinghy').partFaces('rudder'," + DinghySailBakeState + ")" +
+            ".filter(function(f){return f.mat==='spar';}))";
 
         // Stock, blade and tiller turn as one on the pintles. The extension (the rudder's only 'spar') is
         // held in the helm's hand, not turned with the rudder, so it goes with the sail.
@@ -229,15 +238,15 @@ namespace HiddenHarbours.Tools.RigBaking
             propId: "hullprop.sailing_dinghy_rudder",
             extraction: new RigPropExtraction
             {
-                FaceBuilderCall = "byId('sailing_dinghy').partFaces('rudder',{hoist:1})" +
-                                  ".filter(function(f){return f.mat!=='spar';})" + DinghyLevels,
+                FaceBuilderCall = DinghyRudderFaces + DinghyLevels,
+                MaterialsCall = DinghyRudderFaces + DinghyPaints,
                 PivotCall = "geometry().parts[0].pivot",
                 MaxSteerCall = "geometry().parts[0].maxDeg",
                 // Turned the other way about from a handlebar: to steer to starboard the bar's fore end
                 // goes to PORT and the blade's trailing edge to starboard.
                 SteerAxisCall = "geometry().parts[0].axis.map(function(v){return -v;})",
                 CellPath = "",
-                ExtraSymbols = new[] { "byId" },
+                ExtraSymbols = new[] { "byId", "KEY" },
             },
             wornBy: new[] { ($"{Visuals}/SailingDinghyIso.asset", "HelmBar") },
             label: "sailing dinghy rudder and tiller");
@@ -254,12 +263,11 @@ namespace HiddenHarbours.Tools.RigBaking
             propId: "hullprop.sailing_dinghy_sail",
             extraction: new RigPropExtraction
             {
-                FaceBuilderCall = $"byId('sailing_dinghy').partFaces('sail',{DinghySailBakeState})" +
-                                  $".concat(DinghyIso.byId('sailing_dinghy').partFaces('rudder',{DinghySailBakeState})" +
-                                  ".filter(function(f){return f.mat==='spar';}))" + DinghyLevels,
+                FaceBuilderCall = DinghySailFaces + DinghyLevels,
+                MaterialsCall = DinghySailFaces + DinghyPaints,
                 PivotCall = "geometry().parts[2].gooseneck",
                 CellPath = "",
-                ExtraSymbols = new[] { "byId" },
+                ExtraSymbols = new[] { "byId", "KEY" },
             },
             wornBy: new[] { ($"{Visuals}/SailingDinghyIso.asset", "Sail") },
             label: "sailing dinghy boom, sail, sheet and tiller extension");

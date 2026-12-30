@@ -512,7 +512,12 @@ namespace HiddenHarbours.Tools.RigBaking
             new FleetHull("sailingDinghy", "docs/art/rigs/dinghyIsoRig.js", "DinghyIso",
                 "Assets/_Project/Data/Boats/HullMeshes/SailingDinghyIsoHullMesh.asset", "hullmesh.sailing_dinghy_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/SailingDinghyIso.asset" }, new[] { "visual.sailing_dinghy_iso" },
-                false, "Sailing dinghy", extraction: new RigHullExtraction { HullScope = "byId('sailing_dinghy')" }),
+                false, "Sailing dinghy", extraction: new RigHullExtraction
+                {
+                    HullScope = "byId('sailing_dinghy')",
+                    // projVert: at a quarter turn the bow goes to screen -x (SailingDinghyTests reads it off the rig).
+                    DeclaredAzimuth = AzimuthConvention.CounterClockwise,
+                }),
 
             // ---- new hulls, bake 3: the fishing and service hulls. Each is one hull per rig, scoped to
             // her own id, with her deckhouse door and rooms from her walk. Flotation is her row in the

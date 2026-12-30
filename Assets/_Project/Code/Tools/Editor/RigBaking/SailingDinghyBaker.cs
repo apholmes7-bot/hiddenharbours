@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,14 @@ namespace HiddenHarbours.Tools.RigBaking
         static readonly string[] Measures =
             { "MAST", "GZ", "BOOM", "SAILP", "SAIL_MAKE", "SHEET_BLOCK", "RUD", "HEEL_MAX", "HEEL_K", "HEEL_EMPTY" };
 
+        /// <summary>Her rig's source with these private constants added to what it exports, in memory only.</summary>
+        public static string Expose(params string[] symbols)
+        {
+            FleetHull fleet = HullMeshFleet.Get(Key);
+            return RigMeshExtractor.WidenExportedLiteral(HullPaintSchemeBaker.ReadRigSource(fleet.ScriptPath),
+                                                         fleet.GlobalName, symbols, fleet.ScriptPath);
+        }
+
         [MenuItem("Hidden Harbours/Art/3D Hulls/Bake the sailing dinghy")]
         public static void BakeMenu() => Debug.Log(Bake());
 
@@ -37,6 +46,7 @@ namespace HiddenHarbours.Tools.RigBaking
             var log = new StringBuilder();
             FleetHull fleet = HullMeshFleet.Get(Key);
             HullMeshDef mesh = RigMeshAssetBaker.BakeOne(Key);
+            if (mesh.RestingDraftMeters <= 0f) SetTheWaterUnderHer(mesh);
             log.AppendLine($"hull {mesh.Mesh.vertexCount} vertices, counter-clockwise {mesh.AzimuthCounterClockwise}");
 
             var visual = AssetDatabase.LoadAssetAtPath<BoatVisualDef>(fleet.VisualAssetPaths.Single());
@@ -50,27 +60,54 @@ namespace HiddenHarbours.Tools.RigBaking
             visual.SailRig = WriteSailRig(fleet);
             EditorUtility.SetDirty(visual);
             AssetDatabase.SaveAssets();
-            foreach (string prop in new[] { "sailingDinghyRudder", "sailingDinghySail" })
+
+            // Each of these stands alone, so one refusal does not hide the next.
+            var refusals = new List<string>();
+            void Step(string name, Action work)
             {
-                HullPropMeshDef def = RigPropMeshBaker.Bake(HullPropFleet.All.Single(p => p.Key == prop));
-                log.AppendLine($"{def.Id} {def.Mesh.vertexCount} vertices, {def.Ramps.Length} paints, turns about {def.PivotLocalMeters}");
+                try { work(); AssetDatabase.SaveAssets(); }
+                catch (Exception e) { refusals.Add(name + ": " + e); }
             }
-            int corners = SailRigMath.QuadCount(visual.SailRig) * 4;
-            if (visual.SailRig.SailMesh.Mesh.vertexCount != corners)
-                throw new InvalidOperationException($"the baked sail holds {visual.SailRig.SailMesh.Mesh.vertexCount} corners, " +
-                                                    $"SailRigMath lays {corners}");
-
-            HullPaintSchemeBaker.Bake(HullPaintSchemeBaker.Fleet.Single(p => p.RigKey == Key), log);
-            AssetDatabase.SaveAssets();
-
-            string polar = SailPolarImporter.Import();
-            log.AppendLine(polar);
-            if (polar.Contains("✗")) throw new FormatException(polar);
-
-            Lantern(fleet.MeshId);
-            AssetDatabase.SaveAssets();
+            Step("rudder", () => Fitting("sailingDinghyRudder", log));
+            Step("sail", () =>
+            {
+                int corners = SailRigMath.QuadCount(visual.SailRig) * 4, baked = Fitting("sailingDinghySail", log);
+                if (baked != corners)
+                    throw new InvalidOperationException($"the baked sail holds {baked} corners, SailRigMath lays {corners}");
+            });
+            Step("paint", () => HullPaintSchemeBaker.Bake(HullPaintSchemeBaker.Fleet.Single(p => p.RigKey == Key), log));
+            Step("polar", () =>
+            {
+                string polar = SailPolarImporter.Import();
+                log.AppendLine(polar);
+                if (polar.Contains("✗")) throw new FormatException(polar);
+            });
+            Step("lantern", () => Lantern(fleet.MeshId));
             AssetDatabase.Refresh();
+            if (refusals.Count > 0) throw new InvalidOperationException(log + "\n" + string.Join("\n", refusals));
             return log.ToString();
+        }
+
+        static int Fitting(string key, StringBuilder log)
+        {
+            HullPropMeshDef def = RigPropMeshBaker.Bake(HullPropFleet.All.Single(p => p.Key == key));
+            log.AppendLine($"{def.Id} {def.Mesh.vertexCount} vertices, {def.Ramps.Length} paints, turns about {def.PivotLocalMeters}");
+            return def.Mesh.vertexCount;
+        }
+
+        /// <summary>First bake only: where she floats and what keeps the sea out, off her rig and loft. Tuned
+        /// by hand afterwards, like every hull's.</summary>
+        static void SetTheWaterUnderHer(HullMeshDef mesh)
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            host.Execute(HullPaintSchemeBaker.ReadRigSource(HullMeshFleet.Get(Key).ScriptPath));
+            float loa = (float)host.EvaluateNumber("DinghyIso.loa");
+            mesh.RestingDraftMeters = (float)host.EvaluateNumber("DinghyIso.DWL");
+            mesh.WatertightDeckHeightMeters = (float)host.EvaluateNumber("DinghyIso.cockpitZ");
+            mesh.WatertightHalfBeamMeters = 0.79f;
+            mesh.WakeSternOffsetMeters = loa * 0.5f;
+            mesh.WakeRequiresGroundMotion = true;
+            EditorUtility.SetDirty(mesh);
         }
 
         /// <summary>The measures of her spars and cloth, straight from the rig's own constants.</summary>
@@ -89,8 +126,7 @@ namespace HiddenHarbours.Tools.RigBaking
             }
             using (IRigScriptHost host = RigScriptHostFactory.Create())
             {
-                host.Execute(RigMeshExtractor.WidenExportedLiteral(HullPaintSchemeBaker.ReadRigSource(fleet.ScriptPath),
-                                                                  fleet.GlobalName, Measures, fleet.ScriptPath));
+                host.Execute(Expose(Measures));
                 float N(string e) => (float)host.EvaluateNumber(fleet.GlobalName + "." + e);
                 float[] Row(string e) => Enumerable.Range(0, (int)N(e + ".length")).Select(i => N($"{e}[{i}]")).ToArray();
                 def.MastY = N("MAST.y");
@@ -133,7 +169,8 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 var row = BoatLampFittingBaker.FirstWorkTable.Single(m => m.HullId == meshId);
                 set.WorkLightChoices = set.WorkLightChoices.Append(new BoatLampFittingSet.WorkLightChoice
-                    { HullId = meshId, Kind = row.Kind, Reason = row.Reason, ReachMetres = 3.2f, Strength = 1f }).ToArray();
+                    { HullId = meshId, Kind = row.Kind, Reason = row.Reason, ReachMetres = 3.2f, Strength = 1f,
+                      StationShare = BoatLampFittingBaker.FirstShare(meshId) }).ToArray();
                 EditorUtility.SetDirty(set);
                 AssetDatabase.SaveAssets();
             }

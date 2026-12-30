@@ -64,6 +64,7 @@ namespace HiddenHarbours.Tests.EditMode
             ("OysterSkiffIsoHullMesh",   "oysterSkiffIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("SeaKayakIsoHullMesh",      "paddleCraftIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+),\s*TH\s*=\s*0\.012"),
             ("CanoeIsoHullMesh",         "paddleCraftIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+),\s*TH\s*=\s*0\.02;"),
+            ("SailingDinghyIsoHullMesh", "dinghyIsoRig.js",        @"\bconst L\s*=\s*([0-9.]+),\s*TH\s*=\s*0\.012"),
             // New hulls, bake 3. The lifeboat and the tug loft their length on deck (L), not overall.
             ("PurseSeinerIsoHullMesh",   "purseSeinerIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("CoastGuardLifeboatIsoHullMesh", "lifeboatIsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
@@ -212,7 +213,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             TestContext.WriteLine(report.ToString());
-            Assert.AreEqual(54, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the purse seiner, the rescue lifeboat, the scallop dragger, the harbour tug, the deck barge, the mussel boat and the lobster carrier; this table must cover every mesh.");
+            Assert.AreEqual(55, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the sailing dinghy, the purse seiner, the rescue lifeboat, the scallop dragger, the harbour tug, the deck barge, the mussel boat and the lobster carrier; this table must cover every mesh.");
             Assert.IsEmpty(failures.ToString(), "\n" + failures);
         }
 

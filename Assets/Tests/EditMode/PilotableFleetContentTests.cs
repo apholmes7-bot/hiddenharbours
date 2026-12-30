@@ -101,7 +101,7 @@ namespace HiddenHarbours.Tests.EditMode
             // BARE-POLED by her static body — no boom and no sails until the SailRigDef. The 88 is the sail
             // workbench hull; the 30 is a St Peters resident's boat that ALSO takes a workbench rung (the
             // owner's 09-07 and 09-17 rulings).
-            ("Sloop30", 0), ("Sloop88", 0),
+            ("Sloop30", 0), ("Sloop88", 0), ("SailingDinghy", 0),
         };
 
         static string[] FleetFiles => Fleet.Select(f => f.File).ToArray();
