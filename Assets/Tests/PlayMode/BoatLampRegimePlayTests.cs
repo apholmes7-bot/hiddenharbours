@@ -119,6 +119,55 @@ namespace HiddenHarbours.Tests.PlayMode
             return on;
         }
 
+        // ---- the sides -------------------------------------------------------------------------------
+
+        /// <summary>Red shows to port and green to starboard, on every hull that has them, whoever draws the box:
+        /// with one side of her toward the camera the far side's light is hidden, and the near one shows.</summary>
+        [UnityTest]
+        public IEnumerator EverySidelight_IsHiddenFromTheWrongSide_OnEveryHull()
+        {
+#if UNITY_EDITOR
+            var bad = new List<string>();
+            int pairs = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:HullMeshDef", new[] { "Assets/_Project/Data/Boats" }))
+            {
+                var def = AssetDatabase.LoadAssetAtPath<HullMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (def.Lamps == null || !System.Array.Exists(def.Lamps, l => BoatLampFittingSet.IsSidelight(l.Kind))) continue;
+                var boat = Build(def, def.Id, VesselWay.UnderWay);
+                yield return null;
+                var hull = boat.Lamps.GetComponent<IsoFacetHullRenderer>();
+                int seen = 0;
+                for (int dir = 0; dir < 8; dir++)
+                {
+                    hull.HeadingDirUnits = dir;
+                    hull.ApplyPose();
+                    boat.Lamps.PoseNow();
+                    float starboard = boat.Lamps.CameraFacing(Vector3.right);
+                    if (Mathf.Abs(starboard) < .5f) continue;   // bow or stern to: neither side is the wrong one
+                    for (int i = 0; i < def.Lamps.Length; i++)
+                    {
+                        if (!BoatLampFittingSet.IsSidelight(def.Lamps[i].Kind)) continue;
+                        bool near = def.Lamps[i].Kind == HullLampKind.StarboardSidelight == starboard > 0f;
+                        float shown = boat.Lamps.ShownShare(i);
+                        seen++;
+                        if (!near && shown > 0f) bad.Add($"{def.Id} heading {dir * 45}: {def.Lamps[i].Kind} shows {shown:P0} across her");
+                        // Beam on (a quarter view may have turned a light on the bow out of its arc).
+                        if (near && Mathf.Abs(starboard) > .7f && dir % 2 == 0 && shown <= 0f)
+                            bad.Add($"{def.Id} heading {dir * 45}: {def.Lamps[i].Kind} is dark to its own side");
+                    }
+                }
+                Assert.Greater(seen, 0, def.Id + ": no heading was judged");
+                pairs++;
+                Object.Destroy(boat.Root);
+                yield return null;
+            }
+            Assert.Greater(pairs, 25, "the fleet's lamped hulls");
+            Assert.IsEmpty(bad, string.Join("\n", bad));
+#else
+            yield break;
+#endif
+        }
+
         // ---- the regime ------------------------------------------------------------------------------
 
         [UnityTest]

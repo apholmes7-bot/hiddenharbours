@@ -15,7 +15,6 @@ MonoBehaviour:
   Id: helm_dash.lobster_inshore_b
   HullIds:
   - boat.lobster_inshore_hardtop_fundy
-  - boat.lobster_inshore_open_fundy
   CardSize: {x: 0, y: 0}
   Clamp: {x: 0, y: 0}
   Tiller: {fileID: 0}
@@ -34,19 +33,29 @@ MonoBehaviour:
   Strips:
   - HullIds:
     - boat.lobster_inshore_hardtop_fundy
-    - boat.lobster_inshore_open_fundy
     Panel:
-      Sheet: {fileID: 2800000, guid: 17f61f14f450ceb45be5a530e83a78c1, type: 3}
+      Sheet: {fileID: 2800000, guid: 199660e293a5dee4faf99641f918ae7e, type: 3}
       At: {x: 0, y: 0}
       Cell: {x: 1280, y: 144}
     Sill:
-      Sheet: {fileID: 2800000, guid: b3494178f5731234ca3116ae4d382ea1, type: 3}
+      Sheet: {fileID: 0}
       At: {x: 0, y: 0}
-      Cell: {x: 1280, y: 8}
+      Cell: {x: 0, y: 0}
     Trim:
-      Sheet: {fileID: 2800000, guid: 184e2cedd9f5ea946af4dd8115c74a11, type: 3}
-      At: {x: 158, y: 13}
-      Cell: {x: 1048, y: 117}
+      Sheet: {fileID: 0}
+      At: {x: 0, y: 0}
+      Cell: {x: 0, y: 0}
+    HullLine:
+      Sheet: {fileID: 2800000, guid: 07dfa84a639ecfe4e9dec825c7b20ec0, type: 3}
+      At: {x: 82, y: 18}
+      Cell: {x: 1044, y: 54}
+    HullLineRamp: 6
+    Ledges:
+    - OwnerId: 
+      Things:
+        Sheet: {fileID: 2800000, guid: 7b6f96e287c6d2f439495f9ae19dd4cb, type: 3}
+        At: {x: 534, y: 22}
+        Cell: {x: 220, y: 38}
     LeftOfWheel:
     - Kind: 0
       Width: 16
@@ -77,10 +86,10 @@ MonoBehaviour:
       - cabin
       - bilge
       - horn
-    - Kind: 2
-      Width: 112
-      Piece: {fileID: 11400000, guid: 8e7e4eec5d71b2545afcaa40e63d8d85, type: 2}
-      Plate: 112
+    - Kind: 8
+      Width: 88
+      Piece: {fileID: 11400000, guid: 7b8847f50974ca84ca31632d6010139e, type: 2}
+      Plate: 88
       Seat: 1
       Gear: {fileID: 0}
       Switches: []
@@ -99,26 +108,19 @@ MonoBehaviour:
       Seat: 1
       Gear: {fileID: 0}
       Switches: []
+    - Kind: 9
+      Width: 120
+      Piece: {fileID: 11400000, guid: c590ade2cede6254189923f2494f77cc, type: 2}
+      Plate: 120
+      Seat: 0
+      Gear: {fileID: 0}
+      Switches: []
     - Kind: 7
       Width: 120
       Piece: {fileID: 11400000, guid: 6543891534efb9b418458da677061770, type: 2}
       Plate: 120
       Seat: 0
       Gear: {fileID: 0}
-      Switches: []
-    - Kind: 8
-      Width: 88
-      Piece: {fileID: 11400000, guid: 7b8847f50974ca84ca31632d6010139e, type: 2}
-      Plate: 88
-      Seat: 1
-      Gear: {fileID: 0}
-      Switches: []
-    - Kind: 9
-      Width: 120
-      Piece: {fileID: 11400000, guid: f0109049556f625458f4852831f3e69c, type: 2}
-      Plate: 120
-      Seat: 0
-      Gear: {fileID: 11400000, guid: 9c61b503242710940adcb98c46eeb846, type: 2}
       Switches: []
     - Kind: 0
       Width: 16
@@ -127,16 +129,16 @@ MonoBehaviour:
       Seat: 0
       Gear: {fileID: 0}
       Switches: []
-  Wheel: {fileID: 11400000, guid: e827a4cd40dab404cb0fabf7164f0271, type: 2}
+  Wheel: {fileID: 11400000, guid: cd6c89f8338fd2447920e92a406918a4, type: 2}
   Tile:
-    Sheet: {fileID: 2800000, guid: a831fa3e3cc7c894ab80e4aee1252862, type: 3}
+    Sheet: {fileID: 2800000, guid: a7f55434b873fde418e186e097e34c62, type: 3}
     At: {x: 0, y: 0}
     Cell: {x: 64, y: 144}
   Caps:
-    Sheet: {fileID: 2800000, guid: 4201754bacaaf584b951f5e8366b7bbf, type: 3}
+    Sheet: {fileID: 2800000, guid: 699fb7c67d2447e43bdf99a5a6bd749f, type: 3}
     At: {x: 0, y: 0}
     Cell: {x: 16, y: 144}
-  PlateSheet: {fileID: 2800000, guid: 7ef039f7d720cc049902110df8cefa82, type: 3}
+  PlateSheet: {fileID: 2800000, guid: 2278e1bff9cacdc48ba327285d2bb3c7, type: 3}
   Plates:
   - Width: 64
     BlankX: 0

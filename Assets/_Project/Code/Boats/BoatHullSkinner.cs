@@ -460,6 +460,7 @@ namespace HiddenHarbours.Boats
             var driver = root.GetComponent<MeshHullDriver>();
             if (driver == null) driver = root.AddComponent<MeshHullDriver>();
             driver.Configure(child, renderer, visual.HullMesh, visual.ZeroHeadingDegrees);
+            driver.Wears(visual.HullMesh, options.PaintScheme);
 
             var meshAnchors = new MeshHullAnchors(driver);
             if (visual.HasMotor()) meshAnchors.Define(BoatAnchorId.MotorMount, visual.MotorMountLocalMeters);

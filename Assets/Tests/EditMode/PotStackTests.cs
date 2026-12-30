@@ -222,6 +222,21 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(1, stowages.Count(s => s.Deck == d), $"{d.name}: one stowage");
         }
 
+        /// <summary>The editor reads a file that names a field twice without a word and keeps one of them.</summary>
+        [Test]
+        public void NoStowageFileListsAFieldTwice()
+        {
+            string[] files = Directory.GetFiles(StowageFolder, "*.asset");
+            Assert.GreaterOrEqual(files.Length, 20);
+            foreach (string file in files)
+            {
+                string[] twice = File.ReadLines(file)
+                    .Select(l => System.Text.RegularExpressions.Regex.Match(l, @"^  (\w+):")).Where(m => m.Success)
+                    .GroupBy(m => m.Groups[1].Value).Where(g => g.Count() > 1).Select(g => g.Key).ToArray();
+                Assert.IsEmpty(twice, $"{file} lists {string.Join(", ", twice)} twice");
+            }
+        }
+
         [Test]
         public void EveryStackStandsInsideItsDeckAndClearOfTheReserves()
         {
@@ -232,6 +247,7 @@ namespace HiddenHarbours.Tests.EditMode
                 List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, pot);
                 Assert.Greater(cols.Count(c => c.Surface == DeckStackSurface.Deck), 0, $"{s.Id}: no stack fits");
                 DeckArea area = s.Deck.Areas.First(a => a.Id == s.AreaIds[0]);
+                Vector2[] sole = s.SoleOutlineMeters != null && s.SoleOutlineMeters.Length > 2 ? s.SoleOutlineMeters : area.Outline;
                 for (int i = 0; i < cols.Count; i++)
                 {
                     Rect r = cols[i].PlanRect;
@@ -245,12 +261,23 @@ namespace HiddenHarbours.Tests.EditMode
                         int bi = System.Array.IndexOf(s.Deck.Areas, board);
                         Assert.GreaterOrEqual(cols[i].BaseLocalMeters.z, s.Deck.HeightAt(bi, r.center) - 1e-4f, $"{s.Id} column {i} sinks into the board");
                     }
+                    else if (cols[i].OnLid)
+                    {
+                        DeckCasing under = s.Deck.Casings.Single(b => s.LidCasingIds.Contains(b.Id) && b.PlanRect.Overlaps(r));
+                        Assert.IsTrue(under.PlanRect.Contains(r.min) && under.PlanRect.Contains(r.max), $"{s.Id} column {i} hangs over the lid");
+                        Assert.AreEqual(under.TopMeters, cols[i].BaseLocalMeters.z, 1e-4f, $"{s.Id} column {i} stands on the lid");
+                        float top = under.TopMeters + (cols[i].MaxTiers - 1) * pot.StepMeters;
+                        float beside = s.Deck.HeightAt(System.Array.IndexOf(s.Deck.Areas, area), r.center) + (pot.MaxTiersDeck - 1) * pot.StepMeters;
+                        Assert.AreEqual(beside, top, 0.5f * pot.StepMeters, $"{s.Id} column {i}: as high as the stacks beside it");
+                    }
                     else
                     {
+                        foreach (DeckCasing casing in s.Deck.Casings)
+                            Assert.IsFalse(casing.PlanRect.Overlaps(r), $"{s.Id} column {i} stands through her {casing.Id}");
                         Assert.AreEqual(s.Deck.name == "PuntIso", cols[i].AlongHull, $"{s.Id} column {i}: only the narrow Punt loads lengthwise");
-                        Assert.IsTrue(DeckPotPacker.Fits(r, area.Outline, null), $"{s.Id} column {i} leaves the deck");
+                        Assert.IsTrue(DeckPotPacker.Fits(r, sole, null), $"{s.Id} column {i} leaves the deck");
                         float e = s.EdgeInsetMeters;
-                        Assert.IsTrue(DeckPotPacker.Fits(new Rect(r.x - e, r.y - e, r.width + 2f * e, r.height + 2f * e), area.Outline, null),
+                        Assert.IsTrue(DeckPotPacker.Fits(new Rect(r.x - e, r.y - e, r.width + 2f * e, r.height + 2f * e), sole, null),
                                       $"{s.Id} column {i} stands on the line of the bulwarks or the transom");
                         Assert.AreEqual(s.Deck.HeightAt(System.Array.IndexOf(s.Deck.Areas, area), r.center), cols[i].BaseLocalMeters.z, 1e-4f,
                                         $"{s.Id} column {i} stands on the sole");
@@ -268,6 +295,42 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             Assert.Greater(railStacks, 0, "some washboard takes stacks");
+        }
+
+        /// <summary>The Cape's load as ruled: 7 deck stacks around the engine casing, 3 on the rails, one of 4 on the lid.</summary>
+        [Test]
+        public void TheCapeCarriesFortyFive_WithOneStackOnTheEngineLid()
+        {
+            DeckPotStowageDef s = LoadStowages().Single(x => x.Deck.name == "CapeIslanderIso");
+            DeckCasing engine = s.Deck.Casings.Single(b => b.Kind == "engine");
+            Assert.Greater(engine.TopMeters, 0.72f, "her engine casing is measured from her own drawing");
+            List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, LoadStackDef());
+            Assert.AreEqual(7, cols.Count(c => c.Surface == DeckStackSurface.Deck && !c.OnLid));
+            Assert.AreEqual(3, cols.Count(c => c.Surface == DeckStackSurface.Washboard));
+            Assert.AreEqual(4, cols.Single(c => c.OnLid).MaxTiers);
+            Assert.AreEqual(45, DeckPotPacker.Capacity(cols));
+        }
+
+        /// <summary>The engine's lid stays free until every other place is full, and is the first to be cleared.</summary>
+        [Test]
+        public void TheLidIsLoadedLast_AndClearedFirst()
+        {
+            PotStackDef pot = LoadStackDef();
+            int lids = 0;
+            foreach (DeckPotStowageDef s in LoadStowages())
+            {
+                List<PotColumn> cols = DeckPotPacker.Pack(s.Deck, s, pot);
+                int onLid = cols.Where(c => c.OnLid).Sum(c => c.MaxTiers), beside = DeckPotPacker.Capacity(cols) - onLid;
+                if (onLid > 0) lids++;
+                for (int aboard = 0; aboard <= beside + onLid; aboard++)
+                {
+                    int[] tiers = DeckPotPacker.Fill(cols, s.HaulerLocalMeters, aboard);
+                    Assert.AreEqual(aboard, tiers.Sum(), $"{s.Id}: every pot aboard stands somewhere");
+                    Assert.AreEqual(Mathf.Max(0, aboard - beside), Enumerable.Range(0, cols.Count).Where(i => cols[i].OnLid).Sum(i => tiers[i]),
+                                    $"{s.Id}: {aboard} aboard");
+                }
+            }
+            Assert.AreEqual(1, lids, "only the Cape has a casing with a lid that takes pots");
         }
 
         [Test]
@@ -293,7 +356,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Inshore", 20, 35)]
         [TestCase("Standard", 40, 80)]
         [TestCase("Offshore", 80, 130)]
-        [TestCase("CapeIslander", 55, 70)]
+        [TestCase("CapeIslander", 45, 45)]
         public void EachClassCarriesAPlausibleLoad(string cls, int min, int max)
         {
             PotStackDef pot = LoadStackDef();
@@ -320,7 +383,7 @@ namespace HiddenHarbours.Tests.EditMode
                 int[] full = DeckPotPacker.Fill(cols, s.HaulerLocalMeters, cap + 7);
                 Assert.AreEqual(cap, full.Sum(), $"{s.Id}: a deck holds no more than its stacks");
                 Assert.AreEqual(0, DeckPotPacker.Fill(cols, s.HaulerLocalMeters, 0).Sum());
-                List<int> deck = Enumerable.Range(0, cols.Count).Where(i => cols[i].Surface != DeckStackSurface.Washboard).ToList();
+                List<int> deck = Enumerable.Range(0, cols.Count).Where(i => cols[i].Surface != DeckStackSurface.Washboard && !cols[i].OnLid).ToList();
                 Vector2 middle = deck.Aggregate(Vector2.zero, (m, i) => m + (Vector2)cols[i].BaseLocalMeters) / deck.Count;
                 float From(int i) => ((Vector2)cols[i].BaseLocalMeters - middle).magnitude;
                 foreach (int left in new[] { cap / 2, 5, 2 })
@@ -330,7 +393,7 @@ namespace HiddenHarbours.Tests.EditMode
                     for (int i = 0; i < cols.Count; i++)
                     {
                         if (some[i] == 0) continue;
-                        if (cols[i].Surface == DeckStackSurface.Washboard)
+                        if (cols[i].Surface == DeckStackSurface.Washboard || cols[i].OnLid)
                             Assert.IsTrue(deck.All(k => some[k] == cols[k].MaxTiers), $"{s.Id}: a rail stack outlasts a deck stack");
                         else
                             foreach (int k in deck)

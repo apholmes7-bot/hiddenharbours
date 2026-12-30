@@ -5,7 +5,7 @@
  "hull": "lobster_inshore_open_newfoundland",
  "label": "Inshore lobster boat, open boat, Newfoundland",
  "kind": "cabin",
- "derivedFromRigSha256": "f1e804ab911ff4bb334b3315a23b4e2f5a87febbf0b3f2524a0ac605b6ef4a5a",
+ "derivedFromRigSha256": "1586d7f35d7a3880b21d49a8cf87a7c16965c55747b9e91554bbf44c159eb941",
  "authoring": "Written by the rig: LobsterBoatVariantsIso.byId('lobster_inshore_open_newfoundland').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -930,20 +930,36 @@
     "door": "wheelhouse_door",
     "poly": [
      [
-      -0.124,
+      -0.246,
+      0.329
+     ],
+     [
+      0.198,
       0.329
      ],
      [
       0.076,
-      0.329
+      0.451
      ],
      [
       0.076,
+      0.779
+     ],
+     [
+      0.136,
+      0.839
+     ],
+     [
+      -0.184,
       0.839
      ],
      [
       -0.124,
-      0.839
+      0.779
+     ],
+     [
+      -0.124,
+      0.451
      ]
     ],
     "holes": [],
@@ -961,67 +977,67 @@
      ],
      [
       0.933,
-      1.063
+      1.055
      ],
      [
       0.933,
-      1.288
+      1.272
      ],
      [
       0.933,
-      1.512
+      1.488
      ],
      [
       0.933,
-      1.736
+      1.705
      ],
      [
       0.933,
-      1.96
+      1.921
      ],
      [
-      0.855,
-      2.185
+      0.875,
+      2.137
      ],
      [
-      0.758,
-      2.409
+      0.783,
+      2.354
      ],
      [
-      0.655,
-      2.633
+      0.685,
+      2.57
      ],
      [
-      -0.655,
-      2.633
+      -0.685,
+      2.57
      ],
      [
-      -0.758,
-      2.409
+      -0.783,
+      2.354
      ],
      [
-      -0.855,
-      2.185
-     ],
-     [
-      -0.933,
-      1.96
+      -0.875,
+      2.137
      ],
      [
       -0.933,
-      1.736
+      1.921
      ],
      [
       -0.933,
-      1.512
+      1.705
      ],
      [
       -0.933,
-      1.288
+      1.488
      ],
      [
       -0.933,
-      1.063
+      1.272
+     ],
+     [
+      -0.933,
+      1.055
      ],
      [
       -0.933,
@@ -1058,11 +1074,11 @@
       ],
       [
        0.28,
-       1.65
+       1.69
       ],
       [
        -0.28,
-       1.65
+       1.69
       ]
      ],
      [
@@ -1383,7 +1399,19 @@
     "x": 0,
     "y": 1.7415,
     "z": 2.4794
-   }
+   },
+   "searchlight": {
+    "x": 0,
+    "y": 2.784,
+    "z": 2.9924
+   },
+   "deckFloods": [
+    {
+     "x": 0,
+     "y": 0.409,
+     "z": 2.7204
+    }
+   ]
   },
   "cabinGlow": {
    "x": 0,
@@ -1406,7 +1434,8 @@
     "y": -4.0993,
     "z": 1.174
    }
-  ]
+  ],
+  "berths": []
  },
  "interact": [
   {
@@ -1532,7 +1561,7 @@
    },
    "reach": {
     "x": -0.44,
-    "y": 1.18,
+    "y": 1.26,
     "z": 0.44
    },
    "area": "house"
@@ -1557,6 +1586,7 @@
   {
    "id": "pantry_locker",
    "action": "food_storage",
+   "kitchen_storage": "kitchen_storage.pantry_locker",
    "label": "Cupboard",
    "prompt": "Open",
    "at": {
@@ -1591,6 +1621,7 @@
   {
    "id": "cooler",
    "action": "food_storage",
+   "kitchen_storage": "kitchen_storage.cooler",
    "label": "Cooler",
    "prompt": "Open",
    "at": {
@@ -1599,15 +1630,33 @@
     "z": 0.87
    },
    "reach": {
-    "x": 0.16,
-    "y": 1.66,
+    "x": 0.28,
+    "y": 1.36,
     "z": 0.44
    },
    "area": "house"
   },
   {
-   "id": "chair",
+   "id": "seat",
    "action": "sit",
+   "furniture": [
+    [
+     -0.17,
+     1.2
+    ],
+    [
+     0.17,
+     1.2
+    ],
+    [
+     0.17,
+     1.54
+    ],
+    [
+     -0.17,
+     1.54
+    ]
+   ],
    "label": "Chair",
    "prompt": "Sit",
    "at": {
@@ -1617,7 +1666,7 @@
    },
    "reach": {
     "x": -0.44,
-    "y": 1.36,
+    "y": 1.66,
     "z": 0.44
    },
    "area": "house",
@@ -1653,12 +1702,13 @@
     "z": 0.9
    },
    "reach": {
-    "x": 0.16,
-    "y": 1.66,
+    "x": 0.28,
+    "y": 1.36,
     "z": 0.44
    },
    "area": "house",
-   "length_m": 0.82
+   "length_m": 0.82,
+   "reach_m": 0.3
   }
  ],
  "cleats": [

@@ -142,7 +142,7 @@ namespace HiddenHarbours.UI
 
         /// <summary>The most pieces a band may have, wheel and caps included (the buffers the band's
         /// painter and host size once). A layout with more is refused (<see cref="Build"/>).</summary>
-        public const int MaxPieces = 11;
+        public const int MaxPieces = 12;
 
         /// <summary>The smallest hit a band control is given, each side (the brief's 24×24 floor).</summary>
         public const int HitFloorPx = 24;

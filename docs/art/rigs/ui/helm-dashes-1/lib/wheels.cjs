@@ -18,6 +18,11 @@ const WHEELS = {
   ring6: { what: 'thin sailing ring, six thin spokes, leather cover', n: 6, R: 118, t: 4, rim: M.LEATH, spoke: P.CHR, sp: [3, 2], hub: 16, hubRamp: P.CHR, cap: P.CHR, king: 'cord' },
   schooner8: { what: "the schooner's: oak felloes, eight turned spokes and handles, brass hub", n: 8, R: 88, t: 11, rim: M.OAK, spoke: M.OAK, sp: [6, 5], hub: 25, hubRamp: P.BRASS, cap: P.BRASS, king: 'turk', knobs: 24, turned: 1 },
   ship3: { what: "the ships': a dark rim on three broad flat spokes, a brass band", n: 3, R: 86, t: 10, rim: M.BLACKG, spoke: M.ALLOY, sp: [12, 8], hub: 26, hubRamp: M.ALLOY, cap: M.BLACKG, king: 'band' },
+  wood4: { what: 'a wooden rim on four brass spokes', n: 4, R: 92, t: 9, rim: M.VARN, spoke: P.BRASS, sp: [6, 5], hub: 22, hubRamp: P.BRASS, cap: M.VARN, king: 'cord' },
+  cord3: { what: 'a steel wheel served all round in white line', n: 3, R: 97, t: 10, rim: M.ROPE, spoke: P.STEEL, sp: [7, 6], hub: 24, hubRamp: P.STEEL, cap: P.CHR, king: 'band' },
+  iron4: { what: 'an old galvanised wheel, four flat spokes', n: 4, R: 90, t: 7, rim: M.STEELG, spoke: M.STEELG, sp: [9, 7], hub: 24, hubRamp: M.STEELG, cap: M.RUSTP, king: 'cord' },
+  wood6: { what: 'a small oiled wheel with six spokes and handles', n: 6, R: 78, t: 9, rim: M.OILED, spoke: M.OILED, sp: [6, 5], hub: 21, hubRamp: P.BRASS, cap: M.OILED, king: 'turk', knobs: 20, turned: 1 },
+  white3: { what: 'a white-dipped rim on three alloy spokes', n: 3, R: 90, t: 8, rim: P.WHT, spoke: M.ALLOY, sp: [11, 7], hub: 23, hubRamp: M.ALLOY, cap: P.WHT, king: 'cord' },
 };
 const split = (w) => !w.knobs;      // a plain rim looks the same at every angle: it stands in the body, only the spokes turn
 function reach(w) { return w.R + w.t + (w.knobs || 0) + 2; }

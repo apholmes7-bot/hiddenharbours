@@ -78,19 +78,60 @@ namespace HiddenHarbours.UI
             return new Rect(PieceX(band, index, screenW, k), 0f, p.W * k, HelmBandGeometry.H * k);
         }
 
-        /// <summary>
-        /// How far, px, a strip moves sideways so that a screen too narrow for it still shows the lever: as far
-        /// as the lever is over the edge, and never so far that the wheel leaves on the other side.
-        /// </summary>
-        public static int SlideX(HelmBand band, int screenW, int screenH)
+        // What a screen too narrow for the whole strip keeps, first kept first: what she is steered by, then the
+        // anchor switch, then the rest.
+        private static readonly HelmBandPieceKind[] KeptFirst =
         {
-            int drive = band.IndexOf(HelmBandPieceKind.Drive);
-            if (drive < 0 || band.WheelIndex < 0) return 0;
-            Rect lever = PieceRect(band, drive, screenW, screenH), wheel = PieceRect(band, band.WheelIndex, screenW, screenH);
-            if (lever.xMax > screenW) return -(int)Mathf.Min(lever.xMax - screenW, Mathf.Max(0f, wheel.xMin));
-            if (lever.xMin < 0f) return (int)Mathf.Min(-lever.xMin, Mathf.Max(0f, screenW - wheel.xMax));
-            return 0;
+            HelmBandPieceKind.Wheel, HelmBandPieceKind.Drive, HelmBandPieceKind.Compass, HelmBandPieceKind.SounderPlate,
+            HelmBandPieceKind.Switches, HelmBandPieceKind.Fuel, HelmBandPieceKind.RadarPlate, HelmBandPieceKind.GpsPlate,
+            HelmBandPieceKind.Tach, HelmBandPieceKind.SpeedLog, HelmBandPieceKind.WindDial, HelmBandPieceKind.WindSpeed,
+        };
+
+        /// <summary>
+        /// Every piece's place on screen, into <paramref name="rects"/>, for a hull's own strip. Where the screen
+        /// holds the whole strip these are <see cref="PieceRect(HelmBand,int,int,int)"/>. Where it does not, the
+        /// pieces that matter most and fit between the end caps close up round the wheel in their own order, and
+        /// the others get no place at all (a zero rect: not drawn, not pressed).
+        /// </summary>
+        public static void Pack(HelmBand band, int screenW, int screenH, Rect[] rects)
+        {
+            int k = K(screenH), n = band.Count, caps = 0;
+            bool whole = true;
+            for (int i = 0; i < n; i++)
+            {
+                rects[i] = PieceRect(band, i, screenW, screenH);
+                if (band[i].Kind == HelmBandPieceKind.Cap) caps += band[i].W * k;
+                else if (rects[i].xMin < 0f || rects[i].xMax > screenW) whole = false;
+            }
+            if (whole || band.WheelIndex < 0) return;
+
+            int kept = 0, used = caps;
+            foreach (HelmBandPieceKind kind in KeptFirst)
+            {
+                int i = band.IndexOf(kind);
+                if (i < 0 || used + band[i].W * k > screenW) continue;
+                kept |= 1 << i;
+                used += band[i].W * k;
+            }
+            int x = (screenW - used + caps) / 2;
+            for (int i = 0; i < n; i++)
+            {
+                if (band[i].Kind == HelmBandPieceKind.Cap) continue;
+                bool on = (kept & (1 << i)) != 0;
+                rects[i] = on ? new Rect(x, 0f, band[i].W * k, HelmBandGeometry.H * k) : Rect.zero;
+                if (on) x += band[i].W * k;
+            }
         }
+
+        /// <summary>The small button of an instrument that got no place of its own (<see cref="Pack"/>), band px.</summary>
+        public const int CardButtonW = 28, CardButtonH = 28;
+        private const int CardButtonGap = 2;
+
+        /// <summary>Where such a button stands: in a lower corner of the wheel's place, where her rim leaves the
+        /// panel free. To port the radar's, to starboard the plotter's.</summary>
+        public static Rect CardButtonRect(Rect wheel, int k, bool starboard)
+            => new Rect(starboard ? wheel.xMax - (CardButtonW + CardButtonGap) * k : wheel.xMin + CardButtonGap * k,
+                        wheel.yMin + CardButtonGap * k, CardButtonW * k, CardButtonH * k);
 
         /// <summary>A screen point in a piece's own px (origin top-left, y down, unscaled). The point
         /// is mapped whether or not it lies inside, so a drag that leaves the piece still tracks;

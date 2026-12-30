@@ -71,8 +71,18 @@ namespace HiddenHarbours.Boats
         [Tooltip("The deck areas (DeckArea.Id, Kind Deck) that take stacks. Her foredeck and house floor do not.")]
         public string[] AreaIds = { "cockpit" };
 
+        [Tooltip("The inside of her bulwarks, hull-local metres, for a deck whose area is only where a person's " +
+                 "middle may go: stacks are packed to this line instead of to that area's outline and holes. " +
+                 "Empty: the deck area's own.")]
+        public Vector2[] SoleOutlineMeters = Array.Empty<Vector2>();
+
         [Tooltip("The patches of those areas kept clear.")]
         public PotStowageReserve[] Reserves = Array.Empty<PotStowageReserve>();
+
+        [Tooltip("The casings of her deck (BoatDeckDef.Casings ids) whose lid takes stacks, as high as the deck stacks beside " +
+                 "them. Every casing is kept clear on the deck by itself. A lid stack is loaded last and taken first: an " +
+                 "engine's lid must be free wherever the engine is ever opened.")]
+        public string[] LidCasingIds = Array.Empty<string>();
 
         [Tooltip("Where she hauls and sets, hull-local metres: stacks nearest it are set first, so a deck is " +
                  "loaded from the far end and emptied from the near one.")]

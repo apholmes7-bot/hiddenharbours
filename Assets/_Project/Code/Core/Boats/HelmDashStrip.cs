@@ -40,6 +40,15 @@ namespace HiddenHarbours.Core
         public int SeatX;
     }
 
+    /// <summary>The things on a ledge, and whose they are.</summary>
+    [Serializable]
+    public struct HelmDashLedge
+    {
+        [Tooltip("The owner whose things these are (owner.snake_case); empty = the plain ones, for everybody else.")]
+        public string OwnerId;
+        public HelmDashPicture Things;
+    }
+
     /// <summary>
     /// One version of a hull's own strip: her panel, what stands on it, and which of the dash's hulls it is
     /// for. Sister hulls share a dash and differ here (a longer shell, another window post, one scope fewer).
@@ -59,11 +68,34 @@ namespace HiddenHarbours.Core
         [Tooltip("Her trim, in her paint, over the panel.")]
         public HelmDashPicture Trim;
 
+        [Tooltip("A thin line in her hull's own colour, drawn in greys and multiplied by the hull's paint as she wears it " +
+                 "now (empty = none). It is left out where nobody can say what she is painted.")]
+        public HelmDashPicture HullLine;
+
+        [Tooltip("Which of the hull's paint ramps the line takes, by its place in her own table.")]
+        [Min(0)] public int HullLineRamp;
+
+        [Tooltip("What stands on the ledge: the plain one, and an owner's own things on that owner's boat alone.")]
+        public HelmDashLedge[] Ledges = Array.Empty<HelmDashLedge>();
+
         [Tooltip("The places left of the wheel, left to right: her end cap first.")]
         public HelmDashSlot[] LeftOfWheel = Array.Empty<HelmDashSlot>();
 
         [Tooltip("The places right of the wheel, left to right: her end cap last.")]
         public HelmDashSlot[] RightOfWheel = Array.Empty<HelmDashSlot>();
+
+        /// <summary>What stands on the ledge of <paramref name="ownerId"/>'s boat: his own things, else the plain
+        /// ones (which are also the player's).</summary>
+        public HelmDashPicture LedgeFor(string ownerId)
+        {
+            HelmDashPicture plain = default;
+            for (int i = 0; Ledges != null && i < Ledges.Length; i++)
+            {
+                if (string.IsNullOrEmpty(Ledges[i].OwnerId)) plain = Ledges[i].Things;
+                else if (string.Equals(Ledges[i].OwnerId, ownerId, StringComparison.Ordinal)) return Ledges[i].Things;
+            }
+            return plain;
+        }
 
         internal bool Names(string hullId)
         {

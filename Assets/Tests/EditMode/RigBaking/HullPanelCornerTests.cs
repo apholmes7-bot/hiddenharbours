@@ -39,13 +39,10 @@ namespace HiddenHarbours.Tests.RigBaking
         /// land together with this file; take her entry out when she has.</summary>
         static readonly Dictionary<string, (int Count, string Why)> Known = new(StringComparer.Ordinal)
         {
-            { "CapeIslanderIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterInshoreHardtopFundyIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterInshoreHardtopNewfoundlandIsoHullMesh", (1, WheelhouseFloor) },
-            { "LobsterInshoreHardtopNorthumberlandIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterInshoreOpenFundyIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterInshoreOpenNewfoundlandIsoHullMesh", (1, WheelhouseFloor) },
-            { "LobsterInshoreOpenNorthumberlandIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterStandardHardtopNewfoundlandIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterStandardOpenNewfoundlandIsoHullMesh", (1, WheelhouseFloor) },
             { "LobsterStandardHardtopFundyIsoHullMesh", (2, BothFloors) },

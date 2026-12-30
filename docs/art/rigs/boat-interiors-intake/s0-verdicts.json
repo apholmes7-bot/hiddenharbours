@@ -27,22 +27,6 @@
   },
   "hulls": [
     {
-      "hull_stem": "capeIslanderIsoRig",
-      "verdict": "CLEAN",
-      "axis_a_interior_pin": "PASS (renderer 34bb7813, verified; hull pin re-stamped to the third sha)",
-      "axis_b_hull_baseline": "PASS (the merged rig IS main's rig; every measured input byte-identical to both parents)",
-      "baseline_source": "_supersedes (verified real)",
-      "baseline_lf_sha256": "47714ce015891dbe38b4bc536412ff42339f5f0b849bce4f1259db174529382c",
-      "main_lf_sha256": "60d127c3e77817ea5961419440d5c3ea6d563014c2aabdb621b33376cdb0873f",
-      "drift": "none - the fork is CLOSED. The third sha is main's rig and the kit's, byte for byte.",
-      "evidence": "VERIFIED by diff, both directions. Main's capeIslanderIsoRig.js (92c3061b, 33162 B) publishes NO loft, NO HOUSE, NO halfAtZ, NO sheerZ (grep count 0 for each) and carries #247's washboard clamp plus #508's OKLCH paint (9 refs). The kit's (a3be1d61, 28482 B) publishes all four (3/6/2/2 refs), carries the real aft DOOR, and has NO paint (0 refs) and NO #247 clamp. Every input the room is measured from is identical across both: L=12.8, TH=0.05, DECK=0.72, NSEG=24, ROOFZ=3.02, SOLE_U=0.74, HX=1.32, HY0=0.5, HY1=2.9, HZ1=2.98, FYb=2.54, FYt=3.10 (same values; the kit hoists FYb/FYt to module scope so HOUSE can read them), and station(), skin(), dfrac(), dw() verbatim. HOUSE is built only from those; halfAtZ/sheerZ only from station() and L. WB is absent from the published loft. So the rooms are SOUND -- the refusal is not about the measurement, it is that neither rig file can be adopted whole.",
-      "upstream_ask": "A RIG MERGE, not a re-measure: main as base, the aft DOOR and the published loft re-applied, producing a THIRD sha that must land in docs/art/rigs/capeIslanderIsoRig.js -- not only in the kit. RULED 2026-08-19: approved, as a SEPARATE PR after this intake lands, against the five-point acceptance bar in docs/art/rigs/boat-interiors-intake/README.md (its point 3 was amended and the amendment RULED 2026-08-19: byte-identity outside the aft doorway box across shipped poses, plus full byte-identity on the bow-on facings N/NE/NW). That PR must also re-stamp her deck sidecar and re-import her deck asset in the same commit, or DeckSidecarImportParityTests reds and she loses her measured deck. Until it lands she stays refused and hull-rigs/capeIslanderIsoRig.js carries a do-not-adopt flag.",
-      "_superseded_verdict": "STALE-FATAL (2026-08-19, corrected the same day -- see _corrections)",
-      "_do_not_adopt_discharged": "Was: docs/art/rigs/boat-interiors-kit/hull-rigs/capeIslanderIsoRig.js. Lifted by the rig merge -- that file and docs/art/rigs/capeIslanderIsoRig.js are now the same bytes (60d127c3), so there is no longer a wrong one to adopt.",
-      "_open_owner_item": "Her RESTING LOOK. Not a regression, a look. It cannot be settled by choosing a doorOpen: at 0 the leaf covers the opening (she rests closed, unlike today); at 1 the opening is clear as today but the leaf parks visible at x +0.40..+1.26, and the jambs/header/sill/track/rail are drawn at every doorOpen. The aft face changes either way -- the owner is choosing how.",
-      "_reexport_note": "Unchanged by the re-export — her bundled rig is byte-identical to drop 1, so the fork stands and so does FORKED-RIG."
-    },
-    {
       "hull_stem": "lobsterBoatIsoRig",
       "verdict": "CLEAN",
       "axis_a_interior_pin": "PASS (renderer 34bb7813, verified 27/27)",
@@ -65,7 +49,7 @@
       "main_lf_sha256": "ff8414f844f19d3a1ae0cceb30dadb98ea98e06109393eb6419aa1b22048c8a0",
       "drift": "none possible - one version across the entire history",
       "evidence": "Hashing every blob of this rig across all 588 commits and every ref yields exactly ONE distinct version, which is main's current. Main cannot have drifted out from under the measurement. The bundled revision keeps the paint kit intact and adds doorFaces(V,t) - purely additive. AXIS A NOW PASSES: the re-export re-stamped every sidecar to the renderer that shipped (34bb7813), verified computationally. The bundled hull rig is byte-identical to drop 1, so the Axis B finding above is unchanged.",
-      "inherits_to": "all 18 lobsterBoatVariants sidecars",
+      "inherits_to": "the 16 lobsterBoatVariants sidecars still on this rig",
       "upstream_ask": "Nothing. Axis A and Axis B both pass against the re-export.",
       "_superseded_verdict": "REFUSED-PIN in drop 1 — cleared by the re-export.",
       "_batch2_note": "2026-08-27, CUTAWAY BATCH 2: this hull's exterior rig MOVED, and the fields above are the drop-1 adjudication, kept as written. Read them as historical. Root canon went ff8414f8… -> ce7d45ff… (pass 5), and the kit copy the interior sidecars actually pinned went f5fa0429… -> the SAME ce7d45ff…, so docs/art/rigs/ and boat-interiors-kit/hull-rigs/ hold identical bytes for this hull for the first time. 'drift: none possible - one version across the entire history' was true when written and is now false; there are two. The verdict is unchanged and was not re-earned - see _corrections, 2026-08-27."
@@ -233,6 +217,16 @@
     "  (sideDraggerIsoRig.interior.json and gameplay/sideDraggerIsoRig.gameplay.json) left the kit with her",
     "  @1 sidecar. Her CLEAN verdict was true of those files and is not withdrawn; there is simply nothing",
     "  left in the kit for it to clear. The kit's hull-rigs copy of her old rig is kept as the record.",
-    "  Five families remain (22 sidecars). This supersedes the count in the entry above."
+    "  Five families remain (22 sidecars). This supersedes the count in the entry above.",
+    "2026-12-24, capeIslanderIsoRig: ROW REMOVED, not re-adjudicated. The redrawn Cape boat (fleet-finish-1)",
+    "  is on the hull layout (hull-geometry@1 / hull-walk@1, ADR 0048): her rooms are read from",
+    "  docs/art/rigs/gameplay/capeIslanderIsoRig.cape_islander.walk.json, and her kit sidecars",
+    "  (capeIslanderIsoRig.interior.json and gameplay/capeIslanderIsoRig.gameplay.json) left the kit with her",
+    "  @1 sidecar. The kit's hull-rigs copy of her old rig is kept as the record.",
+    "2026-12-24, lobsterBoatVariantsIsoRig: the row stands for the seventeen boats still on that rig. The",
+    "  eighteenth, inshore_hardtop_northumberland, is redrawn (fleet-finish-1) and on the hull layout, so her",
+    "  two kit files left. Four families remain (20 sidecars). This supersedes the counts above.",
+    "2026-12-25, lobsterBoatVariantsIsoRig: inshore_open_northumberland followed her sister to the redrawn rig",
+    "  and the hull layout; her two kit files left. Four families remain (19 sidecars, sixteen of them these)."
   ]
 }

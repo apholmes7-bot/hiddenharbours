@@ -64,6 +64,7 @@ namespace HiddenHarbours.Core
 
         private object _pilotedHull;
         private object _playersBoat;
+        private object _boatAtHand;
         private IHelmControl _control;
         private IHelmInstruments _instruments;
 
@@ -109,19 +110,54 @@ namespace HiddenHarbours.Core
         public object PlayersBoat => _playersBoat;
 
         /// <summary>The hull under the player's feet, including deck walking; empty ashore or unknown.</summary>
-        public string PlayersBoatId
+        public string PlayersBoatId => HullIdOf(_playersBoat);
+
+        /// <summary>The hull whose helm should be made ready: the one under his feet, else his own boat while
+        /// he stands near her ashore (<see cref="SetBoatAtHand"/>); empty when he is by neither.</summary>
+        public string BoatToMakeReadyId
         {
             get
             {
-                if (!Alive(_playersBoat)) return "";
-                for (int i = 0; i < _registered.Count; i++)
-                {
-                    Entry entry = _registered[i];
-                    if (ReferenceEquals(entry.Hull, _playersBoat) && Alive(entry.Instruments))
-                        return entry.Instruments.HullId ?? "";
-                }
-                return "";
+                string aboard = HullIdOf(_playersBoat);
+                return aboard.Length > 0 ? aboard : HullIdOf(_boatAtHand);
             }
+        }
+
+        /// <summary>His own boat while he is ashore and near her, else null. Published by the Player lane.</summary>
+        public object BoatAtHand => _boatAtHand;
+
+        /// <summary>
+        /// The helm of the boat to make ready (<see cref="BoatToMakeReadyId"/>): she can be read, so that her
+        /// dash is drawn before he takes the wheel. Reading her is not holding her: the grant is
+        /// <see cref="Control"/> alone. False when no such boat has a whole relay.
+        /// </summary>
+        public bool TryHelmToMakeReady(out IHelmControl control, out IHelmInstruments instruments)
+        {
+            control = null;
+            instruments = null;
+            object boat = HullIdOf(_playersBoat).Length > 0 ? _playersBoat : _boatAtHand;
+            if (!Alive(boat)) return false;
+            for (int i = 0; i < _registered.Count; i++)
+            {
+                Entry entry = _registered[i];
+                if (!ReferenceEquals(entry.Hull, boat) || !Alive(entry.Control) || !Alive(entry.Instruments)) continue;
+                control = entry.Control;
+                instruments = entry.Instruments;
+                return true;
+            }
+            return false;
+        }
+
+        private string HullIdOf(object boat)
+        {
+            if (!Alive(boat)) return "";
+            for (int i = 0; i < _registered.Count; i++)
+            {
+                Entry entry = _registered[i];
+                if (ReferenceEquals(entry.Hull, boat) && Alive(entry.Instruments))
+                    return entry.Instruments.HullId ?? "";
+            }
+            return "";
         }
 
         /// <summary>How many hulls are registered right now — every live one, not just the granted
@@ -258,6 +294,11 @@ namespace HiddenHarbours.Core
         /// </summary>
         public void SetPlayersBoat(object boat) => _playersBoat = boat;
 
+        /// <summary>He is ashore, near this boat, and may board her. She is not his to work until he does: only
+        /// her helm is made ready (<see cref="BoatToMakeReadyId"/>). Null when he walks off, drives or is
+        /// aboard.</summary>
+        public void SetBoatAtHand(object boat) => _boatAtHand = boat;
+
         /// <summary>True when this relay is the granted one — the question "am I the player's helm?",
         /// asked by the relay itself (<c>IsPlayerHelm</c>) and by the dev instrument keys.</summary>
         public bool Holds(IHelmControl control)
@@ -273,6 +314,7 @@ namespace HiddenHarbours.Core
             _registered.Clear();
             _pilotedHull = null;
             _playersBoat = null;
+            _boatAtHand = null;
             _control = null;
             _instruments = null;
         }

@@ -44,11 +44,13 @@ Drawn back to front:
 2. **`sill`**, lobster boats and cargo ships only: 1280 x 8 over the panel's top rows, one for each house.
 3. **`trim`**, cropped, placed at its `at`. It wears the default paint. For another, swap the four colours of
    each row for hers from the table: `day`, `night`, and the near and far reach of the panel lamp.
-4. **`caps`**, 16 wide, at the screen's edges.
-5. In each place a **plate**: `seat_<w>` under an instrument whose place says `seat`, or `blank_<w>` where
+4. **`line`**, lobster boats: greys to multiply by the hull's own stripe colour (`ramp` = its place in the hull's paint table). Left out where the paint is not known.
+5. **`ledge`**, and **`owned`** in its place on that owner's boat: what stands on the ledge, lit in flat steps by night.
+6. **`caps`**, 16 wide, at the screen's edges.
+7. In each place a **plate**: `seat_<w>` under an instrument whose place says `seat`, or `blank_<w>` where
    nothing is fitted. Plates are 64, 88, 112 and 120 wide and sit centred in the place.
-6. The **instrument**, `_bare`: the shared piece without its plate, same cells, frames, parts and ids plus `_bare`.
-7. The **wheel**, 256 wide, always in the middle.
+8. The **instrument**, `_bare`: the shared piece without its plate, same cells, frames, parts and ids plus `_bare`.
+9. The **wheel**, 256 wide, always in the middle.
 
 Tiller boats have a `stern` instead, 384 x 96, behind the arm. Its record gives the 384 x 256 card it sits on
 and the pivot for the clamp. The water scooter and the small sloop are cards, both proposals.
@@ -81,7 +83,7 @@ A plain rim looks the same at every angle, so it stands in the body and only the
 | 1 | Outboard dory | bare weathered planks, a narrow tombstone transom, an oak cap worn pale; nothing else |
 | 2 | Punt | a wide square painted transom with its own motor board, square knees and a bench; the upgraded one varnished, with a chrome handle |
 | 2 b | Punt, upgraded | the same transom, varnished and trued, a chrome handle and a cleat pad |
-| 3 | Lobster boats | a moulded white console with the gauges sunk in dark squares, dark rockers, a stainless wheel, a plotter |
+| 3.01 to 3.19 | Lobster boats, a dash each | one table, `B` in `dashes/03-lobster.cjs`: panel stuff, wheel, lever and its side, gauge order, trim, ledge. Inshore fewer dials, offshore the fuller set. The base comes from the boat: the cabins' plywood, the house's off-white, wood or her trim; her strong colour is an accent |
 | 4 | Cape boat | a cork board in a dark wood frame, red breakers, a worn steel wheel with a wooden knob, the lever hard by it, a patch where something was taken out |
 | 5 | Console skiff | a plain white box standing on bare boards in the open, a stripe across it, a low screen, one lever on its side |
 | 6 | Sport skiff | one smooth grey face, leaning in at the shoulders, chrome legs at each side, a drilled chrome wheel; two levers on the twin |

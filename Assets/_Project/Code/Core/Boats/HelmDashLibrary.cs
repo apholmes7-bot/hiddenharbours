@@ -108,6 +108,8 @@ namespace HiddenHarbours.Core
                 Add(into, strip.Panel.Sheet);
                 Add(into, strip.Sill.Sheet);
                 Add(into, strip.Trim.Sheet);
+                Add(into, strip.HullLine.Sheet);
+                for (int j = 0; strip.Ledges != null && j < strip.Ledges.Length; j++) Add(into, strip.Ledges[j].Things.Sheet);
                 AddSlots(into, strip.LeftOfWheel);
                 AddSlots(into, strip.RightOfWheel);
             }

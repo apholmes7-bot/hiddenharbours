@@ -193,10 +193,19 @@ namespace HiddenHarbours.Core
 
         private void OnEnable()
         {
-            if (!s_loaded.Contains(this)) s_loaded.Add(this);
+            Delist(this);
+            s_loaded.Add(this);
         }
 
-        private void OnDisable() => s_loaded.Remove(this);
+        private void OnDisable() => Delist(this);
+
+        // Told apart by reference, never by Contains or Remove. The engine can drop a layout without a word
+        // to it, and its dead entry then equals the same asset loaded again and would keep that one out.
+        private static void Delist(HelmBandLayoutDef layout)
+        {
+            for (int i = s_loaded.Count - 1; i >= 0; i--)
+                if (ReferenceEquals(s_loaded[i], layout) || s_loaded[i] == null) s_loaded.RemoveAt(i);
+        }
 
         // ---- the shipped layouts ---------------------------------------------------------------------
 

@@ -33,6 +33,9 @@ namespace HiddenHarbours.World
 
         /// <summary>The drawn how-tos, with the written lessons behind them.</summary>
         HowTo,
+
+        /// <summary>The paper map of the region she is in (<see cref="LocalMapPages"/>).</summary>
+        Map,
     }
 
     /// <summary>How the album draws its little Polaroids, all from the camera's def, kit pixels: the card's
@@ -280,14 +283,20 @@ namespace HiddenHarbours.World
         private readonly System.Func<IReadOnlyList<NotebookPageDrawing>> _drawn;
 
         public NotebookTab(string key, string label, NotebookPageKind kind, IReadOnlyList<NotebookBlock> blocks,
-                           System.Func<IReadOnlyList<NotebookPageDrawing>> drawn = null)
+                           System.Func<IReadOnlyList<NotebookPageDrawing>> drawn = null, System.Func<int> opensAt = null)
         {
             Key = key ?? "";
             Label = label ?? "";
             Kind = kind;
             Blocks = blocks ?? new List<NotebookBlock>();
             _drawn = drawn;
+            _opensAt = opensAt;
         }
+
+        private readonly System.Func<int> _opensAt;
+
+        /// <summary>The spread this tab opens at, the first unless it says otherwise.</summary>
+        public int OpensAt() => _opensAt?.Invoke() ?? 0;
 
         /// <summary>The drawn spreads of this tab at this moment; empty for a tab that is only written.</summary>
         public IReadOnlyList<NotebookPageDrawing> Draw() =>
@@ -334,6 +343,7 @@ namespace HiddenHarbours.World
 
         /// <summary>The album's stub (save v28). Lettered within the chip's five.</summary>
         public const string TabPhotos = "tab.photos";
+        public const string TabMap = "tab.map";
         public const string LabelPhotos = "PHOTO";
 
         /// <summary>The tide's tab: the key the shipped lesson on reading the tide already stands under, so the

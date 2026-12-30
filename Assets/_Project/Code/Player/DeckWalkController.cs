@@ -269,21 +269,25 @@ namespace HiddenHarbours.Player
         public static Vector2 StepOnInteriorLevel(Vector2 local, Vector2 moveInput, float speed, float dt,
                                                   float drawnHeadingDeg, float bakeElevationDegrees,
                                                   BoatInteriorLevel level)
-            => BoatCabinWalkMath.ClampToSole(level,
-                   StepInHullFrame(local, moveInput, speed, dt, drawnHeadingDeg, bakeElevationDegrees), local);
+        {
+            // A long frame in short pieces, or it carries her through the furniture (LongestStrideMetres).
+            int strides = BoatCabinWalkMath.StridesIn(Mathf.Min(1f, moveInput.magnitude) * speed * dt);
+            for (int i = 0; i < strides; i++)
+                local = BoatCabinWalkMath.ClampToSole(level,
+                    StepInHullFrame(local, moveInput, speed, dt / strides, drawnHeadingDeg, bakeElevationDegrees), local);
+            return local;
+        }
 
         /// <summary>
         /// Put her on <paramref name="level"/> as near <paramref name="wanted"/> as the room allows — the
-        /// seat for a walker arriving on a level (through her door, off a stair, out of a helm). Falls back
-        /// to the level's centroid when that is standable, the same rule as the arrival's own start point,
+        /// seat for a walker arriving on a level (through her door, off a stair, out of a helm). Beside
+        /// the furniture where that holds the place, else in the middle of the floor (<see cref="BoatCabinWalkMath.ClampToSole"/>),
         /// so a seat can never leave her wedged in a locker.
         /// </summary>
         public static Vector2 SeatOnLevel(BoatInteriorLevel level, Vector2 wanted)
         {
             if (level == null || !level.IsUsable()) return wanted;
-            Vector2 centre = BoatCabinWalkMath.CentroidOf(level.Outline);
-            return BoatCabinWalkMath.ClampToSole(level, wanted,
-                                                 BoatCabinWalkMath.IsStandable(level, centre) ? centre : wanted);
+            return BoatCabinWalkMath.ClampToSole(level, wanted, wanted);
         }
 
         /// <summary>
@@ -365,6 +369,8 @@ namespace HiddenHarbours.Player
             return -1;
         }
 
+        private static readonly System.Predicate<BoatInteriorRoute> IsOutdoors = r => r == null || r.Exterior;
+
         /// <summary>
         /// A placed route with two usable ends, or a single wheelhouse with its own door directly
         /// onto the deck. Older cabins with unplaced stairs still walk on their deck polygons.
@@ -375,7 +381,8 @@ namespace HiddenHarbours.Player
             if (def == null || def.Routes == null || string.IsNullOrEmpty(levelId)) return false;
             // A rig can supply the wheelhouse sole separately from the outdoor deck without any
             // stairs. Only stand her there if the helm is inside and the door gives a way out.
-            if (def.Routes.Length == 0 && def.Levels != null && def.Levels.Length == 1 &&
+            // A stair on the deck outside (washboard steps) is no way into or out of the room either.
+            if (System.Array.TrueForAll(def.Routes, IsOutdoors) && def.Levels != null && def.Levels.Length == 1 &&
                 deck != null && deck.HasHelmStation && def.Door != null && def.Door.ClearWidthMeters > 0f)
             {
                 var room = def.Levels[0];
