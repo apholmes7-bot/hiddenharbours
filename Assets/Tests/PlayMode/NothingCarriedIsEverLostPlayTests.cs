@@ -369,7 +369,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 case 5: StandAt(RackAt); Press("the rack"); break;
                 case 6: StandAt(LockerAt); Press("the locker"); break;
                 case 7: StandAt(CamperAt); Press("the camper freezer"); break;
-                case 8: StandAt(GinnyAt); if (_hereRoot.activeSelf) _ginny.Exchange(); _story.Add("Ginny's freezer"); break;
+                case 8: StandAt(GinnyAt); Press("Ginny's freezer"); break;
                 case 9:
                 {
                     ICarriable held = dice.Next(2) == 0 ? _hands.Slots.Right : _hands.Slots.Left;
