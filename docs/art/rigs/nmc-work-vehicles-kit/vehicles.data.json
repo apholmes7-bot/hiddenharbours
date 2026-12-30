@@ -1,0 +1,416 @@
+{
+ "schema": "hidden-harbours/nmc-work-vehicles@1/vehicles",
+ "kit": "docs/art/rigs/nmc-work-vehicles-kit",
+ "joinsWith": "docs/art/rigs/nmc-street-and-shore-pieces-kit/vehicles.data.json: the same layout and field names; the two vehicle lists join into one",
+ "status": "reference only: these bodies and the pallet are not game sprites (no sprite, SetPieceDef row or identity under Assets/); the pictures and these numbers are for whoever builds them in the game",
+ "units": "metres; colours sRGB hex",
+ "frame": "lengthM nose to tail (the tractor and forklift: fork tips to the rearmost part), widthM over the body (mirrors left out; the tractor over its rear fenders), heightM ground to the highest point, roofM ground to the roof (the tractor: its roll bar; the forklift: its overhead guard); axlesM from the pivot, + toward the tail (the pivot: the body’s middle on the ground for the cars, half way between the axles for the tractor and forklift); wheelDiameterM over the tyre, an object { front, rear } where the axles differ. The tractor and forklift add axles (forwardM from the pivot, + toward the forks), mast, forks and seatM, with points as { forwardM, rightM, upM } from the pivot (the ground centre half way between the axles)",
+ "period": "a mixed working-coast fleet, mostly 1980s to 2000s: era says what each drawing reads as",
+ "paints": "body, trim and glass: the fourth of each ramp’s six steps (dark to light), the colour the model is painted; rampHex gives all six. trim is the bumpers (the tractor and forklift: the chassis, guard, mast and fork frame); glass is null where there is none. The pictures carry the 14:00 light pass on top, so a sunlit roof reads about two steps lighter",
+ "pictures": "files in docs/art/rigs/nmc-work-vehicles-kit/reference/vehicles (the pallet: docs/art/rigs/nmc-work-vehicles-kit/reference/pallet), named <name>_<facing>.png: 32 px to the metre, 40 degree camera, 14:00; facing n e s w is the compass point the nose (the forks; the pallet: a 40 in end) points to; pivotPx is the ground centre",
+ "parked": "scene: the key scene id; row: its row id (null for a proposed spot); atM: ground metres, x east, y north; zM: metres above datum; dir: the kit’s, counterclockwise from N; proposed: false when the row is on main, true for a spot proposed here",
+ "vehicles": [
+  {
+   "kind": "wvMinivan",
+   "name": "minivan",
+   "label": "A 1990s family minivan, parked",
+   "style": "family minivan, three rows: two front doors, a sliding side door on the right, a rear liftgate",
+   "era": "1990s: a long raked windscreen running into a short sloped hood, one-box profile, grey bumpers",
+   "lengthM": 4.75,
+   "widthM": 1.92,
+   "heightM": 1.72,
+   "roofM": 1.72,
+   "wheelbaseM": 2.88,
+   "axlesM": { "front": -1.42, "rear": 1.46 },
+   "wheelDiameterM": 0.66,
+   "paints": [
+    {
+     "paint": "maroon",
+     "body": "#6b2734",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "wvMaroon", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#2e0f16", "#42161f", "#561e29", "#6b2734", "#80323f", "#953f4c"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_minivan_maroon_n.png", "w": 68, "h": 114, "pivotPx": [34, 71] },
+      { "facing": "e", "file": "nmc_parked_minivan_maroon_e.png", "w": 154, "h": 78, "pivotPx": [77, 59] },
+      { "facing": "s", "file": "nmc_parked_minivan_maroon_s.png", "w": 68, "h": 129, "pivotPx": [34, 86] },
+      { "facing": "w", "file": "nmc_parked_minivan_maroon_w.png", "w": 154, "h": 78, "pivotPx": [77, 59] }
+     ]
+    },
+    {
+     "paint": "teal",
+     "body": "#3b6f70",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssTeal", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#1d3c3e", "#264c4e", "#305d5f", "#3b6f70", "#488282", "#579595"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_minivan_teal_n.png", "w": 68, "h": 114, "pivotPx": [34, 71] },
+      { "facing": "e", "file": "nmc_parked_minivan_teal_e.png", "w": 154, "h": 78, "pivotPx": [77, 59] },
+      { "facing": "s", "file": "nmc_parked_minivan_teal_s.png", "w": 68, "h": 129, "pivotPx": [34, 86] },
+      { "facing": "w", "file": "nmc_parked_minivan_teal_w.png", "w": 154, "h": 78, "pivotPx": [77, 59] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_main_street",
+    "row": null,
+    "atM": { "x": -252.87, "y": 259.25 },
+    "zM": 6,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "proposed here",
+    "proposed": true,
+    "standsThere": "the empty stall between vehicle.nmc_lot_car_s4 and vehicle.nmc_lot_car_s6 in the lot’s south row (stall pitch 2.75 m), nose south like its neighbours"
+   }
+  },
+  {
+   "kind": "wvSportUte",
+   "name": "sport_utility",
+   "label": "A 1990s four door sport utility, parked",
+   "style": "mid-size four door sport utility, boxy, roof rails, an upright liftgate",
+   "era": "1990s: square body, upright glass, flat hood, high ground clearance, grey bumpers and roof rails",
+   "lengthM": 4.6,
+   "widthM": 1.78,
+   "heightM": 1.78,
+   "roofM": 1.72,
+   "wheelbaseM": 2.72,
+   "axlesM": { "front": -1.38, "rear": 1.34 },
+   "wheelDiameterM": 0.74,
+   "paints": [
+    {
+     "paint": "green",
+     "body": "#33573f",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssForest", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#16281e", "#1e3628", "#284633", "#33573f", "#40694c", "#4f7c5b"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_sport_utility_green_n.png", "w": 64, "h": 109, "pivotPx": [32, 71] },
+      { "facing": "e", "file": "nmc_parked_sport_utility_green_e.png", "w": 149, "h": 77, "pivotPx": [74, 59] },
+      { "facing": "s", "file": "nmc_parked_sport_utility_green_s.png", "w": 64, "h": 125, "pivotPx": [32, 87] },
+      { "facing": "w", "file": "nmc_parked_sport_utility_green_w.png", "w": 149, "h": 77, "pivotPx": [75, 59] }
+     ]
+    },
+    {
+     "paint": "white",
+     "body": "#c1c6c4",
+     "trim": "#43494e",
+     "glass": "#41535b",
+     "ramps": { "body": "ssWhite", "trim": "ssTrim", "glass": "ssGlass" },
+     "rampHex": {
+      "body": ["#757b7c", "#8f9596", "#a9afae", "#c1c6c4", "#d6dad7", "#e7eae6"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": ["#202c33", "#2a3840", "#35454d", "#41535b", "#4f626a", "#5f737a"]
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_sport_utility_white_n.png", "w": 64, "h": 109, "pivotPx": [32, 71] },
+      { "facing": "e", "file": "nmc_parked_sport_utility_white_e.png", "w": 149, "h": 77, "pivotPx": [74, 59] },
+      { "facing": "s", "file": "nmc_parked_sport_utility_white_s.png", "w": 64, "h": 125, "pivotPx": [32, 87] },
+      { "facing": "w", "file": "nmc_parked_sport_utility_white_w.png", "w": 149, "h": 77, "pivotPx": [75, 59] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_main_street",
+    "row": "vehicle.nmc_lot_car_s8",
+    "atM": { "x": -244.62, "y": 259.25 },
+    "zM": 6,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "the key scene row on main",
+    "proposed": false,
+    "standsThere": "NmcMainStreet msCar: a small SUV, parked in the lot"
+   }
+  },
+  {
+   "kind": "wvTractor",
+   "name": "tractor",
+   "label": "A compact utility tractor with a loader and pallet forks, parked",
+   "style": "compact utility tractor, about 35 hp, four-wheel drive, open operator station with a fold-up roll bar, front loader with a pallet fork frame",
+   "era": "1990s to 2000s: square hood with the grille and lamps in its nose, open station, loader on bolt-on side towers",
+   "lengthM": 4.42,
+   "widthM": 1.61,
+   "heightM": 2.35,
+   "roofM": 2.35,
+   "wheelbaseM": 1.8,
+   "axlesM": { "front": -0.9, "rear": 0.9 },
+   "wheelDiameterM": { "front": 0.66, "rear": 1.05 },
+   "axles": [
+    { "axle": "front", "forwardM": 0.9, "wheelRadiusM": 0.33, "tyreWidthM": 0.2, "trackM": 1.2, "steers": true, "drives": true },
+    { "axle": "rear", "forwardM": -0.9, "wheelRadiusM": 0.525, "tyreWidthM": 0.3, "trackM": 1.25, "steers": false, "drives": true }
+   ],
+   "mast": {
+    "kind": "front loader arms on side towers (the forks ride an arc about the tower pins)",
+    "forkLoweredM": 0.045,
+    "forkRaisedM": 2.4,
+    "travelM": 2.355
+   },
+   "forks": {
+    "heelM": { "forwardM": 1.8, "rightM": 0, "upM": 0.045 },
+    "bladeLengthM": 1.07,
+    "bladeWidthM": 0.1,
+    "bladeThicknessM": 0.045,
+    "shankHeightM": 0.62,
+    "centresM": 0.6,
+    "tipM": { "forwardM": 2.87, "rightM": 0, "upM": 0.045 },
+    "note": "heel: where the blade’s top meets the shank’s front face, on the centreline between the two forks, forks down"
+   },
+   "seatM": {
+    "forwardM": -0.88,
+    "rightM": 0,
+    "upM": 1.12,
+    "faces": "forward",
+    "note": "the seat reference point: where the cushion meets the backrest, on the centreline"
+   },
+   "capacityKg": 550,
+   "loadCentreM": 0.5,
+   "paints": [
+    {
+     "paint": "orange",
+     "body": "#b85d18",
+     "trim": "#43494e",
+     "glass": null,
+     "ramps": { "body": "wvOrange", "trim": "ssTrim", "glass": null },
+     "rampHex": {
+      "body": ["#5a2a0a", "#7a390d", "#9a4a12", "#b85d18", "#d07224", "#e08a38"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": null
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_tractor_orange_n.png", "w": 52, "h": 84, "pivotPx": [26, 60] },
+      { "facing": "e", "file": "nmc_parked_tractor_orange_e.png", "w": 142, "h": 87, "pivotPx": [50, 71] },
+      { "facing": "s", "file": "nmc_parked_tractor_orange_s.png", "w": 52, "h": 140, "pivotPx": [26, 81] },
+      { "facing": "w", "file": "nmc_parked_tractor_orange_w.png", "w": 142, "h": 87, "pivotPx": [92, 71] }
+     ]
+    },
+    {
+     "paint": "red",
+     "body": "#8b3230",
+     "trim": "#43494e",
+     "glass": null,
+     "ramps": { "body": "ssRed", "trim": "ssTrim", "glass": null },
+     "rampHex": {
+      "body": ["#3c1013", "#561a1c", "#702526", "#8b3230", "#a3413b", "#b9554a"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": null
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_tractor_red_n.png", "w": 52, "h": 84, "pivotPx": [26, 60] },
+      { "facing": "e", "file": "nmc_parked_tractor_red_e.png", "w": 142, "h": 87, "pivotPx": [50, 71] },
+      { "facing": "s", "file": "nmc_parked_tractor_red_s.png", "w": 52, "h": 140, "pivotPx": [26, 81] },
+      { "facing": "w", "file": "nmc_parked_tractor_red_w.png", "w": 142, "h": 87, "pivotPx": [92, 71] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_plaza",
+    "row": null,
+    "atM": { "x": -279.5, "y": 92 },
+    "zM": 6,
+    "dir": 2,
+    "compass": "W",
+    "facing": "w",
+    "source": "proposed here",
+    "proposed": true,
+    "standsThere": "the building supply yard, between the gatehouse and the lumber shed, nose west so its forks face the patio stones on pallets (prop.nmc_yard_pavers)"
+   }
+  },
+  {
+   "kind": "wvForklift",
+   "name": "forklift",
+   "label": "A counterbalance warehouse forklift, parked, forks down",
+   "style": "counterbalance forklift, 2,500 kg (5,000 lb) at 500 mm, cushion tyres, two-stage mast, overhead guard, LPG cylinder",
+   "era": "1990s to 2000s: square counterweight with the LPG cylinder across it, slatted overhead guard, open mast",
+   "lengthM": 3.4,
+   "widthM": 1.07,
+   "heightM": 2.1,
+   "roofM": 2.1,
+   "wheelbaseM": 1.37,
+   "axlesM": { "front": -0.685, "rear": 0.685 },
+   "wheelDiameterM": { "front": 0.534, "rear": 0.406 },
+   "axles": [
+    { "axle": "front", "forwardM": 0.685, "wheelRadiusM": 0.267, "tyreWidthM": 0.178, "trackM": 0.872, "steers": false, "drives": true },
+    { "axle": "rear", "forwardM": -0.685, "wheelRadiusM": 0.203, "tyreWidthM": 0.152, "trackM": 0.752, "steers": true, "drives": false }
+   ],
+   "mast": {
+    "kind": "two-stage mast (outer and inner uprights), carriage with a load backrest",
+    "forkLoweredM": 0.045,
+    "forkRaisedM": 3.3,
+    "travelM": 3.255,
+    "mastLoweredM": 2,
+    "mastExtendedM": 4.45
+   },
+   "forks": {
+    "heelM": { "forwardM": 1.21, "rightM": 0, "upM": 0.045 },
+    "bladeLengthM": 1.07,
+    "bladeWidthM": 0.1,
+    "bladeThicknessM": 0.045,
+    "shankHeightM": 0.52,
+    "centresM": 0.58,
+    "tipM": { "forwardM": 2.28, "rightM": 0, "upM": 0.045 },
+    "note": "heel: where the blade’s top meets the shank’s front face, on the centreline between the two forks, forks down"
+   },
+   "seatM": {
+    "forwardM": -0.34,
+    "rightM": 0,
+    "upM": 1.08,
+    "faces": "forward",
+    "note": "the seat reference point: where the cushion meets the backrest, on the centreline"
+   },
+   "capacityKg": 2500,
+   "loadCentreM": 0.5,
+   "paints": [
+    {
+     "paint": "yellow",
+     "body": "#c8921e",
+     "trim": "#43494e",
+     "glass": null,
+     "ramps": { "body": "wvYellow", "trim": "ssTrim", "glass": null },
+     "rampHex": {
+      "body": ["#6b400c", "#8c5a10", "#ab7616", "#c8921e", "#ddac2a", "#ecc33e"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": null
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_forklift_yellow_n.png", "w": 34, "h": 92, "pivotPx": [17, 71] },
+      { "facing": "e", "file": "nmc_parked_forklift_yellow_e.png", "w": 109, "h": 73, "pivotPx": [36, 62] },
+      { "facing": "s", "file": "nmc_parked_forklift_yellow_s.png", "w": 34, "h": 114, "pivotPx": [17, 67] },
+      { "facing": "w", "file": "nmc_parked_forklift_yellow_w.png", "w": 109, "h": 73, "pivotPx": [73, 62] }
+     ]
+    },
+    {
+     "paint": "red",
+     "body": "#8b3230",
+     "trim": "#43494e",
+     "glass": null,
+     "ramps": { "body": "ssRed", "trim": "ssTrim", "glass": null },
+     "rampHex": {
+      "body": ["#3c1013", "#561a1c", "#702526", "#8b3230", "#a3413b", "#b9554a"],
+      "trim": ["#25292c", "#2e3337", "#383e42", "#43494e", "#4f565b", "#5c6368"],
+      "glass": null
+     },
+     "pictures": [
+      { "facing": "n", "file": "nmc_parked_forklift_red_n.png", "w": 34, "h": 92, "pivotPx": [17, 71] },
+      { "facing": "e", "file": "nmc_parked_forklift_red_e.png", "w": 109, "h": 73, "pivotPx": [36, 62] },
+      { "facing": "s", "file": "nmc_parked_forklift_red_s.png", "w": 34, "h": 114, "pivotPx": [17, 67] },
+      { "facing": "w", "file": "nmc_parked_forklift_red_w.png", "w": 109, "h": 73, "pivotPx": [73, 62] }
+     ]
+    }
+   ],
+   "parked": {
+    "scene": "keyscene.nmc_plaza",
+    "row": "prop.nmc_yard_forklift",
+    "atM": { "x": -269.6, "y": 106.5 },
+    "zM": 6,
+    "dir": 4,
+    "compass": "S",
+    "facing": "s",
+    "source": "the key scene row on main",
+    "proposed": false,
+    "standsThere": "The yard forklift: its row names NmcStores’ forklift, a piece that kit does not draw"
+   }
+  }
+ ],
+ "pallet": {
+  "kind": "wvPallet",
+  "name": "pallet_48x40",
+  "label": "A standard 48 x 40 in stringer pallet",
+  "style": "standard 48 x 40 in (1219 x 1016 mm) stringer pallet, partial four-way entry",
+  "era": "any: the common North American grocery pallet",
+  "lengthM": 1.219,
+  "widthM": 1.016,
+  "heightM": 0.127,
+  "inches": { "length": 48, "width": 40, "height": 5 },
+  "weightKg": 20,
+  "ratedKg": 1000,
+  "carrier": "carrier.pallet_gma (Assets/_Project/Data/Resources/IslandSupply/Carriers/PalletGma.asset): the same 1219 x 1016 mm, about 20 kg",
+  "stringers": { "count": 3, "widthM": 0.038, "heightM": 0.089, "run": "along the 48 in length", "centresAcrossM": [-0.489, 0, 0.489] },
+  "deckBoards": {
+   "thicknessM": 0.019,
+   "run": "across the 40 in width, 1.016 m long",
+   "top": {
+    "count": 7,
+    "spansAlongM": [
+     [-0.61, -0.47],
+     [-0.387, -0.298],
+     [-0.216, -0.127],
+     [-0.045, 0.045],
+     [0.127, 0.216],
+     [0.298, 0.387],
+     [0.47, 0.61]
+    ]
+   },
+   "bottom": { "count": 5, "spansAlongM": [
+     [-0.61, -0.47], [-0.178, -0.089], [-0.045, 0.045], [0.089, 0.178], [0.47, 0.61]
+    ] }
+  },
+  "forkPockets": {
+   "entry": "partial four-way: full openings from the two 40 in ends; through notches from the two 48 in sides (forks only: a pallet jack’s wheels cannot pass the notches)",
+   "ends": {
+    "faces": "the two 40 in ends (facing n and s as drawn)",
+    "count": 2,
+    "widthM": 0.451,
+    "heightM": 0.089,
+    "bottomZM": 0.019,
+    "centresAcrossM": [-0.245, 0.245],
+    "centresApartM": 0.489
+   },
+   "sides": {
+    "faces": "the two 48 in sides (facing e and w as drawn)",
+    "count": 2,
+    "lengthM": 0.229,
+    "heightM": 0.038,
+    "bottomZM": 0.019,
+    "centresAlongM": [-0.292, 0.292],
+    "centresApartM": 0.584,
+    "note": "a notch 229 mm long and 38 mm deep cut up from the foot of all three stringers; at 32 px to the metre 38 mm is about one pixel, so the side pictures (facing e, w) show each notch as a dent one pixel high along the foot"
+   }
+  },
+  "paints": [
+   {
+    "paint": "pine",
+    "body": "#937d60",
+    "trim": null,
+    "glass": null,
+    "ramps": { "body": "ssPine", "trim": null, "glass": null },
+    "rampHex": { "body": ["#4f4130", "#665540", "#7d6950", "#937d60", "#a89172", "#b9a384"], "trim": null, "glass": null },
+    "pictures": [
+     { "facing": "n", "file": "nmc_pallet_48x40_pine_n.png", "w": 32, "h": 29, "pivotPx": [16, 16] },
+     { "facing": "e", "file": "nmc_pallet_48x40_pine_e.png", "w": 40, "h": 24, "pivotPx": [20, 14] },
+     { "facing": "s", "file": "nmc_pallet_48x40_pine_s.png", "w": 32, "h": 29, "pivotPx": [16, 16] },
+     { "facing": "w", "file": "nmc_pallet_48x40_pine_w.png", "w": 40, "h": 24, "pivotPx": [20, 14] }
+    ]
+   },
+   {
+    "paint": "weathered",
+    "body": "#837f76",
+    "trim": null,
+    "glass": null,
+    "ramps": { "body": "wvWeathered", "trim": null, "glass": null },
+    "rampHex": { "body": ["#4a4842", "#5d5a53", "#706c64", "#837f76", "#969188", "#a8a39a"], "trim": null, "glass": null },
+    "pictures": [
+     { "facing": "n", "file": "nmc_pallet_48x40_weathered_n.png", "w": 32, "h": 29, "pivotPx": [16, 16] },
+     { "facing": "e", "file": "nmc_pallet_48x40_weathered_e.png", "w": 40, "h": 24, "pivotPx": [20, 14] },
+     { "facing": "s", "file": "nmc_pallet_48x40_weathered_s.png", "w": 32, "h": 29, "pivotPx": [16, 16] },
+     { "facing": "w", "file": "nmc_pallet_48x40_weathered_w.png", "w": 40, "h": 24, "pivotPx": [20, 14] }
+    ]
+   }
+  ]
+ }
+}
