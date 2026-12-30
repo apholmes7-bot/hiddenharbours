@@ -31,6 +31,9 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>How much of a gale it is, 0 under a fresh breeze to 1 (<c>_WindWorld.z</c>, <see cref="GrassWindBridge"/>).</summary>
+        public static float Gale01 => Mathf.Clamp01(Shader.GetGlobalVector(IdWindWorld).z);
+
         /// <summary>
         /// The global day/night MULTIPLY tint published by <see cref="DayNightController"/> — READ ONLY. When
         /// the controller hasn't pushed it yet (EditMode / pre-boot) the global is unset; we treat an
@@ -48,6 +51,10 @@ namespace HiddenHarbours.Art
                 return c;
             }
         }
+
+        /// <summary>The game is paused in play: what the wind moves stands still with the sea. Behind the title's own
+        /// picture the clock is stopped too, and there it goes on.</summary>
+        public static bool GameHeld => GameServices.Clock != null && GameServices.Clock.IsPaused && !ShellFlow.AtTitle;
 
         /// <summary>The current day/night brightness 0..1 (luminance of the tint) — convenience.</summary>
         public static float Brightness => AmbientParticleMath.DayNightBrightness(DayNightTint);

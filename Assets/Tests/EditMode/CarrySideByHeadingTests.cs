@@ -21,7 +21,6 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public sealed class CarrySideByHeadingTests
     {
-        const string FisherSkinPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         const string Pail = "container.bucket";
 
         readonly List<Object> _made = new List<Object>();
@@ -170,8 +169,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         static CharacterSkinDef Fisher()
         {
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherSkinPath);
-            Assert.IsNotNull(skin, $"No fisher skin at {FisherSkinPath}.");
+            var skin = ShippedCharacterSkin.Fisher;
+            Assert.IsNotNull(skin, "No skin on the fisher visual.");
             return skin;
         }
 

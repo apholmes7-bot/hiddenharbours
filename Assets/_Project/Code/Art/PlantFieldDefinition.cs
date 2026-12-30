@@ -15,6 +15,9 @@ namespace HiddenHarbours.Art
         public int SubmergedOrder;
         public BiomeRecipeDef[] Recipes = Array.Empty<BiomeRecipeDef>();
         public PlantSpeciesDef[] Species = Array.Empty<PlantSpeciesDef>();
+        public PlantGroupDef[] Groups = Array.Empty<PlantGroupDef>();
+        public MeadowSettings Meadow;
+        public PlantClearance Clearance = new PlantClearance();
         public Material Material;
         public PlantFieldSite[] Authored = Array.Empty<PlantFieldSite>();
         // The clump law the recipe scatter grows under. None = the scatter as it shipped. Declared after
@@ -48,6 +51,23 @@ namespace HiddenHarbours.Art
         [Min(MinUnderWaterSwaySpan)] public float UnderWaterSwayPeriodS = DefaultUnderWaterSwayPeriodS;
         [Tooltip("Metres between weed rocking the same way, along the wind: the surge travels across the bed.")]
         [Min(MinUnderWaterSwaySpan)] public float UnderWaterSwayWavelengthM = DefaultUnderWaterSwayWavelengthM;
+    }
+
+    [Serializable]
+    public sealed class MeadowSettings
+    {
+        public BiomeRecipeDef Recipe;
+        public PlantMaterialRecipe Shade, Bank;
+        public string[] Zones = { "grass" };
+        public int Salt = 92;
+        public Vector2 Step = new Vector2(1.81f,.65f);
+        [Range(0,.4f)] public float Jitter = .15f;
+        [Min(1)] public float DrawWidth = 16;
+        [Range(0,.5f)] public float LowJitter = .42f, HeightVariation = .12f;
+        [Range(3,6)] public float HeightSpan = 5;
+        [Min(.1f)] public float FlowerSpan = 4, Rim = 1.2f;
+        [Range(0,1)] public float MiddleAbove = .38f, TallAbove = .7f, FlowersAbove = .72f;
+        [Range(0,1)] public float RimGaps = .25f, SingleFlowers = .15f;
     }
 
     [Serializable]

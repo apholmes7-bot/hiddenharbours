@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.compact_tractor_paint",
+ "dash": "vehicle_dash.compact_tractor",
+ "kind": "paint",
+ "size": [200, 136],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [200, 136],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.compact_tractor_red"
+     ],
+     "ramp": [
+      "#40100b",
+      "#601810",
+      "#842216",
+      "#a62d1b",
+      "#c43e25",
+      "#da5a39"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.compact_tractor_blue"
+     ],
+     "ramp": [
+      "#0d1a33",
+      "#142849",
+      "#1e3a63",
+      "#2a4f80",
+      "#3f689c",
+      "#5c86b5"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.compact_tractor_green"
+     ],
+     "ramp": [
+      "#14260f",
+      "#1c3615",
+      "#26491c",
+      "#325f24",
+      "#45782f",
+      "#5f9440"
+     ]
+    },
+    {
+     "frame": 3,
+     "schemes": [
+      "vehiclepaint.compact_tractor_faded_orange"
+     ],
+     "ramp": [
+      "#4a2410",
+      "#683417",
+      "#8a4a20",
+      "#a8622c",
+      "#c27d42",
+      "#d69a62"
+     ]
+    }
+   ],
+   "sheet": "sheets/compact_tractor_paint_paint.png"
+  }
+ ],
+ "part": "cowl",
+ "bytes": 870400
+}

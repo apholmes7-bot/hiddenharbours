@@ -4,7 +4,7 @@
 // draws in front where it genuinely is in front; the player reads as a TINTED SILHOUETTE through it.
 //
 // This shader is one half of that — the CHEAP half. It draws nothing the player can see: it writes
-// the player's sprite coverage into a single-channel screen texture (_HHSilhouetteMaskTex) before any
+// the player's sprite coverage into a screen texture’s red channel (_HHSilhouetteMaskTex) before any
 // sprite of any sorting layer draws. The foliage shaders then read that texture at their own screen
 // pixel and lerp toward the silhouette tint where it is set (SpriteLitDecor.hlsl's SilhouetteThrough).
 //
@@ -25,7 +25,7 @@
 // edits are the output (flat coverage) and the absence of tint/colour, neither of which touches
 // geometry. Re-derive from URP's shader, never from memory, if this ever needs to move.
 //
-// The target is R8_UNorm cleared to 0, and the blend is ordinary alpha-over white, so a texel ends up
+// The target is RG8_UNorm cleared to 0, and the blend is ordinary alpha-over white, so a texel ends up
 // carrying the sprite's own alpha: 1 in the body, 0 outside it, and the anti-aliased rim of a rotated
 // or scaled cell lands in between rather than stair-stepping. Nothing reads more than .r.
 //
@@ -51,6 +51,7 @@ Shader "HiddenHarbours/SilhouetteMask"
     {
         Tags {"Queue" = "Transparent" "RenderType" = "Transparent" "RenderPipeline" = "UniversalPipeline" }
 
+        ColorMask R
         Blend SrcAlpha OneMinusSrcAlpha
         Cull Off
         ZWrite Off

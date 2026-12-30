@@ -16,7 +16,7 @@ namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
     /// <b>The Dory &amp; Lantern's stage and dance floor.</b> The barroom rearranged for the band: the stage on the north
-    /// wall where the booths stood (5.3 m by 2.0 m), the dance floor in front of it (3.9 m by 4.0 m) clear of furniture
+    /// wall clear of the chimney (4.8 m by 2.0 m), the dance floor in front of it (3.9 m by 4.0 m) clear of furniture
     /// and reached on foot, the way from the street door to the bar clear even while the floor is full, the five
     /// players on the stage facing the room, the couples side by side on one phase, and nobody on the floor or in the
     /// audience taken off a job, a child, or left without a way home.
@@ -41,7 +41,8 @@ namespace HiddenHarbours.Tests.EditMode
             (Vector2 s0, Vector2 s1) = StPetersTavern.StageBox(band);
             (Vector2 d0, Vector2 d1) = StPetersTavern.DanceFloorBox(band);
             // Floor metres: across as drawn, deep undone from the ground's depth scale.
-            Assert.That(s1.x - s0.x, Is.EqualTo(5.3f).Within(Real), "the stage runs 5.3 m along the wall");
+            Assert.That(s1.x - s0.x, Is.EqualTo(4.8f).Within(Real), "the stage stops at the chimney");
+            Assert.That(s0.x, Is.EqualTo(-5.12f).Within(.001f), "only the west end is shortened");
             Assert.That((s1.y - s0.y) / K, Is.EqualTo(2.0f).Within(Real), "the stage is 2.0 m deep");
             Assert.That(d1.x - d0.x, Is.EqualTo(3.9f).Within(Real), "the dance floor is 3.9 m across");
             Assert.That((d1.y - d0.y) / K, Is.EqualTo(4.0f).Within(Real), "the dance floor is 4.0 m deep");
@@ -67,6 +68,30 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 Transform ground = go.transform.Find(BuildingInteriorStander.PropsChildName);
                 Assert.That(ground, Is.Not.Null);
+                var platform = ground.Find("band platform");
+                Assert.IsNotNull(platform);
+                var stop = platform.GetComponent<BoxCollider2D>();
+                Assert.IsTrue(stop.enabled && !stop.isTrigger);
+                Assert.Less(Vector2.Distance((Vector2)platform.localPosition + stop.offset, (s0 + s1) / 2f), .001f);
+                Assert.Less(Vector2.Distance(stop.size, s1 - s0), .001f);
+                var deck = platform.GetComponent<SpriteRenderer>().sprite;
+                Assert.That(deck.rect.width - 2, Is.EqualTo(stop.size.x * deck.pixelsPerUnit).Within(.5f),
+                            "the boards inside the one-pixel margins match the collider");
+                Assert.AreEqual(.30f, band.StageHeightMetres, .001f);
+                foreach (var chair in StPetersTavern.StageStoolNames)
+                {
+                    var old = ground.Find(chair);
+                    Assert.IsFalse(old.GetComponent<SpriteRenderer>().enabled);
+                    var picture = ground.Find(chair + " chair").GetComponent<SpriteRenderer>();
+                    Assert.That(picture.sprite.name, Does.EndWith("stageChair"));
+                    var foot = picture.transform.localPosition.y + (picture.sprite.rect.height - 27f - picture.sprite.pivot.y) / picture.sprite.pixelsPerUnit;
+                    Assert.AreEqual(old.localPosition.y + band.StageLift, foot, .001f);
+                }
+                var lamps = go.GetComponent<TavernLamps>();
+                lamps.ApplyHour(12, false);
+                Assert.IsFalse(ground.Find("music tonight").gameObject.activeSelf);
+                lamps.ApplyHour(22, true);
+                Assert.IsTrue(ground.Find("music tonight").gameObject.activeSelf);
                 int looked = 0;
                 foreach (Transform t in ground)
                 {
@@ -83,7 +108,8 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     Assert.That(Overlaps(a, b, d0, d1), Is.False, t.name + " stands on the dance floor");
                     bool onStage = Overlaps(a, b, s0, s1);
-                    Assert.That(onStage, Is.EqualTo(StPetersTavern.StageStoolNames.Contains(t.name)),
+                    bool bandSeat = StPetersTavern.StageStoolNames.Any(name => t.name == name || t.name == name + " chair");
+                    Assert.That(onStage, Is.EqualTo(bandSeat),
                                 t.name + (onStage ? " stands on the stage" : " is a stage stool off the stage"));
                 }
                 Assert.That(looked, Is.GreaterThan(10), "the barroom's pieces were looked at");
@@ -327,12 +353,21 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheCouples_StandSideBySide_OnOnePhase_Deterministically()
         {
             TavernBandDef band = Band();
-            CharacterSkinDef skin = SkinOf("npc.eileen_doiron");   // a rig 12 skin: draws both halves
+            var cast = CharacterSkinAssetBaker.RoutineActivities().ToLookup(pair => pair.activity, pair => pair.npc);
+            CharacterSkinDef Dancer(NpcDanceActivityDef spot)
+            {
+                var person = cast[spot].Distinct().SingleOrDefault();
+                if (person) return person.Build.Visual.Skin;
+                Assert.IsFalse(spot.TravelsInHold, spot.Id + " needs an assigned partner");
+                return SkinOf("npc.eileen_doiron"); // Unoccupied second pair, both standing clips.
+            }
             foreach (IGrouping<string, NpcDanceActivityDef> couple in band.Dancers.GroupBy(d => d.CoupleId))
             {
                 NpcDanceActivityDef lead = couple.Single(d => d.Role == DanceRole.Lead);
                 NpcDanceActivityDef follow = couple.Single(d => d.Role == DanceRole.Follow);
-                Assert.That(lead.DrawsOn(skin) && follow.DrawsOn(skin), Is.True, couple.Key + ": a rig 12 skin draws both halves");
+                var left = Dancer(lead);
+                var rightSkin = Dancer(follow);
+                Assert.That(lead.DrawsOn(left) && follow.DrawsOn(rightSkin), Is.True, couple.Key);
                 Assert.That(follow.FacingDegrees, Is.EqualTo(lead.FacingDegrees));
                 float f = lead.FacingDegrees * Mathf.Deg2Rad;
                 var right = new Vector2(Mathf.Cos(f), -Mathf.Sin(f));
@@ -344,8 +379,14 @@ namespace HiddenHarbours.Tests.EditMode
                     double a = lead.LoopPhase(null, flow), b = follow.LoopPhase(null, flow);
                     Assert.That(a, Is.EqualTo(b), couple.Key + ": one phase");
                     Assert.That(lead.LoopPhase(null, flow), Is.EqualTo(a), "the same clock, the same phase");
-                    lead.TryPoseAt(skin, a, out _, out float sa);
-                    follow.TryPoseAt(skin, b, out _, out float sb);
+                    Assert.IsTrue(lead.TryPoseAt(left, a, out _, out float sa));
+                    Assert.IsTrue(follow.TryPoseAt(rightSkin, b, out _, out float sb));
+                    if (lead.TravelsInHold)
+                    {
+                        lead.WaltzAt(flow, out _, out _, out _, out float la);
+                        follow.WaltzAt(flow, out _, out _, out _, out float lb);
+                        Assert.AreEqual(la, lb);
+                    }
                     Assert.That(sa, Is.EqualTo(sb), couple.Key + ": both on one frame");
                 }
             }

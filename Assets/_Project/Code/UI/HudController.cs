@@ -335,7 +335,7 @@ namespace HiddenHarbours.UI
                                    _watchBtnCorners[2].y - _watchBtnCorners[0].y);
             BoatUiWindows.PublishChrome(BoatUiWindowId.Watch, btnRect);
 
-            if (mouse.leftButton.wasPressedThisFrame && btnRect.Contains(pos))
+            if (mouse.leftButton.wasPressedThisFrame && !HelmPointer.StandsDown && btnRect.Contains(pos))
                 BoatUiWindows.SetHidden(BoatUiWindowId.Watch, true);
         }
 
@@ -524,6 +524,10 @@ namespace HiddenHarbours.UI
                 atHelm ? helm.Style : HelmControlStyle.None,
                 atHelm ? helm.Fit : HelmFit.None,
                 in covered, HudScreen.Width, HudScreen.Height);
+            if (placement == NavClusterPlacement.BottomCentre &&
+                HelmHullView.TryScreenRect(helm as Component, Camera.main, HudScreen.Width, HudScreen.Height, out Rect hull) &&
+                hull.Overlaps(HelmHudSuppression.NavClusterScreenRect(placement, HudScreen.Width, HudScreen.Height)))
+                placement = NavClusterPlacement.ClearOfTheDash;
             SetNavPlacement(placement,
                 HelmHudSuppression.NavClusterLiftRef(placement, in covered, HudScreen.Width, HudScreen.Height));
             if (placement == NavClusterPlacement.Hidden) return;   // nothing to format into hidden labels
@@ -913,8 +917,7 @@ namespace HiddenHarbours.UI
             _canvasGo = canvasGo;   // the handle the shell hides the band by
 
             var canvas = canvasGo.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 100; // above gameplay
+            ReadingSurface.Configure(canvas, ReadingSurface.Hud);
             canvas.pixelPerfect = true; // the face's pixels start on whole screen pixels
 
             var scaler = canvasGo.GetComponent<CanvasScaler>();

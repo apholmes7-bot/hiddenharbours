@@ -21,6 +21,16 @@ namespace HiddenHarbours.Economy
         [Min(0.01f)] public float SearchStepGameMinutes = 1f;
         public DoryMendingJobDef[] Jobs;
 
+        /// <summary>True for a hull some mending in the game's data is about: a boat that starts broken on a
+        /// slip. Reads the mending assets, so ask when a book opens or a sale is made, never per frame.</summary>
+        public static bool Mends(string boatId)
+        {
+            if (string.IsNullOrEmpty(boatId)) return false;
+            foreach (DoryMendingDef def in Resources.LoadAll<DoryMendingDef>("DoryMending"))
+                if (def.BoatId == boatId) return true;
+            return false;
+        }
+
         /// <summary>Validate the sequence before consuming anything. Content checks also supply an
         /// item lookup so misspelled or missing material ids cannot reach a placed interaction.</summary>
         public void Validate(Func<string, bool> itemExists = null)

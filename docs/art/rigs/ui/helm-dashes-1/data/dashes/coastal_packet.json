@@ -1,0 +1,1509 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.coastal_packet",
+ "no": 19,
+ "name": "Coastal packet and her small sisters",
+ "kind": "band",
+ "hulls": [
+  "boat.coastal_packet",
+  "boat.reefer",
+  "boat.fuel_coaster",
+  "boat.island_coaster"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 5,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "one long pale oak console with lit panels let into it, brass engine lever, carpet beyond, signal rods on the wall",
+ "trim": {
+  "default": "gulf-blue",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "gulf-blue": {
+    "day": [
+     "#152547",
+     "#1c356a",
+     "#3159ae",
+     "#4b77c6"
+    ],
+    "night": [
+     "#0a1023",
+     "#0c152f",
+     "#112048",
+     "#182950"
+    ],
+    "lamp1": [
+     "#27211d",
+     "#2c2b2a",
+     "#3d4144",
+     "#52544d"
+    ],
+    "lamp2": [
+     "#18171f",
+     "#1b1f2c",
+     "#273046",
+     "#353e4f"
+    ]
+   },
+   "moss-green": {
+    "day": [
+     "#0e3629",
+     "#1a4636",
+     "#396951",
+     "#5b866d"
+    ],
+    "night": [
+     "#081518",
+     "#0b1a1c",
+     "#132526",
+     "#1d2d30"
+    ],
+    "lamp1": [
+     "#212b12",
+     "#2b3517",
+     "#444b21",
+     "#5f5d2b"
+    ],
+    "lamp2": [
+     "#141f14",
+     "#1a2719",
+     "#2b3723",
+     "#3e452d"
+    ]
+   },
+   "coal-black": {
+    "day": [
+     "#1d2024",
+     "#282c30",
+     "#43484d",
+     "#63686d"
+    ],
+    "night": [
+     "#0c0f16",
+     "#0f121a",
+     "#161b25",
+     "#1f2430"
+    ],
+    "lamp1": [
+     "#2d1e10",
+     "#362514",
+     "#4c371f",
+     "#654a2b"
+    ],
+    "lamp2": [
+     "#1c1512",
+     "#221b16",
+     "#312821",
+     "#42372d"
+    ]
+   },
+   "ice-white": {
+    "day": [
+     "#777c7a",
+     "#979d9a",
+     "#d1d8d4",
+     "#dae0dc"
+    ],
+    "night": [
+     "#242a35",
+     "#2d3440",
+     "#3c4655",
+     "#3f4858"
+    ],
+    "lamp1": [
+     "#755730",
+     "#8f6b3d",
+     "#bd9053",
+     "#c49556"
+    ],
+    "lamp2": [
+     "#4d4032",
+     "#5f503f",
+     "#7f6c55",
+     "#846f58"
+    ]
+   },
+   "slate-ochre": {
+    "day": [
+     "#374148",
+     "#49545c",
+     "#6d7c85",
+     "#85949d"
+    ],
+    "night": [
+     "#131923",
+     "#181e2a",
+     "#212a39",
+     "#283142"
+    ],
+    "lamp1": [
+     "#42321d",
+     "#503e25",
+     "#6d5735",
+     "#80663e"
+    ],
+    "lamp2": [
+     "#2a251f",
+     "#342d27",
+     "#484037",
+     "#554c40"
+    ]
+   },
+   "gulf-blue-tired": {
+    "day": [
+     "#39445b",
+     "#405173",
+     "#526da1",
+     "#6581b2"
+    ],
+    "night": [
+     "#13192a",
+     "#151d32",
+     "#1a2643",
+     "#1f2c49"
+    ],
+    "lamp1": [
+     "#443425",
+     "#493c2e",
+     "#584e3f",
+     "#675a46"
+    ],
+    "lamp2": [
+     "#2b2627",
+     "#2f2c30",
+     "#393941",
+     "#444348"
+    ]
+   }
+  }
+ },
+ "variants": [
+  {
+   "id": "coastal_packet",
+   "hulls": [
+    "boat.coastal_packet"
+   ],
+   "length": "coastal_packet",
+   "panes": 5,
+   "panel": {
+    "sheet": "sheets/dashes/19_coastal_packet_panel_coastal_packet.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ],
+    "trim": {
+     "sheet": "sheets/dashes/19_coastal_packet_trim_coastal_packet.png",
+     "cell": [1102, 4],
+     "at": [106, 94],
+     "states": [
+      "day",
+      "night"
+     ]
+    }
+   },
+   "sill": {
+    "sheet": "sheets/dashes/19_coastal_packet_sill_coastal_packet.png",
+    "cell": [1280, 8],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ]
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": null,
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "new:PanelLamps",
+       "piece": "panel_lamps",
+       "w": 88,
+       "plate": 88,
+       "touch": true,
+       "proposal": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Telegraph",
+       "piece": "telegraph_bare",
+       "w": 96,
+       "plate": 88,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Autopilot",
+       "piece": "autopilot_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": "plotter_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 72,
+       "plate": 64,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "bilge"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "reefer",
+   "hulls": [
+    "boat.reefer"
+   ],
+   "length": "reefer",
+   "panes": 5,
+   "panel": {
+    "sheet": "sheets/dashes/19_coastal_packet_panel_reefer.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ],
+    "trim": {
+     "sheet": "sheets/dashes/19_coastal_packet_trim_reefer.png",
+     "cell": [1102, 4],
+     "at": [106, 94],
+     "states": [
+      "day",
+      "night"
+     ]
+    }
+   },
+   "sill": {
+    "sheet": "sheets/dashes/19_coastal_packet_sill_reefer.png",
+    "cell": [1280, 8],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ]
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": null,
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "new:PanelLamps",
+       "piece": "panel_lamps",
+       "w": 88,
+       "plate": 88,
+       "touch": true,
+       "proposal": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Telegraph",
+       "piece": "telegraph_bare",
+       "w": 96,
+       "plate": 88,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Autopilot",
+       "piece": "autopilot_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": "plotter_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 72,
+       "plate": 64,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "bilge"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "fuel_coaster",
+   "hulls": [
+    "boat.fuel_coaster"
+   ],
+   "length": "fuel_coaster",
+   "panes": 2,
+   "panel": {
+    "sheet": "sheets/dashes/19_coastal_packet_panel_fuel_coaster.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ],
+    "trim": {
+     "sheet": "sheets/dashes/19_coastal_packet_trim_fuel_coaster.png",
+     "cell": [1102, 4],
+     "at": [106, 94],
+     "states": [
+      "day",
+      "night"
+     ]
+    }
+   },
+   "sill": {
+    "sheet": "sheets/dashes/19_coastal_packet_sill_fuel_coaster.png",
+    "cell": [1280, 8],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ]
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": null,
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "new:PanelLamps",
+       "piece": "panel_lamps",
+       "w": 88,
+       "plate": 88,
+       "touch": true,
+       "proposal": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Telegraph",
+       "piece": "telegraph_bare",
+       "w": 96,
+       "plate": 88,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Autopilot",
+       "piece": "autopilot_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": "plotter_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 72,
+       "plate": 64,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "bilge"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "island_coaster",
+   "hulls": [
+    "boat.island_coaster"
+   ],
+   "length": "island_coaster",
+   "panes": 2,
+   "panel": {
+    "sheet": "sheets/dashes/19_coastal_packet_panel_island_coaster.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ],
+    "trim": {
+     "sheet": "sheets/dashes/19_coastal_packet_trim_island_coaster.png",
+     "cell": [1102, 4],
+     "at": [106, 94],
+     "states": [
+      "day",
+      "night"
+     ]
+    }
+   },
+   "sill": {
+    "sheet": "sheets/dashes/19_coastal_packet_sill_island_coaster.png",
+    "cell": [1280, 8],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken"
+    ]
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": null,
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 150,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "new:PanelLamps",
+       "piece": "panel_lamps",
+       "w": 88,
+       "plate": 88,
+       "touch": true,
+       "proposal": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "cabin",
+        "bilge",
+        "wipe",
+        "horn",
+        "inst"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Telegraph",
+       "piece": "telegraph_bare",
+       "w": 96,
+       "plate": 88,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "new:Autopilot",
+       "piece": "autopilot_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "GpsPlate",
+       "piece": "plotter_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "RadarPlate",
+       "piece": "radar_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      }
+     ],
+     "right": [
+      {
+       "kind": "Compass",
+       "piece": "compass_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true,
+       "seat": 1
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_brass1",
+       "w": 72,
+       "plate": 64,
+       "touch": true
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "deck",
+        "bilge"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "panel": {
+  "sheet": "sheets/dashes/19_coastal_packet_panel_coastal_packet.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/19_coastal_packet_trim_coastal_packet.png",
+   "cell": [1102, 4],
+   "at": [106, 94],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "sills": {
+  "coastal_packet": {
+   "sheet": "sheets/dashes/19_coastal_packet_sill_coastal_packet.png",
+   "cell": [1280, 8],
+   "states": [
+    "day",
+    "night",
+    "off",
+    "broken"
+   ]
+  },
+  "reefer": {
+   "sheet": "sheets/dashes/19_coastal_packet_sill_reefer.png",
+   "cell": [1280, 8],
+   "states": [
+    "day",
+    "night",
+    "off",
+    "broken"
+   ]
+  },
+  "fuel_coaster": {
+   "sheet": "sheets/dashes/19_coastal_packet_sill_fuel_coaster.png",
+   "cell": [1280, 8],
+   "states": [
+    "day",
+    "night",
+    "off",
+    "broken"
+   ]
+  },
+  "island_coaster": {
+   "sheet": "sheets/dashes/19_coastal_packet_sill_island_coaster.png",
+   "cell": [1280, 8],
+   "states": [
+    "day",
+    "night",
+    "off",
+    "broken"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/19_coastal_packet_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/19_coastal_packet_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/19_coastal_packet_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_ship3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 150,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_brass1",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": null,
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 150,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "new:PanelLamps",
+     "piece": "panel_lamps",
+     "w": 88,
+     "plate": 88,
+     "touch": true,
+     "proposal": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "new:Telegraph",
+     "piece": "telegraph_bare",
+     "w": 96,
+     "plate": 88,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "new:Autopilot",
+     "piece": "autopilot_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_brass1",
+     "w": 72,
+     "plate": 64,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "autopilot_bare",
+  "plotter_bare"
+ ],
+ "damage": "a light panel smashed, the edge split",
+ "note": "the telegraph is a new kind; until then the brass lever stands in its place",
+ "memory_mb": 9.2
+}

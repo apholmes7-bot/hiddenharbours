@@ -458,7 +458,7 @@ namespace HiddenHarbours.World
             if (_presenter == null) return;
 
             bool metBefore = _flags.Get(it.CompletionFlag);
-            if (BeginStoryGate(it, metBefore, out string[] hint))
+            if (BeginStoryGate(it, metBefore, out StoryGateTalk gate))
             {
                 RecordTalk(it);
                 return;
@@ -477,10 +477,12 @@ namespace HiddenHarbours.World
                 : WorldStrings.Conversation(it.ConversationId, metBefore);
             NpcDef npc = it.Npc;
             List<DialogueOption> rows = it.HasNpcData ? DialogueOptionPicker.RowsFor(npc.Dialogue.Options) : null;
+            string[] greeting = text;
 
             // A supply run under way adds the teller's lines and the givers' and ask-around rows (data in
             // Resources/NpcSupplies). Outside that window both calls hand back exactly what went in.
             string runFlag = null;
+            bool errand = false;
             if (it.HasNpcData)
             {
                 ISaveService save = GameServices.Save;
@@ -492,7 +494,7 @@ namespace HiddenHarbours.World
                 rows = UnderLicenceTalk.WithRows(npc.Id, rows, save,
                                                  () => CarriedItem.Held(GameServices.Hands, HandLoad.Container) as IHold,
                                                  () => SlipDoryStory.HostHere);
-                IslandErrands.AddTo(it, ref text, ref rows);
+                errand = IslandErrands.AddTo(it, ref text, ref rows);
             }
 
             // A photo request she carries (data in Resources/PhotoRequests) adds her asking, a reminder
@@ -501,6 +503,23 @@ namespace HiddenHarbours.World
             if (it.HasNpcData)
                 text = PhotoRequestTalk.WithLines(npc.Id, text, GameServices.Save, _flagStore, out photoHeard);
             if (text == null || text.Length == 0) return;
+
+            // The gate's one line after their ordinary talk.
+            string[] hint = gate.Lines;
+            if (hint != null && hint.Length > 0)
+            {
+                int count = text.Length;
+                System.Array.Resize(ref text, count + hint.Length);
+                System.Array.Copy(hint, 0, text, count, hint.Length);
+            }
+
+            // What this neighbour has to say about the day (data in Resources/NeighbourTalk), in the greeting's
+            // place. Never at a first meeting, nor in a talk that gives or closes a task; a task's reminder
+            // comes before it. The night before the weather turns belongs to the story alone.
+            System.Action neighbourHeard = null;
+            if (it.HasNpcData && string.IsNullOrEmpty(runFlag) && !errand && photoHeard == null && !gate.IsPendingMorning)
+                text = NeighbourTalk.WithLine(it, metBefore, greeting, text, CurrentActor().PlayerKey,
+                                              GameServices.Save, _flagStore, out neighbourHeard);
 
             // A speaker who reads the weather ends on today's read of it (WeatherReadDef): worked out
             // from the sim's wind through Core, so it is always true. A new array, never the asset's own.
@@ -516,13 +535,6 @@ namespace HiddenHarbours.World
                 }
             }
 
-            if (hint != null && hint.Length > 0)
-            {
-                int count = text.Length;
-                System.Array.Resize(ref text, count + hint.Length);
-                System.Array.Copy(hint, 0, text, count, hint.Length);
-            }
-
             string flag = it.CompletionFlag;
             RecordTalk(it);
             Speak(it, text, rows,
@@ -532,6 +544,7 @@ namespace HiddenHarbours.World
                       if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true);
                       if (!string.IsNullOrEmpty(runFlag)) _flagStore.Set(runFlag, true);
                       if (photoHeard != null && !_presenter.WasCancelled) photoHeard();
+                      if (neighbourHeard != null && !_presenter.WasCancelled) neighbourHeard();
                   });
         }
 
@@ -564,15 +577,15 @@ namespace HiddenHarbours.World
         /// (<see cref="StoryGateDef"/>); the facts come through Core. True when the gate took the
         /// conversation; with no gate on this speaker nothing changes what they say.
         /// </summary>
-        private bool BeginStoryGate(Interactable it, bool metBefore, out string[] hint)
+        private bool BeginStoryGate(Interactable it, bool metBefore, out StoryGateTalk gate)
         {
-            hint = null;
+            gate = StoryGateTalk.Normal;
             if (!it.HasNpcData) return false;
             NpcDef npc = it.Npc;
             string flag = it.CompletionFlag;
             if (!metBefore && !string.IsNullOrEmpty(flag)) return false;
 
-            StoryGateTalk gate = StoryGates.TalkWith(npc.Id, _flagStore);
+            gate = StoryGates.TalkWith(npc.Id, _flagStore);
             if (gate.Kind == StoryGateTalkKind.Normal) return false;
 
             if (gate.Kind == StoryGateTalkKind.Word)
@@ -586,7 +599,6 @@ namespace HiddenHarbours.World
             }
 
             // Keep the ordinary conversation path, including the supply questions.
-            hint = gate.Lines;
             return false;
         }
 

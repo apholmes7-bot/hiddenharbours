@@ -1,0 +1,694 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-manifest@1",
+  "generatedBy": "TavernStageKitchen 1.0.0",
+  "pxPerMetre": 32,
+  "elevationDeg": 40,
+  "frames": "one row of 8 equal cells a sheet; frame k shows rig dir (8 - k) % 8; pivots are per frame, pixels from the cell's top-left",
+  "pieces": [
+    {
+      "key": "stage",
+      "id": "prop.tavern_stage",
+      "name": "Band stage, 5.3 m",
+      "group": "stage",
+      "mount": "ground",
+      "wall": "north",
+      "walk": "on",
+      "sheet": "SetPiece_tavern_stage.png",
+      "cell": [
+        172,
+        118
+      ],
+      "pivots": [
+        [
+          86,
+          62
+        ],
+        [
+          86,
+          62
+        ],
+        [
+          86,
+          63
+        ],
+        [
+          86,
+          63
+        ],
+        [
+          86,
+          63
+        ],
+        [
+          86,
+          63
+        ],
+        [
+          86,
+          63
+        ],
+        [
+          86,
+          62
+        ]
+      ],
+      "size": {
+        "w": 5.3,
+        "d": 2,
+        "h": 0.3
+      },
+      "frontPx": [
+        184,
+        63
+      ],
+      "points": {
+        "frontEdge": [
+          0,
+          1,
+          0
+        ],
+        "standOn": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "key": "stageSmall",
+      "id": "prop.tavern_stage_small",
+      "name": "Band stage, 3.6 m",
+      "group": "stage",
+      "mount": "ground",
+      "wall": "north",
+      "walk": "on",
+      "sheet": "SetPiece_tavern_stageSmall.png",
+      "cell": [
+        128,
+        90
+      ],
+      "pivots": [
+        [
+          64,
+          48
+        ],
+        [
+          64,
+          49
+        ],
+        [
+          64,
+          48
+        ],
+        [
+          64,
+          49
+        ],
+        [
+          64,
+          49
+        ],
+        [
+          64,
+          49
+        ],
+        [
+          64,
+          48
+        ],
+        [
+          64,
+          49
+        ]
+      ],
+      "size": {
+        "w": 3.6,
+        "d": 2,
+        "h": 0.3
+      },
+      "frontPx": [
+        130,
+        63
+      ],
+      "points": {
+        "frontEdge": [
+          0,
+          1,
+          0
+        ],
+        "standOn": [
+          0,
+          0,
+          0.3
+        ]
+      }
+    },
+    {
+      "key": "stageStep",
+      "id": "prop.tavern_stage_step",
+      "name": "Stage step (loose, half height)",
+      "group": "stage",
+      "mount": "ground",
+      "wall": null,
+      "walk": "on",
+      "sheet": "SetPiece_tavern_stageStep.png",
+      "cell": [
+        40,
+        30
+      ],
+      "pivots": [
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ]
+      ],
+      "size": {
+        "w": 1.2,
+        "d": 0.3,
+        "h": 0.15
+      },
+      "frontPx": [
+        53,
+        24
+      ],
+      "points": {
+        "standOn": [
+          0,
+          0,
+          0.15
+        ]
+      }
+    },
+    {
+      "key": "stageChair",
+      "id": "prop.tavern_stage_chair",
+      "name": "Plain wooden chair",
+      "group": "stage",
+      "mount": "ground",
+      "wall": null,
+      "walk": "solid",
+      "sheet": "SetPiece_tavern_stageChair.png",
+      "cell": [
+        20,
+        34
+      ],
+      "pivots": [
+        [
+          10,
+          24
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          10,
+          25
+        ]
+      ],
+      "size": {
+        "w": 0.42,
+        "d": 0.42,
+        "h": 0.88
+      },
+      "frontPx": [
+        27,
+        44
+      ],
+      "points": {
+        "seat": [
+          0,
+          0,
+          0.46
+        ]
+      }
+    },
+    {
+      "key": "musicBoard",
+      "id": "prop.tavern_music_board",
+      "name": "MUSIC TONIGHT chalkboard",
+      "group": "stage",
+      "mount": "wall",
+      "wall": "north",
+      "walk": "behind",
+      "sheet": "SetPiece_tavern_musicBoard.png",
+      "cell": [
+        37,
+        47
+      ],
+      "pivots": [
+        [
+          19,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          19,
+          13
+        ]
+      ],
+      "size": {
+        "w": 1.094,
+        "d": 0.05,
+        "h": 2.1
+      },
+      "frontPx": [
+        49,
+        38
+      ],
+      "points": {
+        "hang": [
+          0,
+          0,
+          2.08
+        ],
+        "interact": [
+          0,
+          0.7,
+          0
+        ]
+      }
+    },
+    {
+      "key": "kitchenRange",
+      "id": "prop.tavern_kitchen_range",
+      "name": "Cast-iron kitchen range",
+      "group": "kitchen",
+      "mount": "ground",
+      "wall": "north",
+      "walk": "solid",
+      "sheet": "SetPiece_tavern_kitchenRange.png",
+      "cell": [
+        43,
+        83
+      ],
+      "pivots": [
+        [
+          21,
+          66
+        ],
+        [
+          21,
+          61
+        ],
+        [
+          21,
+          61
+        ],
+        [
+          21,
+          64
+        ],
+        [
+          21,
+          70
+        ],
+        [
+          22,
+          70
+        ],
+        [
+          22,
+          69
+        ],
+        [
+          22,
+          67
+        ]
+      ],
+      "size": {
+        "w": 1.2,
+        "d": 0.6,
+        "h": 2.4
+      },
+      "frontPx": [
+        53,
+        84
+      ],
+      "points": {
+        "cook": [
+          -0.17,
+          0.51,
+          0
+        ],
+        "interact": [
+          0,
+          0.75,
+          0
+        ],
+        "kettle": [
+          0.27,
+          -0.02,
+          0.82
+        ],
+        "pot": [
+          -0.27,
+          0.04,
+          0.82
+        ]
+      }
+    },
+    {
+      "key": "cookPot",
+      "id": "prop.tavern_cook_pot",
+      "name": "Cooking pot (chowder)",
+      "group": "kitchen",
+      "mount": "table",
+      "wall": null,
+      "walk": "behind",
+      "sheet": "SetPiece_tavern_cookPot.png",
+      "cell": [
+        14,
+        13
+      ],
+      "pivots": [
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "size": {
+        "w": 0.38,
+        "d": 0.3,
+        "h": 0.2
+      },
+      "frontPx": [
+        27,
+        25
+      ],
+      "points": {
+        "rim": [
+          0,
+          0,
+          0.2
+        ],
+        "stir": [
+          0,
+          0,
+          0.16
+        ]
+      }
+    },
+    {
+      "key": "kettle",
+      "id": "prop.tavern_kettle",
+      "name": "Kettle",
+      "group": "kitchen",
+      "mount": "table",
+      "wall": null,
+      "walk": "behind",
+      "sheet": "SetPiece_tavern_kettle.png",
+      "cell": [
+        13,
+        12
+      ],
+      "pivots": [
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "size": {
+        "w": 0.32,
+        "d": 0.24,
+        "h": 0.27
+      },
+      "frontPx": [
+        25,
+        24
+      ],
+      "points": {
+        "handle": [
+          0,
+          0,
+          0.27
+        ]
+      }
+    },
+    {
+      "key": "storesShelf",
+      "id": "prop.tavern_stores_shelf",
+      "name": "Stores shelf",
+      "group": "kitchen",
+      "mount": "ground",
+      "wall": "north",
+      "walk": "solid",
+      "sheet": "SetPiece_tavern_storesShelf.png",
+      "cell": [
+        52,
+        79
+      ],
+      "pivots": [
+        [
+          26,
+          63
+        ],
+        [
+          26,
+          63
+        ],
+        [
+          25,
+          63
+        ],
+        [
+          26,
+          62
+        ],
+        [
+          26,
+          63
+        ],
+        [
+          26,
+          62
+        ],
+        [
+          26,
+          63
+        ],
+        [
+          26,
+          63
+        ]
+      ],
+      "size": {
+        "w": 1.5,
+        "d": 0.4,
+        "h": 1.9
+      },
+      "frontPx": [
+        64,
+        69
+      ],
+      "points": {
+        "interact": [
+          0,
+          0.65,
+          0
+        ]
+      }
+    },
+    {
+      "key": "prepCounter",
+      "id": "prop.tavern_prep_counter",
+      "name": "Prep counter",
+      "group": "kitchen",
+      "mount": "ground",
+      "wall": "north",
+      "walk": "solid",
+      "sheet": "SetPiece_tavern_prepCounter.png",
+      "cell": [
+        42,
+        50
+      ],
+      "pivots": [
+        [
+          21,
+          36
+        ],
+        [
+          21,
+          36
+        ],
+        [
+          21,
+          36
+        ],
+        [
+          21,
+          36
+        ],
+        [
+          21,
+          36
+        ],
+        [
+          21,
+          36
+        ],
+        [
+          21,
+          36
+        ],
+        [
+          21,
+          36
+        ]
+      ],
+      "size": {
+        "w": 1.2,
+        "d": 0.6,
+        "h": 0.9
+      },
+      "frontPx": [
+        53,
+        48
+      ],
+      "points": {
+        "board": [
+          0.18,
+          0.05,
+          0.925
+        ],
+        "stand": [
+          0,
+          0.75,
+          0
+        ],
+        "worktop": [
+          0,
+          0,
+          0.9
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca6bb171a29c3df5a70966f336a31471, type: 3}
+  m_Name: light.st_peters_doorstep_lantern_nurses_ell
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LightPostDef
+  Id: "light.st_peters_doorstep_lantern_nurses_ell"
+  LotId: ""
+  CommonsId: "commons.st_peters.square"
+  RouteId: ""
+  KitPiece: "entry.lantern"
+  Position: {x: 66.19, y: 30.36}
+  Preset: "HungLantern"
+  LitBy: "dusk to bedtime, by the household"
+  Reach: 15
+  IntensityScale: 1
+  CastsShadow: 1

@@ -87,7 +87,17 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <paramref name="dryRun"/> it reports what it would write and writes nothing. Idempotent: a skin whose
         /// tracks are already these is not written.
         /// </summary>
-        public static string WriteRig12TavernPropTracks(bool dryRun)
+        public static string WriteRig12TavernPropTracks(bool dryRun) =>
+            WriteTavernTracks(dryRun, CharacterRigKit.Rig12, CharacterOutfits.Rig12VillagerKeys);
+
+        static void BakeSpoon()
+        {
+            var spoon = RigPropMeshBaker.BakeHeld(HeldPropFleet.KitchenSpoon());
+            spoon.FlatTones = true;
+            EditorUtility.SetDirty(spoon);
+        }
+
+        static string WriteTavernTracks(bool dryRun, CharacterRigKit kit, string[] people)
         {
             HeldPropFamily family = HeldPropFleet.FamilyNamed(HeldPropMeshDef.TavernFamily);
             var pieceDefs = new Dictionary<string, HeldPropMeshDef>(StringComparer.Ordinal);
@@ -95,25 +105,32 @@ namespace HiddenHarbours.Tools.RigBaking
             int written = 0, unchanged = 0;
             using (IRigScriptHost host = RigScriptHostFactory.Create())
             {
-                CharacterSkinExtractor.Load9ForSkins(host, CharacterRigKit.Rig12);
-                string g = CharacterRigKit.Rig12.GlobalName;
+                CharacterSkinExtractor.Load9ForSkins(host, kit);
+                string g = CharacterSkinExtractor.KitOf(host).GlobalName;
                 var tavernClips = new HashSet<string>(
                     host.EvaluateString($"{g}.TAVERN.clips.join(',')").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries),
                     StringComparer.Ordinal);
 
-                foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+                foreach (string key in people)
                 {
-                    string path = VariantPathFor(CharacterRigKit.Rig12, key);
+                    string path = VariantPathFor(kit, key);
                     var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(path)
-                               ?? throw new InvalidOperationException("Missing rig 12 villager skin: " + path);
+                               ?? throw new InvalidOperationException("Missing villager skin: " + path);
                     var tracks = new List<ClipPropTrack>();
                     int keys = 0;
-                    foreach (string state in TavernStatesFor(host, key))
+                    var states = new List<string>(TavernStatesFor(host, key));
+                    if (kit == CharacterRigKit.Rig13 && key == "hubert")
+                    {
+                        var cooking = host.EvaluateString($"{g}.KITCHEN.clips.join(',')").Split(',');
+                        states.AddRange(cooking);
+                        tavernClips.UnionWith(cooking);
+                    }
+                    foreach (string state in states)
                     {
                         if (!tavernClips.Contains(state) || !skin.DrawsAsMesh(state)) continue;
                         if (!skin.TryGetClip(state, out CharacterSkinDef.SkinClip clip))
                             throw new InvalidOperationException(
-                                $"{key} has no '{state}' clip: re-bake it from rig 12 with its clip add-ons first.");
+                                $"{key} has no '{state}' clip: re-bake it with its clip add-ons first.");
                         int rigFrames = (int)host.EvaluateNumber($"{g}.ANIMS['{state}'].frames");
                         if (rigFrames != clip.FrameCount)
                             throw new InvalidOperationException(
@@ -199,7 +216,7 @@ namespace HiddenHarbours.Tools.RigBaking
         static bool TryReadTrack(IRigScriptHost host, string preset, string state, int frames, in HeldPropFamily family,
                                  Dictionary<string, HeldPropMeshDef> pieceDefs, out ClipPropTrack track)
         {
-            string g = CharacterRigKit.Rig12.GlobalName;
+            string g = CharacterSkinExtractor.KitOf(host).GlobalName;
             string js = Literal(state), build = Literal(preset);
             // Per frame: piece|hand|px,py,pz|r0..r8 for each prop, ';' between props, '\n' between frames.
             string blob = host.EvaluateString(

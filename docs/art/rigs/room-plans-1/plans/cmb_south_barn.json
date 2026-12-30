@@ -1,0 +1,111 @@
+{
+ "form":1,
+ "id":"cmb.south_barn",
+ "place":"cumberland",
+ "building":"south_barn",
+ "name":"the south barn",
+ "use":"work",
+ "record":"structure.cmb_south_farm_barn",
+ "from":{"kit":"cumberland-rooms-1","plan":"plan/south_barn.plan.json","dialect":"house plus"},
+ "people":"cows, and whoever milks them",
+ "special":["the hay, up to the beam"],
+ "notes":[
+  "The ladder goes up to a closed hatch: the hayloft over it is not drawn.",
+  "The low cow house at the east end is one step down and has its own two doors."
+ ],
+ "assumed":null,
+ "outside":"CmbVillage_Barn_South.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[26,13],
+ "ground":[0,0],
+ "floor":0.15,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[
+    {
+     "file":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_south_barn.png",
+     "size":[836,364],
+     "pivot":[418,227],
+     "pivotZ":0,
+     "strips":"docs/art/rigs/cumberland-rooms-1/sheets/CmbRoom_south_barn_parts.png"
+    }
+   ],
+   "strips":[{"id":"part2","cell":[0,0,5,185],"pivot":[-260,151],"near":1.6},{"id":"part1","cell":[6,0,5,87],"pivot":[-260,-40],"near":6.3}],
+   "outline":[[[-13,-6.5],[13,-6.5],[13,6.5],[-13,6.5]]],
+   "rooms":[
+    {"id":"threshing_floor","name":"the threshing floor","kind":null,"floor":"haymow","wall":"stud","areas":[[-8.2,-6.3,12.8,6.3]]},
+    {"id":"cow_house","name":"the cow house","kind":null,"floor":"stable","wall":"studLimed","areas":[[-12.8,-6.3,-8.2,6.3]]}
+   ],
+   "partitions":[{"rect":[-8.26,3.2,-8.14,6.3],"high":0.9,"near":6.3,"strip":"part1"},{"rect":[-8.26,-6.3,-8.14,1.6],"high":0.9,"near":1.6,"strip":"part2"}],
+   "doorways":[{"at":[-8.2,2.4],"clear":1.6,"along":"y","kind":"doorway"}],
+   "doors":[
+    {"wall":"east","at":[-13,0],"line":[[-13,-0.575],[-13,0.575]],"clear":1.15,"drawn":0.95,"shut":false,"main":false,"room":"cow_house"},
+    {"wall":"north","at":[4.8,-6.5],"line":[[3.5,-6.5],[6.1,-6.5]],"clear":2.6,"drawn":2.6,"shut":false,"main":false,"room":"threshing_floor"},
+    {"wall":"south","at":[6.51,6.5],"line":[[5.225,6.5],[7.795,6.5]],"clear":2.57,"drawn":2.57,"shut":false,"main":true,"room":"threshing_floor"},
+    {"wall":"south","at":[1.54,6.5],"line":[[0.58,6.5],[2.5,6.5]],"clear":1.92,"drawn":1.92,"shut":false,"main":false,"room":"threshing_floor"},
+    {"wall":"south","at":[-1.51,6.5],"line":[[-2.47,6.5],[-0.55,6.5]],"clear":1.92,"drawn":1.92,"shut":false,"main":false,"room":"threshing_floor"},
+    {"wall":"south","at":[-6.49,6.5],"line":[[-7.725,6.5],[-5.255,6.5]],"clear":2.47,"drawn":2.47,"shut":false,"main":false,"room":"threshing_floor"},
+    {"wall":"south","at":[-10.59,6.5],"line":[[-11.325,6.5],[-9.855,6.5]],"clear":1.47,"drawn":1.47,"shut":false,"main":false,"room":"cow_house"}
+   ],
+   "windows":[
+    {"wall":"east","at":3,"width":0.9,"sill":0.85,"head":2.25,"drawn":false,"chosen":false},
+    {"wall":"east","at":-3,"width":0.9,"sill":0.85,"head":2.25,"drawn":false,"chosen":false},
+    {"wall":"north","at":10.8,"width":0.9,"sill":0.85,"head":2.25,"drawn":true,"chosen":false},
+    {"wall":"north","at":-5.2,"width":0.9,"sill":0.85,"head":2.25,"drawn":true,"chosen":false},
+    {"wall":"north","at":-10.6,"width":0.9,"sill":0.85,"head":2.25,"drawn":true,"chosen":false},
+    {"wall":"south","at":11,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"south","at":9,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"south","at":3.4,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"south","at":-3.6,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"south","at":-9,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"south","at":-12.2,"width":0.7,"sill":1.35,"head":2.15,"drawn":false,"chosen":false},
+    {"wall":"west","at":3,"width":0.9,"sill":0.85,"head":2.25,"drawn":false,"chosen":false},
+    {"wall":"west","at":-3,"width":0.9,"sill":0.85,"head":2.25,"drawn":false,"chosen":false}
+   ],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"hayMow.0","kit":"resort-and-harbour-fittings-1","key":"hayMow","options":{"w":6.2},"picture":"rf_hayMow_4b3ac_S","at":[9.5,-4.9],"z":0,"faces":"south","high":1.9,"rect":[6.4,-6.1,12.6,-3.7],"blocks":true,"mount":"ground","layer":"stand","near":-3.7},
+    {"id":"hayBales.1","kit":"resort-and-harbour-fittings-1","key":"hayBales","options":{"k":4,"high":3},"picture":"rf_hayBales_5e0e4_S","at":[10.6,-1.6],"z":0,"faces":"south","high":1.26,"rect":[8.7,-1.975,12.5,-1.225],"blocks":true,"mount":"ground","layer":"stand","near":-1.225},
+    {"id":"hayBales.2","kit":"resort-and-harbour-fittings-1","key":"hayBales","options":{"k":3,"high":2,"seed":4},"picture":"rf_hayBales_02600_S","at":[11.2,1.2],"z":0,"faces":"south","high":0.84,"rect":[9.775,0.825,12.625,1.575],"blocks":true,"mount":"ground","layer":"stand","near":1.575},
+    {"id":"loftLadder.3","kit":"resort-and-harbour-fittings-1","key":"loftLadder","picture":"rf_loftLadder_S","at":[1.9,-5.6],"z":0,"faces":"south","high":3,"rect":[1.55,-6.05,2.25,-5.15],"blocks":true,"mount":"ground","layer":"stand","near":-5.15},
+    {"id":"tackWall.4","kit":"resort-and-harbour-fittings-1","key":"tackWall","picture":"rf_tackWall_S","at":[-0.4,-6.3],"z":0,"faces":"south","high":1.95,"rect":[-1.5,-6.3,0.7,-6.1],"blocks":false,"mount":"wall","layer":"wall","near":0},
+    {"id":"grainBin.5","kit":"resort-and-harbour-fittings-1","key":"grainBin","picture":"rf_grainBin_S","at":[-2.6,-5.7],"z":0,"faces":"south","high":1.05,"rect":[-3.5,-6.125,-1.7,-5.275],"blocks":true,"mount":"ground","layer":"stand","near":-5.275},
+    {"id":"grainBin.6","kit":"resort-and-harbour-fittings-1","key":"grainBin","picture":"rf_grainBin_S","at":[-4.7,-5.7],"z":0,"faces":"south","high":1.05,"rect":[-5.6,-6.125,-3.8,-5.275],"blocks":true,"mount":"ground","layer":"stand","near":-5.275},
+    {"id":"barnPost.7","kit":"resort-and-harbour-fittings-1","key":"barnPost","options":{"h":3.2},"picture":"rf_barnPost_a2863_S","at":[6,-1.4],"z":0,"faces":"south","high":2.7,"rect":[5.85,-1.55,6.15,-1.25],"blocks":true,"mount":"ground","layer":"stand","near":-1.25},
+    {"id":"barnPost.8","kit":"resort-and-harbour-fittings-1","key":"barnPost","options":{"h":3.2},"picture":"rf_barnPost_a2863_S","at":[6,2.2],"z":0,"faces":"south","high":2.7,"rect":[5.85,2.05,6.15,2.35],"blocks":true,"mount":"ground","layer":"stand","near":2.35},
+    {"id":"barnPost.9","kit":"resort-and-harbour-fittings-1","key":"barnPost","options":{"h":3.2},"picture":"rf_barnPost_a2863_S","at":[-4.6,-1.4],"z":0,"faces":"south","high":2.7,"rect":[-4.75,-1.55,-4.45,-1.25],"blocks":true,"mount":"ground","layer":"stand","near":-1.25},
+    {"id":"barnPost.10","kit":"resort-and-harbour-fittings-1","key":"barnPost","options":{"h":3.2},"picture":"rf_barnPost_a2863_S","at":[-4.6,2.2],"z":0,"faces":"south","high":2.7,"rect":[-4.75,2.05,-4.45,2.35],"blocks":true,"mount":"ground","layer":"stand","near":2.35},
+    {"id":"handCart.11","kit":"resort-and-harbour-fittings-1","key":"handCart","picture":"rf_handCart_S","at":[-2.2,-1],"z":0,"faces":"south","high":0.7,"rect":[-2.6,-1.75,-1.8,-0.25],"blocks":true,"mount":"ground","layer":"stand","near":-0.25},
+    {"id":"stall.12","kit":"resort-and-harbour-fittings-1","key":"stall","options":{"w":2.6},"picture":"rf_stall_cff3c_S","at":[-6.7,-1],"z":0,"faces":"south","high":1.45,"rect":[-8,-2.15,-5.4,0.15],"blocks":true,"mount":"ground","layer":"stand","near":0.15},
+    {"id":"sackPile.13","kit":"resort-and-harbour-fittings-1","key":"sackPile","options":{"a":"rfRope","b":"rfLinen"},"picture":"rf_sackPile_b21db_S","at":[-7.2,-5.7],"z":0,"faces":"south","high":0.75,"rect":[-7.9,-6.1,-6.5,-5.3],"blocks":true,"mount":"ground","layer":"stand","near":-5.3},
+    {"id":"lampPost.14","kit":"resort-and-harbour-fittings-1","key":"lampPost","name":"barn lamp","picture":"rf_lampPost_S","at":[-1.5,-5.8],"z":0,"faces":"south","high":1.95,"rect":[-1.68,-5.98,-1.32,-5.62],"blocks":true,"mount":"ground","layer":"stand","near":-5.62},
+    {"id":"barrelRope.15","kit":"home-furniture-1","key":"barrelRope","way":"oak","picture":"Home_barrelRope_oak","frame":4,"at":[12.3,5.8],"z":0,"faces":"south","high":0.82,"rect":[12.04,5.54,12.56,6.06],"blocks":true,"mount":"ground","layer":"stand","near":6.06},
+    {"id":"handCart.16","kit":"resort-and-harbour-fittings-1","key":"handCart","options":{"load":0},"picture":"rf_handCart_b8176_S","at":[9.4,5.4],"z":0,"faces":"south","high":0.7,"rect":[9,4.65,9.8,6.15],"blocks":true,"mount":"ground","layer":"stand","near":6.15},
+    {"id":"stall.17","kit":"resort-and-harbour-fittings-1","key":"stall","options":{"w":2.1},"picture":"rf_stall_74d6c_S","at":[-9.4,-4.95],"z":0,"faces":"south","high":1.45,"rect":[-10.45,-6.1,-8.35,-3.8],"blocks":true,"mount":"ground","layer":"stand","near":-3.8},
+    {"id":"stall.18","kit":"resort-and-harbour-fittings-1","key":"stall","options":{"w":2.1},"picture":"rf_stall_74d6c_S","at":[-11.6,-4.95],"z":0,"faces":"south","high":1.45,"rect":[-12.65,-6.1,-10.55,-3.8],"blocks":true,"mount":"ground","layer":"stand","near":-3.8},
+    {"id":"milkCans.19","kit":"resort-and-harbour-fittings-1","key":"milkCans","picture":"rf_milkCans_S","at":[-12,5.4],"z":0,"faces":"south","high":0.62,"rect":[-12.6,5.1,-11.4,5.7],"blocks":true,"mount":"ground","layer":"stand","near":5.7},
+    {"id":"mopBucket.20","kit":"shop-fittings-1","key":"mopBucket","picture":"sf_mopBucket_S","at":[-8.7,5.6],"z":0,"faces":"south","high":1.4,"rect":[-8.925,5.4,-8.475,5.8],"blocks":true,"mount":"ground","layer":"stand","near":5.8},
+    {"id":"bench.21","kit":"home-furniture-1","key":"bench","way":"grey","picture":"Home_bench_grey","frame":6,"at":[-12.5,2.6],"z":0,"faces":"west","high":0.45,"rect":[-12.66,1.8,-12.34,3.4],"blocks":true,"mount":"ground","layer":"stand","near":3.4},
+    {"id":"hayBales.22","kit":"resort-and-harbour-fittings-1","key":"hayBales","options":{"k":1,"high":2},"picture":"rf_hayBales_89c1f_S","at":[-12.2,-1.6],"z":0,"faces":"south","high":0.84,"rect":[-12.675,-1.975,-11.725,-1.225],"blocks":true,"mount":"ground","layer":"stand","near":-1.225}
+   ],
+   "places":[
+    {"use":"sit","on":"bench.21","at":[-12.5,2.15],"z":0.45,"faces":"west"},
+    {"use":"sit","on":"bench.21","at":[-12.5,3.05],"z":0.45,"faces":"west"},
+    {"use":"stand","on":"loftLadder.3","at":[1.9,-4.7],"faces":"north"},
+    {"use":"stand","on":"grainBin.5","at":[-2.6,-4.75],"faces":"north"},
+    {"use":"stand","on":"grainBin.6","at":[-4.7,-4.75],"faces":"north"},
+    {"use":"stand","on":"stall.12","at":[-6.7,0.5],"faces":"north"},
+    {"use":"stand","on":"stall.17","at":[-9.4,-3.45],"faces":"north"},
+    {"use":"stand","on":"stall.18","at":[-11.6,-3.45],"faces":"north"}
+   ],
+   "lamps":[{"id":"lampPost.14","name":"barn lamp","at":[-1.5,-5.7],"z":1.6,"drawn":true}],
+   "lit":{"evening":["lampPost.14"],"night":["lampPost.14"]},
+   "sets":{},
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}

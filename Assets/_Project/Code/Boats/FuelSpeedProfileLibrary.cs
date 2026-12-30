@@ -4,12 +4,12 @@ using UnityEngine;
 namespace HiddenHarbours.Boats
 {
     /// <summary>
-    /// The authored index of every <see cref="FuelSpeedProfileDef"/>, so the live fuel meter can find
+    /// The live index of each independently driven hull's <see cref="FuelSpeedProfileDef"/>, so the live fuel meter can find
     /// a hull's fuel curve without the hull Def naming it. The <see cref="AmbientFleetLibrary"/>
     /// pattern exactly: the profiles live in <c>Data/Boats/FuelSpeed</c> (one entity per file,
     /// ADR 0003), this one asset gathers the refs and lives in <c>Resources</c>.
     ///
-    /// <para>Append-only: a new hull = a new profile asset + one entry here. A hull with no entry is
+    /// <para>Towed hulls keep their zero-burn profiles outside Resources so their art stays out of the island demo. A hull with no entry is
     /// not an error; her tank keeps the old throttle curve. Pure content metadata, never saved.</para>
     /// </summary>
     [CreateAssetMenu(menuName = "Hidden Harbours/Fuel Speed Profile Library", fileName = "FuelSpeedProfileLibrary")]

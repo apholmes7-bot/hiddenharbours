@@ -1,0 +1,20 @@
+{
+  "note": "Made-up records, only for the pictures in review/. Nothing here is game data.",
+  "caught": {
+    "fish.atlantic_cod": { "count": 12, "kg": 7.5, "day": 12, "clock": "06:40", "place": "South Water" },
+    "fish.soft_shell_clam": { "count": 48, "kg": 0.09, "day": 2, "clock": "11:20", "place": "St Peters" },
+    "wildlife.grey_seal": { "pictures": 4, "day": 3, "clock": "07:10", "place": "St Peters" }
+  },
+  "worst": { "count": 999, "pictures": 999, "day": 999, "clock": "23:59", "place": "Nine Mile Creek" },
+  "photos": [
+    { "cell": [0, 0], "caption": "4 grey seals", "when": "Day 3", "place": "St Peters", "asked": "Odile" },
+    { "cell": [4, 1], "caption": "3 pilot whales", "when": "Day 19", "place": "South Water" },
+    { "cell": [8, 1], "caption": "Humpback whale", "when": "Day 24", "place": "South Water" },
+    { "cell": [6, 1], "caption": "Minke whale", "when": "Day 21", "place": "South Water" },
+    { "cell": [2, 1], "caption": "Harbour porpoise", "when": "Day 9", "place": "St Peters" },
+    { "cell": [1, 0], "caption": "Grey seal", "when": "Day 4", "place": "St Peters" },
+    { "cell": [7, 2], "caption": "Humpback whale", "when": "Day 25", "place": "South Water" },
+    { "cell": [11, 1], "caption": "Humpback whale", "when": "Day 26", "place": "South Water" }
+  ],
+  "tide": { "day": 12, "hour": 8.35, "amplitude": 2.2, "mean": 0, "phaseHours": 1, "periodHours": 12.4206, "lunarDays": 28, "neap": 0.45, "bareBelow": 0 }
+}

@@ -29,6 +29,7 @@ Shader "HiddenHarbours/HullSunShadow"
             #pragma target 3.5
             #pragma target 4.5 HH_DECK_SHADOW
             #pragma multi_compile_local _ HH_DECK_SHADOW
+            #include "Include/SunReceiver.hlsl"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -45,7 +46,7 @@ Shader "HiddenHarbours/HullSunShadow"
             uint _HHLiftLevels, _HHShownRoles;
             float4 _HHRoleLiftMasks[31];
             struct Attributes { float3 positionOS:POSITION; float3 normalOS:NORMAL; float4 level:TEXCOORD0; float2 part:TEXCOORD1; };
-            struct Varyings { float4 positionCS:SV_POSITION; nointerpolation float4 level:TEXCOORD0; nointerpolation float part:TEXCOORD1; float3 rig:TEXCOORD2; float2 worldXY:TEXCOORD3; };
+            struct Varyings { float4 positionCS:SV_POSITION; nointerpolation float4 level:TEXCOORD0; nointerpolation float part:TEXCOORD1; float3 rig:TEXCOORD2; float2 worldXY:TEXCOORD3; float height:TEXCOORD4; };
 #ifdef HH_DECK_SHADOW
             struct DeckTriangle { float4 a,b,c,n; };
             struct DeckNode { float4 low,high; };
@@ -91,6 +92,7 @@ Shader "HiddenHarbours/HullSunShadow"
             Varyings vert(Attributes v)
             {
                 Varyings o;
+                o.height = 0;
 #ifdef HH_DECK_SHADOW
                 o.positionCS=TransformObjectToHClip(v.positionOS);
                 o.worldXY=TransformObjectToWorld(v.positionOS).xy;
@@ -98,6 +100,7 @@ Shader "HiddenHarbours/HullSunShadow"
 #else
                 float3 p = mul(_HHSunPose,float4(v.positionOS,1)).xyz;
                 float height = max(0.0,p.z + _HHSunProjection.w);
+                o.height = height * sqrt(saturate(1 - _HHSunProjection.z * _HHSunProjection.z));
                 float2 flat = float2(p.x,p.y*_HHSunProjection.z + _HHSunWaterline) + height*_HHSunProjection.xy;
                 o.positionCS = TransformObjectToHClip(float3(flat,0));
                 o.worldXY = TransformObjectToWorld(float3(flat,0)).xy;
@@ -125,6 +128,7 @@ Shader "HiddenHarbours/HullSunShadow"
                 if(!DeckRayHit(i.rig,_HHDeckSunRay,true))discard;
 #else
                 if (a > 0.5/255.0 && own) discard;
+                HHCheckSunReceiver(i.positionCS.xy, i.height);
 #endif
                 // The deck-shadow variant lies on the boat's own deck, never on water: no breakup there.
 #ifdef HH_DECK_SHADOW

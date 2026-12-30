@@ -1,0 +1,47 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.modern_3500_screen",
+ "dash": "vehicle_dash.modern_3500",
+ "kind": "screen",
+ "size": [212, 70],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/modern_3500_screen_body.png",
+  "cell": [212, 70],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "picture",
+   "at": [82, 4],
+   "frames": 20,
+   "columns": 20,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [48, 62],
+   "drive": "frame = round((1 - steer) * 2) + 5 if braking + 10 if the headlamps are lit; none in off or broken",
+   "value": {
+    "value": "screen",
+    "source": "VehicleController.Steer and Brake, and RoadLamps",
+    "status": "live",
+    "of": [
+     "steer",
+     "brake",
+     "headlamps"
+    ]
+   },
+   "sheet": "sheets/modern_3500_screen_picture.png"
+  }
+ ],
+ "bytes": 713600
+}

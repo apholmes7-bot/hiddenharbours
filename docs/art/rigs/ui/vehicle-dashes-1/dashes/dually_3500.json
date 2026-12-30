@@ -1,0 +1,139 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.dually_3500",
+ "title": "Dually pickup",
+ "shape": "band",
+ "size": [1280, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.dually_3500",
+   "top_speed": 11,
+   "reverse": 4
+  }
+ ],
+ "speed_full_scale": 12.5,
+ "stack": [
+  {
+   "piece": "dash_piece.dually_3500_door",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.dually_3500_driver",
+   "at": [190, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.dually_3500_centre",
+   "at": [530, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.dually_3500_passenger",
+   "at": [850, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.dually_3500_paint",
+   "at": [0, 10],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.dually_3500_speed",
+   "at": [300, 48],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.dually_3500_lamps",
+   "at": [486, 54],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.dually_3500_lamp_switch",
+   "at": [614, 53],
+   "layer": "part",
+   "rest": 0
+  },
+  {
+   "piece": "dash_piece.dually_3500_wheel",
+   "at": [258, 26],
+   "layer": "wheel"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [300, 48, 144, 42],
+   "holds": "dash_piece.dually_3500_speed",
+   "blank": "dash_piece.dually_3500_blank"
+  }
+ ],
+ "tile": "dash_piece.dually_3500_tile",
+ "phone": {
+  "rows": 104,
+  "x": 70,
+  "width": 844,
+  "pedals_from": 782,
+  "note": "the stretch shown; the last 132 are under the pedals"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [266, 44, 78, 60],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [402, 44, 74, 60],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "horn",
+   "rect": [350, 60, 44, 44],
+   "control": "horn",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "lamps",
+   "rect": [606, 50, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "get out",
+   "rect": [92, 58, 80, 44],
+   "control": "get_out",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [52, 6],
+  "rows": [
+   "lllllll..lllllllllllllllllllllllllllllllll..........",
+   "dddddddlldddwwwwwwddddddddddddddddddddddddllllllllll",
+   "dddddddddddwddfdddwddddddddddddddddddddddddddddddddd",
+   "ddddddddddwddddddddwdddddddddddddddddddddddddddddddd",
+   "dddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "ddddddddddwddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 9921164
+}

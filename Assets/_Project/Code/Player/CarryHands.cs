@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 using HiddenHarbours.Art;
 
@@ -586,6 +587,7 @@ namespace HiddenHarbours.Player
             RememberParent(side, home);
             _lastTaken = container;
             container.OnLifted(this);
+            NoteTakenUp(container);
 
             container.Transform.SetParent(transform, worldPositionStays: false);
             ApplyCarriedPose();
@@ -652,14 +654,25 @@ namespace HiddenHarbours.Player
                                ? remembered
                                : null;
             thing.Transform.SetParent(parent, worldPositionStays: false);
+            if (parent == null) LeaveInThisRegion(thing.Transform.gameObject);
             thing.Transform.position = feet;
 
             thing.OnPlaced();
             if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
+            NoteSetDownAshore(thing, feet, DrawnHeadingDegrees);
             TakeBackSlung();
             // Where it lands is decided above; its picture follows his hands until the set-down lets go.
             if (settles) BeginSettle(thing, feet);
             return CarryRefusal.None;
+        }
+
+        // Unparented from him it would stay in the scene he lives in, which no region hop ever hides: a rod
+        // left at one harbour then lay at the same spot in every other. It goes to the region he stands in.
+        private static void LeaveInThisRegion(GameObject thing)
+        {
+            Scene region = SceneManager.GetActiveScene();
+            if (!Application.isPlaying || !region.IsValid() || !region.isLoaded || thing.scene == region) return;
+            SceneManager.MoveGameObjectToScene(thing, region);
         }
 
         bool IDeckLoadingHands.LoadOnto(IDeckSetDown deck, Vector3 spot) =>
@@ -755,6 +768,7 @@ namespace HiddenHarbours.Player
         private void LateUpdate()
         {
             KeepWaitingHeld();
+            KeepGround();
             KeepBag();
             PoseSettling();
             if (IsCarrying) ApplyCarriedPose();

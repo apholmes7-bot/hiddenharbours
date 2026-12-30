@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HiddenHarbours.Core
@@ -85,18 +86,18 @@ namespace HiddenHarbours.Core
                  "drive slot this is the gear lamps' column, right of the lever window.")]
         public HelmPieceDef Art;
 
-        public HelmBandSlot(HelmBandPieceKind kind, int width)
-        {
-            Kind = kind;
-            Width = width;
-            Art = null;
-        }
+        /// <summary>The drive place's own lever (null = the lever the rig draws). A hull's own strip sets it
+        /// in memory; the shared layouts have none.</summary>
+        [NonSerialized] public HelmPieceDef Lever;
+
+        public HelmBandSlot(HelmBandPieceKind kind, int width) : this(kind, width, null) { }
 
         public HelmBandSlot(HelmBandPieceKind kind, int width, HelmPieceDef art)
         {
             Kind = kind;
             Width = width;
             Art = art;
+            Lever = null;
         }
     }
 
@@ -160,6 +161,10 @@ namespace HiddenHarbours.Core
                  "Read only when the band carries such a piece.")]
         public HelmBandDialSpec Dials = HelmBandDialSpec.Default;
 
+        /// <summary>Leave an empty mount clear, because what stands behind the strip shows its blank plate.
+        /// Set only on a layout made in memory from a hull's own dash; never authored.</summary>
+        [NonSerialized] public bool ClearEmptyMounts;
+
         /// <summary>Does this layout name <paramref name="rig"/> as one it is the default band for?</summary>
         public bool IsDefaultFor(ConsoleRigKind rig)
         {
@@ -176,6 +181,30 @@ namespace HiddenHarbours.Core
             int w = 0;
             for (int i = 0; i < side.Length; i++) w += side[i].Width;
             return w;
+        }
+
+        // ---- the loaded layouts ----------------------------------------------------------------------
+
+        private static readonly List<HelmBandLayoutDef> s_loaded = new List<HelmBandLayoutDef>();
+
+        /// <summary>Every layout in memory now, made ones included. Loads nothing: for telling which art a
+        /// shared strip holds.</summary>
+        public static IReadOnlyList<HelmBandLayoutDef> Loaded => s_loaded;
+
+        private void OnEnable()
+        {
+            Delist(this);
+            s_loaded.Add(this);
+        }
+
+        private void OnDisable() => Delist(this);
+
+        // Told apart by reference, never by Contains or Remove. The engine can drop a layout without a word
+        // to it, and its dead entry then equals the same asset loaded again and would keep that one out.
+        private static void Delist(HelmBandLayoutDef layout)
+        {
+            for (int i = s_loaded.Count - 1; i >= 0; i--)
+                if (ReferenceEquals(s_loaded[i], layout) || s_loaded[i] == null) s_loaded.RemoveAt(i);
         }
 
         // ---- the shipped layouts ---------------------------------------------------------------------

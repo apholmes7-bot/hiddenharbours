@@ -1,0 +1,98 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Dock_Pier",
+ "kind": "cmbDockGroup",
+ "name": "At the head of the pier: a tote of ice and fish, a coil of rope",
+ "defType": "SetPieceDef",
+ "near": "pier.cmb_main_pier",
+ "scene": "keyscene.cmb_marina",
+ "at": [
+  226,
+  -127.4
+ ],
+ "z": 3.4,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_marina, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Dock_Pier.png",
+  "w": 27,
+  "h": 37,
+  "pivotPx": [
+   15,
+   19
+  ],
+  "pivotUnity": [
+   0.555556,
+   0.486486
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 0.8,
+  "d": 1.35
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "fish",
+   "pts": [
+    [
+     -0.45,
+     -0.05
+    ],
+    [
+     0.35,
+     -0.05
+    ],
+    [
+     0.35,
+     0.55
+    ],
+    [
+     -0.45,
+     0.55
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "ropeCoil",
+   "pts": [
+    [
+     -0.28,
+     -0.8
+    ],
+    [
+     0.32,
+     -0.8
+    ],
+    [
+     0.32,
+     -0.2
+    ],
+    [
+     -0.28,
+     -0.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.8,
+  "pivotYOffsetUnits": -0.514,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

@@ -11,7 +11,7 @@ namespace HiddenHarbours.Art.Editor
     public sealed class TerrainArrayImporter : ScriptedImporter
     {
         // Increment for packing/decoding/layout semantics, including changes in helper code.
-        public const int Version = 1;
+        public const int Version = 3;
         static readonly string[] CodeDependencies =
         {
             "Assets/_Project/Art/Editor/TerrainArrayImporter.cs",

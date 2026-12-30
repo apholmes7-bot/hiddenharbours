@@ -3,7 +3,7 @@
   "exportSymbol": "BunkTrailerIso",
   "kind": "towed_bodies",
   "label": "Bunk trailer",
-  "derivedFromRigSha256": "a7d53840374e00c40de438cb1a69147d7fb6ab967069b116f69fbc5fd17bb5cc",
+  "derivedFromRigSha256": "446cb5eb2840dc4f6423eeaa4248661adc114e23dad42564611a9030bc33f42a",
   "variant": "bunk",
   "cargo_schema": "fleet-cargo/1",
   "frame": {
@@ -251,7 +251,7 @@
             "side": "L",
             "axle": 1,
             "first": 130,
-            "count": 289
+            "count": 153
           },
           "wheelR1": {
             "pivot": [
@@ -268,8 +268,8 @@
             "units": "revolutions",
             "side": "R",
             "axle": 1,
-            "first": 443,
-            "count": 289
+            "first": 307,
+            "count": 153
           }
         }
       },
@@ -359,7 +359,7 @@
       "LETTERING": [
         {
           "side": "right",
-          "face": 888,
+          "face": 616,
           "quad": [
             [
               0.938,
@@ -753,7 +753,7 @@
       ],
       "rig": "trailer-kit-2/bunk/bunk.rig.js",
       "sidecar": "trailer-kit-2/bunk/bunk.gameplay.json",
-      "derivedFromRigSha256": "a7d53840374e00c40de438cb1a69147d7fb6ab967069b116f69fbc5fd17bb5cc"
+      "derivedFromRigSha256": "446cb5eb2840dc4f6423eeaa4248661adc114e23dad42564611a9030bc33f42a"
     },
     "bunk_punt": {
       "id": "vehiclemesh.trailer_bunk_punt",
@@ -972,7 +972,7 @@
             "side": "L",
             "axle": 1,
             "first": 130,
-            "count": 289
+            "count": 153
           },
           "wheelR1": {
             "pivot": [
@@ -989,8 +989,8 @@
             "units": "revolutions",
             "side": "R",
             "axle": 1,
-            "first": 443,
-            "count": 289
+            "first": 307,
+            "count": 153
           }
         }
       },
@@ -1090,7 +1090,7 @@
       "LETTERING": [
         {
           "side": "right",
-          "face": 912,
+          "face": 640,
           "quad": [
             [
               0.958,
@@ -1511,7 +1511,7 @@
       ],
       "rig": "trailer-kit-2/bunk/bunk.rig.js",
       "sidecar": "trailer-kit-2/bunk/bunk.gameplay.json",
-      "derivedFromRigSha256": "a7d53840374e00c40de438cb1a69147d7fb6ab967069b116f69fbc5fd17bb5cc"
+      "derivedFromRigSha256": "446cb5eb2840dc4f6423eeaa4248661adc114e23dad42564611a9030bc33f42a"
     }
   }
 }

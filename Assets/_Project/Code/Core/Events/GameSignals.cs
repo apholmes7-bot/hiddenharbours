@@ -132,8 +132,14 @@ namespace HiddenHarbours.Core
             : this(boatId, pricePaid, default) { }
 
         public BoatPurchased(string boatId, int pricePaid, TradeCounterparty counterparty)
+            : this(boatId, pricePaid, counterparty, "") { }
+
+        public readonly string DeliveryBerthId;
+
+        public BoatPurchased(string boatId, int pricePaid, TradeCounterparty counterparty, string deliveryBerthId)
         {
             BoatId = boatId; PricePaid = pricePaid;
+            DeliveryBerthId = deliveryBerthId ?? "";
             Counterparty = counterparty;
         }
     }
@@ -196,8 +202,11 @@ namespace HiddenHarbours.Core
         /// <summary>Her authored framing — <c>VehicleDef.CameraWorldHeightMeters</c>.</summary>
         public readonly float CameraWorldHeightMeters;
 
-        public ActiveVehicleChanged(string vehicleId, float cameraWorldHeightMeters)
+        public readonly IDriveSeat Seat;
+
+        public ActiveVehicleChanged(string vehicleId, float cameraWorldHeightMeters, IDriveSeat seat = null)
         {
+            Seat = seat;
             VehicleId = vehicleId;
             CameraWorldHeightMeters = cameraWorldHeightMeters;
         }
@@ -335,7 +344,12 @@ namespace HiddenHarbours.Core
     public readonly struct DevNotice
     {
         public readonly string Text;
-        public DevNotice(string text) { Text = text; }
+        public readonly bool ReplacesBoatNotice;
+        public DevNotice(string text, bool replacesBoatNotice = false)
+        {
+            Text = text;
+            ReplacesBoatNotice = replacesBoatNotice;
+        }
     }
 
     /// <summary>

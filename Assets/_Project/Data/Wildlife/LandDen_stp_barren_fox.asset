@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2ab51a486d4c0fb8a48a4f389bbb33, type: 3}
+  m_Name: LandDen_stp_barren_fox
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandDenDef
+  Id: den.stp_barren_fox
+  RegionId: region.st_peters
+  Species: {fileID: 11400000, guid: ccf6ce1f44d84c1394a8ddc60fbfcab9, type: 2}
+  Range:
+    den: den
+    heading: 4
+    apart: 1.5
+    coat: 
+    slots:
+    - a
+    - b
+    nodes:
+    - key: den
+      x: 34
+      y: 69.2
+    - key: k1
+      x: 34
+      y: 65.5
+    - key: k2
+      x: 37
+      y: 66.5
+    - key: n1
+      x: 37
+      y: 56.5
+    - key: w1
+      x: 31.2
+      y: 50.7
+    - key: w2
+      x: 32.6
+      y: 51.6
+    - key: m
+      x: 45
+      y: 54.5
+    - key: c1
+      x: 50.5
+      y: 52.5
+    - key: c2
+      x: 54
+      y: 52
+    - key: e0
+      x: 62
+      y: 55.5
+    - key: e1
+      x: 73.7
+      y: 54.4
+    - key: e2
+      x: 70.7
+      y: 51.4
+    - key: hole
+      x: 77.8
+      y: 69.3
+    - key: g0
+      x: 69
+      y: 61
+    - key: h1
+      x: 75
+      y: 65.8
+    - key: b1
+      x: 37
+      y: 47.5
+    - key: b2
+      x: 66
+      y: 49.5
+    - key: s1
+      x: 32
+      y: 61.8
+    - key: rock
+      x: 84.2
+      y: 51.4
+    legs:
+    - a: den
+      b: k1
+    - a: k1
+      b: k2
+    - a: k1
+      b: s1
+    - a: s1
+      b: n1
+    - a: n1
+      b: w2
+    - a: w1
+      b: w2
+    - a: m
+      b: c1
+    - a: c1
+      b: c2
+    - a: c1
+      b: e0
+    - a: c2
+      b: e0
+    - a: c2
+      b: b2
+    - a: e0
+      b: b2
+    - a: e0
+      b: e1
+    - a: e1
+      b: e2
+    - a: e0
+      b: g0
+    - a: g0
+      b: h1
+    - a: h1
+      b: hole
+    - a: e2
+      b: rock
+    - a: w2
+      b: b1
+    - a: n1
+      b: m
+    roam:
+    - node: b1
+      seasons: 15
+    - node: m
+      seasons: 15
+    - node: b2
+      seasons: 15
+    - node: e0
+      seasons: 15
+    - node: w1
+      seasons: 6
+    - node: h1
+      seasons: 15
+    lookouts:
+    - nodes:
+      - k1
+      - k2
+    - nodes:
+      - w1
+      - w2
+    - nodes:
+      - c1
+      - c2
+    - nodes:
+      - e1
+      - e2
+    bask:
+    - k1
+    - k2
+    cover:
+    - den
+    - hole
+    - rock
+  Mouths:
+  - x: 34
+    y: 69.7
+  - x: 77.8
+    y: 69.8

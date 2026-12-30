@@ -17,8 +17,9 @@ MonoBehaviour:
   CommonsId: "commons.st_peters.flake_yard"
   RouteId: "route.stpeters.barren_gap"
   KitPiece: "lanternPost"
-  Position: {x: 42.42, y: 30.284264}
+  Position: {x: 42.42, y: 30.085}
   Preset: "HungLantern"
-  LitBy: "lit at dusk by the cannery hands at the cream saltbox"
-  Reach: 3.6
-  CastsShadow: 1
+  LitBy: "dusk, by the cannery hands"
+  Reach: 12
+  IntensityScale: 1.7
+  CastsShadow: 0

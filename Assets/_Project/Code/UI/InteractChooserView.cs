@@ -223,7 +223,7 @@ namespace HiddenHarbours.UI
             _hasCursorArt = cursorArt != null;
 
             RectTransform screen = PaperUi.MakeScreen(transform, "InteractChooser_Canvas",
-                                                      InteractPopupLayout.SortingOrder);
+                                                      ReadingSurface.Chooser);
             _canvasGo = screen.parent.gameObject;
             // A kit pixel is ArtScale reference units, so a 9-slice border of N kit pixels must draw N x
             // ArtScale units: the canvas's reference PPU is the sprites' PPU times the art scale (the

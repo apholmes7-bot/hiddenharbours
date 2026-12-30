@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa78a6b7f843beb163b5f42ea700ff, type: 3}
+  m_Name: StPetersLadder
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.PlayerBerth
+  Id: player_berth.st_peters_ladder
+  RegionId: region.st_peters
+  Approach:
+    serializedVersion: 2
+    x: 225
+    y: -2
+    width: 13
+    height: 4.533452
+  Face: {x: 232.35, y: 2.533452}
+  Gap: 0.4
+  NorthHead: 0
+  Heading: 270
+  Length: 12.9
+  HalfBeam: 2.4
+  Draught: 1.4
+  Roads: {x: 315, y: 0}

@@ -1,0 +1,214 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee76649f87a8cfd4890261ca9a64ffa3, type: 3}
+  m_Name: MusselBoatIso_IslandWhite
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPaintSchemeDef
+  Id: paint.mussel_boat_island_white
+  Label: ISLAND WHITE
+  Note: 'White topsides, a blue sheer stripe and rail, red oxide bottom: the working
+    white of the island fleet.'
+  HullMeshId: hullmesh.mussel_boat_iso
+  SourceRigPath: docs/art/rigs/musselBoatIsoRig.js
+  RigPaintId: island-white
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279244350
+    - serializedVersion: 2
+      rgba: 4279771738
+    - serializedVersion: 2
+      rgba: 4280430714
+    - serializedVersion: 2
+      rgba: 4281090198
+    - serializedVersion: 2
+      rgba: 4281288104
+    - serializedVersion: 2
+      rgba: 4282736061
+    - serializedVersion: 2
+      rgba: 4284710096
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4287267964
+    - serializedVersion: 2
+      rgba: 4289110682
+    - serializedVersion: 2
+      rgba: 4290756535
+    - serializedVersion: 2
+      rgba: 4292138960
+    - serializedVersion: 2
+      rgba: 4293126628
+    - serializedVersion: 2
+      rgba: 4293784560
+    - serializedVersion: 2
+      rgba: 4294310905
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283903759
+    - serializedVersion: 2
+      rgba: 4286860569
+    - serializedVersion: 2
+      rgba: 4289292326
+    - serializedVersion: 2
+      rgba: 4291199290
+    - serializedVersion: 2
+      rgba: 4292450903
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4284441951
+    - serializedVersion: 2
+      rgba: 4285758582
+    - serializedVersion: 2
+      rgba: 4287206029
+    - serializedVersion: 2
+      rgba: 4288522146
+    - serializedVersion: 2
+      rgba: 4289772470
+    - serializedVersion: 2
+      rgba: 4290956488
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702288
+    - serializedVersion: 2
+      rgba: 4280754461
+    - serializedVersion: 2
+      rgba: 4282004011
+    - serializedVersion: 2
+      rgba: 4283319613
+    - serializedVersion: 2
+      rgba: 4284701778
+    - serializedVersion: 2
+      rgba: 4286281323
+    - serializedVersion: 2
+      rgba: 4288255114
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4287860358
+    - serializedVersion: 2
+      rgba: 4289637026
+    - serializedVersion: 2
+      rgba: 4291217087
+    - serializedVersion: 2
+      rgba: 4292336598
+    - serializedVersion: 2
+      rgba: 4293258216
+    - serializedVersion: 2
+      rgba: 4293850354
+    - serializedVersion: 2
+      rgba: 4294376699
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282409071
+    - serializedVersion: 2
+      rgba: 4283661197
+    - serializedVersion: 2
+      rgba: 4284978601
+    - serializedVersion: 2
+      rgba: 4286558147
+    - serializedVersion: 2
+      rgba: 4288267991
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280359955
+    - serializedVersion: 2
+      rgba: 4281937953
+    - serializedVersion: 2
+      rgba: 4283319091
+    - serializedVersion: 2
+      rgba: 4286211400
+    - serializedVersion: 2
+      rgba: 4288778603
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279248490
+    - serializedVersion: 2
+      rgba: 4279514256
+    - serializedVersion: 2
+      rgba: 4279912120
+    - serializedVersion: 2
+      rgba: 4280704727
+    - serializedVersion: 2
+      rgba: 4282285294
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283385651
+    - serializedVersion: 2
+      rgba: 4285096007
+    - serializedVersion: 2
+      rgba: 4287266143
+    - serializedVersion: 2
+      rgba: 4289569670
+    - serializedVersion: 2
+      rgba: 4291412649
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282925370
+    - serializedVersion: 2
+      rgba: 4284899158
+    - serializedVersion: 2
+      rgba: 4287399290
+    - serializedVersion: 2
+      rgba: 4289833887
+    - serializedVersion: 2
+      rgba: 4292005571
+    - serializedVersion: 2
+      rgba: 4293848550
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280175196
+    - serializedVersion: 2
+      rgba: 4280836730
+    - serializedVersion: 2
+      rgba: 4281629848
+    - serializedVersion: 2
+      rgba: 4282685109
+    - serializedVersion: 2
+      rgba: 4284133069
+    - serializedVersion: 2
+      rgba: 4285842142
+    - serializedVersion: 2
+      rgba: 4287812842
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0

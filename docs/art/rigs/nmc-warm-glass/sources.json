@@ -19,7 +19,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-warm-glass/lib/buildings.cjs",
-   "sha256Lf": "38a149350e9f3f4d1ce749eaa3f1cd2734563c5fa0cee2f07000ce7f6ae500b6"
+   "sha256Lf": "027171e7f6a8b4408daa6dd04c388db57995d952284bd4ddc7bb919e11947ed7"
   }
  ],
  "kits": [
@@ -157,7 +157,7 @@
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior.png",
-   "daySha256Pixels": "f90bfbe4e0454f2ffa333da504feaa7c836e35d7158c9d521cb95f32204d42f9",
+   "daySha256Pixels": "1f6cf449579f1d3923ef4963cc8e21d52f38120735c61be391b94ec831bf552f",
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior_glow.png",
    "glowSha256Pixels": "eb38f6d30d2030222f805b2c376e5aa3588622b2785ebafd7f7bfdb0b0bcc5ad",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior_lamps.json",

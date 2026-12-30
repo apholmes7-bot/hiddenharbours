@@ -1,0 +1,15 @@
+{
+ "id": "wildlife.snowshoe_hare", "idIsProposal": true, "displayName": "Snowshoe hare", "idle": "stand", "winterCoat": true,
+ "beatSeconds": 40,
+ "travel": { "farMetres": 3, "far": "hop", "near": "creep" },
+ "out": [[4.5, 9.5], [17.5, 1]],
+ "momentHours": [[5, 9], [18, 22]],
+ "share": 1,
+ "bask": null,
+ "acts": {
+  "moment": { "filler": "feed", "phrases": [[{ "s": "feed", "t": [2, 4] }, { "s": "rise" }, { "s": "upright", "t": [5.5, 9] }, { "s": "rise", "rev": true }, { "s": "feed", "t": [2, 5] }], [{ "s": "stand", "t": [1, 2] }, { "s": "wash", "t": [2, 4] }, { "s": "stand", "t": [0.8, 1.6] }]] },
+  "roam": { "filler": "stand", "phrases": [[{ "s": "feed", "t": [5, 9], "free": 1 }, { "s": "alert", "t": [1.5, 3], "free": 1 }], [{ "s": "stand", "t": [1, 2] }, { "s": "wash", "t": [2, 5] }, { "s": "sit", "t": [4, 8] }]] }
+ },
+ "staysHome": { "wind": 15, "sea01": 0.85, "rain": 0.85, "snow": 0.85, "visibility": 0.05 },
+ "react": { "look": 10, "leave": 5, "upwind": 1.5, "downwind": 0.7, "fullScentWind": 4, "stillSpeed": 0.15, "startleSpeed": 1.4, "sprintSpeed": 3.4, "alertSeconds": 3, "settleSeconds": 6, "walkSeconds": 14, "fleeSeconds": 4, "hideSeconds": 25, "returnSeconds": 12 }
+}

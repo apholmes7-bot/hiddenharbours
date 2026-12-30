@@ -187,7 +187,54 @@ for(const [key,at] of [
   fixture(key,'tree',at,({tree})=>tree('sapling',1,1),end,home.face);
 }
 
+// Append to the free shelves. The island's cells and lighting stay byte-for-byte
+// where they were. Coordinates are relative to each committed sprite's ground pivot.
+const islandCount=pieces.length;
+function trim(host,draw,until=24) {
+  fixture(host,'facade',[0,0],draw,until);
+  pieces.at(-1).gain=.52;
+}
+const front='structure.nmc_main_street_';
+trim(front+'flowers',({swag})=>swag([-86,39],[86,39],9,9,true));
+trim(front+'antiques',({swag,wreath})=>{
+  swag([-92,40],[92,40],11,12);
+  wreath(2,75,9);
+});
+trim(front+'west_block',({swag})=>{
+  swag([-199,33],[-5,33],10,10,true);
+  swag([3,33],[200,33],12,8);
+});
+trim(front+'outfitter',({swag})=>swag([-99,32],[99,32],10,9,true));
+trim(front+'corner_block',({swag})=>{
+  swag([-176,40],[-43,40],8,10);
+  swag([-39,40],[100,40],9,12,true);
+});
+for(const [prefix,count] of [['water_street',7],['route_91_town',2],
+                              ['main_street_lot',1],['water_street_east',3]]){
+  for(let i=1;i<=count;i++) trim('prop.nmc_'+prefix+'_lamp_'+i,({wreath,bulb})=>{
+    wreath(0,76,7);
+    if(i%2) bulb(0,67,amber,true);
+  });
+}
+pieces.push({...pieces.find(p=>p.slot==='green'),host:'structure.nmc_square_fountain',footX:154,footY:113});
+trim('structure.nmc_restaurant',({swag,wreath})=>{
+  swag([-248,-23],[-65,-23],10,9,true);
+  swag([35,-23],[237,-23],12,10);
+  wreath(-14,-39,9);
+});
+trim('structure.nmc_shed_hughie',({swag})=>swag([-72,7],[72,7],9,9,true));
+fixture('Moored_owner.campbell_hughie','boat',[0,0],({swag})=>{
+  swag([0,0],[132,0],8,11);
+},24,90);
+Object.assign(pieces.at(-1),{
+  mast:{x:0,y:0,z:3.5},rail:{x:0,y:-4,z:1.1},from:{x:0,y:0},to:{x:132,y:0},gain:.5
+});
+
+trim('lanternPost_4',({swag})=>swag([0,55],[505,55],24,19));
+const creek=pieces.splice(islandCount);
+
 if(!process.argv.includes('--layout-only')) png.write(root+'/Art/Foliage/Festive.png',size,size,atlas);
 fs.writeFileSync(root+'/Data/Config/Festive.json',JSON.stringify({
-  region:'StPeters',ppu:32,strength:1.25,pieces
+  region:'StPeters',ppu:32,strength:1.25,pieces,
+  regions:[{region:'NineMileCreek',ppu:32,strength:1.25,pieces:creek}]
 },null,2)+'\n');

@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantOfficeCounter
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_office_counter
+  DisplayName: Office counter
+  RigKey: plantOfficeCounter
+  SceneId: 
+  BakedOptionsJson: '{"len":3,"dressed":true}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -1.53, y: -0.38, z: 0}
+  BoundsMax: {x: 1.53, y: 0.38, z: 1.33}
+  Frames:
+  - Sprite: {fileID: 3536976121569756623, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 105, y: 47}
+    NativePivot: {x: 52, y: 37}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 49, y: 33}
+  - Sprite: {fileID: -4111909953366999095, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 94, y: 86}
+    NativePivot: {x: 47, y: 57}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 43, y: 53}
+  - Sprite: {fileID: -1860352413341550093, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 32, y: 94}
+    NativePivot: {x: 16, y: 60}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 12, y: 57}
+  - Sprite: {fileID: -3306890818097484499, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 94, y: 86}
+    NativePivot: {x: 47, y: 57}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 43, y: 53}
+  - Sprite: {fileID: 4670375156086072489, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 105, y: 52}
+    NativePivot: {x: 52, y: 42}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 49, y: 39}
+  - Sprite: {fileID: -8682245523142855489, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 94, y: 86}
+    NativePivot: {x: 47, y: 57}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 43, y: 53}
+  - Sprite: {fileID: -6360355392344694036, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 32, y: 94}
+    NativePivot: {x: 16, y: 60}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 12, y: 57}
+  - Sprite: {fileID: 411020139838271135, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 94, y: 86}
+    NativePivot: {x: 47, y: 57}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 43, y: 53}
+  CellSize: {x: 98, y: 87}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -1.53, y: -0.38}
+    - {x: 1.53, y: -0.38}
+    - {x: 1.53, y: 0.38}
+    - {x: -1.53, y: 0.38}
+  Anchors:
+  - Name: clerk
+    Position: {x: 0, y: -0.7, z: 0}
+  - Name: customer
+    Position: {x: 0, y: 0.85, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantOfficeCounter\",\"id\":\"prop.nmc_plant_office_counter\",\"name\":\"Office
+    counter\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the
+    piece\u2019s own frame: +x right, +y the show face, +z up from its ground point
+    (the pivot)\",\"bounds\":{\"x\":[-1.53,1.53],\"y\":[-0.38,0.38],\"z\":[0,1.33]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.53,-0.38],[1.53,-0.38],[1.53,0.38],[-1.53,0.38]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":105,\"h\":47,\"pivot\":[52,37]},{\"dir\":1,\"w\":94,\"h\":86,\"pivot\":[47,57]},{\"dir\":2,\"w\":32,\"h\":94,\"pivot\":[16,60]},{\"dir\":3,\"w\":94,\"h\":86,\"pivot\":[47,57]},{\"dir\":4,\"w\":105,\"h\":52,\"pivot\":[52,42]},{\"dir\":5,\"w\":94,\"h\":86,\"pivot\":[47,57]},{\"dir\":6,\"w\":32,\"h\":94,\"pivot\":[16,60]},{\"dir\":7,\"w\":94,\"h\":86,\"pivot\":[47,57]}],\"anchors\":{\"customer\":[0,0.85,0],\"clerk\":[0,-0.7,0],\"px\":{\"customer\":[52,59.5],\"clerk\":[52,27.6]}},\"options\":{\"len\":3,\"dressed\":true},\"light\":null,\"notes\":\"The
+    OfficeCounter block (3 x 0.7 m, north to south at shell x 16.5): one at len 3,
+    dir 6, the customer side (+y) on the reception. Dressing only: the register takes
+    no money.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants:
+  - Name: dressed=false
+    BakedOptionsJson: '{"len":3,"dressed":false}'
+    GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+      1.1.0\",\"key\":\"plantOfficeCounter\",\"id\":\"prop.nmc_plant_office_counter\",\"name\":\"Office
+      counter\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the
+      piece\u2019s own frame: +x right, +y the show face, +z up from its ground point
+      (the pivot)\",\"bounds\":{\"x\":[-1.53,1.53],\"y\":[-0.38,0.38],\"z\":[0,1.03]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.53,-0.38],[1.53,-0.38],[1.53,0.38],[-1.53,0.38]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+      back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+      back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+      show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+      show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+      show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+      back\"}],\"cells\":[{\"dir\":0,\"w\":105,\"h\":47,\"pivot\":[52,37]},{\"dir\":1,\"w\":94,\"h\":86,\"pivot\":[47,57]},{\"dir\":2,\"w\":32,\"h\":94,\"pivot\":[16,60]},{\"dir\":3,\"w\":94,\"h\":86,\"pivot\":[47,57]},{\"dir\":4,\"w\":105,\"h\":46,\"pivot\":[52,37]},{\"dir\":5,\"w\":94,\"h\":86,\"pivot\":[47,57]},{\"dir\":6,\"w\":32,\"h\":94,\"pivot\":[16,60]},{\"dir\":7,\"w\":94,\"h\":86,\"pivot\":[47,57]}],\"anchors\":{\"customer\":[0,0.85,0],\"clerk\":[0,-0.7,0],\"px\":{\"customer\":[52,54.5],\"clerk\":[52,22.6]}},\"options\":{\"len\":3,\"dressed\":false},\"light\":null,\"notes\":\"The
+      OfficeCounter block (3 x 0.7 m, north to south at shell x 16.5): one at len
+      3, dir 6, the customer side (+y) on the reception. Dressing only: the register
+      takes no money.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+    BoundsMin: {x: -1.53, y: -0.38, z: 0}
+    BoundsMax: {x: 1.53, y: 0.38, z: 1.03}
+    Frames:
+    - Sprite: {fileID: 4439792532369194156, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 105, y: 47}
+      NativePivot: {x: 52, y: 37}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 49, y: 33}
+    - Sprite: {fileID: 5233205525286882010, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 94, y: 86}
+      NativePivot: {x: 47, y: 57}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 43, y: 53}
+    - Sprite: {fileID: -3548153357704850632, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 32, y: 94}
+      NativePivot: {x: 16, y: 60}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 12, y: 57}
+    - Sprite: {fileID: -2735335260885527151, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 94, y: 86}
+      NativePivot: {x: 47, y: 57}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 43, y: 53}
+    - Sprite: {fileID: 1124482985, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 105, y: 46}
+      NativePivot: {x: 52, y: 37}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 49, y: 33}
+    - Sprite: {fileID: 1249065516, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 94, y: 86}
+      NativePivot: {x: 47, y: 57}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 43, y: 53}
+    - Sprite: {fileID: -1239106644, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 32, y: 94}
+      NativePivot: {x: 16, y: 60}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 12, y: 57}
+    - Sprite: {fileID: -909459281, guid: bb093fc73ad95bb4b80b033ea3669f23, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 94, y: 86}
+      NativePivot: {x: 47, y: 57}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 43, y: 53}
+    Anchors:
+    - Name: clerk
+      Position: {x: 0, y: -0.7, z: 0}
+    - Name: customer
+      Position: {x: 0, y: 0.85, z: 0}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -1.53, y: -0.38}
+      - {x: 1.53, y: -0.38}
+      - {x: 1.53, y: 0.38}
+      - {x: -1.53, y: 0.38}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

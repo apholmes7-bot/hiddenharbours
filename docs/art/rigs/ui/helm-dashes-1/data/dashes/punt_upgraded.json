@@ -1,0 +1,227 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.punt_upgraded",
+ "no": 2.5,
+ "name": "Punt, upgraded",
+ "kind": "stern",
+ "hulls": [
+  "boat.punt_upgraded"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 0,
+  "lever": "tiller"
+ },
+ "tells": "the same transom, varnished and trued, a chrome handle and a cleat pad",
+ "trim": {
+  "default": "harbour-white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "harbour-white": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "dory-buff": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "bottle-green": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   }
+  }
+ },
+ "tiller": "punt_tiller",
+ "stern": {
+  "sheet": "sheets/dashes/02b_punt_upgraded_stern.png",
+  "cell": [384, 96],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "at": [0, 160],
+  "pivot": [192, 218],
+  "canvas": [384, 256],
+  "trim": {
+   "sheet": "sheets/dashes/02b_punt_upgraded_trim.png",
+   "cell": [304, 10],
+   "at": [40, 60],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "lists": {
+  "now": {
+   "pieces": []
+  },
+  "full": {
+   "pieces": [
+    {
+     "kind": "new:PortableTank",
+     "piece": "portable_tank_bare",
+     "at": [4, 112]
+    }
+   ]
+  },
+  "phone": {
+   "pieces": []
+  }
+ },
+ "phone_drops": [
+  "portable_tank_bare"
+ ],
+ "damage": "the motor board split, paint knocked off a quarter",
+ "memory_mb": 0.9
+}

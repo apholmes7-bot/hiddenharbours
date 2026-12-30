@@ -1,0 +1,201 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.outboard_dory",
+ "no": 1,
+ "name": "Outboard dory",
+ "kind": "stern",
+ "hulls": [
+  "boat.dory_outboard"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 0,
+  "lever": "tiller"
+ },
+ "tells": "bare weathered planks, a narrow tombstone transom, an oak cap worn pale; nothing else",
+ "trim": {
+  "default": "pine-tar",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "pine-tar": {
+    "day": [
+     "#473627",
+     "#5e4630",
+     "#8a6a48",
+     "#9a7853"
+    ],
+    "night": [
+     "#171517",
+     "#1d1a1a",
+     "#292523",
+     "#2e2927"
+    ],
+    "lamp1": [
+     "#4f2b11",
+     "#613514",
+     "#844c1d",
+     "#915422"
+    ],
+    "lamp2": [
+     "#331f13",
+     "#402716",
+     "#58381f",
+     "#613e24"
+    ]
+   },
+   "dory-buff": {
+    "day": [
+     "#7e652c",
+     "#9d8038",
+     "#d0b35e",
+     "#e0c779"
+    ],
+    "night": [
+     "#262319",
+     "#2e2b1d",
+     "#3c3b2b",
+     "#404135"
+    ],
+    "lamp1": [
+     "#7b4913",
+     "#945917",
+     "#bc7926",
+     "#c98530"
+    ],
+    "lamp2": [
+     "#513515",
+     "#624219",
+     "#7e5a28",
+     "#876432"
+    ]
+   },
+   "harbour-white": {
+    "day": [
+     "#808c8e",
+     "#a4afae",
+     "#dde3dc",
+     "#eeefe8"
+    ],
+    "night": [
+     "#272f3c",
+     "#303a48",
+     "#404958",
+     "#444d5d"
+    ],
+    "lamp1": [
+     "#7c6138",
+     "#997744",
+     "#c79756",
+     "#d49e5a"
+    ],
+    "lamp2": [
+     "#52483a",
+     "#665846",
+     "#867158",
+     "#8f765c"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#444c53",
+     "#586169",
+     "#848e95",
+     "#9ca5aa"
+    ],
+    "night": [
+     "#161c27",
+     "#1c222f",
+     "#28303f",
+     "#2e3746"
+    ],
+    "lamp1": [
+     "#4c3922",
+     "#5c462a",
+     "#80623b",
+     "#937043"
+    ],
+    "lamp2": [
+     "#312a24",
+     "#3c342c",
+     "#55493d",
+     "#625445"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#121417",
+     "#1a1d21",
+     "#2f353b",
+     "#3d444b"
+    ],
+    "night": [
+     "#090b11",
+     "#0b0e15",
+     "#11151e",
+     "#141924"
+    ],
+    "lamp1": [
+     "#24160b",
+     "#2b1c0f",
+     "#3c2b18",
+     "#47341f"
+    ],
+    "lamp2": [
+     "#160f0d",
+     "#1a1411",
+     "#261f1a",
+     "#2e2621"
+    ]
+   }
+  }
+ },
+ "tiller": "dory_tiller",
+ "stern": {
+  "sheet": "sheets/dashes/01_outboard_dory_stern.png",
+  "cell": [384, 96],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "at": [0, 160],
+  "pivot": [192, 216],
+  "canvas": [384, 256],
+  "trim": {
+   "sheet": "sheets/dashes/01_outboard_dory_trim.png",
+   "cell": [200, 6],
+   "at": [92, 82],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "lists": {
+  "now": {
+   "pieces": []
+  },
+  "full": {
+   "pieces": [
+    {
+     "kind": "new:PortableTank",
+     "piece": "portable_tank_bare",
+     "at": [4, 112]
+    }
+   ]
+  },
+  "phone": {
+   "pieces": []
+  }
+ },
+ "phone_drops": [
+  "portable_tank_bare"
+ ],
+ "damage": "a split plank and a bite out of the cap",
+ "memory_mb": 0.9
+}

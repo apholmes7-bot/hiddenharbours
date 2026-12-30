@@ -180,6 +180,12 @@ MonoBehaviour:
       Surface: mud
     - Zone: lawn
       Surface: grass
+    - Zone: woodsfloor
+      Surface: grass
+    - Zone: heath
+      Surface: grass
+    - Zone: tilled
+      Surface: dirt
     - Zone: mud
       Surface: mud
     - Zone: path

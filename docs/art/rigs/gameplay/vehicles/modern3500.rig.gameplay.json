@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours-gameplay/modern3500/v2",
-  "derivedFromRigSha256": "0601bc98435533aa024804532725c491d3cdc31b86b506706cd4cff79d3ced27",
+  "derivedFromRigSha256": "23ed1a5edbdf27970bd7ab0824f27fd15fd4cbcb5ddab0229447d58a768ca574",
   "kind": "road_vehicle",
   "status": "Integration candidate. Re-keyed to the fleet schema 2026-09-18 (BODY.collider_bbox, INTERACT drive and ride), every number measured off the rig on node; collision and reach in the world remain to be tested.",
   "coordinate_frame": {
@@ -48,7 +48,7 @@
         2.19
       ],
       "_note": "flares, not mirrors. The mirrors reach |x| 1.418 (mirrors_width_m) at z 1.47..1.91 and the outer rear hub caps |x| 1.3505; neither is solid. y stops at the rear plate: the receiver and ball reach -3.63 (hitch_reaches_y) and are not solid either, as the Dually's box stops short of its own receiver.",
-      "provenance": "measured on node off the rig at rest (resolve({}), 2738 faces, rig sha256 0601bc98...): x = the widest face of the body group, the flares (+/-1.326); y = the mesh with hitch:false, front plate 3.456 to rear plate -3.545; z = the mesh's own floor and top, tyres 0 to marker lamps 2.19. It equals main_body_bbox but for the rear plate's 5 mm."
+      "provenance": "measured on node off the rig at rest (resolve({}), 2578 faces, rig sha256 23ed1a5e...): x = the widest face of the body group, the flares (+/-1.326); y = the mesh with hitch:false, front plate 3.456 to rear plate -3.545; z = the mesh's own floor and top, tyres 0 to marker lamps 2.19. It equals main_body_bbox but for the rear plate's 5 mm."
     },
     "mirrors_width_m": 2.836,
     "hitch_reaches_y": -3.63,

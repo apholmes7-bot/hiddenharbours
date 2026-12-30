@@ -35,21 +35,23 @@ MonoBehaviour:
   - prop.nmc_light_ramp
   - prop.nmc_light_lot_e
   PolesCastShadows: 1
-  PoleIntensityScale: 1.6
-  PoleReachMetres: 9
+  PoleIntensityScale: 0.46
+  PoleReachMetres: 6.25
+  PoleMaxGain: 6
+  LanternMaxGain: 15
+  RestaurantSites:
+  - {x: 163.4, y: 132.55}
+  - {x: 167.55, y: 132.3}
+  - {x: 171.45, y: 132.55}
+  RestaurantReachMetres: 3.5
+  RestaurantIntensityScale: 0.52
+  RestaurantHeight: 1.8
   MarkerBloomMetres: 1
   MarkerIntensity: 1.6
   MarkerEdgeSoftness: 0.6
   WestGreen: {r: 0.3, g: 1, b: 0.5, a: 1}
   EastRed: {r: 1, g: 0.22, b: 0.15, a: 1}
-  Why: 'The wharf stood dark at night: no lamp on it carried a light. Seven lantern
-    posts along the fleet and east walls and two on the west apron, each a metre back
-    from the lip beside a ladder or a working berth and clear of the cleats, rings,
-    brows and the tide staff, light it the way St Peters'' wharf is lit; the six lamp
-    poles on the land side carry the fuel stop''s floodlight. St Peters'' strength
-    left this wall near black at night; night must stay readable, so the lanterns
-    burn 2.5 times the shared lantern preset with a 7.5 m pool and the poles 1.6 times
-    the floodlight with a 9 m pool, enough to make out a person and a boat at the
-    wall. The harbour lights were
-    a 6 m saturated disc on the tower''s foot; they are now a small marker glow on
-    the lens.'
+  Why: 'Lanterns light the berths. Shorter, dimmer pole pools leave dark gaps and
+    avoid washing out the fleet wall where a pole stands behind a lantern.
+    Window and entry light reaches the restaurant threshold at night.
+    Harbour markers glow only at the lens.'

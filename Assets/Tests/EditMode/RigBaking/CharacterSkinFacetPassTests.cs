@@ -75,6 +75,23 @@ namespace HiddenHarbours.Tests.RigBaking
         CharacterSkinAssetBaker.SkinBake _bake;
         CharacterSkinDef _def;
 
+        GameConfig _prevConfig, _clearGround;
+
+        [SetUp]
+        public void HoldTheCalmMirrorOff()
+        {
+            _prevConfig = GameServices.Config;
+            GameServices.Config = _clearGround = ClearGround.NewConfig();
+        }
+
+        [TearDown]
+        public void RestoreTheConfig()
+        {
+            GameServices.Config = _prevConfig;
+            if (_clearGround != null) UnityEngine.Object.DestroyImmediate(_clearGround);
+            _clearGround = null;
+        }
+
         [OneTimeSetUp]
         public void ComposeOnce()
         {

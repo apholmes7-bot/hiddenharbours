@@ -1,3 +1,4 @@
+using HiddenHarbours.Art.Editor;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -23,14 +24,45 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(rig.Length, Is.EqualTo(50)); Assert.That(rig.Distinct().Count(), Is.EqualTo(50));
             Assert.That(keys.Length, Is.EqualTo(50)); Assert.That(keys.Distinct().Count(), Is.EqualTo(50)); Assert.That(keys, Is.EquivalentTo(rig));
         }
-        [Test] public void NoDimensionExceeds2048()
+        [TestCase("plants", 50, 0, 5448)]
+        [TestCase("plants-land-6", 39, 28, 2680)]
+        public void CatalogDimensionsAndStates(string kit, int singles, int pieces, int cells)
         {
-            var dims = Regex.Matches(File.ReadAllText("docs/art/rigs/plants/catalog.json"), "\"[wh]\": (\\d+)");
-            string catalog = File.ReadAllText("docs/art/rigs/plants/catalog.json");
-            Assert.That(Regex.Matches(catalog, "\"stage\":").Count, Is.EqualTo(5472));
-            Assert.That(Regex.Matches(catalog, "\"state\": \"DORMANT\"").Count, Is.EqualTo(24));
-            Assert.That(dims.Count, Is.EqualTo((5448 + 50) * 2));
-            foreach (Match m in dims) Assert.That(int.Parse(m.Groups[1].Value), Is.InRange(1, 2048));
+            var catalog = UnityEngine.JsonUtility.FromJson<PlantRig5Baker.Catalog>(
+                File.ReadAllText("docs/art/rigs/" + kit + "/catalog.json"));
+            Assert.AreEqual(singles, catalog.species.Count(s => string.IsNullOrEmpty(s.main)));
+            Assert.AreEqual(pieces, catalog.species.Count(s => !string.IsNullOrEmpty(s.main)));
+            Assert.AreEqual(cells, catalog.species.Sum(s => s.cells.Length));
+            Assert.AreEqual(24, catalog.species.Sum(s => s.dormant.Length));
+            foreach (var row in catalog.species)
+            {
+                foreach (var page in row.pages)
+                {
+                    Assert.That(page.w, Is.InRange(1, PlantRig5Baker.MaxPageSize), row.key);
+                    Assert.That(page.h, Is.InRange(1, PlantRig5Baker.MaxPageSize), row.key);
+                }
+                foreach (var c in row.cells)
+                {
+                    Assert.That(c.w, Is.InRange(1, row.pages[c.page].w - c.x), row.key);
+                    Assert.That(c.h, Is.InRange(1, row.pages[c.page].h - c.y), row.key);
+                }
+            }
+        }
+
+        [Test] public void OwnershipIsCompleteAndUnambiguous()
+        {
+            var kits = PlantRig5Baker.Kits;
+            var expected = Directory.GetFiles(PlantRig5Baker.DefFolder, "Plant_*.asset")
+                .Select(p => Path.GetFileNameWithoutExtension(p).Substring(6)).ToArray();
+            var rows = PlantRig5Baker.Resolve(kits, expected);
+            CollectionAssert.AreEquivalent(expected, rows.Values.Where(s => string.IsNullOrEmpty(s.main)).Select(s => s.key));
+            var first = kits[0].keys.First();
+            kits[0].keys = kits[0].keys.Skip(1).ToArray();
+            StringAssert.Contains(first, Assert.Throws<System.InvalidOperationException>(() =>
+                PlantRig5Baker.Resolve(kits, expected)).Message);
+            kits[0].keys = new[] { first, first };
+            StringAssert.Contains(first, Assert.Throws<System.InvalidOperationException>(() =>
+                PlantRig5Baker.Resolve(kits, expected)).Message);
         }
     }
 }

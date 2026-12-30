@@ -961,7 +961,8 @@ namespace HiddenHarbours.App.Editor
             // Round 9: the third keg ("on the floor", at 4.2, -1.35) is gone: its corner and the stair run's left
             // a 0.71 m pinch on the only way to the stair's foot.
             new Piece("crate by the partition", Crate, 0, new Vector2(3.6f, -2.3f), true, room: TavernRoom.Backroom),
-            new Piece("crate by the delivery door", Crate, 0, new Vector2(4.2f, -2.4f), true, room: TavernRoom.Backroom),
+            // Stagger the crates south of the kegs. The north end is the walk around the workbench.
+            new Piece("crate by the delivery door", Crate, 0, new Vector2(3.78f, -1.83f), true, room: TavernRoom.Backroom),
             // On the partition's second post (round 6: the partition is cut to a wall base, and each lamp on it
             // hangs on a post that rises out of it, make_tavern_rooms.py), south of the doorway it would hide.
             new Piece("wall lamp backroom", WallLamp, WestWallLampFacing, new Vector2(3.24f, 0.0f), false,
@@ -1229,6 +1230,7 @@ namespace HiddenHarbours.App.Editor
                 litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
                 go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray(), flatLit.ToArray(), sr);
+                StPetersTavernKit.DressRoom(furniture, true);
                 // The evening light (StPetersTavernLight): the hearth, the windows' pools outside and the chimney
                 // smoke, as its own step stands them, so a rebuilt prefab keeps them.
                 StPetersTavernLight.Stand(go, def, apply: true, new StringBuilder());

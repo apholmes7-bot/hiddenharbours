@@ -1,0 +1,297 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.yacht_tender",
+ "no": 22,
+ "name": "Yacht tender",
+ "kind": "band",
+ "hulls": [
+  "boat.yacht_tender"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 1,
+  "spokes": 3,
+  "spokesFrom": "none drawn in the rig: proposed",
+  "lever": "right"
+ },
+ "tells": "a neat small white pod with almost nothing on it, a dark glass, clean grey tubes curving close round",
+ "trim": {
+  "default": "grey",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "grey": {
+    "day": [
+     "#484c51",
+     "#5d6166",
+     "#73777c",
+     "#898e93"
+    ],
+    "night": [
+     "#171c26",
+     "#1d222e",
+     "#232936",
+     "#29303e"
+    ],
+    "lamp1": [
+     "#503921",
+     "#604629",
+     "#725431",
+     "#84623a"
+    ],
+    "lamp2": [
+     "#342a23",
+     "#3f342b",
+     "#4b3e33",
+     "#57493c"
+    ]
+   },
+   "orange": {
+    "day": [
+     "#ab4b00",
+     "#c0611f",
+     "#d6773c",
+     "#eb8d55"
+    ],
+    "night": [
+     "#321c09",
+     "#382214",
+     "#3e291f",
+     "#432f28"
+    ],
+    "lamp1": [
+     "#9f3902",
+     "#b0460e",
+     "#c15419",
+     "#d26122"
+    ],
+    "lamp2": [
+     "#6a2904",
+     "#763410",
+     "#823e1b",
+     "#8d4824"
+    ]
+   },
+   "navy": {
+    "day": [
+     "#15284a",
+     "#24375a",
+     "#34476b",
+     "#45587c"
+    ],
+    "night": [
+     "#0a1124",
+     "#0e1629",
+     "#121a30",
+     "#171f36"
+    ],
+    "lamp1": [
+     "#27231e",
+     "#332c24",
+     "#40362b",
+     "#4d4131"
+    ],
+    "lamp2": [
+     "#181920",
+     "#202026",
+     "#29272d",
+     "#322f33"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/22_yacht_tender_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/22_yacht_tender_trim.png",
+   "cell": [584, 4],
+   "at": [392, 112],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/22_yacht_tender_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/22_yacht_tender_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/22_yacht_tender_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_grip3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 76,
+     "plate": 64,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 76,
+     "plate": 64,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare"
+ ],
+ "damage": "the pod chipped, a tube soft",
+ "note": "no compass place: an owned compass would need one, see the intake",
+ "memory_mb": 8.9
+}

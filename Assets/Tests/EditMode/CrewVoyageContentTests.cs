@@ -143,8 +143,26 @@ namespace HiddenHarbours.Tests.EditMode
                 for (var trip = TripKind.Day; trip <= TripKind.Month; trip++)
                 {
                     var v = VoyageLimits.Check(spec, crew, new VoyagePlan(trip), roles, CrewPolicy.Default);
-                    Assert.That(v.Allowed, Is.EqualTo(trip <= spec.LongestTripNow), hull.Id + " " + trip + ": " + v);
+                    Assert.That(v.Allowed, Is.EqualTo(!hull.Propulsion.IsTowed() && trip <= spec.LongestTripNow), hull.Id + " " + trip + ": " + v);
                 }
+            }
+        }
+
+        [Test]
+        public void TowedDeck_CannotLeadAVoyageEvenWithAFullCrew()
+        {
+            var roles = Book();
+            var passive = Joined().Where(j => j.Hull.Propulsion.IsTowed()).ToList();
+            Assert.IsNotEmpty(passive);
+            foreach (var (hull, voyage, spec) in passive)
+            {
+                Assert.IsEmpty(voyage.Work, hull.Id);
+                Assert.AreEqual(0, spec.Bunks, hull.Id);
+                var crew = Enumerable.Range(0, spec.DayMax)
+                    .Select(i => CrewMember.Player("p" + i, "role.skipper")).ToArray();
+                var verdict = VoyageLimits.Check(spec, crew, new VoyagePlan(TripKind.Day), roles, CrewPolicy.Default);
+                Assert.IsFalse(verdict.Allowed, hull.Id);
+                Assert.AreEqual(VoyageRefusal.RequiresTow, verdict.Reason, hull.Id);
             }
         }
 

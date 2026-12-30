@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Barn_South_ground",
+ "kind": "cmbYardGround",
+ "name": "Haying: the wagon loaded, bales still to go up",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_south_farm_barn",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -313.6,
+  -171.8
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Barn_South_ground.png",
+  "w": 256,
+  "h": 64,
+  "pivotPx": [
+   129,
+   20
+  ],
+  "pivotUnity": [
+   0.503906,
+   0.6875
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6.32,
+  "d": 3.45
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

@@ -136,6 +136,8 @@ namespace HiddenHarbours.Boats
         private BoatController _boat;
         private LineRenderer _rope;
         private Transform _madeFastVisual;
+        private MooredTug _tug;   // how her picture is thrown about at her line in a hard wind
+        private BoatCleats _cleats;
         private IConstrainedWalker _heldWalker;
         private Rigidbody2D _heldBody;
         private Vector2 _lastHullPosition;
@@ -182,6 +184,11 @@ namespace HiddenHarbours.Boats
 
         public float RopeLength => _boat != null && _boat.Hull != null && _boat.Hull.PainterLengthMeters > 0f
             ? Mathf.Max(0f, _boat.Hull.PainterLengthMeters) : Mathf.Max(0f, _ropeLength);
+
+        // The line is measured from her middle but leads from her side: stepping off a big hull he pays out what
+        // the step took, up to half her length more, or it would haul him back over the edge he stepped onto.
+        private float _paidOut;
+        private float LineOut => Mathf.Max(RopeLength, _paidOut);
 
         // ---- made-fast reads (M2-38) ----------------------------------------------------------------
 
@@ -245,9 +252,14 @@ namespace HiddenHarbours.Boats
         public Vector2 ConstrainWalk(Vector2 destination)
         {
             EnsureRefs();
-            return IsHeld && _rb != null
-                ? ConstrainToRope(destination, _rb.position, RopeLength, 0f) : destination;
+            if (!IsHeld || _rb == null) return destination;
+            Vector2 lift = DrawnLift(destination);
+            return ConstrainToRope(destination - lift, _rb.position + PlanSide, LineOut, 0f) + lift;
         }
+
+        // The same standoff ashore: a wharf drawn above its plan carries the man on it up the screen, and the
+        // line between them is as long as the plan says.
+        private static Vector2 DrawnLift(Vector2 ashore) => Vector2.up * StandableSurfaces.DrawnLiftNow(ashore);
 
         /// <summary>Use the existing depth law. An ebb may ground her in place, but she cannot
         /// move across dry, level bottom while aground, or enter less than her draught while afloat.</summary>
@@ -280,6 +292,9 @@ namespace HiddenHarbours.Boats
             }
         }
 
+        // Where the lines hold her from: her place against the wall by plan, not the picture's standoff.
+        private Vector2 PlanSide => _boat != null ? _boat.BerthPlanSide : Vector2.zero;
+
         private void GuardWater()
         {
             EnsureRefs();
@@ -296,8 +311,38 @@ namespace HiddenHarbours.Boats
                     _rb.linearVelocity = Vector2.zero;
                 }
             }
+            if ((IsRooted || IsMadeFast || IsHeld) && _boat != null && _boat.Hull != null)
+            {
+                var slot = _boat.Berths.At(_boat.BerthRegionId, _rb.position);
+                // In the hand she is held off a drawn wall only; at a timber pier the painter alone holds her.
+                if (slot != null && slot.Fits(_boat.Hull) && (!IsHeld || slot.HasDrawnWall))
+                {
+                    var outline = HullFootprint.FromBowDirection(_rb.position, transform.up,
+                        _boat.Hull.LengthMeters, HullPresence.HalfBeamOf(_boat.Hull));
+                    Vector2 offset = slot.FenderOffset(outline);
+                    if (offset.sqrMagnitude > 0f && _boat.Berths.IntersectsDeck(_boat.BerthRegionId, outline))
+                    {
+                        _rb.position += Glide(offset);
+                        var normal = offset.normalized;
+                        _rb.linearVelocity -= normal * Mathf.Min(0f, Vector2.Dot(normal, _rb.linearVelocity));
+                    }
+                }
+            }
             _lastHullPosition = _rb.position;
             _hasHullPosition = true;
+        }
+
+        private float _glidAt = float.NegativeInfinity;
+
+        /// <summary>This physics step's share of the way off the wall: she eases there, she does not jump. The
+        /// guard runs more than once a step, and only the first moves her.</summary>
+        private Vector2 Glide(Vector2 offset)
+        {
+            float speed = Settings.BerthGlideMetresPerSecond;
+            if (speed <= 0f) return offset;
+            if (Time.fixedTime == _glidAt) return Vector2.zero;
+            _glidAt = Time.fixedTime;
+            return Vector2.ClampMagnitude(offset, speed * Time.fixedDeltaTime);
         }
 
         private static void RemoveOutwardVelocity(Rigidbody2D body, Vector2 centre)
@@ -339,20 +384,34 @@ namespace HiddenHarbours.Boats
             }
             _anchor = new TransformAnchor(player);
             State = MooringState.HeldByPlayer;
+            _paidOut = 0f;
+            if (player != null && _rb != null && _boat != null && _boat.Hull != null)
+            {
+                Vector2 hand = player.position;
+                _paidOut = Mathf.Min((hand - DrawnLift(hand) - _rb.position - PlanSide).magnitude,
+                                     RopeLength + _boat.Hull.LengthMeters * 0.5f);
+            }
             if (_boat != null) _boat.Stop();   // drop velocity + held input; the rope keeps her here
             GuardWater();
             UpdateRopeVisual();
         }
 
-        /// <summary>
-        /// ROOT the rope to a fixed ground spot — the player drops the line at <paramref name="groundPoint"/>
-        /// (their feet) and is free to roam. The boat now tethers to that fixed point. Idempotent: re-rooting
-        /// just updates the spot.
-        /// </summary>
+        public bool BerthRefused()
+        {
+            EnsureRefs();
+            if (_boat == null || _boat.Hull == null) return false;
+            var slot = _boat.Berths.At(_boat.BerthRegionId, transform.position);
+            if (slot != null ? slot.Fits(_boat.Hull) :
+                !_boat.Berths.IntersectsDeck(_boat.BerthRegionId, transform, _boat.Hull)) return false;
+            PlayerBerth.Refuse();
+            return true;
+        }
+
+        /// <summary>Drop the painter at the walker's feet, releasing the walker.</summary>
         public void Root(Vector2 groundPoint)
         {
             if (State == MooringState.MadeFastToCleat) return;   // she is on a cleat, not on the ground
-            EnsureRefs();
+            if (BerthRefused()) return;
             ReleaseWalker();
             _anchor = new FixedAnchor(groundPoint);
             State = MooringState.RootedToGround;
@@ -398,7 +457,7 @@ namespace HiddenHarbours.Boats
             if (boatCleat == null || shoreCleat == null) return false;
             if (boatCleat.Side != CleatSide.Boat || shoreCleat.Side != CleatSide.Shore) return false;
 
-            EnsureRefs();
+            if (BerthRefused()) return false;
             ReleaseWalker();
             _boatCleat = boatCleat;
             _madeFastVisual = transform.Find(BoatHullSkinner.VisualChildName);
@@ -497,7 +556,7 @@ namespace HiddenHarbours.Boats
         private float ComputeLoad01()
         {
             if (_boatCleat == null || _shoreCleat == null) return 0f;
-            float span = MooringLineMath.Span(_boatCleat.WorldPosition, _boatCleat.ElevationMeters,
+            float span = MooringLineMath.Span(_boatCleat.WorldPosition + PlanSide, _boatCleat.ElevationMeters,
                                               _shoreCleat.WorldPosition, _shoreCleat.ElevationMeters);
             return MooringLineMath.Load01(span, _scopeMetres);
         }
@@ -632,7 +691,8 @@ namespace HiddenHarbours.Boats
                 ? GameServices.Environment.Sample()
                 : default;
 
-            Vector2 tie = _anchor.Position;
+            Vector2 tie = _anchor.Position - PlanSide;
+            if (State != MooringState.MadeFastToCleat) tie -= DrawnLift(_anchor.Position);
 
             // --- The sea works on the idle hull: wind + tide drift (deterministic), in every moored state. ---
             // Reads the hull's own drag/windage stats (data, not code) — the same model the helm uses.
@@ -662,7 +722,7 @@ namespace HiddenHarbours.Boats
             // centred so that the BOAT'S CLEAT, not her origin, is the end being held. Shifting the tie
             // by the cleat's own offset is exactly equivalent to constraining the cleat point, and it
             // lets the tested tether/clamp helpers below stay untouched.
-            float reach = RopeLength;
+            float reach = LineOut;
             bool hanging = false;
             if (State == MooringState.MadeFastToCleat)
             {
@@ -820,7 +880,24 @@ namespace HiddenHarbours.Boats
             }
         }
 
+        private IHullPresence _presence;
+        private float PictureRise
+        {
+            get
+            {
+                if (_presence as Object == null) _presence = GetComponent<IHullPresence>();
+                return _presence as Object != null ? _presence.PictureRise : 0f;
+            }
+        }
+
         private Vector2[] _curveBuffer;
+
+        /// <summary>Her line is drawn on the physics tick; while the wind throws her about, its end is put on her
+        /// picture every frame.</summary>
+        private void LateUpdate()
+        {
+            if (_tug != null && (_tug.Offset != Vector2.zero || _tug.YawDegrees != 0f)) UpdateRopeVisual();
+        }
 
         private void UpdateRopeVisual()
         {
@@ -831,6 +908,7 @@ namespace HiddenHarbours.Boats
 
             Vector2 tie = _anchor.Position;
             Vector2 boat = transform.position;
+            if (_tug == null) _tug = GetComponent<MooredTug>();
 
             // A MADE-FAST line is drawn between the two FITTINGS — from the hull's own cleat to the
             // bollard, not from the middle of the boat to the middle of the wharf. And its sag is graded
@@ -840,17 +918,21 @@ namespace HiddenHarbours.Boats
             float slack;
             if (State == MooringState.MadeFastToCleat && _boatCleat != null && _shoreCleat != null)
             {
-                boat = _boatCleat.WorldPosition;
-                // The plan cleat stays put for span and reach. Only the drawn end follows
-                // the vertical displacement already applied to the hull by BoatWaveMotion.
+                // The plan cleat stays put for span and reach. Only the drawn end follows the picture: the throw
+                // and swing of a hard wind, and the vertical displacement BoatWaveMotion has put on the hull.
+                if (_cleats == null) TryGetComponent(out _cleats);
+                if (_cleats == null || !_cleats.TryPicturedAt(_boatCleat, out boat)) boat = _boatCleat.WorldPosition;
                 if (_madeFastVisual != null)
-                    boat.y += _madeFastVisual.position.y - transform.position.y;
+                    boat.y += _madeFastVisual.position.y - DrawnHull.RootOf(transform).y;
                 tie = _shoreCleat.WorldPosition;
                 slack = Mathf.Clamp01(1f - _load01);
             }
             else
             {
-                slack = Slack01((boat - tie).magnitude, RopeLength);
+                slack = Slack01((boat + PlanSide - tie + DrawnLift(tie)).magnitude, LineOut);
+                // As above: the drawn end is on the drawn hull, wherever the tide has her.
+                boat.y += PictureRise;
+                if (_tug != null) boat += _tug.Offset;
             }
 
             int n = Mathf.Max(2, _ropeSegments);

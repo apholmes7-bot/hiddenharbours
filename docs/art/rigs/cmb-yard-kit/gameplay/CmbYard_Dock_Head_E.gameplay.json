@@ -1,0 +1,98 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Dock_Head_E",
+ "kind": "cmbDockGroup",
+ "name": "On the T-head: a dock box in use, a sail drying on its boom",
+ "defType": "SetPieceDef",
+ "near": "float.cmb_t_head",
+ "scene": "keyscene.cmb_marina",
+ "at": [
+  235,
+  -159
+ ],
+ "z": 0.5,
+ "standsOn": "water",
+ "rows": "one new row in keyscene.cmb_marina, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Dock_Head_E.png",
+  "w": 174,
+  "h": 47,
+  "pivotPx": [
+   85,
+   41
+  ],
+  "pivotUnity": [
+   0.488506,
+   0.12766
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 5.47,
+  "d": 0.72
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "sail",
+   "pts": [
+    [
+     -1,
+     -0.25
+    ],
+    [
+     2.8,
+     -0.25
+    ],
+    [
+     2.8,
+     0.35
+    ],
+    [
+     -1,
+     0.35
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "dockBox",
+   "pts": [
+    [
+     -2.67,
+     -0.36
+    ],
+    [
+     -1.23,
+     -0.36
+    ],
+    [
+     -1.23,
+     0.36
+    ],
+    [
+     -2.67,
+     0.36
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.36,
+  "pivotYOffsetUnits": -0.231,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

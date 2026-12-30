@@ -49,7 +49,7 @@ function context(route) {
 function list() {
   const out = [
     { name: 'NmcFishPlant_exterior', route: 'plant', key: 'fishPlant', opts: { doors: 'closed' }, folder: SPR + '/Buildings/NineMileCreek', label: 'the fish plant', lights: 'work', era: 'mid' },
-    { name: 'NmcCommunityHall_exterior', route: 'plant', key: 'communityHall', opts: {}, folder: SPR + '/Buildings/NineMileCreek', label: 'the community hall', era: 'rustic' },
+    { name: 'NmcCommunityHall_exterior', route: 'plant', key: 'communityHall', opts: { text: 'THE PARISH HALL' }, folder: SPR + '/Buildings/NineMileCreek', label: 'the community hall', era: 'rustic' },
   ];
   // era, from each building's own age and look: the office trailer is a 1960s-70s build, the fish market an old buyer on
   // the wharf; the patio restaurant (The Sandbar) is ruled contemporary, with its neon OPEN sign.

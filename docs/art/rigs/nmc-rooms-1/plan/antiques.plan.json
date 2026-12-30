@@ -1,0 +1,546 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_antiques",
+ "picture": "nmRoom_antiques",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [6, 11],
+ "floorM": 0.15,
+ "outline": [
+  [-3, 0],
+  [3, 0],
+  [3, 11],
+  [-3, 11]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [1.65, 0.26],
+   "to": [2.65, 0.26],
+   "room": "antiques"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-2.7, 0.06],
+   "to": [1.58, 0.06]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "antiques",
+   "name": "The antiques shop",
+   "kind": "shop",
+   "areas": [
+    [-2.8, 2.8, 0, 6.9],
+    [0.25, 2.8, 6.9, 10.8]
+   ]
+  },
+  {
+   "id": "antiques_back",
+   "name": "The mending room",
+   "kind": "back",
+   "areas": [
+    [-2.8, 0.25, 6.9, 10.8]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "n": 6.9,
+   "e0": -2.8,
+   "e1": 0.25,
+   "heightM": 0.9,
+   "doors": [
+    [-1.65, -0.7]
+   ]
+  },
+  {
+   "e": 0.25,
+   "n0": 6.83,
+   "n1": 10.8,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "n": 8.850000000000001,
+   "e0": -0.9199999999999999,
+   "e1": 0.18,
+   "heightM": 0.9,
+   "doors": [
+    [-0.8, 0.12]
+   ]
+  },
+  {
+   "e": -0.9199999999999999,
+   "n0": 8.780000000000001,
+   "n1": 10.8,
+   "heightM": 0.9,
+   "doors": []
+  }
+ ],
+ "stairs": [
+  {
+   "e": -2.75,
+   "n0": 8.35,
+   "n1": 10.8,
+   "w": 0.95,
+   "rail": "E"
+  }
+ ],
+ "backDoors": [
+  {
+   "e0": -1.79,
+   "e1": -1.11,
+   "mat": "sfPlum"
+  }
+ ],
+ "rows": [
+  {
+   "id": "toilet.0",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-0.37, 10.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 10.05
+  },
+  {
+   "id": "shipWheel.1",
+   "piece": "shipWheel",
+   "picture": "sf_shipWheel_S",
+   "from": "shop-fittings-1",
+   "at": [1.55, 10.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.8, 0.2],
+   "topM": 2.6,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 10.8
+  },
+  {
+   "id": "mapChest.2",
+   "piece": "mapChest",
+   "picture": "sf_mapChest_63511_S",
+   "from": "shop-fittings-1",
+   "at": [1.55, 10.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.4, 0.7],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 10.05
+  },
+  {
+   "id": "longClock.3",
+   "piece": "home:longClock",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-2.45, 0.55],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.48, 0.3],
+   "topM": 2.05,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.4
+  },
+  {
+   "id": "armchair.4",
+   "piece": "home:armchair",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.35, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.84, 0.84],
+   "topM": 0.96,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.38
+  },
+  {
+   "id": "floorLamp.5",
+   "piece": "tavern:floorLamp",
+   "picture": "SetPiece_tavern_floorLamp",
+   "from": "tavern-flat-and-bar-kit",
+   "at": [-0.45, 0.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.44, 0.44],
+   "topM": 1.56,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.38
+  },
+  {
+   "id": "trunk.6",
+   "piece": "trunk",
+   "picture": "sf_trunk_S",
+   "from": "shop-fittings-1",
+   "at": [0.6, 0.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.8, 0.5],
+   "topM": 0.6,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.35
+  },
+  {
+   "id": "doormat.7",
+   "piece": "doormat",
+   "picture": "sf_doormat_8da9d_S",
+   "from": "shop-fittings-1",
+   "at": [2.15, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.95, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.5
+  },
+  {
+   "id": "stepShelf.8",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_china_7b7cf_E",
+   "from": "shop-fittings-1",
+   "at": [-2.45, 3],
+   "z": 0,
+   "face": "E",
+   "goods": "china",
+   "footprint": [0.65, 2.2],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.9
+  },
+  {
+   "id": "table.9",
+   "piece": "table",
+   "picture": "sf_table_china_8e80a_S",
+   "from": "shop-fittings-1",
+   "at": [0.05, 2.9],
+   "z": 0,
+   "face": "S",
+   "goods": "china",
+   "footprint": [1.3, 0.75],
+   "topM": 0.78,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.53
+  },
+  {
+   "id": "counter.10",
+   "piece": "counter",
+   "picture": "sf_counter_cd265_S",
+   "from": "shop-fittings-1",
+   "at": [-1.5, 5.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.9, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5
+  },
+  {
+   "id": "tableLampBrass.11",
+   "piece": "tavern:tableLampBrass",
+   "picture": "SetPiece_tavern_tableLampBrass",
+   "from": "tavern-flat-and-bar-kit",
+   "at": [-2.2, 5.35],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.28, 0.28],
+   "topM": 1.45,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.21
+  },
+  {
+   "id": "till.12",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [-1.75, 5.3],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.1
+  },
+  {
+   "id": "stepShelf.13",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_shipbits_572c1_W",
+   "from": "shop-fittings-1",
+   "at": [2.5, 6.1],
+   "z": 0,
+   "face": "W",
+   "goods": "shipbits",
+   "footprint": [0.55, 2.2],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5
+  },
+  {
+   "id": "rug.14",
+   "piece": "rug",
+   "picture": "sf_rug_25c72_S",
+   "from": "shop-fittings-1",
+   "at": [1.2, 7.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.3, 1.7],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 6.95
+  },
+  {
+   "id": "rockingChair.15",
+   "piece": "home:rockingChair",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0.65, 7.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.64, 0.9],
+   "topM": 1.12,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.9
+  },
+  {
+   "id": "sconce.16",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [0.5, 10.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 10.8
+  }
+ ],
+ "keepers": [
+  {
+   "room": "antiques",
+   "at": [-1.1, 6.2],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "antiques": [
+   [-1.1, 4.4],
+   [1.5, 9.2],
+   [0.05, 1.95]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "counter.10",
+    "at": [-1.5, 4.5],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "counter.10",
+    "at": [-1.5, 6.05],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "mapChest.2",
+    "at": [1.55, 9.55],
+    "face": "N"
+   },
+   {
+    "row": "stepShelf.8",
+    "at": [-1.63, 3],
+    "face": "W"
+   },
+   {
+    "row": "table.9",
+    "at": [0.05, 2.03],
+    "face": "N"
+   },
+   {
+    "row": "stepShelf.13",
+    "at": [1.73, 6.1],
+    "face": "E"
+   }
+  ],
+  "sit": [],
+  "cook": [],
+  "wash": [
+   {
+    "row": "toilet.0",
+    "use": "toilet",
+    "at": [-0.37, 9.7],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "floorLamp.5",
+   "at": [-0.45, 0.6, 1.51],
+   "colour": "#ffd9a0",
+   "reachM": 1.6,
+   "night": true,
+   "flicker": false
+  },
+  {
+   "row": "tableLampBrass.11",
+   "at": [-2.2, 5.35, 1.48],
+   "colour": "#ffd9a0",
+   "reachM": 0.9,
+   "night": false,
+   "flicker": false
+  },
+  {
+   "row": "sconce.16",
+   "at": [0.5, 10.64, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false,
+   "flicker": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "antiques",
+    "at": [-1.4, 1.725],
+    "night": false
+   },
+   {
+    "room": "antiques",
+    "at": [-1.4, 5.175000000000001],
+    "night": false
+   },
+   {
+    "room": "antiques",
+    "at": [1.3999999999999995, 1.725],
+    "night": false
+   },
+   {
+    "room": "antiques",
+    "at": [1.3999999999999995, 5.175000000000001],
+    "night": false
+   },
+   {
+    "room": "antiques",
+    "at": [1.525, 8.850000000000001],
+    "night": false
+   },
+   {
+    "room": "antiques_back",
+    "at": [-1.275, 8.850000000000001],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_10ff9_S",
+    "from": "shop-fittings-1",
+    "at": [0.05, 2.9],
+    "z": 0.78,
+    "face": "S"
+   },
+   {
+    "piece": "blind",
+    "picture": "sf_blind_81192_S",
+    "from": "shop-fittings-1",
+    "at": [-1.4500000000000002, 10.8],
+    "z": 0,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_47d07_S",
+   "from": "shop-fittings-1",
+   "at": [-1.5, 5.3],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.525, 10.8],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [-2.48, 6.83],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

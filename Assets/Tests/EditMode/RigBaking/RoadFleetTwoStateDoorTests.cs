@@ -61,11 +61,11 @@ namespace HiddenHarbours.Tests.RigBaking
         static readonly BoxTruck[] Trucks =
         {
             new BoxTruck { Key = "caboverBox", Label = "Cabover Box Truck",
-                           FacesShut = 2555, FacesOpen = 2554,
-                           RollupShut = 24, RollupOpen = 23, BodyWithoutDoor = 2531 },
+                           FacesShut = 2171, FacesOpen = 2170,
+                           RollupShut = 24, RollupOpen = 23, BodyWithoutDoor = 2147 },
             new BoxTruck { Key = "convBox", Label = "Conventional Box Truck",
-                           FacesShut = 3796, FacesOpen = 3795,
-                           RollupShut = 27, RollupOpen = 26, BodyWithoutDoor = 3769 },
+                           FacesShut = 3348, FacesOpen = 3347,
+                           RollupShut = 27, RollupOpen = 26, BodyWithoutDoor = 3321 },
         };
 
         public static IEnumerable<BoxTruck> Both() => Trucks;

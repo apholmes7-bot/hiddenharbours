@@ -12,6 +12,30 @@ namespace HiddenHarbours.Tests.Art.EditMode
         const string Path = "Assets/_Project/Data/Config/GameConfig.asset";
 
         [Test]
+        public void RegionalLayoutKeepsTheOriginalIslandCellsAndIsolatesTownMounts()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);
+            var catalog = JsonUtility.FromJson<FestiveLights.Catalog>(config.FestiveLayout.text);
+            Assert.IsNull(catalog.ForScene("unknown"));
+            var island = catalog.ForScene("StPeters");
+            Assert.AreEqual(32, island.ppu);
+            Assert.AreEqual(1.25f, island.strength);
+            Assert.AreEqual("0,906,385,118|0,714,275,190|554,884,19,20|0,493,293,219|0,392,225,99|" +
+                "454,461,29,30|516,461,29,30|578,374,38,117|658,403,139,88|0,310,44,62|92,358,75,14|" +
+                "246,337,379,35|0,293,158,15|320,258,133,50|590,245,22,63|638,245,22,63|686,245,22,63",
+                string.Join("|", System.Array.ConvertAll(island.pieces, p => $"{p.x},{p.y},{p.w},{p.h}")));
+            var town = catalog.ForScene("NineMileCreek");
+            Assert.AreEqual(13, System.Array.FindAll(town.pieces, p => p.host.Contains("_lamp_")).Length);
+            foreach (var p in town.pieces)
+            {
+                Assert.That(p.x, Is.GreaterThanOrEqualTo(0));
+                Assert.That(p.y, Is.GreaterThanOrEqualTo(0));
+                Assert.LessOrEqual(p.y + p.h, config.FestiveAtlas.height);
+                Assert.LessOrEqual(p.x + p.w + (p.lit ? p.w + 2 : 0), config.FestiveAtlas.width);
+            }
+        }
+
+        [Test]
         public void TreeUsesTheSameFootOrderAsAPassingWalker()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);

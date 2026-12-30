@@ -98,6 +98,14 @@ namespace HiddenHarbours.App.Editor
                     e.GlowFor.Add(s.Get("day").Str(e.Name + " sprite day"), s.Get("glow").Str(e.Name + " sprite glow"));
                 entries.Add(e);
             }
+            foreach (var shed in NmcTownLayer.Wharf.pieces.Where(p => p.role == "building"))
+            {
+                var e = entries.Single(x => x.Name == shed.replaces.Single());
+                e.Day = NmcTownLayer.Art + shed.picture + ".png";
+                e.Glow = NmcTownLayer.Art + shed.picture + "_night.png";
+                e.GlowFor.Clear();
+                e.GlowFor.Add(shed.picture, shed.picture + "_night");
+            }
             return entries;
         }
 

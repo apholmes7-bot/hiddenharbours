@@ -26,6 +26,7 @@ MonoBehaviour:
   - region.south_water
   - region.rice_point
   - region.cumberland
+  - region.finnigans_landing
   AllowedGear: 1
   Seasons: 6
   MinTide: -10

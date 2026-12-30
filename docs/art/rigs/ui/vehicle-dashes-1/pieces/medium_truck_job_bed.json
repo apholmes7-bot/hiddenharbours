@@ -1,0 +1,50 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.medium_truck_job_bed",
+ "dash": "vehicle_dash.medium_truck",
+ "kind": "lamps",
+ "size": [178, 56],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/medium_truck_job_bed_body.png",
+  "cell": [178, 56],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lit",
+   "frames": 1,
+   "columns": 1,
+   "lines_per_state": 1,
+   "rows": [
+    "day and night"
+   ],
+   "cell": [21, 17],
+   "drive": "draw frame i at lamps[i].at while its value is true; none in off or broken",
+   "lamps": [
+    {
+     "lamp": "load",
+     "picture": "load",
+     "colour": "amber",
+     "frame": 0,
+     "at": [8, 20],
+     "value": {
+      "value": "bed.loaded",
+      "source": "RoadBed.IsEmpty is false",
+      "status": "live"
+     }
+    }
+   ],
+   "sheet": "sheets/medium_truck_job_bed_lit.png"
+  }
+ ],
+ "note": "open bed: only its load lamp",
+ "bytes": 160916
+}

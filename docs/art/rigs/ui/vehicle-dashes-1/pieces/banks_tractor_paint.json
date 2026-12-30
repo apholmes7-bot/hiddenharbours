@@ -1,0 +1,81 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.banks_tractor_paint",
+ "dash": "vehicle_dash.banks_tractor",
+ "kind": "paint",
+ "size": [182, 66],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 3,
+   "columns": 3,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [182, 66],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.banks_tractor_supply",
+      "vehiclepaint.banks_tractor_day_supply"
+     ],
+     "ramp": [
+      "#3a4636",
+      "#4a5843",
+      "#5c6b52",
+      "#718063",
+      "#889777",
+      "#a1ae90"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.banks_tractor_blue",
+      "vehiclepaint.banks_tractor_day_blue"
+     ],
+     "ramp": [
+      "#33454a",
+      "#43585d",
+      "#556d72",
+      "#6a848a",
+      "#849ea3",
+      "#a3b9bd"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.banks_tractor_red",
+      "vehiclepaint.banks_tractor_day_red"
+     ],
+     "ramp": [
+      "#4a130f",
+      "#671b14",
+      "#88271c",
+      "#a33124",
+      "#bd4230",
+      "#d25a42"
+     ]
+    }
+   ],
+   "sheet": "sheets/banks_tractor_paint_paint.png"
+  }
+ ],
+ "part": "door top",
+ "bytes": 288288
+}

@@ -2,7 +2,7 @@
   "rig": "trailerIsoRig.js",
   "exportSymbol": "TrailerIso",
   "variant": "trailers-x4",
-  "derivedFromRigSha256": "2822a7fa886a6cf77b5891b8dc58ba354e762d162235d2b0ca786f10732b2a7a",
+  "derivedFromRigSha256": "1842aba107e910d0befedad52a8832f6b554a9e87d0f7e974073943d152eebce",
   "kind": "towed_bodies",
   "label": "Trailer Set: Flatbed 28/53, Reefer 28/53",
   "generated": "measured off the rig source by hand-transcription with per-value provenance; no generator in the rig",

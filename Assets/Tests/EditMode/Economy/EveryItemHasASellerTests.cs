@@ -148,6 +148,9 @@ namespace HiddenHarbours.Tests.Economy
             ["boat.purse_seiner"] = "needs shop: a ship broker (offer not placed yet)",
             ["boat.scallop_dragger"] = "needs shop: a ship broker (offer not placed yet)",
             ["boat.coast_guard_lifeboat"] = "service boat, not for sale: the lifeboat station's own; needs: a lifeboat station",
+            ["boat.lobster_carrier"] = "needs shop: the buyer's yard, offer not placed yet",
+            ["boat.mussel_boat"] = "needs shop: the buyer's yard, offer not placed yet",
+            ["boat.deck_barge"] = "Unpowered harbour cargo scow, towed by the tug. No player helm or sale.",
             ["boat.harbour_tug"] = "service boat, not for sale: the harbour's own tug; needs: a harbour authority",
 
             // ---- Pleasure craft: a working yard does not sell these ----------------------------------

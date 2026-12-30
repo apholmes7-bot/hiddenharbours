@@ -18,7 +18,7 @@ namespace HiddenHarbours.Tests.EditMode
             var visual = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>($"{Characters}{stem}Iso.asset");
             var current = visual.Skin;
             string label = $"{key} {state}";
-            Assert.AreEqual($"charskin.{key}_rig12", current.Id, label);
+            Assert.AreEqual($"charskin.{key}_rig13", current.Id, label);
             Assert.IsTrue(old.TryGetClip(state, out var before), label);
             Assert.IsTrue(current.TryGetClip(state, out var after), label);
             Assert.IsTrue(current.DrawsAsMesh(state), label);

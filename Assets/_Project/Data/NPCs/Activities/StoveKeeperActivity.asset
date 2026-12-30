@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: StoveKeeperActivity
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcBarKeeperActivityDef
   Id: npc_activity.tavern_keeper_stove
-  RestSeconds: 3
+  RestSeconds: 0
   Tasks:
-  - PickUp: barPickUpCloth
-    Loop: barWipe
-    LoopCycles: 4
-    PutDown: barPutDownCloth
-  CounterStepMetres: 0.16
+  - PickUp:
+    Loop: stirPot
+    LoopCycles: 3
+    PutDown: tasteSpoon
+  CounterStepMetres: 0.56
+  WorkTurnDegrees: 45
   SetDownSortRungs: 0
   SetDown: 2

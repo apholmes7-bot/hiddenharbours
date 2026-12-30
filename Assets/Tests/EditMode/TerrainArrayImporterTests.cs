@@ -36,7 +36,7 @@ namespace HiddenHarbours.Tests.EditMode
             // Required loads check dimensions, format, colour space, sampling, mips and readability.
             var detail = TerrainArrayAssets.LoadDetailRequired();
             var relight = TerrainArrayAssets.LoadRelightRequired();
-            Assert.AreEqual(63, detail.depth, "The shipped slice ABI must be deliberately amended when the kit grows.");
+            Assert.AreEqual(78, detail.depth, "The shipped slice ABI must be deliberately amended when the kit grows.");
             CollectionAssert.AreEquivalent(new[] { TerrainArrayAssets.DetailName },
                 Textures(TerrainArrayAssets.DetailRecipePath).Select(t => t.name).ToArray());
             Assert.IsTrue(AssetDatabase.IsMainAsset(relight.Normal), "Normal must be the recipe's main object.");
@@ -45,17 +45,35 @@ namespace HiddenHarbours.Tests.EditMode
             CollectionAssert.AreEquivalent(new[] { relight.Normal.name, "TerrainRelightLight", "TerrainRelightDetail",
                     "TerrainRelightRamp" }, Textures(TerrainArrayAssets.RelightRecipePath).Select(t => t.name).ToArray());
             Assert.AreEqual(81, relight.Ramp.width);
-            Assert.AreEqual(detail.depth, relight.Ramp.height);
+            Assert.AreEqual(detail.depth * 4, relight.Ramp.height);
             Assert.AreEqual(0, relight.Ramp.anisoLevel);
         }
 
         [Test]
-        public void PackedBytes_MatchThePreMigrationBaseline()
+        public void PackedBytes_MatchIndependentBake()
         {
             var baseline = JsonUtility.FromJson<Baseline>(File.ReadAllText(BaselinePath));
             var detail = TerrainArrayAssets.LoadDetailRequired();
             var relight = TerrainArrayAssets.LoadRelightRequired();
-            CollectionAssert.AreEqual(baseline.detailMipSha256, ArrayHashes(detail), "Detail mip bytes changed.");
+            Assert.AreEqual(baseline.detailSha256, ArrayHashes(detail)[0]);
+            var single = new Texture2D(256, 256, TextureFormat.RGBA32, true, false);
+            try
+            {
+                Assert.AreEqual(single.mipmapCount, detail.mipmapCount);
+                int slice = 0;
+                foreach (string material in TerrainTexArrayBuilder.Order256)
+                foreach (string step in TerrainTexArrayBuilder.LadderSteps)
+                {
+                    string png = TerrainTexArrayBuilder.TexDir + "/" + material + step + ".png";
+                    single.SetPixels32(TerrainPass9Bake.Decode(png, out _, out _));
+                    single.Apply(true);
+                    for (int mip = 1; mip < detail.mipmapCount; mip++)
+                        Assert.IsTrue(single.GetPixels32(mip).SequenceEqual(detail.GetPixels32(slice, mip)),
+                            $"{png} mip {mip} differs from standalone");
+                    slice++;
+                }
+            }
+            finally { Object.DestroyImmediate(single); }
             CollectionAssert.AreEqual(baseline.relightSha256,
                 new[] { ArrayHashes(relight.Normal)[0], ArrayHashes(relight.Light)[0], ArrayHashes(relight.Detail)[0] },
                 "Relight map bytes changed.");
@@ -97,32 +115,17 @@ namespace HiddenHarbours.Tests.EditMode
             var before = TerrainArrayAssets.LoadRelightRequired(fixture.RelightPath);
             string[] maps = { ArrayHashes(before.Normal)[0], ArrayHashes(before.Light)[0], ArrayHashes(before.Detail)[0] };
             var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(fixture.ManifestPath));
-            Tile grass = manifest.tiles.Single(t => t.name == "Grass_Lo");
+            Tile grass = manifest.tiles.Single(t => t.name == "Marram_Lo");
             grass.palettes[0] = "#010203";
             grass.heightRange = 0.5f;
             File.WriteAllText(fixture.ManifestPath, JsonUtility.ToJson(manifest), new UTF8Encoding(false));
             ImportSource(fixture.ManifestPath);
             var changed = TerrainArrayAssets.LoadRelightRequired(fixture.RelightPath);
-            Assert.AreEqual(new Color(1, 2, 3, 255), changed.Ramp.GetPixels()[0]);
-            Assert.AreEqual(0.5f, changed.Ramp.GetPixels()[80].g);
+            Assert.AreEqual(new Color(1, 2, 3, 255), changed.Ramp.GetPixels()[3 * 81]);
+            Assert.AreEqual(0.5f, changed.Ramp.GetPixels()[3 * 81 + 80].g);
             CollectionAssert.AreEqual(maps, new[] { ArrayHashes(changed.Normal)[0],
                 ArrayHashes(changed.Light)[0], ArrayHashes(changed.Detail)[0] });
 
-            var tiles = manifest.tiles.ToList();
-            for (int step = 0; step < 3; step++)
-            {
-                string suffix = TerrainTexArrayBuilder.LadderSteps[step];
-                Tile lawn = JsonUtility.FromJson<Tile>(JsonUtility.ToJson(
-                    manifest.tiles.Single(t => t.name == "Grass" + suffix)));
-                lawn.name = "Lawn" + suffix;
-                tiles.Add(lawn);
-                foreach (string map in TerrainTexArrayBuilder.RelightMapSuffixes)
-                    File.Copy(fixture.Root + "/Grass" + suffix + map + ".png",
-                        fixture.Root + "/" + lawn.name + map + ".png");
-            }
-            manifest.tiles = tiles.ToArray();
-            File.WriteAllText(fixture.ManifestPath, JsonUtility.ToJson(manifest), new UTF8Encoding(false));
-            AssetDatabase.Refresh(Sync); // Only sources changed; never force-import the recipe here.
             string newSource = fixture.Root + "/Lawn_normal.png";
             ChangePixel(newSource, 11);
             ImportSource(newSource);
@@ -359,7 +362,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         [Serializable] class Baseline
         {
-            public string[] detailMipSha256, relightSha256;
+            public string detailSha256;
+            public string[] relightSha256;
             public string rampSha256;
         }
         [Serializable] class Manifest { public int size; public Tile[] tiles; }
@@ -386,12 +390,12 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         string stem = material + step;
                         File.Copy(TerrainTexArrayBuilder.TexDir + "/" + stem + ".png", Root + "/" + stem + ".png");
-                        if (material == "Lawn") continue;
                         foreach (string map in TerrainTexArrayBuilder.RelightMapSuffixes)
                             File.Copy(TerrainTexArrayBuilder.TexDir + "/" + stem + map + ".png",
                                 Root + "/" + stem + map + ".png");
                     }
                     File.Copy(TerrainTexArrayBuilder.RelightJsonPath, ManifestPath);
+                    File.Copy(TerrainTexArrayBuilder.TexDir + "/GroundSeasons.json", Root + "/GroundSeasons.json");
                     File.Copy(TerrainArrayAssets.DetailRecipePath, DetailPath);
                     File.Copy(TerrainArrayAssets.RelightRecipePath, RelightPath);
                     AssetDatabase.Refresh(Sync);

@@ -1,0 +1,81 @@
+{
+ "id": "change_hut_2",
+ "name": "change hut 2",
+ "record": "structure.cmb_change_hut_2",
+ "use": "work",
+ "who": "bathers",
+ "theOneBigThing": "towels on their hooks: a blue and a white",
+ "outside": "CmbShore_ChangeHut_2.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.12,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "Record, picture and room all face 4.",
+  "Two cubicles; the shower is outside, and the last bay is a shut cupboard."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_change_hut_2.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the west cubicle", "areas": [ { "x0": 0.635, "x1": 1.85, "y0": -1.35, "y1": 1.35 } ], "floor": "driftE", "wall": "seaBoard" },
+    { "name": "the middle cubicle", "areas": [ { "x0": -0.635, "x1": 0.635, "y0": -1.35, "y1": 1.35 } ], "floor": "driftE", "wall": "seaBoard" },
+    { "name": "the cupboard", "areas": [ { "x0": -1.85, "x1": -0.635, "y0": -1.35, "y1": 1.35 } ], "floor": "driftE", "wall": "seaBoard" }
+   ],
+   "partitions": [
+    { "x0": 0.575, "x1": 0.695, "y0": -1.35, "y1": 1.35 },
+    { "x0": -0.695, "x1": -0.575, "y0": -1.35, "y1": 1.35 }
+   ],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 1.27, 1.55 ], "drawnWidth": 0.75, "clear": 1 },
+    { "wall": "south", "onScreen": "south", "at": [ 0, 1.55 ], "drawnWidth": 0.75, "clear": 1 }
+   ],
+   "windows": [],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "hookBench",
+     "picture": "rf_hookBench_b1a5c_S",
+     "options": { "mat": "rfWhite", "towel": "rfSea" },
+     "x": 1.24,
+     "y": -1.08,
+     "faces": "south",
+     "blocks": { "x0": 0.74, "x1": 1.74, "y0": -1.29, "y1": -0.87 },
+     "sortsAt": 0.87
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "hookBench",
+     "picture": "rf_hookBench_f198e_S",
+     "options": { "mat": "rfWhite", "towel": "rfLinen" },
+     "x": 0,
+     "y": -1.08,
+     "faces": "south",
+     "blocks": { "x0": -0.5, "x1": 0.5, "y0": -1.29, "y1": -0.87 },
+     "sortsAt": 0.87
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "duckboard", "picture": "rf_duckboard_8a599_S", "options": { "w": 0.9, "d": 0.9 }, "x": 1.24, "y": 0.4, "faces": "south", "sortsAt": "floor" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "duckboard", "picture": "rf_duckboard_8a599_S", "options": { "w": 0.9, "d": 0.9 }, "x": 0, "y": 0.4, "faces": "south", "sortsAt": "floor" },
+    { "kit": "shop-fittings-1", "key": "mopBucket", "x": -1.3, "y": -0.6, "faces": "south", "blocks": { "x0": -1.525, "x1": -1.075, "y0": -0.8, "y1": -0.4 }, "sortsAt": 0.4 }
+   ],
+   "places": {
+    "seats": [
+     { "on": "rf:hookBench", "at": [ 1.24, -1.06, 0.45 ], "faces": "south" },
+     { "on": "rf:hookBench", "at": [ 0, -1.06, 0.45 ], "faces": "south" }
+    ]
+   },
+   "lampsLit": { "evening": [], "night": [] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

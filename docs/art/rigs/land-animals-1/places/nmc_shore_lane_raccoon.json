@@ -1,0 +1,62 @@
+{
+ "id": "den.nmc_shore_lane_raccoon",
+ "idIsProposal": true,
+ "region": "nine_mile_creek",
+ "species": "wildlife.raccoon",
+ "home": "The shore lane",
+ "den": {
+  "node": "den",
+  "heading": 0,
+  "prop": null
+ },
+ "slots": [
+  "a"
+ ],
+ "nodes": {
+  "den": [-166.6, -160],
+  "n1": [-166.4, -155],
+  "b1": [-166, -151.6],
+  "n2": [-158, -148.5],
+  "b2": [-150.3, -151.6],
+  "m0": [-150, -149.5],
+  "e0": [-136, -150.5],
+  "east": [-135.5, -163],
+  "w0": [-180, -152.5],
+  "west": [-180.5, -163]
+ },
+ "legs": [
+  ["den", "n1"],
+  ["n1", "b1"],
+  ["b1", "n2"],
+  ["n2", "b2"],
+  ["b2", "m0"],
+  ["m0", "e0"],
+  ["e0", "east"],
+  ["n1", "w0"],
+  ["w0", "west"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "b1",
+   "kind": "round the foot of the bin shelter"
+  },
+  {
+   "node": "b2",
+   "kind": "round the foot of the bin shelter"
+  },
+  {
+   "node": "n2",
+   "kind": "beetles"
+  }
+ ],
+ "bask": [],
+ "cover": [
+  "den",
+  "east",
+  "west"
+ ],
+ "lookouts": [],
+ "waterEntries": [],
+ "note": "A roof sits close over these lids: it only noses round the foot, so no moment here."
+}

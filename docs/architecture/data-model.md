@@ -26,6 +26,8 @@ time without merge conflicts. Every Def has a stable **string `id`** (e.g., `fis
 | `FoodDef` | `Data/Resources/Food/` | **Shipped (first food slice, 2026-11-15):** one edible thing (`food.snake_case`) describing an item by `ItemId` (`supply.*` shop food in the supply locker, `produce.*`, `fish.*`, or a `food.*` recipe output): `EdibleRaw`, `HungerRelief` (0..1 of a meal, eating one unit as it is; 0 when not edible raw), `PreppedId`/`CookedId` (recipe output ids; required cooked form when not edible raw), `EnergyKcal` (food follow-up: kcal of one unit, what it FEEDS the body; 0 = unstated, the relief's own energy; 0 when not edible raw). Produce foods must agree with their `ProduceDef` raw figures. Eaten through Core `FoodEater` (`GameServices.Food`) into `IBodyService.Eat(meals, energyKcal, ...)`, the one path (the body relieves hunger itself, fills the stomach so overeating is sick, and stores energy past what hunger was short of as mass), which publishes `AteFood`/`EatRefused` (reason code, no text) | — |
 | `CookingStationDef` | `Data/Resources/CookingStations/` | **Shipped (kitchens and microwaves slice, 2026-11-16):** one kind of kitchen station (`cooking_station.snake_case`): `Kind` (append-only `Prep` 0 / `Stove` 1 / `Microwave` 2), `AcceptedStations` (the `RecipeDef.Station` ids it runs; the stove lists `station.cooktop` and `station.microwave`), `CookTimeMultiplier` (times `RecipeDef.WorkSeconds`; the microwave 0.25), `MicrowavableOnly` (take only foods whose new `FoodDef.Microwavable` is set, so raw food is refused), `ReachMeters`, `VerbLabel` and the bubble lines. Run by the Core `RecipeRunner` (`GameServices.Cooking`), which puts the output into the supply locker for `FoodEater`. Placed through the `CookingStationFixture` prefabs in `Prefabs/Props/Kitchen/`; the cook job is keyed by the fixture `_id`, so every placed instance overrides it with its own (owner scene or boat instance + fixture, e.g. `fixture.leblanc_house.stove`) and the content test refuses a prefab default or a repeat. Microwave recipes take `RecipeInputKind.Item` (3, any stock item by id). Running cook jobs are saved as v24 `SaveData.CookJobs` rows (station key, station id, recipe id, ready game time) through `CookJobSave`: written on start, removed on finish, loaded when the runner binds to a save (rebound on `GameLoaded`); a row whose recipe or station kind no longer exists is dropped as it loads. | `docs/design/boats-and-navigation.md` (galley) |
 | `FacilityDef` | `Data/Commodities/Facilities/` | processing/storage buildings: throughput, capacity, staff slots, cost | `design/economy-and-business.md` |
+| `VehicleDashDef` (Core) | `Data/Vehicles/Dashes/` | A vehicle's optional `vehicle_dash.*` card defines its size, dial range in m/s, drawing order and positions at each steering angle. |
+| `DashPieceDef` (Core) | `Data/Vehicles/Dashes/` | Each `dash_piece.*` has an optional housing and ordered sheet cells driven by paint, speed, steering, throttle or individual indicators. |
 | `StaffRoleDef` (Core) | `Data/Resources/Staff/` | **Shipped (crew slice R2, 2026-11-15):** one role aboard a boat (`role.snake_case`): `DisplayName`, `Summary`, `TaskIds` (`task.snake_case`: what the holder does; `task.helm` is the one the voyage calculator reads) and `WorkIds` (`work.snake_case`: the fisheries or cargo it is the specialist for). Twelve roles: skipper, mate, engineer, deckhand, cook, sternman, winchman, gallows hand, hatch hand, shucker, striker, lookout. Loaded through the pure `StaffRoleBook` (`FromResources`). Players and hired hands hold the same roles. **Planned (M3-05/06):** wage band, skills, AI routine template, and the shore roles (processor, hauler, seller, manager), appended | `design/crew-roles-and-trip-limits.md`; `design/economy-and-business.md` §5.1 |
 | `BoatVoyageDef` (Core) | `Data/Boats/Voyages/` | **Shipped (crew slice R2):** one per hull (`voyage.<hull>`), naming its hull by `HullId`: `LongestTrip` (`TripKind` Day/Overnight/Week/Month, before bunks), `MinCrewDay/Overnight/Week/Month`, and `Work[]` (`VoyageWorkRequirement`: `WorkId`, `MinCrew`, `RequiredRoleIds`), plus two notes for the owner (`RealWorldCrew`, `LimitedBy`). It authors **no maximum**: the day limit is `BoatHullDef.CrewSlots` and the overnight limit is the hull interior's `sleep` anchors read through `BunkCount.Of`, so a new berth (as PR 1228's second berths did) moves every limit without editing a record. Joined to its hull by the Boats `BoatVoyageCatalog` into a plain `VoyageSpec` that the pure `VoyageLimits.Check` and the in-memory `ICrewRoster` (`GameServices.Crew`, not saved yet) read. Policy knobs (hand bunk-sharing, shipped ON by owner ruling 2026-11-15; nights per trip kind; month needs a hired skipper, shipped OFF by the same ruling) are the `GameConfig.Crew` block | `design/crew-roles-and-trip-limits.md` |
 | `BuyerDef` / `ContractDef` | `Data/Commodities/Buyers/` | market buyers, standing contracts, reputation requirements | `design/economy-and-business.md` |
@@ -416,11 +418,9 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   what was in frame and how good a picture it was; the ONE image is `Thumbnail` (owner 2026-11-26: "yes
 >   photoalbum should save small pictures as little poloraids"): Base64 of a two-byte size header and RGB565
 >   pixels (`PhotoThumbnail`), its size the camera def's `ThumbnailWidthPx` x `ThumbnailHeightPx` (shipped
->   48 x 34 = 4,356 characters a picture; 60 to an album, about 255 KiB a player at the cap), empty when
->   none was taken. The PHOTO tab lays them out as an album: straight Polaroid cards (`PolaroidBorderPx`,
->   the wider `PolaroidBottomBorderPx`, `PolaroidFrameColour`) in rows, `PolaroidMinGapPx` of air between,
->   point filtered, what and how many written on each card's bottom strip (whole words, clipped to the
->   card) and the day and place under it (`PolaroidCaptionGapPx` clear), wrapped at spaces only. A
+>   96 x 68 = 17,412 characters a picture; 60 to an album, about 1 MB a player at the cap; the size stands in each picture, so older 48 x 34 ones stay as they are), empty when
+>   none was taken. The PHOTO tab is an album with one print to a leaf, at a whole number of pixels, with what and
+>   how many, the day and the place under it. A
 >   thumbnail that does not decode is cleared on load and the record kept. `Number` is the album number,
 >   unique across the list, never reused (`PhotoAlbumRows.NextNumber` = highest + 1). The album is capped per
 >   player by the camera def (`AlbumCapacity`); a full album keeps nothing new. Helper: `PhotoAlbumRows`
@@ -428,6 +428,16 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >   with no subject dropped; empty key is `player.local`; a negative or non-finite time reads 0; counts under
 >   1 read 1; an unknown pose reads Diving; scores clamp to 0..100; a repeated or non-positive number is
 >   renumbered above the highest; rows are kept in number order. Never improves a picture.
+> - **The soft background** (`PhotoSoftBackgroundDef`, Resources `Photography/PhotoSoftBackground`, one asset): `Look` is
+>   Off, Soft, or SoftAndCalm (shipped); it works on the view while the camera is up and on the picture as it is
+>   kept. Nothing about it is saved. An animal is held sharp by its own outline when its producer also
+>   implements `IWildlifePictures`; one that does not goes soft with the rest,
+>   so every producer of the game does (a test says so). The same pictures tell what of it can be seen: one
+>   behind a building is neither counted, scored nor in focus (`PhotoSeen`, `LeastSeenPixels`);
+>   pressed before that is known, the picture is taken at once and named a few frames later, as things
+>   stood at the press. Any save finishes it first (`SaveSnapshotting`), so a quit never loses it. Animals darker than what they
+>   are seen against are listed in `DarkAnimals`: with only those in focus the ground goes greyer, no darker.
+>   In the kept picture the whole ground is lighter by up to `ApartMostSteps` steps when much of the animal is as dark as it.
 > - Photo requests (Odile's seals) save nothing of their own: asked, pictured and done are ordinary flags, and
 >   "does the album hold one that will do" is read from `Photos` (the `QuestDef` doctrine).
 >
@@ -588,6 +598,14 @@ the fallback if the support is missing or invalid. Goods remain on the same row.
 `X`, `Y` (world metres) and `Bearing` (Z rotation in degrees). One key per persistent placement
 across the world. The v32 upgrade starts the list empty, leaving each vehicle at its authored pose.
 An older build loses vehicle poses and returns supported pallets to the ground.
+
+### Save schema v35 (ADR 0071)
+
+`SaveData.GroundItems` contains `GroundItemDto` rows: `RegionId`; `KindId`; `InstanceId` (the placed thing's
+authored id); `X`, `Y` (that region's metres); `Bearing` (compass degrees); `Litres` (a can). At most 64 rows, one
+per thing set down ashore; no row means the thing is at its scene spot. A hand row or a deck row for the same thing
+wins. A container's catch stays in `StoredContainers`, keyed by the same id. The upgrade starts the list empty.
+v34 is kept for the notebook's conversations.
 
 ## 5. ID & naming conventions
 

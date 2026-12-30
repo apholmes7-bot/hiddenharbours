@@ -43,6 +43,19 @@ namespace HiddenHarbours.Vehicles
         private Transform _visual;
         private VehicleMeshDef _def;
         private VehicleController _controller;
+        private float _posedTravel, _posedCurvature, _posedTurn;
+
+        /// <summary>Set absolute travel contributed by a pose, in addition to live driving.
+        /// Metres decrease when backing. Curvature is radians per signed metre, positive left.
+        /// For skid steering also supply cumulative leftward yaw in radians. No physics required.
+        /// Pass zeros to clear the contribution.</summary>
+        public void SetWheelPose(float travelMeters, float curvaturePerMeter, float turnRadians = 0f)
+        {
+            _posedTravel = travelMeters;
+            _posedCurvature = curvaturePerMeter;
+            _posedTurn = turnRadians;
+        }
+
         internal float TrailerTravelMeters { get; set; }
         internal Vector3 TrailerProjectionOffset { get; set; }
 
@@ -87,6 +100,7 @@ namespace HiddenHarbours.Vehicles
             _renderer = renderer;
             _def = def;
             _controller = controller;
+            SetWheelPose(0f, 0f);
             _fitments = fitments ?? System.Array.Empty<VehicleFitment>();
             _wheels = wheels ?? System.Array.Empty<IHullPropRenderer>();
             _states = states ?? System.Array.Empty<IHullPropRenderer[]>();
@@ -359,6 +373,13 @@ namespace HiddenHarbours.Vehicles
             if (_wheels.Length == 0) return;
 
             float steer = _controller != null ? _controller.EffectiveSteer : 0f;
+            if (_posedCurvature != 0f && _def.MaxInnerSteerDegrees > 0f)
+            {
+                // Invert the rig's Ackermann solve: the inner tyre runs half a track inside the centre.
+                float radius = 1f / Mathf.Abs(_posedCurvature) - _def.FrontTrackMeters * 0.5f;
+                float inner = Mathf.Atan2(_def.WheelbaseMeters, radius) * Mathf.Rad2Deg;
+                steer = Mathf.Clamp(steer + Mathf.Sign(_posedCurvature) * inner / _def.MaxInnerSteerDegrees, -1f, 1f);
+            }
 
             // ⭐ WHICH AXLE STEERS is the def's (SteeredAxle): a front pair takes the Ackermann solve as
             // it always did; a forklift's rear pair takes it negated, so for a left turn her rear wheels
@@ -374,17 +395,20 @@ namespace HiddenHarbours.Vehicles
             // rig roll. A sign slip here spins all six wheels the wrong way, which is the single
             // most-noticed defect a driven vehicle can have.
             float rollLeftDegrees, rollRightDegrees;
-            if (_controller != null && _controller.IsSkidSteered)
+            if (_controller != null ? _controller.IsSkidSteered :
+                _def.MaxInnerSteerDegrees <= 0f && _def.TrackWidthMeters > 0f && _posedTurn != 0f)
             {
+                float halfDifference = _posedTurn * _def.TrackWidthMeters * 0.5f;
                 SkidSteerMath.TrackRollRevolutions(
-                    _controller.LeftTrackOdometerMeters, _controller.RightTrackOdometerMeters,
+                    (_controller != null ? _controller.LeftTrackOdometerMeters : 0f) + _posedTravel - halfDifference,
+                    (_controller != null ? _controller.RightTrackOdometerMeters : 0f) + _posedTravel + halfDifference,
                     _def.WheelRadiusMeters, out float revolutionsLeft, out float revolutionsRight);
                 rollLeftDegrees = -revolutionsLeft * 360f;
                 rollRightDegrees = -revolutionsRight * 360f;
             }
             else
             {
-                float distance = _controller != null ? _controller.OdometerMeters : TrailerTravelMeters;
+                float distance = (_controller != null ? _controller.OdometerMeters : TrailerTravelMeters) + _posedTravel;
                 float revolutions =
                     -VehicleSteeringMath.RollRevolutions(distance, _def.WheelRadiusMeters);
                 rollLeftDegrees = revolutions * 360f;

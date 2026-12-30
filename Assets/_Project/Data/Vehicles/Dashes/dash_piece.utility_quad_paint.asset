@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8456d75e87964783b422a3fbbf45322b, type: 3}
+  m_Name: dash_piece.utility_quad_paint
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.DashPieceDef
+  Id: dash_piece.utility_quad_paint
+  Size: {x: 180, y: 106}
+  Body: {fileID: 0}
+  Parts:
+  - Drive: 0
+    Strip:
+      Name: paint
+      Sheet: {fileID: 2800000, guid: 9f57d89eab6a096438286162477946a9, type: 3}
+      At: {x: 0, y: 0}
+      Cell: {x: 180, y: 106}
+      Frames: 4
+      Columns: 4
+      LinesPerState: 1
+      StateRows: 2
+      AtEach: []
+      PivotEach: []
+      FrameNames:
+      - vehiclepaint.utility_quad_sage_green
+      - vehiclepaint.utility_quad_faded_red
+      - vehiclepaint.utility_quad_harbour_blue
+      - vehiclepaint.utility_quad_shingle_grey
+      Sockets: []
+    LampFrame: 0

@@ -58,6 +58,8 @@ namespace HiddenHarbours.World
                  "north, the room's own axes as OffsetFromStation; y at the ground's depth scale). Every part's spot is " +
                  "inside it; nothing but the players' own stools stands on it.")]
         public Rect StageArea;
+        [Min(0f)] public float StageHeightMetres;
+        public float StageLift => StageHeightMetres * HiddenHarbours.Core.IsoGround.HeightScale;
 
         [Tooltip("The dance floor: kept clear of furniture, in front of the stage, in metres from the anchor station " +
                  "(as StageArea). Every dance spot is inside it.")]

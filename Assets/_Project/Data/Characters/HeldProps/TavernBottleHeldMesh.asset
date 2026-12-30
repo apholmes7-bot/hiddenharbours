@@ -193,7 +193,7 @@ MonoBehaviour:
   Id: heldprop.tavern_bottle
   Family: tavern
   Variant: bottle
-  SourceRigPath: docs/art/rigs/character/rig12-tavern-clips/Art/tavernProps.js
+  SourceRigPath: docs/art/rigs/character/rig13/Art/tavernProps.js
   SourceRigSha256: 1247f178a1313e4f6cd1ef906e7cd6e7eb64d07baa975addd58d2ad5dce617c1
   SourceFaceBuilder: held.faces('bottle')
   SourceMaterials: toneMats('bottle')

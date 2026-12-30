@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/boat-sailing@1",
   "rig": "dinghyIsoRig.js",
   "exportSymbol": "DinghyIso",
-  "derivedFromRigSha256": "1014df0690d4db3fb32a413c8ad75a24a33f510fcf6572f51f93af99ee9f139a",
+  "derivedFromRigSha256": "f6ea30af07da33798dc84d23620fe822b8986387bae84fce0db9af8cc27e5db6",
   "hull": "sailing_dinghy",
   "pairs_with": {
     "walk": "dinghyIsoRig.sailing_dinghy.walk.json",
@@ -2875,11 +2875,11 @@
         "painted_px": [
           6421,
           5562,
-          8746,
+          8745,
           7505,
           4317,
-          6828,
-          10428,
+          6821,
+          10420,
           10114
         ]
       },
@@ -2954,11 +2954,11 @@
         "painted_px": [
           9939,
           7485,
-          5322,
+          5321,
           6840,
           7811,
-          6636,
-          6020,
+          6629,
+          6012,
           9468
         ]
       },
@@ -3033,11 +3033,11 @@
         "painted_px": [
           10010,
           8574,
-          4988,
-          6367,
+          4986,
+          6364,
           7834,
-          7917,
-          5009,
+          7911,
+          5002,
           8454
         ]
       },
@@ -3109,11 +3109,11 @@
         "painted_px": [
           3832,
           4548,
-          5174,
-          4318,
+          5170,
+          4315,
           3163,
-          4312,
-          5173,
+          4309,
+          5169,
           4548
         ]
       },
@@ -3189,11 +3189,11 @@
         "painted_px": [
           9623,
           10072,
-          7209,
-          5522,
+          7201,
+          5515,
           7402,
           7109,
-          6077,
+          6076,
           6445
         ]
       }

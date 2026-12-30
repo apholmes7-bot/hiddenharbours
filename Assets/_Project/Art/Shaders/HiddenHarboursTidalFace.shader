@@ -68,6 +68,7 @@ Shader "HiddenHarbours/TidalFace"
 
         // Written per renderer by TidalFaceWaterline. See the header for the packing; w is 0 until a
         // publisher has configured this face, and at 0 nothing is clipped.
+        [HideInInspector] _HHFaceLine ("Oblique lip origin slope and shear", Vector) = (0,0,0,0)
         [HideInInspector] _HHFaceTide ("Face lip y and elevation and height scale and on", Vector) = (0,0,0,0)
         [HideInInspector] _HHFaceHeight ("Retained rig height", 2D) = "black" {}
         [HideInInspector] _HHFaceHeightDecode ("Rig height minimum range datum and on", Vector) = (0,0,0,0)
@@ -157,6 +158,7 @@ Shader "HiddenHarbours/TidalFace"
             // being it: x = the eased sea level in metres above the game's datum, w = 1 once published.
             // All-zero is the unset state and means there is no sea here.
             float4 _HHFaceTide;
+            float4 _HHFaceLine;
             float4 _HHSeaLevelWorld;
             Texture2D<float4> _HHHullScreenTex;
             float _HHHullDepthLive;
@@ -221,6 +223,9 @@ Shader "HiddenHarbours/TidalFace"
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
 
+                // Uncompress the diagonal run in plan, keeping vertical boards vertical.
+                float dx = TransformObjectToWorld(input.positionOS).x - _HHFaceLine.x;
+                input.positionOS.y += dx * _HHFaceLine.z;
                 Varyings o = CommonUnlitVertex(input);
                 o.color = input.color *_Color * unity_SpriteColor;
                 o.faceWorldXY = TransformObjectToWorld(input.positionOS).xy;
@@ -258,6 +263,7 @@ Shader "HiddenHarbours/TidalFace"
                         waterlineWorldY =
                             _HHFaceTide.x + (sea - _HHFaceTide.y) * _HHFaceTide.z;
                         // A dressed ROCK face cuts on its own silhouette (TidalFaceDress.hlsl), not this row.
+                        waterlineWorldY += (input.faceWorldXY.x - _HHFaceLine.x) * _HHFaceLine.y;
                         if (!(dressed && _HHFaceDress.x > 2.5) && input.faceWorldXY.y < waterlineWorldY) discard;
                     }
                     if ((_HHFaceHeightDecode.w > 0.5 || (dressed && _HHFaceDress.x < 2.5)) &&

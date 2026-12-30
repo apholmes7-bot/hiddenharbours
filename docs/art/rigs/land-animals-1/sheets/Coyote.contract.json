@@ -1,0 +1,577 @@
+{
+ "schema": "hidden-harbours/land-animal@1",
+ "sheet": "Coyote.png",
+ "rig": "coyoteIsoRig.js",
+ "global": "CoyoteIso",
+ "speciesIdProposed": "wildlife.coyote",
+ "rigSha256": "a7e96692f98ee74fea0829aaf83f4d1364fabb3508eac4c48fbc125b7dfa938d",
+ "sheetRgbaSha256": "a6df4bcf1927249dc67d0e00aace4fb3222aa5e68fc21cba49c330bf958ecf37",
+ "cell": {
+  "w": 64,
+  "h": 64
+ },
+ "pivotTopLeft": {
+  "x": 32,
+  "y": 46
+ },
+ "pivotNormalisedBottomLeft": {
+  "x": 0.5,
+  "y": 0.28125
+ },
+ "rows": 8,
+ "columns": 51,
+ "size": [
+  3264,
+  512
+ ],
+ "pixelsPerUnit": 32,
+ "facingsAreCounterClockwise": false,
+ "rowNote": "Row r is heading r: 0 north (away from the camera), 45 degrees a row, clockwise. All eight are drawn; none is a mirror. The pivot is the ground (or the water line) under the body.",
+ "spriteName": "coyote_<state>_<frame>_d<row>",
+ "groundShadow": false,
+ "bodyMetres": {
+  "length": 1.2,
+  "withTail": 1.2,
+  "shoulder": 0.55
+ },
+ "states": {
+  "stand": {
+   "firstColumn": 0,
+   "frames": 2,
+   "ms": 700,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "walk": {
+   "firstColumn": 2,
+   "frames": 8,
+   "ms": 100,
+   "v": 0.95,
+   "loop": true,
+   "camera": "Resting",
+   "strideMetresPerLoop": 0.76
+  },
+  "trot": {
+   "firstColumn": 10,
+   "frames": 8,
+   "ms": 65,
+   "v": 2.6,
+   "loop": true,
+   "camera": "Resting",
+   "note": "how it crosses a field; also to cover",
+   "strideMetresPerLoop": 1.352
+  },
+  "run": {
+   "firstColumn": 18,
+   "frames": 6,
+   "ms": 55,
+   "v": 9,
+   "loop": true,
+   "camera": "Sliding",
+   "note": "the flight. It always leaves; it never comes at anyone",
+   "strideMetresPerLoop": 2.97
+  },
+  "alert": {
+   "firstColumn": 24,
+   "frames": 2,
+   "ms": 560,
+   "v": 0,
+   "loop": true,
+   "camera": "Alert"
+  },
+  "sitdown": {
+   "firstColumn": 26,
+   "frames": 2,
+   "ms": 150,
+   "v": 0,
+   "loop": false,
+   "next": "sit",
+   "reverse": "stand",
+   "camera": "Resting"
+  },
+  "sit": {
+   "firstColumn": 28,
+   "frames": 2,
+   "ms": 760,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "liedown": {
+   "firstColumn": 30,
+   "frames": 2,
+   "ms": 180,
+   "v": 0,
+   "loop": false,
+   "next": "sleep",
+   "reverse": "sit",
+   "camera": "Resting"
+  },
+  "sleep": {
+   "firstColumn": 32,
+   "frames": 2,
+   "ms": 1200,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "feed": {
+   "firstColumn": 34,
+   "frames": 4,
+   "ms": 170,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting",
+   "note": "nosing in the grass; berries, beetles"
+  },
+  "headback": {
+   "firstColumn": 38,
+   "frames": 3,
+   "ms": 140,
+   "v": 0,
+   "loop": false,
+   "next": "howl",
+   "reverse": "sit",
+   "camera": "Resting",
+   "moment": "howling",
+   "part": "in",
+   "note": "from the sit; played backwards the head comes down"
+  },
+  "howl": {
+   "firstColumn": 41,
+   "frames": 8,
+   "ms": 375,
+   "v": 0,
+   "loop": true,
+   "cycles": [
+    1,
+    1
+   ],
+   "next": "lull",
+   "camera": "Resting",
+   "moment": "howling",
+   "part": "act",
+   "note": "one loop is one howl of 3 s; the sound belongs to the audio lane"
+  },
+  "lull": {
+   "firstColumn": 49,
+   "frames": 2,
+   "ms": 650,
+   "v": 0,
+   "loop": true,
+   "hold_s": [
+    1.3,
+    3
+   ],
+   "next": "howl",
+   "camera": "Resting",
+   "moment": "howling",
+   "part": "hold",
+   "note": "head still high, listening for an answer"
+  }
+ },
+ "transitions": [
+  [
+   "stand",
+   "walk"
+  ],
+  [
+   "walk",
+   "stand"
+  ],
+  [
+   "walk",
+   "trot"
+  ],
+  [
+   "trot",
+   "walk"
+  ],
+  [
+   "trot",
+   "stand"
+  ],
+  [
+   "stand",
+   "trot"
+  ],
+  [
+   "trot",
+   "run"
+  ],
+  [
+   "run",
+   "trot"
+  ],
+  [
+   "alert",
+   "run"
+  ],
+  [
+   "stand",
+   "alert"
+  ],
+  [
+   "alert",
+   "stand"
+  ],
+  [
+   "alert",
+   "trot"
+  ],
+  [
+   "walk",
+   "alert"
+  ],
+  [
+   "trot",
+   "alert"
+  ],
+  [
+   "feed",
+   "alert"
+  ],
+  [
+   "sit",
+   "alert"
+  ],
+  [
+   "lull",
+   "alert"
+  ],
+  [
+   "howl",
+   "alert"
+  ],
+  [
+   "stand",
+   "sitdown"
+  ],
+  [
+   "sitdown",
+   "sit"
+  ],
+  [
+   "sit",
+   "stand"
+  ],
+  [
+   "sit",
+   "liedown"
+  ],
+  [
+   "liedown",
+   "sleep"
+  ],
+  [
+   "sleep",
+   "sit"
+  ],
+  [
+   "stand",
+   "feed"
+  ],
+  [
+   "feed",
+   "stand"
+  ],
+  [
+   "sit",
+   "headback"
+  ],
+  [
+   "headback",
+   "howl"
+  ],
+  [
+   "howl",
+   "lull"
+  ],
+  [
+   "lull",
+   "howl"
+  ],
+  [
+   "howl",
+   "headback"
+  ],
+  [
+   "headback",
+   "sit"
+  ]
+ ],
+ "moments": {
+  "howling": {
+   "states": [
+    "headback",
+    "howl",
+    "lull"
+   ],
+   "hours": [
+    [
+     20,
+     6
+    ]
+   ],
+   "hold_min_s": 1.3
+  }
+ },
+ "order": [
+  {
+   "col": 0,
+   "state": "stand",
+   "frame": 0
+  },
+  {
+   "col": 1,
+   "state": "stand",
+   "frame": 1
+  },
+  {
+   "col": 2,
+   "state": "walk",
+   "frame": 0
+  },
+  {
+   "col": 3,
+   "state": "walk",
+   "frame": 1
+  },
+  {
+   "col": 4,
+   "state": "walk",
+   "frame": 2
+  },
+  {
+   "col": 5,
+   "state": "walk",
+   "frame": 3
+  },
+  {
+   "col": 6,
+   "state": "walk",
+   "frame": 4
+  },
+  {
+   "col": 7,
+   "state": "walk",
+   "frame": 5
+  },
+  {
+   "col": 8,
+   "state": "walk",
+   "frame": 6
+  },
+  {
+   "col": 9,
+   "state": "walk",
+   "frame": 7
+  },
+  {
+   "col": 10,
+   "state": "trot",
+   "frame": 0
+  },
+  {
+   "col": 11,
+   "state": "trot",
+   "frame": 1
+  },
+  {
+   "col": 12,
+   "state": "trot",
+   "frame": 2
+  },
+  {
+   "col": 13,
+   "state": "trot",
+   "frame": 3
+  },
+  {
+   "col": 14,
+   "state": "trot",
+   "frame": 4
+  },
+  {
+   "col": 15,
+   "state": "trot",
+   "frame": 5
+  },
+  {
+   "col": 16,
+   "state": "trot",
+   "frame": 6
+  },
+  {
+   "col": 17,
+   "state": "trot",
+   "frame": 7
+  },
+  {
+   "col": 18,
+   "state": "run",
+   "frame": 0
+  },
+  {
+   "col": 19,
+   "state": "run",
+   "frame": 1
+  },
+  {
+   "col": 20,
+   "state": "run",
+   "frame": 2
+  },
+  {
+   "col": 21,
+   "state": "run",
+   "frame": 3
+  },
+  {
+   "col": 22,
+   "state": "run",
+   "frame": 4
+  },
+  {
+   "col": 23,
+   "state": "run",
+   "frame": 5
+  },
+  {
+   "col": 24,
+   "state": "alert",
+   "frame": 0
+  },
+  {
+   "col": 25,
+   "state": "alert",
+   "frame": 1
+  },
+  {
+   "col": 26,
+   "state": "sitdown",
+   "frame": 0
+  },
+  {
+   "col": 27,
+   "state": "sitdown",
+   "frame": 1
+  },
+  {
+   "col": 28,
+   "state": "sit",
+   "frame": 0
+  },
+  {
+   "col": 29,
+   "state": "sit",
+   "frame": 1
+  },
+  {
+   "col": 30,
+   "state": "liedown",
+   "frame": 0
+  },
+  {
+   "col": 31,
+   "state": "liedown",
+   "frame": 1
+  },
+  {
+   "col": 32,
+   "state": "sleep",
+   "frame": 0
+  },
+  {
+   "col": 33,
+   "state": "sleep",
+   "frame": 1
+  },
+  {
+   "col": 34,
+   "state": "feed",
+   "frame": 0
+  },
+  {
+   "col": 35,
+   "state": "feed",
+   "frame": 1
+  },
+  {
+   "col": 36,
+   "state": "feed",
+   "frame": 2
+  },
+  {
+   "col": 37,
+   "state": "feed",
+   "frame": 3
+  },
+  {
+   "col": 38,
+   "state": "headback",
+   "frame": 0
+  },
+  {
+   "col": 39,
+   "state": "headback",
+   "frame": 1
+  },
+  {
+   "col": 40,
+   "state": "headback",
+   "frame": 2
+  },
+  {
+   "col": 41,
+   "state": "howl",
+   "frame": 0
+  },
+  {
+   "col": 42,
+   "state": "howl",
+   "frame": 1
+  },
+  {
+   "col": 43,
+   "state": "howl",
+   "frame": 2
+  },
+  {
+   "col": 44,
+   "state": "howl",
+   "frame": 3
+  },
+  {
+   "col": 45,
+   "state": "howl",
+   "frame": 4
+  },
+  {
+   "col": 46,
+   "state": "howl",
+   "frame": 5
+  },
+  {
+   "col": 47,
+   "state": "howl",
+   "frame": 6
+  },
+  {
+   "col": 48,
+   "state": "howl",
+   "frame": 7
+  },
+  {
+   "col": 49,
+   "state": "lull",
+   "frame": 0
+  },
+  {
+   "col": 50,
+   "state": "lull",
+   "frame": 1
+  }
+ ]
+}

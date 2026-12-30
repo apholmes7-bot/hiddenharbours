@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee76649f87a8cfd4890261ca9a64ffa3, type: 3}
+  m_Name: DeckBargeIso_WharfGreen
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPaintSchemeDef
+  Id: paint.deck_barge_wharf_green
+  Label: Wharf Green
+  Note: Sea green plates with an oxide coaming and buff bitts
+  HullMeshId: hullmesh.deck_barge_iso
+  SourceRigPath: docs/art/rigs/deckBargeIsoRig.js
+  RigPaintId: wharf-green
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279505166
+    - serializedVersion: 2
+      rgba: 4280162582
+    - serializedVersion: 2
+      rgba: 4280951840
+    - serializedVersion: 2
+      rgba: 4281873195
+    - serializedVersion: 2
+      rgba: 4283450426
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281874176
+    - serializedVersion: 2
+      rgba: 4282795522
+    - serializedVersion: 2
+      rgba: 4283519753
+    - serializedVersion: 2
+      rgba: 4284177950
+    - serializedVersion: 2
+      rgba: 4284836141
+    - serializedVersion: 2
+      rgba: 4286021190
+    - serializedVersion: 2
+      rgba: 4288653430
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279697487
+    - serializedVersion: 2
+      rgba: 4280029029
+    - serializedVersion: 2
+      rgba: 4280427125
+    - serializedVersion: 2
+      rgba: 4280824451
+    - serializedVersion: 2
+      rgba: 4282339486
+    - serializedVersion: 2
+      rgba: 4285169093
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279505166
+    - serializedVersion: 2
+      rgba: 4280359703
+    - serializedVersion: 2
+      rgba: 4281477667
+    - serializedVersion: 2
+      rgba: 4282793011
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281349690
+    - serializedVersion: 2
+      rgba: 4282008646
+    - serializedVersion: 2
+      rgba: 4282929754
+    - serializedVersion: 2
+      rgba: 4283587684
+    - serializedVersion: 2
+      rgba: 4285166974
+    - serializedVersion: 2
+      rgba: 4285890954
+    - serializedVersion: 2
+      rgba: 4286550940
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282925370
+    - serializedVersion: 2
+      rgba: 4284899158
+    - serializedVersion: 2
+      rgba: 4287399290
+    - serializedVersion: 2
+      rgba: 4289833887
+    - serializedVersion: 2
+      rgba: 4292005571
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278867031
+    - serializedVersion: 2
+      rgba: 4279267453
+    - serializedVersion: 2
+      rgba: 4280584353
+    - serializedVersion: 2
+      rgba: 4282752963
+    - serializedVersion: 2
+      rgba: 4284789203
+    - serializedVersion: 2
+      rgba: 4286694625
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282925370
+    - serializedVersion: 2
+      rgba: 4284899158
+    - serializedVersion: 2
+      rgba: 4287399290
+    - serializedVersion: 2
+      rgba: 4289833887
+    - serializedVersion: 2
+      rgba: 4292005571
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279507492
+    - serializedVersion: 2
+      rgba: 4281484890
+    - serializedVersion: 2
+      rgba: 4283330442
+    - serializedVersion: 2
+      rgba: 4285831860
+    - serializedVersion: 2
+      rgba: 4288332760
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279511674
+    - serializedVersion: 2
+      rgba: 4279777958
+    - serializedVersion: 2
+      rgba: 4280308687
+    - serializedVersion: 2
+      rgba: 4281234152
+    - serializedVersion: 2
+      rgba: 4283603699
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4284575083
+    - serializedVersion: 2
+      rgba: 4286812047
+    - serializedVersion: 2
+      rgba: 4288785838
+    - serializedVersion: 2
+      rgba: 4290693837
+    - serializedVersion: 2
+      rgba: 4291943905
+    - serializedVersion: 2
+      rgba: 4292732906
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0

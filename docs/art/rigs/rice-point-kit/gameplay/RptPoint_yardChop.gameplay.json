@@ -1,0 +1,115 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptPoint 1.1 (Rice Point group E, 12-05: rustic era)",
+ "key": "RptPoint_yardChop",
+ "piece": "yardChop",
+ "kit": "RptPoint (rice-point-kit/rptYards.js)",
+ "name": "The chopping block",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_point_ledges"
+ ],
+ "ids": [
+  "prop.rpt_yard_chop_1"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptPoint_yardChop.png",
+  "w": 121,
+  "h": 47,
+  "pivotPx": [
+   59,
+   31
+  ],
+  "pivotUnity": [
+   0.487603,
+   0.340426
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 4,
+  "n": 1.7,
+  "h": 1
+ },
+ "bounds": {
+  "e": [
+   -1.8,
+   1.92
+  ],
+  "n": [
+   -0.713,
+   0.65
+  ],
+  "z": [
+   -0.01,
+   1.004
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -1.85,
+  1.85,
+  -0.6,
+  0.65
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.85,
+     -0.6
+    ],
+    [
+     1.85,
+     -0.6
+    ],
+    [
+     1.85,
+     0.65
+    ],
+    [
+     -1.85,
+     0.65
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.6,
+  "pivotYOffsetUnits": -0.386,
+  "southBoundary": [
+   [
+    -1.85,
+    -0.6
+   ],
+   [
+    1.85,
+    -0.6
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

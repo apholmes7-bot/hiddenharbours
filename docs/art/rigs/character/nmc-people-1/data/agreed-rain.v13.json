@@ -1,0 +1,7 @@
+{
+ "note": "Agreed with the owner on 2026-12-23: two people drawn before give up the yellow slicker for a raincoat of their own. Each row replaces theirs in the table wool of characterIsoRig13.weather.js: coat, hood, trim, and no true.",
+ "wool": {
+  "wendell_arsenault": ["char", "rust", "cream"],
+  "lionel_cormier": ["denim", "cream", "rust"]
+ }
+}

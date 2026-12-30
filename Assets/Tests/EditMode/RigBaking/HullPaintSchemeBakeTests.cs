@@ -375,7 +375,7 @@ namespace HiddenHarbours.Tests.RigBaking
         /// each; take a hull off this list when her other schemes are baked.</summary>
         static readonly HashSet<string> DefaultSchemeOnlyForNow = new HashSet<string>
         {
-            "leaseScow", "seaKayak", "oysterSkiff", "canoe",
+            "leaseScow", "seaKayak", "oysterSkiff", "canoe", "musselBoat", "lobsterCarrier",
             // Bake 3: the fishing and service hulls.
             "purseSeiner", "coastGuardLifeboat", "scallopDragger", "harbourTug",
         };
@@ -389,7 +389,12 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 using IRigScriptHost host = OpenRig(h.RigKey, out string g);
                 var listed = HullPaintSchemeBaker.ReadPaintList(host, g, h);
-                Assert.GreaterOrEqual(listed.Count, DefaultSchemeOnlyForNow.Contains(h.RigKey) ? 1 : 2,
+                if (h.RigKey == "deckBarge")
+                {
+                    Assert.That(listed.Select(p => p.Id), Is.EqualTo(new[] { "wharf-green" }),
+                        "The towed service hull has one working livery and no paint offer.");
+                }
+                else Assert.GreaterOrEqual(listed.Count, DefaultSchemeOnlyForNow.Contains(h.RigKey) ? 1 : 2,
                     $"'{h.RigKey}': a paint kit with one scheme is not a paint kit.");
                 total += listed.Count;
                 sb.Append($"\n  {h.RigKey,-14} {listed.Count,2} schemes: ")

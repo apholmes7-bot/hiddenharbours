@@ -1,0 +1,20 @@
+{
+ "species": "bird.double_crested_cormorant",
+ "habit": "diver",
+ "night": [20.5, 5.0],
+ "presence": { "season": [1, 1, 0.8, 0], "day": [[4.6, 0.35], [6, 1], [19, 1], [20.6, 0.35]], "storm": [0.35, 0.75], "shelter_keep": 0.34, "fog_keep": 0.5, "gale_tell_h": 1, "day_jitter": 0.15 },
+ "flight": { "cruise": 8.5, "lift": 2.5, "climb": 1.0, "sink": 1.5, "alt": [2, 3], "out_m": 90 },
+ "lift_water": "patter", "land_water": "splash",
+ "idle": [["stand", 0.55], ["preen", 0.33], ["perch", 0.12]], "idle_s": 9,
+ "dive": { "round_s": 560, "dives": [4, 10], "between_s": [8, 20], "under_s": [18, 40], "travel_m": [6, 25], "catch_p": 0.5, "dry_s": [20, 90], "rest_min_s": 90 },
+ "react": { "slow_ms": 0.6, "fast_ms": 1.4, "still_ms": 0.05, "warn_s": 0.5, "crouch_s": 0.26, "back_s": 3 },
+ "sidecar": {
+  "FLOCK": { "note": "Loose company, never a wheeling flock. flee_radius_m is where the game looks: the careful distance on foot; flee_hasty_m the hasty one.", "size": [1, 5], "spacing_m": 1.6, "alt_m": [0.5, 3], "flee_radius_m": 4, "flee_hasty_m": 8, "alert_margin_m": 4, "settle_after_s": 6, "return_after_s": 40, "relocate_m": [24, 40] },
+  "UNDER": { "note": "Between dive and surface the bird is not drawn: hide it for spell_s, move it travel_m, play surface there. This is not a state.", "after": "dive", "before": "surface", "spell_s": [18, 40], "travel_m": [6, 25], "between_dives_s": [8, 20], "dives_before_drying": [4, 10] },
+  "DRY": { "note": "Wings hung out. Only on a perch or flat rock clear of the water, not in rain, not at night.", "entered_from": ["stand", "perch"], "hold_s": [20, 90], "needs_clear_m": [1.0, 0.35], "prefers": ["rock_ledge", "piling", "buoy_top", "breakwater", "wharf_edge"], "not_in": ["rain", "night"] },
+  "LAND": { "note": "Ends in stand (rock, ledge, breakwater) or perch (a pile or buoy top).", "needs_clear_m": [1.2, 0.7], "approach_into_wind": true, "min_flat_m": 0.25 },
+  "PERCH": { "note": "The pivot is the top of the perch. It wants room for the tail behind it.", "rules": { "min_width_m": 0.12, "flat_ok_min_m": 0.25, "max_slope_deg": 30, "clearance_above_m": 0.8, "tail_room_behind_m": 0.2 }, "candidates": ["piling", "mooring_post", "buoy_top", "rock_ledge", "breakwater_rock", "wharf_edge"], "exit": "takeoff" },
+  "WATER": { "note": "float has the body centre at the surface: the back is awash. It leaves the water by patter (a run), never in one jump.", "float_body_z": -0.008, "splash_burst_frame": 1, "splash_rig": "splashRig.js", "patter_burst_frames": [0, 2], "drift_with_current": false, "dive_yield": { "note": "for show only: nothing is taken from the player and no bite changes. The fish drawn is a plain silver one, no species.", "catch_p": 0.5 } },
+  "PHOTO": { "picture": ["dry"], "held_s": { "dry": [20, 90] }, "comes_every_s": 560, "when": "a dry day", "scores_proposed": { "dry": 1.0, "gulp": 0.95, "walk": 0.8, "stand": 0.75, "perch": 0.75, "preen": 0.8, "float": 0.7, "surface": 0.8, "takeoff": 0.7, "land": 0.8, "fly": 0.6, "glide": 0.6, "splash": 0.75, "patter": 0.8, "shake": 0.85, "alert": 0.6, "alert_float": 0.55, "crouch": 0.5, "alarm": 0.5, "settle": 0.7, "sleep": 0.7, "dive": 0.9, "under": 0 } }
+ }
+}

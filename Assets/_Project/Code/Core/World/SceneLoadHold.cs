@@ -19,9 +19,9 @@ namespace HiddenHarbours.Core
     /// notifier exists only in the editor, so players cannot hit it.</para>
     ///
     /// <para><b>The guard.</b> <see cref="HoldUntilRead"/> holds the main thread, inside the frame that issued the
-    /// load, until the preload thread has finished reading the scene file (progress reaches
-    /// <see cref="ReadDoneProgress"/> with activation held back), then lets the load activate as normal. While the
-    /// main thread is held no PostLateUpdate runs, so no delayed destroy can meet the threaded read. The hold is
+    /// load, until progress reaches <see cref="ReadDoneProgress"/> with activation held back, then allows
+    /// activation. This covers the bulk read. Unity 6000.5 can still read preallocated objects at 0.9.
+    /// Use <see cref="InFlight"/> to defer sprite cleanup through completion. The hold is
     /// bounded by <see cref="CapSeconds"/>; after <see cref="MaxTimeouts"/> holds run out, the rest of the play
     /// session stops holding, so the worst case is a bounded stall, never a hang.</para>
     ///
@@ -36,8 +36,7 @@ namespace HiddenHarbours.Core
     /// </summary>
     public static class SceneLoadHold
     {
-        /// <summary>The <c>progress</c> an async load reports once its threaded read is done and it is waiting
-        /// for activation (documented engine behaviour with <c>allowSceneActivation</c> false).</summary>
+        /// <summary>The progress ceiling with activation disabled. The preload thread can still be busy.</summary>
         public const float ReadDoneProgress = 0.9f;
 
         /// <summary>Longest one hold may keep the main thread. A region's read is a few hundred milliseconds on
@@ -55,7 +54,7 @@ namespace HiddenHarbours.Core
         {
             /// <summary>No hold: null or finished operation, another operation in flight, or budget spent.</summary>
             NotHeld,
-            /// <summary>Held until the threaded read was done.</summary>
+            /// <summary>Held to the progress ceiling. See <see cref="ReadDoneProgress"/>.</summary>
             ReadDone,
             /// <summary>Held for the cap; the read had not finished.</summary>
             TimedOut,
@@ -66,7 +65,7 @@ namespace HiddenHarbours.Core
         /// <summary>Tracked scene operations still in flight.</summary>
         public static int InFlight => s_inFlight;
 
-        /// <summary>Loads held to the end of their read this session.</summary>
+        /// <summary>Loads held to the progress ceiling this session.</summary>
         public static int HeldLoads { get; private set; }
 
         /// <summary>Holds that ran out the cap this session.</summary>
@@ -163,7 +162,7 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
-        /// Hold the main thread in this frame until <paramref name="op"/>'s threaded read is done (see the class
+        /// Hold the main thread in this frame until <paramref name="op"/> reaches the progress ceiling (see the class
         /// notes), then allow it to activate and track it. Returns the same operation for the caller to keep;
         /// activation, its frame and its <c>completed</c> callbacks are the engine's as before. For a load just
         /// issued from main-thread game or test code, never from a physics callback or <c>OnDestroy</c>.
@@ -197,8 +196,7 @@ namespace HiddenHarbours.Core
                 return op;
             }
 
-            // Holding activation back is what makes progress stop at ReadDoneProgress once the read is done, so
-            // "read done" is observable; it is released before the caller ever sees the operation.
+            // Release the activation gate before handing the operation back to the caller.
             op.allowSceneActivation = false;
             Stopwatch clock = Stopwatch.StartNew();
             outcome = WaitForRead(() => op.progress, () => clock.Elapsed.TotalSeconds,

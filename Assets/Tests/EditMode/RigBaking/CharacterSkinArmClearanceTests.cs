@@ -23,7 +23,6 @@ namespace HiddenHarbours.Tests.RigBaking
     /// </summary>
     public class CharacterSkinArmClearanceTests
     {
-        const string PlayerSkinPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         const string ConfigAssetPath = "Assets/_Project/Data/Config/GameConfig.asset";
         static readonly string[] Clips = { "dig", "hauler", "strike" };
 
@@ -68,8 +67,8 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             var config = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>(ConfigAssetPath);
             Assert.IsNotNull(config, $"{ConfigAssetPath} does not load as a GameConfig.");
-            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(PlayerSkinPath);
-            Assert.IsNotNull(def, $"{PlayerSkinPath} does not load as a CharacterSkinDef.");
+            var def = CharacterBuilderDef.LoadShipped().BuildForPreset("fisher").Visual.Skin;
+            Assert.IsNotNull(def, "The fisher visual has no skin.");
             Assert.IsNotNull(def.BindMesh, "the player's skin has no bind mesh.");
 
             float limitPx = config.MeshArmClearancePx;

@@ -110,8 +110,7 @@ namespace HiddenHarbours.Boats
             {
                 bool usable = hull != null && profile != null && profile.Curve != null
                               && profile.ReferenceCruiseSpeedMps > 0f
-                              && hull.FuelCapacityLitres > 0f && hull.FullThrottleLitresPerHour > 0f
-                              && hull.Propulsion != PropulsionType.Oars;
+                              && hull.HasFuelEngine && hull.FullThrottleLitresPerHour > 0f;
                 Calibrated = usable;
                 Curve = usable ? profile.Curve.Curve : default;
                 ReferenceCruiseSpeedMps = usable ? profile.ReferenceCruiseSpeedMps : 0f;

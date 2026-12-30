@@ -165,7 +165,7 @@ namespace HiddenHarbours.App
 
         /// <summary>Draws the landing at <paramref name="now"/>; on the ladder <see cref="Place"/> finishes the
         /// pose once her hull is drawn.</summary>
-        public void Tick(NpcPotLanding landing, double now)
+        public void Tick(NpcPotLanding landing, double now, bool ashoreForTheWind = false)
         {
             bool landingNow = landing != null && landing.HasLanding && landing.IsLandingAt(now);
             _moment = landingNow ? landing.MomentAt(now) : default;
@@ -185,7 +185,7 @@ namespace HiddenHarbours.App
             else if (!_ashore && _inHands.enabled) _inHands.enabled = false;
 
             if (_body.enabled != _ashore) _body.enabled = _ashore;
-            ShowAboard(!_ashore);
+            ShowAboard(!_ashore && !ashoreForTheWind);   // in for a blow she is at home, not standing on her deck
 
             for (int g = 0; g < _atCounter.Length; g++)
             {

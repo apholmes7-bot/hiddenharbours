@@ -2,7 +2,7 @@
   "rig": "convBoxIsoRig.js",
   "exportSymbol": "ConvBoxIso",
   "variant": "convBox",
-  "derivedFromRigSha256": "f85f435fe703126720dd31dd5f548b798e0bf78ec0e96976548b42686d147674",
+  "derivedFromRigSha256": "4e38fd2a793a3b8c53cbf4b5c3b45897ddd27e53245f10f1a0f3c3e3708941fe",
   "kind": "road_vehicle",
   "label": "Conventional Box Truck",
   "generated": "measured off the rig source by hand-transcription with per-value provenance; no generator in the rig",
@@ -1048,7 +1048,7 @@
   "CAB_FIT": {
     "schema": 1,
     "space": "rig-local metres, unsuspended and untilted",
-    "derivedFromRigSha256": "f85f435fe703126720dd31dd5f548b798e0bf78ec0e96976548b42686d147674",
+    "derivedFromRigSha256": "4e38fd2a793a3b8c53cbf4b5c3b45897ddd27e53245f10f1a0f3c3e3708941fe",
     "profile": {
       "belt": 1.46,
       "rake": 0.24,

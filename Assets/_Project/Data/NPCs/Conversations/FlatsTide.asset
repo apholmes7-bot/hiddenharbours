@@ -18,18 +18,34 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2f8985f554ea4c9c84e248e9b8be1859, type: 2}
   Lines:
   - SpeakerIndex: 0
-    Text: Tide's out further than it was yesterday.
+    Text: 'She''s not going out as far as she was.'
     Voice: {fileID: 0}
   - SpeakerIndex: 1
-    Text: It'll go further still by the weekend. Springs.
+    Text: 'She won''t, till the neaps are by.'
     Voice: {fileID: 0}
   - SpeakerIndex: 0
-    Text: Good digging, then.
+    Text: 'Then I''ll dig faster.'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: 'That''s arithmetic, Junior.'
     Voice: {fileID: 0}
   RegionId: region.st_peters
   StationId: station.st_peters.flats_dig
-  RadiusMetres: 4
-  EarliestHour: 17.5
-  LatestHour: 18.4
+  RadiusMetres: 3.5
+  EarliestHour: 17.8667
+  LatestHour: 18.3333
+  When:
+    Days: 126
+    Seasons: 0
+    FirstDay: 0
+    LastDay: 0
+    FromHour: 0
+    ToHour: 0
+    Tide: 64
+    Sky: 0
+    Wind: 0
+    FogEarlierFrom: 0
+    FogEarlierTo: 0
+    FogGoneBy: 0
   Repeatable: 0
   GapSeconds: 3600

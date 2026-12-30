@@ -5,7 +5,7 @@
   "body": "banks_tractor",
   "label": "Island road tractor",
   "kind": "road_vehicle",
-  "rigSha256": "da8ade67634f5664d4225159164908e314cb532dc7bac366d4daeb031c9d6efe",
+  "rigSha256": "701e670774930406c6b934da6ff984a651b841f4e0b807100224f46b2ffacf23",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -266,7 +266,7 @@
           "parent": "body",
           "faces": [
             1346,
-            1479
+            1455
           ],
           "axis": "x",
           "pivot": [
@@ -286,8 +286,8 @@
           "param": "wRL1",
           "parent": "body",
           "faces": [
-            1480,
-            1635
+            1456,
+            1587
           ],
           "axis": "x",
           "pivot": [
@@ -307,8 +307,8 @@
           "param": "wRL2",
           "parent": "body",
           "faces": [
-            1636,
-            1791
+            1588,
+            1719
           ],
           "axis": "x",
           "pivot": [
@@ -328,8 +328,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1792,
-            1925
+            1720,
+            1829
           ],
           "axis": "x",
           "pivot": [
@@ -349,8 +349,8 @@
           "param": "wRR1",
           "parent": "body",
           "faces": [
-            1926,
-            2081
+            1830,
+            1961
           ],
           "axis": "x",
           "pivot": [
@@ -370,8 +370,8 @@
           "param": "wRR2",
           "parent": "body",
           "faces": [
-            2082,
-            2237
+            1962,
+            2093
           ],
           "axis": "x",
           "pivot": [
@@ -459,7 +459,7 @@
           "parent": "body",
           "faces": [
             1308,
-            1441
+            1417
           ],
           "axis": "x",
           "pivot": [
@@ -479,8 +479,8 @@
           "param": "wRL1",
           "parent": "body",
           "faces": [
-            1442,
-            1597
+            1418,
+            1549
           ],
           "axis": "x",
           "pivot": [
@@ -500,8 +500,8 @@
           "param": "wRL2",
           "parent": "body",
           "faces": [
-            1598,
-            1753
+            1550,
+            1681
           ],
           "axis": "x",
           "pivot": [
@@ -521,8 +521,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1754,
-            1887
+            1682,
+            1791
           ],
           "axis": "x",
           "pivot": [
@@ -542,8 +542,8 @@
           "param": "wRR1",
           "parent": "body",
           "faces": [
-            1888,
-            2043
+            1792,
+            1923
           ],
           "axis": "x",
           "pivot": [
@@ -563,8 +563,8 @@
           "param": "wRR2",
           "parent": "body",
           "faces": [
-            2044,
-            2199
+            1924,
+            2055
           ],
           "axis": "x",
           "pivot": [

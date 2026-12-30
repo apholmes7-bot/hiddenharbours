@@ -3,7 +3,7 @@
   "exportSymbol": "BunkTrailerIso",
   "kind": "towed_bodies",
   "label": "Bunk trailer",
-  "derivedFromRigSha256": "a7d53840374e00c40de438cb1a69147d7fb6ab967069b116f69fbc5fd17bb5cc",
+  "derivedFromRigSha256": "446cb5eb2840dc4f6423eeaa4248661adc114e23dad42564611a9030bc33f42a",
   "kit": "trailer-kit-2/bunk",
   "bake": {
     "scale_px_per_m": 32,
@@ -150,7 +150,7 @@
         "render",
         "cellOf"
       ],
-      "faces": 1281,
+      "faces": 1009,
       "axes": {
         "gear": {
           "translation": [
@@ -181,7 +181,7 @@
           "side": "L",
           "axle": 1,
           "first": 130,
-          "count": 289
+          "count": 153
         },
         "wheelR1": {
           "pivot": [
@@ -198,8 +198,8 @@
           "units": "revolutions",
           "side": "R",
           "axle": 1,
-          "first": 443,
-          "count": 289
+          "first": 307,
+          "count": 153
         }
       },
       "worst_m": 2.2887833992611187e-16,
@@ -603,7 +603,7 @@
         "render",
         "cellOf"
       ],
-      "faces": 1305,
+      "faces": 1033,
       "axes": {
         "gear": {
           "translation": [
@@ -634,7 +634,7 @@
           "side": "L",
           "axle": 1,
           "first": 130,
-          "count": 289
+          "count": 153
         },
         "wheelR1": {
           "pivot": [
@@ -651,157 +651,157 @@
           "units": "revolutions",
           "side": "R",
           "axle": 1,
-          "first": 443,
-          "count": 289
+          "first": 307,
+          "count": 153
         }
       },
       "worst_m": 1.5700924586837752e-16,
       "used": 9,
-      "full": 10,
+      "full": 13,
       "counts": {
         "body/white/0/0": [
           9,
-          10
+          13
         ],
         "body/white/0/1": [
           9,
-          10
+          13
         ],
         "body/white/1/0": [
           9,
-          10
+          13
         ],
         "body/white/1/1": [
           9,
-          10
+          13
         ],
         "body/blue/0/0": [
           9,
-          10
+          13
         ],
         "body/blue/0/1": [
           9,
-          10
+          13
         ],
         "body/blue/1/0": [
           9,
-          10
+          13
         ],
         "body/blue/1/1": [
           9,
-          10
+          13
         ],
         "body/greyShingle/0/0": [
           9,
-          10
+          11
         ],
         "body/greyShingle/0/1": [
           9,
-          10
+          11
         ],
         "body/greyShingle/1/0": [
           9,
-          10
+          11
         ],
         "body/greyShingle/1/1": [
           9,
-          10
+          11
         ],
         "body/red/0/0": [
           9,
-          10
+          12
         ],
         "body/red/0/1": [
           9,
-          10
+          12
         ],
         "body/red/1/0": [
           9,
-          10
+          12
         ],
         "body/red/1/1": [
           9,
-          10
+          12
         ],
         "body/fish/0/0": [
           9,
-          10
+          13
         ],
         "body/fish/0/1": [
           9,
-          10
+          13
         ],
         "body/fish/1/0": [
           9,
-          10
+          13
         ],
         "body/fish/1/1": [
           9,
-          10
+          13
         ],
         "body/chandler/0/0": [
           9,
-          10
+          13
         ],
         "body/chandler/0/1": [
           9,
-          10
+          13
         ],
         "body/chandler/1/0": [
           9,
-          10
+          13
         ],
         "body/chandler/1/1": [
           9,
-          10
+          13
         ],
         "body/fuel/0/0": [
           9,
-          10
+          12
         ],
         "body/fuel/0/1": [
           9,
-          10
+          12
         ],
         "body/fuel/1/0": [
           9,
-          10
+          12
         ],
         "body/fuel/1/1": [
           9,
-          10
+          12
         ],
         "body/supply/0/0": [
           9,
-          10
+          11
         ],
         "body/supply/0/1": [
           9,
-          10
+          11
         ],
         "body/supply/1/0": [
           9,
-          10
+          11
         ],
         "body/supply/1/1": [
           9,
-          10
+          11
         ],
         "body/movers/0/0": [
           9,
-          10
+          12
         ],
         "body/movers/0/1": [
           9,
-          10
+          12
         ],
         "body/movers/1/0": [
           9,
-          10
+          12
         ],
         "body/movers/1/1": [
           9,
-          10
+          12
         ],
         "rack/white/0/0": [
           9,

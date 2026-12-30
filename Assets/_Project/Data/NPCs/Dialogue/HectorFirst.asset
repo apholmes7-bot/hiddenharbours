@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.hector_first
   FirstLines:
-  - 'Hector Bernard. No, I''m not a shipwright — there isn''t one this side of the creek and there hasn''t been since the yard closed. I just end up with what people leave behind.'
+  - 'Hector Bernard. No, I''m not a boatbuilder — there isn''t one this side of the creek and there hasn''t been since the yard closed. I just end up with what people leave behind.'
   - 'That dory on the blocks is one of mine now. She''s sound under the paint. She wants a plank and a season''s work and she''ll outlive the pair of us.'
   - 'And when you''ve got her floating, come back. I''ve three outboards on that barrel and every one of them ran last summer for somebody.'
   RepeatLines:

@@ -57,6 +57,11 @@ namespace HiddenHarbours.App.Editor
         /// the lawn in front of it does not get.</summary>
         public const float BackSetMarginMetres = 0.6f;
 
+        /// <summary>The gaps in Aunt Ginny's rail where the plot path comes in and where she goes out to her
+        /// garden (m): a cart's width, no leaf. Her rail runs up the screen, so at the kit's own 1.8 m the near post and its shadow lay
+        /// over the path it had been opened for and the fence read as shut.</summary>
+        public const float GinnyGapMetres = 3.0f;
+
         /// <summary>
         /// The table.
         ///
@@ -101,11 +106,11 @@ namespace HiddenHarbours.App.Editor
                     // because that is both what a dooryard is and the one shape that leaves her three
                     // sheds outside it. They sit on rough grass on their own clearance discs, which is
                     // what a let-go rural property looks like and what stops the plot reading as tended.
-                    Yard.Facing(GinnyPlotYard, StPetersGinnyPlot.CottagePos, r,
+                    OnPlotPath(Yard.Facing(GinnyPlotYard, StPetersGinnyPlot.CottagePos, r,
                                 new Vector2(13.0f, 18.0f), StPetersGinnyPlot.Approach, YardFence.SplitRail,
                                 "split rail, half of it leaning: the fence is still there because nobody " +
                                 "took it away, not because anybody keeps it",
-                                back, mown: MownStyle.Rough),
+                                back, mown: MownStyle.Rough)),
 
                     // ---- the camper on the back lot ------------------------------------------------
                     Yard.Facing(CamperLotYard, StPetersCamperLot.LotPos, CamperFootprintRadiusMetres,
@@ -150,56 +155,18 @@ namespace HiddenHarbours.App.Editor
         /// world metres). The north and south runs are six post-and-rail panels each.</summary>
         public const float SaltboxWest = 16.1f, SaltboxEast = 32.42f, SaltboxSouth = -1.62f, SaltboxNorth = 14.7f;
 
-        /// <summary>
-        /// <b>The farmhouse stands on the diagonal, so its yard does too — on the ART's diagonal.</b> The
-        /// house art is drawn on the ¾ camera, where a ground diagonal slopes at the depth scale (about
-        /// 33°), not 45°. A rectangle turned 45° in world space put every picket panel a step off the one
-        /// before it. This one is a rectangle on the GROUND, along the house's NE and NW axes, squashed by
-        /// <see cref="IsoGround.GroundDepthScale"/> like everything else drawn on that camera.
-        /// </summary>
-        static Yard WhiteFarmhouse(float radius)
-        {
-            Vector2 c = V2(StPetersBuilder.WhiteFarmhousePos);
-            Vector2 At(float s, float t) => c + IsoGroundDiagonal(s, t);
-            var corners = new[]
-            {
-                At(-FarmhouseFrontMetres, -FarmhouseSouthEastMetres), At(FarmhouseBackMetres, -FarmhouseSouthEastMetres),
-                At(FarmhouseBackMetres, FarmhouseNorthWestMetres), At(-FarmhouseFrontMetres, FarmhouseNorthWestMetres),
-            };
-            // The front gate stands where the east walk comes up to the porch side of the yard.
-            Vector2 gate = CrossingOnEdge(corners[3], corners[0], EastWalkX, out float y)
-                ? new Vector2(EastWalkX, y) : At(-FarmhouseFrontMetres, 0f);
-            return new Yard(WhiteFarmhouseYard, c, radius, new GroundPolygon(corners), YardFence.Picket,
-                new[] { gate },
-                "the white farmhouse keeps its paint and its pickets — the kept end of the green, and the " +
-                "yard the others are read against", MownStyle.Kept);
-        }
+        // The two Rose’s Lane gates are centred on the south-facing doors.
+        static Yard WhiteFarmhouse(float radius) => Homestead(WhiteFarmhouseYard, "white_farmhouse");
+        static Yard RedSaltbox(float radius) => Homestead(RedSaltboxYard, "red_saltbox");
 
-        /// <summary>
-        /// <b>Square to the house, open where the slip path runs through.</b> The walked line from the green
-        /// to the slip crosses this lot; the fence takes a gate on each side where it does, rather than a
-        /// rail across the path.
-        /// </summary>
-        static Yard RedSaltbox(float radius)
+        static Yard Homestead(string name, string key)
         {
-            Vector2 owner = V2(StPetersBuilder.RedSaltboxPos);
-            var corners = new[]
-            {
-                new Vector2(SaltboxWest, SaltboxSouth), new Vector2(SaltboxEast, SaltboxSouth),
-                new Vector2(SaltboxEast, SaltboxNorth), new Vector2(SaltboxWest, SaltboxNorth),
-            };
-            var path = StPetersStarterSplat.VillageToSlipPath();
-            var gates = new[]
-            {
-                new Vector2(SaltboxWest, PathYAt(path, SaltboxWest)),
-                new Vector2(SaltboxEast, PathYAt(path, SaltboxEast)),
-            };
-            return new Yard(RedSaltboxYard, owner, radius, new GroundPolygon(corners), YardFence.PostRail, gates,
-                "post and rail: a working household with no time for painting pickets", MownStyle.Kept);
+            var lot = StPetersVillageYards.Read<LotDef>("lot.st_peters." + key);
+            var yard = StPetersVillageYards.Read<YardDef>("yard.st_peters." + key);
+            var plan = StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters");
+            var hull = System.Array.Find(plan.Footprints, f => f.Id == lot.FootprintId).LocalBounds;
+            return StPetersVillageYards.FromData(name, lot.Position, hull, yard.Outline, yard.Gate, yard.Fence, yard.Mown);
         }
-
-        /// <summary>The east walk's centreline x (route.stpeters.east_walk).</summary>
-        const float EastWalkX = 13.25f;
 
         /// <summary>World offset of a point <paramref name="s"/> ground metres along bearing 45° and
         /// <paramref name="t"/> along bearing 315°, drawn on the ¾ camera.</summary>
@@ -209,24 +176,28 @@ namespace HiddenHarbours.App.Editor
             return new Vector2((s - t) * invRoot2, (s + t) * invRoot2 * IsoGround.GroundDepthScale);
         }
 
-        static bool CrossingOnEdge(Vector2 a, Vector2 b, float x, out float y)
+        // Her entrance follows the actual walk, including its last bend before the step. The second opening is
+        // on the line she walks from her step to her garden, outside the south rail.
+        static Yard OnPlotPath(Yard yard)
         {
-            y = 0f;
-            if ((a.x - x) * (b.x - x) > 0f || Mathf.Approximately(a.x, b.x)) return false;
-            y = Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
-            return true;
+            var path = StPetersVillageYards.Read<RouteDef>("route.stpeters.plot_path").Points;
+            var gates = new[] { CrossingOf(yard, path), CrossingOf(yard, StPetersGinnyPlot.Dooryard, StPetersGinnyPlot.GardenPos) };
+            return new Yard(yard.Name, yard.Owner, yard.OwnerRadiusMetres, yard.Polygon, yard.Fence,
+                gates, yard.Reason, yard.Mown, GinnyGapMetres);
         }
 
-        /// <summary>The y of a polyline at <paramref name="x"/> (its first segment spanning it).</summary>
-        static float PathYAt(Vector2[] path, float x)
+        static Vector2 CrossingOf(in Yard yard, params Vector2[] path)
         {
-            for (int i = 0; i + 1 < path.Length; i++)
+            for (int i = 1; i < path.Length; i++)
+            for (int k = 0; k < yard.Polygon.Count; k++)
             {
-                Vector2 a = path[i], b = path[i + 1];
-                if ((a.x - x) * (b.x - x) <= 0f && !Mathf.Approximately(a.x, b.x))
-                    return Mathf.Lerp(a.y, b.y, (x - a.x) / (b.x - a.x));
+                yard.Polygon.Edge(k, out var a, out var b);
+                if (!VillageGeometry.Intersects(a, b, path[i-1], path[i])) continue;
+                var normal = Vector2.Perpendicular(path[i] - path[i-1]);
+                float fraction = Vector2.Dot(normal, path[i-1] - a) / Vector2.Dot(normal, b - a);
+                return Vector2.Lerp(a, b, fraction);
             }
-            throw new System.InvalidOperationException("the slip path does not cross x = " + x);
+            throw new System.InvalidOperationException("The plot path and the garden walk must each cross Ginny's rail.");
         }
     }
 }

@@ -1,0 +1,8 @@
+id	sprite	from	scene	lot
+structure.cmb_store	CmbVillage_Store	row	keyscene.cmb_fork	lot.cmb_store
+structure.cmb_hall	CmbVillage_Hall	row	keyscene.cmb_village	lot.cmb_hall
+structure.cmb_church	CmbVillage_Church	row	keyscene.cmb_village	lot.cmb_church
+structure.cmb_south_farmhouse	CmbVillage_Farmhouse_South	lot	-	lot.cmb_south_farmhouse
+structure.cmb_north_farmhouse	CmbVillage_Farmhouse_North	lot	-	lot.cmb_north_farmhouse
+structure.cmb_south_farm_barn	CmbVillage_Barn_South	lot	-	lot.cmb_south_farm_barn
+structure.cmb_north_farm_barn	CmbVillage_Barn_North	lot	-	lot.cmb_north_farm_barn

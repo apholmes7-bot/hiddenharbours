@@ -632,57 +632,6 @@ namespace HiddenHarbours.Tools.RigBaking
                     ["F"] = "F.concat(doorFaces({doorOpen:0}))",
                 },
 
-                // ---- the Cape Islander's paint axis (drop of 2026-08-12) -------------------------
-                // The FOURTH hull to lose its `MATS` const to a paint axis, and the last one at Nine
-                // Mile Creek that could gain one — after her, only a boat with no hull mesh at all is
-                // unpaintable. She takes the small craft's API rather than the lobster's, because she
-                // is their sibling on this pipeline (her own header says so) and because that API is
-                // already exported: `palette({})` needs NO shim, which is why her line in
-                // HullPaintSchemeBaker.Fleet is one line.
-                //
-                // MEASURED, not argued (V8 harness, 2026-08-12, pre-paint rig at bcbadf75 against
-                // post-paint, 92/92 checks):
-                //   · `palette({}).mats` ≡ the old `MATS` const — all 10 entries, same KEY ORDER
-                //     (hull,boot,cream,wood,glas,gold,iron,moto,blk,dark), same ramps, same offsets
-                //     (gold −1, blk −2, dark −3). Order is load-bearing: the face packer resolves an
-                //     unknown material to index 0, and her `_paint` still falls back to `MATS.hull`.
-                //   · `palette({})` ≡ `palette({scheme:'sage-green'})`, so the mesh bake and the
-                //     default scheme asset are pinned to one table, not two that happen to agree.
-                //   · Her 509-face list is byte-identical with and without paint — every vertex, bias
-                //     and depth bias — and does not move after rendering two other colourways. One
-                //     mesh serves all eight schemes.
-                //   · All 8 facings render byte-identical to the pre-paint rig at 456×420×4: 0 bytes
-                //     differ, through the unset default, the named default, AND an unknown scheme id.
-                //   · The keyline's reverse ramp index (46 distinct colours, LAST-write-wins over the
-                //     same 8 ramps in the same order) is unchanged — that table is what darkens the
-                //     far side of a depth step, so a first-wins rewrite would have moved pixels.
-                //   · The committed CapeIslanderIsoHullMesh.asset already holds exactly these 10
-                //     ramps, so re-baking her is a no-op on every baker-written field.
-                // Sabotage-proved: nudging ONE ramp step by 1/255 reddens 128–3,497 bytes per facing,
-                // and swapping two keys in the table reddens the order oracle while leaving the
-                // pixels alone — which is exactly why the order is asserted separately from them.
-                // ---- and her pass-3 door (rig merge, 2026-08-27) ---------------------------------
-                // Her aft doorway became a REAL opening closed by a POSED LEAF, exactly as the
-                // lobster's did above, and her own render() now draws `F.concat(doorFaces(opts))`.
-                // Taking bare `F` would bake a boat whose mesh is missing geometry her own picture
-                // draws — the sport fisher's outrigger lesson again. doorOpen 0 is the fleet default
-                // and the pose the merge ships.
-                //   ⚠ Her RESTING LOOK is still an OPEN OWNER ITEM (s0-verdicts.json
-                //   `_open_owner_item`): the jambs, header, sill, track and rail are drawn at every
-                //   doorOpen, so the aft face changes whichever pose ships and he is choosing HOW,
-                //   not whether. If he rules for a different resting pose, this literal is the one
-                //   place it changes.
-                //   Measured by the merge lane in the V8 harness before this entry existed: across
-                //   the 72 shipped poses, `doorFaces()` alone draws 24,186 px that bare `F` does not
-                //   — at doorOpen 0 the leaf also OVERDRAWS the vestibule behind it, so this is
-                //   larger than the leaf's own share of the merge's 28,700 px and had to be measured
-                //   directly rather than subtracted.
-                ["capeIslanderIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
-                {
-                    ["MATS"] = "palette({}).mats",
-                    ["F"] = "F.concat(doorFaces({doorOpen:0}))",
-                },
-
                 // ---- the lobster-boat GENERATOR (fleet rig pack, 2026-08-13) ----------------------
                 // The first rig in the repo that is not one boat. 3 sizes × 2 styles × 3 regions, and
                 // no `F` anywhere: her faces come from a private facesFor(V) keyed on the exported
@@ -1508,7 +1457,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 // The file is props only: it exports its pieces through the held contract (held, MATS) and nothing
                 // of a camera. Its pieces are painted by rig 12's own painter ("every material is a ramp the rig's
                 // own painter steps ... at the rig's camera and scale"), so the cell, the scale, the elevation, the
-                // keyline colour and the key light are read off CharacterIso12 (the entry's prerequisite), never
+                // keyline colour and the key light are read off CharacterIso13 (the entry's prerequisite), never
                 // retyped: W/H/pivot, PX, ELEV, SHADING.keyline and SHADING.fleetKey (the fleet's light, the one the
                 // other held props shade by).
                 // ⚠️ THE TONE WINDOW. Rig 12 steps a material by clamp(round(s*gain + bias + b), lo, hi) + off; the
@@ -1519,11 +1468,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 // dith 0: flat stepped tones (owner ruling 2026-12-05, no dots), as the kit draws them.
                 ["tavernProps.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["PX"] = "root.CharacterIso12.PX",
-                    ["cell"] = "{W:root.CharacterIso12.W,H:root.CharacterIso12.H,pivot:root.CharacterIso12.pivot}",
-                    ["defaultElev"] = "root.CharacterIso12.ELEV",
-                    ["KEY"] = "root.CharacterIso12.SHADING.keyline",
-                    ["LN"] = "root.CharacterIso12.SHADING.fleetKey",
+                    ["PX"] = "root.CharacterIso13.PX",
+                    ["cell"] = "{W:root.CharacterIso13.W,H:root.CharacterIso13.H,pivot:root.CharacterIso13.pivot}",
+                    ["defaultElev"] = "root.CharacterIso13.ELEV",
+                    ["KEY"] = "root.CharacterIso13.SHADING.keyline",
+                    ["LN"] = "root.CharacterIso13.SHADING.fleetKey",
                     ["GAIN"] =
                         "(function(){var v=null;for(var k in MATS){var x=MATS[k].gain;" +
                         "if(v!==null&&x!==v)throw new Error('TavernProps: the materials differ in gain');v=x;}return v;})()",
@@ -1628,6 +1577,15 @@ namespace HiddenHarbours.Tools.RigBaking
                 // which runs the widened file over pass 1's global, would return before installing it and read
                 // pass 1's unwidened literal. This turns the guard into "replace it": the widened file installs.
                 // Nothing else in the file moves.
+                ["tavernStageProps.js"] = new[]
+                {
+                    new InnerWidening
+                    {
+                        AnchorPattern = @"if \(root\.TavernStageProps\)",
+                        Insert = " delete root.TavernStageProps; else if (false)",
+                        Why = "Reload with the rig 13 camera and material exports on pass two.",
+                    },
+                },
                 ["tavernProps.js"] = new[]
                 {
                     new InnerWidening
@@ -1667,6 +1625,13 @@ namespace HiddenHarbours.Tools.RigBaking
         public static string ExpressionFor(string scriptPath, string symbol, string viewOptions = null)
         {
             string file = Path.GetFileName(scriptPath ?? string.Empty);
+            // Both hand prop sheets use the rig 13 camera and identical material windows.
+            if (file == "tavernStageProps.js")
+            {
+                // The cook takes only the spoon. The unused drum has a different tonal range.
+                if (symbol == "BIAS") return "MATS.ts_spoon.bias-MATS.ts_spoon.lo";
+                file = "tavernProps.js";
+            }
             return Reconstructions.TryGetValue(file, out var bySymbol)
                    && bySymbol.TryGetValue(symbol, out string expr)
                 ? expr.Replace(ViewOptionsToken,
@@ -2073,7 +2038,26 @@ namespace HiddenHarbours.Tools.RigBaking
             if (prop != null) InstallAddOns(host, prop.PrerequisiteRigKeys);
 
             // ---- pass 1: run the rig UNMODIFIED and see what it already gives us -------------
+            // The derelict supplies new faces and ramps in the parent trawler's frame.
+            // Its own render() is a fixed beach view. Probe azimuth on the parent compass.
+            if (g == "RptWreck")
+                host.Execute(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot, "docs/art/rigs/sternTrawlerIsoRig.js")));
             host.Execute(source);
+            if (g == "RptWreck")
+                host.Execute(@"(function(t) {
+                    for (var k of ['W','H','PX','pivot','defaultElev','KEY','render']) RptWreck[k] = t[k];
+                    // The shipped facet table has sixteen rows. Drop unused parent
+                    // materials, merge identical paint and reuse the nearest ramps
+                    // for one glass, five dark and four plywood faces.
+                    var alias = { hull:'wPaint', glas:'wPaint', dark:'wHole', wPly:'wood' };
+                    var faces = RptWreck.faceList(), used = {};
+                    faces.forEach(function(f) {
+                        f.mat = alias[f.mat] || f.mat;
+                        used[f.mat] = RptWreck.MATS[f.mat];
+                    });
+                    RptWreck.MATS = used;
+                    RptWreck.faceList = function() { return faces; };
+                })(SternTrawlerIso.byId('stern_trawler'));");
             if (!host.EvaluateBool($"typeof {g} === 'object' && {g} !== null"))
                 throw new InvalidOperationException(
                     $"Rig '{scriptPath}' ran but did not install globalThis.{g}. Either the global " +

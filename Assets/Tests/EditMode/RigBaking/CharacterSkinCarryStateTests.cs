@@ -79,6 +79,9 @@ namespace HiddenHarbours.Tests.RigBaking
 
         static CharacterSkinDef Committed(string preset)
         {
+            // Measure the live player alongside the original non-player bake census.
+            if (preset == CharacterRigBakeMenu.PlayerPreset)
+                return CharacterBuilderDef.LoadShipped().BuildForPreset(preset).Visual.Skin;
             string path = CharacterSkinAssetBaker.AssetPathFor(preset);
             var def = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(path);
             Assert.IsNotNull(def, $"harness: no committed skin def at {path}");

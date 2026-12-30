@@ -103,6 +103,53 @@ namespace HiddenHarbours.UI
             return true;
         }
 
+        // ---- the same scan, a slice a frame ----------------------------------------------------------
+
+        private readonly List<RadarContact> _coming = new();
+        private int _ray = -1;                  // the next ray of a scan under way, or -1
+
+        /// <summary>Is a scan begun by <see cref="Begin"/> still under way?</summary>
+        public bool Scanning => _ray >= 0;
+
+        /// <summary>
+        /// Begin a scan if the coast is stale, for <see cref="Continue"/> to finish over the next frames.
+        /// The last coast stands until then, unless it is another range's or another region's.
+        /// </summary>
+        public void Begin(Vector2 boat, float rangeMetres, float waterLevel, ITidalTerrain terrain, in RadarSettings cfg)
+        {
+            if (terrain == null || rangeMetres <= 0f) { Forget(); return; }
+            bool same = ReferenceEquals(_terrainKey, terrain) && Mathf.Approximately(_range, rangeMetres);
+            if (Scanning && same) return;
+            if (_has && same && Mathf.Abs(waterLevel - _water) < cfg.SafeLandRescanTideMetres
+                && (boat - _at).sqrMagnitude < rangeMetres * RescanMoveFraction * (rangeMetres * RescanMoveFraction))
+                return;
+            if (!same) { _echoes.Clear(); _has = false; }
+            _at = boat;
+            _range = rangeMetres;
+            _water = waterLevel;
+            _terrainKey = terrain;
+            _coming.Clear();
+            _ray = 0;
+        }
+
+        /// <summary>Go on with the scan under way: whole rays, for at most <paramref name="samples"/> points of
+        /// the height map (never less than one ray). True when it is done and the new coast stands.</summary>
+        public bool Continue(int samples, in RadarSettings cfg)
+        {
+            if (!Scanning) return false;
+            var terrain = (ITidalTerrain)_terrainKey;
+            int azimuths = cfg.SafeLandScanAzimuths, cap = cfg.SafeMaxLandEchoes;
+            for (samples = Mathf.Max(samples, RangeBins); samples >= RangeBins && _ray < azimuths && _coming.Count < cap; _ray++)
+                samples -= Ray(360f * _ray / azimuths, terrain, _coming);
+            if (_ray < azimuths && _coming.Count < cap) return false;
+            _echoes.Clear();
+            _echoes.AddRange(_coming);
+            _ray = -1;
+            _has = true;
+            ScanCount++;
+            return true;
+        }
+
         private void Scan(Vector2 boat, float rangeMetres, float waterLevel, ITidalTerrain terrain,
                           in RadarSettings cfg)
         {
@@ -110,40 +157,42 @@ namespace HiddenHarbours.UI
             _range = rangeMetres;
             _water = waterLevel;
             _terrainKey = terrain;
+            _ray = -1;
             _has = true;
             ScanCount++;
             _echoes.Clear();
 
             int azimuths = cfg.SafeLandScanAzimuths;
             int cap = cfg.SafeMaxLandEchoes;
-            float step = rangeMetres / RangeBins;
 
-            for (int a = 0; a < azimuths && _echoes.Count < cap; a++)
-            {
-                float bearing = 360f * a / azimuths;
-                Vector2 dir = NavMath.DirectionFromBearing(bearing);
-
-                for (int i = 1; i <= RangeBins; i++)
-                {
-                    Vector2 p = boat + dir * (step * i);
-                    float elevation = terrain.ElevationAt(p);
-                    // ⚠ The waterline of the MOMENT — see the class remarks for why this is deliberately
-                    // not the chart's datum.
-                    if (elevation < waterLevel) continue;
-
-                    float above = elevation - waterLevel;
-                    float size = Mathf.Lerp(MinLandSize, MaxLandSize,
-                                            Mathf.Clamp01(above / FullReturnHeightMetres));
-                    _echoes.Add(RadarContact.Still(p, RadarEchoKind.Land, size));
-                    break;                  // radar shadow: this ray is spent
-                }
-            }
+            for (int a = 0; a < azimuths && _echoes.Count < cap; a++) Ray(360f * a / azimuths, terrain, _echoes);
         }
 
+        // March one ray outward to its first land; returns how many points it asked for.
+        private int Ray(float bearing, ITidalTerrain terrain, List<RadarContact> into)
+        {
+            Vector2 dir = NavMath.DirectionFromBearing(bearing);
+            float step = _range / RangeBins;
+            for (int i = 1; i <= RangeBins; i++)
+            {
+                Vector2 p = _at + dir * (step * i);
+                float elevation = terrain.ElevationAt(p);
+                // ⚠ The waterline of the MOMENT — see the class remarks for why this is deliberately
+                // not the chart's datum.
+                if (elevation < _water) continue;
+
+                float size = Mathf.Lerp(MinLandSize, MaxLandSize,
+                                        Mathf.Clamp01((elevation - _water) / FullReturnHeightMetres));
+                into.Add(RadarContact.Still(p, RadarEchoKind.Land, size));
+                return i;                   // radar shadow: this ray is spent
+            }
+            return RangeBins;
+        }
         /// <summary>Drop the scan (region change / teardown / tests) so the next call rebuilds.</summary>
         public void Forget()
         {
             _echoes.Clear();
+            _ray = -1;
             _has = false;
             _terrainKey = null;
         }

@@ -1,0 +1,52 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_CanteenShut",
+ "kind": "cmbCanteen",
+ "name": "The beach canteen shut for the season: its hatch barred, its blind taken in",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_beach_canteen",
+ "scene": "keyscene.cmb_north_beach",
+ "at": [
+  31,
+  -240
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "none: another state of CmbShore_Canteen, swapped in on its row",
+ "stateOf": "CmbShore_Canteen",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_CanteenShut.png",
+  "w": 214,
+  "h": 222,
+  "pivotPx": [
+   107,
+   160
+  ],
+  "pivotUnity": [
+   0.5,
+   0.279279
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6,
+  "d": 4
+ },
+ "layer": "state",
+ "walk": "solid",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -2,
+  "pivotYOffsetUnits": -1.286,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

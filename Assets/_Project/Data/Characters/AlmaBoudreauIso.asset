@@ -232,6 +232,12 @@ MonoBehaviour:
     FramesPerSecond: 9.090909
     Loops: 1
     FacingCount: 0
+  LadderUpClip:
+    Sheet: []
+    FrameCount: 10
+    FramesPerSecond: 9.090909
+    Loops: 1
+    FacingCount: 0
   HaulerClip:
     Sheet: []
     FrameCount: 8
@@ -662,5 +668,7 @@ MonoBehaviour:
     FramesPerSecond: 10
     Loops: 0
     FacingCount: 0
-  Skin: {fileID: 11400000, guid: 69474df024b67674fbee5b6ed18594a9, type: 2}
+  Skin: {fileID: 11400000, guid: b7792d181c90f8f44b0d425825ce563b, type: 2}
+  WinterOutfit: {fileID: 11400000, guid: 473675bd402259541948bdade0c88d8f, type: 2}
+  RainOutfit: {fileID: 11400000, guid: 5ed7f0bd977a36947bc3d423e2c94c21, type: 2}
   RowingStyle: {fileID: 0}

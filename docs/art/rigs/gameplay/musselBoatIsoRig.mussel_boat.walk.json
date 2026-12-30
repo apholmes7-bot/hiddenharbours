@@ -5,7 +5,7 @@
  "hull": "mussel_boat",
  "label": "Mussel boat 34",
  "kind": "cabin",
- "derivedFromRigSha256": "1f124ab8f112899ce9bc40e911e84495da7565b034a02bd686ce6684a3eb9669",
+ "derivedFromRigSha256": "ff379bb87728b3b8bbfda61981ca470495dd1a3d280a86e88166b15c3e2c23f7",
  "authoring": "Written by the rig: MusselBoatIso.byId('mussel_boat').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -501,7 +501,7 @@
       2.75
      ],
      [
-      -0.002,
+      1.441,
       2.75
      ],
      [
@@ -561,7 +561,7 @@
       2.98
      ],
      [
-      0.002,
+      -1.441,
       2.75
      ],
      [
@@ -834,6 +834,11 @@
  },
  "anchors": {
   "helm": {
+   "x": 0.05,
+   "y": 1.7,
+   "z": 0.8
+  },
+  "helmSeat": {
    "x": 0.55,
    "y": 1.62,
    "z": 1.31
@@ -1235,7 +1240,7 @@
     "z": 1.53
    },
    "reach": {
-    "x": 0,
+    "x": -0.58,
     "y": 3.35,
     "z": 1.45
    },
@@ -1429,7 +1434,7 @@
     "y": 1.62,
     "z": 1.31
    },
-   "reason": "the helm chair (anchors.helm): the seated helmsman’s place, 0.51 m over the sole."
+   "reason": "the helm chair (interact.helm.seat): the seated helmsman’s place, 0.51 m over the sole."
   },
   {
    "id": "bench",

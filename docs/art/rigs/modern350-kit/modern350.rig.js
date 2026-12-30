@@ -519,7 +519,7 @@
     wallY(T,y+.061,-.84,.84,1.0,1.40,'bedliner',-.2,1);
   },p=>hingeX(p,G.tailY+.06,.97,s.gate*92*DEG),'gate');}
 
-  // polished 20-inch wheel: eight spokes cut by dark pockets, chrome lip, lugs, valve index
+  // polished 20-inch wheel: three webs between flared pockets, chrome lip, lugs, valve index
   function wheel(out,xc,yc,sx,roll,steerAngle,group){part(out,T=>{
     const r=G.wheelR,w=G.tireW,ph=roll*Math.PI*2;
     tube(T,[xc-w/2,yc,r],[xc+w/2,yc,r],r,20,'rubber',-.1,true,treadTex(roll*2*Math.PI*r,r,28,w,false));
@@ -528,8 +528,13 @@
     tube(T,[xf,yc,r],[xf+sx*.012,yc,r],r*.60,16,'chrome',.45);
     tube(T,[xf+sx*.013,yc,r],[xf+sx*.018,yc,r],r*.54,16,'chrome',.1);
     const P=(a,rr,o)=>[xf+sx*o,yc+Math.cos(a)*rr,r+Math.sin(a)*rr];
-    for(let i=0;i<8;i++){const a=ph+i*Math.PI/4+Math.PI/8;
-      poly(T,[P(a-.16,.085,.021),P(a+.16,.085,.021),P(a+.24,.212,.021),P(a-.24,.212,.021)],'shade',-.5,[sx,0,0]);}
+    // Three flared pockets leave solid webs between the hub and lip.
+    for(let i=0;i<3;i++){
+      const a=ph+i*2*Math.PI/3;
+      const point=(angle,rad)=>P(a+angle,r*rad,.021);
+      poly(T,[point(-.43,.22),point(-.62,.42),point(-.40,.48),
+              point(.40,.48),point(.62,.42),point(.43,.22)],'shade',-.6,[sx,0,0]);
+    }
     for(let i=0;i<8;i++){const a=ph+i*Math.PI/4,py=yc+Math.cos(a)*.062,pz=r+Math.sin(a)*.062;
       tube(T,[xf+sx*.02,py,pz],[xf+sx*.034,py,pz],.013,6,'galv',.3);}
     tube(T,[xf+sx*.024,yc,r],[xf+sx*.058,yc,r],.048,12,'chrome',.35);

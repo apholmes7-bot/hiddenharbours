@@ -1,0 +1,2025 @@
+{
+ "schema": "people.v13@1",
+ "rig": "characterIsoRig13",
+ "status": "proposal: nothing in the game reads this file",
+ "howToRead": "One row a person. build holds the twenty saved build fields, person the kit's own fields beside them (headSize, stance, footwear, eyeHeight, eyeSpacing, mouthHeight). Clothes, skin and hair colours are what the game dresses them in today (rigs/villager-outfits-kit/outfits.json); `was` names what rig 13 proposes to change from rig 12's row, which is only ever the head, the hair's cut, the beard or the eye shape. fidgets are the idles this person falls into. weather holds whole outfits for the four pupils; grown people are dressed by the weather add-on. ask is a change of clothes the likeness gate wants and only the director can allow: it is not applied.",
+ "people": [
+  {
+   "key": "aunt_ginny",
+   "id": "npc.aunt_ginny",
+   "name": "Aunt Ginny",
+   "where": "St Peters",
+   "role": "the player's aunt",
+   "core": "ginny",
+   "build": {
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": -1,
+    "head": "heart",
+    "skin": "rose",
+    "hair": "ginger",
+    "hairStyle": "bob",
+    "beard": "none",
+    "eyes": "amber",
+    "eyeShape": "round",
+    "garment": "pinafore",
+    "outfit": "rust",
+    "shirt": "moss",
+    "hat": "hood",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ]
+  },
+  {
+   "key": "basil",
+   "id": "npc.basil_samson",
+   "name": "Basil Samson",
+   "where": "St Peters",
+   "role": "the old fisher on the wharf",
+   "core": "skipper",
+   "build": {
+    "shape": 0,
+    "age": "elder",
+    "height": 1,
+    "weight": 1,
+    "head": "square",
+    "skin": "tan",
+    "hair": "salt",
+    "hairStyle": "crop",
+    "beard": "full",
+    "eyes": "slate",
+    "eyeShape": "lidded",
+    "garment": "sweater",
+    "outfit": "char",
+    "shirt": "cream",
+    "hat": "captain",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "stocky"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "work",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ]
+  },
+  {
+   "key": "hector_bernard",
+   "id": "npc.hector_bernard",
+   "name": "Hector Bernard",
+   "where": "Nine Mile Creek",
+   "role": "the old boat-yard man",
+   "core": "skipper",
+   "build": {
+    "shape": 0,
+    "age": "elder",
+    "height": 1,
+    "weight": 1,
+    "head": "square",
+    "skin": "tan",
+    "hair": "salt",
+    "hairStyle": "receding",
+    "beard": "long",
+    "eyes": "slate",
+    "eyeShape": "lidded",
+    "garment": "oilskins",
+    "outfit": "drab",
+    "shirt": "cream",
+    "hat": "flatcap",
+    "hatCol": "char",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "stocky"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "rubber",
+    "eyeHeight": "low",
+    "eyeSpacing": "mid",
+    "mouthHeight": "low"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleStretch"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "beard": "full"
+   }
+  },
+  {
+   "key": "sam_landry",
+   "id": "npc.sam_landry",
+   "name": "Sam Landry",
+   "where": "St Peters",
+   "role": "Monique and Paul's boy",
+   "core": "boy",
+   "build": {
+    "shape": 0.25,
+    "age": "child",
+    "height": 0,
+    "weight": 0,
+    "head": "round",
+    "skin": "fair",
+    "hair": "brown",
+    "hairStyle": "mop",
+    "beard": "none",
+    "eyes": "sky",
+    "eyeShape": "round",
+    "garment": "sweater",
+    "outfit": "navy",
+    "shirt": "red",
+    "hat": "watchcap",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "sneakers",
+    "eyeHeight": "mid",
+    "eyeSpacing": "wide",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleBounce",
+    "idleLook"
+   ],
+   "years": 7,
+   "weather": {
+    "winter": {
+     "garment": "peacoat",
+     "bottom": "trousers",
+     "outfit": "navy",
+     "shirt": "red",
+     "hat": "watchcap",
+     "hatCol": "rust",
+     "footwear": "rubber"
+    },
+    "rain": {
+     "garment": "oilskins",
+     "bottom": "trousers",
+     "outfit": "orange",
+     "shirt": "red",
+     "hat": "souwester",
+     "hatCol": "rust",
+     "footwear": "rubber"
+    }
+   }
+  },
+  {
+   "key": "lucie_landry",
+   "id": "npc.lucie_landry",
+   "name": "Lucie Landry",
+   "where": "St Peters",
+   "role": "Monique and Paul's girl",
+   "core": "girl",
+   "build": {
+    "shape": 0.5,
+    "age": "child",
+    "height": 0,
+    "weight": -1,
+    "head": "oval",
+    "skin": "ebony",
+    "hair": "jet",
+    "hairStyle": "long",
+    "beard": "none",
+    "eyes": "umber",
+    "eyeShape": "round",
+    "garment": "workshirt",
+    "outfit": "moss",
+    "shirt": "cream",
+    "hat": "none",
+    "hatCol": "oat",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "sneakers",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleBounce",
+    "idleSky"
+   ],
+   "years": 9,
+   "weather": {
+    "winter": {
+     "garment": "peacoat",
+     "bottom": "trousers",
+     "outfit": "rose",
+     "shirt": "cream",
+     "hat": "watchcap",
+     "hatCol": "white",
+     "footwear": "yellowboots"
+    },
+    "rain": {
+     "garment": "oilskins",
+     "bottom": "trousers",
+     "outfit": "oil",
+     "shirt": "moss",
+     "hat": "hood",
+     "hatCol": "oil",
+     "footwear": "yellowboots"
+    }
+   }
+  },
+  {
+   "key": "rose_macisaac",
+   "id": "npc.rose_macisaac",
+   "name": "Rose MacIsaac",
+   "where": "St Peters",
+   "role": "the young neighbour at the post office counter",
+   "core": "cutter",
+   "build": {
+    "shape": 0.75,
+    "age": "youth",
+    "height": -1,
+    "weight": -1,
+    "head": "heart",
+    "skin": "olive",
+    "hair": "auburn",
+    "hairStyle": "ponytail",
+    "beard": "none",
+    "eyes": "moss",
+    "eyeShape": "round",
+    "garment": "pinafore",
+    "outfit": "wine",
+    "shirt": "cream",
+    "hat": "none",
+    "hatCol": "oat",
+    "apronCol": "rubber",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "slender"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "high"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ],
+   "was": {
+    "eyeShape": "narrow"
+   }
+  },
+  {
+   "key": "marguerite_leblanc",
+   "id": "npc.marguerite_leblanc",
+   "name": "Marguerite LeBlanc",
+   "where": "St Peters",
+   "role": "the storekeeper",
+   "core": "packer",
+   "build": {
+    "shape": 1,
+    "age": "adult",
+    "height": 0,
+    "weight": 1,
+    "head": "pear",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "perm",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "apron",
+    "outfit": "plum",
+    "shirt": "cream",
+    "hat": "kerchief",
+    "hatCol": "oat",
+    "apronCol": "white",
+    "bottom": "longskirt",
+    "sex": "f",
+    "frame": "pear"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "shoes",
+    "eyeHeight": "low",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ],
+   "was": {
+    "hairStyle": "bun"
+   }
+  },
+  {
+   "key": "eileen_doiron",
+   "id": "npc.eileen_doiron",
+   "name": "Eileen Doiron",
+   "where": "St Peters",
+   "role": "the schoolteacher",
+   "core": "nan",
+   "build": {
+    "shape": 0.75,
+    "age": "elder",
+    "height": -1,
+    "weight": 1,
+    "head": "oval",
+    "skin": "porcelain",
+    "hair": "white",
+    "hairStyle": "chignon",
+    "beard": "none",
+    "eyes": "sky",
+    "eyeShape": "lidded",
+    "garment": "skirt",
+    "outfit": "moss",
+    "shirt": "white",
+    "hat": "beret",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "skirt",
+    "sex": "f",
+    "frame": "full"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "close",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ],
+   "was": {
+    "hairStyle": "bun"
+   }
+  },
+  {
+   "key": "junior_poirier",
+   "id": "npc.junior_poirier",
+   "name": "Junior Poirier",
+   "where": "St Peters",
+   "role": "the clam digger",
+   "core": "hand",
+   "build": {
+    "shape": 0.25,
+    "age": "youth",
+    "height": 1,
+    "weight": -1,
+    "head": "long",
+    "skin": "bronze",
+    "hair": "brown",
+    "hairStyle": "mullet",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "narrow",
+    "garment": "waders",
+    "outfit": "khaki",
+    "shirt": "red",
+    "hat": "watchcap",
+    "hatCol": "char",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "lean"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "eyeShape": "round"
+   }
+  },
+  {
+   "key": "monique_landry",
+   "id": "npc.monique_landry",
+   "name": "Monique Landry",
+   "where": "St Peters",
+   "role": "small lobster fisher, skipper of the island boat",
+   "core": "cutter",
+   "build": {
+    "shape": 0.75,
+    "age": "youth",
+    "height": -1,
+    "weight": -1,
+    "head": "round",
+    "skin": "olive",
+    "hair": "auburn",
+    "hairStyle": "braids",
+    "beard": "none",
+    "eyes": "moss",
+    "eyeShape": "round",
+    "garment": "oilskins",
+    "outfit": "orange",
+    "shirt": "navy",
+    "hat": "watchcap",
+    "hatCol": "teal",
+    "apronCol": "rubber",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "slender"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "wide",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ],
+   "was": {
+    "hairStyle": "ponytail",
+    "eyeShape": "narrow"
+   }
+  },
+  {
+   "key": "angus_gillis",
+   "id": "npc.angus_gillis",
+   "name": "Angus Gillis",
+   "where": "St Peters",
+   "role": "Monique's sternman (ruled: St Peters living economy Q1) and a cannery hand",
+   "core": "fisher",
+   "build": {
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "head": "square",
+    "skin": "fair",
+    "hair": "ginger",
+    "hairStyle": "curly",
+    "beard": "sideburns",
+    "eyes": "sea",
+    "eyeShape": "round",
+    "garment": "lifevest",
+    "outfit": "denim",
+    "shirt": "slate",
+    "hat": "watchcap",
+    "hatCol": "rust",
+    "apronCol": "yellow",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleShift",
+    "idleScratch"
+   ],
+   "was": {
+    "hairStyle": "mop",
+    "beard": "stubble"
+   }
+  },
+  {
+   "key": "theresa_gillis",
+   "id": "npc.theresa_gillis",
+   "name": "Theresa Gillis",
+   "where": "St Peters",
+   "role": "cannery hand",
+   "core": "packer",
+   "build": {
+    "shape": 1,
+    "age": "adult",
+    "height": 0,
+    "weight": 1,
+    "head": "round",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "bun",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "coveralls",
+    "outfit": "sky",
+    "shirt": "white",
+    "hat": "kerchief",
+    "hatCol": "white",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "pear"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "work",
+    "eyeHeight": "mid",
+    "eyeSpacing": "wide",
+    "mouthHeight": "high"
+   },
+   "fidgets": [
+    "idleStretch",
+    "idleLook"
+   ]
+  },
+  {
+   "key": "dougie_macneil",
+   "id": "npc.dougie_macneil",
+   "name": "Dougie MacNeil",
+   "where": "St Peters",
+   "role": "cannery hand",
+   "core": "hand",
+   "build": {
+    "shape": 0.25,
+    "age": "youth",
+    "height": 1,
+    "weight": -1,
+    "head": "long",
+    "skin": "bronze",
+    "hair": "brown",
+    "hairStyle": "shoulder",
+    "beard": "goatee",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "apron",
+    "outfit": "char",
+    "shirt": "red",
+    "hat": "ballcap",
+    "hatCol": "teal",
+    "apronCol": "orange",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "lean"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "rubber",
+    "eyeHeight": "low",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "beard": "none"
+   },
+   "ask": {
+    "clothes": {
+     "apronCol": "white"
+    },
+    "why": "Monique and Dougie both stand at St Peters in orange under a teal cap (0.75). No face or haircut brings them under the likeness gate. Rig 12 proposed a dark rubber apron, but that makes Dougie read as Raymond (0.71); a white cannery apron clears both. It needs the director."
+   }
+  },
+  {
+   "key": "rene_chiasson",
+   "id": "npc.rene_chiasson",
+   "name": "Rene Chiasson",
+   "where": "St Peters",
+   "role": "cannery hand",
+   "core": "deckboss",
+   "build": {
+    "shape": 0,
+    "age": "adult",
+    "height": 2,
+    "weight": 2,
+    "head": "wide",
+    "skin": "deep",
+    "hair": "jet",
+    "hairStyle": "fade",
+    "beard": "walrus",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "breton",
+    "outfit": "navy",
+    "shirt": "cream",
+    "hat": "flatcap",
+    "hatCol": "char",
+    "apronCol": "red",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "broad"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "work",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleCap"
+   ],
+   "was": {
+    "hairStyle": "buzz",
+    "beard": "mutton",
+    "eyeShape": "narrow"
+   }
+  },
+  {
+   "key": "paul_landry",
+   "id": "npc.paul_landry",
+   "name": "Paul Landry",
+   "where": "St Peters",
+   "role": "Monique's husband, the family's garden rows",
+   "core": "deckboss",
+   "build": {
+    "shape": 0,
+    "age": "adult",
+    "height": 2,
+    "weight": 2,
+    "head": "long",
+    "skin": "deep",
+    "hair": "jet",
+    "hairStyle": "curly",
+    "beard": "chinstrap",
+    "eyes": "bark",
+    "eyeShape": "narrow",
+    "garment": "workshirt",
+    "outfit": "khaki",
+    "shirt": "sky",
+    "hat": "flatcap",
+    "hatCol": "oat",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "broad"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "work",
+    "eyeHeight": "mid",
+    "eyeSpacing": "close",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleStretch",
+    "idleCap"
+   ],
+   "was": {
+    "hairStyle": "buzz",
+    "beard": "mutton"
+   }
+  },
+  {
+   "key": "alban_doucet",
+   "id": "npc.alban_doucet",
+   "name": "Alban Doucet",
+   "where": "St Peters",
+   "role": "the lightkeeper",
+   "core": "fisher",
+   "build": {
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "head": "long",
+    "skin": "fair",
+    "hair": "salt",
+    "hairStyle": "thin",
+    "beard": "full",
+    "eyes": "sea",
+    "eyeShape": "lidded",
+    "garment": "greatcoat",
+    "outfit": "navy",
+    "shirt": "white",
+    "hat": "watchcap",
+    "hatCol": "black",
+    "apronCol": "red",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "work",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "low"
+   },
+   "fidgets": [
+    "idleSky",
+    "idleLook"
+   ],
+   "was": {
+    "hairStyle": "mop",
+    "beard": "stubble",
+    "eyeShape": "round"
+   }
+  },
+  {
+   "key": "odile_marchand",
+   "id": "npc.odile_marchand",
+   "name": "Odile Marchand",
+   "where": "St Peters (the Whelps cottage)",
+   "role": "watches the Whelps from her bench",
+   "core": "packer",
+   "build": {
+    "shape": 0.75,
+    "age": "elder",
+    "height": 1,
+    "weight": -1,
+    "head": "oval",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "bun",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "lidded",
+    "garment": "cardigan",
+    "outfit": "teal",
+    "shirt": "cream",
+    "hat": "sunhat",
+    "hatCol": "straw",
+    "apronCol": "canvas",
+    "bottom": "longskirt",
+    "sex": "f",
+    "frame": "slender"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "shoes",
+    "eyeHeight": "low",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleSky",
+    "idleLook"
+   ],
+   "was": {
+    "eyeShape": "round"
+   }
+  },
+  {
+   "key": "hubert",
+   "id": "npc.hubert_gaudet",
+   "name": "Hubert Gaudet",
+   "where": "St Peters (The Dory & Lantern)",
+   "role": "tavern keeper",
+   "core": "skipper",
+   "build": {
+    "shape": 0,
+    "age": "elder",
+    "height": 1,
+    "weight": 1,
+    "head": "wide",
+    "skin": "tan",
+    "hair": "salt",
+    "hairStyle": "bald",
+    "beard": "walrus",
+    "eyes": "slate",
+    "eyeShape": "round",
+    "garment": "apron",
+    "outfit": "char",
+    "shirt": "white",
+    "hat": "none",
+    "hatCol": "oil",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "stocky"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ],
+   "was": {
+    "head": "square",
+    "hairStyle": "crop",
+    "beard": "full",
+    "eyeShape": "lidded"
+   }
+  },
+  {
+   "key": "wendell_arsenault",
+   "id": "npc.wendell_arsenault",
+   "name": "Wendell Arsenault",
+   "where": "Nine Mile Creek",
+   "role": "the fish buyer at his truck",
+   "core": "deckboss",
+   "build": {
+    "shape": 0,
+    "age": "adult",
+    "height": 2,
+    "weight": 2,
+    "head": "square",
+    "skin": "deep",
+    "hair": "jet",
+    "hairStyle": "buzz",
+    "beard": "mutton",
+    "eyes": "bark",
+    "eyeShape": "narrow",
+    "garment": "peacoat",
+    "outfit": "char",
+    "shirt": "white",
+    "hat": "flatcap",
+    "hatCol": "rust",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "broad"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "shoes",
+    "eyeHeight": "high",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ]
+  },
+  {
+   "key": "claudette_boudreau",
+   "id": "npc.claudette_boudreau",
+   "name": "Claudette Boudreau",
+   "where": "Nine Mile Creek",
+   "role": "the chandlery storekeeper",
+   "core": "packer",
+   "build": {
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "head": "heart",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "bob",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "vest",
+    "outfit": "moss",
+    "shirt": "white",
+    "hat": "none",
+    "hatCol": "teal",
+    "apronCol": "canvas",
+    "bottom": "skirt",
+    "sex": "f",
+    "frame": "hourglass"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ],
+   "was": {
+    "hairStyle": "bun"
+   }
+  },
+  {
+   "key": "lionel_cormier",
+   "id": "npc.lionel_cormier",
+   "name": "Lionel Cormier",
+   "where": "Nine Mile Creek",
+   "role": "Cormier Marine, the boat-gear wholesaler",
+   "core": "fisher",
+   "build": {
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "head": "wide",
+    "skin": "fair",
+    "hair": "brown",
+    "hairStyle": "crop",
+    "beard": "moustache",
+    "eyes": "sea",
+    "eyeShape": "round",
+    "garment": "coveralls",
+    "outfit": "slate",
+    "shirt": "white",
+    "hat": "ballcap",
+    "hatCol": "rust",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "work",
+    "eyeHeight": "mid",
+    "eyeSpacing": "close",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ],
+   "was": {
+    "hairStyle": "mop",
+    "beard": "stubble"
+   },
+   "ask": {
+    "clothes": {
+     "hatCol": "white"
+    },
+    "why": "Wendell and Lionel both stand at Nine Mile Creek in dark blue-grey under a rust cap (0.73). No face or haircut brings them under the likeness gate. Rig 12 proposed a white cap for Lionel; it needs the director."
+   }
+  },
+  {
+   "key": "bernadette_pitre",
+   "id": "npc.bernadette_pitre",
+   "name": "Bernadette Pitre",
+   "where": "Nine Mile Creek",
+   "role": "the fishing-gear wholesaler",
+   "core": "cutter",
+   "build": {
+    "shape": 0.75,
+    "age": "youth",
+    "height": -1,
+    "weight": -1,
+    "head": "wide",
+    "skin": "olive",
+    "hair": "auburn",
+    "hairStyle": "bob",
+    "beard": "none",
+    "eyes": "moss",
+    "eyeShape": "narrow",
+    "garment": "longsleeve",
+    "outfit": "denim",
+    "shirt": "ochre",
+    "hat": "bucket",
+    "hatCol": "navy",
+    "apronCol": "rubber",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "slender"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "work",
+    "eyeHeight": "low",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleHips",
+    "idleSky"
+   ],
+   "was": {
+    "hairStyle": "ponytail"
+   }
+  },
+  {
+   "key": "leo_arsenault",
+   "id": "owner.arsenault_leo",
+   "name": "Leo Arsenault",
+   "where": "Nine Mile Creek",
+   "role": "lobster skipper, standard hardtop",
+   "core": "skipper",
+   "build": {
+    "shape": 0,
+    "age": "elder",
+    "height": 1,
+    "weight": 1,
+    "head": "long",
+    "skin": "tan",
+    "hair": "salt",
+    "hairStyle": "thin",
+    "beard": "full",
+    "eyes": "slate",
+    "eyeShape": "narrow",
+    "garment": "oilskins",
+    "outfit": "navy",
+    "shirt": "red",
+    "hat": "ballcap",
+    "hatCol": "rust",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "stocky"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ],
+   "was": {
+    "head": "square",
+    "hairStyle": "crop",
+    "eyeShape": "lidded"
+   }
+  },
+  {
+   "key": "armand_chiasson",
+   "id": "npc.armand_chiasson",
+   "name": "Armand Chiasson",
+   "where": "St Peters",
+   "role": "Cape Islander skipper, brings the player over in the opening crossing",
+   "core": "skipper",
+   "build": {
+    "shape": 0,
+    "age": "elder",
+    "height": 1,
+    "weight": 1,
+    "head": "oval",
+    "skin": "tan",
+    "hair": "salt",
+    "hairStyle": "receding",
+    "beard": "vandyke",
+    "eyes": "slate",
+    "eyeShape": "narrow",
+    "garment": "sweater",
+    "outfit": "char",
+    "shirt": "ochre",
+    "hat": "souwester",
+    "hatCol": "char",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "stocky"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "close",
+    "mouthHeight": "mid"
+   },
+   "was": {
+    "head": "square",
+    "hairStyle": "crop",
+    "beard": "full",
+    "eyeShape": "lidded"
+   }
+  },
+  {
+   "key": "yvette_doiron",
+   "id": "owner.doiron_yvette",
+   "name": "Yvette Doiron",
+   "where": "Nine Mile Creek",
+   "role": "lobster skipper, standard open boat",
+   "core": "cutter",
+   "build": {
+    "shape": 0.75,
+    "age": "youth",
+    "height": -1,
+    "weight": -1,
+    "head": "long",
+    "skin": "olive",
+    "hair": "auburn",
+    "hairStyle": "braids",
+    "beard": "none",
+    "eyes": "moss",
+    "eyeShape": "round",
+    "garment": "overalls",
+    "outfit": "wine",
+    "shirt": "red",
+    "hat": "watchcap",
+    "hatCol": "navy",
+    "apronCol": "rubber",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "slender"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "low"
+   },
+   "fidgets": [
+    "idleShift",
+    "idleCap"
+   ],
+   "was": {
+    "hairStyle": "ponytail",
+    "eyeShape": "narrow"
+   }
+  },
+  {
+   "key": "marie_gallant",
+   "id": "owner.gallant_marie",
+   "name": "Marie Gallant",
+   "where": "Nine Mile Creek",
+   "role": "Cape Islander skipper, lobster and bluefin",
+   "core": "packer",
+   "build": {
+    "shape": 0.75,
+    "age": "adult",
+    "height": 1,
+    "weight": 0,
+    "head": "pear",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "long",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "narrow",
+    "garment": "oilskins",
+    "outfit": "teal",
+    "shirt": "white",
+    "hat": "bucket",
+    "hatCol": "char",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "slender"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleSky",
+    "idleStretch"
+   ],
+   "was": {
+    "hairStyle": "bun",
+    "eyeShape": "round"
+   }
+  },
+  {
+   "key": "celeste_bernard",
+   "id": "owner.bernard_celeste",
+   "name": "Celeste Bernard",
+   "where": "Nine Mile Creek",
+   "role": "rock crab, dory with an outboard",
+   "core": "packer",
+   "build": {
+    "shape": 1,
+    "age": "adult",
+    "height": 0,
+    "weight": 1,
+    "head": "round",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "curly",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "lifevest",
+    "outfit": "khaki",
+    "shirt": "white",
+    "hat": "sunhat",
+    "hatCol": "straw",
+    "apronCol": "red",
+    "bottom": "shorts",
+    "sex": "f",
+    "frame": "pear"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "sneakers",
+    "eyeHeight": "mid",
+    "eyeSpacing": "wide",
+    "mouthHeight": "high"
+   },
+   "fidgets": [
+    "idleSky",
+    "idleShift"
+   ],
+   "was": {
+    "hairStyle": "bun"
+   }
+  },
+  {
+   "key": "alma_boudreau",
+   "id": "owner.boudreau_alma",
+   "name": "Alma Boudreau",
+   "where": "Nine Mile Creek",
+   "role": "console skiff",
+   "core": "nan",
+   "build": {
+    "shape": 0.75,
+    "age": "elder",
+    "height": -1,
+    "weight": 1,
+    "head": "round",
+    "skin": "porcelain",
+    "hair": "white",
+    "hairStyle": "bob",
+    "beard": "none",
+    "eyes": "sky",
+    "eyeShape": "lidded",
+    "garment": "sweater",
+    "outfit": "char",
+    "shirt": "red",
+    "hat": "kerchief",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "longskirt",
+    "sex": "f",
+    "frame": "full"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleStretch",
+    "idleLook"
+   ],
+   "was": {
+    "hairStyle": "bun"
+   }
+  },
+  {
+   "key": "ross_macdonald",
+   "id": "owner.macdonald_ross",
+   "name": "Ross MacDonald",
+   "where": "Nine Mile Creek",
+   "role": "lobster and rock crab, inshore hardtop",
+   "core": "hand",
+   "build": {
+    "shape": 0.25,
+    "age": "youth",
+    "height": 1,
+    "weight": -1,
+    "head": "long",
+    "skin": "bronze",
+    "hair": "brown",
+    "hairStyle": "mullet",
+    "beard": "stubble",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "hoodie",
+    "outfit": "black",
+    "shirt": "moss",
+    "hat": "ballcap",
+    "hatCol": "oil",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "lean"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "rubber",
+    "eyeHeight": "high",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "beard": "none"
+   }
+  },
+  {
+   "key": "dan_peters",
+   "id": "owner.peters_dan",
+   "name": "Dan Peters",
+   "where": "Nine Mile Creek",
+   "role": "a punt, the poorest boat on the wall",
+   "core": "fisher",
+   "build": {
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "head": "heart",
+    "skin": "fair",
+    "hair": "black",
+    "hairStyle": "shoulder",
+    "beard": "full",
+    "eyes": "sea",
+    "eyeShape": "round",
+    "garment": "tee",
+    "outfit": "slate",
+    "shirt": "ochre",
+    "hat": "bucket",
+    "hatCol": "oat",
+    "apronCol": "canvas",
+    "bottom": "cropped",
+    "sex": "m",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "sneakers",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleScratch",
+    "idleShift"
+   ],
+   "was": {
+    "hairStyle": "mop",
+    "beard": "stubble"
+   }
+  },
+  {
+   "key": "mara_fenwick",
+   "id": "npc.mara_fenwick",
+   "name": "Mara Fenwick",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "hand",
+   "build": {
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "head": "oval",
+    "skin": "bronze",
+    "hair": "grey",
+    "hairStyle": "bob",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "narrow",
+    "garment": "sweater",
+    "outfit": "cream",
+    "shirt": "moss",
+    "hat": "none",
+    "hatCol": "straw",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "eyeShape": "round"
+   }
+  },
+  {
+   "key": "tobin_rell",
+   "id": "npc.tobin_rell",
+   "name": "Tobin Rell",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "hand",
+   "build": {
+    "shape": 0.25,
+    "age": "adult",
+    "height": -1,
+    "weight": 1,
+    "head": "long",
+    "skin": "bronze",
+    "hair": "black",
+    "hairStyle": "fade",
+    "beard": "goatee",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "tee",
+    "outfit": "slate",
+    "shirt": "red",
+    "hat": "none",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "stocky"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleScratch",
+    "idleShift"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "beard": "none"
+   }
+  },
+  {
+   "key": "elsi_brindle",
+   "id": "npc.elsi_brindle",
+   "name": "Elsi Brindle",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "cutter",
+   "build": {
+    "shape": 0.75,
+    "age": "youth",
+    "height": -1,
+    "weight": -1,
+    "head": "heart",
+    "skin": "olive",
+    "hair": "ginger",
+    "hairStyle": "ponytail",
+    "beard": "none",
+    "eyes": "moss",
+    "eyeShape": "round",
+    "garment": "cardigan",
+    "outfit": "denim",
+    "shirt": "cream",
+    "hat": "none",
+    "hatCol": "oat",
+    "apronCol": "rubber",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "slender"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ],
+   "was": {
+    "eyeShape": "narrow"
+   }
+  },
+  {
+   "key": "orrin_vale",
+   "id": "npc.orrin_vale",
+   "name": "Orrin Vale",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "skipper",
+   "build": {
+    "shape": 0,
+    "age": "elder",
+    "height": 1,
+    "weight": 1,
+    "head": "square",
+    "skin": "tan",
+    "hair": "grey",
+    "hairStyle": "thin",
+    "beard": "moustache",
+    "eyes": "slate",
+    "eyeShape": "lidded",
+    "garment": "sweater",
+    "outfit": "navy",
+    "shirt": "navy",
+    "hat": "ballcap",
+    "hatCol": "teal",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "stocky"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "stooped",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleSky"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "beard": "full"
+   }
+  },
+  {
+   "key": "nella_tarn",
+   "id": "npc.nella_tarn",
+   "name": "Nella Tarn",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "ginny",
+   "build": {
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": -1,
+    "head": "heart",
+    "skin": "rose",
+    "hair": "black",
+    "hairStyle": "shoulder",
+    "beard": "none",
+    "eyes": "amber",
+    "eyeShape": "round",
+    "garment": "peacoat",
+    "outfit": "plum",
+    "shirt": "cream",
+    "hat": "none",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ],
+   "was": {
+    "hairStyle": "bob"
+   }
+  },
+  {
+   "key": "vey_corren",
+   "id": "npc.vey_corren",
+   "name": "Vey Corren",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "hand",
+   "build": {
+    "shape": 0.25,
+    "age": "youth",
+    "height": 1,
+    "weight": -1,
+    "head": "wide",
+    "skin": "bronze",
+    "hair": "black",
+    "hairStyle": "curly",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "tee",
+    "outfit": "char",
+    "shirt": "moss",
+    "hat": "none",
+    "hatCol": "oat",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "lean"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "sneakers",
+    "eyeHeight": "mid",
+    "eyeSpacing": "wide",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleShift",
+    "idleScratch"
+   ],
+   "was": {
+    "hairStyle": "crop"
+   }
+  },
+  {
+   "key": "ione_merrow",
+   "id": "npc.ione_merrow",
+   "name": "Ione Merrow",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "nan",
+   "build": {
+    "shape": 0.75,
+    "age": "elder",
+    "height": -1,
+    "weight": 1,
+    "head": "pear",
+    "skin": "porcelain",
+    "hair": "white",
+    "hairStyle": "perm",
+    "beard": "none",
+    "eyes": "sky",
+    "eyeShape": "lidded",
+    "garment": "cardigan",
+    "outfit": "orange",
+    "shirt": "white",
+    "hat": "none",
+    "hatCol": "rust",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "f",
+    "frame": "full"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "shoes",
+    "eyeHeight": "low",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleLook",
+    "idleStretch"
+   ],
+   "was": {
+    "hairStyle": "bun"
+   }
+  },
+  {
+   "key": "pell_wickett",
+   "id": "npc.pell_wickett",
+   "name": "Pell Wickett",
+   "where": "Heron View golf",
+   "role": "golf visitor",
+   "core": "hand",
+   "build": {
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": -1,
+    "head": "round",
+    "skin": "bronze",
+    "hair": "sand",
+    "hairStyle": "mop",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "lidded",
+    "garment": "sweater",
+    "outfit": "cream",
+    "shirt": "cream",
+    "hat": "ballcap",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "lean"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "sneakers",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ],
+   "was": {
+    "hairStyle": "crop",
+    "eyeShape": "round"
+   }
+  },
+  {
+   "key": "fernand_comeau",
+   "id": "npc.fernand_comeau",
+   "name": "Fernand Comeau",
+   "where": "St Peters",
+   "role": "Marguerite LeBlanc's husband, the store's back room and counter",
+   "core": "fisher",
+   "build": {
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "head": "round",
+    "skin": "fair",
+    "hair": "grey",
+    "hairStyle": "receding",
+    "beard": "curtain",
+    "eyes": "sea",
+    "eyeShape": "lidded",
+    "garment": "cardigan",
+    "outfit": "char",
+    "shirt": "sky",
+    "hat": "flatcap",
+    "hatCol": "navy",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "was": {
+    "hairStyle": "mop",
+    "beard": "stubble",
+    "eyeShape": "round"
+   }
+  },
+  {
+   "key": "raymond_poirier",
+   "id": "npc.raymond_poirier",
+   "name": "Raymond Poirier",
+   "where": "St Peters",
+   "role": "Junior Poirier's father at the white farmhouse: hens, the field and odd jobs",
+   "core": "deckboss",
+   "build": {
+    "shape": 0,
+    "age": "adult",
+    "height": 2,
+    "weight": 2,
+    "head": "wide",
+    "skin": "deep",
+    "hair": "jet",
+    "hairStyle": "buzz",
+    "beard": "stubble",
+    "eyes": "bark",
+    "eyeShape": "lidded",
+    "garment": "overalls",
+    "outfit": "denim",
+    "shirt": "red",
+    "hat": "ballcap",
+    "hatCol": "teal",
+    "apronCol": "canvas",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "broad"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "folded",
+    "footwear": "rubber",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "was": {
+    "beard": "mutton",
+    "eyeShape": "narrow"
+   }
+  },
+  {
+   "key": "gisele_poirier",
+   "id": "npc.gisele_poirier",
+   "name": "Gisèle Poirier",
+   "where": "St Peters",
+   "role": "Raymond's wife at the white farmhouse, the west garden rows",
+   "core": "packer",
+   "build": {
+    "shape": 1,
+    "age": "adult",
+    "height": 0,
+    "weight": 1,
+    "head": "pear",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "braids",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "cardigan",
+    "outfit": "moss",
+    "shirt": "cream",
+    "hat": "kerchief",
+    "hatCol": "rust",
+    "apronCol": "canvas",
+    "bottom": "longskirt",
+    "sex": "f",
+    "frame": "pear"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "hips",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "close",
+    "mouthHeight": "mid"
+   },
+   "was": {
+    "hairStyle": "bun"
+   }
+  },
+  {
+   "key": "danielle_poirier",
+   "id": "npc.danielle_poirier",
+   "name": "Danielle Poirier",
+   "years": 11,
+   "where": "St Peters",
+   "role": "Raymond and Gisele's girl, the eldest pupil",
+   "core": "girl",
+   "build": {
+    "shape": 0.5,
+    "age": "child",
+    "height": 2,
+    "weight": -1,
+    "head": "long",
+    "skin": "umber",
+    "hair": "black",
+    "hairStyle": "braids",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "sweater",
+    "outfit": "wine",
+    "shirt": "sky",
+    "hat": "none",
+    "hatCol": "rust",
+    "apronCol": "canvas",
+    "bottom": "skirt",
+    "sex": "f",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "easy",
+    "footwear": "shoes",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "proposed": "body, face, hair and clothes: nobody has drawn Danielle before",
+   "weather": {
+    "winter": {
+     "garment": "greatcoat",
+     "bottom": "trousers",
+     "outfit": "wine",
+     "shirt": "sky",
+     "hat": "beret",
+     "hatCol": "oat",
+     "apronCol": "white",
+     "footwear": "work"
+    },
+    "rain": {
+     "garment": "greatcoat",
+     "bottom": "trousers",
+     "outfit": "sky",
+     "shirt": "sky",
+     "hat": "hood",
+     "hatCol": "navy",
+     "apronCol": "navy",
+     "footwear": "rubber"
+    }
+   }
+  },
+  {
+   "key": "marc_poirier",
+   "id": "npc.marc_poirier",
+   "name": "Marc Poirier",
+   "years": 8,
+   "where": "St Peters",
+   "role": "Raymond and Gisele's boy",
+   "core": "boy",
+   "build": {
+    "shape": 0.25,
+    "age": "child",
+    "height": 0,
+    "weight": 1,
+    "head": "square",
+    "skin": "deep",
+    "hair": "jet",
+    "hairStyle": "curly",
+    "beard": "none",
+    "eyes": "bark",
+    "eyeShape": "round",
+    "garment": "breton",
+    "outfit": "denim",
+    "shirt": "cream",
+    "hat": "none",
+    "hatCol": "navy",
+    "apronCol": "red",
+    "bottom": "trousers",
+    "sex": "m",
+    "frame": "average"
+   },
+   "person": {
+    "headSize": "big",
+    "stance": "plain",
+    "footwear": "redboots",
+    "eyeHeight": "mid",
+    "eyeSpacing": "mid",
+    "mouthHeight": "mid"
+   },
+   "proposed": "body, face, hair and clothes: nobody has drawn Marc before",
+   "weather": {
+    "winter": {
+     "garment": "hoodie",
+     "bottom": "trousers",
+     "outfit": "denim",
+     "shirt": "ochre",
+     "hat": "watchcap",
+     "hatCol": "teal",
+     "footwear": "redboots"
+    },
+    "rain": {
+     "garment": "oilskins",
+     "bottom": "trousers",
+     "outfit": "teal",
+     "shirt": "cream",
+     "hat": "bucket",
+     "hatCol": "teal",
+     "footwear": "redboots"
+    }
+   }
+  }
+ ]
+}

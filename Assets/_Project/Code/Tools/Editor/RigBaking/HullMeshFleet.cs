@@ -92,6 +92,9 @@ namespace HiddenHarbours.Tools.RigBaking
         /// fitting's <see cref="RigPropExtraction"/> rather than a reuse of it.</para>
         /// </summary>
         public readonly RigHullExtraction Extraction;
+        public readonly bool AllowSearchlight;
+        /// <summary>The walk gives the actual roof lamp and cabin positions. The rig draws the lamp body.</summary>
+        public readonly bool HasRigLamps;
 
         public bool FlipsToMesh => OverlayBlockedReason == null;
 
@@ -102,9 +105,11 @@ namespace HiddenHarbours.Tools.RigBaking
         public FleetHull(string key, string scriptPath, string globalName, string meshAssetPath,
                          string meshId, string[] visualAssetPaths, string[] visualIds,
                          bool hasBakedSheet, string label, string overlayBlockedReason = null,
-                         RigHullExtraction extraction = null)
+                         RigHullExtraction extraction = null, bool allowSearchlight = true, bool hasRigLamps = false)
         {
             Extraction = extraction;
+            AllowSearchlight = allowSearchlight;
+            HasRigLamps = hasRigLamps;
             Key = key;
             ScriptPath = scriptPath;
             GlobalName = globalName;
@@ -191,11 +196,11 @@ namespace HiddenHarbours.Tools.RigBaking
         /// path and a visual id survives review.</para>
         /// </summary>
         static FleetHull Variant(LobsterVariant v) =>
-            new FleetHull(v.Key, LobsterVariantFleet.ScriptPath, LobsterVariantFleet.GlobalName,
+            new FleetHull(v.Key, v.ScriptPath, LobsterVariantFleet.GlobalName,
                           $"{Meshes}/{v.AssetName}HullMesh.asset", v.MeshId,
                           new[] { $"{Visuals}/{v.AssetName}.asset" }, new[] { v.VisualId },
                           hasBakedSheet: false, v.Label, overlayBlockedReason: null,
-                          extraction: v.Extraction);
+                          extraction: v.Extraction, hasRigLamps: v.Redrawn);
 
         /// <summary>One build of the zodiac generator. Same shape as <see cref="Variant"/> — every
         /// name comes off <see cref="ZodiacBuild"/> rather than being spelled here.</summary>
@@ -278,9 +283,13 @@ namespace HiddenHarbours.Tools.RigBaking
 
             // The biggest hull that wears NO sprite overlay, so she is the one sheeted boat phase 6
             // can actually flip — and therefore the owner's second A/B, after the lobster.
-            Sheeted("capeIslander", "capeIslanderIsoRig.js", "CapeIslanderIso", "CapeIslanderIso",
-                    "cape_islander_iso", "Cape Islander (T2, ~12.8 m — the hub workboat)",
-                    null, "CapeIslanderIso"),
+            // Hull layout: her published scope owns her cell and her walk sidecar answers for her deck
+            // and rooms. She stays a sheeted hull. Every lamp stands on a fitting her rig draws.
+            new FleetHull("capeIslander", $"{Rigs}/capeIslanderIsoRig.js", "CapeIslanderIso",
+                $"{Meshes}/CapeIslanderIsoHullMesh.asset", "hullmesh.cape_islander_iso",
+                new[] { $"{Visuals}/CapeIslanderIso.asset" },
+                Array.Empty<string>(), true, "Cape Islander (T2, ~12.8 m — the hub workboat)",
+                extraction: new RigHullExtraction { HullScope = "byId('cape_islander')" }, hasRigLamps: true),
 
             // Phase 4's hull: the first mesh end-to-end, and the one the owner A/B'd.
             Sheeted("lobsterBoat", "lobsterBoatIsoRig.js", "LobsterBoatIso", "LobsterBoatIso",
@@ -513,6 +522,21 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Assets/_Project/Data/Boats/HullMeshes/ScallopDraggerIsoHullMesh.asset", "hullmesh.scallop_dragger_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/ScallopDraggerIso.asset" }, new[] { "visual.scallop_dragger_iso" },
                 false, "Scallop dragger", extraction: new RigHullExtraction { HullScope = "byId('scallop_dragger')" }),
+            new FleetHull("lobsterCarrier", "docs/art/rigs/lobsterCarrierIsoRig.js", "LobsterCarrierIso",
+                "Assets/_Project/Data/Boats/HullMeshes/LobsterCarrierIsoHullMesh.asset", "hullmesh.lobster_carrier_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/LobsterCarrierIso.asset" }, new[] { "visual.lobster_carrier_iso" },
+                false, "Lobster carrier", extraction: new RigHullExtraction { HullScope = "byId('lobster_carrier')" },
+                hasRigLamps: true),
+            new FleetHull("musselBoat", "docs/art/rigs/musselBoatIsoRig.js", "MusselBoatIso",
+                "Assets/_Project/Data/Boats/HullMeshes/MusselBoatIsoHullMesh.asset", "hullmesh.mussel_boat_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/MusselBoatIso.asset" }, new[] { "visual.mussel_boat_iso" },
+                false, "Mussel boat", extraction: new RigHullExtraction { HullScope = "byId('mussel_boat')" },
+                allowSearchlight: false),
+            new FleetHull("deckBarge", "docs/art/rigs/deckBargeIsoRig.js", "DeckBargeIso",
+                "Assets/_Project/Data/Boats/HullMeshes/DeckBargeIsoHullMesh.asset", "hullmesh.deck_barge_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/DeckBargeIso.asset" }, new[] { "visual.deck_barge_iso" },
+                false, "Deck barge", extraction: new RigHullExtraction { HullScope = "byId('deck_barge')" }),
+
             new FleetHull("harbourTug", "docs/art/rigs/harbourTugIsoRig.js", "HarbourTugIso",
                 "Assets/_Project/Data/Boats/HullMeshes/HarbourTugIsoHullMesh.asset", "hullmesh.harbour_tug_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/HarbourTugIso.asset" }, new[] { "visual.harbour_tug_iso" },
@@ -558,16 +582,12 @@ namespace HiddenHarbours.Tools.RigBaking
                 // Bake 1 (2026-12-09) moved the lease scow and the paddle craft (kayak) out; bake 2
                 // moved the oyster skiff out after her rig's lining fix; bake 3 moved the purse seiner,
                 // the rescue lifeboat, the scallop dragger and the harbour tug out.
-                ["docs/art/rigs/musselBoatIsoRig.js"] = Waits +
-                    "mussel_boat (#1776): mesh, visual, deck and the wheelhouse room and door.",
                 ["docs/art/rigs/dinghyIsoRig.js"] = Waits +
                     "sailing_dinghy (#1775): mesh, visual, deck, sail polar; flotation on her def.",
                 ["docs/art/rigs/bankSchoonerIsoRig.js"] = Waits +
                     "banks_schooner (#1775), scenery: blocked also on the spars ruling (mesh or strip atlas).",
                 ["docs/art/rigs/landingCraftIsoRig.js"] = Waits +
                     "island_landing_craft (#1778): mesh, visual, deck, rooms.",
-                ["docs/art/rigs/lobsterCarrierIsoRig.js"] = Waits +
-                    "lobster_carrier (#1778): mesh, visual, deck, rooms.",
             };
 
         /// <summary>The shared opening of every batch-1 reason: the art is accepted, the bake has
@@ -661,6 +681,18 @@ namespace HiddenHarbours.Tools.RigBaking
                 // PRE-rename hash. Measured before the re-stamp: the rename changed 4 lines, 2 of
                 // them the identifier, and moved no number.
             };
+
+        /// <summary>The rig file a sidecar was read from. A redrawn family keeps its old file's name in
+        /// another folder, so a walk's hull says which of the two it is.</summary>
+        public static string RigPathOfSidecar(string json, string rigFile, string repoRoot)
+        {
+            string id = DeckSidecarJson.String(DeckSidecarJson.Member(DeckSidecarJson.Parse(json), "hull"));
+            if (!string.IsNullOrEmpty(id))
+                foreach (var h in Hulls)
+                    if (Path.GetFileName(h.ScriptPath) == rigFile && h.Extraction?.HullScope == $"byId('{id}')")
+                        return Path.Combine(repoRoot, h.ScriptPath);
+            return DeckSidecarReader.ResolveRigPath(repoRoot, rigFile);
+        }
 
         public static FleetHull Get(string key)
         {

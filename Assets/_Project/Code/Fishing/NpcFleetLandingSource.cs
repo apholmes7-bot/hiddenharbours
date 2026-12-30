@@ -22,11 +22,12 @@ namespace HiddenHarbours.Fishing
     public sealed class NpcFleetLandingSource : INpcFleetLandings
     {
         private readonly IReadOnlyList<NpcPotDayDef> _defs;
-        private readonly Func<int> _worldSeed;
+        private readonly Func<WeatherSeeds> _worldSeed;
         private readonly Func<double, float> _tideAt;
         private readonly Func<double> _secondsPerDay;
         private readonly Func<int, double, Season> _seasonOf;
         private readonly Func<bool> _ready;
+        private readonly Func<NpcPotDayDef, Func<double, float>> _windOver;   // her own region's wind; null = never looked at
 
         /// <summary>Days kept built at once: the market reads a few days back for every category.</summary>
         private const int CachedDays = 16;
@@ -41,9 +42,11 @@ namespace HiddenHarbours.Fishing
         /// <param name="secondsPerDay">Clock seconds per game day.</param>
         /// <param name="seasonOf">The season of a day, given its index and its seconds per day.</param>
         /// <param name="ready">False while the inputs are not there yet: the day then adds nothing and is not cached.</param>
-        public NpcFleetLandingSource(IReadOnlyList<NpcPotDayDef> defs, Func<int> worldSeed, Func<double, float> tideAt,
-                                     Func<double> secondsPerDay, Func<int, double, Season> seasonOf, Func<bool> ready = null)
+        public NpcFleetLandingSource(IReadOnlyList<NpcPotDayDef> defs, Func<WeatherSeeds> worldSeed, Func<double, float> tideAt,
+                                     Func<double> secondsPerDay, Func<int, double, Season> seasonOf, Func<bool> ready = null,
+                                     Func<NpcPotDayDef, Func<double, float>> windOver = null)
         {
+            _windOver = windOver;
             _defs = defs ?? Array.Empty<NpcPotDayDef>();
             _worldSeed = worldSeed;
             _tideAt = tideAt;
@@ -56,14 +59,14 @@ namespace HiddenHarbours.Fishing
         {
             if (into == null || dayIndex < 0) return;
             if (_ready != null && !_ready()) return;
-            int seed = _worldSeed != null ? _worldSeed() : 0;
+            WeatherSeeds seed = _worldSeed != null ? _worldSeed() : 0;
             double secondsPerDay = _secondsPerDay != null ? _secondsPerDay() : GameConfig.DefaultSecondsPerDay;
             if (secondsPerDay <= 0.0) return;
 
-            if (seed != _cachedSeed || secondsPerDay != _cachedSecondsPerDay)
+            if (seed.Own != _cachedSeed || secondsPerDay != _cachedSecondsPerDay)
             {
                 _cached.Clear();   // a new world or a new day length: every built day is stale
-                _cachedSeed = seed;
+                _cachedSeed = seed.Own;
                 _cachedSecondsPerDay = secondsPerDay;
             }
             if (!_cached.TryGetValue(dayIndex, out List<NpcFleetLanding> rows))
@@ -78,15 +81,16 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Every boat's keepers on <paramref name="dayIndex"/>, summed by port and species, in Def
         /// order then first-landed order (stable, so equal inputs give equal rows).</summary>
-        private void Build(int dayIndex, int seed, double secondsPerDay, List<NpcFleetLanding> rows)
+        private void Build(int dayIndex, WeatherSeeds seed, double secondsPerDay, List<NpcFleetLanding> rows)
         {
             Season season = _seasonOf != null ? _seasonOf(dayIndex, secondsPerDay) : default;
             for (int d = 0; d < _defs.Count; d++)
             {
                 NpcPotDayDef def = _defs[d];
                 if (def == null || NpcPotDay.Problem(def) != null) continue;
-                NpcPotDay today = NpcPotDay.Build(def, seed, dayIndex, secondsPerDay);
-                NpcPotDay yesterday = NpcPotDay.Build(def, seed, dayIndex - 1, secondsPerDay);
+                Func<double, float> wind = _windOver?.Invoke(def);
+                NpcPotDay today = NpcPotDay.Build(def, seed, dayIndex, secondsPerDay, wind);
+                NpcPotDay yesterday = NpcPotDay.Build(def, seed, dayIndex - 1, secondsPerDay, wind);
                 NpcPotDayCatch caught = NpcPotDayCatch.Build(def, seed, today, yesterday, season, _tideAt, secondsPerDay);
                 if (caught.KeptCount == 0) continue;
 
@@ -138,11 +142,12 @@ namespace HiddenHarbours.Fishing
             if (lib == null || lib.Days == null || lib.Days.Length == 0) return;
             GameServices.NpcFleetLandings = new NpcFleetLandingSource(
                 lib.Days,
-                () => GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0,
+                () => GameServices.Environment != null ? GameServices.Environment.WeatherSeeds : 0,
                 t => GameServices.Environment != null ? GameServices.Environment.WaterLevelAt(t) : 0f,
                 () => GameServices.SecondsPerDay,
                 (day, secondsPerDay) => NpcFleetLandingSource.SeasonOfDay(day, secondsPerDay, GameServices.Config),
-                () => GameServices.Environment != null);
+                () => GameServices.Environment != null,
+                def => NpcPotDay.WindOver(def, GameServices.Environment));
         }
     }
 }

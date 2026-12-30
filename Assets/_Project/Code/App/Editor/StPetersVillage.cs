@@ -46,18 +46,9 @@ namespace HiddenHarbours.App.Editor
         public const string RootName = "IslandVillage";
 
         /// <summary>
-        /// Clearance (m) a building keeps from the HEARTH — the ground at
-        /// <see cref="StPetersBuilder.VillageHearthPos"/> that the village is arranged around.
-        ///
-        /// <para>⚠ This was <c>CottageFootprintRadius</c>, and it guarded a BUILDING: Ginny's cottage
-        /// stood on the hearth and was a legacy single sprite with no contract to ask, so its extent was
-        /// authored here. She moved out to her own plot on 2026-08-16 and the lot is empty — but the
-        /// clearance is not obsolete, because <see cref="StPetersBuilder.VillageGreen"/> is still the
-        /// midpoint of this point and the spawn, and the green is where the village gathers. It guards
-        /// open ground now instead of clapboard. <b>The VALUE is unchanged at 8 m</b>, so no building
-        /// moves and the rename is behaviour-neutral.</para>
+        /// Hall Square leaves six ground metres for the benches and gathering around the fire.
         /// </summary>
-        public const float HearthClearanceRadius = 8f;
+        public const float HearthClearanceRadius = 6f;
 
         /// <summary>Gap (m) left between two building footprints — the lane between them. Wide enough to
         /// walk down at the on-foot framing rather than a token separation.</summary>
@@ -177,13 +168,11 @@ namespace HiddenHarbours.App.Editor
                 : BuildingFacing.DoorWall(entry.doorX, entry.doorY, entry.pivotX, entry.pivotY, entry.facings,
                                           entry.footprintWidthMetres, entry.footprintLengthMetres);
 
-        /// <summary>The facing a site is placed at — its door turned toward
-        /// <see cref="StPetersBuilder.VillageGreen"/>.</summary>
+        /// <summary>The facing a site is placed at — its door turned south to the street.</summary>
         public static int FacingFor(VillageBuildingCatalog.Placement placement, Site site) =>
             placement.IsValid
                 ? FacingToward(placement.Entry, site.Position,
-                    site.Key == "redSaltbox" || site.Key == "whiteFarmhouse"
-                        ? StPetersBuilder.VillageGreen : site.Position + Vector2.down)
+                    site.Position + Vector2.down)
                 : 0;
 
         /// <summary>

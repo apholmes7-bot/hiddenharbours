@@ -1,0 +1,267 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_trap_store",
+ "picture": "nmRoom_shed_trapstore",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [7.28, 10.65],
+ "floorM": 0.42,
+ "outline": [
+  [-3.64, -5.32],
+  [3.64, -5.32],
+  [3.64, 5.33],
+  [-3.64, 5.33]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-1.55, -5.32],
+   "to": [1.55, -5.32],
+   "room": "shed_trapstore"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-3.21, -5.32],
+   "to": [-2.08, -5.32]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "shed_trapstore",
+   "name": "The trap store: everyone’s traps, tagged by their buoys",
+   "kind": "shop",
+   "areas": [
+    [-3.44, 3.44, -5.32, 5.13]
+   ]
+  }
+ ],
+ "walls": [],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "potPile.0",
+   "piece": "potPile",
+   "picture": "sf_potPile_55898_S",
+   "from": "shop-fittings-1",
+   "at": [-2.44, 4.18],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 1.8],
+   "topM": 1.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 3.28
+  },
+  {
+   "id": "potPile.1",
+   "piece": "potPile",
+   "picture": "sf_potPile_b4ff2_S",
+   "from": "shop-fittings-1",
+   "at": [2.44, 4.18],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 1.8],
+   "topM": 1.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 3.28
+  },
+  {
+   "id": "potPile.2",
+   "piece": "potPile",
+   "picture": "sf_potPile_debbd_S",
+   "from": "shop-fittings-1",
+   "at": [-2.44, 1.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 1.2],
+   "topM": 1.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 0.8
+  },
+  {
+   "id": "potPile.3",
+   "piece": "potPile",
+   "picture": "sf_potPile_debbd_S",
+   "from": "shop-fittings-1",
+   "at": [2.44, 1.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 1.2],
+   "topM": 1.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 0.8
+  },
+  {
+   "id": "buoyWall.4",
+   "piece": "buoyWall",
+   "picture": "sf_buoyWall_02d21_S",
+   "from": "shop-fittings-1",
+   "at": [0, 5.13],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.14],
+   "topM": 1.9,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.13
+  },
+  {
+   "id": "potPile.5",
+   "piece": "potPile",
+   "picture": "sf_potPile_debbd_S",
+   "from": "shop-fittings-1",
+   "at": [-2.44, -0.9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 1.2],
+   "topM": 1.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": -1.5
+  },
+  {
+   "id": "trapHalf.6",
+   "piece": "home:trapHalf",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [2.94, -0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.54],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -1.07
+  },
+  {
+   "id": "pallet.7",
+   "piece": "pallet",
+   "picture": "sf_pallet_57ea8_S",
+   "from": "shop-fittings-1",
+   "at": [2.82, -2.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 1],
+   "topM": 0.85,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -3.1
+  },
+  {
+   "id": "sconce.8",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-3.24, 5.13],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.13
+  }
+ ],
+ "keepers": [
+  {
+   "room": "shed_trapstore",
+   "at": [1, -1],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "shed_trapstore": [
+   [0, -3.2],
+   [0.1, 1.6]
+  ]
+ },
+ "places": {
+  "stand": [],
+  "serve": [],
+  "browse": [],
+  "sit": [],
+  "cook": [],
+  "wash": []
+ },
+ "lamps": [
+  {
+   "row": "sconce.8",
+   "at": [-3.24, 4.97, 2.52],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false,
+   "flicker": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.97,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "shed_trapstore",
+    "at": [-1.72, -3.583333333333334],
+    "night": false
+   },
+   {
+    "room": "shed_trapstore",
+    "at": [-1.72, -0.10000000000000053],
+    "night": false
+   },
+   {
+    "room": "shed_trapstore",
+    "at": [-1.72, 3.3833333333333337],
+    "night": false
+   },
+   {
+    "room": "shed_trapstore",
+    "at": [1.7200000000000002, -3.583333333333334],
+    "night": false
+   },
+   {
+    "room": "shed_trapstore",
+    "at": [1.7200000000000002, -0.10000000000000053],
+    "night": false
+   },
+   {
+    "room": "shed_trapstore",
+    "at": [1.7200000000000002, 3.3833333333333337],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": []
+}

@@ -14,7 +14,7 @@ namespace HiddenHarbours.World
         {
             "grass", "marram", "sand", "shingle", "ripple", "shelf", "silt", "dirt", "marsh", "sedge",
             "foreshore", "talus", "ledge", "rockweed", "musselbed", "oysterreef", "eelgrass", "irishmoss", "lawn", "mud",
-            "path",
+            "path", "woodsfloor", "heath", "tilled",
         };
 
         /// <summary>The slot count in the five RGBA splat maps A to E.</summary>

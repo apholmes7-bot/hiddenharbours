@@ -1,0 +1,80 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptRoad 1.2 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2; house eras)",
+ "key": "RptRoad_yardPath",
+ "piece": "yardPath",
+ "kit": "RptRoad (rice-point-kit/rptYards.js)",
+ "name": "A trodden path to a door",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_road_in"
+ ],
+ "ids": [
+  "prop.rpt_yard_path_1",
+  "prop.rpt_yard_path_2",
+  "prop.rpt_yard_path_3"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptRoad_yardPath.png",
+  "w": 50,
+  "h": 84,
+  "pivotPx": [
+   25,
+   42
+  ],
+  "pivotUnity": [
+   0.5,
+   0.5
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 1.5,
+  "n": 4,
+  "h": 0
+ },
+ "bounds": {
+  "e": [
+   -0.767,
+   0.761
+  ],
+  "n": [
+   -2,
+   2
+  ],
+  "z": [
+   0.003,
+   0.006
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "ground",
+ "walk": "none",
+ "mount": "ground",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -2,
+  "pivotYOffsetUnits": -1.286,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

@@ -1,0 +1,191 @@
+{
+ "id": "north_barn",
+ "name": "the north barn",
+ "record": "structure.cmb_north_farm_barn",
+ "use": "work",
+ "who": "two horses’ worth of stalls, and the feed from the silo",
+ "theOneBigThing": "a row of boarded stalls down the back",
+ "outside": "CmbVillage_Barn_North.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": -2.2, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.15,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "The feed chute in the east wall is the silo’s; the silo itself is no room.",
+  "The ladder goes up to a closed hatch."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_north_barn.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the barn floor", "areas": [ { "x0": -9.5, "x1": 9.6, "y0": -5.8, "y1": 5.8 } ], "floor": "haymow", "wall": "studOld" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "north", "onScreen": "north", "at": [ 0.05, -6 ], "drawnWidth": 2.6, "clear": 2.6 },
+    { "wall": "south", "onScreen": "south", "at": [ 3.31, 6 ], "drawnWidth": 3.57, "clear": 3.57 },
+    { "wall": "south", "onScreen": "south", "at": [ -1.06, 6 ], "drawnWidth": 1.32, "clear": 1.32 },
+    { "wall": "south", "onScreen": "south", "at": [ -3.31, 6 ], "drawnWidth": 1.32, "clear": 1.32 },
+    { "wall": "west", "onScreen": "west", "at": [ 9.8, 0 ], "drawnWidth": 0.95, "clear": 1.15 }
+   ],
+   "windows": [
+    { "wall": "east", "onScreen": "east", "at": 3, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": -3, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "north", "onScreen": "north", "at": 6.8, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": true },
+    { "wall": "north", "onScreen": "north", "at": -6.7, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": true },
+    { "wall": "south", "onScreen": "south", "at": 8, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": -5.6, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": -8, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": 0.55, "width": 0.7, "sill": 1.35, "head": 2.15, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": 3, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -3, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "stall",
+     "picture": "rf_stall_98128_S",
+     "options": { "w": 2.4 },
+     "x": 8.2,
+     "y": -4.45,
+     "faces": "south",
+     "blocks": { "x0": 7, "x1": 9.4, "y0": -5.6, "y1": -3.3 },
+     "sortsAt": 3.3
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "stall",
+     "picture": "rf_stall_98128_S",
+     "options": { "w": 2.4 },
+     "x": 5.6,
+     "y": -4.45,
+     "faces": "south",
+     "blocks": { "x0": 4.4, "x1": 6.8, "y0": -5.6, "y1": -3.3 },
+     "sortsAt": 3.3
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "stall",
+     "picture": "rf_stall_98128_S",
+     "options": { "w": 2.4 },
+     "x": 3,
+     "y": -4.45,
+     "faces": "south",
+     "blocks": { "x0": 1.8, "x1": 4.2, "y0": -5.6, "y1": -3.3 },
+     "sortsAt": 3.3
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "stall",
+     "picture": "rf_stall_98128_S",
+     "options": { "w": 2.4 },
+     "x": -5.6,
+     "y": -4.45,
+     "faces": "south",
+     "blocks": { "x0": -6.8, "x1": -4.4, "y0": -5.6, "y1": -3.3 },
+     "sortsAt": 3.3
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "tackWall", "picture": "rf_tackWall_S", "x": -2.8, "y": -5.8, "faces": "south", "sortsAt": "wall" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "loftLadder", "picture": "rf_loftLadder_S", "x": -2.6, "y": -5.2, "faces": "south", "blocks": { "x0": -2.95, "x1": -2.25, "y0": -5.65, "y1": -4.75 }, "sortsAt": 4.75 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "hayBales",
+     "picture": "rf_hayBales_62eef_S",
+     "options": { "k": 2, "high": 3, "seed": 7 },
+     "x": -8.4,
+     "y": -5.2,
+     "faces": "south",
+     "blocks": { "x0": -9.35, "x1": -7.45, "y0": -5.575, "y1": -4.825 },
+     "sortsAt": 4.825
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "grainBin", "picture": "rf_grainBin_W", "x": -8.9, "y": -1.2, "faces": "west", "blocks": { "x0": -9.325, "x1": -8.475, "y0": -2.1, "y1": -0.3 }, "sortsAt": 0.3 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "sackPile",
+     "picture": "rf_sackPile_b21db_W",
+     "options": { "a": "rfRope", "b": "rfLinen" },
+     "x": -8.9,
+     "y": 1,
+     "faces": "west",
+     "blocks": { "x0": -9.3, "x1": -8.5, "y0": 0.3, "y1": 1.7 },
+     "sortsAt": -1.7
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "barnPost",
+     "picture": "rf_barnPost_a2863_S",
+     "options": { "h": 3.2 },
+     "x": 1.2,
+     "y": -0.6,
+     "faces": "south",
+     "blocks": { "x0": 1.05, "x1": 1.35, "y0": -0.75, "y1": -0.45 },
+     "sortsAt": 0.45
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "barnPost",
+     "picture": "rf_barnPost_a2863_S",
+     "options": { "h": 3.2 },
+     "x": -5.6,
+     "y": -0.6,
+     "faces": "south",
+     "blocks": { "x0": -5.75, "x1": -5.45, "y0": -0.75, "y1": -0.45 },
+     "sortsAt": 0.45
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "barnPost",
+     "picture": "rf_barnPost_a2863_S",
+     "options": { "h": 3.2 },
+     "x": 6.8,
+     "y": -0.6,
+     "faces": "south",
+     "blocks": { "x0": 6.65, "x1": 6.95, "y0": -0.75, "y1": -0.45 },
+     "sortsAt": 0.45
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "handCart", "picture": "rf_handCart_S", "x": -1.2, "y": -2, "faces": "south", "blocks": { "x0": -1.6, "x1": -0.8, "y0": -2.75, "y1": -1.25 }, "sortsAt": 1.25 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "milkCans", "picture": "rf_milkCans_S", "x": -8.6, "y": 5.2, "faces": "south", "blocks": { "x0": -9.2, "x1": -8, "y0": 4.9, "y1": 5.5 }, "sortsAt": -5.5 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "hayBales",
+     "picture": "rf_hayBales_f07b2_S",
+     "options": { "k": 3, "high": 2, "seed": 9 },
+     "x": 7.8,
+     "y": 5.2,
+     "faces": "south",
+     "blocks": { "x0": 6.375, "x1": 9.225, "y0": 4.825, "y1": 5.575 },
+     "sortsAt": -5.575
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampPost", "picture": "rf_lampPost_S", "x": 1.3, "y": -4, "faces": "south", "blocks": { "x0": 1.12, "x1": 1.48, "y0": -4.18, "y1": -3.82 }, "sortsAt": 3.82, "name": "barn lamp" },
+    { "kit": "home-furniture-1", "key": "workBench", "colourway": "plain", "x": -5.8, "y": 5.2, "faces": "north", "frame": 0, "blocks": { "x0": -6.6, "x1": -5, "y0": 4.88, "y1": 5.52 }, "sortsAt": -5.52 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "tyres", "picture": "rf_tyres_S", "x": 5.8, "y": 5.2, "faces": "south", "blocks": { "x0": 5.425, "x1": 6.175, "y0": 4.825, "y1": 5.575 }, "sortsAt": -5.575 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "barn lamp", "at": [ 1.3, -3.9, 1.6 ] }
+    ],
+    "stand": [
+     { "on": "rf:stall", "at": [ 8.2, -2.95 ] },
+     { "on": "rf:stall", "at": [ 5.6, -2.95 ] },
+     { "on": "rf:stall", "at": [ 3, -2.95 ] },
+     { "on": "rf:stall", "at": [ -5.6, -2.95 ] },
+     { "on": "rf:loftLadder", "at": [ -2.6, -4.3 ] },
+     { "on": "rf:grainBin", "at": [ -7.95, -1.2 ] },
+     { "on": "home:workBench", "at": [ -5.8, 4.5 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "barn lamp" ], "night": [ "barn lamp" ] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

@@ -121,6 +121,16 @@ namespace HiddenHarbours.Art
         [SerializeField] private TidalFaceDressing _dressing;
 
         private static Material _sharedMaterial;
+        // Plan slope and x origin of an oblique lip. A straight front keeps both zero.
+        [SerializeField] private Vector2 _lipLine;
+        static readonly int LineId = Shader.PropertyToID("_HHFaceLine");
+
+        public void ConfigureLine(float x, float slope)
+        {
+            _lipLine = new Vector2(x, slope);
+            Apply();
+        }
+
         private static readonly int TideId = Shader.PropertyToID(TideProperty);
         private static readonly int SeaLevelId = Shader.PropertyToID(SeaLevelProperty);
         private static readonly int PlankRowsId = Shader.PropertyToID("_SnowPlankRows");
@@ -267,6 +277,8 @@ namespace HiddenHarbours.Art
 
             _block ??= new MaterialPropertyBlock();
             _renderer.GetPropertyBlock(_block);
+            _block.SetVector(LineId, new Vector4(_lipLine.x, _lipLine.y,
+                _lipLine.y * (1 - IsoGround.GroundDepthScale), 0));
             _block.SetVector(TideId, new Vector4(
                 _lipWorldY,
                 _lipElevation,

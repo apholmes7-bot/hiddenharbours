@@ -38,6 +38,26 @@ namespace HiddenHarbours.Art
         /// <summary>The relight ramp's width: sixteen palettes of five bands at x = palette * 5 + band,
         /// then the slice's parameters at x = 80 (TL6_RAMP_PARAMS in Include/TerrainLight6.hlsl).</summary>
         public const int RelightRampWidth = 81;
+        public const int RampSets = 4;
+        static readonly int IdGroundYear = Shader.PropertyToID("_GroundYear");
+
+        // The turn lasts the final quarter of each season, including the wrap from spring to summer.
+        public static Vector4 GroundYear(double day, int daysPerSeason, int depth)
+        {
+            float season = (float)(day / Mathf.Max(1, daysPerSeason));
+            int whole = Mathf.FloorToInt(season);
+            int from = (whole + 3) % 4;
+            float turn = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.75f, 1f, season - whole));
+            return new Vector4(from * depth, ((from + 1) % 4) * depth, turn, 0);
+        }
+
+        void PushGroundYear()
+        {
+            bool seasonal = RelightLoaded && _relightRamp.height == RampSets * _detailArray256.depth;
+            _mpb.SetVector(IdGroundYear, seasonal
+                ? GroundYear(TreeSeasonBridge.CurrentDayOfYear(), TreeSeasonBridge.DaysPerSeason, _detailArray256.depth)
+                : Vector4.zero);
+        }
 
         [Header("Extent (the region rectangle, from RegionDef)")]
         [SerializeField] private Vector2 _worldCenter;
@@ -272,7 +292,7 @@ namespace HiddenHarbours.Art
 
         /// <summary>True when the detail array and all four relight maps are bound and the maps fit
         /// it: every map as deep as the array with <see cref="RelightTileTexels"/>-square slices, and
-        /// the ramp <see cref="RelightRampWidth"/> wide with one row per slice.</summary>
+        /// the ramp <see cref="RelightRampWidth"/> wide with one row per slice in each of four seasonal banks (or one legacy bank).</summary>
         public bool RelightLoaded
         {
             get
@@ -280,7 +300,7 @@ namespace HiddenHarbours.Art
                 if (_detailArray256 == null || _relightRamp == null) return false;
                 int depth = _detailArray256.depth;
                 return Fits(_relightNormal, depth) && Fits(_relightLight, depth) && Fits(_relightDetail, depth)
-                    && _relightRamp.width == RelightRampWidth && _relightRamp.height == depth;
+                    && _relightRamp.width == RelightRampWidth && (_relightRamp.height == depth || _relightRamp.height == depth * RampSets);
             }
         }
 
@@ -364,10 +384,37 @@ namespace HiddenHarbours.Art
             _barSpineFloor = spineFloor;
         }
 
+        // A single byte per cell instead of another six RGBA maps. Only the surface draws
+        // this layer. ShoreLineDerivation, the sea and gameplay retain the original maps.
+        Texture2D _groundPaint;
+        static readonly int IdGroundPaint = Shader.PropertyToID("_GroundPaint");
+
+        void LoadGroundPaint()
+        {
+            if (_splatA == null || !Application.isPlaying) return;
+            TextAsset encoded = Resources.Load<TextAsset>("GroundPaint/" + _splatA.name);
+            if (encoded == null) return;
+            using var bytes = new System.IO.MemoryStream(System.Convert.FromBase64String(encoded.text));
+            using var stream = new System.IO.Compression.GZipStream(bytes, System.IO.Compression.CompressionMode.Decompress);
+            using var reader = new System.IO.BinaryReader(stream);
+            int cells = _splatA.width * _splatA.height;
+            byte[] pixels = reader.ReadBytes(cells);
+            if (pixels.Length != cells || stream.ReadByte() != -1)
+                throw new System.IO.InvalidDataException("Ground paint size does not match " + _splatA.name);
+            _groundPaint = new Texture2D(_splatA.width, _splatA.height, TextureFormat.R8, false, true)
+            {
+                name = encoded.name + " cover", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            _groundPaint.LoadRawTextureData(pixels);
+            _groundPaint.Apply(false, true);
+        }
+
         private void OnEnable()
         {
             _mpb ??= new MaterialPropertyBlock();
             EnsureBuilt();
+            LoadGroundPaint();
             _shoreLines?.Dispose();
             _shoreLines = null;
             PushAll();
@@ -396,6 +443,8 @@ namespace HiddenHarbours.Art
             _shoreLines = null;
             ShoreBrowLipSurface.Destroy(_shoreBrowLip);
             _shoreBrowLip = null;
+            if (_groundPaint != null) Destroy(_groundPaint);
+            _groundPaint = null;
             s_Live.Remove(this);
             LiveVersion++;
         }
@@ -524,7 +573,7 @@ namespace HiddenHarbours.Art
                 _relightMisfitWarned = true;
                 Debug.LogWarning("[TerrainSplatSurface] the relight maps do not fit the detail array " +
                                  $"(all four, as deep as the array, {RelightTileTexels}-square slices, the ramp " +
-                                 $"{RelightRampWidth} wide with a row per slice) — rebuild them with " +
+                                 $"{RelightRampWidth} wide with one or four rows per slice) — rebuild them with " +
                                  "TerrainTexArrayBuilder. The ground keeps the albedo.");
             }
             _mpb.SetFloat(IdRelightLoaded, relight ? 1f : 0f);
@@ -544,6 +593,7 @@ namespace HiddenHarbours.Art
             }
             _mpb.SetFloat(IdRoadLoaded, road ? 1f : 0f);
 
+            PushGroundYear();
             _mpb.SetFloat(IdWaterLevel, ResolveWaterLevel());
             _renderer.SetPropertyBlock(_mpb);
             LiveVersion++;
@@ -555,6 +605,7 @@ namespace HiddenHarbours.Art
         /// (<see cref="WriteGroundFloor"/>), so the two can never bind different values (W4-4).</summary>
         private void WriteLook(MaterialPropertyBlock mpb)
         {
+            mpb.SetTexture(IdGroundPaint, _groundPaint != null ? _groundPaint : ClearSplat());
             bool detailLoaded = _detailArray256 != null;
             if (detailLoaded)
                 mpb.SetTexture(IdDetailArr256, _detailArray256);
@@ -638,6 +689,7 @@ namespace HiddenHarbours.Art
         {
             if (_renderer == null) return;
             _renderer.GetPropertyBlock(_mpb);
+            PushGroundYear();
             _mpb.SetFloat(IdWaterLevel, ResolveWaterLevel());
             _renderer.SetPropertyBlock(_mpb);
         }

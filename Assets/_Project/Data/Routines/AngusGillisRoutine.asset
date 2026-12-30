@@ -34,7 +34,7 @@ MonoBehaviour:
     RegionId: 
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
-    Doing: {fileID: 0}
+    Doing: {fileID: 11400000, guid: c02281a60a4a4c85857e56d9ff67d5ff, type: 2}
     ArriveByStartHour: 0
   - StartHour: 12.25
     StationId: station.st_peters.store_customer_c

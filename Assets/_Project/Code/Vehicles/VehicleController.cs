@@ -22,9 +22,11 @@ namespace HiddenHarbours.Vehicles
     /// geometry is the honest shape, and it is the same model the rig's own published turning radii
     /// are computed under.</para>
     ///
-    /// <para>She still carries a <see cref="Rigidbody2D"/> and still collides: the velocity and
-    /// angular velocity are written each FixedUpdate and the solver resolves contacts against them,
-    /// so she stops at a wall rather than driving through it.</para>
+    /// <para>She carries a <see cref="Rigidbody2D"/> and no collider: the velocity and angular velocity
+    /// are written each FixedUpdate and nothing pushes back on them. What stops a machine at a wall is
+    /// <see cref="VehicleWallContact"/>, asked before the velocity is written, for every def that says
+    /// <see cref="VehicleDef.StopsAtWalls"/>. She sees the world's solid shapes and they never see her,
+    /// so she cannot shove anything, or bar anyone's way while she is parked.</para>
     ///
     /// <para>⭐ <b>AND SHE MAY BE A MACHINE THAT SWIMS.</b> Two things vary underneath one set of
     /// controls, and they are deliberately decided by two different sources:</para>
@@ -51,7 +53,7 @@ namespace HiddenHarbours.Vehicles
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [DisallowMultipleComponent]
-    public class VehicleController : MonoBehaviour
+    public partial class VehicleController : MonoBehaviour, IRegionBoundVehicle
     {
         [SerializeField] private VehicleDef _vehicle;
 
@@ -162,7 +164,8 @@ namespace HiddenHarbours.Vehicles
         /// <summary>Take a body onto the plate, or (with an unpublished pin) let one go. Called by
         /// <see cref="VehicleHitch"/> only.</summary>
         internal BallHitch Ball { get; set; }
-        public void SetTow(in VehicleKingpin pin) => Towing = pin;
+        public void SetTow(in VehicleKingpin pin, TowedBody body = null) { Towing = pin; Towed = body; }
+        internal TowedBody Towed { get; private set; }
 
         /// <summary>What the pedals mean right now — her afloat envelope while she is swimming, her
         /// land one otherwise, NARROWED by whatever is on the plate and whatever is on her forks. The
@@ -337,6 +340,7 @@ namespace HiddenHarbours.Vehicles
         public void StepPhysics(float deltaTime)
         {
             if (_vehicle == null || deltaTime <= 0f) return;
+            ComeInsideOnce();
 
             // THE MEDIUM FIRST, because everything below is read in it: which envelope the pedals
             // mean, which spin rate the stick means, and whether the land gate is her rule at all.
@@ -350,17 +354,62 @@ namespace HiddenHarbours.Vehicles
 
             _speed = StepSpeed(_speed, Throttle, Brake, in envelope, deltaTime);
             _speed = GroundSpeed(_speed, in envelope);
+            _speed = EdgeSpeed(_speed, in envelope);
             if (Ball != null && Ball.Hold(_speed)) _speed = 0f;
+
+            // THE WALLS LAST, once everything else has had its say about how fast she goes: her speed after
+            // this is the ground she really covers, so the odometer, the wheels and the needle all agree.
+            bool atWall = MeetsWall(in envelope, deltaTime, out VehicleWallContact.Step contact);
+            if (atWall) _speed = contact.Speed;
+
             _odometerMeters += _speed * deltaTime;
             StepTrackOdometers(deltaTime);
 
             if (_rb == null && (_rb = GetComponent<Rigidbody2D>()) == null) return;
+
+            if (atWall)
+            {
+                _rb.linearVelocity = contact.Shift / deltaTime;
+                _rb.angularVelocity = contact.TurnDegrees / deltaTime;
+                HoldInside(deltaTime);
+                return;
+            }
 
             float yaw = YawRateDegreesPerSecond;
             _rb.linearVelocity = _vehicle.Mesh != null && _vehicle.Mesh.SteersAtTheRear
                 ? RearSteerBodyVelocity(_vehicle.Mesh, yaw)
                 : (Vector2)transform.up * _speed;
             _rb.angularVelocity = yaw;
+            HoldInside(deltaTime);
+        }
+
+        /// <summary>
+        /// Ask <see cref="VehicleWallContact"/> about this tick. False, and nothing changes, for a def that
+        /// does not stop at walls, for a machine at rest, and for one with nothing in her way.
+        ///
+        /// <para>A slide carries her sideways, which the land gate never looks at (it reads along her nose), so
+        /// one that would take an axle off dry ground is refused here: the water's edge keeps its rule.</para>
+        /// </summary>
+        private bool MeetsWall(in DriveEnvelope envelope, float deltaTime, out VehicleWallContact.Step contact)
+        {
+            contact = default;
+            if (!_vehicle.StopsAtWalls) return false;
+
+            Vector2 at = _rb != null ? _rb.position : (Vector2)transform.position;
+            Vector2 nose = transform.up;
+            if (!VehicleWallContact.TryStep(_vehicle, transform, at, nose, _speed, YawRateDegreesPerSecond,
+                                            envelope.CeilingFor(_speed), deltaTime, out contact)) return false;
+
+            if (Kind != VehicleKind.AmphibiousVehicle && !StaysDry(at, nose, contact.Shift)) contact = default;
+            return true;
+        }
+
+        private bool StaysDry(Vector2 at, Vector2 nose, Vector2 shift)
+        {
+            VehicleMeshDef mesh = _vehicle.Mesh;
+            Vector2 front = at + nose * mesh.FrontAxleY, rear = at + nose * mesh.RearAxleY;
+            return (VehicleGrounding.IsDryLandNow(front + shift) || !VehicleGrounding.IsDryLandNow(front))
+                && (VehicleGrounding.IsDryLandNow(rear + shift) || !VehicleGrounding.IsDryLandNow(rear));
         }
 
         /// <summary>

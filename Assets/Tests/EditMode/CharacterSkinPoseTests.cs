@@ -339,6 +339,21 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void SkirtHemFollowsPelvisThighAndCalf()
+        {
+            var skin = new[] { Matrix4x4.identity, Matrix4x4.Translate(Vector3.up),
+                Matrix4x4.TRS(Vector3.right, Quaternion.Euler(0, 90, 0), Vector3.one) };
+            var weights = new[] { new BoneWeight { weight0 = .5f, boneIndex1 = 1, weight1 = .3f,
+                boneIndex2 = 2, weight2 = .2f } };
+            var positions = new Vector3[1];
+            var normals = new Vector3[1];
+            CharacterSkinPose.Skin(skin, weights, new[] { Vector3.zero }, new[] { Vector3.forward },
+                positions, normals);
+            Assert.Less(Vector3.Distance(new Vector3(.2f, .3f, 0), positions[0]), 1e-6f);
+            Assert.Less(Vector3.Distance(new Vector3(.2f, 0, .8f).normalized, normals[0]), 1e-6f);
+        }
+
+        [Test]
         public void SkinBlendsTwoInfluencesAndLeavesTheNormalUnitLength()
         {
             var skin = new[]

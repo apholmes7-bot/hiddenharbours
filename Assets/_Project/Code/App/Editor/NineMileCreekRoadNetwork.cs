@@ -35,7 +35,7 @@ namespace HiddenHarbours.App.Editor
         {
             public string Id, Part, From, Class, Surface, Ends, Clip;
             public float Width;
-            public Vector2[] Points;
+            public Vector2[] Points, TravelLine;
 
             /// <summary>False where the owner has taken the route off the vehicle routes (<see cref="VehiclesWhy"/>
             /// says why); it is laid as drawn all the same.</summary>
@@ -327,6 +327,7 @@ namespace HiddenHarbours.App.Editor
             Clip = MiniJson.String(o, "clip"),
             Width = MiniJson.Float(o, "w"),
             Points = Points(MiniJson.List(o, "pts")),
+            TravelLine = Points(MiniJson.List(o, "travel") ?? MiniJson.List(o, "pts")),
             Vehicles = MiniJson.Bool(o, "vehicles", true),
             VehiclesWhy = MiniJson.String(o, "vehiclesWhy"),
             On = MiniJson.String(o, "on"),

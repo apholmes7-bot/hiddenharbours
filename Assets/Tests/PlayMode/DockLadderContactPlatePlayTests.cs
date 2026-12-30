@@ -473,7 +473,8 @@ namespace HiddenHarbours.Tests.PlayMode
                                         ControlSwitcher.BoardSpotHeightMeters, out Vector3 held));
                                     Assert.LessOrEqual(Vector3.Distance(held, unridden), 1f / 32f, "the drawn figure must stay on her deck");
                                 }
-                                else Assert.LessOrEqual(Vector2.Distance(drawn, shore), .25f, "the drawn figure stays on the planks");
+                                else Assert.LessOrEqual(Vector2.Distance(drawn, head + Vector2.up * (ladder.TopElevationMeters
+                                    * IsoGround.HeightScale + GameServices.Config.StepAshoreInsideEdgeMetres)), .25f, "the drawn figure stays on the planks");
                             }
                             sequenceFrame++;
                         }

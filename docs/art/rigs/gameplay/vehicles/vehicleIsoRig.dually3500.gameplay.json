@@ -2,7 +2,7 @@
   "rig": "vehicleIsoRig.js",
   "exportSymbol": "VehicleIso",
   "variant": "dually3500",
-  "derivedFromRigSha256": "748f96ebfc0a7e32bddf6f2f2dc9b457c803fa6dd9919e041967e098fca2df7a",
+  "derivedFromRigSha256": "59ca63f13667d1dfb61d46466dd68d76c4d73dff902812f03fa1c418662718cb",
   "kind": "road_vehicle",
   "label": "Dually 3500",
   "generated": "measured off the rig source by hand-transcription with per-value provenance; no generator in the rig",

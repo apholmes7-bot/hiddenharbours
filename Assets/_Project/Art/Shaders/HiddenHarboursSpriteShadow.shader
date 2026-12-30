@@ -194,6 +194,34 @@ Shader "HiddenHarbours/SpriteShadow"
     {
         Tags { "RenderType"="Transparent" "Queue"="Transparent" "RenderPipeline"="UniversalPipeline" "IgnoreProjector"="True" }
 
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Include/SunReceiver.hlsl"
+        CBUFFER_START(UnityPerMaterial)
+            float4 _MainTex_ST;
+            float4 _ShadowColor;
+            float4 _ShadowDir;
+            float4 _ShadowUV;      // xy = the affine map uv.y -> height above the caster's pivot
+            float  _ShadowLen;
+            float  _EdgeSoftness;
+            float  _GroundContact;
+            float4 _ShadowUVPerUnit;
+            float4 _ShadowSelfRect;
+            float  _ShadowCastFloor;
+            float  _ScreenShade;
+            float  _HHWaterBreak;
+            float4 _HHWaterGrid;
+            float4 _HHWaterEdge;
+            float  _FootShade;
+            float4 _FootMap;
+            float4 _FootUV;
+            float4 _FootShape;
+            float4 _FootTex_ST;
+            float  _HHDeckOccluderId;
+            float  _HHDeckOccluderIdTop;
+        CBUFFER_END
+        ENDHLSL
+
         // Per MATERIAL, not per renderer: SrcAlpha/OneMinusSrcAlpha is the legacy arm (a dark sprite laid
         // over the world), Zero/SrcColor is the shade arm (a multiply laid over the frame).
         Blend [_SrcBlend] [_DstBlend]
@@ -221,8 +249,6 @@ Shader "HiddenHarbours/SpriteShadow"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             struct Attributes
             {
@@ -255,29 +281,6 @@ Shader "HiddenHarbours/SpriteShadow"
             float4 _SunDir;
             float  _SunElevation;
 
-            CBUFFER_START(UnityPerMaterial)
-                float4 _MainTex_ST;
-                float4 _ShadowColor;
-                float4 _ShadowDir;
-                float4 _ShadowUV;      // xy = the affine map uv.y -> height above the caster's pivot
-                float  _ShadowLen;
-                float  _EdgeSoftness;
-                float  _GroundContact;
-                float4 _ShadowUVPerUnit;
-                float4 _ShadowSelfRect;
-                float  _ShadowCastFloor;
-                float  _ScreenShade;
-                float  _HHWaterBreak;
-                float4 _HHWaterGrid;
-                float4 _HHWaterEdge;
-                float  _FootShade;
-                float4 _FootMap;
-                float4 _FootUV;
-                float4 _FootShape;
-                float4 _FootTex_ST;
-                float  _HHDeckOccluderId;
-                float  _HHDeckOccluderIdTop;
-            CBUFFER_END
             float _FoliageSnow;
 
             // GLOBAL, bound by IsoFacetHullFeature after the keyline resolve (a 1x1 clear fallback before it
@@ -480,9 +483,44 @@ Shader "HiddenHarbours/SpriteShadow"
                 // fisher standing in a tree's shadow read shaded. At a == 0 the factor is exactly 1, and
                 // the discard above has already taken that case.
                 if (_ScreenShade > 0.0)
+                {
+                    // A foot pool lies on the ground. Clip an unreachable row
+                    // before this caster can claim it in the stencil.
+                    HHCheckSunReceiver(IN.positionCS.xy, _GroundContact > 0 ? 0 : IN.upFrac * _ShadowUV.z + _ShadowUV.w);
                     return half4(lerp(half3(1.0, 1.0, 1.0), _ShadowColor.rgb, a), 1.0);
+                }
 
                 return half4(_ShadowColor.rgb, a);
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Tags { "LightMode" = "HHSilhouette" }
+            ColorMask G
+            Blend One One
+            BlendOp Max
+            ZTest Always
+            Stencil { Comp Always Pass Keep }
+            HLSLPROGRAM
+            #pragma vertex ReceiverVert
+            #pragma fragment ReceiverFrag
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+            struct Row { float4 position : SV_POSITION; float2 uv : TEXCOORD0; };
+            Row ReceiverVert(float3 position : POSITION, float2 uv : TEXCOORD0)
+            {
+                Row row;
+                row.position = TransformObjectToHClip(position);
+                row.uv = uv;
+                return row;
+            }
+            half4 ReceiverFrag(Row row) : SV_Target
+            {
+                clip(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, row.uv).a - 0.5);
+                float height = (row.uv.y * _ShadowUV.x + _ShadowUV.y) * _ShadowUV.z;
+                return half4(0, saturate(height * HHHeightToMask), 0, 0);
             }
             ENDHLSL
         }

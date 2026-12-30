@@ -250,9 +250,13 @@ try {
             Restore-Settings
         }
         $roads = Join-Path $box 'Assets/StreamingAssets/RoadFloor/NineMileCreek'
-        if (!$ReuseBakedAssets) {
+        if (!$Demo -and !$ReuseBakedAssets) {
             & node (Join-Path $box 'tools/nmc-roads/bake-chunks.cjs') $roads *> $roadLog
             if ($LASTEXITCODE -ne 0) { throw "STOP: road bake failed; see $roadLog" }
+            $cityRoads = Join-Path $box 'Assets/StreamingAssets/RoadFloor/FinnigansLanding'
+            $cityNetwork = Join-Path $box 'Assets/_Project/Data/Terrain/FinnigansLandingRoads/FinnigansLandingRoadNetwork.json'
+            & node (Join-Path $box 'tools/nmc-roads/bake-chunks.cjs') $cityRoads --network $cityNetwork --window 5 *>> $roadLog
+            if ($LASTEXITCODE -ne 0) { throw "STOP: city road bake failed; see $roadLog" }
         }
         $null = Invoke-Keeper @('keep', '--lease', $leaseId)
         Assert-Disk
@@ -297,6 +301,9 @@ try {
 
     # No slot is held for packaging. Keep logs in evidence, outside the private zip.
     Assert-Disk
+    if ($Demo) {
+        Move-Item -LiteralPath (Join-Path $output 'demo-payload.tsv') -Destination (Join-Path $evidence "demo-payload-$stamp.tsv")
+    }
     $readme = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'README.txt')).Replace('Red Skies At Night', $ProductName)
     [IO.File]::WriteAllText((Join-Path $output 'README.txt'), $readme, $utf8)
     $card = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'CARD.txt')).Replace('Red Skies At Night', $ProductName)

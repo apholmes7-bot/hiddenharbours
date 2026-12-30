@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantLockers
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_lockers
+  DisplayName: Staff lockers
+  RigKey: plantLockers
+  SceneId: 
+  BakedOptionsJson: '{"n":6,"bench":false}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -1.14, y: -0.24, z: 0}
+  BoundsMax: {x: 1.14, y: 0.25, z: 1.94}
+  Frames:
+  - Sprite: {fileID: -715737844165665276, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 80, y: 61}
+    NativePivot: {x: 40, y: 52}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 37, y: 48}
+  - Sprite: {fileID: 2845712159864336324, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 69, y: 91}
+    NativePivot: {x: 35, y: 67}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 31, y: 64}
+  - Sprite: {fileID: -9095991891552633563, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 23, y: 102}
+    NativePivot: {x: 11, y: 75}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 8, y: 71}
+  - Sprite: {fileID: 1284813568766255221, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 69, y: 94}
+    NativePivot: {x: 35, y: 71}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 31, y: 68}
+  - Sprite: {fileID: -8896589388105614135, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 80, y: 64}
+    NativePivot: {x: 40, y: 56}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 37, y: 53}
+  - Sprite: {fileID: 3385145313787459987, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 69, y: 94}
+    NativePivot: {x: 34, y: 71}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 31, y: 68}
+  - Sprite: {fileID: -2100332250, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 23, y: 102}
+    NativePivot: {x: 12, y: 75}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 8, y: 71}
+  - Sprite: {fileID: 879288343, guid: 646fb037897af1d4a9c8b11f55a154d1, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 69, y: 91}
+    NativePivot: {x: 34, y: 67}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 31, y: 64}
+  CellSize: {x: 74, y: 94}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -1.16, y: -0.25}
+    - {x: 1.16, y: -0.25}
+    - {x: 1.16, y: 0.24}
+    - {x: -1.16, y: 0.24}
+  Anchors:
+  - Name: front
+    Position: {x: 0, y: 0.75, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantLockers\",\"id\":\"prop.nmc_plant_lockers\",\"name\":\"Staff
+    lockers\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the
+    piece\u2019s own frame: +x right, +y the show face, +z up from its ground point
+    (the pivot)\",\"bounds\":{\"x\":[-1.14,1.14],\"y\":[-0.24,0.25],\"z\":[0,1.94]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.1600000000000001,-0.25],[1.1600000000000001,-0.25],[1.1600000000000001,0.24],[-1.1600000000000001,0.24]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":80,\"h\":61,\"pivot\":[40,52]},{\"dir\":1,\"w\":69,\"h\":91,\"pivot\":[34,67]},{\"dir\":2,\"w\":23,\"h\":102,\"pivot\":[12,75]},{\"dir\":3,\"w\":69,\"h\":94,\"pivot\":[34,71]},{\"dir\":4,\"w\":80,\"h\":64,\"pivot\":[40,56]},{\"dir\":5,\"w\":69,\"h\":94,\"pivot\":[35,71]},{\"dir\":6,\"w\":23,\"h\":102,\"pivot\":[11,75]},{\"dir\":7,\"w\":69,\"h\":91,\"pivot\":[35,67]}],\"anchors\":{\"front\":[0,0.75,0],\"px\":{\"front\":[40,71.4]}},\"options\":{\"n\":6,\"bench\":false},\"light\":null,\"notes\":\"Back
+    them to a wall with the doors (+y) on the room: dir 4 on a north wall. The staff
+    entrance and wash holds one bank of six; the shell\u2019s note that no locker
+    art exists is answered here.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

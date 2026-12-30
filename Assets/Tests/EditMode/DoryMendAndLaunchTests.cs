@@ -670,12 +670,35 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void RestoringAnEarlierSave_PreservesTheSafeNorthMark()
+        {
+            var go = new GameObject("EarlierSave");
+            _spawned.Add(go);
+            var mark = new Vector3(234.35f,7.502202f,0);
+            go.transform.SetPositionAndRotation(mark,Quaternion.Euler(0,0,-90));
+            var hull = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatHullDef>(DoryHull);
+            Assert.IsNotNull(hull);
+            var chart = new HiddenHarbours.Boats.BerthChart();
+            Assert.IsNotNull(chart.At(_station.LaunchRegionId,mark));
+            Assert.IsTrue(chart.FitAtMark(go.transform,hull,false,_station.LaunchRegionId));
+            Assert.AreEqual(mark,go.transform.position);
+            Assert.AreEqual(0f,Mathf.DeltaAngle(-90,go.transform.eulerAngles.z),1e-3f);
+        }
+
+        [Test]
         public void TheLaunchBerth_IsHerMooring_WhichFloatsHerAtEveryTideOfTheFirstWeek()
         {
-            Vector3 mooring = StPetersBuilder.DoryMooredPos;
+            // Use the head fender line and retain the north offset so boarding
+            // does not face the ladder from the rowing thwart.
+            var head = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.PlayerBerth>("Assets/_Project/Data/Resources/PlayerBerths/StPetersHead.asset");
+            Vector2 mooring = head.Centre(AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatHullDef>(DoryHull));
+            mooring.y = StPetersBuilder.DoryMooredY;
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(System.IO.File.ReadAllText(StPetersLayerRefresh.ScenePath));
+            var fallback = scene.TransformOf(scene.RootNamed("Dory"));
+            Assert.Less(Vector2.Distance(mooring,StPetersLayerRefresh.ParseVec3(fallback.Field("m_LocalPosition"))),1e-3f);
             Assert.AreEqual(mooring.x, _station.LaunchBerth.x, 1e-3, "she is launched to the dory's own mooring");
             Assert.AreEqual(mooring.y, _station.LaunchBerth.y, 1e-3,
-                "the rig puts her there after every load, so any other spot would not survive one");
+                "the launch and the unsaved scene must agree");
             Assert.AreEqual(Mathf.DeltaAngle(StPetersBuilder.DoryMooredHeadingDegrees, _station.LaunchHeadingDegrees), 0f, 1e-3);
 
             var hull = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatHullDef>(DoryHull);

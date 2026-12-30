@@ -133,8 +133,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(48, counted,
-                "twenty-nine rigs publish navMounts and they dress forty-eight hulls between them (the " +
+            Assert.AreEqual(51, counted,
+                "thirty-two rigs publish navMounts and they dress fifty-one hulls between them (the " +
                 "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
                 "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both motor yachts and both zodiacs a red, a green and an all-round white; both sloops a red, a green, a stern light and a masthead white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
@@ -304,11 +304,11 @@ namespace HiddenHarbours.Tests.RigBaking
             AssertLampIs(def, HullLampKind.StarboardSidelight, new Vector3(0.3024f, 5.752f, 3.224f));
             AssertLampIs(def, HullLampKind.SternLight,         new Vector3(0f, -6.35f, 1.49f));
             AssertLampIs(def, HullLampKind.Masthead,           new Vector3(0f, 2.36f, 4.46f));
-            AssertLampIs(def, HullLampKind.CabinGlow,          new Vector3(0f, 1.52f, 2.21f));
+            AssertLampIs(def, HullLampKind.CabinGlow,          new Vector3(0f, 1.52f, 2.72f));
             // The one deliberate change since: her searchlight was seated 0.106 m INSIDE her built roof
             // (z 3.1 against a top of 3.126), so its body could never be seen. It now stands on that top,
             // 0.08 m up as before (BoatLampAnchorProbe.SeatOnHerTop, 2026-12-15).
-            AssertLampIs(def, HullLampKind.Spotlight,          new Vector3(0f, 2.4f, 3.205982f));
+            AssertLampIs(def, HullLampKind.Spotlight,          new Vector3(0f, 2.4f, 3.206f));
         }
 
         static void AssertLampIs(HullMeshDef def, HullLampKind kind, Vector3 expected)
@@ -406,6 +406,15 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (var pair in LampedHullsByRig())
                 foreach ((FleetHull hull, HullMeshDef def) in pair.Value)
                 {
+                    if (hull.Key == "deckBarge")
+                    {
+                        // Towed, with emergency ground tackle but no mast. Only the sidelights and stern light.
+                        Assert.AreEqual(3, def.Lamps.Length);
+                        LampOf(def, HullLampKind.PortSidelight);
+                        LampOf(def, HullLampKind.StarboardSidelight);
+                        LampOf(def, HullLampKind.SternLight);
+                        continue;
+                    }
                     HullLamp anchor = LampOf(def, HullLampKind.AnchorLight);
                     HullLamp mast = LampOf(def, HullLampKind.Masthead);
                     Assert.AreEqual(0f, Vector3.Distance(anchor.RigLocalMetres, mast.RigLocalMetres), 1e-5f,
@@ -462,7 +471,7 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void ASearchlightIsDeclaredExactlyWhereTheShippedBeamClearsHerOwnStem()
+        public void ASearchlightRequiresAFittingAndClearanceBeyondTheStem()
         {
             var complaints = new List<string>();
             int withBeam = 0, without = 0;
@@ -473,7 +482,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def == null || def.Lamps == null || def.Lamps.Length == 0) continue;
 
                 bool declared = TryLamp(def, HullLampKind.Spotlight, out HullLamp beam);
-                bool shouldHave = BoatLampAnchorProbe.ClearsHerOwnStem(measured.BeamClearanceMetres);
+                bool shouldHave = measured.Key != "musselBoat" && BoatLampAnchorProbe.ClearsHerOwnStem(measured.BeamClearanceMetres);
 
                 if (declared != shouldHave)
                     complaints.Add($"{measured.Key}: declares a searchlight = {declared}, but her beam " +
@@ -481,19 +490,21 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (!declared) { without++; continue; }
                 withBeam++;
 
-                if (Mathf.Abs(beam.RigLocalMetres.x) > 1e-4f)
+                if (measured.Key == "lobsterCarrier")
+                    Assert.AreEqual(new Vector3(.95f, 2.45f, 4.01f), beam.RigLocalMetres);
+                else if (Mathf.Abs(beam.RigLocalMetres.x) > 1e-4f)
                     complaints.Add($"{measured.Key}: searchlight off the centreline at x {beam.RigLocalMetres.x:F5}");
             }
 
             // The line has real air on both sides — the fleet is not balanced on it. Every hull that
             // clears does so by 2.3 m or more; every hull that does not falls short by 0.9 m or more.
-            Assert.AreEqual(25, withBeam,
-                "twenty-five hulls are conned far enough forward for the shipped 9 m beam to reach sea " +
+            Assert.AreEqual(26, withBeam,
+                "twenty-six hulls are conned far enough forward for the shipped 9 m beam to reach sea " +
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
-                "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
+                "fisher convertible, the purse seiner, the scallop dragger, the lobster carrier, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(23, without,
-                "and twenty-three are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops, both motor yachts and both zodiacs (no house published " +
+            Assert.AreEqual(25, without,
+                "and twenty-five have none, including the mussel boat (only aft floods) and the unpowered deck barge — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops, both motor yachts and both zodiacs (no house published " +
                 "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +

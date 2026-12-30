@@ -180,6 +180,21 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheRod_StandsDownOnADeckThatIsNotHis()
+        {
+            GameObject go = NewGo("Rod");
+            go.AddComponent<FishingController>();
+            var rod = go.AddComponent<DevFishingInput>();
+            rod.ConfigureRodGate(requireInHand: false, "tool.rod");
+            rod.OnControlModeChanged(OnDeck);
+            Assert.IsTrue(rod.FishingLive, "control: on his own deck he may cast");
+            rod.OnCarriedAboardChanged(Carried);
+            Assert.IsFalse(rod.FishingLive, "carried: a fish landed here would go into his own boat's hold");
+            rod.OnCarriedAboardChanged(SetDown);
+            Assert.IsTrue(rod.FishingLive);
+        }
+
+        [Test]
         public void Mooring_NoCleatIsToHandOnADeckThatIsNotHis()
         {
             var mooring = NewGo("Mooring").AddComponent<MooringController>();

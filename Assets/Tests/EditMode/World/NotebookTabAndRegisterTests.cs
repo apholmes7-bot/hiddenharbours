@@ -12,7 +12,7 @@ namespace HiddenHarbours.Tests.World.EditMode
     ///
     /// <para><b>The open tab must be told apart from the rest.</b> The selected stub was tinted gold, but
     /// a baked chip draws white, so on the page every stub looked the same. It now takes the kit's "on"
-    /// state: pulled out by <see cref="NotebookKit.TabPull"/>, an inked edge and a lit top row.</para>
+    /// state: pulled out by <see cref="NotebookKit.TabPull"/>, lit, with a red end.</para>
     ///
     /// <para><b>The register line stays on its leaf.</b> The landing line sits in the left head, one line
     /// above the first rule, and was lettered with free overflow, so a long line ran across the gutter onto
@@ -191,14 +191,15 @@ namespace HiddenHarbours.Tests.World.EditMode
         {
             RectTransform[] chips = host.GetComponentsInChildren<RectTransform>(true)
                                         .Where(r => r.name == "Tab").ToArray();
-            Assert.AreEqual(Mathf.Min(p.Tabs.Count, NotebookKit.MaxTabs), chips.Length);
+            List<NotebookChip> stubs = p.Chips();
+            Assert.AreEqual(stubs.Count, chips.Length);
 
-            float flush = chips.Select(c => c.anchoredPosition.x).Min();
+            float flush = chips.Select(c => c.sizeDelta.x).Min();
             for (int i = 0; i < chips.Length; i++)
             {
-                bool on = i == p.TabIndex;
+                bool on = stubs[i].Tab == p.TabIndex;
                 bool inked = chips[i].GetComponentsInChildren<RectTransform>(true).Any(r => r.name == "TabOnEdge");
-                Assert.AreEqual(on ? flush + NotebookKit.TabPull : flush, chips[i].anchoredPosition.x,
+                Assert.AreEqual(on ? flush + NotebookKit.TabPull : flush, chips[i].sizeDelta.x,
                     on ? "the open stub stands pulled out" : "a closed stub sits flush");
                 Assert.AreEqual(on, inked, on ? "the open stub is inked" : "a closed stub is not inked");
             }

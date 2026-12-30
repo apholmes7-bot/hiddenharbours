@@ -1,3 +1,4 @@
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.World
@@ -34,6 +35,61 @@ namespace HiddenHarbours.World
                  "the circuit's place there.")]
         [Range(0f, 1f)] public float LapStart01;
 
+        // A travelling couple shares a drawn origin. Keep each partner's own
+        // ground anchor for interaction and depth sorting. One quarter per clip.
+        [HideInInspector] public Vector2[] WaltzMiddle = System.Array.Empty<Vector2>();
+        [HideInInspector] public Vector2[] WaltzPartner = System.Array.Empty<Vector2>();
+        [HideInInspector] public int WaltzBeats;
+
+        public bool TravelsInHold => WaltzBeats > 0 && WaltzMiddle != null && WaltzMiddle.Length > 0
+            && WaltzPartner != null && WaltzMiddle.Length == WaltzPartner.Length;
+
+        static Vector2 Turn(Vector2 p, int quarter) => (quarter & 3) switch
+        {
+            1 => new Vector2(-p.y, p.x),
+            2 => -p,
+            3 => new Vector2(p.y, -p.x),
+            _ => p
+        };
+
+        public void WaltzAt(double seconds, out Vector2 anchor, out Vector2 drawStep, out float heading, out float scrub)
+        {
+            WaltzLoop(seconds * Band.BeatsPerLoop / (Band.LoopSeconds * WaltzBeats),
+                out anchor, out drawStep, out heading, out scrub);
+        }
+
+        // Presentation only. One full turn spans four clips, so keep the completed
+        // quarters as well as the beat within this clip when the listener arrives late.
+        public void WaltzPresentation(IMusicClock music, double since, float ease, float depthScale,
+            out Vector2 offset, out Vector2 step, out float heading, out float scrub)
+        {
+            double loops = music != null && music.Playing && music.VenueId == Band.VenueId
+                ? music.BeatsSinceStart / WaltzBeats
+                : since * Band.BeatsPerLoop / (Band.LoopSeconds * WaltzBeats);
+            WaltzLoop(loops, out var anchor, out step, out heading, out scrub);
+            var on = Band.Circuit.CentreFromStation + new Vector2(anchor.x, anchor.y * depthScale);
+            offset = Vector2.Lerp(OffsetFromStation, on, ease);
+            step *= ease;
+            heading = Mathf.Repeat(Mathf.LerpAngle(FacingDegrees, heading, ease), 360f);
+        }
+
+        void WaltzLoop(double loops, out Vector2 anchor, out Vector2 drawStep, out float heading, out float scrub)
+        {
+            int lap = (int)System.Math.Floor(loops);
+            int quarter = Mathf.RoundToInt(LapStart01 * 4f) + lap;
+            int n = WaltzMiddle.Length;
+            double sample = (loops - lap) * n;
+            int frame = System.Math.Min((int)sample, n - 1);
+            int next = (frame + 1) % n;
+            Vector2 middle = Turn(WaltzMiddle[frame], quarter);
+            Vector2 a = middle + Turn(WaltzPartner[frame], quarter);
+            Vector2 b = Turn(WaltzMiddle[next] + WaltzPartner[next], next == 0 ? quarter + 1 : quarter);
+            anchor = Vector2.Lerp(a, b, (float)(sample - frame));
+            drawStep = middle - anchor;
+            heading = Mathf.Repeat(-90f * quarter, 360f);
+            scrub = TavernClipSchedule.BeatLoopScrub((frame + 0.5) / n, n);
+        }
+
         /// <summary>
         /// Where she dances now, in metres from her station, and which way she faces: on the circuit while the band
         /// plays, eased from her spot after she arrives and the music starts and back onto it before she leaves and
@@ -58,7 +114,14 @@ namespace HiddenHarbours.World
                       * DanceCircuitMath.Ease(hoursSinceArrival * (double)secondsPerGameHour, c.EaseSeconds)
                       * DanceCircuitMath.Ease(hoursUntilDeparture * (double)secondsPerGameHour, c.EaseSeconds);
             if (!(w > 0f)) return false;
-            DanceCircuitMath.PartnerAt(in c, LapStart01 + since / lap, Role, depthScale, out Vector2 on, out float h);
+            Vector2 on;
+            float h;
+            if (TravelsInHold)
+            {
+                WaltzAt(since, out Vector2 anchor, out _, out h, out _);
+                on = c.CentreFromStation + new Vector2(anchor.x, anchor.y * depthScale);
+            }
+            else DanceCircuitMath.PartnerAt(in c, LapStart01 + since / lap, Role, depthScale, out on, out h);
             offsetFromStation = Vector2.Lerp(OffsetFromStation, on, w);
             headingDegrees = Mathf.Repeat(Mathf.LerpAngle(FacingDegrees, h, w), 360f);
             return true;

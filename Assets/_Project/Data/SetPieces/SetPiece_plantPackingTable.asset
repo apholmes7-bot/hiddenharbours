@@ -1,0 +1,254 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantPackingTable
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_packing_table
+  DisplayName: Packing table
+  RigKey: plantPackingTable
+  SceneId: 
+  BakedOptionsJson: '{"len":4,"dressed":true}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -2, y: -0.75, z: 0}
+  BoundsMax: {x: 2, y: 0.75, z: 1.145}
+  Frames:
+  - Sprite: {fileID: -996930601808306145, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 135, y: 60}
+    NativePivot: {x: 67, y: 42}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 64, y: 38}
+  - Sprite: {fileID: -2072705283118660984, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 132, y: 109}
+    NativePivot: {x: 66, y: 66}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 62, y: 63}
+  - Sprite: {fileID: 9043041129733492435, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 56, y: 111}
+    NativePivot: {x: 28, y: 67}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 24, y: 64}
+  - Sprite: {fileID: 1571384352708379722, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 132, y: 109}
+    NativePivot: {x: 66, y: 66}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 62, y: 63}
+  - Sprite: {fileID: -7616577673275068447, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 135, y: 60}
+    NativePivot: {x: 67, y: 42}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 64, y: 38}
+  - Sprite: {fileID: -3527550490417312789, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 132, y: 109}
+    NativePivot: {x: 66, y: 66}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 62, y: 63}
+  - Sprite: {fileID: 1492001555318160389, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 56, y: 111}
+    NativePivot: {x: 28, y: 67}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 24, y: 64}
+  - Sprite: {fileID: 1747756051298464452, guid: a20debf3d618526468baac7691218586, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 132, y: 109}
+    NativePivot: {x: 66, y: 66}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 62, y: 63}
+  CellSize: {x: 128, y: 104}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -2, y: -0.75}
+    - {x: 2, y: -0.75}
+    - {x: 2, y: 0.75}
+    - {x: -2, y: 0.75}
+  Anchors:
+  - Name: packerN
+    Position: {x: 0, y: -1.05, z: 0}
+  - Name: packerS
+    Position: {x: 0, y: 1.05, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantPackingTable\",\"id\":\"prop.nmc_plant_packing_table\",\"name\":\"Packing
+    table\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the piece\u2019s
+    own frame: +x right, +y the show face, +z up from its ground point (the pivot)\",\"bounds\":{\"x\":[-2,2],\"y\":[-0.75,0.75],\"z\":[0,1.145]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-2,-0.75],[2,-0.75],[2,0.75],[-2,0.75]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":135,\"h\":60,\"pivot\":[67,42]},{\"dir\":1,\"w\":132,\"h\":109,\"pivot\":[66,66]},{\"dir\":2,\"w\":56,\"h\":111,\"pivot\":[28,67]},{\"dir\":3,\"w\":132,\"h\":109,\"pivot\":[66,66]},{\"dir\":4,\"w\":135,\"h\":60,\"pivot\":[67,42]},{\"dir\":5,\"w\":132,\"h\":109,\"pivot\":[66,66]},{\"dir\":6,\"w\":56,\"h\":111,\"pivot\":[28,67]},{\"dir\":7,\"w\":132,\"h\":109,\"pivot\":[66,66]}],\"anchors\":{\"packerN\":[0,-1.05,0],\"packerS\":[0,1.05,0],\"px\":{\"packerN\":[67,20.4],\"packerS\":[67,63.6]}},\"options\":{\"len\":4,\"dressed\":true},\"light\":null,\"notes\":\"The
+    PackingTableA and B blocks (4 x 1.5 m each): one each at len 4, dir 4. Packers
+    work both long sides. The cartons are a picture of a shift, not stock.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants:
+  - Name: dressed=false
+    BakedOptionsJson: '{"len":4,"dressed":false}'
+    GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+      1.1.0\",\"key\":\"plantPackingTable\",\"id\":\"prop.nmc_plant_packing_table\",\"name\":\"Packing
+      table\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the
+      piece\u2019s own frame: +x right, +y the show face, +z up from its ground point
+      (the pivot)\",\"bounds\":{\"x\":[-2,2],\"y\":[-0.75,0.75],\"z\":[0,0.93]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-2,-0.75],[2,-0.75],[2,0.75],[-2,0.75]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+      back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+      back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+      show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+      show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+      show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+      back\"}],\"cells\":[{\"dir\":0,\"w\":135,\"h\":60,\"pivot\":[67,42]},{\"dir\":1,\"w\":132,\"h\":109,\"pivot\":[66,66]},{\"dir\":2,\"w\":56,\"h\":111,\"pivot\":[28,67]},{\"dir\":3,\"w\":132,\"h\":109,\"pivot\":[66,66]},{\"dir\":4,\"w\":135,\"h\":60,\"pivot\":[67,42]},{\"dir\":5,\"w\":132,\"h\":109,\"pivot\":[66,66]},{\"dir\":6,\"w\":56,\"h\":111,\"pivot\":[28,67]},{\"dir\":7,\"w\":132,\"h\":109,\"pivot\":[66,66]}],\"anchors\":{\"packerN\":[0,-1.05,0],\"packerS\":[0,1.05,0],\"px\":{\"packerN\":[67,20.4],\"packerS\":[67,63.6]}},\"options\":{\"len\":4,\"dressed\":false},\"light\":null,\"notes\":\"The
+      PackingTableA and B blocks (4 x 1.5 m each): one each at len 4, dir 4. Packers
+      work both long sides. The cartons are a picture of a shift, not stock.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+    BoundsMin: {x: -2, y: -0.75, z: 0}
+    BoundsMax: {x: 2, y: 0.75, z: 0.93}
+    Frames:
+    - Sprite: {fileID: 4672681495180486310, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 135, y: 60}
+      NativePivot: {x: 67, y: 42}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 64, y: 38}
+    - Sprite: {fileID: 7699483597790484500, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 132, y: 109}
+      NativePivot: {x: 66, y: 66}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 62, y: 63}
+    - Sprite: {fileID: -1504822110739851758, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 56, y: 111}
+      NativePivot: {x: 28, y: 67}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 24, y: 64}
+    - Sprite: {fileID: 5957650515698482561, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 132, y: 109}
+      NativePivot: {x: 66, y: 66}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 62, y: 63}
+    - Sprite: {fileID: -472487036, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 135, y: 60}
+      NativePivot: {x: 67, y: 42}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 64, y: 38}
+    - Sprite: {fileID: 1305992235, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 132, y: 109}
+      NativePivot: {x: 66, y: 66}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 62, y: 63}
+    - Sprite: {fileID: -928792452, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 56, y: 111}
+      NativePivot: {x: 28, y: 67}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 24, y: 64}
+    - Sprite: {fileID: 2118517476, guid: a20debf3d618526468baac7691218586, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 132, y: 109}
+      NativePivot: {x: 66, y: 66}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 62, y: 63}
+    Anchors:
+    - Name: packerN
+      Position: {x: 0, y: -1.05, z: 0}
+    - Name: packerS
+      Position: {x: 0, y: 1.05, z: 0}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -2, y: -0.75}
+      - {x: 2, y: -0.75}
+      - {x: 2, y: 0.75}
+      - {x: -2, y: 0.75}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

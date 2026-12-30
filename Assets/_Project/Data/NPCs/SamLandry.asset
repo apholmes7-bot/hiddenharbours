@@ -17,7 +17,7 @@ MonoBehaviour:
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 97d7cc188bb74a9397784484a210a6f7, type: 2}
   CompletionFlag: met_sam
-  Build: {fileID: 11400000, guid: 38398184b2d13c445b32a0c2009f2662, type: 2}
+  Build: {fileID: 11400000, guid: 24210e17fbea7754f9dbf45123d109c5, type: 2}
   Gifts:
     LovedItemIds:
     - fish.rock_crab

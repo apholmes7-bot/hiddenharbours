@@ -30,8 +30,13 @@ namespace HiddenHarbours.World
                  "Data/SetPieces/SetPiece_<key>.asset).")]
         public string ArtKey = "";
 
-        [Tooltip("World y of the drawn deck lip the strings hang from.")]
+        [Tooltip("World y of the drawn deck lip at the first hanger.")]
         public float LipWorldY;
+
+        [Tooltip("Plan-view dy/dx of the lip. A diagonal quay still has a level deck.")]
+        public float LipSlope;
+
+        public float LipYAt(float x) => LipWorldY + (x - HangerXs[0]) * LipSlope;
 
         [Tooltip("Elevation of that deck lip above datum, in metres.")]
         public float DeckElevationMetres;

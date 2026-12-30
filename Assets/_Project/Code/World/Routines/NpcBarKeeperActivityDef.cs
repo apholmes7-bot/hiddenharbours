@@ -43,6 +43,9 @@ namespace HiddenHarbours.World
                  "save do not move. 0 = drawn on his station.")]
         public float CounterStepMetres;
 
+        [Tooltip("Turn from the station after stepping in, to reach a side burner.")]
+        [Range(-90f, 90f)] public float WorkTurnDegrees;
+
         [Tooltip("Sorting rungs a piece he has set down on the counter (the cloth, the jug, a glass) is drawn over him. " +
                  "He sorts at his station, behind the counter, so a piece resting on its top sorts with the counter's " +
                  "rung plus one: more than the counter is ahead of him, fewer than a customer at the bar is " +

@@ -29,10 +29,14 @@ namespace HiddenHarbours.Tests.PlayMode
         bool oldIgnore;
         BoatWaveMotion[] waves;
         float[] waveStrengths;
+        protected virtual bool NeedsCreek => true;
+        bool setupStarted;
 
         [UnitySetUp]
         public IEnumerator LoadCreek()
         {
+            setupStarted = NeedsCreek;
+            if (!setupStarted) yield break; // let the pixel test report its own Ignore
             oldIgnore = LogAssert.ignoreFailingMessages;
             oldEngineScale = Time.timeScale;
             Time.timeScale = 1;
@@ -92,6 +96,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator RestoreCreek()
         {
+            if (!setupStarted) yield break;
             if (waves != null)
                 for (int i = 0; i < waves.Length; i++) if (waves[i] != null) waves[i].MasterStrength = waveStrengths[i];
             if (Clock is Object clockObject && clockObject != null) { Clock.SeekTo(oldSeconds); Clock.TimeScale = oldClockScale; }

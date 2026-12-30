@@ -42,6 +42,8 @@ namespace HiddenHarbours.Tests.EditMode
             ["boat.go_fast"] = Form.SemiDisplacement, // Current Def rises 3 degrees and authors no drop.
             ["boat.express_cruiser"] = Form.SemiDisplacement, // Current Def rises 3 degrees and authors no drop.
             ["boat.cape_islander"] = Form.SemiDisplacement,
+            ["boat.lobster_carrier"] = Form.SemiDisplacement, // loaded working hull with no planing drop
+            ["boat.mussel_boat"] = Form.SemiDisplacement, // hardtop rise, no planing drop
             ["boat.lobster_boat"] = Form.SemiDisplacement,
             ["boat.lobster_inshore_hardtop_fundy"] = Form.SemiDisplacement,
             ["boat.lobster_inshore_hardtop_newfoundland"] = Form.SemiDisplacement,
@@ -87,6 +89,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["boat.purse_seiner"] = Form.Ship,
             ["boat.coast_guard_lifeboat"] = Form.Ship,
             ["boat.scallop_dragger"] = Form.Ship,
+            ["boat.deck_barge"] = Form.Ship,
             ["boat.harbour_tug"] = Form.Ship,
         };
 

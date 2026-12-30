@@ -24,6 +24,8 @@
 
 ## 2. Priority assets — Coddle Cove slice
 
+> Coddle Cove was retired by the owner on 2026-12-24; St Peters is the home island. See the names table in [`vision-and-pillars.md`](../../../docs/vision-and-pillars.md) §5.3.
+
 ### 🐟 Finish the six fish — `48 × 32 px` each, side profile → `Art/Sprites/Fish/`
 - **Pollock** — slim greenish-grey groundfish, paler belly.
 - **RockCrab** — top-down reddish-brown crab, claws spread (reads top-down, not side).

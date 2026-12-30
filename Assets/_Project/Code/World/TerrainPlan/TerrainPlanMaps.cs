@@ -89,7 +89,7 @@ namespace HiddenHarbours.World
                 int px = Pixel(g, i) * 4;
                 byte z = zone[i];
                 double w = pathWeight != null ? pathWeight[i] : 0;
-                if (z != TerrainPlanZones.Unpainted && z > TerrainPlanZones.Path)
+                if (z != TerrainPlanZones.Unpainted && z >= TerrainPlanZones.Names.Length)
                     throw new ArgumentException("[TerrainPlan] zone " + z + " at cell " + i + " is no splat slot.");
                 if (z == TerrainPlanZones.Path || w >= 1) { maps[pathMap][px + pathCh] = 255; continue; }
                 byte path = w > 0 ? (byte)Math.Round(w * 255.0, MidpointRounding.AwayFromZero) : (byte)0;

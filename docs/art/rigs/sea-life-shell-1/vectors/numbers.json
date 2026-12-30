@@ -1,0 +1,357 @@
+{
+ "clock": {
+  "secondsPerHour": 75,
+  "hoursPerDay": 24,
+  "daysPerSeason": 28
+ },
+ "tide": {
+  "amplitudeMetres": 2.2,
+  "neapFraction": 0.45,
+  "envelopeHours": 336,
+  "periodHours": 12.4206,
+  "phaseHours": 1,
+  "highWaterTurn": 0.25
+ },
+ "water": {
+  "leastMetres": 0.3,
+  "spareMetres": 0.05,
+  "lookStepSeconds": 8
+ },
+ "species": {
+  "fish.lobster": {
+   "kind": "lobster",
+   "shelter": "stone",
+   "gait": "walk",
+   "speedMetresPerSecond": 0.07,
+   "homeSeconds": 70,
+   "awaySeconds": 90,
+   "settleSeconds": 7,
+   "turnDegreesPerSecond": 90,
+   "drawInMetres": 0.35,
+   "displaySeconds": 3,
+   "displayChance": 0.4,
+   "out": {
+    "nightFromHour": 21.3,
+    "nightToHour": 5.5,
+    "night": 0.95,
+    "dusk": 0,
+    "day": 0
+   },
+   "winter": 0.5
+  },
+  "fish.rock_crab": {
+   "kind": "crab",
+   "shelter": "dig",
+   "gait": "sidle",
+   "speedMetresPerSecond": 0.16,
+   "homeSeconds": 45,
+   "awaySeconds": 50,
+   "settleSeconds": 1.5,
+   "turnDegreesPerSecond": 180,
+   "displaySeconds": 3,
+   "displayChance": 0.35,
+   "out": {
+    "nightFromHour": 21,
+    "nightToHour": 5.5,
+    "night": 0.6,
+    "dusk": 0.9,
+    "day": 0.45
+   },
+   "winter": 0.4
+  },
+  "fish.green_crab": {
+   "kind": "greencrab",
+   "shelter": "dig",
+   "gait": "sidle",
+   "speedMetresPerSecond": 0.085,
+   "stayHours": 4,
+   "settleSeconds": 1.5,
+   "turnDegreesPerSecond": 180,
+   "awaySeconds": 24,
+   "displaySeconds": 3,
+   "displayChance": 0.35,
+   "out": {
+    "nightFromHour": 21,
+    "nightToHour": 5.5,
+    "night": 0.95,
+    "dusk": 0.95,
+    "day": 0.9
+   },
+   "winter": 0.4
+  }
+ },
+ "duskFromHour": 19,
+ "duskToHour": 21,
+ "digSeconds": 0.64,
+ "frames": {
+  "walk": [
+   4,
+   0.14
+  ],
+  "sidle": [
+   4,
+   0.12
+  ],
+  "rest": [
+   2,
+   0.9
+  ],
+  "feed": [
+   4,
+   0.2
+  ],
+  "burrow": [
+   4,
+   0.16
+  ]
+ },
+ "react": {
+  "noticeMetres": 2.5,
+  "defendMetres": 1.8,
+  "leaveMetres": 1.2,
+  "rushSeconds": 1,
+  "rearSeconds": 0.5,
+  "calmAfterSeconds": 2,
+  "quietBeforeReturnSeconds": 20,
+  "returnSeconds": 15,
+  "awaySeconds": {
+   "lobster": 0.84,
+   "crab": 2.5,
+   "greencrab": 2.5
+  },
+  "awayMetresPerSecond": {
+   "lobster": 1.14,
+   "crab": 0.16,
+   "greencrab": 0.085
+  }
+ },
+ "places": {
+  "stp_landing_weed": [
+   {
+    "slot": "a",
+    "species": "fish.lobster",
+    "home": [
+     209.25,
+     12.75
+    ],
+    "homeGround": -1,
+    "high": -1,
+    "away": [
+     [
+      212.0784,
+      9.9216
+     ],
+     [
+      210.6181,
+      8.9912
+     ]
+    ]
+   },
+   {
+    "slot": "b",
+    "species": "fish.lobster",
+    "home": [
+     213.25,
+     14.25
+    ],
+    "homeGround": -1.06,
+    "high": -1.05,
+    "away": [
+     [
+      215.3021,
+      8.6118
+     ],
+     [
+      217.4926,
+      10.0074
+     ]
+    ]
+   }
+  ],
+  "stp_landing_shelf": [
+   {
+    "slot": "a",
+    "species": "fish.lobster",
+    "home": [
+     238.25,
+     32.75
+    ],
+    "homeGround": -3.19,
+    "high": -2.99,
+    "away": [
+     [
+      242.4926,
+      28.5074
+     ],
+     [
+      240.3021,
+      27.1118
+     ]
+    ]
+   },
+   {
+    "slot": "b",
+    "species": "fish.lobster",
+    "home": [
+     242.25,
+     34.25
+    ],
+    "homeGround": -3.85,
+    "high": -3.72,
+    "away": [
+     [
+      246.4926,
+      30.0074
+     ],
+     [
+      244.3021,
+      28.6118
+     ]
+    ]
+   }
+  ],
+  "stp_west_ledges": [
+   {
+    "slot": "a",
+    "species": "fish.lobster",
+    "home": [
+     -22.25,
+     -54.75
+    ],
+    "homeGround": -2.01,
+    "high": -1.92,
+    "away": [
+     [
+      -19.4216,
+      -57.5784
+     ],
+     [
+      -18.0074,
+      -58.9926
+     ]
+    ]
+   }
+  ],
+  "stp_west_silt": [
+   {
+    "slot": "a",
+    "species": "fish.rock_crab",
+    "home": [
+     -56.25,
+     -31.25
+    ],
+    "homeGround": -2.44,
+    "high": -2.43,
+    "away": [
+     [
+      -51.5515,
+      -29.5399
+     ],
+     [
+      -53.2189,
+      -29.5
+     ]
+    ]
+   },
+   {
+    "slot": "b",
+    "species": "fish.rock_crab",
+    "home": [
+     -59.75,
+     -35.25
+    ],
+    "homeGround": -2.45,
+    "high": -2.42,
+    "away": [
+     [
+      -63.2855,
+      -38.7855
+     ],
+     [
+      -62.2249,
+      -37.7249
+     ]
+    ]
+   },
+   {
+    "slot": "c",
+    "species": "fish.green_crab",
+    "home": [
+     -58.75,
+     -32.75
+    ],
+    "homeGround": -2.43,
+    "high": -1.2,
+    "away": [
+     [
+      -62.25,
+      -32.75
+     ]
+    ],
+    "forage": null
+   }
+  ],
+  "stp_north_east_mud": [
+   {
+    "slot": "a",
+    "species": "fish.green_crab",
+    "home": [
+     130.25,
+     130.25
+    ],
+    "homeGround": -1.84,
+    "high": -1.12,
+    "away": [
+     [
+      128.1662,
+      118.4323
+     ]
+    ],
+    "forage": [
+     130.1662,
+     118.4323
+    ]
+   },
+   {
+    "slot": "b",
+    "species": "fish.green_crab",
+    "home": [
+     123.25,
+     122.25
+    ],
+    "homeGround": -1.56,
+    "high": -0.99,
+    "away": [
+     [
+      123.25,
+      112.25
+     ]
+    ],
+    "forage": [
+     125.25,
+     112.25
+    ]
+   },
+   {
+    "slot": "c",
+    "species": "fish.rock_crab",
+    "home": [
+     127.25,
+     124.25
+    ],
+    "homeGround": -1.53,
+    "high": -1.52,
+    "away": [
+     [
+      124.25,
+      124.25
+     ],
+     [
+      124.2956,
+      123.7291
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -91,6 +91,27 @@ namespace HiddenHarbours.Boats
         public Vector2[] Outline = Array.Empty<Vector2>();
     }
 
+    /// <summary>
+    /// A casing standing on her deck (the engine under its lid): nothing is stowed through it, and what stands on
+    /// its top stands at <see cref="TopMeters"/>. Her own measurement, read from her sidecar's <c>casings</c>.
+    /// </summary>
+    [Serializable]
+    public sealed class DeckCasing
+    {
+        [Tooltip("The sidecar's id: engine_casing.")]
+        public string Id = "";
+        [Tooltip("What it holds. 'engine': its lid must be free wherever the engine is ever opened.")]
+        public string Kind = "";
+        [Tooltip("Hull-local metres (+x starboard, +y bow): the low corner of its top.")]
+        public Vector2 Min;
+        [Tooltip("Hull-local metres: the high corner of its top.")]
+        public Vector2 Max;
+        [Tooltip("The height of its top, hull-local metres.")]
+        public float TopMeters;
+
+        public Rect PlanRect => Rect.MinMaxRect(Min.x, Min.y, Max.x, Max.y);
+    }
+
     /// <summary>A named tie-off point in hull-local metres — the sidecars' <c>CLEATS</c>. Carried
     /// through as data for M2-38 (ropes); nothing consumes it yet, by design.</summary>
     [Serializable]
@@ -155,6 +176,9 @@ namespace HiddenHarbours.Boats
 
         [Tooltip("The hull's named tie-off points (M2-38 ropes). Data only — nothing consumes it yet.")]
         public DeckCleat[] Cleats = Array.Empty<DeckCleat>();
+
+        [Tooltip("The casings standing on her deck (her engine casing). Pots are stowed around them.")]
+        public DeckCasing[] Casings = Array.Empty<DeckCasing>();
 
         [Header("Stations (imported)")]
         [Tooltip("TRUE when this hull's rig publishes a helm station and it was imported. It is a flag " +

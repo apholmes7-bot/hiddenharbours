@@ -15,8 +15,8 @@ MonoBehaviour:
   Id: "commons.st_peters.flake_yard"
   Outline:
   - {x: 34.0, y: 29.585}
-  - {x: 48.0, y: 29.585}
-  - {x: 48.0, y: 41.0}
+  - {x: 47.4, y: 29.585}
+  - {x: 47.4, y: 41.0}
   - {x: 34.0, y: 41.0}
   Furniture:
   - PieceId: "prop.stp_vl_common_flake_01"

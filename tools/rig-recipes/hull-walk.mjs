@@ -48,9 +48,14 @@ export const BOATS = [
   { rig: 'bankSchoonerIsoRig.js', sym: 'BankSchoonerIso', hull: 'banks_schooner' },
   { rig: 'lifeboatIsoRig.js', sym: 'LifeboatIso', hull: 'coast_guard_lifeboat' },
   { rig: 'landingCraftIsoRig.js', sym: 'LandingCraftIso', hull: 'island_landing_craft' },
+  { rig: 'capeIslanderIsoRig.js', sym: 'CapeIslanderIso', hull: 'cape_islander' },
+  // the redrawn lobster boats are read where they were drawn, one hull at a time, until the whole family has moved
+  { rig: 'lobsterBoatVariantsIsoRig.js', dir: 'fleet-finish-1/src', sym: 'LobsterBoatVariantsIso', hull: 'lobster_inshore_hardtop_northumberland' },
+  { rig: 'lobsterBoatVariantsIsoRig.js', dir: 'fleet-finish-1/src', sym: 'LobsterBoatVariantsIso', hull: 'lobster_inshore_open_northumberland' },
   { rig: 'lobsterCarrierIsoRig.js', sym: 'LobsterCarrierIso', hull: 'lobster_carrier' },
   { rig: 'purseSeinerIsoRig.js', sym: 'PurseSeinerIso', hull: 'purse_seiner' },
   { rig: 'scallopDraggerIsoRig.js', sym: 'ScallopDraggerIso', hull: 'scallop_dragger' },
+  { rig: 'deckBargeIsoRig.js', sym: 'DeckBargeIso', hull: 'deck_barge', towed: true },
   { rig: 'harbourTugIsoRig.js', sym: 'HarbourTugIso', hull: 'harbour_tug' },
 ];
 export const CHARACTER = {
@@ -63,7 +68,7 @@ const r3 = (v) => Math.round(v * 1000) / 1000, r4 = (v) => Math.round(v * 10000)
 
 export const lfText = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 export const lfSha = (file) => crypto.createHash('sha256').update(lfText(file), 'utf8').digest('hex');
-export const rigPath = (boat) => path.join(ROOT, 'docs/art/rigs', boat.rig);
+export const rigPath = (boat) => path.join(ROOT, 'docs/art/rigs', boat.dir || '', boat.rig);
 export const walkPath = (boat) => path.join(ROOT, 'docs/art/rigs/gameplay', boat.rig.replace(/\.js$/, '') + '.' + boat.hull + '.walk.json');
 export const serialize = (w) => JSON.stringify(w, null, 1) + '\n';
 
@@ -146,13 +151,16 @@ export function driveRange(C) {
 // a berth: every pin of every sleep frame (hands, feet and 0.12 m of toe, hip, crown, mid) inside the mattress outline
 // and 0.10 m under the deckhead. One pivot for every build: the tallest head 0.12 m inside the pillow end
 function berthFit(C, B, br, floorZ) {
-  const athwart = br.kind === 'midberth', f = athwart ? [-1, 0] : [0, -1], right = [f[1], -f[0]];
+  // a berth in the bow lies along its own mattress: from its middle (interact.at) to the middle of its pillow end
+  const slant = br.kind === 'bow_berth', pil = slant ? [(br.poly[0][0] + br.poly[1][0]) / 2, (br.poly[0][1] + br.poly[1][1]) / 2] : null;
+  const run = slant ? Math.hypot(pil[0] - br.at.x, pil[1] - br.at.y) : 0;
+  const athwart = br.kind === 'midberth', f = slant ? [(pil[0] - br.at.x) / run, (pil[1] - br.at.y) / run] : athwart ? [-1, 0] : [0, -1], right = [f[1], -f[0]];
   const bedZ = r4(br.topZ - floorZ), poly = br.poly, ys = poly.map((p) => p[1]);
   const y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), ym = (y0 + y1) / 2;
   let headMax = 0; const lying = {};
   for (const b of B) { const pins = []; for (let k = 0; k < C.ANIMS.sleep.frames; k++) pins.push(C.pinsOf(C.evalClip('sleep', k / C.ANIMS.sleep.frames, b.key, { bedZ })));
     lying[b.key] = pins; headMax = Math.max(headMax, Math.max.apply(null, pins.map((Q) => Q.head[1]))); }
-  const piv = athwart ? [edgeX(poly, ym, -1) + 0.12 + headMax, ym, floorZ] : [0, y0 + 0.12 + headMax, floorZ];
+  const piv = slant ? [pil[0] - f[0] * (0.12 + headMax), pil[1] - f[1] * (0.12 + headMax), floorZ] : athwart ? [edgeX(poly, ym, -1) + 0.12 + headMax, ym, floorZ] : [0, y0 + 0.12 + headMax, floorZ];
   const toBoat = (p) => [piv[0] + p[0] * right[0] + p[1] * f[0], piv[1] + p[0] * right[1] + p[1] * f[1], piv[2] + p[2]];
   const per = {}; let okN = 0;
   for (const b of B) { let inside = true, margin = Infinity, zTop = 0;
@@ -218,7 +226,8 @@ export function fit(G, W, C) {
   // ---- the helm
   const an = W.anchors || {};
   if (an.helm && an.wheel && G.WHEEL_GEO) {
-    const h = { hub: an.wheel, seat: an.helm, pilot: an.pilot, floorZ: an.pilot.z, rim: G.WHEEL_GEO.rad, rakeDeg: G.WHEEL_GEO.rake };
+    // A standing helm station can sit beside a separate chair. Fit drive to the actual seat.
+    const h = { hub: an.wheel, seat: an.helmSeat || an.helm, pilot: an.pilot, floorZ: an.pilot.z, rim: G.WHEEL_GEO.rad, rakeDeg: G.WHEEL_GEO.rake };
     const S = helmFit(C, B, h, false), DR = driveRange(C);
     push({ id: 'helm_seated', what: 'seated at the wheel', clip: 'drive', world_opts: S.req, range: DR, clamped: S.clamped,
       wheel: { hub: [an.wheel.x, an.wheel.y, an.wheel.z], rim_m: h.rim, rake_deg: h.rakeDeg, clip_tilt_deg: S.tilt },
@@ -227,7 +236,7 @@ export function fit(G, W, C) {
         S.posN < N ? 'the opts clamp: the clip poses its wheel up to ' + S.worstHub + ' m from the hub' :
         'the clip’s wheel sits on the hub; the hands miss the rim by up to ' + S.worst + ' m (its rim tilts ' + S.tilt + '°, this wheel rakes ' + h.rakeDeg + '°)' }, okOf(S.per));
     if (S.okN < N && S.posN === N) allWaits.add('drive.tiltDeg');
-    const T = helmFit(C, B, h, true), hubZ = r3(an.wheel.z - h.floorZ), hubY = r3(an.wheel.y - an.pilot.y), seatBack = r3(an.wheel.y - an.helm.y);
+    const T = helmFit(C, B, h, true), hubZ = r3(an.wheel.z - h.floorZ), hubY = r3(an.wheel.y - an.pilot.y), seatBack = r3(an.wheel.y - h.seat.y);
     const why = T.okN === N ? null : 'Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: ' + T.grip.over_floor_m.join(' to ') +
       ' m over the floor and ' + T.grip.ahead_m.join(' to ') + ' m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for ' +
       'drive (seated, 30 of 30), which takes it no higher than ' + DR.wheelZ[1] + ' m over the floor (this hub: ' + hubZ + ' m), and its seat is ' + seatBack +

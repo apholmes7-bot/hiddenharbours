@@ -78,13 +78,24 @@ namespace HiddenHarbours.Art
         /// </summary>
         void MakeLampFittings(GameObject host, HullMeshDef def)
         {
-            HullPropMeshDef fittings = HullLampFittings.DefFor(def, BoatLampFittingSet.Current);
+            var set = BoatLampFittingSet.Current;
+            var lamps = host.GetComponent<BoatLamps>();
+            HullPropMeshDef fittings = HullLampFittings.DefFor(def, set);
             if (fittings == null || !fittings.IsUsable())
             {
+                if (lamps != null) lamps.SetRoofFittings(null);
                 DetachProp(host, HullLampFittings.Slot);
+                DetachProp(host, HullLampFittings.StaySlot);
                 return;
             }
-            AttachProp(host, fittings, HullLampFittings.Slot);
+            var prop = AttachProp(host, fittings, HullLampFittings.Slot);
+            HullPropMeshDef staying = HullLampFittings.StayingDefFor(def, set);
+            IHullPropRenderer stays = null;
+            if (staying != null && staying.IsUsable()) stays = AttachProp(host, staying, HullLampFittings.StaySlot);
+            else DetachProp(host, HullLampFittings.StaySlot);
+            if (lamps != null)
+                lamps.SetRoofFittings(set.LiftsWithRoof(def.Id) ? prop as IsoFacetPropRenderer : null,
+                                      stays as IsoFacetPropRenderer, set.HullLightsStay(def.Id));
         }
 
         static void MakeShadowCasting(GameObject host)
@@ -298,7 +309,7 @@ namespace HiddenHarbours.Art
             // art was baked, so it does not spring from her middle through a turn. A def that never had
             // a stern measured passes 0 and keeps the shipped anchor.
             if (def != null)
-                injector.ConfigureStern(def.WakeSternOffsetMeters, def.ElevationDeg);
+                injector.ConfigureStern(def.WakeSternOffsetMeters, def.ElevationDeg, def.WakeRequiresGroundMotion);
         }
 
         /// <summary>
@@ -545,11 +556,24 @@ namespace HiddenHarbours.Art
                 Lamps = def.Lamps,
                 LampLenses = LensesOf(def),
                 LampNormals = NormalsOf(def),
+                LampSizes = SizesOf(def),
                 WorkLights = HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id),
                 WorkLightReach = HullLampFittings.WorkReachOf(BoatLampFittingSet.Current, def.Id,
                                                               HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
+                WorkLightStrength = HullLampFittings.WorkStrengthOf(BoatLampFittingSet.Current, def.Id,
+                                                                    HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
                 Panes = def.Panes,
             };
+        }
+
+        /// <summary>Each lamp's own size from the table; zero rows take the lamp look's.</summary>
+        static Vector2[] SizesOf(HullMeshDef def)
+        {
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            if (set == null || def.Lamps == null || def.Lamps.Length == 0) return null;
+            var size = new Vector2[def.Lamps.Length];
+            for (int i = 0; i < size.Length; i++) size[i] = set.LampSizeFor(def.Id, def.Lamps[i].Kind);
+            return size;
         }
 
         /// <summary>Each lamp's lens (where its glow is drawn), by the fitting convention.</summary>
@@ -562,15 +586,14 @@ namespace HiddenHarbours.Art
             return lens;
         }
 
-        /// <summary>Each lamp's flush lens normal (zero for a lamp that shows all round).</summary>
+        /// <summary>Each sidelight's lens normal, on a housing or on a box her rig draws (zero for a lamp that shows all round).</summary>
         static Vector3[] NormalsOf(HullMeshDef def)
         {
             if (def.Lamps == null || def.Lamps.Length == 0) return null;
             BoatLampFittingSet set = BoatLampFittingSet.Current;
             var n = new Vector3[def.Lamps.Length];
             for (int i = 0; i < n.Length; i++)
-                if (set != null && BoatLampFittingSet.IsSidelight(def.Lamps[i].Kind) && set.TryMount(def.Id, i, out var m)
-                    && m.Mount != BoatLampFittingSet.SidelightMount.Rig)
+                if (set != null && BoatLampFittingSet.IsSidelight(def.Lamps[i].Kind) && set.TryMount(def.Id, i, out var m))
                     n[i] = m.NormalMetres;
             return n;
         }

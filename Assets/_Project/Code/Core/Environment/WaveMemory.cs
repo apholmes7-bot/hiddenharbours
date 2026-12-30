@@ -23,6 +23,15 @@ namespace HiddenHarbours.Core
         WaveWindSample WaveWindAt(double gameTimeSeconds);
     }
 
+    /// <summary>The wind of a NAMED region at any time, wherever the player stands. What a boat of that region
+    /// plans her day by: her skipper reads the sky over his own harbour, and his day must come out the same when
+    /// the player reads it from across the water. Deterministic, never saved.</summary>
+    public interface IRegionWindSource
+    {
+        /// <summary>The wind over <paramref name="regionId"/>: the way it blows towards, metres per second.</summary>
+        Vector2 WindIn(string regionId, double gameTimeSeconds);
+    }
+
     /// <summary>Finite, causal wind memory on three fixed world-time grids. No saved or frame state.</summary>
     public static class WaveMemory
     {

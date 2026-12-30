@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fa0f2025b8e46a0afc14338df57d0b5, type: 3}
+  m_Name: FinnigansLandingPlan
+  m_EditorClassIdentifier: HiddenHarbours.App.Editor::HiddenHarbours.App.Editor.LandScenePlanDef
+  Id: scene_plan.finnigans_landing
+  Region: {fileID: 11400000, guid: 1b001026d0cf4993772c46ebb686c842, type: 2}
+  Ground: {fileID: 11400000, guid: 00e0dc50527046c19eb77f650c76545a, type: 2}
+  Source: {fileID: 4900000, guid: bd534f4c1eb62268ff6c366f35d13b21, type: 3}
+  SurfacePaint:
+  - {fileID: 2800000, guid: 79586f17775f3986290ff6befc0b263d, type: 3}
+  - {fileID: 2800000, guid: 578ea35f702c0d47d59c11d3e290ade0, type: 3}
+  - {fileID: 2800000, guid: 43e4c65f352cabfa7703d81050a0c4d6, type: 3}
+  - {fileID: 2800000, guid: e90c6424590bed42313a196741248ee0, type: 3}
+  - {fileID: 2800000, guid: 724b26d0d61310ef7f1fc4dbff40b2bc, type: 3}
+  - {fileID: 2800000, guid: e6ed09b15eab407a11661aa5cb2463a7, type: 3}
+  Doors: []
+  PlayerStart: {x: -402, y: -70}
+  BoatStart: {x: -180, y: -30}
+  BoatHeading: 90
+  DevHull: {fileID: 11400000, guid: 0a2bd7c6d85101b489fd6647b1aab278, type: 2}
+  DevFish:
+  - {fileID: 11400000, guid: fb6307e1beba81b489d45e74a83f1eb9, type: 2}
+  - {fileID: 11400000, guid: 26b4dbb937e3fa445abac5461ae2fef4, type: 2}
+  - {fileID: 11400000, guid: 2dda7f6271e3f744c959bcafa2cf0bdb, type: 2}
+  - {fileID: 11400000, guid: d7296757a95e4d6d88d887d0c91430b2, type: 2}
+  - {fileID: 11400000, guid: 9a7de760fbccebfc45dfa1b4963e1a19, type: 2}
+  - {fileID: 11400000, guid: c703d19040e15547a1f2408f365094bd, type: 2}
+  - {fileID: 11400000, guid: da1674da10da1dd0b8fa162464a32258, type: 2}
+  Backdrop: {r: 0.05, g: 0.1, b: 0.15, a: 1}
+  EdgeThickness: 2
+  MaxShoreGradient: 4
+  PaintFloor: -13
+  HeightBands:
+  - -2.2
+  - 0
+  - 2.2
+  - 3.6
+  - 6

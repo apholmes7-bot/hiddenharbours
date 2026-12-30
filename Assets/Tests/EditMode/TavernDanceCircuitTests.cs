@@ -204,6 +204,63 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TravellingHold_ClearsThePlatformChairsAndOccupiedPlacesForTheWholeLap()
+        {
+            var band = Band();
+            var (lo, hi) = StPetersTavern.StageBox(band);
+            float clearance = band.Circuit.ClearanceMetres;
+            var seats = StPetersTavern.Seats.Select(s => s.Offset).ToList();
+            seats.Add(StPetersTavern.KeeperPostOffset);
+            seats.AddRange(band.Players.Select(p => StPetersTavern.StageStationOffset + p.OffsetFromStation));
+            foreach (var dancer in band.Dancers.Where(d => d.TravelsInHold))
+            {
+                int n = dancer.WaltzMiddle.Length;
+                double duration = band.LoopSeconds * dancer.WaltzBeats / band.BeatsPerLoop;
+                // Four quarters. Include every baked pose and three interpolation points per frame.
+                for (int sample = 0; sample < 16 * n; sample++)
+                {
+                    dancer.WaltzPresentation(null, duration * sample / (4 * n), 1f, K,
+                        out var offset, out _, out _, out _);
+                    var feet = StPetersTavern.StageStationOffset + offset;
+                    Assert.Greater(StPetersTavernKit.GapToBox(feet, lo, hi), clearance * K);
+                    foreach (var seat in seats)
+                        Assert.Greater(Ground(feet - seat).magnitude, clearance * 2);
+                    foreach (var chair in StPetersTavern.Furniture.Where(f => StPetersTavern.StageStoolNames.Contains(f.Name)))
+                        Assert.Greater(Ground(feet - chair.Offset).magnitude, clearance + .21f);
+                }
+            }
+        }
+
+        [Test]
+        public void Waltz_BothPartnersShareOneDrawnOriginAndKeepTheirOwnDepth()
+        {
+            var band = Band();
+            int active = 0;
+            foreach ((NpcDanceActivityDef lead, NpcDanceActivityDef follow) in Couples(band))
+            {
+                if (!lead.TravelsInHold) continue;
+                active++;
+                Assert.IsTrue(follow.TravelsInHold);
+                Assert.AreEqual(48, lead.WaltzMiddle.Length);
+                Assert.AreEqual(12, lead.WaltzBeats);
+                double loop = band.LoopSeconds * lead.WaltzBeats / band.BeatsPerLoop;
+                for (int i = 0; i < 4 * 48; ++i)
+                {
+                    double t = loop * (i + .25) / 48;
+                    lead.WaltzAt(t, out var l, out var dl, out float hl, out float sl);
+                    follow.WaltzAt(t, out var r, out var dr, out float hr, out float sr);
+                    Assert.Less(Vector2.Distance(l + dl, r + dr), 0.0001f);
+                    Assert.That((l + dl).magnitude, Is.EqualTo(1.25f).Within(0.001f));
+                    Assert.Greater(Vector2.Distance(l, r), 0.61f);
+                    Assert.AreEqual(hl, hr);
+                    Assert.AreEqual(sl, sr);
+                    Assert.AreEqual(Mathf.Repeat(180 - 90 * (i / 48), 360f), hl);
+                }
+            }
+            Assert.AreEqual(1, active);
+        }
+
+        [Test]
         public void TheTravel_IsAPureFunctionOfTheClock()
         {
             TavernBandDef band = Band();

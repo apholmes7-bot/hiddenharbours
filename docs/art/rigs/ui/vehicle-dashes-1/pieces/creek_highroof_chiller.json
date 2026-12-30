@@ -1,0 +1,50 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.creek_highroof_chiller",
+ "dash": "vehicle_dash.creek_highroof",
+ "kind": "lamps",
+ "size": [116, 56],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/creek_highroof_chiller_body.png",
+  "cell": [116, 56],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lit",
+   "frames": 1,
+   "columns": 1,
+   "lines_per_state": 1,
+   "rows": [
+    "day and night"
+   ],
+   "cell": [21, 17],
+   "drive": "draw frame i at lamps[i].at while its value is true; none in off or broken",
+   "lamps": [
+    {
+     "lamp": "chill",
+     "picture": "chill",
+     "colour": "white",
+     "frame": 0,
+     "at": [7, 8],
+     "value": {
+      "value": "chiller",
+      "source": "not known to the game",
+      "status": "proposal"
+     }
+    }
+   ],
+   "sheet": "sheets/creek_highroof_chiller_lit.png"
+  }
+ ],
+ "note": "the chiller's own box: a lamp, a blank where its thermometer would go, a setting wheel",
+ "bytes": 105364
+}

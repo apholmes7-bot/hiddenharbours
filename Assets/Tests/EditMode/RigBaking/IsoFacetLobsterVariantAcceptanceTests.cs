@@ -101,7 +101,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void ForceTheKeylineOn()
         {
             _prevConfig = GameServices.Config;
-            _keylineConfig = ScriptableObject.CreateInstance<GameConfig>();
+            _keylineConfig = ClearGround.NewConfig();
             _keylineConfig.HullKeylineFlood = true;
             GameServices.Config = _keylineConfig;
         }

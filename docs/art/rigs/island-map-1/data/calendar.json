@@ -1,0 +1,18 @@
+{
+ "note": "Every number and word a leaf needs. Change a count here and bake again; nothing about the year is written in the code.",
+ "weekday": ["M", "T", "W", "T", "F", "S", "S"],
+ "market": {"weekday": 4, "from": "GameConfig.MarketDayIndex, counted from Monday = 0"},
+ "tide": {"cycleDays": 28, "from": "GameConfig.LunarMonthDays; the largest tides fall on day 0 and 14 of the cycle and the smallest on 7 and 21, counted from the first day of a new game"},
+ "start": {"season": 1, "day": 1, "from": "GameConfig.StartSeason and StartDayOfSeason; that day is a Monday and day 0 of the tide"},
+ "seasons": ["Early Spring", "High Summer", "The Turn", "Hard Winter"],
+ "counts": {
+  "ruled": {"what": "twelve months of seven days", "file": "leaf", "daysPerLeaf": 7, "leaves": [
+   {"name": "March", "season": 0, "part": 0}, {"name": "April", "season": 0, "part": 1}, {"name": "May", "season": 0, "part": 2},
+   {"name": "June", "season": 1, "part": 0}, {"name": "July", "season": 1, "part": 1}, {"name": "August", "season": 1, "part": 2},
+   {"name": "September", "season": 2, "part": 0}, {"name": "October", "season": 2, "part": 1}, {"name": "November", "season": 2, "part": 2},
+   {"name": "December", "season": 3, "part": 0}, {"name": "January", "season": 3, "part": 1}, {"name": "February", "season": 3, "part": 2}],
+   "proposal": "The month names, and which months make a season, are a proposal: the ruling gives twelve months of seven days and no names."},
+  "file": {"what": "twenty-eight days a season, as GameConfig.DaysPerSeason stands today", "file": "season", "daysPerLeaf": 28, "leaves": [
+   {"name": "", "season": 0, "part": 1}, {"name": "", "season": 1, "part": 1}, {"name": "", "season": 2, "part": 1}, {"name": "", "season": 3, "part": 1}]}
+ }
+}

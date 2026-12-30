@@ -176,6 +176,27 @@ namespace HiddenHarbours.Tests.PlayMode
         // ---- boot ---------------------------------------------------------------------------
 
         [UnityTest]
+        public IEnumerator LoadingCover_NamesTheGameUntilTravelCompletes()
+        {
+            RegionFadeOverlay.Install();
+            EventBus.Publish(new RegionTravelCover(true));
+            try
+            {
+                yield return null;
+                var caption = Object.FindObjectsByType<Text>()
+                    .FirstOrDefault(t => t.isActiveAndEnabled && t.text == ShellStrings.Loading);
+                Assert.IsNotNull(caption);
+                StringAssert.Contains(ShellStrings.GameTitle, caption.text);
+                Assert.AreEqual(1f, caption.color.a);
+            }
+            finally { EventBus.Publish(new RegionTravelCover(false)); }
+            yield return new WaitForSecondsRealtime(RegionFade.DefaultFadeSeconds);
+            yield return null;
+            Assert.IsFalse(Object.FindObjectsByType<Text>()
+                .Any(t => t.isActiveAndEnabled && t.text == ShellStrings.Loading));
+        }
+
+        [UnityTest]
         public IEnumerator Boot_ParksAtTheTitle_WithTheWorldStoppedAndTheSaveUnapplied()
         {
             GivenSave(existing: true);
@@ -271,6 +292,10 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.IsTrue(ScreenShows(ShellStrings.ConfirmNewGameTitle), "it asks before it destroys");
             Assert.IsTrue(ScreenShows(ShellStrings.ConfirmNewGameBody), "and says what is lost");
+            var warning = FindButton("KeepGame").transform.parent.GetComponentsInChildren<Text>()
+                .Single(t => t.text == ShellStrings.ConfirmNewGameBody);
+            Assert.LessOrEqual(warning.preferredHeight, warning.rectTransform.rect.height,
+                "The warning must not run into the day and money of the save being replaced.");
             Assert.AreEqual(0, _save.NewGameCount, "nothing has happened to the save yet");
             Assert.IsTrue(ShellFlow.AtTitle, "and the world has not been entered");
 

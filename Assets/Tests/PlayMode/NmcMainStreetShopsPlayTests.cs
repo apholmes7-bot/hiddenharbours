@@ -99,6 +99,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.That(building, Is.Not.Null, d.Shell.Name + " is not in the region");
                 Assert.That(((Vector2)building.transform.position - d.Shell.Centre).magnitude, Is.LessThan(0.01f));
                 SpriteRenderer shell = building.transform.Find("Shell").GetComponent<SpriteRenderer>();
+                string id = d.RecordId + ".midwinter";
+                var trim = shell.transform.Find(id);
+                Assert.NotNull(trim, id);
+                Assert.AreEqual(Vector3.zero, trim.localPosition, id);
+                Assert.NotNull(trim.Find(id + ".lit"), id);
                 Occupy(building);
                 PutTheWalkerAt(OutsideTheDoor(d));
                 for (int i = 0; i < 3; i++) yield return null;
@@ -108,6 +113,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (int i = 0; i < 30 && !building.IsInside; i++) yield return null;
                 Assert.That(building.IsInside, Is.True, $"{d.Shell.Name}: the player stands at {PastTheSill(d)}, on the floor, and the room did not open");
                 Assert.That(shell.enabled, Is.False, d.Shell.Name + ": the roof stays on with the player inside");
+                yield return null; // allow the seasonal observer to see the hidden shell
+                Assert.False(trim.gameObject.activeInHierarchy, id + " floats over the open room");
                 Assert.That(building.RoomRenderer.enabled, Is.True, d.Shell.Name + ": the room is not shown");
                 Assert.That(building.RoomRenderer.sprite.name, Is.EqualTo(System.IO.Path.GetFileNameWithoutExtension(d.Room)), d.Shell.Name);
                 PutTheWalkerAt(OutsideTheDoor(d));

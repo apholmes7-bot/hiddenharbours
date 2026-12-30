@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using HiddenHarbours.Core;
@@ -30,6 +31,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para>The plates (the open book on the cod row, before and after the purchase) need a GPU; on a
     /// null device the case skips before loading anything.</para>
     /// </summary>
+    [CheckPlayModeState(BorrowServices = true)]
     public class CodLicenceAtTheCounterPlayTests
     {
         const string Seller = "seller.leblancs";
@@ -39,9 +41,23 @@ namespace HiddenHarbours.Tests.PlayMode
         const float OpeningHour = 10f;   // inside her 07:00-13:00 shift behind the counter
 
         WharfNightStage stage;
+        ISaveService previousSave;
+        ILicenseService previousLicenses;
+        SaveService save;
+        string runPath;
+        float previousTimeScale;
+
         PlayerWalkController player;
         HeldWalkIntents held;
         readonly List<(Canvas canvas, RenderMode mode, Camera cam)> _restored = new();
+
+        [SetUp]
+        public void SetUp()
+        {
+            previousTimeScale = Time.timeScale;
+            previousSave = GameServices.Save;
+            previousLicenses = GameServices.Licenses;
+        }
 
         [UnityTearDown]
         public IEnumerator TearDown()
@@ -51,9 +67,19 @@ namespace HiddenHarbours.Tests.PlayMode
             _restored.Clear();
             held?.Release();
             if (player != null) player.ConfigureWalkInput(null);
-            Time.timeScale = 1f;
-            if (stage != null) yield return stage.TearDown();
-            stage = null; player = null; held = null;
+            try
+            {
+                if (stage != null) yield return stage.TearDown();
+            }
+            finally
+            {
+                GameServices.Save = previousSave;
+                GameServices.Licenses = previousLicenses;
+                Time.timeScale = previousTimeScale;
+                if (save != null && runPath != null) save.Open(runPath);
+                save = null; runPath = null;
+                stage = null; player = null; held = null;
+            }
         }
 
         [UnityTest]
@@ -66,8 +92,21 @@ namespace HiddenHarbours.Tests.PlayMode
             var cod = AssetDatabase.LoadAssetAtPath<LicenseDef>(CodLicencePath);
             Assert.That(cod, Is.Not.Null, "the shipped cod licence");
 
+            // GameServices.Reset clears both slots. The bootstrap runs only once per session,
+            // and a previous case can already own cod. Use a fresh file and a real wallet of our own.
+            save = Object.FindAnyObjectByType<SaveService>();
+            Assert.That(save, Is.Not.Null, "the persistent save must have bootstrapped");
+            Assert.That(save.SavePath, Is.EqualTo(SaveStore.ActivePath));
+            string directory = Path.GetDirectoryName(Path.GetFullPath(save.SavePath));
+            Assert.That(Path.GetDirectoryName(directory), Is.EqualTo(TestRunSave.RunsRoot));
+            runPath = save.SavePath;
+            save.Open(Path.Combine(directory, "cod-counter.json"));
+            GameServices.Save = save;
+
             stage = new WharfNightStage("StPeters", "CodLicenceAtTheCounter");
             yield return stage.Load();
+            var licenses = stage.Track(new GameObject("[Counter licences]")).AddComponent<LicenseService>();
+            Assert.That(GameServices.Licenses, Is.SameAs(licenses));
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
             InteractionGate.Reset();
             yield return stage.SetNight(OpeningHour);   // freezes the clock, so her routine holds her post

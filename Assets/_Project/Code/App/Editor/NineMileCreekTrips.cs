@@ -107,27 +107,91 @@ namespace HiddenHarbours.App.Editor
         //  THE TWO ROADS
         // =============================================================================================
 
-        /// <summary>
-        /// Her road down to the wharf: out of the park on its own spur, east along Wharf Road to its end
-        /// in the turning pad, across the pad to the pull-off and onto the buyers' gravel.
-        /// </summary>
+        static Vector2[] Travel(Vector2[] line, float width, bool startBay = false, bool endBay = false) =>
+            Core.RoadTravel.KeepRight(line, width, NineMileCreekRoads.ParkedVehicleLengthMetres,
+                NineMileCreekRoads.ParkedVehicleWidthMetres, startBay, endBay);
+
+        // Follow the painted spline, including its shallow dip before the ramp. The gravel stub
+        // beyond the last painted point is too narrow to pass two full-width trucks at speed.
+        static Vector2[] WharfTravel(bool home, bool wholeRoad)
+        {
+            var road = NineMileCreekRoadNetwork.Load().Routes.Find(r => r.Id == "road.nmc_wharf_road");
+            float parkX = HomeBay().x;
+            var centre = new List<Vector2>();
+            foreach (var p in road.TravelLine)
+                if (wholeRoad || p.x > parkX) centre.Add(p);
+            if (!wholeRoad) centre.Insert(0, new Vector2(parkX, Junction.y));
+            if (home) centre.Reverse();
+            var travel = Travel(centre.ToArray(), road.Width);
+            for (int i = 0; i < travel.Length; i++)
+            {
+                var p = centre[i];
+                float toStub = Vector2.Distance(p, NineMileCreekGroundPlan.WharfStubStart);
+                float limit = StubShift;
+                float scale = Mathf.SmoothStep(limit / (road.Width / 4), 1, toStub / NineMileCreekRoads.ParkedVehicleLengthMetres);
+                travel[i] = Vector2.Lerp(p, travel[i], scale);
+            }
+            if (home && !wholeRoad)
+            {
+                // Cut across the opposing half only inside the spur mouth. Straighten
+                // before the tail leaves the asphalt on the north side of the junction.
+                float throat = parkX + NineMileCreekRoads.CarriagewayHalfWidthMetres;
+                int corner = System.Array.FindIndex(travel, p => p.x <= throat);
+                System.Array.Resize(ref travel, corner + 2);
+                // Ease in gently at first. A linear taper would swing the rear corner
+                // over the edge stripe while the truck was still at full offset.
+                const float edgeMargin = .05f;
+                float cut = road.Width / 2 - NineMileCreekRoads.ParkedVehicleLengthMetres / 2 - edgeMargin;
+                float approach = NineMileCreekRoads.ParkedVehicleLengthMetres;
+                for (int i = 0; i < corner; i++)
+                {
+                    float distance = travel[i].x - throat;
+                    if (distance >= 6 * approach) continue;
+                    float offset = Mathf.Lerp(road.Width / 4, edgeMargin, Mathf.Exp(-distance / approach));
+                    travel[i].y = Junction.y + offset;
+                }
+                travel[corner] = new Vector2(throat, Junction.y + edgeMargin);
+                travel[corner + 1] = new Vector2(parkX, Junction.y + cut);
+            }
+            return travel;
+        }
+
+        // Leave thirty centimetres for tail swing on the five-metre gravel stub.
+        static float StubShift => NineMileCreekRoads.CarriagewayHalfWidthMetres -
+            NineMileCreekRoads.ParkedVehicleWidthMetres / 2 - .3f;
+
+        // The market counter projects into the north verge. Leave its full clearance on
+        // both sides and ease back into the parking aisle for the turn into the stall.
+        static Vector2[] YardTravel(bool home, Vector2 turn)
+        {
+            var line = new List<Vector2> { PullOff() };
+            float length = NineMileCreekRoads.ParkedVehicleLengthMetres;
+            for (float x = PullOff().x + length; x < turn.x; x += length)
+                line.Add(new Vector2(x, turn.y));
+            line.Add(turn);
+            if (home) line.Reverse();
+            float room = NineMileCreekMainland.FishBuyerPos.y - turn.y - NineMileCreekRoads.ParkedVehicleWidthMetres;
+            float width = Mathf.Min(2 * NineMileCreekGroundPlan.YardRoadHalfWidth, 4 * (room - .05f));
+            return Travel(line.ToArray(), width, home, !home);
+        }
+
         public static Vector2[] OutboundRoute()
         {
-            var route = new List<Vector2> { HomeBay(), SpurJoin() };
-            route.AddRange(AlongWharfRoad(SpurJoin(), WharfRoadEnd));   // ends AT the road's end
-            route.Add(PullOff());
-            route.Add(YardRoadTurn());
+            var route = new List<Vector2> { HomeBay() };
+            route.AddRange(WharfTravel(false, false));
+            route.Add(WharfRoadEnd + Vector2.down * StubShift);
+            route.AddRange(YardTravel(false, YardRoadTurn()));
             route.Add(LotLineUp());
             route.Add(WharfBay());
             return Dedup(route);
         }
 
-        /// <summary>Her road home — the reverse. Its own array rather than a reversed view, because a
-        /// one-way pair of streets would be expressible here and a reversed view would not.</summary>
         public static Vector2[] ReturnRoute()
         {
-            var route = new List<Vector2> { WharfBay(), LotLineUp(), YardRoadTurn(), PullOff(), WharfRoadEnd };
-            route.AddRange(AlongWharfRoad(WharfRoadEnd, SpurJoin()));   // ends AT the spur join
+            var route = new List<Vector2> { WharfBay(), LotLineUp() };
+            route.AddRange(YardTravel(true, YardRoadTurn()));
+            route.Add(WharfRoadEnd + Vector2.up * StubShift);
+            route.AddRange(WharfTravel(true, false));
             route.Add(HomeBay());
             return Dedup(route);
         }
@@ -333,40 +397,50 @@ namespace HiddenHarbours.App.Editor
         /// pull-off. Both extra runs are the same shape from opposite ends of the village.</summary>
         public static Vector2[] ToTheForecourt(Vector2[] road, Vector2 post)
         {
-            bool fromYard = ReferenceEquals(road, WharfRoad) && post == DoryYardPost();
-            if (fromYard) road = NineMileCreekWharfYard.RoadApproach(road);
-            Vector2 bay = fromYard ? DoryYardBay() : ShoulderBay(road, post);
-            Vector2 join = fromYard ? NineMileCreekGroundPlan.YardRoadEnd : ShoulderJoin(road, post);
-            Vector2 pumpsJoin = ShoulderJoin(ThroughRoad,
-                                             NineMileCreekStation.Route91ForecourtPos);
-
-            var route = new List<Vector2> { bay, fromYard ? new Vector2(bay.x, NineMileCreekGroundPlan.YardRoadY) : VergeAhead(road, post), join };
-            if (!ReferenceEquals(road, ThroughRoad))
-            {
-                // From Wharf Road: run west to the junction it dead-ends on, which is Route 19's own
-                // node, then continue down Route 19. Two roads, one polyline, joined at the point both
-                // publish (Junction reads it rather than restating it).
-                route.AddRange(AlongRoad(road, join, Junction));
-                route.AddRange(AlongRoad(ThroughRoad, Junction, pumpsJoin));
-            }
-            else
-            {
-                route.AddRange(AlongRoad(ThroughRoad, join, pumpsJoin));
-            }
-            // …and off again the same way: down the pumps' own verge, so she comes to rest alongside the
-            // road rather than nose-in to it. See VergeAhead.
-            route.Add(VergeAhead(ThroughRoad,
-                                 NineMileCreekStation.Route91ForecourtPos));
-            route.Add(ForecourtBay());
-            return Dedup(route);
+            return ForecourtRoute(road, post, false);
         }
 
-        /// <summary>The way home — the same road, walked back.</summary>
-        public static Vector2[] FromTheForecourt(Vector2[] road, Vector2 post)
+        public static Vector2[] FromTheForecourt(Vector2[] road, Vector2 post) =>
+            ForecourtRoute(road, post, true);
+
+        static Vector2[] ForecourtRoute(Vector2[] road, Vector2 post, bool home)
         {
-            var back = new List<Vector2>(ToTheForecourt(road, post));
-            back.Reverse();
-            return back.ToArray();
+            bool yard = ReferenceEquals(road, WharfRoad) && post == DoryYardPost();
+            var bay = yard ? DoryYardBay() : ShoulderBay(road, post);
+            var verge = yard ? new Vector2(bay.x, NineMileCreekGroundPlan.YardRoadY) : VergeAhead(road, post);
+            var station = NineMileCreekStation.Route91ForecourtPos;
+            var pumps = ShoulderJoin(ThroughRoad, station);
+            var pumpVerge = VergeAhead(ThroughRoad, station);
+            var join = yard ? Junction : ShoulderJoin(road, post);
+            var route = new List<Vector2> { home ? ForecourtBay() : bay, home ? pumpVerge : verge };
+            void Through(Vector2 from, Vector2 to)
+            {
+                var line = new List<Vector2> { from };
+                foreach (var node in AlongRoad(ThroughRoad, from, to))
+                {
+                    Vector2 a = line[line.Count - 1];
+                    int steps = Mathf.CeilToInt(Vector2.Distance(a, node) / NineMileCreekRoads.ParkedVehicleLengthMetres);
+                    for (int i = 1; i <= steps; i++) line.Add(Vector2.Lerp(a, node, (float)i / steps));
+                }
+                float width = NineMileCreekRoadNetwork.Load().Routes.Find(r => r.Id == "road.nmc_route_91").Width;
+                route.AddRange(Travel(Dedup(line), width, !home || !yard, home || !yard));
+            }
+            if (home) Through(pumps, join);
+            if (yard)
+            {
+                if (!home) route.AddRange(YardTravel(true, NineMileCreekGroundPlan.YardRoadEnd));
+                if (!home) route.Add(WharfRoadEnd + Vector2.up * StubShift);
+                route.AddRange(WharfTravel(!home, true));
+                if (home)
+                {
+                    route.Add(WharfRoadEnd + Vector2.down * StubShift);
+                    route.AddRange(YardTravel(false, NineMileCreekGroundPlan.YardRoadEnd));
+                }
+            }
+            if (!home) Through(join, pumps);
+            route.Add(home ? verge : pumpVerge);
+            route.Add(home ? bay : ForecourtBay());
+            return Dedup(route);
         }
 
         // =============================================================================================

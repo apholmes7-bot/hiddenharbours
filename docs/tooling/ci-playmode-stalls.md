@@ -151,3 +151,19 @@ load meets. That load is the one covered.
 Neither is a load started by code that does not go through the loader or `SceneSettle`: there is no such
 async load in game code today, and `ShellRestart` uses the synchronous `LoadScene`. Neither is a load in a
 session that has already spent its timeout budget.
+
+### Fourth slice: 0.9 can precede prefab reads (2026-12-23)
+
+Runs 51240918067 and 51271973431 stopped at PlantFieldSunShadowPlayTests.AtTwentyThree
+after 1,134 cases. In Unity 6000.5.0f1, a profiler sample around the St Peters reload
+showed the hold returning at 0.9 with about 42 ms of Loading.LoadRemainingPreallocatedObjects
+still ahead. Test loads have their own 40 s cap and [SceneSettle] warnings. Neither cap
+nor queue bypass was needed for this overlap.
+
+The local full journal places PilotableFleetPlayTests last in PickingBedPlayTestsCleanup.
+Its upgraded punt can leave 210 sprite renderers on the persistent wake emitter. Forcing
+a stale wake scan due in the issuing frame reached the disposal site during the read on
+both revisions. In the editor, BoatWakeEmitter now retries that scan after tracked scene
+operations complete. SceneSettlePlayTests exercises this with an empty unload. Five
+filtered runs and one full headless run passed AtTwentyThree. The native hang was not
+reproduced. The CI sprite and any branch-specific trigger remain unknown.

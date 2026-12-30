@@ -1,0 +1,144 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_House_6",
+ "kind": "cmbYard",
+ "name": "Painting day: a door across two sawhorses, tins of teal, a bucket",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_route_house_1",
+ "scene": "keyscene.cmb_route_91",
+ "at": [
+  -171.6,
+  -237.75
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_route_91, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_House_6.png",
+  "w": 207,
+  "h": 43,
+  "pivotPx": [
+   94,
+   35
+  ],
+  "pivotUnity": [
+   0.454106,
+   0.186047
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6.45,
+  "d": 1.05
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "sawhorses",
+   "pts": [
+    [
+     0.25,
+     -0.35
+    ],
+    [
+     2.95,
+     -0.35
+    ],
+    [
+     2.95,
+     0.55
+    ],
+    [
+     0.25,
+     0.55
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "paintCans",
+   "pts": [
+    [
+     -1.05,
+     -0.2
+    ],
+    [
+     -0.05,
+     -0.2
+    ],
+    [
+     -0.05,
+     0.3
+    ],
+    [
+     -1.05,
+     0.3
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     3.17,
+     -0.38
+    ],
+    [
+     3.53,
+     -0.38
+    ],
+    [
+     3.53,
+     -0.02
+    ],
+    [
+     3.17,
+     -0.02
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrel",
+   "pts": [
+    [
+     -2.92,
+     0.03
+    ],
+    [
+     -2.28,
+     0.03
+    ],
+    [
+     -2.28,
+     0.67
+    ],
+    [
+     -2.92,
+     0.67
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.38,
+  "pivotYOffsetUnits": -0.244,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

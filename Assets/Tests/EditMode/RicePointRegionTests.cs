@@ -258,8 +258,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(ids.Distinct().Count(), Is.EqualTo(ids.Length));
             foreach (var d in p.Doors) Assert.That(ids, Does.Contain(d.Target.Id));
             Assert.That(p.Ground.Field.ElevationAt(p.PlayerStart), Is.GreaterThan(p.Region.TideMeanLevel + p.Region.TideAmplitude));
-            Assert.That(p.Ground.Field.ElevationAt(p.BoatStart), Is.EqualTo(-7).Within(0.001), "the boat starts in the dredged basin off the wharf face");
-            Assert.That(Vector2.Distance(p.PlayerStart, p.BoatStart), Is.LessThan(3.5));
+            Assert.That(p.Region.TideMeanLevel - p.Region.TideAmplitude - p.Ground.Field.ElevationAt(p.BoatStart), Is.GreaterThan(2f),
+                "the boat starts afloat at the wharf's end, at the lowest tide of the year");
+            var dory = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            Assert.That(Vector2.Distance(p.PlayerStart, p.BoatStart) - HiddenHarbours.Boats.HullPresence.HalfBeamOf(dory), Is.LessThan(3.5),
+                "he starts within reach of her side");
             foreach (var t in new[] { p.Ground.HeightTexture, p.Ground.StillLevelTexture })
             {
                 var importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(t));

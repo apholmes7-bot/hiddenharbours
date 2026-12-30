@@ -31,7 +31,6 @@ namespace HiddenHarbours.Tests.EditMode
     public sealed class HeldRodMeshTests
     {
         private const string RodPath = "Assets/_Project/Data/Tools/Rod.asset";
-        private const string FisherPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         private const string CanePath = "Assets/_Project/Data/Characters/HeldProps/RodCaneHeldMesh.asset";
         private const string PresenterPath = "Assets/_Project/Code/Player/RodFightPresenter.cs";
         private const float LineWidthPx = 1.5f;
@@ -162,7 +161,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(56f, p, 1e-3f);
             Assert.AreEqual(16f, y, 1e-3f);
 
-            CharacterSkinDef fisher = Load<CharacterSkinDef>(FisherPath);
+            CharacterSkinDef fisher = ShippedCharacterSkin.Fisher;
             Assert.AreNotEqual(CharacterSkinDef.NoBone, fisher.IndexOfBone(rod.HeldMeshMountBone),
                                "the fisher has no tool socket to hold the rod on");
         }
@@ -182,7 +181,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void EveryCoveredFishingClip_AimsTheRod_OnEveryFrame()
         {
-            CharacterSkinDef fisher = Load<CharacterSkinDef>(FisherPath);
+            CharacterSkinDef fisher = ShippedCharacterSkin.Fisher;
             foreach (string state in Covered)
             {
                 Assert.IsTrue(fisher.TryGetClip(state, out CharacterSkinDef.SkinClip clip), $"no clip '{state}'");
@@ -428,7 +427,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var figure = new GameObject("HeldRodMeshTestsFisher").AddComponent<IsoCharacterFigureRenderer>();
             _figures.Add(figure);
-            figure.Configure(Load<CharacterSkinDef>(FisherPath));
+            figure.Configure(ShippedCharacterSkin.Fisher);
             figure.Visible = true;
             Assert.IsTrue(figure.IsConfigured, "harness: the fisher figure did not configure");
             Assert.IsNotNull(figure.FacetTransform, "harness: the fisher figure has no facet child");

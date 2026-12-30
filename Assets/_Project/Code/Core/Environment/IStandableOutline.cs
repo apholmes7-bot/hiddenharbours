@@ -26,6 +26,10 @@ namespace HiddenHarbours.Core
         /// at most the buffers' length).
         /// </summary>
         int GetDrawnOutline(Vector2[] drawn, float[] deckElevation);
+
+        /// <summary>How far up the screen the deck at this plan point is drawn from it, in world units. Zero for
+        /// a deck drawn on its own footprint, and for one that rides the tide.</summary>
+        float DrawnLiftAt(Vector2 plan) => 0f;
     }
 
     /// <summary>The outline arithmetic every <see cref="IStandableOutline"/> shares, pure for EditMode tests.</summary>

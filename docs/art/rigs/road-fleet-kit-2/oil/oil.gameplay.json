@@ -8,7 +8,7 @@
   "variant": "oil",
   "kind": "road_vehicle",
   "label": "Island oil delivery",
-  "derivedFromRigSha256": "c149350fcdc55d2e9e7d2571376ae066af4624771575909f3dac823afea670b1",
+  "derivedFromRigSha256": "a36998443a406d93f66b41df8ad2f94b5abc941d11f51e9bcd98fbf8c62180ec",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -175,7 +175,7 @@
       "parent": "body",
       "faces": [
         1700,
-        1833
+        1809
       ],
       "axis": "x",
       "pivot": [
@@ -195,8 +195,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1834,
-        1989
+        1810,
+        1941
       ],
       "axis": "x",
       "pivot": [
@@ -216,8 +216,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1990,
-        2123
+        1942,
+        2051
       ],
       "axis": "x",
       "pivot": [
@@ -237,8 +237,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        2124,
-        2279
+        2052,
+        2183
       ],
       "axis": "x",
       "pivot": [

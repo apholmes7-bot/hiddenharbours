@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Huts_ground",
+ "kind": "cmbYardGround",
+ "name": "Towels on the line, a bench to lace a shoe",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_beach_hut_1",
+ "scene": "keyscene.cmb_north_beach",
+ "at": [
+  32,
+  -260
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_north_beach, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Huts_ground.png",
+  "w": 156,
+  "h": 29,
+  "pivotPx": [
+   76,
+   4
+  ],
+  "pivotUnity": [
+   0.487179,
+   0.862069
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.4,
+  "d": 2.05
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

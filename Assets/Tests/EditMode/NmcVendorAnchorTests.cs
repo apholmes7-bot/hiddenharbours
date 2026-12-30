@@ -116,20 +116,24 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void YardCatalogue_RebuildsTheUpgradedPuntAtTheCounter_ToTheByte()
+        public void YardCatalogue_RebuildsTheUpgradedPuntAndMusselBoatInOrder_ToTheByte()
         {
             string committed = File.ReadAllText(NineMileCreekLayerRefresh.ScenePath);
             SceneYaml scene = SceneYaml.Parse(committed);
             Doc counter = scene.RootNamed(NineMileCreekWharfYard.CatalogueName);
-            string guid = GuidOf(CatalogRoot + "/Shipwright/PuntUpgradedOffer.asset");
-            Doc upgrade = scene.ComponentsOf(counter).Single(d => d.IsScript("HiddenHarbours.Economy.Shipwright")
-                && RefGuid(d.Field("_offer")) == guid);
-            string stripped = committed.Replace(upgrade.Text + "\n", "")
-                .Replace("  - component: {fileID: " + upgrade.FileId + "}\n", "");
+            string stripped = committed;
+            foreach (string offer in new[] { "PuntUpgradedOffer", "MusselBoatOffer" })
+            {
+                string guid = GuidOf(CatalogRoot + "/Shipwright/" + offer + ".asset");
+                Doc seller = scene.ComponentsOf(counter).Single(d => d.IsScript("HiddenHarbours.Economy.Shipwright")
+                    && RefGuid(d.Field("_offer")) == guid);
+                stripped = stripped.Replace(seller.Text + "\n", "")
+                    .Replace("  - component: {fileID: " + seller.FileId + "}\n", "");
+                Assert.IsFalse(SceneYaml.Parse(stripped).Contains(seller.FileId));
+            }
             SceneYaml bare = SceneYaml.Parse(stripped);
-            Assert.That(bare.Contains(upgrade.FileId), Is.False);
             var patch = NineMileCreekWharfLandSide.PlaceYardCatalogue(bare);
-            Assert.That(patch.Apply(bare).Render() == committed, Is.True, "the offer returns before the talk anchor");
+            Assert.That(patch.Apply(bare).Render() == committed, Is.True, "both offers return in order before the talk anchor");
         }
 
         /// <summary>True when some catalogue listing names this seller in its Sellers list.</summary>

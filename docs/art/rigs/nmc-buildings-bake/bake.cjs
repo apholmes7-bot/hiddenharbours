@@ -24,6 +24,42 @@ function load() {
     'nmc-fish-plant-kit/nmcFishPlant.js', 'nmc-community-hall-kit/nmcCommunityHall.js'])
     vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: path.basename(f) });
   ctx.NmcCommunityHall.install(ctx.NmcFishPlant);
+  // The playable hall opens all three rooms off the corridor. Keep the rig's two
+  // cross walls and replace the continuous spine with the four spans in CommunityHall.Blocks.
+  const kit = ctx.NmcFishPlant, hall = kit.PIECES.communityHall, buildHall = hall.build;
+  hall.build = function (options) {
+    const model = buildHall.call(this, options);
+    if (options.cutaway) {
+      model.faces = model.faces.filter(f => f.tag !== 'partition' || !f.v.every(p => Math.abs(p[0]) <= 0.15));
+      for (const [from, to] of [[-9, -5.7], [-4.3, 1.9], [3.3, 5.3], [6.7, 9]])
+        kit.helpers.box(model.faces, -0.15, 0.15, from, to, 0.5, 1.6, 'trim', 'partition');
+    }
+    return model;
+  };
+  // The playable public aisle is continuous up to the rails. The old brief split
+  // that aisle and shut off the staff row. Use the shell's actual passages instead.
+  const plant = kit.PIECES.fishPlant, buildPlant = plant.build;
+  plant.build = function (options) {
+    const model = buildPlant.call(this, options);
+    if (options.cutaway) {
+      // In this rig the model axes point west and south. Keep the production
+      // partitions behind the rail. Replace the south row and receiving stalls.
+      model.faces = model.faces.filter(f => {
+        if (f.tag !== 'partition') return true;
+        const x = f.v.reduce((a, v) => a + v[0], 0) / f.v.length;
+        const y = f.v.reduce((a, v) => a + v[1], 0) / f.v.length;
+        return !(y > 7.8 || (x < -17 && y > -1.9) || (Math.abs(x + 6) < .1));
+      });
+      const wall = (x, a, b) => kit.helpers.box(model.faces, x - .07, x + .07, a, b, .11, 1.1, 'trim', 'partition');
+      const back = (a, b) => kit.helpers.box(model.faces, a, b, 7.93, 8.07, .11, 1.1, 'trim', 'partition');
+      back(-20.4, 24); back(-24, -21.6);
+      wall(14, 8, 14);
+      wall(-16, 10, 14);
+      for (const x of [4, -6]) { wall(x, 8, 10.3); wall(x, 11.7, 14); }
+      wall(-6, -14, 8);
+    }
+    return model;
+  };
   return ctx;
 }
 
@@ -42,7 +78,8 @@ const BUILDINGS = [
   { name: 'NmcFishPlant', key: 'fishPlant', shell: 'NmcFishPlant', centre: [-265, -40], widthEW: 48, depthNS: 28, door: { wall: 'S', world: [-245, -49], localKey: 'door' },
     exterior: { doors: 'closed' }, cutaway: { cutaway: true } },
   { name: 'NmcCommunityHall', key: 'communityHall', shell: 'NmcCommunityHall', centre: [-153, 62.5], widthEW: 12, depthNS: 18, door: { wall: 'W', world: [-159, 62.5 + 0.5 * SE], localKey: 'door' },
-    exterior: {}, cutaway: { cutaway: true } },
+    // KeyScene_nmc_wharf, lot.nmc_parish_hall.
+    exterior: { text: 'THE PARISH HALL' }, cutaway: { cutaway: true } },
 ];
 
 // ---- metas: a sliced single-sprite sheet like the wharf buildings' (spriteMode 2, PPU 32, point, no compression)

@@ -1,0 +1,434 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.stern_trawler",
+ "no": 15,
+ "name": "Stern trawler",
+ "kind": "band",
+ "hulls": [
+  "boat.stern_trawler"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 5,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "every gauge in its own square wooden box along a deep joinery shelf, a radio rack at the starboard end, a broad stair to port",
+ "trim": {
+  "default": "north-grey",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "north-grey": {
+    "day": [
+     "#2b3338",
+     "#454e54",
+     "#6f767a",
+     "#868d90"
+    ],
+    "night": [
+     "#10141d",
+     "#171c27",
+     "#222835",
+     "#282f3d"
+    ],
+    "lamp1": [
+     "#382a17",
+     "#4d3a22",
+     "#6f5330",
+     "#816139"
+    ],
+    "lamp2": [
+     "#241e19",
+     "#322b24",
+     "#493d32",
+     "#56483b"
+    ]
+   },
+   "bank-green": {
+    "day": [
+     "#01372c",
+     "#084233",
+     "#275440",
+     "#3f6953"
+    ],
+    "night": [
+     "#041619",
+     "#06191b",
+     "#0f1e20",
+     "#152527"
+    ],
+    "lamp1": [
+     "#172c13",
+     "#1c3315",
+     "#353e1a",
+     "#484b22"
+    ],
+    "lamp2": [
+     "#0d2015",
+     "#102517",
+     "#212d1c",
+     "#2f3724"
+    ]
+   },
+   "oxide-red": {
+    "day": [
+     "#61071d",
+     "#6d1821",
+     "#833228",
+     "#994a3a"
+    ],
+    "night": [
+     "#1e0713",
+     "#210c15",
+     "#271417",
+     "#2d1b1e"
+    ],
+    "lamp1": [
+     "#640e0d",
+     "#6d190f",
+     "#7f2911",
+     "#903818"
+    ],
+    "lamp2": [
+     "#41090f",
+     "#481111",
+     "#541e13",
+     "#60291a"
+    ]
+   },
+   "harbour-blue": {
+    "day": [
+     "#08284e",
+     "#113056",
+     "#224066",
+     "#35557a"
+    ],
+    "night": [
+     "#061125",
+     "#091328",
+     "#0d182e",
+     "#121f35"
+    ],
+    "lamp1": [
+     "#1c2320",
+     "#242823",
+     "#313229",
+     "#403f30"
+    ],
+    "lamp2": [
+     "#101922",
+     "#151d25",
+     "#1f242b",
+     "#292e32"
+    ]
+   },
+   "wrecked": {
+    "day": [
+     "#682315",
+     "#79361f",
+     "#6e7972",
+     "#828d86"
+    ],
+    "night": [
+     "#201011",
+     "#251514",
+     "#222932",
+     "#272f39"
+    ],
+    "lamp1": [
+     "#69200a",
+     "#772b0e",
+     "#6e552d",
+     "#7e6135"
+    ],
+    "lamp2": [
+     "#45160c",
+     "#4f1f10",
+     "#493f2f",
+     "#544837"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/15_stern_trawler_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/15_stern_trawler_trim.png",
+   "cell": [980, 4],
+   "at": [196, 33],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/15_stern_trawler_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/15_stern_trawler_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/15_stern_trawler_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_brown3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "new:Radio",
+     "piece": "vhf_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "tach_bare",
+  "radar_bare"
+ ],
+ "damage": "a box knocked in, the shelf split",
+ "memory_mb": 8.9
+}

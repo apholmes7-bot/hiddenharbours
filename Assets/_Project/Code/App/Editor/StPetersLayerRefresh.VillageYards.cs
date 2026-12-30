@@ -2,6 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using System.Text;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Art;
 using HiddenHarbours.Art.Editor;
 using HiddenHarbours.Core;
@@ -12,6 +15,42 @@ namespace HiddenHarbours.App.Editor
 {
     public static partial class StPetersLayerRefresh
     {
+        /// <summary>The dry run of <see cref="ApplyYardBoundaries"/>, for <c>-executeMethod</c>: it logs what
+        /// the step would write and leaves the scene alone.</summary>
+        public static void PreviewYardBoundaries() => YardBoundariesStep(false);
+
+        /// <summary>Restand every yard fence and its walls, and nothing else in the scene.</summary>
+        public static void ApplyYardBoundaries() => YardBoundariesStep(true);
+
+        static void YardBoundariesStep(bool write)
+        {
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).path == ScenePath) throw new Refusal("Close St Peters first");
+            string before = File.ReadAllText(ScenePath);
+            var source = SceneYaml.Parse(before);
+            // The washing line and basket are in the generated grounds prefab.
+            // StandSquare emits that prefab. No square scene edits belong to this refresh.
+            if (!StandSquare(source, new HallSquarePlan()).IsEmpty)
+                throw new Refusal("Hall Square needs a separate update");
+            string next = RefreshYards(source).Render();
+            if (RefreshYards(SceneYaml.Parse(next)).Render() != next)
+                throw new Refusal("Yard boundaries changed on the second run");
+            if (File.ReadAllText(ScenePath) != before) throw new Refusal("St Peters changed during the patch");
+            if (write && next != before) File.WriteAllText(ScenePath, next, new UTF8Encoding(false));
+            Debug.Log($"Yard boundaries {(write ? "applied" : "dry run")}: changed={next != before}, " +
+                      $"{Encoding.UTF8.GetByteCount(before)} to {Encoding.UTF8.GetByteCount(next)} bytes");
+        }
+
+        static SceneYaml RefreshYards(SceneYaml scene)
+        {
+            var assets = new EditorVillageBoundaryAssets();
+            var yard = StPetersYards.Require(StPetersYards.GinnyPlotYard);
+            var ginny = new VillageYard { Yard = yard, Plan = YardDressing.PlanOne(yard, YardKit.Load()) };
+            scene = YardBoundaries(scene, new[] { ginny }, assets, "GinnyPlotYard").Apply(scene);
+            scene = VillageYardBoundaries(scene, ReadVillageYards(), assets).Apply(scene);
+            return HomesteadYardBoundaries(scene, ReadHomesteadYards(), assets).Apply(scene);
+        }
+
         public sealed class VillageYard
         {
             public Yard Yard;
@@ -43,7 +82,7 @@ namespace HiddenHarbours.App.Editor
         {
             var kit = YardKit.Load();
             if (!YardCatalog.HasMeasuredBearings(kit)) throw new Refusal("Yard boundary bearings are not baked.");
-            return StPetersYards.Yards.Where(y => StPetersVillageYards.TryKey(y.Name, out _))
+            return StPetersYards.Yards.Where(y => StPetersVillageYards.TryKey(y.Name, out _) && !HomesteadYardNames.Contains(y.Name))
                 .Select(y => new VillageYard { Yard = y, Plan = YardDressing.PlanOne(y, kit) }).ToArray();
         }
 
@@ -83,7 +122,9 @@ namespace HiddenHarbours.App.Editor
             var rootTr = scene.TransformOf(root);
             RequireIdentity(rootTr, YardDressing.RootName);
             var owned = new HashSet<long>();
-            var keep = rootTr.FieldRefs("m_Children");
+            // Each group keeps its place among its siblings, so a refresh in any order leaves the same scene.
+            var order = rootTr.FieldRefs("m_Children");
+            var standing = new Dictionary<string, long>();
             foreach (var row in rows)
             {
                 if (row.Plan.YardName != row.Yard.Name || row.Plan.Fence != row.Yard.Fence ||
@@ -95,21 +136,41 @@ namespace HiddenHarbours.App.Editor
                 foreach (var child in children)
                 {
                     owned.UnionWith(scene.SubtreeOf(child.FileId));
-                    keep.Remove(scene.TransformOf(child).FileId);
+                    standing[row.Yard.Name] = scene.TransformOf(child).FileId;
                 }
             }
             var ids = new IdAllocator(scene, owned);
             var wanted = new List<Wanted>();
             foreach (var row in rows.OrderBy(r => r.Yard.Name, StringComparer.Ordinal))
             {
-                if (!row.Plan.Fenced) continue;
                 string name = row.Yard.Name;
+                int place = standing.TryGetValue(name, out long old) ? order.IndexOf(old) : -1;
+                if (!row.Plan.Fenced)
+                {
+                    if (place >= 0) order.RemoveAt(place);
+                    continue;
+                }
                 long Next(string part, string type) => ids.Next("VillageYards/" + name + "/" + part + "/" + type);
                 long go = Next("", "GameObject"), tr = Next("", "Transform");
                 var children = new List<long>();
                 int index = 0;
-                foreach (var piece in row.Plan.Pieces)
+                foreach (var planned in row.Plan.Pieces)
                 {
+                    var piece = planned;
+                    if (planned.Role == YardKit.Role.Gate)
+                    {
+                        // Swing the leaf inward around its jamb. Keep the opening and the
+                        // property boundary at their authored positions in every season.
+                        var rad = planned.OutwardBearing * Mathf.Deg2Rad;
+                        var inward = new Vector2(-Mathf.Sin(rad), -Mathf.Cos(rad));
+                        var hinge = new Vector2(-inward.y, inward.x);
+                        var kit = YardKit.Load();
+                        float bearing = Mathf.Repeat(planned.OutwardBearing + 90f,360f);
+                        var leafCentre = planned.Position + hinge * (row.Yard.GateWidthMetres / 2)
+                            + new Vector2(inward.x,inward.y * IsoGround.GroundDepthScale) * (kit.Find(planned.Key).footprintWidthMetres / 2);
+                        piece = new YardDressing.PlannedPiece(planned.Key,planned.Role,leafCentre,
+                            YardCatalog.FacingFor(kit,bearing),bearing);
+                    }
                     string part = piece.Key + "_" + (index++).ToString("000", System.Globalization.CultureInfo.InvariantCulture);
                     var sprite = assets.SpriteFor(piece);
                     if (sprite.Sprite.FileId == 0 || string.IsNullOrEmpty(sprite.Sprite.Guid)) throw new Refusal("Missing yard sprite: " + part);
@@ -117,8 +178,8 @@ namespace HiddenHarbours.App.Editor
                     children.Add(pt);
                     wanted.Add(Want(GameObjectYaml(pg, part, new[] { pt, sr, sort }), name + "/" + part, "GameObject"));
                     wanted.Add(Want(TransformYaml(pt, pg, piece.Position, new List<long>(), tr), name + "/" + part, "Transform"));
-                    int order = YSortSprite.OrderFor(piece.Position.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
-                    wanted.Add(Want(SpriteRendererYaml(sr, pg, assets.Material, sprite, order), name + "/" + part, "SpriteRenderer"));
+                    int sortOrder = YSortSprite.OrderFor(piece.Position.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
+                    wanted.Add(Want(SpriteRendererYaml(sr, pg, assets.Material, sprite, sortOrder), name + "/" + part, "SpriteRenderer"));
                     wanted.Add(Want(MonoBehaviourYaml(sort, pg, assets.ScriptFor(typeof(YSortSprite)), new[]
                     {
                         "  _dynamic: 0", "  _baseOrder: " + F(SortingBands.DecorBase), "  _orderPerUnit: " + F(SortingBands.OrdersPerMetre),
@@ -163,10 +224,11 @@ namespace HiddenHarbours.App.Editor
                 }
                 wanted.Add(Want(GameObjectYaml(go, name, new[] { tr }), name, "GameObject"));
                 wanted.Add(Want(TransformYaml(tr, go, Vector2.zero, children, rootTr.FileId), name, "Transform"));
-                keep.Add(tr);
+                if (place >= 0) order[place] = tr;
+                else order.Add(tr);
             }
             var patch = new LayerPatch(step, YardDressing.RootName, root.FileId);
-            patch.Edit(rootTr, SetRefList(rootTr.Text, "m_Children", keep), "Yards active boundaries");
+            patch.Edit(rootTr, SetRefList(rootTr.Text, "m_Children", order), "Yards active boundaries");
             var wantedIds = new HashSet<long>(wanted.Select(w => w.FileId));
             foreach (var doc in scene.Docs.Where(d => owned.Contains(d.FileId) && !wantedIds.Contains(d.FileId)))
                 patch.Delete(doc, NameOfExisting(scene, doc));

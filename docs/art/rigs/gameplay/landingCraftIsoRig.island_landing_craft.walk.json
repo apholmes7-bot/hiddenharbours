@@ -5,7 +5,7 @@
  "hull": "island_landing_craft",
  "label": "Island landing craft · 18 m",
  "kind": "cabin",
- "derivedFromRigSha256": "222bd9d95c9e2e7e41ef9c912c2718224c928e7547b1a1d3763b4903cdd33b71",
+ "derivedFromRigSha256": "040cd70e623290fb0d217250413aba68dd8e42998b56187168e99d1176bee7b7",
  "authoring": "Written by the rig: LandingCraftIso.byId('island_landing_craft').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

@@ -516,14 +516,36 @@ namespace HiddenHarbours.Core
             _bound = save;
             save.PotStacks ??= new List<PotStackRecord>();
             _state.Seed(save.PotStacks);
-            _state.CapTo(LiveCapacity);
+            CapAndTell();
         }
 
         /// <summary>Trim every stack whose spot is live to that spot's room. Called when a spot registers.</summary>
         public static void CapToLiveSpots()
         {
-            if (_state.CapTo(LiveCapacity) > 0) NotifyChanged();
+            if (CapAndTell() > 0) NotifyChanged();
         }
+
+        /// <summary>
+        /// Trim the stacks to their live spots' room and say once, in plain words, how many pots no longer fit aboard:
+        /// they are his still, in the locker. A trimmed stack fits, so it is not said again.
+        /// </summary>
+        private static int CapAndTell()
+        {
+            int over = 0;
+            for (int i = 0; i < PotStackSpots.Count; i++)
+            {
+                IPotStackSpot s = PotStackSpots.Get(i);
+                if (s != null && s.IsLive && s.IsDeck && s.Capacity >= 0) over += Mathf.Max(0, _state.CountAt(s.SpotId) - s.Capacity);
+            }
+            int trimmed = _state.CapTo(LiveCapacity);
+            if (over > 0) EventBus.Publish(new DevNotice(NotAboardNotice(over)));
+            return trimmed;
+        }
+
+        /// <summary>What he is told when <paramref name="pots"/> of his pots no longer fit on a deck.</summary>
+        public static string NotAboardNotice(int pots)
+            => pots == 1 ? "1 pot would not fit aboard. It is in your pot locker."
+                         : $"{pots} pots would not fit aboard. They are in your pot locker.";
 
         /// <summary>A live spot's room, or -1 when the spot is not live (its row keeps its count).</summary>
         private static int LiveCapacity(string spotId)

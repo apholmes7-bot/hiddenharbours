@@ -1,0 +1,98 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Barn_South_b",
+ "kind": "cmbYard",
+ "name": "Milk cans waiting at the barn door",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_south_farm_barn",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -299.5,
+  -175.5
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Barn_South_b.png",
+  "w": 56,
+  "h": 36,
+  "pivotPx": [
+   25,
+   27
+  ],
+  "pivotUnity": [
+   0.446429,
+   0.25
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 1.83,
+  "d": 0.88
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "milkCans",
+   "pts": [
+    [
+     -0.85,
+     -0.25
+    ],
+    [
+     0.65,
+     -0.25
+    ],
+    [
+     0.65,
+     0.45
+    ],
+    [
+     -0.85,
+     0.45
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     0.62,
+     -0.43
+    ],
+    [
+     0.98,
+     -0.43
+    ],
+    [
+     0.98,
+     -0.07
+    ],
+    [
+     0.62,
+     -0.07
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.43,
+  "pivotYOffsetUnits": -0.276,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

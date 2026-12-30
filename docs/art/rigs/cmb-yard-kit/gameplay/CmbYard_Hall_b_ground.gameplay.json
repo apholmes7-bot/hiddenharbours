@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Hall_b_ground",
+ "kind": "cmbYardGround",
+ "name": "By the stage door: a bench, a bicycle rack, a tub",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_hall",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  -145.4,
+  -57.3
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Hall_b_ground.png",
+  "w": 157,
+  "h": 33,
+  "pivotPx": [
+   65,
+   10
+  ],
+  "pivotUnity": [
+   0.414013,
+   0.69697
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.68,
+  "d": 2.8
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

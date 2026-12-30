@@ -313,6 +313,34 @@ namespace HiddenHarbours.Art
             ApplyEnabled();
         }
 
+        // Some wheelhouses carry every added fitting on their lid. The merged
+        // prop has no face-level cut tags. Lift it and its navigation glows as
+        // one, leaving the working beams, cabin and switch settings intact.
+        IsoFacetPropRenderer _roofFittings;
+        bool _roofLifted;
+        // The fittings that stand on the hull, drawn only while the roof is open
+        // (closed, they are part of the merged prop), and whether their glows stay.
+        IsoFacetPropRenderer _hullFittings;
+        bool _hullLightsStay;
+        internal void SetRoofFittings(IsoFacetPropRenderer fittings, IsoFacetPropRenderer onHull = null,
+                                      bool hullLightsStay = false)
+        {
+            _roofFittings = fittings;
+            _hullFittings = onHull;
+            _hullLightsStay = hullLightsStay;
+            UpdateRoofFittings();
+        }
+
+        void UpdateRoofFittings()
+        {
+            bool lifted = _roofFittings != null && _hull != null && _hull.CutawayShown.Opens;
+            if (_roofFittings != null && _roofFittings.Visible == lifted) _roofFittings.Visible = !lifted;
+            if (_hullFittings != null && _hullFittings.Visible != lifted) _hullFittings.Visible = lifted;
+            if (_roofLifted == lifted) return;
+            _roofLifted = lifted;
+            ApplyEnabled();
+        }
+
         private void LateUpdate() => PoseNow();
 
         /// <summary>
@@ -323,6 +351,7 @@ namespace HiddenHarbours.Art
         public void PoseNow()
         {
             if (!Resolve()) return;
+            if (_roofFittings != null || _roofLifted) UpdateRoofFittings();
             PoseBeam();
             if (_lights == null) return;
 
@@ -494,7 +523,11 @@ namespace HiddenHarbours.Art
                 if (GameServices.BoatLegacyCabinGlow || lamp.Kind == HullLampKind.CabinGlow)
                     BoatLampPresets.ApplyLegacy(light, lamp.Kind, lamp.SafeIntensityScale);
                 else
+                {
                     BoatLampPresets.Apply(light, lamp.Kind, lamp.SafeIntensityScale);
+                    Vector2 own = _hull.LampSize(i);
+                    if (own.x > 0f) { light.Range = own.x; light.CoreRadiusMetres = own.y; }
+                }
                 // The lamp's HEIGHT for the shadows it throws (ADR 0016, lights PR B): her rig's own z,
                 // metres up from the KEEL. The keel is the nearest thing her data offers to the plane
                 // her casters stand on — she floats about a metre above it, so a sidelight's rake is
@@ -548,7 +581,8 @@ namespace HiddenHarbours.Art
                 bool allowed = _lamps != null && i < _lamps.Length
                              && (_lamps[i].Kind == HullLampKind.CabinGlow
                                  ? CabinLightsLit
-                                 : ShowsWhen(_lamps[i].Kind, _way, _cabinOccupied));
+                                 : (!_roofLifted || (_hullLightsStay && BoatLampFittingSet.IsHullLight(_lamps[i].Kind)))
+                                   && ShowsWhen(_lamps[i].Kind, _way, _cabinOccupied));
                 _lights[i].enabled = on && allowed;
             }
         }

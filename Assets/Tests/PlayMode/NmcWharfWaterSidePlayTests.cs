@@ -364,7 +364,9 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(rig.control.BeginInteract(),Is.True);
             for(var move=FinishMove(rig.control,rig.boat);move.MoveNext();)yield return move.Current;
             Assert.That(rig.control.Mode,Is.EqualTo(ControlMode.OnFoot));
-            Assert.That(Vector2.Distance(player.transform.position,landing.position),Is.LessThan(.15f));
+            // The landing is a plan point on the wall's drawn face: he comes out above it, on the drawn top.
+            var top=ladder.WorldPosition+Vector2.up*(ladder.TopElevationMeters*IsoGround.HeightScale+GameServices.Config.StepAshoreInsideEdgeMetres);
+            Assert.That(Vector2.Distance(player.transform.position,top),Is.LessThan(.15f));
             File.WriteAllText(Evidence+"/berth-zero.txt","Dock (86.2,85.5); arrival (86.2,83.1); actual stepped-off position "+player.transform.position+"; native ladder "+ladder.Id+"; spring high 2.2.\n");
         }
 

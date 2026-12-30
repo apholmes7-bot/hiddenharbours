@@ -22,10 +22,11 @@ MonoBehaviour:
   AnchorStationId: station.st_peters.tavern_stage
   StageArea:
     serializedVersion: 2
-    x: -2.65
+    x: -2.15
     y: 0
-    width: 5.3
+    width: 4.8
     height: 1.28
+  StageHeightMetres: 0.3
   DanceFloor:
     serializedVersion: 2
     x: -1.95

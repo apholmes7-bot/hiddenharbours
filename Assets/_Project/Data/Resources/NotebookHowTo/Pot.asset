@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b3599a7e6e734d7cdaacdae12655918, type: 3}
+  m_Name: Pot
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookHowToDef
+  Id: notebook_howto.pot
+  Heading: 'BAITING A POT'
+  Order: 2
+  StepsText:
+  - 'Hang the bait inside.'
+  - 'Drop it clear of the rope.'
+  - 'Your buoy marks the spot.'
+  Drawings:
+  - 'NotebookPages/HowTo_pot_1'
+  - 'NotebookPages/HowTo_pot_2'
+  - 'NotebookPages/HowTo_pot_3'
+  OwnsGear: []
+  HasPots:
+  - 'trap.lobster'
+  - 'trap.crab'
+  OwnsBoats: []
+  HasCaught: []

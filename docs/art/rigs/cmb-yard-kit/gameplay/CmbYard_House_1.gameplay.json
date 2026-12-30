@@ -1,0 +1,144 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_House_1",
+ "kind": "cmbYard",
+ "name": "The neat gardener’s beds: raised beds, bean poles, a barrow and a tub of flowers",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_house_1",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  -125.9,
+  -87
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_House_1.png",
+  "w": 175,
+  "h": 88,
+  "pivotPx": [
+   81,
+   63
+  ],
+  "pivotUnity": [
+   0.462857,
+   0.284091
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 5.43,
+  "d": 2.55
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "raisedBeds",
+   "pts": [
+    [
+     -2.5,
+     0.15
+    ],
+    [
+     2.9,
+     0.15
+    ],
+    [
+     2.9,
+     1.35
+    ],
+    [
+     -2.5,
+     1.35
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "beanPoles",
+   "pts": [
+    [
+     -2.5,
+     -1.2
+    ],
+    [
+     0.5,
+     -1.2
+    ],
+    [
+     0.5,
+     -0.3
+    ],
+    [
+     -2.5,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrow",
+   "pts": [
+    [
+     0.8,
+     -1.1
+    ],
+    [
+     2.5,
+     -1.1
+    ],
+    [
+     2.5,
+     -0.2
+    ],
+    [
+     0.8,
+     -0.2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     2.57,
+     -0.88
+    ],
+    [
+     2.93,
+     -0.88
+    ],
+    [
+     2.93,
+     -0.52
+    ],
+    [
+     2.57,
+     -0.52
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.2,
+  "pivotYOffsetUnits": -0.771,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

@@ -132,7 +132,7 @@ namespace HiddenHarbours.Tests.EditMode
             EnvironmentSample s = svc.Sample();
 
             // Clock is null in this rig -> t = 0; recompute the pure model at t = 0 and compare.
-            WeatherModel.Sample(0.0, 4242, cfg, WindProfile.CoddleCove,
+            WeatherModel.Sample(0.0, svc.WeatherSeeds, cfg, WindProfile.CoddleCove,
                                 out Vector2 wind, out SeaState sea, out float vis);
             Assert.AreEqual(wind, s.WindVector, "Override OFF must leave the deterministic wind untouched.");
             Assert.AreEqual(sea, s.SeaState);

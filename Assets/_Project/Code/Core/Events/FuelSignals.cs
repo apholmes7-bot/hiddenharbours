@@ -21,8 +21,9 @@ namespace HiddenHarbours.Core
         /// hands).</summary>
         LowFuel = 1,
 
-        /// <summary>Dry. No engine. The helm and rudder still answer as she carries way, and the oars —
-        /// on a hull that has them — never stop answering at all.</summary>
+        /// <summary>Dry. Her engine gives only a crawl (<c>GameConfig.Fuel.DryTankCrawlKnots</c>). The helm
+        /// and rudder still answer to the way she has, and the oars, on a hull that has them, never stop
+        /// answering at all.</summary>
         Dry = 2,
     }
 

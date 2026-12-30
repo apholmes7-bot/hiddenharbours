@@ -254,7 +254,8 @@ namespace HiddenHarbours.App
             IEnvironmentService env = GameServices.Environment;
             double now = clock.TotalSeconds;
             double secondsPerDay = GameServices.SecondsPerDay;
-            int seed = env.WorldSeed;
+            WeatherSeeds seeds = env.WeatherSeeds;
+            int seed = seeds.Own;
             int dayIndex = NpcPotDay.DayIndexOf(now, secondsPerDay);
 
             float level = 0f;
@@ -275,9 +276,11 @@ namespace HiddenHarbours.App
                     GameConfig config = GameServices.Config;
                     int daysPerSeason = config != null ? config.DaysPerSeason : GameConfig.DefaultDaysPerSeason;
                     int startDayOfYear = config != null ? config.StartDayOfYear : GameConfig.DefaultDaysPerSeason;
-                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear);
-                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear);
-                    boat.Catch = NpcPotDayCatch.Build(boat.Def, seed, boat.Today, boat.Yesterday, clock.Season,
+                    // A boat with a limit of her own stays in when her region blows past it.
+                    System.Func<double, float> wind = NpcPotDay.WindOver(boat.Def, env);
+                    boat.Today = NpcPotDay.Build(boat.Def, seeds, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear, wind);
+                    boat.Yesterday = NpcPotDay.Build(boat.Def, seeds, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear, wind);
+                    boat.Catch = NpcPotDayCatch.Build(boat.Def, seeds, boat.Today, boat.Yesterday, clock.Season,
                                                       env.WaterLevelAt, secondsPerDay);
                     boat.Landing = NpcPotLanding.Build(boat.Def, boat.Today, boat.Catch);
                     boat.Seed = seed;
@@ -305,7 +308,7 @@ namespace HiddenHarbours.App
                 boat.Pose = pose;
                 boat.Placed = true;
                 boat.Deck.Tick(in pose, boat.Today, boat.Catch, now, boat.Landing);
-                boat.Walk.Tick(boat.Landing, now);
+                boat.Walk.Tick(boat.Landing, now, boat.Today.HeldByWind(now));
 
                 boat.PotAboard = false;   // DrawPot raises it for a pot at her hauler this frame
                 for (int i = 0; i < boat.Pots.Length; i++)
@@ -469,7 +472,8 @@ namespace HiddenHarbours.App
                     if (was != NpcPotPhase.Setting && was != NpcPotPhase.Soaking && def.Trap.SplashBurstFrames != null
                         && def.Trap.SplashBurstFrames.Length > 0)
                     {
-                        TrapSplashFx.Play(def.Trap.SplashBurstFrames, def.Trap.SplashBurstFps, rail);
+                        TrapSplashFx.Play(def.Trap.SplashBurstFrames, def.Trap.SplashBurstFps, rail,
+                                          TidalRide.SurfaceRiseNow(rail));
                     }
 
                     float below = depth * state.Phase01;
@@ -548,8 +552,9 @@ namespace HiddenHarbours.App
                 rope.enabled = true;
             }
             TrapHaulMath.SampleHaulRope(from, to, taut01, def.HaulRopeSagMeters, _ropeBuffer);
+            float rise = pot.Wave.TideRiseNow();   // drawn on the same sea as the float it holds
             for (int i = 0; i < RopePoints; i++)
-                rope.SetPosition(i, new Vector3(_ropeBuffer[i].x, _ropeBuffer[i].y, 0f));
+                rope.SetPosition(i, new Vector3(_ropeBuffer[i].x, _ropeBuffer[i].y + rise, 0f));
         }
 
         private static void HideRope(Pot pot)
@@ -561,7 +566,7 @@ namespace HiddenHarbours.App
         {
             SpriteRenderer r = pot.PotRenderer;
             if (r.sprite != sprite) r.sprite = sprite;
-            r.transform.position = new Vector3(at.x, at.y, 0f);
+            r.transform.position = new Vector3(at.x, at.y + pot.Wave.TideRiseNow(), 0f);
             Color c = r.color;
             if (!Mathf.Approximately(c.a, alpha)) { c.a = alpha; r.color = c; }
             bool seen = alpha > 0.01f && sprite != null;

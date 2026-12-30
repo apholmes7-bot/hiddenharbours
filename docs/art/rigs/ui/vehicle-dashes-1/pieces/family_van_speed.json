@@ -1,0 +1,93 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.family_van_speed",
+ "dash": "vehicle_dash.family_van",
+ "kind": "instrument",
+ "size": [144, 42],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/family_van_speed_body.png",
+  "cell": [144, 42],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "needle",
+   "at": [44, 14],
+   "frames": 41,
+   "columns": 35,
+   "lines_per_state": 2,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [57, 26],
+   "drive": "frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body",
+   "value": {
+    "value": "speed",
+    "source": "VehicleController.SpeedMetersPerSecond, its size",
+    "status": "live"
+   },
+   "off_frame": 0,
+   "tips": [
+    [45, 26],
+    [46, 25],
+    [48, 24],
+    [49, 23],
+    [50, 22],
+    [51, 22],
+    [52, 21],
+    [54, 20],
+    [55, 19],
+    [56, 19],
+    [58, 18],
+    [59, 17],
+    [60, 17],
+    [62, 16],
+    [63, 16],
+    [65, 16],
+    [66, 15],
+    [68, 15],
+    [69, 15],
+    [71, 15],
+    [72, 15],
+    [73, 15],
+    [75, 15],
+    [76, 15],
+    [78, 15],
+    [79, 16],
+    [81, 16],
+    [82, 16],
+    [84, 17],
+    [85, 17],
+    [86, 18],
+    [88, 19],
+    [89, 19],
+    [90, 20],
+    [92, 21],
+    [93, 22],
+    [94, 22],
+    [95, 23],
+    [96, 24],
+    [98, 25],
+    [99, 26]
+   ],
+   "sweep_deg": [-46, 46],
+   "sheet": "sheets/family_van_speed_needle.png"
+  }
+ ],
+ "speed_scale": {
+  "zero": 0,
+  "full": 14.5,
+  "unit": "metres a second",
+  "note": "marks only; reverse reads the same way"
+ },
+ "bytes": 926688
+}

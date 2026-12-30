@@ -63,7 +63,7 @@ namespace HiddenHarbours.App.Editor
                 W = r.Grid.W, H = r.Grid.H, Min = min, Max = max,
                 Height = height,
                 Still = TerrainPlanMaps.StillCodes(r.Grid, r.Still, min, max),
-                Splat = TerrainPlanMaps.Splat(r.Grid, r.Zone, r.PathWeight),
+                Splat = HallSquarePaint.Splat(r),
             };
         }
 

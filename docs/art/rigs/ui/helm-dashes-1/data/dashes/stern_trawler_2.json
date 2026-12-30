@@ -1,0 +1,402 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.stern_trawler_2",
+ "no": 16,
+ "name": "Second stern trawler",
+ "kind": "band",
+ "hulls": [
+  "boat.stern_trawler_mk2"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 5,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "one flush dark dash, its ends leaning out with the house, posts that flare, no boxes at all",
+ "trim": {
+  "default": "slate-grey",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "slate-grey": {
+    "day": [
+     "#2b3338",
+     "#454e54",
+     "#6f767a",
+     "#868d90"
+    ],
+    "night": [
+     "#10141d",
+     "#171c27",
+     "#222835",
+     "#282f3d"
+    ],
+    "lamp1": [
+     "#382a17",
+     "#4d3a22",
+     "#6f5330",
+     "#816139"
+    ],
+    "lamp2": [
+     "#241e19",
+     "#322b24",
+     "#493d32",
+     "#56483b"
+    ]
+   },
+   "spruce-green": {
+    "day": [
+     "#03322c",
+     "#103b33",
+     "#264b41",
+     "#3d6055"
+    ],
+    "night": [
+     "#051419",
+     "#08171b",
+     "#0e1c20",
+     "#142228"
+    ],
+    "lamp1": [
+     "#182913",
+     "#232f15",
+     "#34391b",
+     "#474622"
+    ],
+    "lamp2": [
+     "#0e1e15",
+     "#152217",
+     "#21291d",
+     "#2e3324"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#1f2327",
+     "#22262a",
+     "#282c2f",
+     "#3a3f42"
+    ],
+    "night": [
+     "#0c1017",
+     "#0d1018",
+     "#0f121a",
+     "#141821"
+    ],
+    "lamp1": [
+     "#2f2011",
+     "#312212",
+     "#362514",
+     "#44311b"
+    ],
+    "lamp2": [
+     "#1d1613",
+     "#1f1814",
+     "#221b16",
+     "#2c241d"
+    ]
+   },
+   "atlantic-blue": {
+    "day": [
+     "#04274b",
+     "#0c2e52",
+     "#1a3b5f",
+     "#2e5073"
+    ],
+    "night": [
+     "#051124",
+     "#071327",
+     "#0b172b",
+     "#101d32"
+    ],
+    "lamp1": [
+     "#19221f",
+     "#202721",
+     "#2b2f26",
+     "#3b3c2e"
+    ],
+    "lamp2": [
+     "#0e1821",
+     "#131c23",
+     "#1a2228",
+     "#252c30"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/16_stern_trawler_2_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/16_stern_trawler_2_trim.png",
+   "cell": [1206, 3],
+   "at": [44, 18],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/16_stern_trawler_2_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/16_stern_trawler_2_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/16_stern_trawler_2_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_brown3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "new:Autopilot",
+     "piece": "autopilot_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "tach_bare",
+  "radar_bare"
+ ],
+ "damage": "the flush face crazed from the corner",
+ "memory_mb": 8.9
+}

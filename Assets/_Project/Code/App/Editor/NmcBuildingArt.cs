@@ -71,9 +71,10 @@ namespace HiddenHarbours.App.Editor
             public Vector2? ForSaleAtMetres;
 
             public bool IsShop => FrontId.Length > 0;
-            public string Exterior => $"{ArtFolder}/{Art}_exterior.png";
+            public string Outskirts;
+            public string Exterior => IsShop ? NmcOutskirtsLayer.Art + Outskirts + "_day.png" : $"{ArtFolder}/{Art}_exterior.png";
             public string Cutaway => $"{ArtFolder}/{Art}_cutaway.png";
-            public string Night => $"{ArtFolder}/{Art}_night.png";
+            public string Night => IsShop ? NmcOutskirtsLayer.Art + Outskirts + "_night.png" : $"{ArtFolder}/{Art}_night.png";
             public string NightLamps => $"{ArtFolder}/{Art}_nightLamps.png";
             public string Sidecar => $"{ArtFolder}/{Art}.json";
         }
@@ -83,7 +84,7 @@ namespace HiddenHarbours.App.Editor
 
         public static readonly ArtDressing BoatGear = new ArtDressing
         {
-            Shell = BoatGearWholesaler, Art = "NmcBoatGearWholesaler",
+            Shell = BoatGearWholesaler, Outskirts = "boatGear", Art = "NmcBoatGearWholesaler",
             Pieces = new[]
             {
                 ("TradeCounter", Fixture("NmcShop_TradeCounterBoatGear")),
@@ -98,7 +99,7 @@ namespace HiddenHarbours.App.Editor
 
         public static readonly ArtDressing FishingGear = new ArtDressing
         {
-            Shell = FishingGearWholesaler, Art = "NmcFishingGearWholesaler",
+            Shell = FishingGearWholesaler, Outskirts = "fishingGear", Art = "NmcFishingGearWholesaler",
             Pieces = new[]
             {
                 ("TradeCounter", Fixture("NmcShop_TradeCounterFishingGear")),
@@ -197,6 +198,7 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The exterior's lamps, each its id and its world offset from the art's pivot.</summary>
         public static List<(string id, Vector2 offset)> Lamps(ArtDressing d)
         {
+            if (d.IsShop) return NmcOutskirtsLayer.ShopLamps(d.Outskirts);
             string text = File.ReadAllText(d.Sidecar);
             int from = text.IndexOf("\"exterior\"", StringComparison.Ordinal);
             int to = text.IndexOf("\"night", from + 1, StringComparison.Ordinal);
@@ -248,6 +250,16 @@ namespace HiddenHarbours.App.Editor
             AssetDatabase.SaveAssets();
         }
 
+        internal static void DressShops()
+        {
+            foreach (var d in All.Where(x => x.IsShop))
+            {
+                DressPrefab(d);
+                WriteFront(d);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         static void DressPrefab(ArtDressing d)
         {
             Shell s = d.Shell;
@@ -260,6 +272,7 @@ namespace HiddenHarbours.App.Editor
                 // the exterior on the shell, sorted at the front wall's foot
                 Transform shell = root.transform.Find("Shell") ?? throw new Refusal($"{s.PrefabPath} has no Shell.");
                 Picture(shell, LoadSprite(d.Exterior), ExteriorAt(d));
+                if (d.IsShop) NmcOutskirtsLayer.Dress(shell.GetComponent<SpriteRenderer>(), d.Outskirts);
                 Need<YSortSprite>(shell.gameObject).SortPivotYOffset = SortFootFromPivot(d);
                 // No baked sprite shadow: the sun casters installer gives a house its shadow at runtime, from the
                 // exterior's pivot. Pivoted at its plan centre, that shadow laid a dark slab out in front of the face
@@ -376,14 +389,14 @@ namespace HiddenHarbours.App.Editor
                 new StoreFrontPiece
                 {
                     Id = "front.night", Offset = art, HideWhileInside = true,
-                    NightSprite = LoadSprite(d.NightLamps), NightSpriteWhileOpen = LoadSprite(d.Night),
+                    NightSprite = LoadSprite(d.Night),
                 },
             };
             foreach ((string id, Vector2 offset) in Lamps(d))
                 pieces.Add(new StoreFrontPiece
                 {
                     Id = "front." + id.Replace("lamp.", "lamp_"), Offset = art + offset,
-                    HideWhileInside = true, Glows = true,
+                    HideWhileInside = true, Glows = true, GlowRangeMetres = NmcOutskirtsLayer.BoardRange,
                 });
             def.Pieces = pieces;
             if (made) AssetDatabase.CreateAsset(def, path);

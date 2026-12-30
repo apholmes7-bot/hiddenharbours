@@ -325,7 +325,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 #endif
 
-        static Vector2 FindSea(Vector2 origin, float requiredDepth, out float depth)
+        internal static Vector2 FindSea(Vector2 origin, float requiredDepth, out float depth)
         {
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0;
             for (int radius = 60; radius <= 600; radius += 30)

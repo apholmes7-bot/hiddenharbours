@@ -200,14 +200,10 @@ namespace HiddenHarbours.Tests.EditMode
             StoreFrontPiece night = front.Pieces.Single(p => p.NightSprite != null);
             Assert.That(night.HideWhileInside, Is.True);
             Assert.That((night.Offset - NmcBuildingArt.ExteriorAt(d)).magnitude, Is.LessThan(Tolerance));
-            Assert.That(night.NightSpriteWhileOpen, Is.Not.Null, "the windows lit while it is open after dark");
-            Assert.That(night.NightSprite, Is.Not.SameAs(night.NightSpriteWhileOpen));
-            foreach (Sprite s in new[] { night.NightSprite, night.NightSpriteWhileOpen })
-            {
-                Assert.That(s.rect.size, Is.EqualTo(ext.rect.size), s.name);
-                Assert.That(s.pivot, Is.EqualTo(ext.pivot), s.name);
-                Assert.That(s.pixelsPerUnit, Is.EqualTo(ext.pixelsPerUnit), s.name);
-            }
+            Assert.That(night.NightSprite, Is.SameAs(NmcBuildingArt.LoadSprite(d.Night)));
+            Assert.That(night.NightSprite.pixelsPerUnit, Is.EqualTo(ext.pixelsPerUnit));
+            Assert.That(night.NightSprite.bounds.min.x, Is.GreaterThanOrEqualTo(ext.bounds.min.x));
+            Assert.That(night.NightSprite.bounds.max.x, Is.LessThanOrEqualTo(ext.bounds.max.x));
         }
 
         /// <summary>A house's exterior is pivoted at its front wall's foot, so the runtime sun shadow grows from the

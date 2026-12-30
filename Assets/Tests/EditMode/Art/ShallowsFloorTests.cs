@@ -166,8 +166,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string include = Code(IncludePath);
             var reads = new SortedSet<string>(Regex.Matches(include, @"(?<![A-Za-z0-9_])_[A-Z][A-Za-z0-9_]*")
                 .Cast<Match>().Select(m => m.Value));
-            // 36 by name: the 30 values and 6 splats the include's header lists (this PR's include).
-            Assert.AreEqual(36, reads.Count, string.Join(", ", reads));
+            // 37 inputs. The 30 values and 6 splats now share the packed _GroundPaint texture.
+            Assert.AreEqual(37, reads.Count, string.Join(", ", reads));
             reads.UnionWith(new[] { "_DetailArr256", "_DetailLoaded", "_PixelsPerMetre" });
 
             string cs = Code(SurfacePath);

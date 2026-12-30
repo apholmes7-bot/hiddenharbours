@@ -66,6 +66,15 @@ namespace HiddenHarbours.Economy
         }
 
         /// <summary>
+        /// True while this offer is not sold at any counter. A new game keeps the player's boat out of the
+        /// world until the slip dory is launched (<see cref="SlipDoryStory"/>), so any other hull bought now
+        /// could not be shown, and the launch would move the wrong one. The dory on the slip is the exception
+        /// (<see cref="DoryMendingDef.Mends"/>): bought and repaired at a yard, she is the one the launch asks for.
+        /// </summary>
+        public static bool HoldsBack(ShipwrightOffer offer) =>
+            SlipDoryStory.WithholdsPlayersBoat(GameServices.Save) && !DoryMendingDef.Mends(offer.BoatId);
+
+        /// <summary>
         /// The no-arg interaction entrypoint (what dev input / the future buy screen calls). Buys the
         /// wired offer with the wired wallet.
         /// </summary>
@@ -98,6 +107,11 @@ namespace HiddenHarbours.Economy
                 return false;
             }
             if (wallet == null) return false;
+            if (HoldsBack(offer))
+            {
+                Debug.Log($"[Shipwright] {offer.DisplayName} is not for sale yet: {CatalogBook.HeldBackStatus}");
+                return false;
+            }
 
             if (!wallet.TrySpend(offer.Price))
             {
@@ -105,7 +119,7 @@ namespace HiddenHarbours.Economy
                 return false;
             }
 
-            EventBus.Publish(new BoatPurchased(offer.BoatId, offer.Price, SellerDirectory.Resolve(_sellerId)));
+            EventBus.Publish(new BoatPurchased(offer.BoatId, offer.Price, SellerDirectory.Resolve(_sellerId), offer.DeliveryBerthId));
 
             // A boat bought in usable condition is repaired the moment it's owned; a damaged boat stays
             // unusable until TryRepair pays for it. Mark on the live save (no-op headless / no save).

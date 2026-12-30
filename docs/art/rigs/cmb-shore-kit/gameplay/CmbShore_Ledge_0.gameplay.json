@@ -1,0 +1,132 @@
+{
+ "schema": "hidden-harbours/cmb-shore-piece@1",
+ "generatedBy": "cmb-shore-kit/bake.cjs, CmbShorePieces 1.0 (2026-12-05: Group D)",
+ "key": "CmbShore_Ledge_0",
+ "piece": "ledge",
+ "kind": "cmbLedge",
+ "name": "A sandstone ledge",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina"
+ ],
+ "ids": [
+  "rock.cmb_point_ledge_1",
+  "rock.cmb_point_ledge_4"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbShore_Ledge_0.png",
+  "w": 123,
+  "h": 73,
+  "pivotPx": [
+   58,
+   44
+  ],
+  "pivotUnity": [
+   0.471545,
+   0.39726
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null,
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 4.4,
+  "d": 2.9,
+  "h": 1.02,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -1.794,
+   2.005
+  ],
+  "n": [
+   -1.353,
+   1.398
+  ],
+  "z": [
+   0,
+   1.02
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -2.4,
+  2.4,
+  -1.4,
+  1.4
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the ledge",
+   "pts": [
+    [
+     -1.794,
+     -0.692
+    ],
+    [
+     -0.966,
+     -1.353
+    ],
+    [
+     0.459,
+     -1.318
+    ],
+    [
+     1.719,
+     -0.696
+    ],
+    [
+     2.005,
+     0.205
+    ],
+    [
+     1.383,
+     0.957
+    ],
+    [
+     0.249,
+     1.398
+    ],
+    [
+     -1.171,
+     1.053
+    ],
+    [
+     -1.793,
+     0.309
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -1.353,
+  "pivotYOffsetUnits": -0.87,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "v": 0
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

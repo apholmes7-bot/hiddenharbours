@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_yardLight
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_yard_light
+  DisplayName: Yard light
+  RigKey: yardLight
+  SceneId: 
+  BakedOptionsJson: '{"h":7.5,"lights":true}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.3, y: -0.129, z: 0}
+  BoundsMax: {x: 0.3, y: 1.95, z: 7.5}
+  Frames:
+  - Sprite: {fileID: 6241835296323910790, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 27, y: 231}
+    NativePivot: {x: 13, y: 225}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 10, y: 221}
+  - Sprite: {fileID: -9093051864208238067, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 63, y: 222}
+    NativePivot: {x: 11, y: 215}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 8, y: 212}
+  - Sprite: {fileID: 3509239233197075278, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 74, y: 196}
+    NativePivot: {x: 8, y: 189}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 4, y: 186}
+  - Sprite: {fileID: -2185872403324087469, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 63, y: 196}
+    NativePivot: {x: 11, y: 189}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 8, y: 186}
+  - Sprite: {fileID: 4959982667035520532, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 27, y: 196}
+    NativePivot: {x: 13, y: 189}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 10, y: 186}
+  - Sprite: {fileID: -461313317742628867, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 63, y: 196}
+    NativePivot: {x: 51, y: 189}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 48, y: 186}
+  - Sprite: {fileID: 8966386372139675105, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 74, y: 196}
+    NativePivot: {x: 66, y: 189}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 62, y: 186}
+  - Sprite: {fileID: 1778672069527539681, guid: bed27f7af996deb46b4d3528812b5bb0, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 63, y: 222}
+    NativePivot: {x: 51, y: 215}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 48, y: 212}
+  CellSize: {x: 66, y: 224}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -0.16, y: -0.16}
+    - {x: 0.16, y: -0.16}
+    - {x: 0.16, y: 0.16}
+    - {x: -0.16, y: 0.16}
+  Anchors:
+  - Name: light
+    Position: {x: 0, y: 1.58, z: 7.04}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 1
+  Light:
+    Emitters:
+    - lamp
+    When: "o.lit, from the game\u2019s lamp rule (dusk to dawn; the plant while it
+      works)"
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"yardLight\",\"id\":\"prop.nmc_plant_yard_light\",\"name\":\"Yard
+    light\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the piece\u2019s
+    own frame: +x right, +y the show face, +z up from its ground point (the pivot)\",\"bounds\":{\"x\":[-0.3,0.3],\"y\":[-0.129,1.95],\"z\":[0,7.5]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-0.16,-0.16],[0.16,-0.16],[0.16,0.16],[-0.16,0.16]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":27,\"h\":231,\"pivot\":[13,225]},{\"dir\":1,\"w\":63,\"h\":222,\"pivot\":[51,215]},{\"dir\":2,\"w\":74,\"h\":196,\"pivot\":[66,189]},{\"dir\":3,\"w\":63,\"h\":196,\"pivot\":[51,189]},{\"dir\":4,\"w\":27,\"h\":196,\"pivot\":[13,189]},{\"dir\":5,\"w\":63,\"h\":196,\"pivot\":[11,189]},{\"dir\":6,\"w\":74,\"h\":196,\"pivot\":[8,189]},{\"dir\":7,\"w\":63,\"h\":222,\"pivot\":[11,215]}],\"anchors\":{\"light\":[0,1.58,7.04],\"lights\":[{\"id\":\"light.yard\",\"at\":[0,1.58,7.04],\"kind\":\"yard
+    light on its pole\",\"lamp\":\"high-pressure sodium\",\"colour\":\"#ff9330\",\"era\":\"mid\",\"atPx\":[13,48.9]}],\"px\":{\"light\":[13,48.9]}},\"options\":{\"h\":7.5,\"lights\":true},\"light\":{\"emitters\":[\"lamp\"],\"when\":\"o.lit,
+    from the game\u2019s lamp rule (dusk to dawn; the plant while it works)\"},\"notes\":\"A
+    utility pole with a single yard lamp on a 1.5 m arm toward local +y. Suggested
+    at the court\u2019s north-east and south-east corners and by the staff parking,
+    arms toward the court.\"}"
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

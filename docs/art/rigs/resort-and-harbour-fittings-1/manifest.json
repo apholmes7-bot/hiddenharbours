@@ -1,0 +1,7462 @@
+{
+ "kit": "resort-and-harbour-fittings-1",
+ "pixelsPerMetre": 32,
+ "elevationDeg": 40,
+ "pivot": "the floor centre of the footprint, the foot of the wall for a wall piece, its own foot for a table piece; pixels from the top left",
+ "bytes": 3812056,
+ "bytesByPlace": { "cumberland": 3155884, "ricePoint": 716936 },
+ "pictures": {
+  "rf_altarTable_S": {
+   "key": "altarTable",
+   "name": "Table with its cloth and candles",
+   "options": {},
+   "faces": "S",
+   "size": [ 64, 43 ],
+   "pivot": [ 32, 35 ],
+   "foot": [ -0.95, 0.95, -0.375, 0.375 ],
+   "height": 1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11008,
+   "usedBy": [
+    "church"
+   ],
+   "sha256": "f4b7de70094984ab036b820c71c3276ba85d6b0dd6c323afa069bb0d68ac8947"
+  },
+  "rf_backBar_78e14_S": {
+   "key": "backBar",
+   "name": "Back bar with its bottles",
+   "options": { "w": 5.6 },
+   "faces": "S",
+   "size": [ 184, 62 ],
+   "pivot": [ 92, 57 ],
+   "foot": [ -2.8, 2.8, -0.225, 0.225 ],
+   "height": 2.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 45632,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "60ef73e571e6eda8bc9d8349e5f9b5cd661be76d6da5d163065464b88dcca007"
+  },
+  "rf_bagStand_175a8_N": {
+   "key": "bagStand",
+   "name": "Bags on show",
+   "options": { "k": 6 },
+   "faces": "N",
+   "size": [ 98, 22 ],
+   "pivot": [ 48, 21 ],
+   "foot": [ -1.65, 1.65, -0.2, 0.2 ],
+   "height": 0.85,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 8624,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "08662dbcf5e591315197a33870feeba8301c25d2237f1c749abebf114eda4bef"
+  },
+  "rf_bagTrolleys_a7c60_S": {
+   "key": "bagTrolleys",
+   "name": "Bags on their trolleys",
+   "options": { "k": 4 },
+   "faces": "S",
+   "size": [ 78, 36 ],
+   "pivot": [ 39, 33 ],
+   "foot": [ -1.24, 1.24, -0.35, 0.35 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11232,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "d882132741b75861ac4e1472e37ecf09eabfdd61fde4e83438a9cf403b999c6e"
+  },
+  "rf_bagWall_11f81_S": {
+   "key": "bagWall",
+   "name": "Members’ bags in their racks",
+   "options": { "w": 6.4 },
+   "faces": "S",
+   "size": [ 208, 67 ],
+   "pivot": [ 104, 60 ],
+   "foot": [ -3.2, 3.2, -0.31, 0.31 ],
+   "height": 2.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.9 ] ] },
+   "bytes": 55744,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "535e00db91102f20bcac71c8f93f8a406c6334104c3fd8665d2c4a0812b14ca7"
+  },
+  "rf_ballBaskets_S": {
+   "key": "ballBaskets",
+   "name": "Baskets of balls",
+   "options": {},
+   "faces": "S",
+   "size": [ 40, 23 ],
+   "pivot": [ 20, 18 ],
+   "foot": [ -0.6, 0.6, -0.25, 0.25 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 3680,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "e4afe4a10a1c8361f8ed146a723acc9cef4a1cac74cc93eddd799d41651cb3b9"
+  },
+  "rf_barStool_7cdf8_S": {
+   "key": "barStool",
+   "name": "Bar stool",
+   "options": { "mat": "rfClub" },
+   "faces": "S",
+   "size": [ 14, 29 ],
+   "pivot": [ 7, 24 ],
+   "foot": [ -0.2, 0.2, -0.2, 0.2 ],
+   "height": 0.78,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.76 ] ] },
+   "bytes": 1624,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1ebfcbcd2dd0410bf438b88a8c3528a6e5356ae0fe3abf8d3a3b99a0f595bb62"
+  },
+  "rf_barStool_a3eba_S": {
+   "key": "barStool",
+   "name": "Bar stool",
+   "options": { "mat": "rfRed" },
+   "faces": "S",
+   "size": [ 14, 29 ],
+   "pivot": [ 7, 24 ],
+   "foot": [ -0.2, 0.2, -0.2, 0.2 ],
+   "height": 0.78,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.76 ] ] },
+   "bytes": 1624,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "530784a60205b4c543b18b0023a51d9c2c3b3b2e0502ada77d0f84d0b1ac0784"
+  },
+  "rf_barnPost_a2863_S": {
+   "key": "barnPost",
+   "name": "Barn post with its braces",
+   "options": { "h": 3.2 },
+   "faces": "S",
+   "size": [ 62, 90 ],
+   "pivot": [ 31, 86 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 2.7,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 22320,
+   "usedBy": [
+    "north_barn",
+    "south_barn"
+   ],
+   "sha256": "0223bde0dca37c7ef2b67e540c7dc23d3579bd86128cfce218e479bb6a30195c"
+  },
+  "rf_basinRow_10562_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 2, "mat": "rfTeal" },
+   "faces": "S",
+   "size": [ 50, 56 ],
+   "pivot": [ 25, 51 ],
+   "foot": [ -0.72, 0.72, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ -0.36, -0.6 ], [ 0.36, -0.6 ] ] },
+   "bytes": 11200,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "528dc5fb587a9e4f8f615e0acc25a92b22a14c643d07093993a9c6a9a62d3bbf"
+  },
+  "rf_basinRow_113d0_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfMoss", "mirror": 0 },
+   "faces": "S",
+   "size": [ 26, 35 ],
+   "pivot": [ 13, 30 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.03,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 3640,
+   "usedBy": [
+    "house_3"
+   ],
+   "sha256": "48e002ac36292f8f91bef4a020864d8b4183e78a8d9ca0b94fe9caf6fa6f0758"
+  },
+  "rf_basinRow_3c148_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfSun" },
+   "faces": "S",
+   "size": [ 26, 56 ],
+   "pivot": [ 13, 51 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 5824,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "ddbb9ebb1f2194e7b8a9049563af489ae0604bafdd44244908361dc56c8b2fb7"
+  },
+  "rf_basinRow_57ff2_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfSea" },
+   "faces": "S",
+   "size": [ 26, 56 ],
+   "pivot": [ 13, 51 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 5824,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "7ab1c5bb1313189f19cb53a87ac6027337d54c5d827ac1c3807e03ad250467de"
+  },
+  "rf_basinRow_6075d_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfClub" },
+   "faces": "S",
+   "size": [ 26, 56 ],
+   "pivot": [ 13, 51 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 5824,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "80ac7e1091a7245cee92e314edb813293e2a0179aa41b68cdb640ec05dbdf1c4"
+  },
+  "rf_basinRow_60ba9_E": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 2, "mat": "rfPlum", "mirror": 0 },
+   "faces": "E",
+   "size": [ 18, 52 ],
+   "pivot": [ 9, 37 ],
+   "foot": [ -0.72, 0.72, -0.25, 0.25 ],
+   "height": 1.03,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ -0.36, -0.6 ], [ 0.36, -0.6 ] ] },
+   "bytes": 3744,
+   "usedBy": [
+    "marina_washrooms"
+   ],
+   "sha256": "e5423cd7d2c871123d8d95ba98d33f258ef4f5d3c15718e437300b467b8a7d17"
+  },
+  "rf_basinRow_7f5d0_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfPlaid" },
+   "faces": "S",
+   "size": [ 26, 56 ],
+   "pivot": [ 13, 51 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 5824,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b3d16496e5c9dba479473cae741be69809cb03163937fbc918dddb53e1cc98da"
+  },
+  "rf_basinRow_8a854_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfRed", "mirror": 0 },
+   "faces": "S",
+   "size": [ 26, 35 ],
+   "pivot": [ 13, 30 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.03,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 3640,
+   "usedBy": [
+    "house_2"
+   ],
+   "sha256": "e1a91c34aef8342562c8998d71b7a1518944e0007df441cb696d0471d7fe16f3"
+  },
+  "rf_basinRow_8afcb_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfPlum" },
+   "faces": "S",
+   "size": [ 26, 56 ],
+   "pivot": [ 13, 51 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 5824,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "5f9ddc67ff03abbbd42a0688d444c28b26fdc5dd2e55a9e20ac7024e1367e410"
+  },
+  "rf_basinRow_9ac63_W": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 2, "mat": "rfSea", "mirror": 0 },
+   "faces": "W",
+   "size": [ 18, 52 ],
+   "pivot": [ 9, 37 ],
+   "foot": [ -0.72, 0.72, -0.25, 0.25 ],
+   "height": 1.03,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ -0.36, -0.6 ], [ 0.36, -0.6 ] ] },
+   "bytes": 3744,
+   "usedBy": [
+    "marina_washrooms"
+   ],
+   "sha256": "d80629e6c3134428bf68a71b69f2991aebd09fcbdb123708c2af7c9041495147"
+  },
+  "rf_basinRow_aeac3_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 2, "mat": "rfPlum" },
+   "faces": "S",
+   "size": [ 50, 56 ],
+   "pivot": [ 25, 51 ],
+   "foot": [ -0.72, 0.72, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ -0.36, -0.6 ], [ 0.36, -0.6 ] ] },
+   "bytes": 11200,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "4daaafed18506564fbe7a469d7ac37e1c528f272e0ad72348c1a7825b53c2638"
+  },
+  "rf_basinRow_d189a_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 1, "mat": "rfTeal" },
+   "faces": "S",
+   "size": [ 26, 56 ],
+   "pivot": [ 13, 51 ],
+   "foot": [ -0.36, 0.36, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.6 ] ] },
+   "bytes": 5824,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "d8e6183c07b615a90bae791795ac615b713463f4e0e8c149e34e8090f0ea2420"
+  },
+  "rf_basinRow_decd6_S": {
+   "key": "basinRow",
+   "name": "Row of basins",
+   "options": { "k": 2, "mat": "rfSea", "mirror": 1 },
+   "faces": "S",
+   "size": [ 50, 56 ],
+   "pivot": [ 25, 51 ],
+   "foot": [ -0.72, 0.72, -0.25, 0.25 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ -0.36, -0.6 ], [ 0.36, -0.6 ] ] },
+   "bytes": 11200,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "f38f05455010e08ffb01a5d3c0b2690b6656f86546367716a0b71a59324b58f5"
+  },
+  "rf_bellRope_S": {
+   "key": "bellRope",
+   "name": "Bell rope",
+   "options": {},
+   "faces": "S",
+   "size": [ 6, 71 ],
+   "pivot": [ 3, 85 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 3.4,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.6 ] ] },
+   "bytes": 1704,
+   "usedBy": [
+    "church"
+   ],
+   "sha256": "73b3f374ca5b34243d527419c9d5c65f4c227995ea112da32bd59f409f2b6f07"
+  },
+  "rf_bobbinRow_S": {
+   "key": "bobbinRow",
+   "name": "Bobbins on their wire",
+   "options": {},
+   "faces": "S",
+   "size": [ 66, 14 ],
+   "pivot": [ 33, 12 ],
+   "foot": [ -1, 1, -0.21, 0.21 ],
+   "height": 0.42,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3696,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "8480af3b3aa91503e7b9e86417f5d71c502bc673f266dcb01d8aabd2d5da7342"
+  },
+  "rf_booksWall_3901f_S": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 1.9, "mat": "tvBark" },
+   "faces": "S",
+   "size": [ 64, 60 ],
+   "pivot": [ 32, 55 ],
+   "foot": [ -0.95, 0.95, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 15360,
+   "usedBy": [
+    "marsh_cottage"
+   ],
+   "sha256": "07c83b822b4f1f7ea4f746948f998a1657e8c43eca866718be5dac6a156765ef"
+  },
+  "rf_booksWall_46a87_N": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 1.2, "seed": 8 },
+   "faces": "N",
+   "size": [ 42, 60 ],
+   "pivot": [ 21, 55 ],
+   "foot": [ -0.6, 0.6, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 10080,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "923a83bff4dc82b00c37f91cc04c533679efa6923a5e499e2c5295cfb1efad71"
+  },
+  "rf_booksWall_46f99_W": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 1.8, "seed": 5 },
+   "faces": "W",
+   "size": [ 14, 90 ],
+   "pivot": [ 7, 70 ],
+   "foot": [ -0.9, 0.9, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5040,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "59318415344d89f35f1685cceac1fdc2c845533300e5cbdc50b5cf3895c62efd"
+  },
+  "rf_booksWall_4a571_S": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 1.4 },
+   "faces": "S",
+   "size": [ 48, 60 ],
+   "pivot": [ 24, 55 ],
+   "foot": [ -0.7, 0.7, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11520,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "c93d8cf07747ede5dd174e62ada59c4a18eb43d9369dcabcc5e02398da01dfba"
+  },
+  "rf_booksWall_5a816_S": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 2, "seed": 3 },
+   "faces": "S",
+   "size": [ 68, 60 ],
+   "pivot": [ 34, 55 ],
+   "foot": [ -1, 1, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 16320,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "5d8ae1d61a210ed5a9107de092311aae0380d5e47333a9e4224c42f16a723d73"
+  },
+  "rf_booksWall_7eeb9_S": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 0.95, "mat": "tvOak" },
+   "faces": "S",
+   "size": [ 34, 60 ],
+   "pivot": [ 17, 55 ],
+   "foot": [ -0.475, 0.475, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 8160,
+   "usedBy": [
+    "cottage_3"
+   ],
+   "sha256": "aa2edc7ea2769d8ed3faa8d013eeec1d1d29a75eb7e0405383eb70c69c882808"
+  },
+  "rf_booksWall_98128_S": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 2.4 },
+   "faces": "S",
+   "size": [ 80, 60 ],
+   "pivot": [ 40, 55 ],
+   "foot": [ -1.2, 1.2, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 19200,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "93ce268966893808fb939738579ff340e1cfc361dee243c68067564e76b72478"
+  },
+  "rf_booksWall_bf6e2_S": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 2.4, "seed": 9 },
+   "faces": "S",
+   "size": [ 80, 60 ],
+   "pivot": [ 40, 55 ],
+   "foot": [ -1.2, 1.2, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 19200,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "2606c9b55727b2a920e99277075372eadecee7b50228ac9ead4ef9ab61dd3630"
+  },
+  "rf_booksWall_d7b5c_E": {
+   "key": "booksWall",
+   "name": "Bookcase",
+   "options": { "w": 1.6, "seed": 10 },
+   "faces": "E",
+   "size": [ 14, 85 ],
+   "pivot": [ 7, 68 ],
+   "foot": [ -0.8, 0.8, -0.2, 0.2 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4760,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "053dd98da1dde280d1c563e79416359b668f33b17f69f9683ab4101e39cba9f5"
+  },
+  "rf_boothStove_S": {
+   "key": "boothStove",
+   "name": "Little stove with its pipe",
+   "options": {},
+   "faces": "S",
+   "size": [ 16, 65 ],
+   "pivot": [ 8, 60 ],
+   "foot": [ -0.21, 0.21, -0.21, 0.21 ],
+   "height": 2.3,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, -0.2, 0.4 ],
+   "bytes": 4160,
+   "usedBy": [
+    "time_clock"
+   ],
+   "sha256": "948ced89b2faa934730e84aeaa6bee392052a522615e9a5d607766ea080eb375"
+  },
+  "rf_boothStove_S_lit": {
+   "key": "boothStove",
+   "name": "Little stove with its pipe",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 16, 65 ],
+   "pivot": [ 8, 60 ],
+   "foot": [ -0.21, 0.21, -0.21, 0.21 ],
+   "height": 2.3,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, -0.2, 0.4 ],
+   "bytes": 4160,
+   "usedBy": [
+    "time_clock"
+   ],
+   "sha256": "79e86dbca23c294f22e55f2bfd4f66ab25a3ea608bfc7a246d9f40411cdb7952"
+  },
+  "rf_bottleRack_S": {
+   "key": "bottleRack",
+   "name": "Bottle rack",
+   "options": {},
+   "faces": "S",
+   "size": [ 54, 46 ],
+   "pivot": [ 27, 41 ],
+   "foot": [ -0.8, 0.8, -0.2, 0.2 ],
+   "height": 1.5,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 9936,
+   "usedBy": [
+    "float_bar"
+   ],
+   "sha256": "360582595f522cd4059a3a4643fd1e5dda54d0b012e04200887c4f679ec85156"
+  },
+  "rf_bunkTwo_158ed_S": {
+   "key": "bunkTwo",
+   "name": "Bunks in two tiers",
+   "options": { "a": "rfPlaid", "b": "rfTeal" },
+   "faces": "S",
+   "size": [ 68, 64 ],
+   "pivot": [ 34, 53 ],
+   "foot": [ -1.025, 1.025, -0.45, 0.45 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0, 0.55 ], [ 0, 0, 1.4 ] ] },
+   "bytes": 17408,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "ed382c1674483188a23d740bef287da4d5b5809fa38792348ccddf6d45e6939d"
+  },
+  "rf_bunkTwo_58525_S": {
+   "key": "bunkTwo",
+   "name": "Bunks in two tiers",
+   "options": { "a": "rfTeal", "b": "rfPlaid" },
+   "faces": "S",
+   "size": [ 68, 64 ],
+   "pivot": [ 34, 53 ],
+   "foot": [ -1.025, 1.025, -0.45, 0.45 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0, 0.55 ], [ 0, 0, 1.4 ] ] },
+   "bytes": 17408,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "468f101cba4161aa9dfecb661e2f7feb52611ccfafc7688a0c6b4507187f2f65"
+  },
+  "rf_bunkTwo_9c695_S": {
+   "key": "bunkTwo",
+   "name": "Bunks in two tiers",
+   "options": { "a": "rfSun", "b": "rfSea" },
+   "faces": "S",
+   "size": [ 68, 64 ],
+   "pivot": [ 34, 53 ],
+   "foot": [ -1.025, 1.025, -0.45, 0.45 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0, 0.55 ], [ 0, 0, 1.4 ] ] },
+   "bytes": 17408,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "47151c4dfd890dccfb3fdf945ecdcb47f6ac03da715794dda4e74ac0b4b3df81"
+  },
+  "rf_bunkTwo_S": {
+   "key": "bunkTwo",
+   "name": "Bunks in two tiers",
+   "options": {},
+   "faces": "S",
+   "size": [ 68, 64 ],
+   "pivot": [ 34, 53 ],
+   "foot": [ -1.025, 1.025, -0.45, 0.45 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0, 0.55 ], [ 0, 0, 1.4 ] ] },
+   "bytes": 17408,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "7828df99dad8a593e051d3db99bc5926d18c256e05e226eaeaf4f72c4eb9ddda"
+  },
+  "rf_canoeRack_7f5f6_S": {
+   "key": "canoeRack",
+   "name": "Canoe on the wall",
+   "options": { "mat": "rfSea" },
+   "faces": "S",
+   "size": [ 118, 20 ],
+   "pivot": [ 59, 40 ],
+   "foot": [ -1.8, 1.8, -0.6, 0 ],
+   "height": 2.05,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 9440,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "7df4a3970e05e8c3900952c03f8ca1fbb9f6df36bb98208b72c11cec7bcf5984"
+  },
+  "rf_cardRack_S": {
+   "key": "cardRack",
+   "name": "Card rack",
+   "options": {},
+   "faces": "S",
+   "size": [ 18, 21 ],
+   "pivot": [ 9, 44 ],
+   "foot": [ -0.25, 0.25, -0.12, 0 ],
+   "height": 1.75,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1512,
+   "usedBy": [
+    "time_clock"
+   ],
+   "sha256": "cc0d67ec3e1f00e169964540703ac244f4c795e5cc291ca5ce3c0b3d291bce7e"
+  },
+  "rf_castRange_12faf_E": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfLinen" },
+   "faces": "E",
+   "size": [ 26, 70 ],
+   "pivot": [ 13, 60 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 7280,
+   "usedBy": [
+    "house_1"
+   ],
+   "sha256": "42688d89d9c15999d62323f5811a30ac4d3d0ec54a64cb371b364f739649a697"
+  },
+  "rf_castRange_12faf_E_lit": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfLinen", "lit": 1 },
+   "faces": "E",
+   "size": [ 26, 70 ],
+   "pivot": [ 13, 60 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 7280,
+   "usedBy": [
+    "house_1"
+   ],
+   "sha256": "42688d89d9c15999d62323f5811a30ac4d3d0ec54a64cb371b364f739649a697"
+  },
+  "rf_castRange_393f3_S": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfIron" },
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "south_farmhouse"
+   ],
+   "sha256": "3cacf7220638482ed5ec35252cfc8a2acb92be4a0c85140bd321749392d00587"
+  },
+  "rf_castRange_393f3_S_lit": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfIron", "lit": 1 },
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "south_farmhouse"
+   ],
+   "sha256": "3ec571f76850b5756562ade6d89dba53b61aca1963c017ba965f7cc6e113fcda"
+  },
+  "rf_castRange_7f5f6_N": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfSea" },
+   "faces": "N",
+   "size": [ 34, 63 ],
+   "pivot": [ 17, 55 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 8568,
+   "usedBy": [
+    "point_house"
+   ],
+   "sha256": "f47c9235785dbf2af775cfeac25059671d9ba880cee7b379a80a32f4238ca79a"
+  },
+  "rf_castRange_7f5f6_N_lit": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfSea", "lit": 1 },
+   "faces": "N",
+   "size": [ 34, 63 ],
+   "pivot": [ 17, 55 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 8568,
+   "usedBy": [
+    "point_house"
+   ],
+   "sha256": "f47c9235785dbf2af775cfeac25059671d9ba880cee7b379a80a32f4238ca79a"
+  },
+  "rf_castRange_N": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": {},
+   "faces": "N",
+   "size": [ 34, 63 ],
+   "pivot": [ 17, 55 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 8568,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "87a5c5188ade4793afe8e5e864aebe9897f5b4820ed272aa34109591cd464e6d"
+  },
+  "rf_castRange_N_lit": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "lit": 1 },
+   "faces": "N",
+   "size": [ 34, 63 ],
+   "pivot": [ 17, 55 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 8568,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "87a5c5188ade4793afe8e5e864aebe9897f5b4820ed272aa34109591cd464e6d"
+  },
+  "rf_castRange_S": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": {},
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "3cacf7220638482ed5ec35252cfc8a2acb92be4a0c85140bd321749392d00587"
+  },
+  "rf_castRange_S_lit": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "3ec571f76850b5756562ade6d89dba53b61aca1963c017ba965f7cc6e113fcda"
+  },
+  "rf_castRange_a25da_S": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfMoss" },
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "brook_house"
+   ],
+   "sha256": "67b4b0855717a59adab1f50a1f7f9749c46e93837721da29ecad5ea79e9df99f"
+  },
+  "rf_castRange_a25da_S_lit": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfMoss", "lit": 1 },
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "brook_house"
+   ],
+   "sha256": "e9f3d8981a3c648c59cb38b6a81699d8d90a91cf8a276e823f856bc8c70477d8"
+  },
+  "rf_castRange_b0049_S": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfTeal", "trim": "rfLinen" },
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "house_5"
+   ],
+   "sha256": "764786e8bcf97a71d47ea7d8aba081953ef17ec7df5312b755d61a9c2994a97d"
+  },
+  "rf_castRange_b0049_S_lit": {
+   "key": "castRange",
+   "name": "Kitchen range with its pipe",
+   "options": { "mat": "rfTeal", "trim": "rfLinen", "lit": 1 },
+   "faces": "S",
+   "size": [ 34, 73 ],
+   "pivot": [ 17, 65 ],
+   "foot": [ -0.5, 0.5, -0.36, 0.36 ],
+   "height": 2.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0.1, -0.78 ] ] },
+   "lamp": [ -0.22, -0.4, 0.5 ],
+   "bytes": 9928,
+   "usedBy": [
+    "house_5"
+   ],
+   "sha256": "e79de629d2899ab3a6f5a8b335a546710690740474e4063c98ba1b0e490ba32d"
+  },
+  "rf_chainHoist_S": {
+   "key": "chainHoist",
+   "name": "Chain hoist on its frame",
+   "options": {},
+   "faces": "S",
+   "size": [ 82, 87 ],
+   "pivot": [ 41, 75 ],
+   "foot": [ -1.3, 1.3, -0.5, 0.5 ],
+   "height": 3,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 28536,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "032593eb0ed42876a5e351face41cc3ac628d29975ba22ce4c9ad7fab9498c06"
+  },
+  "rf_changeBench_863d4_E": {
+   "key": "changeBench",
+   "name": "Changing bench",
+   "options": { "w": 1.2 },
+   "faces": "E",
+   "size": [ 14, 35 ],
+   "pivot": [ 7, 25 ],
+   "foot": [ -0.6, 0.6, -0.2, 0.2 ],
+   "height": 0.46,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.3, 0, 0.45 ], [ 0.3, 0, 0.45 ] ] },
+   "bytes": 1960,
+   "usedBy": [
+    "marina_washrooms"
+   ],
+   "sha256": "bf0445b54ec26c26643a70df65d5f003738f3889eb93ceb4be8d7b97579744e3"
+  },
+  "rf_changeBench_863d4_W": {
+   "key": "changeBench",
+   "name": "Changing bench",
+   "options": { "w": 1.2 },
+   "faces": "W",
+   "size": [ 14, 35 ],
+   "pivot": [ 7, 25 ],
+   "foot": [ -0.6, 0.6, -0.2, 0.2 ],
+   "height": 0.46,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.3, 0, 0.45 ], [ 0.3, 0, 0.45 ] ] },
+   "bytes": 1960,
+   "usedBy": [
+    "marina_washrooms"
+   ],
+   "sha256": "bf0445b54ec26c26643a70df65d5f003738f3889eb93ceb4be8d7b97579744e3"
+  },
+  "rf_changeBench_a0ad9_S": {
+   "key": "changeBench",
+   "name": "Changing bench",
+   "options": { "w": 1.3 },
+   "faces": "S",
+   "size": [ 44, 20 ],
+   "pivot": [ 22, 16 ],
+   "foot": [ -0.65, 0.65, -0.2, 0.2 ],
+   "height": 0.46,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.325, 0, 0.45 ], [ 0.325, 0, 0.45 ] ] },
+   "bytes": 3520,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "cc5bbe2958d6740d24173486782ca7d9f946bba4d3d8e87526bb40c1b9da9ce2"
+  },
+  "rf_chartCabinet_N": {
+   "key": "chartCabinet",
+   "name": "Chart cabinet",
+   "options": {},
+   "faces": "N",
+   "size": [ 48, 45 ],
+   "pivot": [ 24, 37 ],
+   "foot": [ -0.7, 0.7, -0.375, 0.375 ],
+   "height": 1.25,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "bytes": 8640,
+   "usedBy": [
+    "harbour_office"
+   ],
+   "sha256": "28bdd4421c3d3f3f4c5c63d7fe783f34ee8afd7adfdb0b6dc06e9aaeb2a05172"
+  },
+  "rf_chartCabinet_S": {
+   "key": "chartCabinet",
+   "name": "Chart cabinet",
+   "options": {},
+   "faces": "S",
+   "size": [ 48, 44 ],
+   "pivot": [ 24, 37 ],
+   "foot": [ -0.7, 0.7, -0.375, 0.375 ],
+   "height": 1.25,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "bytes": 8448,
+   "usedBy": [
+    "harbour_office"
+   ],
+   "sha256": "b0eedd33d2829ad968553c131396e6244d6d2f5582f797b1af3cda8d772239b2"
+  },
+  "rf_chartTable_41e4c_S": {
+   "key": "chartTable",
+   "name": "Chart table",
+   "options": { "w": 1.9 },
+   "faces": "S",
+   "size": [ 62, 41 ],
+   "pivot": [ 31, 33 ],
+   "foot": [ -0.95, 0.95, -0.475, 0.475 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -1 ] ] },
+   "bytes": 10168,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "2b94d4e8ad8bac5999834817daa63de7efeccb7e9238706f3d5e05786e908e3f"
+  },
+  "rf_clubChair_6feb3_E": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfSea", "pip": "rfSun" },
+   "faces": "E",
+   "size": [ 29, 40 ],
+   "pivot": [ 15, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "cottage_4"
+   ],
+   "sha256": "ac7f7e69c27ebe0b1a3038be042f54dbf51b78376da2747f6070986ae4bd1879"
+  },
+  "rf_clubChair_6feb3_W": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfSea", "pip": "rfSun" },
+   "faces": "W",
+   "size": [ 29, 40 ],
+   "pivot": [ 14, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "cottage_4"
+   ],
+   "sha256": "8dfc5b1bc075d6684d16dcd70b88e1694742d2de016b35bdc666350370f3ce92"
+  },
+  "rf_clubChair_7cdf8_E": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfClub" },
+   "faces": "E",
+   "size": [ 29, 40 ],
+   "pivot": [ 15, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "071f3e3c1e3505c1f507cf48f0e1e53cfc588355080854e752e41bf2929fc6c4"
+  },
+  "rf_clubChair_7cdf8_N": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfClub" },
+   "faces": "N",
+   "size": [ 32, 33 ],
+   "pivot": [ 16, 24 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4224,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "a583b9167e3136d72b10641e55899353ebe9a3b77ee06ccb76403388fc554e40"
+  },
+  "rf_clubChair_7cdf8_W": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfClub" },
+   "faces": "W",
+   "size": [ 29, 40 ],
+   "pivot": [ 14, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "1562802ed183b98c5898ed8a11897ee599b8408744c45bb03efd1c3a3ec50102"
+  },
+  "rf_clubChair_9fb51_E": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfLeather" },
+   "faces": "E",
+   "size": [ 29, 40 ],
+   "pivot": [ 15, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "d306ed8b12e7bce41848913e2a782eb5e9b8e98d060f6ac93f338684a6603a2c"
+  },
+  "rf_clubChair_9fb51_W": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfLeather" },
+   "faces": "W",
+   "size": [ 29, 40 ],
+   "pivot": [ 14, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "1b7ac964ba067ffeb1c7582720edb03f38aecd000df2a7148bcc26709fc3190f"
+  },
+  "rf_clubChair_W": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": {},
+   "faces": "W",
+   "size": [ 29, 40 ],
+   "pivot": [ 14, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1b7ac964ba067ffeb1c7582720edb03f38aecd000df2a7148bcc26709fc3190f"
+  },
+  "rf_clubChair_a68e6_E": {
+   "key": "clubChair",
+   "name": "Club chair",
+   "options": { "mat": "rfPlaid" },
+   "faces": "E",
+   "size": [ 29, 40 ],
+   "pivot": [ 15, 31 ],
+   "foot": [ -0.45, 0.45, -0.43, 0.43 ],
+   "height": 0.86,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.42 ] ] },
+   "bytes": 4640,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "bf548d4f7337486cde9cec014fa059098dfcd064ebb95106414d37789843bca7"
+  },
+  "rf_clubRack_5f678_S": {
+   "key": "clubRack",
+   "name": "Rack of clubs",
+   "options": { "w": 1.8 },
+   "faces": "S",
+   "size": [ 60, 33 ],
+   "pivot": [ 30, 27 ],
+   "foot": [ -0.9, 0.9, -0.25, 0.25 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "browse": [ [ 0, -0.8 ] ] },
+   "bytes": 7920,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "7beda6ea4c57822add65d060610e44987be498a5eddabe223ab0e5000b673fa4"
+  },
+  "rf_communionRail_a0ad9_S": {
+   "key": "communionRail",
+   "name": "Rail",
+   "options": { "w": 1.3 },
+   "faces": "S",
+   "size": [ 44, 22 ],
+   "pivot": [ 22, 20 ],
+   "foot": [ -0.65, 0.65, -0.11, 0.11 ],
+   "height": 0.72,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3872,
+   "usedBy": [
+    "church"
+   ],
+   "sha256": "f3f944b1fc084446e765b3a186cae19a8e2687a9bc74d12c3b414d03c4d8de79"
+  },
+  "rf_coursePlan_S": {
+   "key": "coursePlan",
+   "name": "Plan of the course",
+   "options": {},
+   "faces": "S",
+   "size": [ 82, 36 ],
+   "pivot": [ 41, 61 ],
+   "foot": [ -1.25, 1.25, -0.08, 0 ],
+   "height": 2.45,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 11808,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "87265804a13ad2515bfd68bb490a153a776bab5d854e4a354b337a53d681d379"
+  },
+  "rf_diningChair_06173_W": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfPlaid" },
+   "faces": "W",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "77eb86047eb97af4af947f2a007bbeb4cd202dc9ad8d2d3a16392f7f6efb693e"
+  },
+  "rf_diningChair_8129d_E": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfClub" },
+   "faces": "E",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "6ad4af82c4a62e5b40cf1e791d5a2fc5d959fa1c461fba76e0111f6f67025bb7"
+  },
+  "rf_diningChair_8129d_W": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfClub" },
+   "faces": "W",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "5779218077b3102144563595e30e9fca5cc184ea20632d7b0a16daac5a771855"
+  },
+  "rf_diningChair_a8926_W": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfSun" },
+   "faces": "W",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "9af833e147d2d939952d695e53fd29041c43917bb869246112261681997ff2c2"
+  },
+  "rf_diningChair_c5397_W": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfTeal" },
+   "faces": "W",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "94a6c6c892255c74d6f89411bf7107b151159616c4eb2b76f142777e1b8835bc"
+  },
+  "rf_diningChair_d25e5_E": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfSea" },
+   "faces": "E",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b796360e7a8d0fc8817b65680a5a8a9f818ae6337132c9d06774fa5349c86856"
+  },
+  "rf_diningChair_d25e5_N": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfSea" },
+   "faces": "N",
+   "size": [ 16, 26 ],
+   "pivot": [ 8, 21 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 1664,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "d609d8f33f79226a669e7b115640d4dc4f9b71293c2ec05cce2f3aea517df7d9"
+  },
+  "rf_diningChair_d25e5_S": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfSea" },
+   "faces": "S",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "69ba8fd34552a05b958c924fbe0f38bcabdddbfe9139a46940b3ea1ea575d9e2"
+  },
+  "rf_diningChair_d25e5_W": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfSea" },
+   "faces": "W",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "9c0d5cd521b612f20a07542fec30d9991451ffd2a0ec8be812994428e3f20759"
+  },
+  "rf_diningChair_f3258_E": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfMoss" },
+   "faces": "E",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "24313fcf1d164bc6c5c5782e021a76997ccf85b7b077685480c19c646ee2fa52"
+  },
+  "rf_diningChair_f3258_N": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfMoss" },
+   "faces": "N",
+   "size": [ 16, 26 ],
+   "pivot": [ 8, 21 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 1664,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "0d44082cab1286006559f4fe14a3e812ad9732d9772982b75a81f299856a52ce"
+  },
+  "rf_diningChair_f3258_S": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfMoss" },
+   "faces": "S",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "194ca95d29b094dbe1f51d6d557413b720c0fc9283e33c9d53ee3216eb56cf07"
+  },
+  "rf_diningChair_f3258_W": {
+   "key": "diningChair",
+   "name": "Dining chair",
+   "options": { "seat": "rfMoss" },
+   "faces": "W",
+   "size": [ 16, 33 ],
+   "pivot": [ 8, 28 ],
+   "foot": [ -0.23, 0.23, -0.23, 0.23 ],
+   "height": 0.96,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, 0, 0.46 ] ] },
+   "bytes": 2112,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b70f14644e5aa1c2278d065dc13e09df09b41c51f3574dccf8c5393275e56335"
+  },
+  "rf_diningTable_175a8_S": {
+   "key": "diningTable",
+   "name": "Dining table with its cloth",
+   "options": { "k": 6 },
+   "faces": "S",
+   "size": [ 62, 37 ],
+   "pivot": [ 31, 29 ],
+   "foot": [ -0.95, 0.95, -0.43, 0.43 ],
+   "height": 0.78,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 9176,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "74aeb43290f21aecb74bb960ae06ca334e9ce3b1b4dd300fd4cd8a41ae4d09a6"
+  },
+  "rf_diningTable_1a999_S": {
+   "key": "diningTable",
+   "name": "Dining table with its cloth",
+   "options": { "k": 2 },
+   "faces": "S",
+   "size": [ 28, 37 ],
+   "pivot": [ 14, 29 ],
+   "foot": [ -0.4, 0.4, -0.43, 0.43 ],
+   "height": 0.78,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4144,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "98c1c1ffb764fd89b8d675402e93f38bc37ffde01e203a82f8d1812491164951"
+  },
+  "rf_diningTable_a7c60_S": {
+   "key": "diningTable",
+   "name": "Dining table with its cloth",
+   "options": { "k": 4 },
+   "faces": "S",
+   "size": [ 42, 37 ],
+   "pivot": [ 21, 29 ],
+   "foot": [ -0.625, 0.625, -0.43, 0.43 ],
+   "height": 0.78,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 6216,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "cbb6f20717a16ec73121582c6871bde60f19ca8ddaab907ab0ccf56ca7cbde75"
+  },
+  "rf_drinksCooler_7f5f6_W": {
+   "key": "drinksCooler",
+   "name": "Drinks cooler",
+   "options": { "mat": "rfSea" },
+   "faces": "W",
+   "size": [ 25, 68 ],
+   "pivot": [ 13, 58 ],
+   "foot": [ -0.5, 0.5, -0.325, 0.325 ],
+   "height": 1.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.9 ] ] },
+   "lamp": [ 0, -0.3, 1.7 ],
+   "bytes": 6800,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "c7c4fc14a8f978f33278ac9d01d95ab2e9c2ccb209dfbbe712ec283ee9989bc7"
+  },
+  "rf_drinksCooler_7f5f6_W_lit": {
+   "key": "drinksCooler",
+   "name": "Drinks cooler",
+   "options": { "mat": "rfSea", "lit": 1 },
+   "faces": "W",
+   "size": [ 25, 68 ],
+   "pivot": [ 13, 58 ],
+   "foot": [ -0.5, 0.5, -0.325, 0.325 ],
+   "height": 1.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.9 ] ] },
+   "lamp": [ 0, -0.3, 1.7 ],
+   "bytes": 6800,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "c7c4fc14a8f978f33278ac9d01d95ab2e9c2ccb209dfbbe712ec283ee9989bc7"
+  },
+  "rf_drinksCooler_W": {
+   "key": "drinksCooler",
+   "name": "Drinks cooler",
+   "options": {},
+   "faces": "W",
+   "size": [ 25, 68 ],
+   "pivot": [ 13, 58 ],
+   "foot": [ -0.5, 0.5, -0.325, 0.325 ],
+   "height": 1.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.9 ] ] },
+   "lamp": [ 0, -0.3, 1.7 ],
+   "bytes": 6800,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "db0e8bd6ab8a0c41007227a2efb3ed5e34a5d1dabfa1e9a9563d2f9c5d88268c"
+  },
+  "rf_drinksCooler_W_lit": {
+   "key": "drinksCooler",
+   "name": "Drinks cooler",
+   "options": { "lit": 1 },
+   "faces": "W",
+   "size": [ 25, 68 ],
+   "pivot": [ 13, 58 ],
+   "foot": [ -0.5, 0.5, -0.325, 0.325 ],
+   "height": 1.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.9 ] ] },
+   "lamp": [ 0, -0.3, 1.7 ],
+   "bytes": 6800,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "db0e8bd6ab8a0c41007227a2efb3ed5e34a5d1dabfa1e9a9563d2f9c5d88268c"
+  },
+  "rf_dryLine_d6008_S": {
+   "key": "dryLine",
+   "name": "Drying line",
+   "options": { "w": 2 },
+   "faces": "S",
+   "size": [ 68, 52 ],
+   "pivot": [ 34, 48 ],
+   "foot": [ -1, 1, -0.15, 0.15 ],
+   "height": 1.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 14144,
+   "usedBy": [
+    "strand_house"
+   ],
+   "sha256": "56acce86deb2817332167a9715bbcb96691452e775f5d1a0f63393443b3da95c"
+  },
+  "rf_duckboard_498fe_S": {
+   "key": "duckboard",
+   "name": "Duckboard",
+   "options": { "w": 1.9, "d": 0.7 },
+   "faces": "S",
+   "size": [ 62, 17 ],
+   "pivot": [ 31, 9 ],
+   "foot": [ -0.95, 0.95, -0.35, 0.35 ],
+   "height": 0.05,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 4216,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "1f407a9b7f745ed6b7d8c10b8bdc2b4281173ae694b4846d53be6aeae3e2660f"
+  },
+  "rf_duckboard_8a599_S": {
+   "key": "duckboard",
+   "name": "Duckboard",
+   "options": { "w": 0.9, "d": 0.9 },
+   "faces": "S",
+   "size": [ 30, 21 ],
+   "pivot": [ 15, 11 ],
+   "foot": [ -0.45, 0.45, -0.45, 0.45 ],
+   "height": 0.05,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 2520,
+   "usedBy": [
+    "change_hut_2"
+   ],
+   "sha256": "434de21f8baf3f052f80b24d57a41c52a1de3731e8e61ff8b4bf01ca30afc62d"
+  },
+  "rf_duckboard_8dd6b_S": {
+   "key": "duckboard",
+   "name": "Duckboard",
+   "options": { "w": 0.9, "d": 0.8 },
+   "faces": "S",
+   "size": [ 30, 19 ],
+   "pivot": [ 15, 10 ],
+   "foot": [ -0.45, 0.45, -0.4, 0.4 ],
+   "height": 0.05,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 2280,
+   "usedBy": [
+    "change_hut_1"
+   ],
+   "sha256": "a377ec2f6f7936f023c83330a1aba6f330b6eb6cefa4e399279faa9d27072ecc"
+  },
+  "rf_floatLine_5f678_S": {
+   "key": "floatLine",
+   "name": "Floats on their line",
+   "options": { "w": 1.8 },
+   "faces": "S",
+   "size": [ 62, 19 ],
+   "pivot": [ 31, 50 ],
+   "foot": [ -0.9, 0.9, -0.26, 0 ],
+   "height": 2.1,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 4712,
+   "usedBy": [
+    "gear_store"
+   ],
+   "sha256": "9e0434455a7cda08c8d6c2eb4b6d7a931bfe49b2dc6f0bd3584ed014fd8b53f7"
+  },
+  "rf_floatLine_e257f_S": {
+   "key": "floatLine",
+   "name": "Floats on their line",
+   "options": { "w": 1.5 },
+   "faces": "S",
+   "size": [ 52, 19 ],
+   "pivot": [ 26, 50 ],
+   "foot": [ -0.75, 0.75, -0.26, 0 ],
+   "height": 2.1,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 3952,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "f871b933dc12982bec937a7f5b4f26ee9bd4f8b608cc1c03d5c52917864aa928"
+  },
+  "rf_font_S": {
+   "key": "font",
+   "name": "Font",
+   "options": {},
+   "faces": "S",
+   "size": [ 22, 38 ],
+   "pivot": [ 11, 31 ],
+   "foot": [ -0.35, 0.35, -0.35, 0.35 ],
+   "height": 1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3344,
+   "usedBy": [
+    "church"
+   ],
+   "sha256": "945e0945e70cd63b3335222a4a5565d7b5f1056a66e2795a1ed6c78ad8234efc"
+  },
+  "rf_fryer_S": {
+   "key": "fryer",
+   "name": "Fryer",
+   "options": {},
+   "faces": "S",
+   "size": [ 30, 45 ],
+   "pivot": [ 15, 39 ],
+   "foot": [ -0.45, 0.45, -0.35, 0.35 ],
+   "height": 1.25,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.8 ] ] },
+   "bytes": 5400,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "368980aa2d80a9d6f2971107db44ee137f3005c6397725c5f03153b81f9bd757"
+  },
+  "rf_gameTable_S": {
+   "key": "gameTable",
+   "name": "Table with a game laid out",
+   "options": {},
+   "faces": "S",
+   "size": [ 30, 37 ],
+   "pivot": [ 15, 28 ],
+   "foot": [ -0.45, 0.45, -0.45, 0.45 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4440,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "529a66eabfe4c310b28fa415b152a86d0dadb8245fbeddd48a5d989798b74059"
+  },
+  "rf_gardenRack_S": {
+   "key": "gardenRack",
+   "name": "Garden tools on the wall",
+   "options": {},
+   "faces": "S",
+   "size": [ 60, 24 ],
+   "pivot": [ 30, 47 ],
+   "foot": [ -0.9, 0.9, -0.14, 0 ],
+   "height": 1.95,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 5760,
+   "usedBy": [
+    "cart_shed",
+    "garage_5"
+   ],
+   "sha256": "e636031468ee343eaec930387c679075cf9460d7a29ddaab4f2a147ef5c7f03f"
+  },
+  "rf_goods_0a317_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "soap", "w": 0.74 },
+   "faces": "W",
+   "size": [ 10, 17 ],
+   "pivot": [ 5, 11 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 680,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "225bcb2d8ee7d4c3beeee793985e01bc97dba8fb21520dc1802f6be21ade1a6e"
+  },
+  "rf_goods_0d998_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "boxes", "w": 0.94 },
+   "faces": "S",
+   "size": [ 26, 10 ],
+   "pivot": [ 13, 8 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1040,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "b6cd90ca5a506d7cc21bdc3665458750f35932d8fb02df8c3859ccff70b36e8b"
+  },
+  "rf_goods_0eb0b_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "balls", "w": 1 },
+   "faces": "S",
+   "size": [ 26, 9 ],
+   "pivot": [ 13, 7 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 936,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "bf73d3c262c08f8ba72f195ebb295a1ab186fb3473dcb39bf24e4a8387a6af8c"
+  },
+  "rf_goods_11905_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "shirts", "w": 1 },
+   "faces": "S",
+   "size": [ 28, 9 ],
+   "pivot": [ 14, 7 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1008,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "0ac94b7199f18ddf88a55bcbd3373a44c6545fd60b1304aac711624e0619cc4e"
+  },
+  "rf_goods_12b8c_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "jars", "w": 0.74 },
+   "faces": "W",
+   "size": [ 10, 16 ],
+   "pivot": [ 5, 11 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 640,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "6fbcec2dae04b5835b47688f6264187b4da85c56cdff5d6059945474c93433c9"
+  },
+  "rf_goods_1dbdd_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "cabbages", "w": 0.94 },
+   "faces": "S",
+   "size": [ 22, 9 ],
+   "pivot": [ 11, 7 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 792,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "1ef3691f64268675df97b7f08f6746ec5981985be7ba12f1375578409d185b64"
+  },
+  "rf_goods_1fa6b_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "lamps", "w": 0.94 },
+   "faces": "S",
+   "size": [ 24, 12 ],
+   "pivot": [ 12, 10 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1152,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "b9da811e8584ae7fed6040e829ad111500aa8ed8ca4978851d67db8cccc61a24"
+  },
+  "rf_goods_38f2d_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "bottles", "w": 0.74 },
+   "faces": "W",
+   "size": [ 10, 19 ],
+   "pivot": [ 5, 13 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 760,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "4bbe3ab032a4208d60e98847629da099d5d50dc5bece4018bcd0cfce96aac265"
+  },
+  "rf_goods_3cdcc_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "milk", "w": 0.94 },
+   "faces": "S",
+   "size": [ 28, 11 ],
+   "pivot": [ 14, 9 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1232,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "4f3583ba2ad49aa6ca20cc6df29dbaa2c6eebeec65f86377e0224f56eb270be0"
+  },
+  "rf_goods_4ade1_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "lamps", "w": 1 },
+   "faces": "S",
+   "size": [ 24, 12 ],
+   "pivot": [ 12, 10 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1152,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "b9da811e8584ae7fed6040e829ad111500aa8ed8ca4978851d67db8cccc61a24"
+  },
+  "rf_goods_4b7f0_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "rope", "w": 0.65 },
+   "faces": "W",
+   "size": [ 14, 15 ],
+   "pivot": [ 7, 11 ],
+   "foot": [ -0.325, 0.325, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 840,
+   "usedBy": [
+    "gear_store"
+   ],
+   "sha256": "5689a855cf90a02c96acc88f8d0592c5c9fe8dd7438b927f54078148cbf789af"
+  },
+  "rf_goods_4d486_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "tins", "w": 0.74 },
+   "faces": "W",
+   "size": [ 10, 18 ],
+   "pivot": [ 5, 12 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 720,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "c813653e8d927582f24b5fc70dce772dd635412cb25659835dc38df1eccc629c"
+  },
+  "rf_goods_4d50a_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "gloves", "w": 0.9 },
+   "faces": "S",
+   "size": [ 26, 9 ],
+   "pivot": [ 13, 7 ],
+   "foot": [ -0.45, 0.45, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 936,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "351715ddf0d39c2486acaf7cf6192328bdfa04b9b7db498606bb88c3215a2f08"
+  },
+  "rf_goods_4f347_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "soap", "w": 0.76 },
+   "faces": "S",
+   "size": [ 22, 9 ],
+   "pivot": [ 11, 7 ],
+   "foot": [ -0.38, 0.38, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 792,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "10d8b39dac45513bedd7cf5fea1e6b5adda4d6b735b729b25a7d56b1078a6a11"
+  },
+  "rf_goods_51396_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "papers", "w": 0.94 },
+   "faces": "S",
+   "size": [ 26, 9 ],
+   "pivot": [ 13, 7 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 936,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "b0a14158a256bc170b71fbe7ec9b5e3bf6aebf68818e69234247be9a1b261b0c"
+  },
+  "rf_goods_58800_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "tins", "w": 0.94 },
+   "faces": "S",
+   "size": [ 28, 10 ],
+   "pivot": [ 14, 8 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1120,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "7d723fc5483dd01fd60a9eebf964efd2d4f59a5e83295af244f6caf27892e48a"
+  },
+  "rf_goods_5cc71_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "jars", "w": 0.76 },
+   "faces": "S",
+   "size": [ 20, 10 ],
+   "pivot": [ 10, 8 ],
+   "foot": [ -0.38, 0.38, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 800,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "8f938d5f3a354fcc0b02fa98709a3dd80e865bc779b87663ff942f6ebe334a14"
+  },
+  "rf_goods_5d335_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "shoes", "w": 1.5 },
+   "faces": "S",
+   "size": [ 42, 7 ],
+   "pivot": [ 21, 7 ],
+   "foot": [ -0.75, 0.75, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1176,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "4429db7fdea178731d07bcea0afbe81f161e7e1b705b8411b462f281cbf1f2e9"
+  },
+  "rf_goods_64221_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "shoes", "w": 1 },
+   "faces": "S",
+   "size": [ 22, 7 ],
+   "pivot": [ 11, 7 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 616,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "0ad5a5e4a23e39638b6adda4741e0ae1b6a3972ac0a2d3cc268f2951f6c206d0"
+  },
+  "rf_goods_665d4_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "boxes", "w": 0.76 },
+   "faces": "S",
+   "size": [ 18, 10 ],
+   "pivot": [ 9, 8 ],
+   "foot": [ -0.38, 0.38, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 720,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "e6a630a1ab37c9588f0dff9cce6a04f3ed23ebbd1fab8f2307e4605950e77276"
+  },
+  "rf_goods_78a67_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "balls", "w": 1.4 },
+   "faces": "S",
+   "size": [ 42, 9 ],
+   "pivot": [ 21, 7 ],
+   "foot": [ -0.7, 0.7, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1512,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "7a0f704b8e566888d8837557c17c1dbfee0b0771a9c6359d5e2fe57aec40b215"
+  },
+  "rf_goods_78c84_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "paint", "w": 0.94 },
+   "faces": "S",
+   "size": [ 22, 10 ],
+   "pivot": [ 11, 8 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 880,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "bdcf4223a568b02544cfe776528b47c4facec67c2b1c79017fd4f5afec626a8b"
+  },
+  "rf_goods_83963_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "bottles", "w": 0.94 },
+   "faces": "S",
+   "size": [ 28, 11 ],
+   "pivot": [ 14, 9 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1232,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "f24613070184d3ade3f71eaf3080ff21099a3e76f9c57109d6fac14c4d800595"
+  },
+  "rf_goods_87f1b_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "towels", "w": 0.74 },
+   "faces": "W",
+   "size": [ 10, 15 ],
+   "pivot": [ 5, 10 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 600,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "3e3d5234902bdfc7278eab44741160ffd0098b566432409b482a1fd754f73451"
+  },
+  "rf_goods_92654_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "bread", "w": 0.94 },
+   "faces": "S",
+   "size": [ 20, 9 ],
+   "pivot": [ 10, 7 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 720,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "32334aa53ecd6999ccc03869ac28ddd27b1097ce31eff7dbdddadc5260fbb527"
+  },
+  "rf_goods_9328a_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "charts", "w": 1 },
+   "faces": "S",
+   "size": [ 26, 9 ],
+   "pivot": [ 13, 7 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 936,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "52e66e702da46b82e1eab9bd93faeef3fcd0f79545253f91617f68ac99d9b3d0"
+  },
+  "rf_goods_94c93_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "rope", "w": 1 },
+   "faces": "S",
+   "size": [ 28, 11 ],
+   "pivot": [ 14, 9 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1232,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "97834416f588f7b6f984c07c074a5fc8af6f2f9869b4c52650add25dbac85167"
+  },
+  "rf_goods_99f7b_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "shackles", "w": 0.65 },
+   "faces": "W",
+   "size": [ 10, 11 ],
+   "pivot": [ 5, 8 ],
+   "foot": [ -0.325, 0.325, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 440,
+   "usedBy": [
+    "gear_store"
+   ],
+   "sha256": "0ced9c7e82ac4389826ed607117038d2bfaa5a9f20dc6c5204463074e76b1cc3"
+  },
+  "rf_goods_9f70b_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "paint", "w": 1 },
+   "faces": "S",
+   "size": [ 30, 10 ],
+   "pivot": [ 15, 8 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1200,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "ec7e0ecbcdd6ac3644852bd6b03fb3a3b71c5024b34714ef5d3beca06265bba1"
+  },
+  "rf_goods_a3da6_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "lamps", "w": 1.3 },
+   "faces": "W",
+   "size": [ 10, 26 ],
+   "pivot": [ 5, 17 ],
+   "foot": [ -0.65, 0.65, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1040,
+   "usedBy": [
+    "gear_store"
+   ],
+   "sha256": "5ee1f0408d5885e25f01eba6f4f2647d1d89cc78118bbbaf962abdffb694c743"
+  },
+  "rf_goods_a4b66_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "gloves", "w": 0.74 },
+   "faces": "W",
+   "size": [ 12, 13 ],
+   "pivot": [ 6, 9 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 624,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "e93c3207b26efe77030174da144b887e1ec054c34a15cb6b2930184955ab20a2"
+  },
+  "rf_goods_a5030_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "tins", "w": 0.76 },
+   "faces": "S",
+   "size": [ 22, 10 ],
+   "pivot": [ 11, 8 ],
+   "foot": [ -0.38, 0.38, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 880,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "234a7f265acc1346cf205af68a9c75a63de5e5808912288e586ed68d167207a4"
+  },
+  "rf_goods_a9ada_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "floats", "w": 0.65 },
+   "faces": "W",
+   "size": [ 10, 13 ],
+   "pivot": [ 5, 10 ],
+   "foot": [ -0.325, 0.325, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 520,
+   "usedBy": [
+    "gear_store"
+   ],
+   "sha256": "7b10069bfb3c50e421a665f3092c54d51b71e5391e95fc390f024398547a5c6f"
+  },
+  "rf_goods_bae68_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "vests", "w": 1.4 },
+   "faces": "S",
+   "size": [ 42, 10 ],
+   "pivot": [ 21, 8 ],
+   "foot": [ -0.7, 0.7, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1680,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "a1039a6e010841f6039310036da7ba64119a201470478ba80bf7b75154c431ff"
+  },
+  "rf_goods_c0f82_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "paint", "w": 0.65 },
+   "faces": "W",
+   "size": [ 12, 12 ],
+   "pivot": [ 6, 9 ],
+   "foot": [ -0.325, 0.325, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 576,
+   "usedBy": [
+    "gear_store"
+   ],
+   "sha256": "7d85c344ac7c6564c6b3296fc94fe56577dd6c59f2141243ffc6a0ed01c7679a"
+  },
+  "rf_goods_c42ba_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "caps", "w": 1 },
+   "faces": "S",
+   "size": [ 28, 9 ],
+   "pivot": [ 14, 7 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1008,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "d35fba7026a286bef5ef1b9a385d71ab3081f3f19462862ea587fcd3b213c40c"
+  },
+  "rf_goods_c50ae_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "flares", "w": 1 },
+   "faces": "S",
+   "size": [ 28, 11 ],
+   "pivot": [ 14, 9 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1232,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "7aeaa859933cbe618cedc9f37b0ef72f6b576feca287b4249fabd04fc911708b"
+  },
+  "rf_goods_cdba9_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "rope", "w": 0.94 },
+   "faces": "S",
+   "size": [ 20, 11 ],
+   "pivot": [ 10, 9 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 880,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "e5f1fa338e247ffc0df0bba3666197fd0e2a85c1069b3c2990b88a476ecc09ab"
+  },
+  "rf_goods_d23bb_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "boxes", "w": 0.74 },
+   "faces": "W",
+   "size": [ 12, 14 ],
+   "pivot": [ 6, 10 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 672,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "d965940a6bc704a5c2053f418322beb37fc5f1cfe0f780e2e1f106215e1ecc1a"
+  },
+  "rf_goods_d2894_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "charts", "w": 0.8 },
+   "faces": "S",
+   "size": [ 18, 9 ],
+   "pivot": [ 9, 7 ],
+   "foot": [ -0.4, 0.4, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 648,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "f5e3b9b1ba8bfc31afb399ffe68d9c841ebd2d6b368dcb1fa2c9de66ef485f8b"
+  },
+  "rf_goods_db1ac_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "apples", "w": 0.94 },
+   "faces": "S",
+   "size": [ 28, 9 ],
+   "pivot": [ 14, 7 ],
+   "foot": [ -0.47, 0.47, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1008,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "3a435b7a7357f440291c595acc72933c8447f03738b51149eb5a191081ae30b1"
+  },
+  "rf_goods_dc12c_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "floats", "w": 1 },
+   "faces": "S",
+   "size": [ 28, 11 ],
+   "pivot": [ 14, 9 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1232,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "6f7a56f74399a8bc43a3048012213b07c80b10ac1e9175df9deca95686f7a89f"
+  },
+  "rf_goods_f1fa3_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "shackles", "w": 1 },
+   "faces": "S",
+   "size": [ 26, 9 ],
+   "pivot": [ 13, 7 ],
+   "foot": [ -0.5, 0.5, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 936,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "d7447bf654884a1f23d20c56e153fbac0f2737e94f971d8395dba9e07e38801b"
+  },
+  "rf_goods_f5e91_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "balls", "w": 0.8 },
+   "faces": "S",
+   "size": [ 18, 9 ],
+   "pivot": [ 9, 7 ],
+   "foot": [ -0.4, 0.4, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 648,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "a780a8de3cc8b340243a5f4bdc403a556e43f226ce20e1b40e00c85cd69a8d28"
+  },
+  "rf_goods_f8b60_W": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "caps", "w": 0.74 },
+   "faces": "W",
+   "size": [ 14, 13 ],
+   "pivot": [ 7, 9 ],
+   "foot": [ -0.37, 0.37, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 728,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "592eaeb718d75ae0d917fcd3c14fa0e3251fee2eeb11f08e0640dc1b33db604b"
+  },
+  "rf_goods_fbe86_S": {
+   "key": "goods",
+   "name": "Goods for a shelf, one kind",
+   "options": { "kind": "towels", "w": 0.9 },
+   "faces": "S",
+   "size": [ 26, 9 ],
+   "pivot": [ 13, 7 ],
+   "foot": [ -0.45, 0.45, -0.15, 0.15 ],
+   "height": 0.35,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "bytes": 936,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "d6c72335931d3d5395755fed225ab81b3b908230e46d174071b654e61b947410"
+  },
+  "rf_grainBin_S": {
+   "key": "grainBin",
+   "name": "Grain bin",
+   "options": {},
+   "faces": "S",
+   "size": [ 61, 44 ],
+   "pivot": [ 31, 35 ],
+   "foot": [ -0.9, 0.9, -0.425, 0.425 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "bytes": 10736,
+   "usedBy": [
+    "south_barn"
+   ],
+   "sha256": "1a28f70f6043c7047e7e4c1f2fdcdef1db786d8f60f781580941cf05d8be6a93"
+  },
+  "rf_grainBin_W": {
+   "key": "grainBin",
+   "name": "Grain bin",
+   "options": {},
+   "faces": "W",
+   "size": [ 29, 66 ],
+   "pivot": [ 15, 46 ],
+   "foot": [ -0.9, 0.9, -0.425, 0.425 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "bytes": 7656,
+   "usedBy": [
+    "north_barn"
+   ],
+   "sha256": "c2f6318da6db97b94a05fb596daa8c99c4c052dcfa4aa02e12d7d443ea00f1ea"
+  },
+  "rf_grillTop_S": {
+   "key": "grillTop",
+   "name": "Flat grill under its hood",
+   "options": {},
+   "faces": "S",
+   "size": [ 46, 67 ],
+   "pivot": [ 23, 61 ],
+   "foot": [ -0.7, 0.7, -0.375, 0.375 ],
+   "height": 2.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.85 ] ] },
+   "bytes": 12328,
+   "usedBy": [
+    "beach_canteen",
+    "inn"
+   ],
+   "sha256": "94a56ae55625c69c0a631f7e90249133311e843cacd5c2432294bc9a246bb305"
+  },
+  "rf_guestBed_014a4_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1.6, "q": "rfClub", "run": "rfSea" },
+   "faces": "E",
+   "size": [ 70, 62 ],
+   "pivot": [ 35, 45 ],
+   "foot": [ -0.8, 0.8, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 17360,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "44209370e5d220aeb0c670937e7b82bc259a7ae3b87161475f42ae7a3f24fac7"
+  },
+  "rf_guestBed_044e8_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1.6, "q": "rfPlaid", "run": "rfTeal" },
+   "faces": "E",
+   "size": [ 70, 62 ],
+   "pivot": [ 35, 45 ],
+   "foot": [ -0.8, 0.8, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 17360,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "6cacd3c94f9b5277488ba5f0c315aea3bb9377044af0b8542e923ab0aa43c2df"
+  },
+  "rf_guestBed_1c5bb_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1, "q": "rfPlum", "run": "rfSun" },
+   "faces": "E",
+   "size": [ 70, 50 ],
+   "pivot": [ 35, 39 ],
+   "foot": [ -0.5, 0.5, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 14000,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "237e629ec36c11260cc0eb26441898659d9bbf29c4c52ed3a508bccdd829dd4c"
+  },
+  "rf_guestBed_25356_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1, "q": "rfTeal", "run": "rfPlaid" },
+   "faces": "E",
+   "size": [ 70, 50 ],
+   "pivot": [ 35, 39 ],
+   "foot": [ -0.5, 0.5, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 14000,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "22c4dbdc0b354f6cc7213c5367895aeff87ac1eea781122eb1ab01ef0327b00a"
+  },
+  "rf_guestBed_49d3c_W": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1, "mat": "rfWhite", "q": "rfTeal", "run": "rfLinen" },
+   "faces": "W",
+   "size": [ 70, 50 ],
+   "pivot": [ 35, 39 ],
+   "foot": [ -0.5, 0.5, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 14000,
+   "usedBy": [
+    "cottage_4"
+   ],
+   "sha256": "47d2408e90c633fbf895344c9d10d0d860731edd60011859f5e36c193477ee9b"
+  },
+  "rf_guestBed_5c287_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1.6, "q": "rfSea", "run": "rfClub" },
+   "faces": "E",
+   "size": [ 70, 62 ],
+   "pivot": [ 35, 45 ],
+   "foot": [ -0.8, 0.8, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 17360,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "9ae5b0ab0c5bfce589ffc1daa84b745e28876cb6ae3984825ee6a94fa6fed49a"
+  },
+  "rf_guestBed_9793a_S": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1.5, "mat": "rfWhite", "q": "rfPlaid", "run": "rfLinen" },
+   "faces": "S",
+   "size": [ 50, 73 ],
+   "pivot": [ 25, 50 ],
+   "foot": [ -0.75, 0.75, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 14600,
+   "usedBy": [
+    "cottage_3"
+   ],
+   "sha256": "2019502f301fbefef8ed03c9a35dfbba567e820baca47401d8a2d2f3bf069f46"
+  },
+  "rf_guestBed_a5df7_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1, "q": "rfClub", "run": "rfSea" },
+   "faces": "E",
+   "size": [ 70, 50 ],
+   "pivot": [ 35, 39 ],
+   "foot": [ -0.5, 0.5, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 14000,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "57068a28901dd1fe751d47ade5812b46aff5f48405cca4edba79ff726b2fdb95"
+  },
+  "rf_guestBed_a8b23_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1, "q": "rfSun", "run": "rfPlum" },
+   "faces": "E",
+   "size": [ 70, 50 ],
+   "pivot": [ 35, 39 ],
+   "foot": [ -0.5, 0.5, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 14000,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1c35cc978da5152024114e06ad794c45a919bf83a92ba594ac297f5d59ab63e5"
+  },
+  "rf_guestBed_b3e99_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1.5, "mat": "rfWhite", "q": "rfSea", "run": "rfSun" },
+   "faces": "E",
+   "size": [ 70, 60 ],
+   "pivot": [ 35, 44 ],
+   "foot": [ -0.75, 0.75, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 16800,
+   "usedBy": [
+    "cottage_1"
+   ],
+   "sha256": "6dff99e41005d0545e0f544ec37ec252ea2ca9d892d0d6520f6cb861ee024d1d"
+  },
+  "rf_guestBed_eebda_E": {
+   "key": "guestBed",
+   "name": "Guest bed",
+   "options": { "w": 1, "q": "rfPlaid", "run": "rfTeal" },
+   "faces": "E",
+   "size": [ 70, 50 ],
+   "pivot": [ 35, 39 ],
+   "foot": [ -0.5, 0.5, -1.05, 1.05 ],
+   "height": 1.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sleep": [ [ 0, 0.1, 0.55 ] ] },
+   "bytes": 14000,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "51a024e251b123b77a3e346f6da08b5a0561f607be843cc429155c327f9e044c"
+  },
+  "rf_guestDesk_S": {
+   "key": "guestDesk",
+   "name": "Guest’s desk and glass",
+   "options": {},
+   "faces": "S",
+   "size": [ 36, 49 ],
+   "pivot": [ 18, 43 ],
+   "foot": [ -0.525, 0.525, -0.25, 0.25 ],
+   "height": 1.55,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 7056,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "95a0cfa51dc47c11bcfd0e36634b017adaf233e7bb8e42af505ca7a6144f09fd"
+  },
+  "rf_guestWardrobe_E": {
+   "key": "guestWardrobe",
+   "name": "Guest’s wardrobe",
+   "options": {},
+   "faces": "E",
+   "size": [ 20, 72 ],
+   "pivot": [ 10, 61 ],
+   "foot": [ -0.55, 0.55, -0.29, 0.29 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.85 ] ] },
+   "bytes": 5760,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "04244750efd3146738b0ff3ad38d19e5f44175c555a115c2997ee98993409e82"
+  },
+  "rf_guestWardrobe_S": {
+   "key": "guestWardrobe",
+   "name": "Guest’s wardrobe",
+   "options": {},
+   "faces": "S",
+   "size": [ 38, 62 ],
+   "pivot": [ 19, 56 ],
+   "foot": [ -0.55, 0.55, -0.29, 0.29 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.85 ] ] },
+   "bytes": 9424,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1f778964b5b3cd47fd6090c3cb8955572d42f7eaada7410884f7c5923431be90"
+  },
+  "rf_handCart_S": {
+   "key": "handCart",
+   "name": "Barrow",
+   "options": {},
+   "faces": "S",
+   "size": [ 26, 35 ],
+   "pivot": [ 13, 29 ],
+   "foot": [ -0.4, 0.4, -0.75, 0.75 ],
+   "height": 0.7,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3640,
+   "usedBy": [
+    "north_barn",
+    "south_barn"
+   ],
+   "sha256": "bcf96eb3b4d1a0dc8dad2a47965bb77361cadac688005376e9c78367f36813bb"
+  },
+  "rf_handCart_b8176_S": {
+   "key": "handCart",
+   "name": "Barrow",
+   "options": { "load": 0 },
+   "faces": "S",
+   "size": [ 26, 34 ],
+   "pivot": [ 13, 28 ],
+   "foot": [ -0.4, 0.4, -0.75, 0.75 ],
+   "height": 0.7,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3536,
+   "usedBy": [
+    "garage_5",
+    "south_barn"
+   ],
+   "sha256": "3b9bf1b89e19c915f2ad57fab6d37167cae88cba57d7a9702a46153f02206370"
+  },
+  "rf_hatchCounter_cff3c_S": {
+   "key": "hatchCounter",
+   "name": "Hatch counter",
+   "options": { "w": 2.6 },
+   "faces": "S",
+   "size": [ 86, 41 ],
+   "pivot": [ 43, 35 ],
+   "foot": [ -1.3, 1.3, -0.275, 0.275 ],
+   "height": 1.08,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "serve": [ [ 0, 0.8 ] ] },
+   "bytes": 14104,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "3677e0004bc2ea4ee1d539e25f0981282de5599030dbbd9261fcc1298651a4cf"
+  },
+  "rf_hatchShutter_S": {
+   "key": "hatchShutter",
+   "name": "Hatch shutter, down",
+   "options": {},
+   "faces": "S",
+   "size": [ 82, 31 ],
+   "pivot": [ 41, 52 ],
+   "foot": [ -1.25, 1.25, -0.06, 0.06 ],
+   "height": 2.1,
+   "mount": "ground",
+   "walk": "behind",
+   "places": {},
+   "bytes": 10168,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "8f39f53590a4a9205de962dee1e55f401eca6632a0090e57985428acbc7e6bc0"
+  },
+  "rf_hayBales_02600_S": {
+   "key": "hayBales",
+   "name": "Hay bales",
+   "options": { "k": 3, "high": 2, "seed": 4 },
+   "faces": "S",
+   "size": [ 92, 38 ],
+   "pivot": [ 46, 29 ],
+   "foot": [ -1.425, 1.425, -0.375, 0.375 ],
+   "height": 0.84,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 13984,
+   "usedBy": [
+    "south_barn"
+   ],
+   "sha256": "ebee775665845fc8b16d250d606c8eca13f1d6333748bab9190b1d348e9d8120"
+  },
+  "rf_hayBales_5e0e4_S": {
+   "key": "hayBales",
+   "name": "Hay bales",
+   "options": { "k": 4, "high": 3 },
+   "faces": "S",
+   "size": [ 122, 48 ],
+   "pivot": [ 61, 39 ],
+   "foot": [ -1.9, 1.9, -0.375, 0.375 ],
+   "height": 1.26,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 23424,
+   "usedBy": [
+    "south_barn"
+   ],
+   "sha256": "7047a2848bed040d50dd770d160d9d9062ddc35e92ac541f11b09e5551c6b4c3"
+  },
+  "rf_hayBales_62eef_S": {
+   "key": "hayBales",
+   "name": "Hay bales",
+   "options": { "k": 2, "high": 3, "seed": 7 },
+   "faces": "S",
+   "size": [ 62, 48 ],
+   "pivot": [ 31, 39 ],
+   "foot": [ -0.95, 0.95, -0.375, 0.375 ],
+   "height": 1.26,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11904,
+   "usedBy": [
+    "north_barn"
+   ],
+   "sha256": "a1bffe25a4f027b7ac237db723d410eec8f8ff3e339d6b969b6340dcb5a5c11f"
+  },
+  "rf_hayBales_89c1f_S": {
+   "key": "hayBales",
+   "name": "Hay bales",
+   "options": { "k": 1, "high": 2 },
+   "faces": "S",
+   "size": [ 32, 28 ],
+   "pivot": [ 16, 19 ],
+   "foot": [ -0.475, 0.475, -0.375, 0.375 ],
+   "height": 0.84,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3584,
+   "usedBy": [
+    "south_barn"
+   ],
+   "sha256": "69db4aae88bc27dad116b1df0c3eacbe95c213d58a945b655dc95cedd3dbce05"
+  },
+  "rf_hayBales_f07b2_S": {
+   "key": "hayBales",
+   "name": "Hay bales",
+   "options": { "k": 3, "high": 2, "seed": 9 },
+   "faces": "S",
+   "size": [ 92, 38 ],
+   "pivot": [ 46, 29 ],
+   "foot": [ -1.425, 1.425, -0.375, 0.375 ],
+   "height": 0.84,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 13984,
+   "usedBy": [
+    "north_barn"
+   ],
+   "sha256": "23382d001d64ec08e088568d520dcc1266aa1782dd55c7ad816be011c5a9d29c"
+  },
+  "rf_hayMow_4b3ac_S": {
+   "key": "hayMow",
+   "name": "Hay in the mow",
+   "options": { "w": 6.2 },
+   "faces": "S",
+   "size": [ 200, 96 ],
+   "pivot": [ 100, 72 ],
+   "foot": [ -3.1, 3.1, -1.2, 1.2 ],
+   "height": 1.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 76800,
+   "usedBy": [
+    "south_barn"
+   ],
+   "sha256": "2600698a576b21c6d6a6e4e4023e3c9b1249c61b7bc982a58677af7d1e74736f"
+  },
+  "rf_hearthBrick_381aa_S": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 1.6 },
+   "faces": "S",
+   "size": [ 58, 81 ],
+   "pivot": [ 29, 71 ],
+   "foot": [ -0.8, 0.8, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 18792,
+   "usedBy": [
+    "house_4"
+   ],
+   "sha256": "5f7577b5f630826de2523371305aa42df3a0f4bd0d60d430d9e276c9828909fb"
+  },
+  "rf_hearthBrick_381aa_S_lit": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 1.6, "lit": 1 },
+   "faces": "S",
+   "size": [ 58, 81 ],
+   "pivot": [ 29, 71 ],
+   "foot": [ -0.8, 0.8, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 18792,
+   "usedBy": [
+    "house_4"
+   ],
+   "sha256": "e98d1ad1f51ff3d352e3fd90554b1df0dd7a7d51e81f8745889eab068448681f"
+  },
+  "rf_hearthBrick_41e4c_S": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 1.9 },
+   "faces": "S",
+   "size": [ 68, 81 ],
+   "pivot": [ 34, 71 ],
+   "foot": [ -0.95, 0.95, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 22032,
+   "usedBy": [
+    "house_3"
+   ],
+   "sha256": "0372f38a1f91aefb9f39fef2e8c91851861a02c7f65b1c0b182a5acc1aa2c1e1"
+  },
+  "rf_hearthBrick_41e4c_S_lit": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 1.9, "lit": 1 },
+   "faces": "S",
+   "size": [ 68, 81 ],
+   "pivot": [ 34, 71 ],
+   "foot": [ -0.95, 0.95, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 22032,
+   "usedBy": [
+    "house_3"
+   ],
+   "sha256": "e457b2f94b35a80f09d1120a964294c73b226619b500e2bc30a24b17d99c0074"
+  },
+  "rf_hearthBrick_5f678_S": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 1.8 },
+   "faces": "S",
+   "size": [ 64, 81 ],
+   "pivot": [ 32, 71 ],
+   "foot": [ -0.9, 0.9, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 20736,
+   "usedBy": [
+    "house_2"
+   ],
+   "sha256": "5b99a1bf41aa98f29b547239c570adf1f11a5de20cd41ff93ad579cd0d9652d0"
+  },
+  "rf_hearthBrick_5f678_S_lit": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 1.8, "lit": 1 },
+   "faces": "S",
+   "size": [ 64, 81 ],
+   "pivot": [ 32, 71 ],
+   "foot": [ -0.9, 0.9, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 20736,
+   "usedBy": [
+    "house_2"
+   ],
+   "sha256": "8581d58aab1b75a7e2985702e68151788952fff0011b2a81194bb68e4aa70887"
+  },
+  "rf_hearthBrick_d6008_S": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 2 },
+   "faces": "S",
+   "size": [ 72, 81 ],
+   "pivot": [ 36, 71 ],
+   "foot": [ -1, 1, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 23328,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "3ae8de45a6ffb4f48a2f865609f45b371749919fa577815cfc40c6d1caca967c"
+  },
+  "rf_hearthBrick_d6008_S_lit": {
+   "key": "hearthBrick",
+   "name": "Brick hearth, open to the room",
+   "options": { "w": 2, "lit": 1 },
+   "faces": "S",
+   "size": [ 72, 81 ],
+   "pivot": [ 36, 71 ],
+   "foot": [ -1, 1, -0.45, 0.45 ],
+   "height": 2.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 23328,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "d0a29565bfa378a75a27df7c8b237c5a58eebe0c515e388455636c002540abb5"
+  },
+  "rf_hearthStone_41d37_S": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 2.2 },
+   "faces": "S",
+   "size": [ 78, 86 ],
+   "pivot": [ 39, 76 ],
+   "foot": [ -1.1, 1.1, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 26832,
+   "usedBy": [
+    "house_7"
+   ],
+   "sha256": "2a17de17082636552e33175ff14cbf49acc662ea4beca64139c257d97fabec4e"
+  },
+  "rf_hearthStone_41d37_S_lit": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 2.2, "lit": 1 },
+   "faces": "S",
+   "size": [ 78, 86 ],
+   "pivot": [ 39, 76 ],
+   "foot": [ -1.1, 1.1, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 26832,
+   "usedBy": [
+    "house_7"
+   ],
+   "sha256": "5d6a38a520a53304bd57aa1056941045e28350b54f338c2c396f61729578bd52"
+  },
+  "rf_hearthStone_4a4d0_S": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 3 },
+   "faces": "S",
+   "size": [ 104, 86 ],
+   "pivot": [ 52, 76 ],
+   "foot": [ -1.5, 1.5, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 35776,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1efc06a2282e1d59392607ca002e742274a26e4f7c6ba289eead245b04033660"
+  },
+  "rf_hearthStone_4a4d0_S_lit": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 3, "lit": 1 },
+   "faces": "S",
+   "size": [ 104, 86 ],
+   "pivot": [ 52, 76 ],
+   "foot": [ -1.5, 1.5, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 35776,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b895f71e6624107c8d4000b3c77ac1f12c475f7c06c47ad3811a74c193d9ecd0"
+  },
+  "rf_hearthStone_cff3c_S": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 2.6 },
+   "faces": "S",
+   "size": [ 90, 86 ],
+   "pivot": [ 45, 76 ],
+   "foot": [ -1.3, 1.3, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 30960,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "726b616a3b771967eb758ea69fe23cbbd318b43fbba73cbb5faba3c410f8fa8e"
+  },
+  "rf_hearthStone_cff3c_S_lit": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 2.6, "lit": 1 },
+   "faces": "S",
+   "size": [ 90, 86 ],
+   "pivot": [ 45, 76 ],
+   "foot": [ -1.3, 1.3, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 30960,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "a427284aa32bf7a275e95ec6f790635f5f63e8f1bc1134acec0383c44e445b0c"
+  },
+  "rf_hearthStone_d6008_S": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 2 },
+   "faces": "S",
+   "size": [ 72, 86 ],
+   "pivot": [ 36, 76 ],
+   "foot": [ -1, 1, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 24768,
+   "usedBy": [
+    "north_farmhouse"
+   ],
+   "sha256": "a83f2e9c3ca55a9e8a7c050f26f089d7aa0cfe7f7726f9d3e354b6ab498e4ceb"
+  },
+  "rf_hearthStone_d6008_S_lit": {
+   "key": "hearthStone",
+   "name": "Stone hearth",
+   "options": { "w": 2, "lit": 1 },
+   "faces": "S",
+   "size": [ 72, 86 ],
+   "pivot": [ 36, 76 ],
+   "foot": [ -1, 1, -0.45, 0.45 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.8, -1.05 ] ] },
+   "lamp": [ 0, -0.5, 0.4 ],
+   "bytes": 24768,
+   "usedBy": [
+    "north_farmhouse"
+   ],
+   "sha256": "ea13e692db30c2585dcb0926afd5521d25686c7a9cb59b8c3f56962f4cad967e"
+  },
+  "rf_hookBench_8e9b0_S": {
+   "key": "hookBench",
+   "name": "Bench with its hooks",
+   "options": { "mat": "rfSea", "towel": "rfSun" },
+   "faces": "S",
+   "size": [ 34, 49 ],
+   "pivot": [ 17, 45 ],
+   "foot": [ -0.5, 0.5, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.02, 0.45 ] ] },
+   "bytes": 6664,
+   "usedBy": [
+    "change_hut_1"
+   ],
+   "sha256": "71e1651b2d551242de484a40373fba5c9c39676ca9d982a8fb7922cb87d143dd"
+  },
+  "rf_hookBench_b1a5c_S": {
+   "key": "hookBench",
+   "name": "Bench with its hooks",
+   "options": { "mat": "rfWhite", "towel": "rfSea" },
+   "faces": "S",
+   "size": [ 34, 49 ],
+   "pivot": [ 17, 45 ],
+   "foot": [ -0.5, 0.5, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.02, 0.45 ] ] },
+   "bytes": 6664,
+   "usedBy": [
+    "change_hut_2"
+   ],
+   "sha256": "74f6fc9e23916ae4c8852921007592691df50715fdb9f441e900ff5dc52916a7"
+  },
+  "rf_hookBench_e4f98_S": {
+   "key": "hookBench",
+   "name": "Bench with its hooks",
+   "options": { "mat": "rfSea", "towel": "rfRed" },
+   "faces": "S",
+   "size": [ 34, 49 ],
+   "pivot": [ 17, 45 ],
+   "foot": [ -0.5, 0.5, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.02, 0.45 ] ] },
+   "bytes": 6664,
+   "usedBy": [
+    "change_hut_1"
+   ],
+   "sha256": "c836ed26c5fada0b12eb83291b1612591da6e9fa039f6973d1e04fe597857f3c"
+  },
+  "rf_hookBench_f198e_S": {
+   "key": "hookBench",
+   "name": "Bench with its hooks",
+   "options": { "mat": "rfWhite", "towel": "rfLinen" },
+   "faces": "S",
+   "size": [ 34, 49 ],
+   "pivot": [ 17, 45 ],
+   "foot": [ -0.5, 0.5, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.02, 0.45 ] ] },
+   "bytes": 6664,
+   "usedBy": [
+    "change_hut_2"
+   ],
+   "sha256": "5944d02501685fd7a7ac1c8323e7b406177856e198a4cac7ee073d2ebc0bf1e9"
+  },
+  "rf_hookRail_4009d_S": {
+   "key": "hookRail",
+   "name": "Rail of hooks",
+   "options": { "w": 1.1, "on": "coats" },
+   "faces": "S",
+   "size": [ 38, 28 ],
+   "pivot": [ 19, 44 ],
+   "foot": [ -0.55, 0.55, -0.14, 0 ],
+   "height": 1.75,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 4256,
+   "usedBy": [
+    "ice_house",
+    "net_loft"
+   ],
+   "sha256": "3ae14fe4eab1ce7224e3e2ffee6ff93d8111ba11a19dd898e49c8650005a70f1"
+  },
+  "rf_hookRail_77f03_S": {
+   "key": "hookRail",
+   "name": "Rail of hooks",
+   "options": { "w": 1, "on": "coats" },
+   "faces": "S",
+   "size": [ 34, 28 ],
+   "pivot": [ 17, 44 ],
+   "foot": [ -0.5, 0.5, -0.14, 0 ],
+   "height": 1.75,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 3808,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "0ff8474c4a19faf8a42bd5395651c6df9d8b6a276f1dd4c1f9878ca8cb0d9f8d"
+  },
+  "rf_hookRail_e0386_S": {
+   "key": "hookRail",
+   "name": "Rail of hooks",
+   "options": { "w": 1.6, "on": "coats" },
+   "faces": "S",
+   "size": [ 54, 28 ],
+   "pivot": [ 27, 44 ],
+   "foot": [ -0.8, 0.8, -0.14, 0 ],
+   "height": 1.75,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 6048,
+   "usedBy": [
+    "cart_shed"
+   ],
+   "sha256": "2188280579bc92b9534fe981912bd91809cbff7e23426a1ae559751ff627cc73"
+  },
+  "rf_hullOnProps_S": {
+   "key": "hullOnProps",
+   "name": "Hull on props, bow to the doors",
+   "options": {},
+   "faces": "S",
+   "size": [ 130, 191 ],
+   "pivot": [ 65, 128 ],
+   "foot": [ -1.85, 1.85, -3.7, 3.7 ],
+   "height": 2.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -2.35, -1.5 ], [ 2.35, -1.5 ] ] },
+   "bytes": 99320,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "4baa9e56155b7ccb4b125b8f306bc5212ebe5ffc1d14a99abebcfd86307870da"
+  },
+  "rf_iceBinBar_S": {
+   "key": "iceBinBar",
+   "name": "Ice bin",
+   "options": {},
+   "faces": "S",
+   "size": [ 30, 37 ],
+   "pivot": [ 15, 32 ],
+   "foot": [ -0.45, 0.45, -0.3, 0.3 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4440,
+   "usedBy": [
+    "float_bar"
+   ],
+   "sha256": "d516a97ae436f4f5fe4343109978ad713682f43e4440ec395e136cd5acbcf4fd"
+  },
+  "rf_iceBinBig_feb28_S": {
+   "key": "iceBinBig",
+   "name": "Ice bin",
+   "options": { "w": 4.6 },
+   "faces": "S",
+   "size": [ 150, 80 ],
+   "pivot": [ 75, 58 ],
+   "foot": [ -2.3, 2.3, -1, 1 ],
+   "height": 1.5,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -1.35 ] ] },
+   "bytes": 48000,
+   "usedBy": [
+    "ice_house"
+   ],
+   "sha256": "5ec8a814da851e2da8014d12d1dfbeb3e788712b08987adc17982ddb29fd8343"
+  },
+  "rf_iceBlockStack_S": {
+   "key": "iceBlockStack",
+   "name": "Blocks of ice in sawdust",
+   "options": {},
+   "faces": "S",
+   "size": [ 66, 42 ],
+   "pivot": [ 33, 31 ],
+   "foot": [ -1, 1, -0.5, 0.5 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11088,
+   "usedBy": [
+    "ice_house"
+   ],
+   "sha256": "6f047078822638a8e0fbfb414b67c643b17e64c5b99f43c031802002d3c66350"
+  },
+  "rf_iceChute_E": {
+   "key": "iceChute",
+   "name": "Ice chute",
+   "options": {},
+   "faces": "E",
+   "size": [ 82, 85 ],
+   "pivot": [ 41, 74 ],
+   "foot": [ -0.5, 0.5, -1.3, 1.3 ],
+   "height": 2.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 27880,
+   "usedBy": [
+    "ice_house"
+   ],
+   "sha256": "e3838977af358a5a9fa6db877722615859e3957e788932cc6345874462037004"
+  },
+  "rf_iceMachine_S": {
+   "key": "iceMachine",
+   "name": "Ice machine: engine, flywheel and coils",
+   "options": {},
+   "faces": "S",
+   "size": [ 84, 65 ],
+   "pivot": [ 42, 53 ],
+   "foot": [ -1.3, 1.3, -0.6, 0.6 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.6, -1.2 ] ] },
+   "bytes": 21840,
+   "usedBy": [
+    "ice_house"
+   ],
+   "sha256": "1c3c083b7efe21a655bd39f6c6fc97b66864451b6d68fa1ea7eaba4ba8a78590"
+  },
+  "rf_junkBoxes_96946_N": {
+   "key": "junkBoxes",
+   "name": "Boxes left behind",
+   "options": { "seed": 7 },
+   "faces": "N",
+   "size": [ 39, 30 ],
+   "pivot": [ 20, 23 ],
+   "foot": [ -0.6, 0.6, -0.35, 0.35 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4680,
+   "usedBy": [
+    "garage_4"
+   ],
+   "sha256": "0ee674eb605d4e8bd9aa5d24f76a073d8260a7b2a3ef9cc3f2b3440d52779049"
+  },
+  "rf_junkBoxes_N": {
+   "key": "junkBoxes",
+   "name": "Boxes left behind",
+   "options": {},
+   "faces": "N",
+   "size": [ 39, 30 ],
+   "pivot": [ 20, 23 ],
+   "foot": [ -0.6, 0.6, -0.35, 0.35 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4680,
+   "usedBy": [
+    "garage_2",
+    "store"
+   ],
+   "sha256": "0ee674eb605d4e8bd9aa5d24f76a073d8260a7b2a3ef9cc3f2b3440d52779049"
+  },
+  "rf_junkBoxes_S": {
+   "key": "junkBoxes",
+   "name": "Boxes left behind",
+   "options": {},
+   "faces": "S",
+   "size": [ 39, 35 ],
+   "pivot": [ 19, 25 ],
+   "foot": [ -0.6, 0.6, -0.35, 0.35 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5460,
+   "usedBy": [
+    "harbour_office",
+    "inn",
+    "point_house",
+    "wharf_house"
+   ],
+   "sha256": "e16cf81942618b5aa4710009b4c939c57ffd609378b717e8a8e43aa22bfd2d7f"
+  },
+  "rf_junkBoxes_d53d8_N": {
+   "key": "junkBoxes",
+   "name": "Boxes left behind",
+   "options": { "seed": 4 },
+   "faces": "N",
+   "size": [ 39, 30 ],
+   "pivot": [ 20, 23 ],
+   "foot": [ -0.6, 0.6, -0.35, 0.35 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4680,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "0ee674eb605d4e8bd9aa5d24f76a073d8260a7b2a3ef9cc3f2b3440d52779049"
+  },
+  "rf_junkShelf_6cba3_W": {
+   "key": "junkShelf",
+   "name": "Shelf of tins and jars",
+   "options": { "seed": 5 },
+   "faces": "W",
+   "size": [ 14, 75 ],
+   "pivot": [ 7, 59 ],
+   "foot": [ -0.75, 0.75, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 4200,
+   "usedBy": [
+    "garage_2"
+   ],
+   "sha256": "7b44ef6275af50d808b13386a4d30ec7f136997f3b81ce2f6daa57d8f7a09310"
+  },
+  "rf_junkShelf_73b7b_S": {
+   "key": "junkShelf",
+   "name": "Shelf of tins and jars",
+   "options": { "seed": 11 },
+   "faces": "S",
+   "size": [ 50, 53 ],
+   "pivot": [ 25, 48 ],
+   "foot": [ -0.75, 0.75, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 10600,
+   "usedBy": [
+    "garage_7"
+   ],
+   "sha256": "ea942a0aa2e9b42d07a9956c98a10694a16e6e56c2b1d6e138d3cbb0d65fbc64"
+  },
+  "rf_junkShelf_b8c45_W": {
+   "key": "junkShelf",
+   "name": "Shelf of tins and jars",
+   "options": { "seed": 3 },
+   "faces": "W",
+   "size": [ 14, 75 ],
+   "pivot": [ 7, 59 ],
+   "foot": [ -0.75, 0.75, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 4200,
+   "usedBy": [
+    "garage_1"
+   ],
+   "sha256": "722d3723a36a44da7a11304235c8bef27a004e69fded22b7e520519493ddb9a0"
+  },
+  "rf_junkShelf_dc2cd_W": {
+   "key": "junkShelf",
+   "name": "Shelf of tins and jars",
+   "options": { "seed": 8 },
+   "faces": "W",
+   "size": [ 14, 75 ],
+   "pivot": [ 7, 59 ],
+   "foot": [ -0.75, 0.75, -0.21, 0.21 ],
+   "height": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 4200,
+   "usedBy": [
+    "garage_3"
+   ],
+   "sha256": "9ac0107d2f6e87848244a4fcd1ae47428da9ef4356d8eef0fb92c802f795f2d9"
+  },
+  "rf_keyBoard_70d7a_S": {
+   "key": "keyBoard",
+   "name": "Key board with its pigeonholes",
+   "options": { "w": 2.8 },
+   "faces": "S",
+   "size": [ 94, 58 ],
+   "pivot": [ 47, 57 ],
+   "foot": [ -1.4, 1.4, -0.15, 0.15 ],
+   "height": 2.15,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 21808,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "34b804a0531bc1f57067c71f257ea85165f90d4d2f214164ad1fbd9ce2d3e427"
+  },
+  "rf_kitchenTable_49d51_S": {
+   "key": "kitchenTable",
+   "name": "Kitchen table",
+   "options": { "w": 1.5, "d": 0.85, "mat": "tvOak", "leg": "tvOak", "on": "laid" },
+   "faces": "S",
+   "size": [ 50, 37 ],
+   "pivot": [ 25, 28 ],
+   "foot": [ -0.75, 0.75, -0.425, 0.425 ],
+   "height": 0.77,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 7400,
+   "usedBy": [
+    "north_farmhouse"
+   ],
+   "sha256": "05a92a9155207cf46eb8352b71166b56abcf64019f40b82f6d876598722a8e1c"
+  },
+  "rf_kitchenTable_b9d68_S": {
+   "key": "kitchenTable",
+   "name": "Kitchen table",
+   "options": { "w": 1.1, "d": 0.8, "leg": "rfMoss" },
+   "faces": "S",
+   "size": [ 38, 36 ],
+   "pivot": [ 19, 28 ],
+   "foot": [ -0.55, 0.55, -0.4, 0.4 ],
+   "height": 0.77,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5472,
+   "usedBy": [
+    "house_1"
+   ],
+   "sha256": "43fbff679c3bfd706fa1150e9829818fa2227d6491a1e2e6562d2cf4eb5c0be6"
+  },
+  "rf_kitchenTable_c0e23_S": {
+   "key": "kitchenTable",
+   "name": "Kitchen table",
+   "options": { "w": 1.5, "d": 0.85, "mat": "tvPine", "leg": "rfGrey", "on": "laid" },
+   "faces": "S",
+   "size": [ 50, 37 ],
+   "pivot": [ 25, 28 ],
+   "foot": [ -0.75, 0.75, -0.425, 0.425 ],
+   "height": 0.77,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 7400,
+   "usedBy": [
+    "strand_house"
+   ],
+   "sha256": "b4dd6a90788f287f874a43f179c0e49af30fad79a32f08a406a5301acd1c86a3"
+  },
+  "rf_kitchenTable_f492b_S": {
+   "key": "kitchenTable",
+   "name": "Kitchen table",
+   "options": { "w": 1.2, "d": 0.8, "leg": "rfGrey" },
+   "faces": "S",
+   "size": [ 40, 36 ],
+   "pivot": [ 20, 28 ],
+   "foot": [ -0.6, 0.6, -0.4, 0.4 ],
+   "height": 0.77,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5760,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "a6b41d9ffaee9418e3604a75d9f75636e95f8a72cddff38ffaa75f33aabcf5a9"
+  },
+  "rf_lampBulb_S": {
+   "key": "lampBulb",
+   "name": "Bulb under a tin shade, on its bracket",
+   "options": {},
+   "faces": "S",
+   "size": [ 14, 22 ],
+   "pivot": [ 7, 58 ],
+   "foot": [ -0.22, 0.22, -0.5, 0 ],
+   "height": 2.4,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, -0.32, 1.94 ],
+   "bytes": 1232,
+   "usedBy": [
+    "church",
+    "gear_store",
+    "hall",
+    "harbour_office",
+    "ice_house",
+    "net_loft",
+    "weigh_shed"
+   ],
+   "sha256": "1a7ccc8e273d856cb1a7a062eb11aef2019f7cf2d959529f4b0029590c56d356"
+  },
+  "rf_lampBulb_S_lit": {
+   "key": "lampBulb",
+   "name": "Bulb under a tin shade, on its bracket",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 14, 22 ],
+   "pivot": [ 7, 58 ],
+   "foot": [ -0.22, 0.22, -0.5, 0 ],
+   "height": 2.4,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, -0.32, 1.94 ],
+   "bytes": 1232,
+   "usedBy": [
+    "church",
+    "gear_store",
+    "hall",
+    "harbour_office",
+    "ice_house",
+    "net_loft",
+    "weigh_shed"
+   ],
+   "sha256": "fb1e7c0907558dd9e4f006e17401d7a64989fcd263a34ea6f7815c330412ded3"
+  },
+  "rf_lampBulb_a3eba_S": {
+   "key": "lampBulb",
+   "name": "Bulb under a tin shade, on its bracket",
+   "options": { "mat": "rfRed" },
+   "faces": "S",
+   "size": [ 14, 22 ],
+   "pivot": [ 7, 58 ],
+   "foot": [ -0.22, 0.22, -0.5, 0 ],
+   "height": 2.4,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, -0.32, 1.94 ],
+   "bytes": 1232,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "0c670d931b80730f2bfc376ab53520c6c4c2a485f2d58767bf2f607c698a1334"
+  },
+  "rf_lampBulb_a3eba_S_lit": {
+   "key": "lampBulb",
+   "name": "Bulb under a tin shade, on its bracket",
+   "options": { "mat": "rfRed", "lit": 1 },
+   "faces": "S",
+   "size": [ 14, 22 ],
+   "pivot": [ 7, 58 ],
+   "foot": [ -0.22, 0.22, -0.5, 0 ],
+   "height": 2.4,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, -0.32, 1.94 ],
+   "bytes": 1232,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "e4a23d2e0eff2ad0568b766ce3a066717359fbe8d78ecdce70fb4dbc13ea816d"
+  },
+  "rf_lampFloorM_2dd1e_S": {
+   "key": "lampFloorM",
+   "name": "Floor lamp, modern",
+   "options": { "mat": "tvBrass" },
+   "faces": "S",
+   "size": [ 14, 47 ],
+   "pivot": [ 7, 43 ],
+   "foot": [ -0.21, 0.21, -0.21, 0.21 ],
+   "height": 1.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, 0, 1.38 ],
+   "bytes": 2632,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "ef9e80e4711fc8da6cabfe391e6372b78a2d6a53fcba8ef78c22f09c40f388cb"
+  },
+  "rf_lampFloorM_2dd1e_S_lit": {
+   "key": "lampFloorM",
+   "name": "Floor lamp, modern",
+   "options": { "mat": "tvBrass", "lit": 1 },
+   "faces": "S",
+   "size": [ 14, 47 ],
+   "pivot": [ 7, 43 ],
+   "foot": [ -0.21, 0.21, -0.21, 0.21 ],
+   "height": 1.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, 0, 1.38 ],
+   "bytes": 2632,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "a1a15254380d3655082508fefe08eabe3336fd1088fa072f7e3daf785a60438e"
+  },
+  "rf_lampFloorM_S": {
+   "key": "lampFloorM",
+   "name": "Floor lamp, modern",
+   "options": {},
+   "faces": "S",
+   "size": [ 14, 47 ],
+   "pivot": [ 7, 43 ],
+   "foot": [ -0.21, 0.21, -0.21, 0.21 ],
+   "height": 1.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, 0, 1.38 ],
+   "bytes": 2632,
+   "usedBy": [
+    "boat_shed",
+    "clubhouse",
+    "inn"
+   ],
+   "sha256": "a33a0d0af112f93d955fe3067f0774e7883659cd1da57623e9f388a716fe6e02"
+  },
+  "rf_lampFloorM_S_lit": {
+   "key": "lampFloorM",
+   "name": "Floor lamp, modern",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 14, 47 ],
+   "pivot": [ 7, 43 ],
+   "foot": [ -0.21, 0.21, -0.21, 0.21 ],
+   "height": 1.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, 0, 1.38 ],
+   "bytes": 2632,
+   "usedBy": [
+    "boat_shed",
+    "clubhouse",
+    "inn"
+   ],
+   "sha256": "ad74fb80d1727015d34ec04501cd534aab412e031241d0bb86605234617fc72d"
+  },
+  "rf_lampPost_S": {
+   "key": "lampPost",
+   "name": "Work lamp on a post",
+   "options": {},
+   "faces": "S",
+   "size": [ 12, 52 ],
+   "pivot": [ 6, 48 ],
+   "foot": [ -0.18, 0.18, -0.18, 0.18 ],
+   "height": 1.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, -0.1, 1.6 ],
+   "bytes": 2496,
+   "usedBy": [
+    "harbour_office",
+    "ice_house",
+    "net_loft",
+    "north_barn",
+    "south_barn",
+    "store"
+   ],
+   "sha256": "eb7c3f8b84b8da6b94533e03bed6a83f40fd84bf455afcbe0eb1d944a048e2da"
+  },
+  "rf_lampPost_S_lit": {
+   "key": "lampPost",
+   "name": "Work lamp on a post",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 12, 52 ],
+   "pivot": [ 6, 48 ],
+   "foot": [ -0.18, 0.18, -0.18, 0.18 ],
+   "height": 1.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "lamp": [ 0, -0.1, 1.6 ],
+   "bytes": 2496,
+   "usedBy": [
+    "harbour_office",
+    "ice_house",
+    "net_loft",
+    "north_barn",
+    "south_barn",
+    "store"
+   ],
+   "sha256": "854c3ed78e1903e0c9bff1fe596b54daa0c4c2cb53ed4c818811d116ebe56f55"
+  },
+  "rf_lampTableM_53177_S": {
+   "key": "lampTableM",
+   "name": "Table lamp, modern",
+   "options": { "mat": "rfTeal" },
+   "faces": "S",
+   "size": [ 10, 17 ],
+   "pivot": [ 5, 14 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 0.5,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, 0, 0.36 ],
+   "bytes": 680,
+   "usedBy": [
+    "float_bar"
+   ],
+   "sha256": "d5a4ac1df0f0dfb4add394a7a2bd670bc73af46582d422197091aab60c6fbbcb"
+  },
+  "rf_lampTableM_53177_S_lit": {
+   "key": "lampTableM",
+   "name": "Table lamp, modern",
+   "options": { "mat": "rfTeal", "lit": 1 },
+   "faces": "S",
+   "size": [ 10, 17 ],
+   "pivot": [ 5, 14 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 0.5,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, 0, 0.36 ],
+   "bytes": 680,
+   "usedBy": [
+    "float_bar"
+   ],
+   "sha256": "23f1d14706b60119d6a8d22c2c15956a92aab944268d7eea533b64d5a67b81d8"
+  },
+  "rf_lampTableM_7cdf8_S": {
+   "key": "lampTableM",
+   "name": "Table lamp, modern",
+   "options": { "mat": "rfClub" },
+   "faces": "S",
+   "size": [ 10, 17 ],
+   "pivot": [ 5, 14 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 0.5,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, 0, 0.36 ],
+   "bytes": 680,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "d671d85a20388c3d328de4752a11119b8a2c4a1e42c4dc429ba872480c801b43"
+  },
+  "rf_lampTableM_7cdf8_S_lit": {
+   "key": "lampTableM",
+   "name": "Table lamp, modern",
+   "options": { "mat": "rfClub", "lit": 1 },
+   "faces": "S",
+   "size": [ 10, 17 ],
+   "pivot": [ 5, 14 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 0.5,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, 0, 0.36 ],
+   "bytes": 680,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "5f5e9e780395d34ff3199ca88ab65453cc3fd7a7fdb50d7c9e811b546870eacb"
+  },
+  "rf_lampTableM_S": {
+   "key": "lampTableM",
+   "name": "Table lamp, modern",
+   "options": {},
+   "faces": "S",
+   "size": [ 10, 17 ],
+   "pivot": [ 5, 14 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 0.5,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, 0, 0.36 ],
+   "bytes": 680,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "4fc90c67f582512387d886c7aef26b5b2acd7501ce3ffad688928804b5d3a624"
+  },
+  "rf_lampTableM_S_lit": {
+   "key": "lampTableM",
+   "name": "Table lamp, modern",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 10, 17 ],
+   "pivot": [ 5, 14 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 0.5,
+   "mount": "table",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, 0, 0.36 ],
+   "bytes": 680,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "6361b871b1ff5906ccd2ace8972840f72c680453de9825abb5ca1a84dadabad0"
+  },
+  "rf_lampWallM_S": {
+   "key": "lampWallM",
+   "name": "Wall lamp, modern",
+   "options": {},
+   "faces": "S",
+   "size": [ 18, 8 ],
+   "pivot": [ 9, 53 ],
+   "foot": [ -0.25, 0.25, -0.16, 0 ],
+   "height": 2.15,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, -0.12, 2 ],
+   "bytes": 576,
+   "usedBy": [
+    "boat_shed",
+    "clubhouse",
+    "inn",
+    "marina_office",
+    "marina_washrooms"
+   ],
+   "sha256": "d0b377485495243d9d425b39a64e5475e213e9637c926b84d2ea18c5abc668ab"
+  },
+  "rf_lampWallM_S_lit": {
+   "key": "lampWallM",
+   "name": "Wall lamp, modern",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 18, 8 ],
+   "pivot": [ 9, 53 ],
+   "foot": [ -0.25, 0.25, -0.16, 0 ],
+   "height": 2.15,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "lamp": [ 0, -0.12, 2 ],
+   "bytes": 576,
+   "usedBy": [
+    "boat_shed",
+    "clubhouse",
+    "inn",
+    "marina_office",
+    "marina_washrooms"
+   ],
+   "sha256": "451d19cbba54cfec7b499261c4e7986551def8b54e12dba3ee015d0008bb4213"
+  },
+  "rf_laundryBasket_S": {
+   "key": "laundryBasket",
+   "name": "Basket of washing",
+   "options": {},
+   "faces": "S",
+   "size": [ 24, 26 ],
+   "pivot": [ 12, 20 ],
+   "foot": [ -0.35, 0.35, -0.25, 0.25 ],
+   "height": 0.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2496,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "fd0fc3de62d159e1c7d7bfafd7d90d32023260b23ebabbfac13ff2b687140a9d"
+  },
+  "rf_laundryTubs_S": {
+   "key": "laundryTubs",
+   "name": "Laundry tubs and mangle",
+   "options": {},
+   "faces": "S",
+   "size": [ 65, 40 ],
+   "pivot": [ 33, 34 ],
+   "foot": [ -1, 1, -0.325, 0.325 ],
+   "height": 1.25,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ -0.4, -0.75 ] ] },
+   "bytes": 10400,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "8150ebdfb91d9b0d12e959d07e68b1d2a6738b3dedd05bd45ce20bf5258db268"
+  },
+  "rf_linenShelf_1edcf_S": {
+   "key": "linenShelf",
+   "name": "Linen shelves",
+   "options": { "w": 1.8, "seed": 13 },
+   "faces": "S",
+   "size": [ 60, 61 ],
+   "pivot": [ 30, 55 ],
+   "foot": [ -0.9, 0.9, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 14640,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "d4810dd027d0a47a13bf8ddd4623aaa3d5ce64e14c73af9cb026c09a4462ad58"
+  },
+  "rf_linenShelf_241c6_S": {
+   "key": "linenShelf",
+   "name": "Linen shelves",
+   "options": { "w": 2.6, "seed": 12 },
+   "faces": "S",
+   "size": [ 86, 61 ],
+   "pivot": [ 43, 55 ],
+   "foot": [ -1.3, 1.3, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 20984,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "5df1befda25aa5c483d6bacc1c57487a6a5930a4ceba132a8a300dbd247a92fd"
+  },
+  "rf_linenShelf_7a8ee_S": {
+   "key": "linenShelf",
+   "name": "Linen shelves",
+   "options": { "w": 2.4, "seed": 7 },
+   "faces": "S",
+   "size": [ 80, 61 ],
+   "pivot": [ 40, 55 ],
+   "foot": [ -1.2, 1.2, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 19520,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "adfbe14e0d8372062c4c3894e02ea4306127a044c33bfd5bb44c68ca11037587"
+  },
+  "rf_linenShelf_7af2f_W": {
+   "key": "linenShelf",
+   "name": "Linen shelves",
+   "options": { "w": 1.6, "seed": 2 },
+   "faces": "W",
+   "size": [ 18, 84 ],
+   "pivot": [ 9, 67 ],
+   "foot": [ -0.8, 0.8, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 6048,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "7e4fc46c907a2d0652d69a0a5986a683d8615d73624b6cdb819a94432b4436dc"
+  },
+  "rf_linenShelf_98128_S": {
+   "key": "linenShelf",
+   "name": "Linen shelves",
+   "options": { "w": 2.4 },
+   "faces": "S",
+   "size": [ 80, 61 ],
+   "pivot": [ 40, 55 ],
+   "foot": [ -1.2, 1.2, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 19520,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "7a3213a2659d237fc4436375a9ac8635e02d255a78e6c9ff146711ced2003adb"
+  },
+  "rf_linenShelf_a3de1_S": {
+   "key": "linenShelf",
+   "name": "Linen shelves",
+   "options": { "w": 2.6, "seed": 11 },
+   "faces": "S",
+   "size": [ 86, 61 ],
+   "pivot": [ 43, 55 ],
+   "foot": [ -1.3, 1.3, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 20984,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b87f1bc912018c77dfac2c259334a48cb1bbd118648b4d20005d84a7925d01b2"
+  },
+  "rf_linenShelf_b7717_S": {
+   "key": "linenShelf",
+   "name": "Linen shelves",
+   "options": { "w": 2, "seed": 4 },
+   "faces": "S",
+   "size": [ 68, 61 ],
+   "pivot": [ 34, 55 ],
+   "foot": [ -1, 1, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 16592,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "f89568c23d153010703327b0fb190559b0c8f2b460afcaf2f6ba82558ba71ef4"
+  },
+  "rf_loftHoist_S": {
+   "key": "loftHoist",
+   "name": "Net hoist over the trap",
+   "options": {},
+   "faces": "S",
+   "size": [ 78, 76 ],
+   "pivot": [ 39, 70 ],
+   "foot": [ -1.2, 1.2, -0.25, 0.25 ],
+   "height": 2.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 23712,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "f7daa4fdac263916e587f25282d2171232f580e666d18a6537dbe94efca80a87"
+  },
+  "rf_loftLadder_S": {
+   "key": "loftLadder",
+   "name": "Loft ladder",
+   "options": {},
+   "faces": "S",
+   "size": [ 22, 93 ],
+   "pivot": [ 11, 83 ],
+   "foot": [ -0.35, 0.35, -0.45, 0.45 ],
+   "height": 3,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.9 ] ] },
+   "bytes": 8184,
+   "usedBy": [
+    "ice_house",
+    "north_barn",
+    "south_barn"
+   ],
+   "sha256": "66ecb4b6c52982d6c1c602aeedec23dd6065719638a083a36aa3342afc0c6880"
+  },
+  "rf_longBar_4b3ac_S": {
+   "key": "longBar",
+   "name": "Long bar",
+   "options": { "w": 6.2 },
+   "faces": "S",
+   "size": [ 200, 43 ],
+   "pivot": [ 100, 37 ],
+   "foot": [ -3.1, 3.1, -0.4, 0.4 ],
+   "height": 1.14,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "serve": [ [ 0, 0.95 ] ], "stand": [ [ -2.066666666666667, -0.95 ], [ 2.066666666666667, -0.95 ] ] },
+   "bytes": 34400,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "574fd9c5ba8c744de0c16542edcc92351bc554b123570274e1b0f0e53d3c4230"
+  },
+  "rf_loungeSofa_05fe2_S": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 2.4, "mat": "rfPlum", "pil": "rfSun" },
+   "faces": "S",
+   "size": [ 80, 43 ],
+   "pivot": [ 40, 33 ],
+   "foot": [ -1.2, 1.2, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.6, -0.1, 0.44 ], [ 0.6, -0.1, 0.44 ] ] },
+   "bytes": 13760,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1d84a0a3ec44c9fd7fc6d6eb682339dfd9ca683889c263419f7ef517e2fac182"
+  },
+  "rf_loungeSofa_0aaa0_N": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 2.2, "mat": "rfPlum", "pil": "rfLinen" },
+   "faces": "N",
+   "size": [ 74, 36 ],
+   "pivot": [ 37, 26 ],
+   "foot": [ -1.1, 1.1, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.55, -0.1, 0.44 ], [ 0.55, -0.1, 0.44 ] ] },
+   "bytes": 10656,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "f472808d1a42a20fe76f2aae7a958d85e2531c24a2f5085ca1df189aa779e28b"
+  },
+  "rf_loungeSofa_12248_N": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 2.2, "mat": "rfTeal" },
+   "faces": "N",
+   "size": [ 74, 36 ],
+   "pivot": [ 37, 26 ],
+   "foot": [ -1.1, 1.1, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.55, -0.1, 0.44 ], [ 0.55, -0.1, 0.44 ] ] },
+   "bytes": 10656,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b0db4c0f5e38a50f18bb5dcc2e20d78c2d9216653f2d3123f4c8f84dc47f747f"
+  },
+  "rf_loungeSofa_17f95_N": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 1.9, "mat": "rfLinen", "pil": "rfMoss" },
+   "faces": "N",
+   "size": [ 64, 36 ],
+   "pivot": [ 32, 26 ],
+   "foot": [ -0.95, 0.95, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.475, -0.1, 0.44 ], [ 0.475, -0.1, 0.44 ] ] },
+   "bytes": 9216,
+   "usedBy": [
+    "house_3"
+   ],
+   "sha256": "1abf381b6765c0ae26a819f6aefcbb8a396c755c8758c40ace0afab463f54996"
+  },
+  "rf_loungeSofa_41e4c_E": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 1.9 },
+   "faces": "E",
+   "size": [ 31, 62 ],
+   "pivot": [ 16, 43 ],
+   "foot": [ -0.95, 0.95, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.475, -0.1, 0.44 ], [ 0.475, -0.1, 0.44 ] ] },
+   "bytes": 7688,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "9b09ccda9779e9143e588db7d694321ca72709b15f483ec7630942929674262c"
+  },
+  "rf_loungeSofa_426de_W": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 1.9, "mat": "rfMoss" },
+   "faces": "W",
+   "size": [ 31, 62 ],
+   "pivot": [ 15, 43 ],
+   "foot": [ -0.95, 0.95, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.475, -0.1, 0.44 ], [ 0.475, -0.1, 0.44 ] ] },
+   "bytes": 7688,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "51fc1182213f928ab96450e15295145cd9e7f4130a4aab0dd9ba2919a25513cd"
+  },
+  "rf_loungeSofa_4718e_N": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 1.7, "mat": "rfSea", "pil": "rfRed" },
+   "faces": "N",
+   "size": [ 58, 36 ],
+   "pivot": [ 29, 26 ],
+   "foot": [ -0.85, 0.85, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.425, -0.1, 0.44 ], [ 0.425, -0.1, 0.44 ] ] },
+   "bytes": 8352,
+   "usedBy": [
+    "house_2"
+   ],
+   "sha256": "936fbfa7a343c0f21d211cdb260501a30626471eef45d4cb3aaac356707daa75"
+  },
+  "rf_loungeSofa_6c175_N": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 1.8, "mat": "rfSun", "pil": "rfSea" },
+   "faces": "N",
+   "size": [ 60, 36 ],
+   "pivot": [ 30, 26 ],
+   "foot": [ -0.9, 0.9, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.45, -0.1, 0.44 ], [ 0.45, -0.1, 0.44 ] ] },
+   "bytes": 8640,
+   "usedBy": [
+    "cottage_1"
+   ],
+   "sha256": "8efc2a066942b695fc7dc48bc915b9672e22cd48b2887841efe1de3cf9368f96"
+  },
+  "rf_loungeSofa_a1ba8_W": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 2.2, "mat": "rfMoss" },
+   "faces": "W",
+   "size": [ 31, 68 ],
+   "pivot": [ 15, 46 ],
+   "foot": [ -1.1, 1.1, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.55, -0.1, 0.44 ], [ 0.55, -0.1, 0.44 ] ] },
+   "bytes": 8432,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "11cf8daed08140d7b0582d7c7b1d94cdde348f835bec1adf67be04a3f2dcee49"
+  },
+  "rf_loungeSofa_c9ae2_E": {
+   "key": "loungeSofa",
+   "name": "Lounge sofa",
+   "options": { "w": 2.4, "mat": "rfClub" },
+   "faces": "E",
+   "size": [ 31, 72 ],
+   "pivot": [ 16, 48 ],
+   "foot": [ -1.2, 1.2, -0.475, 0.475 ],
+   "height": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.6, -0.1, 0.44 ], [ 0.6, -0.1, 0.44 ] ] },
+   "bytes": 8928,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "44d3b93b16247f0145416dba90409e64667502d6606ac5438f688e29fedbb372"
+  },
+  "rf_lowTable_0de52_S": {
+   "key": "lowTable",
+   "name": "Low table",
+   "options": { "w": 1.3, "d": 0.7 },
+   "faces": "S",
+   "size": [ 44, 26 ],
+   "pivot": [ 22, 18 ],
+   "foot": [ -0.65, 0.65, -0.35, 0.35 ],
+   "height": 0.42,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4576,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "510ff76dce1cf8e61cf5adca10ad21613ddb6cf37a862a32006b4dc082be9a2e"
+  },
+  "rf_lowTable_2dffe_S": {
+   "key": "lowTable",
+   "name": "Low table",
+   "options": { "w": 1.1, "d": 0.6, "on": "flowers" },
+   "faces": "S",
+   "size": [ 38, 28 ],
+   "pivot": [ 19, 21 ],
+   "foot": [ -0.55, 0.55, -0.3, 0.3 ],
+   "height": 0.42,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4256,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "3f5996c205f746b3b477777b6a3a0d83cea89cd247fc8a6f224b4dd587e39b1d"
+  },
+  "rf_lowTable_b41d2_S": {
+   "key": "lowTable",
+   "name": "Low table",
+   "options": { "w": 1.1, "d": 0.6 },
+   "faces": "S",
+   "size": [ 38, 24 ],
+   "pivot": [ 19, 17 ],
+   "foot": [ -0.55, 0.55, -0.3, 0.3 ],
+   "height": 0.42,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3648,
+   "usedBy": [
+    "clubhouse",
+    "inn"
+   ],
+   "sha256": "4322b65f72bb9aed5efed05d58a16230bf61757514b73d7985879bebda91863d"
+  },
+  "rf_lowTable_d4970_S": {
+   "key": "lowTable",
+   "name": "Low table",
+   "options": { "w": 0.7, "d": 0.7 },
+   "faces": "S",
+   "size": [ 24, 26 ],
+   "pivot": [ 12, 18 ],
+   "foot": [ -0.35, 0.35, -0.35, 0.35 ],
+   "height": 0.42,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2496,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "b93d53aba90a474c2314d98fd035e58cdd51ad00dbd9f0b36de2be9f5948b91b"
+  },
+  "rf_lowTable_e0fa5_S": {
+   "key": "lowTable",
+   "name": "Low table",
+   "options": { "w": 0.6, "d": 0.6, "on": "flowers" },
+   "faces": "S",
+   "size": [ 22, 28 ],
+   "pivot": [ 11, 21 ],
+   "foot": [ -0.3, 0.3, -0.3, 0.3 ],
+   "height": 0.42,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2464,
+   "usedBy": [
+    "clubhouse",
+    "inn"
+   ],
+   "sha256": "0f1970c69e74ec760cb9088cd812bdd35384ba38dc4b73d83a9741d9cfbfd615"
+  },
+  "rf_lowTable_f1af4_S": {
+   "key": "lowTable",
+   "name": "Low table",
+   "options": { "w": 0.7, "d": 0.7, "on": "flowers" },
+   "faces": "S",
+   "size": [ 24, 29 ],
+   "pivot": [ 12, 21 ],
+   "foot": [ -0.35, 0.35, -0.35, 0.35 ],
+   "height": 0.42,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2784,
+   "usedBy": [
+    "clubhouse",
+    "inn"
+   ],
+   "sha256": "6ae6881ff86a391598e203d9662305932d76324d3269da166701413c4dbfe7a8"
+  },
+  "rf_luggageStand_S": {
+   "key": "luggageStand",
+   "name": "Luggage on its stand",
+   "options": {},
+   "faces": "S",
+   "size": [ 36, 32 ],
+   "pivot": [ 18, 26 ],
+   "foot": [ -0.55, 0.55, -0.3, 0.3 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4608,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1eaab8170c40fedeb4d18a2efb1303eacb70bd0233baa3ea0604b02ede207e38"
+  },
+  "rf_luggageStand_W": {
+   "key": "luggageStand",
+   "name": "Luggage on its stand",
+   "options": {},
+   "faces": "W",
+   "size": [ 18, 40 ],
+   "pivot": [ 9, 29 ],
+   "foot": [ -0.55, 0.55, -0.3, 0.3 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2880,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b2de5bb9834bcb72abf874bfb93c6dcfef15abef5ff42135da65ff996c8c10ac"
+  },
+  "rf_mastRack_4bea2_S": {
+   "key": "mastRack",
+   "name": "Masts and spars in their rack",
+   "options": { "w": 4.6, "seed": 3 },
+   "faces": "S",
+   "size": [ 150, 55 ],
+   "pivot": [ 75, 47 ],
+   "foot": [ -2.3, 2.3, -0.375, 0.375 ],
+   "height": 1.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 33000,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "37f95a68ff7fe318ae9eda5c470421fa24cf61ce410f8e3b96e5785b654a28de"
+  },
+  "rf_mastRack_78e14_S": {
+   "key": "mastRack",
+   "name": "Masts and spars in their rack",
+   "options": { "w": 5.6 },
+   "faces": "S",
+   "size": [ 182, 55 ],
+   "pivot": [ 91, 47 ],
+   "foot": [ -2.8, 2.8, -0.375, 0.375 ],
+   "height": 1.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 40040,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "462aed6c4f32f31796affb8d71827616b298bfe5c3d8b5a0791223c2e0e30f41"
+  },
+  "rf_mendBench_S": {
+   "key": "mendBench",
+   "name": "Mender’s bench",
+   "options": {},
+   "faces": "S",
+   "size": [ 50, 27 ],
+   "pivot": [ 25, 22 ],
+   "foot": [ -0.75, 0.75, -0.25, 0.25 ],
+   "height": 0.62,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.35, -0.05, 0.45 ] ] },
+   "bytes": 5400,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "786ad2cfe72775e1bca95c0e439152a696f8098d216f26b56ae5ad5a1c42b6f8"
+  },
+  "rf_messTable_S": {
+   "key": "messTable",
+   "name": "Mess table and its benches",
+   "options": {},
+   "faces": "S",
+   "size": [ 72, 46 ],
+   "pivot": [ 36, 29 ],
+   "foot": [ -1.1, 1.1, -0.85, 0.85 ],
+   "height": 0.78,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.6, -0.65, 0.45 ], [ 0.6, -0.65, 0.45 ], [ -0.6, 0.65, 0.45 ], [ 0.6, 0.65, 0.45 ] ] },
+   "bytes": 13248,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "3673313124d12840de1020e5ef0560e49c027fd7eb1f630ca61ccdf8bc5e6a4b"
+  },
+  "rf_milkCans_S": {
+   "key": "milkCans",
+   "name": "Milk cans",
+   "options": {},
+   "faces": "S",
+   "size": [ 36, 23 ],
+   "pivot": [ 18, 18 ],
+   "foot": [ -0.6, 0.6, -0.3, 0.3 ],
+   "height": 0.62,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3312,
+   "usedBy": [
+    "north_barn",
+    "south_barn",
+    "south_farmhouse"
+   ],
+   "sha256": "662f1cc0f86f0d0b2f1a86a123a11d5d060e85fe7f0ede7d096a672c98d9344b"
+  },
+  "rf_mooringBoard_70d7a_S": {
+   "key": "mooringBoard",
+   "name": "Mooring board",
+   "options": { "w": 2.8 },
+   "faces": "S",
+   "size": [ 92, 38 ],
+   "pivot": [ 46, 60 ],
+   "foot": [ -1.4, 1.4, -0.08, 0 ],
+   "height": 2.4,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 13984,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "5415a4a4940c6e86d3ebc2cf3dd092f3d54f2e19f04bb45407b2d3b517c5577d"
+  },
+  "rf_mower_7cdf8_S": {
+   "key": "mower",
+   "name": "Lawn mower",
+   "options": { "mat": "rfClub" },
+   "faces": "S",
+   "size": [ 26, 24 ],
+   "pivot": [ 13, 21 ],
+   "foot": [ -0.35, 0.35, -0.65, 0.65 ],
+   "height": 0.98,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2496,
+   "usedBy": [
+    "garage_1"
+   ],
+   "sha256": "0a3c4d7b16f0ea65951bafb2a8c08f18c55c4c1d5f6e58dffe942ecef98e3e0d"
+  },
+  "rf_mower_S": {
+   "key": "mower",
+   "name": "Lawn mower",
+   "options": {},
+   "faces": "S",
+   "size": [ 26, 24 ],
+   "pivot": [ 13, 21 ],
+   "foot": [ -0.35, 0.35, -0.65, 0.65 ],
+   "height": 0.98,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2496,
+   "usedBy": [
+    "garage_2"
+   ],
+   "sha256": "ac166b8155e929b30b1b0998c1aed8ef7ad869022cdf51eec6c3ffc0c56154ca"
+  },
+  "rf_mower_ddca5_S": {
+   "key": "mower",
+   "name": "Lawn mower",
+   "options": { "mat": "rfGrey" },
+   "faces": "S",
+   "size": [ 26, 24 ],
+   "pivot": [ 13, 21 ],
+   "foot": [ -0.35, 0.35, -0.65, 0.65 ],
+   "height": 0.98,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2496,
+   "usedBy": [
+    "garage_7"
+   ],
+   "sha256": "b9eee20fe4b951eeafa09396fb95f88fc6ea1924d0745559340d5f4138fd15a7"
+  },
+  "rf_netDrum_S": {
+   "key": "netDrum",
+   "name": "Net drum on its trestle",
+   "options": {},
+   "faces": "S",
+   "size": [ 68, 50 ],
+   "pivot": [ 34, 39 ],
+   "foot": [ -1.05, 1.05, -0.55, 0.55 ],
+   "height": 1.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -1 ] ] },
+   "bytes": 13600,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "505dcd864a5f3f7a14c17cdadefcd33b215e923a6f194e521701a970d86856f6"
+  },
+  "rf_paintLocker_E": {
+   "key": "paintLocker",
+   "name": "Paint shelf",
+   "options": {},
+   "faces": "E",
+   "size": [ 16, 75 ],
+   "pivot": [ 8, 60 ],
+   "foot": [ -0.7, 0.7, -0.225, 0.225 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 4800,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "fd03f40544fb94743b4fa52abb5a0b734a28e35f05faba10b23e5f33de02219e"
+  },
+  "rf_paintLocker_d53d8_E": {
+   "key": "paintLocker",
+   "name": "Paint shelf",
+   "options": { "seed": 4 },
+   "faces": "E",
+   "size": [ 16, 75 ],
+   "pivot": [ 8, 60 ],
+   "foot": [ -0.7, 0.7, -0.225, 0.225 ],
+   "height": 1.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 4800,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "73ab0b7609963038ded8da15a06277a8ef29ff85e954f6525a7bdf261643b759"
+  },
+  "rf_paintedFlat_05df6_S": {
+   "key": "paintedFlat",
+   "name": "Painted flat",
+   "options": { "scene": "sea" },
+   "faces": "S",
+   "size": [ 72, 55 ],
+   "pivot": [ 36, 53 ],
+   "foot": [ -1.1, 1.1, -0.25, 0.25 ],
+   "height": 2.2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 15840,
+   "usedBy": [
+    "hall"
+   ],
+   "sha256": "1cbe2a51e36dc2689bee604d9c574d650fec1b00bfe1fbb494dac618fcf20290"
+  },
+  "rf_paintedFlat_3d207_S": {
+   "key": "paintedFlat",
+   "name": "Painted flat",
+   "options": { "scene": "hills" },
+   "faces": "S",
+   "size": [ 72, 55 ],
+   "pivot": [ 36, 53 ],
+   "foot": [ -1.1, 1.1, -0.25, 0.25 ],
+   "height": 2.2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 15840,
+   "usedBy": [
+    "hall"
+   ],
+   "sha256": "0d26ae2bdb5d602654a25acb88e149572d26c7c70b2030a7ca965e7c55accc65"
+  },
+  "rf_pew_b33e9_N": {
+   "key": "pew",
+   "name": "Pew",
+   "options": { "w": 2.7 },
+   "faces": "N",
+   "size": [ 88, 30 ],
+   "pivot": [ 44, 24 ],
+   "foot": [ -1.35, 1.35, -0.31, 0.31 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ -0.9, 0, 0.45 ], [ 0, 0, 0.45 ], [ 0.9, 0, 0.45 ] ] },
+   "bytes": 10560,
+   "usedBy": [
+    "church"
+   ],
+   "sha256": "8595c3615c37f0c8b64e87e096aab595aa71a933e3a1c9854785300f340c9ba5"
+  },
+  "rf_picture_4678a_S": {
+   "key": "picture",
+   "name": "Picture",
+   "options": { "of": "hills", "w": 1 },
+   "faces": "S",
+   "size": [ 34, 16 ],
+   "pivot": [ 17, 45 ],
+   "foot": [ -0.5, 0.5, -0.08, 0 ],
+   "height": 1.8,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 2176,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "d0b4afa407b823dbb3f333733168078a1b03946bb9603d7f1c7b8e6c5a9245d7"
+  },
+  "rf_picture_a7270_S": {
+   "key": "picture",
+   "name": "Picture",
+   "options": { "of": "hills", "w": 1.2, "hh": 0.7 },
+   "faces": "S",
+   "size": [ 40, 20 ],
+   "pivot": [ 20, 49 ],
+   "foot": [ -0.6, 0.6, -0.08, 0 ],
+   "height": 1.95,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 3200,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "808f2770188195ec7c29cdfe27ce272804949d77bdd113d5ef33ec137efb5fd0"
+  },
+  "rf_picture_c0501_S": {
+   "key": "picture",
+   "name": "Picture",
+   "options": { "of": "sea", "w": 1 },
+   "faces": "S",
+   "size": [ 34, 16 ],
+   "pivot": [ 17, 45 ],
+   "foot": [ -0.5, 0.5, -0.08, 0 ],
+   "height": 1.8,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 2176,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "21c2126a16eb4faad6f94a25a8b075788c70ea2c607347c7c7269817bc038a78"
+  },
+  "rf_platformScale_S": {
+   "key": "platformScale",
+   "name": "Platform scale",
+   "options": {},
+   "faces": "S",
+   "size": [ 34, 63 ],
+   "pivot": [ 17, 49 ],
+   "foot": [ -0.55, 0.55, -0.65, 0.65 ],
+   "height": 1.65,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ -0.2, -1 ] ] },
+   "bytes": 8568,
+   "usedBy": [
+    "weigh_shed"
+   ],
+   "sha256": "284a55ee31e521fe85a7fc983965abe6bc0ddc27b40cbbc40d577d4e0200e2cb"
+  },
+  "rf_potStove_S": {
+   "key": "potStove",
+   "name": "Pot-bellied stove with its pipe",
+   "options": {},
+   "faces": "S",
+   "size": [ 26, 77 ],
+   "pivot": [ 13, 68 ],
+   "foot": [ -0.375, 0.375, -0.375, 0.375 ],
+   "height": 2.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.85 ] ] },
+   "lamp": [ 0, -0.3, 0.5 ],
+   "bytes": 8008,
+   "usedBy": [
+    "boat_shed",
+    "cottage_2",
+    "cove_house",
+    "garage_3",
+    "gear_store",
+    "harbour_office",
+    "marina_office",
+    "marsh_cottage",
+    "route_house_1",
+    "store",
+    "strand_house",
+    "wharf_house"
+   ],
+   "sha256": "50420abf3f50dca911d0f5d4321b426ad506e221d8c07be995ceffec4f4de3b6"
+  },
+  "rf_potStove_S_lit": {
+   "key": "potStove",
+   "name": "Pot-bellied stove with its pipe",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 26, 77 ],
+   "pivot": [ 13, 68 ],
+   "foot": [ -0.375, 0.375, -0.375, 0.375 ],
+   "height": 2.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.85 ] ] },
+   "lamp": [ 0, -0.3, 0.5 ],
+   "bytes": 8008,
+   "usedBy": [
+    "boat_shed",
+    "cottage_2",
+    "cove_house",
+    "garage_3",
+    "gear_store",
+    "harbour_office",
+    "marina_office",
+    "marsh_cottage",
+    "route_house_1",
+    "store",
+    "strand_house",
+    "wharf_house"
+   ],
+   "sha256": "06b75dedb4b44a0b001154a3d7211a3182e5e907e33062f1d9e0fe9da9a4b436"
+  },
+  "rf_pulpit_S": {
+   "key": "pulpit",
+   "name": "Pulpit",
+   "options": {},
+   "faces": "S",
+   "size": [ 34, 53 ],
+   "pivot": [ 17, 42 ],
+   "foot": [ -0.5, 0.5, -0.5, 0.5 ],
+   "height": 1.55,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 7208,
+   "usedBy": [
+    "church"
+   ],
+   "sha256": "d8989f7067b8e79e1762241acfb908f2c152a2f84416ffbe89fc3a07458e387e"
+  },
+  "rf_puttingStrip_S": {
+   "key": "puttingStrip",
+   "name": "Putting strip",
+   "options": {},
+   "faces": "S",
+   "size": [ 32, 76 ],
+   "pivot": [ 16, 38 ],
+   "foot": [ -0.475, 0.475, -1.8, 1.8 ],
+   "height": 0.02,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 9728,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "b980a73b8c1ddcbe4df7b2a8099e194d63bbe9a6ad76b93f3608e1175c076dc0"
+  },
+  "rf_radioDesk_S": {
+   "key": "radioDesk",
+   "name": "Radio desk",
+   "options": {},
+   "faces": "S",
+   "size": [ 56, 46 ],
+   "pivot": [ 28, 41 ],
+   "foot": [ -0.85, 0.85, -0.375, 0.375 ],
+   "height": 1.4,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "lamp": [ 0.3, 0, 1.2 ],
+   "bytes": 10304,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "f3ed998a44fbd262e411fc39764e11b0adba4ef3d0c4ad189d5cf5c335461b68"
+  },
+  "rf_radioDesk_S_lit": {
+   "key": "radioDesk",
+   "name": "Radio desk",
+   "options": { "lit": 1 },
+   "faces": "S",
+   "size": [ 56, 46 ],
+   "pivot": [ 28, 41 ],
+   "foot": [ -0.85, 0.85, -0.375, 0.375 ],
+   "height": 1.4,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "lamp": [ 0.3, 0, 1.2 ],
+   "bytes": 10304,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "1dd011310d05acf256f3e267c7757e511aac56454a23dd6f45d336ce31e191fc"
+  },
+  "rf_rangeElectric_12faf_S": {
+   "key": "rangeElectric",
+   "name": "Electric range",
+   "options": { "mat": "rfLinen" },
+   "faces": "S",
+   "size": [ 28, 42 ],
+   "pivot": [ 14, 36 ],
+   "foot": [ -0.38, 0.38, -0.32, 0.32 ],
+   "height": 1.16,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.72 ] ] },
+   "bytes": 4704,
+   "usedBy": [
+    "cottage_3",
+    "cottage_4",
+    "house_3",
+    "strand_house"
+   ],
+   "sha256": "8675e6a4b04e4ee0b51bee717c3483552a3f724ac729f79f6c35c14d37a1aa57"
+  },
+  "rf_rangeElectric_22a3a_S": {
+   "key": "rangeElectric",
+   "name": "Electric range",
+   "options": { "mat": "rfSun" },
+   "faces": "S",
+   "size": [ 28, 42 ],
+   "pivot": [ 14, 36 ],
+   "foot": [ -0.38, 0.38, -0.32, 0.32 ],
+   "height": 1.16,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.72 ] ] },
+   "bytes": 4704,
+   "usedBy": [
+    "cottage_2",
+    "house_7"
+   ],
+   "sha256": "9bfa838988d0f25f33fc9c183872a676853953e95f48697611a4d05c1bb9df00"
+  },
+  "rf_rangeElectric_24ae1_S": {
+   "key": "rangeElectric",
+   "name": "Electric range",
+   "options": { "mat": "rfWhite" },
+   "faces": "S",
+   "size": [ 28, 42 ],
+   "pivot": [ 14, 36 ],
+   "foot": [ -0.38, 0.38, -0.32, 0.32 ],
+   "height": 1.16,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.72 ] ] },
+   "bytes": 4704,
+   "usedBy": [
+    "cottage_1",
+    "hall",
+    "house_2",
+    "marsh_cottage",
+    "route_house_1"
+   ],
+   "sha256": "f48fcb8678baeac7ebb4a6489dc6e20235330734f0120d3b40b4eac97c80dd33"
+  },
+  "rf_rangeElectric_7f5f6_W": {
+   "key": "rangeElectric",
+   "name": "Electric range",
+   "options": { "mat": "rfSea" },
+   "faces": "W",
+   "size": [ 23, 45 ],
+   "pivot": [ 12, 37 ],
+   "foot": [ -0.38, 0.38, -0.32, 0.32 ],
+   "height": 1.16,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.72 ] ] },
+   "bytes": 4140,
+   "usedBy": [
+    "cove_house"
+   ],
+   "sha256": "a2ea85ae94e1a026906b42f5fb6fcdc6eb176c7ecbda6286645beeb7357ddb85"
+  },
+  "rf_rangeElectric_S": {
+   "key": "rangeElectric",
+   "name": "Electric range",
+   "options": {},
+   "faces": "S",
+   "size": [ 28, 42 ],
+   "pivot": [ 14, 36 ],
+   "foot": [ -0.38, 0.38, -0.32, 0.32 ],
+   "height": 1.16,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.72 ] ] },
+   "bytes": 4704,
+   "usedBy": [
+    "house_4"
+   ],
+   "sha256": "f48fcb8678baeac7ebb4a6489dc6e20235330734f0120d3b40b4eac97c80dd33"
+  },
+  "rf_rangeElectric_a25da_S": {
+   "key": "rangeElectric",
+   "name": "Electric range",
+   "options": { "mat": "rfMoss" },
+   "faces": "S",
+   "size": [ 28, 42 ],
+   "pivot": [ 14, 36 ],
+   "foot": [ -0.38, 0.38, -0.32, 0.32 ],
+   "height": 1.16,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "cook": [ [ 0, -0.72 ] ] },
+   "bytes": 4704,
+   "usedBy": [
+    "north_farmhouse"
+   ],
+   "sha256": "8ca197089701d27532a2d6cace942127442fba9ce2385c39a989cf1cb903bc43"
+  },
+  "rf_receptionDesk_08964_S": {
+   "key": "receptionDesk",
+   "name": "Reception desk",
+   "options": { "w": 3.4 },
+   "faces": "S",
+   "size": [ 110, 43 ],
+   "pivot": [ 55, 37 ],
+   "foot": [ -1.7, 1.7, -0.375, 0.375 ],
+   "height": 1.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ], "serve": [ [ 0, 0.95 ] ] },
+   "bytes": 18920,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "5c683d926778af1230e1eb568185d36bceba599d9476730be0e4d1554fd9017a"
+  },
+  "rf_ropeCoils_S": {
+   "key": "ropeCoils",
+   "name": "Coils of warp",
+   "options": {},
+   "faces": "S",
+   "size": [ 46, 28 ],
+   "pivot": [ 24, 20 ],
+   "foot": [ -0.75, 0.75, -0.4, 0.4 ],
+   "height": 0.6,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5152,
+   "usedBy": [
+    "boat_shed",
+    "garage_6",
+    "gear_store",
+    "ice_house",
+    "net_loft"
+   ],
+   "sha256": "0ef2d4a04b3be90f8140d2e2df5160acfff436960321569184861d88d21ddfb8"
+  },
+  "rf_runner_2ebb9_S": {
+   "key": "runner",
+   "name": "Runner",
+   "options": { "w": 24, "d": 1 },
+   "faces": "S",
+   "size": [ 770, 22 ],
+   "pivot": [ 385, 11 ],
+   "foot": [ -12, 12, -0.5, 0.5 ],
+   "height": 0.01,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 67760,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "80bcbb877384dc301439f00635a875694378f1360441219a143c808f2e724cd5"
+  },
+  "rf_runner_47999_S": {
+   "key": "runner",
+   "name": "Runner",
+   "options": { "w": 24.6, "d": 1 },
+   "faces": "S",
+   "size": [ 790, 22 ],
+   "pivot": [ 395, 11 ],
+   "foot": [ -12.3, 12.3, -0.5, 0.5 ],
+   "height": 0.01,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 69520,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "642a60422117870f695ce10c64947c10efe2ac5a17db11b743fa57b49c9a9965"
+  },
+  "rf_runner_99ce4_S": {
+   "key": "runner",
+   "name": "Runner",
+   "options": { "w": 11.6, "d": 1 },
+   "faces": "S",
+   "size": [ 374, 22 ],
+   "pivot": [ 187, 11 ],
+   "foot": [ -5.8, 5.8, -0.5, 0.5 ],
+   "height": 0.01,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 32912,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "269de2690753b6328c93daf4fa05c46d1d18572ddb46be86a0503697aa929c67"
+  },
+  "rf_runner_a7705_E": {
+   "key": "runner",
+   "name": "Runner",
+   "options": { "w": 9.6, "d": 1.2, "mat": "rfRed" },
+   "faces": "E",
+   "size": [ 40, 200 ],
+   "pivot": [ 20, 100 ],
+   "foot": [ -4.8, 4.8, -0.6, 0.6 ],
+   "height": 0.01,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 32000,
+   "usedBy": [
+    "church"
+   ],
+   "sha256": "aabf5a2e7579177c0103fa2ea7dd7110bb4baed97172470fbc7374ff2778bfe9"
+  },
+  "rf_sackPile_N": {
+   "key": "sackPile",
+   "name": "Sacks of feed and flour",
+   "options": {},
+   "faces": "N",
+   "size": [ 44, 25 ],
+   "pivot": [ 22, 17 ],
+   "foot": [ -0.7, 0.7, -0.4, 0.4 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4400,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "49ae898e852e0e030799334ecbfd05dde85c1bc054d346090c6525e6aaf0290c"
+  },
+  "rf_sackPile_S": {
+   "key": "sackPile",
+   "name": "Sacks of feed and flour",
+   "options": {},
+   "faces": "S",
+   "size": [ 44, 32 ],
+   "pivot": [ 22, 23 ],
+   "foot": [ -0.7, 0.7, -0.4, 0.4 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5632,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "2336c461daa03e60c6a86bf988fc7adb5c3d7831f5143c0b73a9bfa4763f10e9"
+  },
+  "rf_sackPile_b21db_N": {
+   "key": "sackPile",
+   "name": "Sacks of feed and flour",
+   "options": { "a": "rfRope", "b": "rfLinen" },
+   "faces": "N",
+   "size": [ 44, 25 ],
+   "pivot": [ 22, 17 ],
+   "foot": [ -0.7, 0.7, -0.4, 0.4 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4400,
+   "usedBy": [
+    "garage_1"
+   ],
+   "sha256": "eeb2aef31e254a024578b608370a053e1835c64bae311803173ec92c17fd3e4f"
+  },
+  "rf_sackPile_b21db_S": {
+   "key": "sackPile",
+   "name": "Sacks of feed and flour",
+   "options": { "a": "rfRope", "b": "rfLinen" },
+   "faces": "S",
+   "size": [ 44, 32 ],
+   "pivot": [ 22, 23 ],
+   "foot": [ -0.7, 0.7, -0.4, 0.4 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5632,
+   "usedBy": [
+    "south_barn",
+    "store"
+   ],
+   "sha256": "6b9233d474a786d4787a955ba77a84130927eb92b466770ea7454eedddee2040"
+  },
+  "rf_sackPile_b21db_W": {
+   "key": "sackPile",
+   "name": "Sacks of feed and flour",
+   "options": { "a": "rfRope", "b": "rfLinen" },
+   "faces": "W",
+   "size": [ 26, 39 ],
+   "pivot": [ 14, 24 ],
+   "foot": [ -0.7, 0.7, -0.4, 0.4 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4056,
+   "usedBy": [
+    "north_barn"
+   ],
+   "sha256": "9f93c8fdf69e70871551335077f0794d3031ec56b7bb5d63a75f02852c03ea5d"
+  },
+  "rf_sawsAndTongs_S": {
+   "key": "sawsAndTongs",
+   "name": "Ice saw and tongs",
+   "options": {},
+   "faces": "S",
+   "size": [ 54, 21 ],
+   "pivot": [ 27, 47 ],
+   "foot": [ -0.8, 0.8, -0.14, 0 ],
+   "height": 1.95,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 4536,
+   "usedBy": [
+    "ice_house",
+    "weigh_shed"
+   ],
+   "sha256": "b46a9eeb0945a3a23f54b1705916905ce7ce73e4702d83e63bcd14566c6b324f"
+  },
+  "rf_sheeted_5f611_S": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "table", "mat": "rfGrey" },
+   "faces": "S",
+   "size": [ 46, 39 ],
+   "pivot": [ 23, 29 ],
+   "foot": [ -0.7, 0.7, -0.45, 0.45 ],
+   "height": 0.8,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 7176,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "ac55b66bb5a060c8533ce8fd67c042b06e9d19c65e5310d9f603ecf20fcfc470"
+  },
+  "rf_sheeted_6531e_S": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "chair", "mat": "rfGrey" },
+   "faces": "S",
+   "size": [ 32, 43 ],
+   "pivot": [ 16, 33 ],
+   "foot": [ -0.475, 0.475, -0.45, 0.45 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5504,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "6686239b00ac07095b60997d61d74cf6389bd7402173657842b9e81cb9d8bfc7"
+  },
+  "rf_sheeted_874f8_N": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "sofa", "mat": "rfGrey" },
+   "faces": "N",
+   "size": [ 64, 36 ],
+   "pivot": [ 32, 26 ],
+   "foot": [ -0.975, 0.975, -0.475, 0.475 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 9216,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "816971cf7da3473fb55d1b448c38c4daabc9354cdbe32ca5c2c0acd9ccc45500"
+  },
+  "rf_sheeted_f2ac4_N": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "chair" },
+   "faces": "N",
+   "size": [ 32, 36 ],
+   "pivot": [ 16, 26 ],
+   "foot": [ -0.475, 0.475, -0.45, 0.45 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4608,
+   "usedBy": [
+    "house_4"
+   ],
+   "sha256": "f635b7fbe78c17a1dc2d7dd132fed99888240e86d1ed396d936e7763512d1dcc"
+  },
+  "rf_sheeted_f2ac4_S": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "chair" },
+   "faces": "S",
+   "size": [ 32, 43 ],
+   "pivot": [ 16, 33 ],
+   "foot": [ -0.475, 0.475, -0.45, 0.45 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5504,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "a1c08d3c3924fff17c40aa49123b0ab074de0fea6a1ed762f2d38e7da1748e58"
+  },
+  "rf_sheeted_f8554_E": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "table" },
+   "faces": "E",
+   "size": [ 30, 48 ],
+   "pivot": [ 15, 34 ],
+   "foot": [ -0.7, 0.7, -0.45, 0.45 ],
+   "height": 0.8,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 5760,
+   "usedBy": [
+    "garage_4"
+   ],
+   "sha256": "e481892e30d90b4755177b54bfb1e16c9b775ca2fde1c52ce50f6f68e604681c"
+  },
+  "rf_sheeted_f8554_S": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "table" },
+   "faces": "S",
+   "size": [ 46, 39 ],
+   "pivot": [ 23, 29 ],
+   "foot": [ -0.7, 0.7, -0.45, 0.45 ],
+   "height": 0.8,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 7176,
+   "usedBy": [
+    "house_4"
+   ],
+   "sha256": "ecc578ae0f43a4b0730b5f1250b365b1a799f4ce6119cd9b170980143f503a81"
+  },
+  "rf_sheeted_f90c1_S": {
+   "key": "sheeted",
+   "name": "Under a dust sheet",
+   "options": { "what": "sofa" },
+   "faces": "S",
+   "size": [ 64, 43 ],
+   "pivot": [ 32, 33 ],
+   "foot": [ -0.975, 0.975, -0.475, 0.475 ],
+   "height": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11008,
+   "usedBy": [
+    "house_4",
+    "inn"
+   ],
+   "sha256": "40056e1b61da9c045d35b445bc0109bc75796ddbaec10bb5cf27ced28f9d9571"
+  },
+  "rf_shopShelf_2b933_S": {
+   "key": "shopShelf",
+   "name": "Shop shelf, empty",
+   "options": { "w": 2.2, "tiers": 2, "mat": "rfIron" },
+   "faces": "S",
+   "size": [ 74, 40 ],
+   "pivot": [ 37, 35 ],
+   "foot": [ -1.1, 1.1, -0.21, 0.21 ],
+   "height": 1.2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "browse": [ [ 0, -0.78 ] ] },
+   "bytes": 11840,
+   "usedBy": [
+    "marina_office"
+   ],
+   "sha256": "480f7a357a8952618e0288f3a865794b2f0f9d59a4e7a52b7a90776ddd669cc8"
+  },
+  "rf_shopShelf_2ebc4_S": {
+   "key": "shopShelf",
+   "name": "Shop shelf, empty",
+   "options": { "w": 2.4, "tiers": 3, "top": "tvOak" },
+   "faces": "S",
+   "size": [ 80, 52 ],
+   "pivot": [ 40, 47 ],
+   "foot": [ -1.2, 1.2, -0.21, 0.21 ],
+   "height": 1.7,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "browse": [ [ 0, -0.78 ] ] },
+   "bytes": 16640,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "68c918b7502fb53b2ba25b59d57322517d8dda553b9cebbef4f81cdc8f58e4e9"
+  },
+  "rf_shopShelf_47a06_S": {
+   "key": "shopShelf",
+   "name": "Shop shelf, empty",
+   "options": { "w": 3, "tiers": 2 },
+   "faces": "S",
+   "size": [ 100, 40 ],
+   "pivot": [ 50, 35 ],
+   "foot": [ -1.5, 1.5, -0.21, 0.21 ],
+   "height": 1.2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "browse": [ [ 0, -0.78 ] ] },
+   "bytes": 16000,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "154426c9e3dac1de6cf0928f5c5a748766429fa212eca4cae612210e434e1f56"
+  },
+  "rf_shopShelf_4eebe_W": {
+   "key": "shopShelf",
+   "name": "Shop shelf, empty",
+   "options": { "w": 2.4, "tiers": 3 },
+   "faces": "W",
+   "size": [ 16, 94 ],
+   "pivot": [ 8, 68 ],
+   "foot": [ -1.2, 1.2, -0.21, 0.21 ],
+   "height": 1.7,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "browse": [ [ 0, -0.78 ] ] },
+   "bytes": 6016,
+   "usedBy": [
+    "store"
+   ],
+   "sha256": "c8049e5db47cb06249e099bd3b89533bfecf0ed661bfcbc4b204e47513782c02"
+  },
+  "rf_shopShelf_b29fb_S": {
+   "key": "shopShelf",
+   "name": "Shop shelf, empty",
+   "options": { "w": 3.2, "tiers": 2 },
+   "faces": "S",
+   "size": [ 106, 40 ],
+   "pivot": [ 53, 35 ],
+   "foot": [ -1.6, 1.6, -0.21, 0.21 ],
+   "height": 1.2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "browse": [ [ 0, -0.78 ] ] },
+   "bytes": 16960,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "f0515379e1aee96c97af7e94fe7b6a93efbf4ec0209b06af8ebcba7f2ecdf117"
+  },
+  "rf_shopShelf_ef4f2_W": {
+   "key": "shopShelf",
+   "name": "Shop shelf, empty",
+   "options": { "w": 1.5, "tiers": 3, "mat": "tvBark", "back": "rfGrey" },
+   "faces": "W",
+   "size": [ 16, 75 ],
+   "pivot": [ 8, 59 ],
+   "foot": [ -0.75, 0.75, -0.21, 0.21 ],
+   "height": 1.7,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "browse": [ [ 0, -0.78 ] ] },
+   "bytes": 4800,
+   "usedBy": [
+    "gear_store"
+   ],
+   "sha256": "d62eaf64ea67acb3fa2e9206e98eb8a66c18b11c09e0c078152e6318abe1f1b7"
+  },
+  "rf_showerCubicle_18c53_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfMoss" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "cove_house",
+    "route_house_1"
+   ],
+   "sha256": "d553e06edf405ac13f8552fede5dc9dc73d2bd1f981e86724898c6a4f38b761f"
+  },
+  "rf_showerCubicle_25d25_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfRed" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "marina_washrooms"
+   ],
+   "sha256": "b13fc9cb27a39d4b3c6240c8566382228dbc8856d23528c535066e10506377fc"
+  },
+  "rf_showerCubicle_347c4_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfSea" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "clubhouse",
+    "cottage_1",
+    "marina_office",
+    "marina_washrooms"
+   ],
+   "sha256": "c857bc2f81d05b203b2bcf16a8c7cc28bf04fc989ea029d370ea33f8253837c9"
+  },
+  "rf_showerCubicle_51b25_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfClub" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "3a994a47694934cce02c2a017c656f343d6fb924dd408ad8fabf5e1daebb2cf2"
+  },
+  "rf_showerCubicle_532d3_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfPlum" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "clubhouse",
+    "inn",
+    "marina_washrooms"
+   ],
+   "sha256": "1da30e0d5da14e642fe68329e152af028d6972fe2bf9f1329ffa6fb838cbbf70"
+  },
+  "rf_showerCubicle_56181_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfNetB" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "6eaba052693d78eff106c83ee0f829f8ac94939f99fa9ab487e4576f0786a404"
+  },
+  "rf_showerCubicle_70246_E": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfSun" },
+   "faces": "E",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "cottage_2"
+   ],
+   "sha256": "04b777adac8010bb05229b08226ecd00e7ab20426308f28b313d220d7812335e"
+  },
+  "rf_showerCubicle_71208_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfTeal" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "cottage_4",
+    "inn",
+    "marina_office",
+    "marina_washrooms"
+   ],
+   "sha256": "bacc949aa036b01dfd947bda92fa3e7da7a5cef71bec4ef1a46d54651031fd24"
+  },
+  "rf_showerCubicle_ce4c5_S": {
+   "key": "showerCubicle",
+   "name": "Shower cubicle",
+   "options": { "cur": "rfPlaid" },
+   "faces": "S",
+   "size": [ 32, 71 ],
+   "pivot": [ 16, 60 ],
+   "foot": [ -0.475, 0.475, -0.475, 0.475 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.85 ] ] },
+   "bytes": 9088,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "ee41e72a67b7333185448a1f84275c26ba24585f108bc1f76d6a61e8a06eb1cd"
+  },
+  "rf_sideboard_381aa_S": {
+   "key": "sideboard",
+   "name": "Sideboard",
+   "options": { "w": 1.6 },
+   "faces": "S",
+   "size": [ 56, 37 ],
+   "pivot": [ 28, 31 ],
+   "foot": [ -0.8, 0.8, -0.25, 0.25 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 8288,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "307f95007f4410fd53729a39dc9e3e100d22a58615b4dc692a825e59129a06b2"
+  },
+  "rf_sideboard_5f678_W": {
+   "key": "sideboard",
+   "name": "Sideboard",
+   "options": { "w": 1.8 },
+   "faces": "W",
+   "size": [ 18, 61 ],
+   "pivot": [ 9, 42 ],
+   "foot": [ -0.9, 0.9, -0.25, 0.25 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 4392,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "bdb3692fb09d3a5be064258f4040b589d61e0ebde37168839fb9ad893aad4b68"
+  },
+  "rf_sideboard_98128_S": {
+   "key": "sideboard",
+   "name": "Sideboard",
+   "options": { "w": 2.4 },
+   "faces": "S",
+   "size": [ 80, 37 ],
+   "pivot": [ 40, 31 ],
+   "foot": [ -1.2, 1.2, -0.25, 0.25 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 11840,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "b4a1d996cd8fc68db5d4d273d75add8450f9f91c561feb6e1ecd5a4960595c69"
+  },
+  "rf_sideboard_d6008_E": {
+   "key": "sideboard",
+   "name": "Sideboard",
+   "options": { "w": 2 },
+   "faces": "E",
+   "size": [ 18, 65 ],
+   "pivot": [ 9, 44 ],
+   "foot": [ -1, 1, -0.25, 0.25 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 4680,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "6fc3fcd7fc6cdbf6a6babb802619227ad21ffc205748a133d8b30aa3f6f2d108"
+  },
+  "rf_sideboard_d6008_S": {
+   "key": "sideboard",
+   "name": "Sideboard",
+   "options": { "w": 2 },
+   "faces": "S",
+   "size": [ 68, 37 ],
+   "pivot": [ 34, 31 ],
+   "foot": [ -1, 1, -0.25, 0.25 ],
+   "height": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 10064,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "6f8499b0566ae537fc96a902a917682181938e02667869209e40b8ea02c68723"
+  },
+  "rf_sinkRun_015c8_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.1, "look": "steel", "mat": "rfWhite", "top": "rfSteel", "bare": 1 },
+   "faces": "S",
+   "size": [ 38, 39 ],
+   "pivot": [ 19, 33 ],
+   "foot": [ -0.55, 0.55, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 5928,
+   "usedBy": [
+    "hall"
+   ],
+   "sha256": "f939e88397242d1f97e2a20f9b189d2eb607d1d02e574bcd0977a4ebc4f656f1"
+  },
+  "rf_sinkRun_142e2_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.6, "look": "stone", "mat": "rfClub", "top": "tvOak" },
+   "faces": "S",
+   "size": [ 54, 39 ],
+   "pivot": [ 27, 33 ],
+   "foot": [ -0.8, 0.8, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 8424,
+   "usedBy": [
+    "south_farmhouse"
+   ],
+   "sha256": "e0b65554d55cf1602d011f1bc5820bf7dbf492112e73587a8fa271255a3dd89f"
+  },
+  "rf_sinkRun_1b785_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.4, "look": "steel", "mat": "rfRed", "top": "rfLinen" },
+   "faces": "S",
+   "size": [ 48, 39 ],
+   "pivot": [ 24, 33 ],
+   "foot": [ -0.7, 0.7, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 7488,
+   "usedBy": [
+    "house_2"
+   ],
+   "sha256": "1c89d55bdce2056215d017f3cd67cf2e40f783697ba686c1a89f3348bc401663"
+  },
+  "rf_sinkRun_21ce6_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.9, "look": "apron", "mat": "rfWhite", "top": "rfSea", "bare": 1 },
+   "faces": "S",
+   "size": [ 64, 39 ],
+   "pivot": [ 32, 33 ],
+   "foot": [ -0.95, 0.95, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 9984,
+   "usedBy": [
+    "house_4"
+   ],
+   "sha256": "61b2f46df225dae232b3d8de4870215b379216300d4800337cde8e5e95a39bc5"
+  },
+  "rf_sinkRun_27df0_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 2.4, "look": "steel", "mat": "rfMoss", "top": "rfLinen", "bare": 1 },
+   "faces": "S",
+   "size": [ 80, 39 ],
+   "pivot": [ 40, 33 ],
+   "foot": [ -1.2, 1.2, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 12480,
+   "usedBy": [
+    "route_house_1"
+   ],
+   "sha256": "05a755e8b89cd8c3f270c9b47bf84e2323117f42d29d68f4648d6aa4623ee274"
+  },
+  "rf_sinkRun_2b64b_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.6, "look": "apron", "mat": "rfLinen", "top": "tvOak", "bare": 1 },
+   "faces": "S",
+   "size": [ 54, 39 ],
+   "pivot": [ 27, 33 ],
+   "foot": [ -0.8, 0.8, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 8424,
+   "usedBy": [
+    "point_house"
+   ],
+   "sha256": "87c544b30328d1eaa80c9c91cc06caecc14d4f93e09a43ce2bb341ea4bac7132"
+  },
+  "rf_sinkRun_4eb84_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 0.95, "look": "steel", "mat": "rfWhite", "top": "rfSteel", "bare": 1 },
+   "faces": "S",
+   "size": [ 34, 39 ],
+   "pivot": [ 17, 33 ],
+   "foot": [ -0.475, 0.475, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 5304,
+   "usedBy": [
+    "beach_canteen"
+   ],
+   "sha256": "0ef29c1f772095ae20278baf26faf67203f0ed35e73631cd8f25b0265255e296"
+  },
+  "rf_sinkRun_52948_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.4, "look": "steel", "mat": "rfLinen", "top": "tvOak", "bare": 1 },
+   "faces": "S",
+   "size": [ 48, 39 ],
+   "pivot": [ 24, 33 ],
+   "foot": [ -0.7, 0.7, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 7488,
+   "usedBy": [
+    "cottage_3"
+   ],
+   "sha256": "67214d0a3dbad9af1f10ee7ca92a20df9837f1136844678296d857079a4fb19a"
+  },
+  "rf_sinkRun_6e9a9_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.1, "look": "steel", "mat": "rfPlum", "top": "rfLinen", "bare": 1 },
+   "faces": "S",
+   "size": [ 38, 39 ],
+   "pivot": [ 19, 33 ],
+   "foot": [ -0.55, 0.55, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 5928,
+   "usedBy": [
+    "marsh_cottage"
+   ],
+   "sha256": "caedde65a44b6925a17b62ea9392f45379ed1c569559caf3b2ca7ee4a525271b"
+  },
+  "rf_sinkRun_6ebde_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.35, "look": "apron", "mat": "rfMoss", "top": "tvOak" },
+   "faces": "S",
+   "size": [ 46, 39 ],
+   "pivot": [ 23, 33 ],
+   "foot": [ -0.675, 0.675, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 7176,
+   "usedBy": [
+    "house_1"
+   ],
+   "sha256": "1200058967560e14c70a9086de016f518501d29f70a2ef216ea3f07b645a28ba"
+  },
+  "rf_sinkRun_715b8_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.2, "look": "steel", "mat": "rfLinen", "top": "rfMoss", "bare": 1 },
+   "faces": "S",
+   "size": [ 42, 39 ],
+   "pivot": [ 21, 33 ],
+   "foot": [ -0.6, 0.6, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 6552,
+   "usedBy": [
+    "house_3"
+   ],
+   "sha256": "4fc7a4c69012c662cd9b472c7eac8c6a07a51143c74f32e1ae94dad854babdf2"
+  },
+  "rf_sinkRun_7cd1b_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 0.95, "look": "apron", "mat": "rfSea", "top": "tvPine", "bare": 1 },
+   "faces": "S",
+   "size": [ 34, 39 ],
+   "pivot": [ 17, 33 ],
+   "foot": [ -0.475, 0.475, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 5304,
+   "usedBy": [
+    "cottage_1"
+   ],
+   "sha256": "9a0ff50902c5303ad3d96416f7ee8c7394af33d677aa575931008d3af2a85b33"
+  },
+  "rf_sinkRun_80bc9_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.35, "look": "cloth", "mat": "rfLinen", "top": "rfTeal" },
+   "faces": "S",
+   "size": [ 46, 39 ],
+   "pivot": [ 23, 33 ],
+   "foot": [ -0.675, 0.675, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 7176,
+   "usedBy": [
+    "house_5"
+   ],
+   "sha256": "72d88ddf38aee9e8d992181175548c739eb6e41efa703856d5f73c8180dd1680"
+  },
+  "rf_sinkRun_9600b_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.5, "look": "apron", "mat": "rfSun", "top": "tvOak" },
+   "faces": "S",
+   "size": [ 50, 39 ],
+   "pivot": [ 25, 33 ],
+   "foot": [ -0.75, 0.75, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 7800,
+   "usedBy": [
+    "north_farmhouse"
+   ],
+   "sha256": "e6a94c7c7d297419a81117d102a057bb0d4d85b2997e8577b279b6f8a2f25d70"
+  },
+  "rf_sinkRun_9f6e7_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 0.95, "look": "steel", "mat": "rfLinen", "top": "rfSea", "bare": 1 },
+   "faces": "S",
+   "size": [ 34, 39 ],
+   "pivot": [ 17, 33 ],
+   "foot": [ -0.475, 0.475, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 5304,
+   "usedBy": [
+    "cottage_4"
+   ],
+   "sha256": "a191057b7484bce33a276f710613c30ddd6aa13e6f813820eb3575c789722938"
+  },
+  "rf_sinkRun_a245a_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.9, "look": "stone", "mat": "rfMoss", "top": "tvPine" },
+   "faces": "S",
+   "size": [ 64, 39 ],
+   "pivot": [ 32, 33 ],
+   "foot": [ -0.95, 0.95, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 9984,
+   "usedBy": [
+    "strand_house"
+   ],
+   "sha256": "ad4248490230ec94424d02f3d24d4da2301ef311e2a600521715d38a76da61c5"
+  },
+  "rf_sinkRun_b19b3_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.6, "look": "steel", "mat": "rfGrey", "top": "rfSteel" },
+   "faces": "S",
+   "size": [ 54, 39 ],
+   "pivot": [ 27, 33 ],
+   "foot": [ -0.8, 0.8, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 8424,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "94dfe4afdf2e644e8685c8c39e0b74aa65bb69206a9364678c2410f1d42bc5bd"
+  },
+  "rf_sinkRun_bb725_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 2.4, "look": "steel", "mat": "rfLinen", "top": "rfSteel", "up": 1 },
+   "faces": "S",
+   "size": [ 80, 64 ],
+   "pivot": [ 40, 58 ],
+   "foot": [ -1.2, 1.2, -0.31, 0.31 ],
+   "height": 2.05,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 20480,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "8e01abf92a7a0f2d8b49de983ac7a5b1b9690233902651b542f514591ff48c69"
+  },
+  "rf_sinkRun_d1c1c_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.3, "look": "apron", "mat": "tvPine", "top": "tvPine" },
+   "faces": "S",
+   "size": [ 44, 39 ],
+   "pivot": [ 22, 33 ],
+   "foot": [ -0.65, 0.65, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 6864,
+   "usedBy": [
+    "brook_house"
+   ],
+   "sha256": "5d09781ee438b4ef2f453eb4e641acfa05757e7e34eb7ee1776b8eca74fa6a4c"
+  },
+  "rf_sinkRun_d702e_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.2, "look": "cloth", "mat": "rfTeal", "top": "tvPine", "bare": 1 },
+   "faces": "S",
+   "size": [ 42, 39 ],
+   "pivot": [ 21, 33 ],
+   "foot": [ -0.6, 0.6, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 6552,
+   "usedBy": [
+    "cottage_2"
+   ],
+   "sha256": "bf2e8f45d8a1e3307e8946efd7f3428c5f542c35abd722a6770ef8e8b5eea694"
+  },
+  "rf_sinkRun_db6ef_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.6, "look": "steel", "mat": "rfGrey", "top": "rfSteel", "bare": 1 },
+   "faces": "S",
+   "size": [ 54, 39 ],
+   "pivot": [ 27, 33 ],
+   "foot": [ -0.8, 0.8, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 8424,
+   "usedBy": [
+    "wharf_house"
+   ],
+   "sha256": "0a816cf6738056b5d99f626dfeab1dae60a6e27581a0c2f3a41b523921c4c566"
+  },
+  "rf_sinkRun_e9952_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.9, "look": "stone", "mat": "tvPine", "top": "tvOak" },
+   "faces": "S",
+   "size": [ 64, 39 ],
+   "pivot": [ 32, 33 ],
+   "foot": [ -0.95, 0.95, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 9984,
+   "usedBy": [
+    "house_7"
+   ],
+   "sha256": "505c0981a6bbcc62cd77f274d4dafc4625f7f26a75e5ae6753fad0e828b5cd62"
+  },
+  "rf_sinkRun_f77aa_S": {
+   "key": "sinkRun",
+   "name": "Kitchen counter with its sink",
+   "options": { "w": 1.3, "look": "cloth", "mat": "tvPine", "top": "rfLinen" },
+   "faces": "S",
+   "size": [ 44, 39 ],
+   "pivot": [ 22, 33 ],
+   "foot": [ -0.65, 0.65, -0.31, 0.31 ],
+   "height": 1.12,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "wash": [ [ 0, -0.72 ] ] },
+   "bytes": 6864,
+   "usedBy": [
+    "cove_house"
+   ],
+   "sha256": "08c3a8af4f3ec6e57392a5c12ef9381b6d7e09bb796fdc0cde34eaf90c5cebff"
+  },
+  "rf_skiffTrailer_W": {
+   "key": "skiffTrailer",
+   "name": "Skiff on its trailer",
+   "options": {},
+   "faces": "W",
+   "size": [ 127, 58 ],
+   "pivot": [ 68, 41 ],
+   "foot": [ -0.85, 0.85, -2.1, 2.1 ],
+   "height": 1.25,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 29464,
+   "usedBy": [
+    "garage_6"
+   ],
+   "sha256": "e477131ae5ccc26ae87a7bb2f733bba3f941b674b24f6cfc2105c58e93c490d4"
+  },
+  "rf_stageCurtain_9a74b_S": {
+   "key": "stageCurtain",
+   "name": "Stage curtain, drawn back",
+   "options": { "w": 4.6, "gap": 0.62 },
+   "faces": "S",
+   "size": [ 152, 64 ],
+   "pivot": [ 76, 63 ],
+   "foot": [ -2.3, 2.3, -0.15, 0.15 ],
+   "height": 3.1,
+   "mount": "ground",
+   "walk": "behind",
+   "places": {},
+   "bytes": 38912,
+   "usedBy": [
+    "hall"
+   ],
+   "sha256": "9a3dfa053d4718f94a0a4c07870d142035d77179587d1bcf09cf93564760507e"
+  },
+  "rf_stageSteps_8b520_S": {
+   "key": "stageSteps",
+   "name": "Steps up to the stage",
+   "options": { "h": 0.75 },
+   "faces": "S",
+   "size": [ 40, 35 ],
+   "pivot": [ 20, 25 ],
+   "foot": [ -0.6, 0.6, -0.45, 0.45 ],
+   "height": 0.75,
+   "mount": "ground",
+   "walk": "on",
+   "places": {},
+   "bytes": 5600,
+   "usedBy": [
+    "hall"
+   ],
+   "sha256": "28bda16d9628f2aedd2a33ccb614d4bc07bbc49cb9aca9bff704c2e1e4ea7106"
+  },
+  "rf_stall_74d6c_S": {
+   "key": "stall",
+   "name": "Stall",
+   "options": { "w": 2.1 },
+   "faces": "S",
+   "size": [ 70, 85 ],
+   "pivot": [ 35, 60 ],
+   "foot": [ -1.05, 1.05, -1.15, 1.15 ],
+   "height": 1.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -1.5 ] ] },
+   "bytes": 23800,
+   "usedBy": [
+    "south_barn"
+   ],
+   "sha256": "975d5434e9d1f7a8c903fb4d31ce3f0cfd0c511111e605970776fe996fc13fd6"
+  },
+  "rf_stall_98128_S": {
+   "key": "stall",
+   "name": "Stall",
+   "options": { "w": 2.4 },
+   "faces": "S",
+   "size": [ 80, 85 ],
+   "pivot": [ 40, 60 ],
+   "foot": [ -1.2, 1.2, -1.15, 1.15 ],
+   "height": 1.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -1.5 ] ] },
+   "bytes": 27200,
+   "usedBy": [
+    "north_barn"
+   ],
+   "sha256": "4534b484ab212de002de5eb3e199b2d9ef738fc22a1fe795735f993a40626268"
+  },
+  "rf_stall_cff3c_S": {
+   "key": "stall",
+   "name": "Stall",
+   "options": { "w": 2.6 },
+   "faces": "S",
+   "size": [ 86, 85 ],
+   "pivot": [ 43, 60 ],
+   "foot": [ -1.3, 1.3, -1.15, 1.15 ],
+   "height": 1.45,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -1.5 ] ] },
+   "bytes": 29240,
+   "usedBy": [
+    "south_barn"
+   ],
+   "sha256": "8d79493dd3bda58ddb3fe316e77c2299fd27e1d70c7982bf5995865c5b23f546"
+  },
+  "rf_tackWall_S": {
+   "key": "tackWall",
+   "name": "Tack on its pegs",
+   "options": {},
+   "faces": "S",
+   "size": [ 72, 23 ],
+   "pivot": [ 36, 47 ],
+   "foot": [ -1.1, 1.1, -0.2, 0 ],
+   "height": 1.95,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 6624,
+   "usedBy": [
+    "north_barn",
+    "south_barn"
+   ],
+   "sha256": "da2b147ae393440f4ccf4898775a2dfbb69a78fc9fe978bbb8018ea0e3644957"
+  },
+  "rf_tallyDesk_S": {
+   "key": "tallyDesk",
+   "name": "Tally desk",
+   "options": {},
+   "faces": "S",
+   "size": [ 38, 49 ],
+   "pivot": [ 19, 41 ],
+   "foot": [ -0.55, 0.55, -0.35, 0.35 ],
+   "height": 1.25,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.9 ] ] },
+   "bytes": 7448,
+   "usedBy": [
+    "harbour_office",
+    "weigh_shed"
+   ],
+   "sha256": "c50c29f0330c763d293f6b6df2ef6eb415ea4d9a37d4d3d6740cc21c56748421"
+  },
+  "rf_tideBoard_S": {
+   "key": "tideBoard",
+   "name": "Tide board",
+   "options": {},
+   "faces": "S",
+   "size": [ 54, 33 ],
+   "pivot": [ 27, 57 ],
+   "foot": [ -0.8, 0.8, -0.08, 0 ],
+   "height": 2.3,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 7128,
+   "usedBy": [
+    "harbour_office"
+   ],
+   "sha256": "c9f3d3c799720dd7b495aa443edf887448108ca4d939f163d5dce90e95d416df"
+  },
+  "rf_timeClock_S": {
+   "key": "timeClock",
+   "name": "Time clock",
+   "options": {},
+   "faces": "S",
+   "size": [ 14, 21 ],
+   "pivot": [ 7, 44 ],
+   "foot": [ -0.21, 0.21, -0.2, 0 ],
+   "height": 1.75,
+   "mount": "wall",
+   "walk": "behind",
+   "places": {},
+   "bytes": 1176,
+   "usedBy": [
+    "time_clock"
+   ],
+   "sha256": "f1d595865c620b608aaa7ccde8bed175282ea0c45b54e93bfdf0c31e1a563fd6"
+  },
+  "rf_trawlDoors_N": {
+   "key": "trawlDoors",
+   "name": "Pair of trawl doors",
+   "options": {},
+   "faces": "N",
+   "size": [ 60, 33 ],
+   "pivot": [ 30, 32 ],
+   "foot": [ -0.95, 0.95, -0.4, 0.4 ],
+   "height": 1.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 7920,
+   "usedBy": [
+    "harbour_office"
+   ],
+   "sha256": "885b57128be08daf83b3905fefbf3588d09a4722eef91ea81291dd4be2ffc87e"
+  },
+  "rf_trawlDoors_S": {
+   "key": "trawlDoors",
+   "name": "Pair of trawl doors",
+   "options": {},
+   "faces": "S",
+   "size": [ 60, 46 ],
+   "pivot": [ 30, 40 ],
+   "foot": [ -0.95, 0.95, -0.4, 0.4 ],
+   "height": 1.35,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11040,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "ee621d8a4eb2d3440942e88cf2a6f3bcff3e41b49fb81bd61a6353c732d13845"
+  },
+  "rf_trawlHang_2a5c3_S": {
+   "key": "trawlHang",
+   "name": "Trawl hung from its beam",
+   "options": { "w": 5.4 },
+   "faces": "S",
+   "size": [ 174, 82 ],
+   "pivot": [ 87, 72 ],
+   "foot": [ -2.7, 2.7, -0.45, 0.45 ],
+   "height": 2.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "bytes": 57072,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "6a3a0bd2f084c98008e7f5405fa6dc893d6a803f05cb12df8a8792f00a48892b"
+  },
+  "rf_trawlHeap_17147_S": {
+   "key": "trawlHeap",
+   "name": "Trawl in a heap",
+   "options": { "w": 2, "d": 1.3, "net": "rfGrey", "seed": 6 },
+   "faces": "S",
+   "size": [ 66, 40 ],
+   "pivot": [ 33, 26 ],
+   "foot": [ -1, 1, -0.65, 0.65 ],
+   "height": 0.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 10560,
+   "usedBy": [
+    "harbour_office"
+   ],
+   "sha256": "a4f4263c574c2548b00887e1735b8fccc773b499c73f2c163681a7546e73c840"
+  },
+  "rf_trawlHeap_221bf_S": {
+   "key": "trawlHeap",
+   "name": "Trawl in a heap",
+   "options": { "w": 1.5, "d": 1.1, "net": "rfNetO", "seed": 2 },
+   "faces": "S",
+   "size": [ 50, 38 ],
+   "pivot": [ 25, 26 ],
+   "foot": [ -0.75, 0.75, -0.55, 0.55 ],
+   "height": 0.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 7600,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "a4f565aa7027bb5bf54afb3d4975f3055b1c1310d8ddecac10afa82aa44c4d7f"
+  },
+  "rf_trawlHeap_6a729_S": {
+   "key": "trawlHeap",
+   "name": "Trawl in a heap",
+   "options": { "w": 2.6, "d": 1.9 },
+   "faces": "S",
+   "size": [ 86, 52 ],
+   "pivot": [ 43, 31 ],
+   "foot": [ -1.3, 1.3, -0.95, 0.95 ],
+   "height": 0.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 17888,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "b93a33d27700ca66a29fec563b2bf8f28441f47e020ebe166b3cb3522203e10d"
+  },
+  "rf_trawlHeap_a1ac0_S": {
+   "key": "trawlHeap",
+   "name": "Trawl in a heap",
+   "options": { "w": 1.7, "d": 1.2, "net": "rfNetO", "seed": 4 },
+   "faces": "S",
+   "size": [ 56, 41 ],
+   "pivot": [ 28, 28 ],
+   "foot": [ -0.85, 0.85, -0.6, 0.6 ],
+   "height": 0.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 9184,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "48b79e8919e9d775fbf612a68208617a8904d1efba9af3c0335e91ac544775ad"
+  },
+  "rf_trophyCase_cff3c_S": {
+   "key": "trophyCase",
+   "name": "Trophy case",
+   "options": { "w": 2.6 },
+   "faces": "S",
+   "size": [ 88, 61 ],
+   "pivot": [ 44, 55 ],
+   "foot": [ -1.3, 1.3, -0.25, 0.25 ],
+   "height": 2,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.85 ] ] },
+   "bytes": 21472,
+   "usedBy": [
+    "clubhouse"
+   ],
+   "sha256": "7d2498f81f60b1901074b47c73cc4e43d0acac34836e8eb7de1ab5140b75636d"
+  },
+  "rf_twineRack_381aa_E": {
+   "key": "twineRack",
+   "name": "Rack of twine",
+   "options": { "w": 1.6 },
+   "faces": "E",
+   "size": [ 18, 81 ],
+   "pivot": [ 9, 64 ],
+   "foot": [ -0.8, 0.8, -0.25, 0.25 ],
+   "height": 1.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 5832,
+   "usedBy": [
+    "net_loft"
+   ],
+   "sha256": "03519bfabe229b08df1f4b9c86c9a7c93a1bc1fe9a9d7c6bc6666f2d4f314309"
+  },
+  "rf_twineRack_5f678_W": {
+   "key": "twineRack",
+   "name": "Rack of twine",
+   "options": { "w": 1.8 },
+   "faces": "W",
+   "size": [ 18, 85 ],
+   "pivot": [ 9, 66 ],
+   "foot": [ -0.9, 0.9, -0.25, 0.25 ],
+   "height": 1.95,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.8 ] ] },
+   "bytes": 6120,
+   "usedBy": [
+    "harbour_office"
+   ],
+   "sha256": "9eb09ee7230fc23b3fa71c794cca5c0ce551d6d434ee40fa3ebf0e93f91f9fbd"
+  },
+  "rf_tyres_1a999_S": {
+   "key": "tyres",
+   "name": "Tyres",
+   "options": { "k": 2 },
+   "faces": "S",
+   "size": [ 25, 27 ],
+   "pivot": [ 12, 19 ],
+   "foot": [ -0.375, 0.375, -0.375, 0.375 ],
+   "height": 0.8,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 2700,
+   "usedBy": [
+    "garage_3"
+   ],
+   "sha256": "5c5809fda7efb435b901de2e5098618cad6be257c5332e5026e8620ac58c6942"
+  },
+  "rf_tyres_S": {
+   "key": "tyres",
+   "name": "Tyres",
+   "options": {},
+   "faces": "S",
+   "size": [ 25, 33 ],
+   "pivot": [ 12, 25 ],
+   "foot": [ -0.375, 0.375, -0.375, 0.375 ],
+   "height": 0.8,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 3300,
+   "usedBy": [
+    "garage_7",
+    "north_barn"
+   ],
+   "sha256": "f4d5842f3eb737ad442b5462ce45ab67b4a55ddd98238aa588a6709c0fbb3343"
+  },
+  "rf_uprightPiano_S": {
+   "key": "uprightPiano",
+   "name": "Upright piano and its stool",
+   "options": {},
+   "faces": "S",
+   "size": [ 50, 54 ],
+   "pivot": [ 25, 44 ],
+   "foot": [ -0.75, 0.75, -0.575, 0.575 ],
+   "height": 1.28,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.36, 0.5 ] ] },
+   "bytes": 10800,
+   "usedBy": [
+    "hall",
+    "house_5"
+   ],
+   "sha256": "5e25e435c09bb28bff9d0645c4b8e02edfc813308569db78cd2e397363ee395f"
+  },
+  "rf_wingChair_035f0_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfSun", "pil": "rfPlum" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "3ac7693a80f597b16b1c781bf81a09f93b1be28738dbba4f2aaf67655f3f0ce6"
+  },
+  "rf_wingChair_219af_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfSun", "pil": "rfSea" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "5c0e8cb4ac47059fdea23505f7943efe66262d01f449753ff26d8431da71ab44"
+  },
+  "rf_wingChair_22a3a_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfSun" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "1c39543fabdbdbacd3884e55f1ced92517cff0eb4e15f5e07aa5fef0a136027b"
+  },
+  "rf_wingChair_53177_E": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfTeal" },
+   "faces": "E",
+   "size": [ 29, 46 ],
+   "pivot": [ 15, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "571348dd66503fa1f6e1f56d2c29c043eb0797cc16ec0ec87f0adda4dadaffb6"
+  },
+  "rf_wingChair_53177_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfTeal" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "68059850f5858ba853c0b3ee773e42f44588ca6b575e9a4e4fba970edd6566b8"
+  },
+  "rf_wingChair_7cdf8_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfClub" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "39be159db182097ad535379f666e52d2472f68e5272326bcffe0dbfcff98facd"
+  },
+  "rf_wingChair_7f5f6_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfSea" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "3e79baf9c04479c073651b5deb086a10593fcce1c171b93a3acb6a468f54aa2e"
+  },
+  "rf_wingChair_9fb51_E": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfLeather" },
+   "faces": "E",
+   "size": [ 29, 46 ],
+   "pivot": [ 15, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "6acd713e361efb7bf2bd2f5fcdfdadcf642cd49e76008d3b87806cb07134a9a3"
+  },
+  "rf_wingChair_9fb51_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfLeather" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "c506d1c83348f407358111e006afb43feea7e6165ce85b15388b677e3849064e"
+  },
+  "rf_wingChair_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": {},
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "c7144b61bae2af7d152536082a4ae916e3ad16a815dc5bb0846500bd97561aa2"
+  },
+  "rf_wingChair_a25da_E": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfMoss" },
+   "faces": "E",
+   "size": [ 29, 46 ],
+   "pivot": [ 15, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "house_3"
+   ],
+   "sha256": "de85cf5ed87b6d7d2ff6066eb4770344747917633e399e24b5d6f2d8e017ce6f"
+  },
+  "rf_wingChair_a68e6_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfPlaid" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "inn"
+   ],
+   "sha256": "367f9640bff8d68eeb0f79e10e4fb6e96188a916b8f126bf7352913f6a7d26fa"
+  },
+  "rf_wingChair_a84d8_W": {
+   "key": "wingChair",
+   "name": "Wing chair",
+   "options": { "mat": "rfPlum" },
+   "faces": "W",
+   "size": [ 29, 46 ],
+   "pivot": [ 14, 37 ],
+   "foot": [ -0.43, 0.43, -0.45, 0.45 ],
+   "height": 1.18,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "sit": [ [ 0, -0.08, 0.44 ] ] },
+   "bytes": 5336,
+   "usedBy": [
+    "house_3",
+    "inn"
+   ],
+   "sha256": "c7144b61bae2af7d152536082a4ae916e3ad16a815dc5bb0846500bd97561aa2"
+  },
+  "rf_woodStack_381aa_E": {
+   "key": "woodStack",
+   "name": "Split wood, stacked",
+   "options": { "w": 1.6 },
+   "faces": "E",
+   "size": [ 17, 63 ],
+   "pivot": [ 8, 45 ],
+   "foot": [ -0.8, 0.8, -0.25, 0.25 ],
+   "height": 1.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4284,
+   "usedBy": [
+    "boat_shed"
+   ],
+   "sha256": "149c636f47c540669724b312c612e7e9d4ee2f007058ba6f55096b5064eec4fd"
+  },
+  "rf_woodStack_381aa_S": {
+   "key": "woodStack",
+   "name": "Split wood, stacked",
+   "options": { "w": 1.6 },
+   "faces": "S",
+   "size": [ 56, 38 ],
+   "pivot": [ 28, 32 ],
+   "foot": [ -0.8, 0.8, -0.25, 0.25 ],
+   "height": 1.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 8512,
+   "usedBy": [
+    "cove_house"
+   ],
+   "sha256": "cf0d0832f3e79c1940ce5204bd5010d190097d5d1b565e0609d00cd68299464e"
+  },
+  "rf_woodStack_41d37_S": {
+   "key": "woodStack",
+   "name": "Split wood, stacked",
+   "options": { "w": 2.2 },
+   "faces": "S",
+   "size": [ 74, 38 ],
+   "pivot": [ 37, 32 ],
+   "foot": [ -1.1, 1.1, -0.25, 0.25 ],
+   "height": 1.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 11248,
+   "usedBy": [
+    "garage_5"
+   ],
+   "sha256": "9e3ce9241bca758b608cb7ea2da844e550cbb9b1452242a8a6fc6ab9807eb3c5"
+  },
+  "rf_woodStack_5f678_W": {
+   "key": "woodStack",
+   "name": "Split wood, stacked",
+   "options": { "w": 1.8 },
+   "faces": "W",
+   "size": [ 17, 67 ],
+   "pivot": [ 9, 47 ],
+   "foot": [ -0.9, 0.9, -0.25, 0.25 ],
+   "height": 1.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 4556,
+   "usedBy": [
+    "garage_3",
+    "garage_5"
+   ],
+   "sha256": "2bb5b79b5ad65565998f1572e12a23dad0ff38de44129f0cd1d29302dfabbf73"
+  },
+  "rf_woodStack_863d4_S": {
+   "key": "woodStack",
+   "name": "Split wood, stacked",
+   "options": { "w": 1.2 },
+   "faces": "S",
+   "size": [ 42, 38 ],
+   "pivot": [ 21, 32 ],
+   "foot": [ -0.6, 0.6, -0.25, 0.25 ],
+   "height": 1.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 6384,
+   "usedBy": [
+    "garage_7"
+   ],
+   "sha256": "8347e2ea5fab38d2aa710cb4ff9036ed73669298fe1728f11f166f584a5ca4ff"
+  },
+  "rf_woodStack_b0d4c_S": {
+   "key": "woodStack",
+   "name": "Split wood, stacked",
+   "options": { "w": 1.1 },
+   "faces": "S",
+   "size": [ 40, 38 ],
+   "pivot": [ 20, 32 ],
+   "foot": [ -0.55, 0.55, -0.25, 0.25 ],
+   "height": 1.1,
+   "mount": "ground",
+   "walk": "solid",
+   "places": {},
+   "bytes": 6080,
+   "usedBy": [
+    "harbour_office"
+   ],
+   "sha256": "d35c7a1d5c2b8693515b89de594a6226078906c0d0c97aa383685b51e14177f5"
+  },
+  "rf_workLight_S": {
+   "key": "workLight",
+   "name": "Trestle with a door on it",
+   "options": {},
+   "faces": "S",
+   "size": [ 66, 37 ],
+   "pivot": [ 33, 29 ],
+   "foot": [ -1, 1, -0.4, 0.4 ],
+   "height": 0.85,
+   "mount": "ground",
+   "walk": "solid",
+   "places": { "stand": [ [ 0, -0.95 ] ] },
+   "bytes": 9768,
+   "usedBy": [
+    "boat_shed",
+    "route_house_1"
+   ],
+   "sha256": "969a837cbddd1436aaa8efaef6b4019dbb728cf29fe91941705dfb593a6a44c9"
+  }
+ }
+}

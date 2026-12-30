@@ -19,8 +19,7 @@ namespace HiddenHarbours.World
         {
             _art = art;
             var canvas = Child<Canvas>(parent, "Chatter");
-            canvas.renderMode = RenderMode.WorldSpace;
-            canvas.sortingOrder = short.MaxValue - DialogueBubbleKit.AmbientBubbleCap + order;
+            ReadingSurface.Configure(canvas, ReadingSurface.Chatter + order, RenderMode.WorldSpace);
             canvas.referencePixelsPerUnit = DialogueBubbleKit.PixelsPerUnit * DialogueBubbleKit.ArtScale;
             _root = (RectTransform)canvas.transform;
             _root.sizeDelta = Vector2.zero;

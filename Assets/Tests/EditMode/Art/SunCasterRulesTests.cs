@@ -42,6 +42,26 @@ namespace HiddenHarbours.Tests.Art.EditMode
             return renderer;
         }
 
+        [Test]
+        public void OnlyDrySealCellsCastIncludingBothEndsOfTheDrySlide()
+        {
+            const string sheet = "Assets/_Project/Art/Sprites/Creatures/Seal.png";
+            var renderer = Sprite("seal w1_a");
+            int count = 0;
+            foreach (var asset in UnityEditor.AssetDatabase.LoadAllAssetsAtPath(sheet))
+            {
+                if (!(asset is Sprite cell)) continue;
+                renderer.sprite = cell;
+                bool dry = cell.name.StartsWith("Seal_r0_") || cell.name.StartsWith("Seal_r1_")
+                    || cell.name == "Seal_r2_f0" || cell.name == "Seal_r2_f1"
+                    || cell.name == "Seal_r3_f4" || cell.name == "Seal_r3_f5";
+                Assert.AreEqual(dry, _rules.Qualifies(renderer, out _), cell.name);
+                Assert.AreEqual(!dry, _rules.IsExcludedSprite(cell), cell.name);
+                count++;
+            }
+            Assert.AreEqual(30, count);
+        }
+
         [Test] public void DecorAboveMinimumHeight_Qualifies()
             => Assert.That(_rules.Qualifies(Sprite("Crate"), out _), Is.True);
 

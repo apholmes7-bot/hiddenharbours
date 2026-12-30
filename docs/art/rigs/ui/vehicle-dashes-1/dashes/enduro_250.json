@@ -1,0 +1,109 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.enduro_250",
+ "title": "Enduro",
+ "shape": "pod",
+ "size": [400, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.enduro_250",
+   "top_speed": 12,
+   "reverse": 1.2
+  }
+ ],
+ "speed_full_scale": 13.5,
+ "stack": [
+  {
+   "piece": "dash_piece.enduro_250_frame",
+   "at": [100, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.enduro_250_paint",
+   "at": [156, 100],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.enduro_250_speed",
+   "at": [170, 5],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.enduro_250_lamps",
+   "at": [173, 44],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.enduro_250_wheel",
+   "at": [2, 16],
+   "layer": "wheel"
+  },
+  {
+   "piece": "dash_piece.enduro_250_wet",
+   "at": [100, 0],
+   "layer": "wet"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [170, 5, 60, 39],
+   "holds": "dash_piece.enduro_250_speed",
+   "blank": "dash_piece.enduro_250_blank"
+  }
+ ],
+ "tile": null,
+ "phone": {
+  "rows": 104,
+  "x": null,
+  "width": 400,
+  "pedals_from": null,
+  "note": "centred"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [2, 14, 130, 80],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [268, 14, 130, 80],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "lamps",
+   "rect": [178, 34, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [16, 6],
+  "rows": [
+   "......llfl......",
+   "www...dddd...www",
+   "...wwwwwwwwww...",
+   "......dddd......",
+   "......dddd......",
+   "......dddd......"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 6906968
+}

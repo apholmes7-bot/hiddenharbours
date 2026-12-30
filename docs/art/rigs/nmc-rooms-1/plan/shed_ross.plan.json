@@ -1,0 +1,244 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_shed_ross",
+ "picture": "nmRoom_shed_ross",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [4.96, 7.3],
+ "floorM": 0.42,
+ "outline": [
+  [-2.48, -3.65],
+  [2.48, -3.65],
+  [2.48, 3.65],
+  [-2.48, 3.65]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-1.41, -3.65],
+   "to": [1.41, -3.65],
+   "room": "shed_ross"
+  }
+ ],
+ "frontWindows": [],
+ "rooms": [
+  {
+   "id": "shed_ross",
+   "name": "Ross’s shed: lobster and round crab pots",
+   "kind": "shop",
+   "areas": [
+    [-2.28, 2.28, -3.65, 3.45]
+   ]
+  }
+ ],
+ "walls": [],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "stackStove.0",
+   "piece": "home:stackStove",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.82, 3.05],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.84, 0.72],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.69
+  },
+  {
+   "id": "crabPots.1",
+   "piece": "crabPots",
+   "picture": "sf_crabPots_S",
+   "from": "shop-fittings-1",
+   "at": [-1.43, 2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 0.9],
+   "topM": 1.1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 1.55
+  },
+  {
+   "id": "workBench.2",
+   "piece": "home:workBench",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.15, 3.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 0.64],
+   "topM": 0.92,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.78
+  },
+  {
+   "id": "trapStack.3",
+   "piece": "home:trapStack",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.78, 0.05],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.54],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.22
+  },
+  {
+   "id": "trapStack.4",
+   "piece": "home:trapStack",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.78, -0.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.54],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.87
+  },
+  {
+   "id": "pallet.5",
+   "piece": "pallet",
+   "picture": "sf_pallet_f755e_S",
+   "from": "shop-fittings-1",
+   "at": [1.66, 0.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 1],
+   "topM": 0.85,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.1
+  },
+  {
+   "id": "buoyWall.6",
+   "piece": "buoyWall",
+   "picture": "sf_buoyWall_d6e37_S",
+   "from": "shop-fittings-1",
+   "at": [1.1, 3.45],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 0.14],
+   "topM": 1.9,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.45
+  },
+  {
+   "id": "fishCrates.7",
+   "piece": "fishCrates",
+   "picture": "sf_fishCrates_W",
+   "from": "shop-fittings-1",
+   "at": [1.93, -1.2],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.6, 0.95],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -1.67
+  },
+  {
+   "id": "sconce.8",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-2.08, 3.45],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.45
+  }
+ ],
+ "keepers": [
+  {
+   "room": "shed_ross",
+   "at": [0.2, 0.4],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "shed_ross": [
+   [0, -1.9],
+   [0, 1.6]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "crabPots.1",
+    "at": [-1.43, 1.2],
+    "face": "N"
+   }
+  ],
+  "serve": [],
+  "browse": [],
+  "sit": [],
+  "cook": [],
+  "wash": []
+ },
+ "lamps": [
+  {
+   "row": "sconce.8",
+   "at": [-2.08, 3.29, 2.52],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false,
+   "flicker": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.97,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "shed_ross",
+    "at": [0, -1.875],
+    "night": false
+   },
+   {
+    "room": "shed_ross",
+    "at": [0, 1.6749999999999994],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": []
+}

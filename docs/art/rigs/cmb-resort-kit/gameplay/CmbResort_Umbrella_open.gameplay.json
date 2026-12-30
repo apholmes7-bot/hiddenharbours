@@ -1,0 +1,89 @@
+{
+ "schema": "hidden-harbours/cmb-resort-piece@1",
+ "generatedBy": "cmb-resort-kit/bake.cjs, CmbResortPieces 1.0 (2026-12-05: Group B)",
+ "key": "CmbResort_Umbrella_open",
+ "piece": "umbrella",
+ "kind": "cmbUmbrella",
+ "name": "A market umbrella",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_resort"
+ ],
+ "ids": [
+  "prop.cmb_terrace_umbrella_1",
+  "prop.cmb_terrace_umbrella_2",
+  "prop.cmb_terrace_umbrella_3",
+  "prop.cmb_terrace_umbrella_4",
+  "prop.cmb_terrace_umbrella_5",
+  "prop.cmb_terrace_umbrella_6"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbResort_Umbrella_open.png",
+  "w": 78,
+  "h": 76,
+  "pivotPx": [
+   39,
+   75
+  ],
+  "pivotUnity": [
+   0.5,
+   0.013158
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 2.6,
+  "d": 2.6,
+  "h": 2.56,
+  "floor": 0.75
+ },
+ "bounds": {
+  "e": [
+   -1.201,
+   1.201
+  ],
+  "n": [
+   -1.201,
+   1.201
+  ],
+  "z": [
+   0.75,
+   2.56
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.05,
+  0.05,
+  -0.05,
+  0.05
+ ],
+ "layer": "raised",
+ "walk": "open",
+ "mount": "ground",
+ "colliders": [],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -1.1,
+  "pivotYOffsetUnits": -0.707,
+  "note": "Stands in its table (the same point): sorts just in front of the table so the canopy draws over it."
+ },
+ "stations": [],
+ "options": {
+  "state": "open"
+ },
+ "map": null,
+ "boards": [],
+ "fronts": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

@@ -426,7 +426,13 @@ is the logic and one example; no scene changed.
   what that means for a man in a rowing dory. It teaches reading the wind (P1) with no HUD text.
 - **Always true**: `WeatherRead` asks Core's wind law (`IWaveWindSource`) for the day's wind around the
   read hour and the outlook hour and only chooses words for what it gets. Nothing is saved; the pick of
-  words is a hash of (worldSeed, day), so the same day always gets the same line.
+  words is a hash of (worldSeed, day). His read of the wind stands all day.
+- **The air** (from day 8, `AirFromDay`): on a day whose wind is fair, a short view when he is asked (fog, or rain
+  or snow as thick) or a day of Hard Winter gives other outlook lines. So the same day can get another line when fog
+  comes in or lifts. In thick air each says he can't see far and to leave the dory, in winter each speaks of the
+  cold, and a wind that will be too much for a dory is always said outright. Of the night, of a wind that is here or of
+  one that is past he says the same as in clear air, whole, and adds in thick air that he can't see far. Tests ask this
+  of every line.
 - **Data**: one `WeatherReadDef` per speaker (`weather_read.basil_samson`, next to his dialogue): the
   hours, the band edges in m/s (light air, breeze, fresh, too much for a dory, gale), the compass words
   and a handful of now and outlook lines per band. A `DialogueDef` opts in through its `WeatherRead`
@@ -672,6 +678,8 @@ relationship to the player · questline/service hook.**
   relationships/marriage and town-celebration arcs run through him.
 
 ### 3.13 Iris Halloran — *the buoy-tender / coast-tech* (instruments & the Smother)
+
+> The Smother is now Bell Bank (owner, 2026-12-24). See the names table in [`vision-and-pillars.md`](../vision-and-pillars.md) §5.3.
 
 - **Role:** Tends the **buoys, range markers, and navigation instruments** of the Banks, and is the
   town's expert on **sounders, radar, and fog navigation** — the technical key to the late-game

@@ -1,0 +1,368 @@
+{
+ "id": "wharf_house",
+ "name": "the wharf house",
+ "record": "structure.rpt_wharf_house",
+ "use": "home",
+ "who": "nobody today; later the crew",
+ "theOneBigThing": "the long mess table with its benches (bunkhouse); three shapes under dust sheets (today)",
+ "outside": "RptRoad_wharfHouse_bunkhouse.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.5,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "One plan, two sets of furniture: the rows are the bunkhouse; the set called stripped stands in their place while the house is boarded up.",
+  "The attic is behind a closed hatch."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/RptRoom_wharf_house.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the hall", "areas": [ { "x0": 1.2, "x1": 3.3, "y0": -3.8, "y1": 3.8 } ], "floor": "drift", "wall": "patchPine" },
+    { "name": "the old buyer’s office, the crew’s mess", "areas": [ { "x0": -3.3, "x1": 1.2, "y0": 0.4, "y1": 3.8 } ], "floor": "patchedPine", "wall": "patchPine" },
+    { "name": "the kitchen", "areas": [ { "x0": -3.3, "x1": 1.2, "y0": -3.8, "y1": 0.4 } ], "floor": "linoClay", "wall": "patchGreen" }
+   ],
+   "partitions": [
+    { "x0": 1.14, "x1": 1.26, "y0": 3.2, "y1": 3.8 },
+    { "x0": 1.14, "x1": 1.26, "y0": -1.7, "y1": 2 },
+    { "x0": 1.14, "x1": 1.26, "y0": -3.8, "y1": -2.9 },
+    { "x0": -1.7, "x1": 1.2, "y0": 0.34, "y1": 0.46 },
+    { "x0": -3.3, "x1": -2.9, "y0": 0.34, "y1": 0.46 }
+   ],
+   "doorways": [
+    { "at": [ 1.2, 2.6 ], "clear": 1.2, "kind": "doorway" },
+    { "at": [ 1.2, -2.3 ], "clear": 1.2, "kind": "doorway" },
+    { "at": [ -2.3, 0.4 ], "clear": 1.2, "kind": "doorway" }
+   ],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 2.25, 4 ], "drawnWidth": 1.06, "clear": 1.06 }
+   ],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": 0, "width": 1, "sill": 0.5, "head": 1.9, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": -2, "width": 1, "sill": 0.5, "head": 1.9, "drawn": false },
+    { "wall": "north", "onScreen": "north", "at": -1.9, "width": 0.9, "sill": 0.95, "head": 2.15, "drawn": true, "chosen": true }
+   ],
+   "stairs": [
+    { "treads": { "x0": 2.4, "x1": 3.3, "y0": -2.3, "y1": 1.4 }, "foot": [ 2.85, 2.02 ], "rises": 2.85, "leadsTo": "bunkrooms" }
+   ],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "messTable", "picture": "rf_messTable_S", "x": -2.1, "y": 2.86, "faces": "south", "blocks": { "x0": -3.2, "x1": -1, "y0": 2.01, "y1": 3.71 }, "sortsAt": -3.71 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "potStove", "picture": "rf_potStove_S", "x": 0.72, "y": 0.85, "faces": "south", "blocks": { "x0": 0.345, "x1": 1.095, "y0": 0.475, "y1": 1.225 }, "sortsAt": -1.225, "name": "mess stove" },
+    { "kit": "home-furniture-1", "key": "jarShelf", "colourway": "full", "x": -0.6, "y": 0.64, "faces": "south", "frame": 4, "blocks": { "x0": -1.1, "x1": -0.1, "y0": 0.47, "y1": 0.81 }, "sortsAt": -0.81 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "hookRail", "picture": "rf_hookRail_77f03_S", "options": { "w": 1, "on": "coats" }, "x": 2, "y": -3.8, "faces": "south", "sortsAt": "wall" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "castRange", "picture": "rf_castRange_S", "x": 0, "y": -3.42, "faces": "south", "blocks": { "x0": -0.5, "x1": 0.5, "y0": -3.78, "y1": -3.06 }, "sortsAt": 3.06, "name": "range" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "sinkRun",
+     "picture": "rf_sinkRun_b19b3_S",
+     "options": { "w": 1.6, "look": "steel", "mat": "rfGrey", "top": "rfSteel" },
+     "x": -1.9,
+     "y": -3.48,
+     "faces": "south",
+     "blocks": { "x0": -2.7, "x1": -1.1, "y0": -3.79, "y1": -3.17 },
+     "sortsAt": 3.17
+    },
+    { "kit": "appliance-kit", "key": "fridge", "x": -2.95, "y": -1.6, "faces": "west", "frame": 6, "blocks": { "x0": -3.29, "x1": -2.61, "y0": -1.95, "y1": -1.25 }, "sortsAt": 1.25 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "kitchenTable",
+     "picture": "rf_kitchenTable_f492b_S",
+     "options": { "w": 1.2, "d": 0.8, "leg": "rfGrey" },
+     "x": -0.6,
+     "y": -1.3,
+     "faces": "south",
+     "blocks": { "x0": -1.2, "x1": 0, "y0": -1.7, "y1": -0.9 },
+     "sortsAt": 0.9
+    },
+    { "kit": "home-furniture-1", "key": "kitchenChair", "colourway": "oak", "x": 0.26, "y": -1.3, "faces": "east", "frame": 2, "blocks": { "x0": 0.04, "x1": 0.48, "y0": -1.52, "y1": -1.08 }, "sortsAt": 1.08 },
+    { "kit": "home-furniture-1", "key": "kitchenChair", "colourway": "oak", "x": -1.46, "y": -1.3, "faces": "west", "frame": 6, "blocks": { "x0": -1.68, "x1": -1.24, "y0": -1.52, "y1": -1.08 }, "sortsAt": 1.08 },
+    { "kit": "home-furniture-1", "key": "potatoBin", "colourway": "potatoes", "x": 0, "y": -0.02, "faces": "north", "frame": 0, "blocks": { "x0": -0.55, "x1": 0.55, "y0": -0.34, "y1": 0.3 }, "sortsAt": -0.3 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "mess stove", "at": [ 0.72, 1.15, 0.5 ] },
+     { "of": "range", "at": [ 0.22, -3.02, 0.5 ] }
+    ],
+    "seats": [
+     { "on": "rf:messTable", "at": [ -1.5, 3.51, 0.45 ], "faces": "south" },
+     { "on": "rf:messTable", "at": [ -2.7, 3.51, 0.45 ], "faces": "south" },
+     { "on": "rf:messTable", "at": [ -1.5, 2.21, 0.45 ], "faces": "south" },
+     { "on": "rf:messTable", "at": [ -2.7, 2.21, 0.45 ], "faces": "south" },
+     { "on": "home:kitchenChair", "at": [ 0.26, -1.3, 0.45 ], "faces": "east" },
+     { "on": "home:kitchenChair", "at": [ -1.46, -1.3, 0.45 ], "faces": "west" }
+    ],
+    "cook": [
+     { "on": "rf:castRange", "at": [ -0.1, -2.64 ] }
+    ],
+    "wash": [
+     { "on": "rf:sinkRun", "at": [ -1.9, -2.76 ] }
+    ],
+    "stand": [
+     { "on": "rf:potStove", "at": [ 0.72, 1.7 ] },
+     { "on": "home:jarShelf", "at": [ -0.6, 1.19 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "mess stove", "range" ], "night": [ "mess stove" ] },
+   "festive": [
+    { "kit": "home-furniture-1", "key": "garlandWall", "colourway": "fir", "x": -1.05, "y": -3.8, "z": 0.23, "faces": "south", "frame": 4, "sortsAt": "wall" }
+   ],
+   "sets": {
+    "stripped": {
+     "note": "boarded up today: dust, sheets and what nobody carried away",
+     "takeAway": "everything",
+     "add": [
+      {
+       "kit": "resort-and-harbour-fittings-1",
+       "key": "sheeted",
+       "picture": "rf_sheeted_5f611_S",
+       "options": { "what": "table", "mat": "rfGrey" },
+       "x": -1.4,
+       "y": 3,
+       "faces": "south",
+       "blocks": { "x0": -2.1, "x1": -0.7, "y0": 2.55, "y1": 3.45 },
+       "sortsAt": -3.45
+      },
+      {
+       "kit": "resort-and-harbour-fittings-1",
+       "key": "sheeted",
+       "picture": "rf_sheeted_6531e_S",
+       "options": { "what": "chair", "mat": "rfGrey" },
+       "x": 0.5,
+       "y": 0.95,
+       "faces": "south",
+       "blocks": { "x0": 0.025, "x1": 0.975, "y0": 0.5, "y1": 1.4 },
+       "sortsAt": -1.4
+      },
+      {
+       "kit": "resort-and-harbour-fittings-1",
+       "key": "sheeted",
+       "picture": "rf_sheeted_874f8_N",
+       "options": { "what": "sofa", "mat": "rfGrey" },
+       "x": -0.6,
+       "y": -0.15,
+       "faces": "north",
+       "blocks": { "x0": -1.575, "x1": 0.375, "y0": -0.625, "y1": 0.325 },
+       "sortsAt": -0.325
+      },
+      { "kit": "resort-and-harbour-fittings-1", "key": "junkBoxes", "picture": "rf_junkBoxes_S", "x": -2.6, "y": 1.4, "faces": "south", "blocks": { "x0": -3.2, "x1": -2, "y0": 1.05, "y1": 1.75 }, "sortsAt": -1.75 },
+      { "kit": "resort-and-harbour-fittings-1", "key": "castRange", "picture": "rf_castRange_S", "x": 0, "y": -3.42, "faces": "south", "blocks": { "x0": -0.5, "x1": 0.5, "y0": -3.78, "y1": -3.06 }, "sortsAt": 3.06 },
+      {
+       "kit": "resort-and-harbour-fittings-1",
+       "key": "sinkRun",
+       "picture": "rf_sinkRun_db6ef_S",
+       "options": { "w": 1.6, "look": "steel", "mat": "rfGrey", "top": "rfSteel", "bare": 1 },
+       "x": -1.9,
+       "y": -3.48,
+       "faces": "south",
+       "blocks": { "x0": -2.7, "x1": -1.1, "y0": -3.79, "y1": -3.17 },
+       "sortsAt": 3.17
+      },
+      { "kit": "home-furniture-1", "key": "broom", "colourway": "corn", "x": -3.05, "y": -2.8, "faces": "west", "frame": 6, "blocks": { "x0": -3.17, "x1": -2.93, "y0": -3, "y1": -2.6 }, "sortsAt": 2.6 }
+     ],
+     "places": {
+      "lamps": [
+       { "of": "rf:castRange", "at": [ 0.22, -3.02, 0.5 ] }
+      ],
+      "cook": [
+       { "on": "rf:castRange", "at": [ -0.1, -2.64 ] }
+      ],
+      "wash": [
+       { "on": "rf:sinkRun", "at": [ -1.9, -2.76 ] }
+      ]
+     }
+    }
+   }
+  },
+  "upper": {
+   "picture": [
+    "sheets/RptRoom_wharf_house_upper.png"
+   ],
+   "floorAboveGroundFloor": 2.85,
+   "rooms": [
+    {
+     "name": "the corridor",
+     "areas": [
+      { "x0": -1.2, "x1": 3.3, "y0": -3.8, "y1": -2.4 },
+      { "x0": -0.6, "x1": 0.6, "y0": -2.4, "y1": 0.6 },
+      { "x0": 2.3, "x1": 3.3, "y0": -2.4, "y1": 1.4 }
+     ],
+     "floor": "drift",
+     "wall": "patchPine"
+    },
+    {
+     "name": "the west bunkroom",
+     "areas": [
+      { "x0": 0.6, "x1": 3.3, "y0": 1.4, "y1": 3.8 },
+      { "x0": 0.6, "x1": 2.25, "y0": -2.4, "y1": 1.4 }
+     ],
+     "floor": "patchedGrey",
+     "wall": "patchBlue"
+    },
+    { "name": "the front bunkroom", "areas": [ { "x0": -3.3, "x1": 0.6, "y0": 0.6, "y1": 3.8 } ], "floor": "patchedGrey", "wall": "patchBlue" },
+    { "name": "the east bunkroom", "areas": [ { "x0": -3.3, "x1": -0.6, "y0": -1.6, "y1": 0.6 } ], "floor": "patchedGrey", "wall": "patchBlue" },
+    { "name": "the bathroom", "areas": [ { "x0": -3.3, "x1": -1.2, "y0": -3.8, "y1": -1.6 } ], "floor": "tile", "wall": "whiteBoard" }
+   ],
+   "partitions": [
+    { "x0": 0.6, "x1": 2.3, "y0": -2.46, "y1": -2.34 },
+    { "x0": 2.24, "x1": 2.36, "y0": -2.4, "y1": 1.4 },
+    { "x0": 0.54, "x1": 0.66, "y0": -0.7, "y1": 3.8 },
+    { "x0": 0.54, "x1": 0.66, "y0": -2.4, "y1": -1.9 },
+    { "x0": 0.5, "x1": 0.6, "y0": 0.54, "y1": 0.66 },
+    { "x0": -3.3, "x1": -0.5, "y0": 0.54, "y1": 0.66 },
+    { "x0": -0.66, "x1": -0.54, "y0": 0.1, "y1": 0.6 },
+    { "x0": -0.66, "x1": -0.54, "y0": -1.6, "y1": -1.1 },
+    { "x0": -3.3, "x1": -0.6, "y0": -1.66, "y1": -1.54 },
+    { "x0": -1.26, "x1": -1.14, "y0": -1.67, "y1": -1.6 },
+    { "x0": -1.26, "x1": -1.14, "y0": -3.8, "y1": -2.97 }
+   ],
+   "doorways": [
+    { "at": [ 0.6, -1.3 ], "clear": 1.2, "kind": "doorway" },
+    { "at": [ 0, 0.6 ], "clear": 1, "kind": "doorway" },
+    { "at": [ -0.6, -0.5 ], "clear": 1.2, "kind": "doorway" },
+    { "at": [ -1.2, -2.32 ], "clear": 1.3, "kind": "doorway" }
+   ],
+   "outsideDoors": [],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": 2, "width": 1, "sill": 0.25, "head": 1.55, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": 0, "width": 1, "sill": 0.25, "head": 1.55, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": -2, "width": 1, "sill": 0.25, "head": 1.55, "drawn": false },
+    { "wall": "north", "onScreen": "north", "at": 0.4, "width": 0.9, "sill": 0.85, "head": 2.05, "drawn": true, "chosen": true }
+   ],
+   "stairs": [],
+   "stairwells": [
+    { "hole": { "x0": 2.4, "x1": 3.3, "y0": -2.3, "y1": 1.4 }, "arrive": [ 2.85, -2.9 ] }
+   ],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "bunkTwo", "picture": "rf_bunkTwo_S", "x": 2.2, "y": 2, "faces": "south", "blocks": { "x0": 1.175, "x1": 3.225, "y0": 1.55, "y1": 2.45 }, "sortsAt": -2.45 },
+    {
+     "kit": "shop-fittings-1",
+     "key": "lockers",
+     "options": { "k": 2, "mat": "sfSteel" },
+     "x": 1.45,
+     "y": -2.05,
+     "faces": "south",
+     "blocks": { "x0": 1.075, "x1": 1.825, "y0": -2.3, "y1": -1.8 },
+     "sortsAt": 1.8
+    },
+    { "kit": "shop-fittings-1", "key": "trunk", "x": 2.8, "y": 3.3, "faces": "south", "blocks": { "x0": 2.4, "x1": 3.2, "y0": 3.05, "y1": 3.55 }, "sortsAt": -3.55 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "bunkTwo",
+     "picture": "rf_bunkTwo_158ed_S",
+     "options": { "a": "rfPlaid", "b": "rfTeal" },
+     "x": -2.2,
+     "y": 1.15,
+     "faces": "south",
+     "blocks": { "x0": -3.225, "x1": -1.175, "y0": 0.7, "y1": 1.6 },
+     "sortsAt": -1.6
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "bunkTwo",
+     "picture": "rf_bunkTwo_9c695_S",
+     "options": { "a": "rfSun", "b": "rfSea" },
+     "x": -2.2,
+     "y": 3.25,
+     "faces": "south",
+     "blocks": { "x0": -3.225, "x1": -1.175, "y0": 2.8, "y1": 3.7 },
+     "sortsAt": -3.7
+    },
+    { "kit": "home-furniture-1", "key": "stool", "colourway": "pine", "x": 0, "y": 3.4, "faces": "south", "frame": 4, "blocks": { "x0": -0.17, "x1": 0.17, "y0": 3.23, "y1": 3.57 }, "sortsAt": -3.57 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "bunkTwo",
+     "picture": "rf_bunkTwo_58525_S",
+     "options": { "a": "rfTeal", "b": "rfPlaid" },
+     "x": -2.2,
+     "y": -1.06,
+     "faces": "south",
+     "blocks": { "x0": -3.225, "x1": -1.175, "y0": -1.51, "y1": -0.61 },
+     "sortsAt": 0.61
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "showerCubicle",
+     "picture": "rf_showerCubicle_56181_S",
+     "options": { "cur": "rfNetB" },
+     "x": -2.75,
+     "y": -3.28,
+     "faces": "south",
+     "blocks": { "x0": -3.225, "x1": -2.275, "y0": -3.755, "y1": -2.805 },
+     "sortsAt": 2.805
+    },
+    { "kit": "appliance-kit", "key": "toilet", "x": -1.95, "y": -3.47, "faces": "south", "frame": 4, "blocks": { "x0": -2.18, "x1": -1.72, "y0": -3.82, "y1": -3.12 }, "sortsAt": 3.12 },
+    { "kit": "appliance-kit", "key": "basin", "x": -3, "y": -2, "faces": "west", "frame": 6, "blocks": { "x0": -3.22, "x1": -2.78, "y0": -2.29, "y1": -1.71 }, "sortsAt": 1.71 },
+    { "kit": "home-furniture-1", "key": "oilLamp", "colourway": "blue", "x": 0, "y": 3.4, "z": 0.42, "faces": "south", "frame": 4, "sortsAt": "just after what it stands on", "name": "bunk lamp" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "bunk lamp", "at": [ 0, 3.4, 0.68 ] }
+    ],
+    "seats": [
+     { "on": "home:stool", "at": [ 0, 3.4, 0.42 ], "faces": "south" }
+    ],
+    "beds": [
+     { "on": "rf:bunkTwo", "at": [ 2.2, 2, 0.55 ], "faces": "south" },
+     { "on": "rf:bunkTwo", "at": [ 2.2, 2, 1.4 ], "faces": "south" },
+     { "on": "rf:bunkTwo", "at": [ -2.2, 1.15, 0.55 ], "faces": "south" },
+     { "on": "rf:bunkTwo", "at": [ -2.2, 1.15, 1.4 ], "faces": "south" },
+     { "on": "rf:bunkTwo", "at": [ -2.2, 3.25, 0.55 ], "faces": "south" },
+     { "on": "rf:bunkTwo", "at": [ -2.2, 3.25, 1.4 ], "faces": "south" },
+     { "on": "rf:bunkTwo", "at": [ -2.2, -1.06, 0.55 ], "faces": "south" },
+     { "on": "rf:bunkTwo", "at": [ -2.2, -1.06, 1.4 ], "faces": "south" }
+    ],
+    "wash": [
+     { "on": "rf:showerCubicle", "at": [ -2.75, -2.43 ] },
+     { "on": "ap:basin", "at": [ -2.46, -2 ] }
+    ],
+    "toilets": [
+     { "on": "ap:toilet", "at": [ -1.95, -3.47, 0.43 ] }
+    ],
+    "stand": [
+     { "on": "shop:lockers", "at": [ 1.45, -1.3 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "bunk lamp" ], "night": [] },
+   "festive": [],
+   "sets": {
+    "stripped": {
+     "note": "boarded up today",
+     "takeAway": "everything",
+     "add": [
+      {
+       "kit": "resort-and-harbour-fittings-1",
+       "key": "sheeted",
+       "picture": "rf_sheeted_5f611_S",
+       "options": { "what": "table", "mat": "rfGrey" },
+       "x": -2.2,
+       "y": 2.9,
+       "faces": "south",
+       "blocks": { "x0": -2.9, "x1": -1.5, "y0": 2.45, "y1": 3.35 },
+       "sortsAt": -3.35
+      },
+      { "kit": "resort-and-harbour-fittings-1", "key": "junkBoxes", "picture": "rf_junkBoxes_S", "x": 2.6, "y": 3.3, "faces": "south", "blocks": { "x0": 2, "x1": 3.2, "y0": 2.95, "y1": 3.65 }, "sortsAt": -3.65 },
+      { "kit": "appliance-kit", "key": "toilet", "x": -2.95, "y": -2.35, "faces": "west", "frame": 6, "blocks": { "x0": -3.3, "x1": -2.6, "y0": -2.58, "y1": -2.12 }, "sortsAt": 2.12 },
+      { "kit": "appliance-kit", "key": "basin", "x": -1.85, "y": -3.5, "faces": "south", "frame": 4, "blocks": { "x0": -2.14, "x1": -1.56, "y0": -3.72, "y1": -3.28 }, "sortsAt": 3.28 },
+      { "kit": "home-furniture-1", "key": "washTub", "colourway": "tin", "x": -2.75, "y": -3.3, "faces": "south", "frame": 4, "blocks": { "x0": -3.07, "x1": -2.43, "y0": -3.58, "y1": -3.02 }, "sortsAt": 3.02 }
+     ],
+     "places": {
+      "wash": [
+       { "on": "ap:basin", "at": [ -1.85, -2.96 ] }
+      ],
+      "toilets": [
+       { "on": "ap:toilet", "at": [ -2.95, -2.35, 0.43 ] }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

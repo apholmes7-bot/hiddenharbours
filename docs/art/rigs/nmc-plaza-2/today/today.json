@@ -1,0 +1,2710 @@
+{
+"note": "Today's pictures of the plaza's own rows, frozen on 23 December. The flats are not in this pass.",
+"pictures": {
+"grocery_8f3fde": {
+"piece": "grocery",
+"w": 1346,
+"h": 767,
+"pivotPx": [
+503,
+429
+],
+"sort": -12,
+"lights": [
+{
+"at": [
+18,
+-1.9
+],
+"z": 4.4,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.6,
+"radiusMetres": 4.4,
+"atPx": [
+1079,
+360
+]
+},
+{
+"at": [
+23,
+-1.9
+],
+"z": 4.4,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.6,
+"radiusMetres": 4.4,
+"atPx": [
+1239,
+360
+]
+},
+{
+"at": [
+0,
+-13.6
+],
+"z": 3,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.7,
+"radiusMetres": 3.6,
+"atPx": [
+503,
+635
+]
+},
+{
+"at": [
+-1.6,
+-13.7
+],
+"z": 6.15,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+452,
+560
+]
+},
+{
+"at": [
+1.6,
+-13.7
+],
+"z": 6.15,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+554,
+560
+]
+}
+],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-15,
+-12
+],
+[
+15,
+-12
+],
+[
+15,
+12
+],
+[
+-15,
+12
+]
+]
+},
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+15,
+-0.5
+],
+[
+26,
+-0.5
+],
+[
+26,
+12
+],
+[
+15,
+12
+]
+]
+}
+],
+"night": "grocery_8f3fde_night",
+"glow": "grocery_8f3fde_glow"
+},
+"lumber_31621d": {
+"piece": "lumber",
+"w": 1154,
+"h": 746,
+"pivotPx": [
+746,
+399
+],
+"sort": -11,
+"lights": [
+{
+"at": [
+-20,
+-2.4
+],
+"z": 4.4,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.6,
+"radiusMetres": 4.4,
+"atPx": [
+106,
+341
+]
+},
+{
+"at": [
+-14.6,
+-2.4
+],
+"z": 4.4,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.6,
+"radiusMetres": 4.4,
+"atPx": [
+279,
+341
+]
+},
+{
+"at": [
+-9,
+-12.7
+],
+"z": 4.2,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.5,
+"radiusMetres": 3.6,
+"atPx": [
+458,
+557
+]
+},
+{
+"at": [
+-4.8,
+-12.7
+],
+"z": 4.2,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.5,
+"radiusMetres": 3.6,
+"atPx": [
+592,
+557
+]
+},
+{
+"at": [
+0,
+-12.7
+],
+"z": 4.2,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.5,
+"radiusMetres": 3.6,
+"atPx": [
+746,
+557
+]
+},
+{
+"at": [
+4.8,
+-12.7
+],
+"z": 4.2,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.5,
+"radiusMetres": 3.6,
+"atPx": [
+900,
+557
+]
+},
+{
+"at": [
+9,
+-12.7
+],
+"z": 4.2,
+"type": "LED",
+"colour": "#f2f6ff",
+"rigColour": "#fff4e2",
+"strength": 0.5,
+"radiusMetres": 3.6,
+"atPx": [
+1034,
+557
+]
+},
+{
+"at": [
+-1.4,
+-12.78
+],
+"z": 7.82,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+701,
+470
+]
+},
+{
+"at": [
+1.4,
+-12.78
+],
+"z": 7.82,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+791,
+470
+]
+}
+],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-12,
+-11
+],
+[
+12,
+-11
+],
+[
+12,
+11
+],
+[
+-12,
+11
+]
+]
+},
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-23,
+-1
+],
+[
+-12,
+-1
+],
+[
+-12,
+11
+],
+[
+-23,
+11
+]
+]
+}
+],
+"night": "lumber_31621d_night",
+"glow": "lumber_31621d_glow"
+},
+"flowerRack_839b01": {
+"piece": "flowerRack",
+"w": 72,
+"h": 66,
+"pivotPx": [
+35,
+49
+],
+"sort": -0.45,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.9,
+-0.45
+],
+[
+0.9,
+-0.45
+],
+[
+0.9,
+0.45
+],
+[
+-0.9,
+0.45
+]
+]
+}
+]
+},
+"flowerRack_f8c690": {
+"piece": "flowerRack",
+"w": 72,
+"h": 66,
+"pivotPx": [
+35,
+49
+],
+"sort": -0.45,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.9,
+-0.45
+],
+[
+0.9,
+-0.45
+],
+[
+0.9,
+0.45
+],
+[
+-0.9,
+0.45
+]
+]
+}
+]
+},
+"produceBins_61fa6a": {
+"piece": "produceBins",
+"w": 73,
+"h": 54,
+"pivotPx": [
+36,
+38
+],
+"sort": -0.425,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.95,
+-0.425
+],
+[
+0.95,
+-0.425
+],
+[
+0.95,
+0.425
+],
+[
+-0.95,
+0.425
+]
+]
+}
+]
+},
+"newsBoxes_44f27f": {
+"piece": "newsBoxes",
+"w": 68,
+"h": 48,
+"pivotPx": [
+33,
+39
+],
+"sort": -0.2,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.85,
+-0.2
+],
+[
+0.85,
+-0.2
+],
+[
+0.85,
+0.2
+],
+[
+-0.85,
+0.2
+]
+]
+}
+]
+},
+"cartNest_d950d4": {
+"piece": "cartNest",
+"w": 57,
+"h": 88,
+"pivotPx": [
+28,
+59
+],
+"sort": -1.4,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.75,
+-1.4
+],
+[
+0.75,
+-1.4
+],
+[
+0.75,
+1.4
+],
+[
+-0.75,
+1.4
+]
+]
+}
+]
+},
+"iceChest_3e58c8": {
+"piece": "iceChest",
+"w": 72,
+"h": 70,
+"pivotPx": [
+35,
+54
+],
+"sort": -0.4,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.9,
+-0.4
+],
+[
+0.9,
+-0.4
+],
+[
+0.9,
+0.4
+],
+[
+-0.9,
+0.4
+]
+]
+}
+]
+},
+"bikeRack_ad6856": {
+"piece": "bikeRack",
+"w": 85,
+"h": 48,
+"pivotPx": [
+42,
+33
+],
+"sort": -0.35,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.1,
+-0.35
+],
+[
+1.1,
+-0.35
+],
+[
+1.1,
+0.35
+],
+[
+-1.1,
+0.35
+]
+]
+}
+]
+},
+"mowers_a2cf9b": {
+"piece": "mowers",
+"w": 105,
+"h": 69,
+"pivotPx": [
+52,
+46
+],
+"sort": -0.9,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.5,
+-0.9
+],
+[
+1.5,
+-0.9
+],
+[
+1.5,
+0.9
+],
+[
+-1.5,
+0.9
+]
+]
+}
+]
+},
+"soilPallets_12d047": {
+"piece": "soilPallets",
+"w": 94,
+"h": 61,
+"pivotPx": [
+46,
+42
+],
+"sort": -0.5,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.3,
+-0.5
+],
+[
+1.3,
+-0.5
+],
+[
+1.3,
+0.5
+],
+[
+-1.3,
+0.5
+]
+]
+}
+]
+},
+"bbqs_b1e43a": {
+"piece": "bbqs",
+"w": 105,
+"h": 50,
+"pivotPx": [
+49,
+37
+],
+"sort": -0.3,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.5,
+-0.3
+],
+[
+1.5,
+-0.3
+],
+[
+1.5,
+0.3
+],
+[
+-1.5,
+0.3
+]
+]
+}
+]
+},
+"wheelbarrows_3dc22f": {
+"piece": "wheelbarrows",
+"w": 84,
+"h": 57,
+"pivotPx": [
+41,
+37
+],
+"sort": -0.65,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.15,
+-0.65
+],
+[
+1.15,
+-0.65
+],
+[
+1.15,
+0.65
+],
+[
+-1.15,
+0.65
+]
+]
+}
+]
+},
+"propaneCage_8dc5d2": {
+"piece": "propaneCage",
+"w": 77,
+"h": 71,
+"pivotPx": [
+38,
+55
+],
+"sort": -0.35,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.95,
+-0.35
+],
+[
+0.95,
+-0.35
+],
+[
+0.95,
+0.35
+],
+[
+-0.95,
+0.35
+]
+]
+}
+]
+},
+"lumberShed_937213": {
+"piece": "lumberShed",
+"w": 564,
+"h": 598,
+"pivotPx": [
+281,
+405
+],
+"sort": -9,
+"lights": [
+{
+"at": [
+0,
+-5
+],
+"z": 5.2,
+"type": "fluorescent",
+"colour": "#e9ffe6",
+"rigColour": "#fff1d8",
+"strength": 0.5,
+"radiusMetres": 7,
+"atPx": [
+281,
+380
+]
+},
+{
+"at": [
+0,
+5
+],
+"z": 5.2,
+"type": "fluorescent",
+"colour": "#e9ffe6",
+"rigColour": "#fff1d8",
+"strength": 0.5,
+"radiusMetres": 7,
+"atPx": [
+281,
+175
+]
+}
+],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-8,
+-9
+],
+[
+-3.5,
+-9
+],
+[
+-3.5,
+9
+],
+[
+-8,
+9
+]
+]
+},
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+3.5,
+-9
+],
+[
+8,
+-9
+],
+[
+8,
+9
+],
+[
+3.5,
+9
+]
+]
+}
+]
+},
+"lumberRack_408669": {
+"piece": "lumberRack",
+"w": 219,
+"h": 112,
+"pivotPx": [
+109,
+89
+],
+"sort": -0.7,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-3.2,
+-0.7
+],
+[
+3.2,
+-0.7
+],
+[
+3.2,
+0.7
+],
+[
+-3.2,
+0.7
+]
+]
+}
+]
+},
+"yardOffice_f32635": {
+"piece": "yardOffice",
+"w": 127,
+"h": 139,
+"pivotPx": [
+63,
+100
+],
+"sort": -1.2,
+"lights": [
+{
+"at": [
+-0.5,
+-2.22
+],
+"z": 3.08,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+47,
+70
+]
+},
+{
+"at": [
+0.5,
+-2.22
+],
+"z": 3.08,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+79,
+70
+]
+},
+{
+"at": [
+0,
+0
+],
+"z": 2.2,
+"type": "fluorescent",
+"colour": "#e9ffe6",
+"rigColour": "#fff1d8",
+"strength": 0.3,
+"radiusMetres": 3,
+"atPx": [
+63,
+46
+]
+}
+],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.5,
+-1.2
+],
+[
+1.5,
+-1.2
+],
+[
+1.5,
+1.2
+],
+[
+-1.5,
+1.2
+]
+]
+}
+],
+"night": "yardOffice_f32635_night"
+},
+"forklift_a498f4": {
+"piece": "forklift",
+"w": 54,
+"h": 121,
+"pivotPx": [
+26,
+80
+],
+"sort": -1.4,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.625,
+-1.4
+],
+[
+0.625,
+-1.4
+],
+[
+0.625,
+1.4
+],
+[
+-0.625,
+1.4
+]
+]
+}
+]
+},
+"soilPallets_b27b05": {
+"piece": "soilPallets",
+"w": 136,
+"h": 61,
+"pivotPx": [
+67,
+42
+],
+"sort": -0.5,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.95,
+-0.5
+],
+[
+1.95,
+-0.5
+],
+[
+1.95,
+0.5
+],
+[
+-1.95,
+0.5
+]
+]
+}
+]
+},
+"paverPallets_487602": {
+"piece": "paverPallets",
+"w": 96,
+"h": 55,
+"pivotPx": [
+47,
+36
+],
+"sort": -0.5,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.35,
+-0.5
+],
+[
+1.35,
+-0.5
+],
+[
+1.35,
+0.5
+],
+[
+-1.35,
+0.5
+]
+]
+}
+]
+},
+"shedDisplay_a59ca4": {
+"piece": "shedDisplay",
+"w": 104,
+"h": 127,
+"pivotPx": [
+51,
+99
+],
+"sort": -1.2,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.4,
+-1.2
+],
+[
+1.4,
+-1.2
+],
+[
+1.4,
+1.2
+],
+[
+-1.4,
+1.2
+]
+]
+}
+]
+},
+"fence_189ebd": {
+"piece": "fence",
+"w": 980,
+"h": 71,
+"pivotPx": [
+489,
+61
+],
+"sort": -0.1,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-15,
+-0.1
+],
+[
+-9,
+-0.1
+],
+[
+-9,
+0.1
+],
+[
+-15,
+0.1
+]
+]
+},
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-3,
+-0.1
+],
+[
+15,
+-0.1
+],
+[
+15,
+0.1
+],
+[
+-3,
+0.1
+]
+]
+}
+]
+},
+"fence_8c25ef": {
+"piece": "fence",
+"w": 20,
+"h": 168,
+"pivotPx": [
+9,
+106
+],
+"sort": -2.5,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.1,
+2.5
+],
+[
+-0.1,
+-2.5
+],
+[
+0.1,
+-2.5
+],
+[
+0.1,
+2.5
+]
+]
+}
+]
+},
+"fence_36aa04": {
+"piece": "fence",
+"w": 20,
+"h": 445,
+"pivotPx": [
+9,
+245
+],
+"sort": -9.25,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.1,
+9.25
+],
+[
+-0.1,
+-9.25
+],
+[
+0.1,
+-9.25
+],
+[
+0.1,
+9.25
+]
+]
+}
+]
+},
+"fence_30f666": {
+"piece": "fence",
+"w": 20,
+"h": 270,
+"pivotPx": [
+9,
+158
+],
+"sort": -5,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.1,
+5
+],
+[
+-0.1,
+-5
+],
+[
+0.1,
+-5
+],
+[
+0.1,
+5
+]
+]
+}
+]
+},
+"fence_746cce": {
+"piece": "fence",
+"w": 20,
+"h": 1381,
+"pivotPx": [
+9,
+713
+],
+"sort": -32,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.1,
+32
+],
+[
+-0.1,
+-32
+],
+[
+0.1,
+-32
+],
+[
+0.1,
+32
+]
+]
+}
+]
+},
+"island_7a1ea3": {
+"piece": "island",
+"w": 302,
+"h": 53,
+"pivotPx": [
+150,
+29
+],
+"sort": -0.75,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-4.5,
+-0.75
+],
+[
+4.5,
+-0.75
+],
+[
+4.5,
+0.75
+],
+[
+-4.5,
+0.75
+]
+]
+}
+]
+},
+"island_7fd7ae": {
+"piece": "island",
+"w": 814,
+"h": 53,
+"pivotPx": [
+406,
+29
+],
+"sort": -0.75,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-12.5,
+-0.75
+],
+[
+12.5,
+-0.75
+],
+[
+12.5,
+0.75
+],
+[
+-12.5,
+0.75
+]
+]
+}
+]
+},
+"island_fa5938": {
+"piece": "island",
+"w": 430,
+"h": 53,
+"pivotPx": [
+214,
+29
+],
+"sort": -0.75,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-6.5,
+-0.75
+],
+[
+6.5,
+-0.75
+],
+[
+6.5,
+0.75
+],
+[
+-6.5,
+0.75
+]
+]
+}
+]
+},
+"island_be7f92": {
+"piece": "island",
+"w": 79,
+"h": 138,
+"pivotPx": [
+39,
+73
+],
+"sort": -2.75,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1,
+-2.75
+],
+[
+1,
+-2.75
+],
+[
+1,
+2.75
+],
+[
+-1,
+2.75
+]
+]
+}
+]
+},
+"lotPole_a7f1e9": {
+"piece": "lotPole",
+"w": 107,
+"h": 206,
+"pivotPx": [
+53,
+193
+],
+"sort": -0.3,
+"lights": [
+{
+"at": [
+-1.1,
+0
+],
+"z": 7.1,
+"type": "metal halide",
+"colour": "#eaf4ff",
+"rigColour": "#ffe9c4",
+"strength": 0.9,
+"radiusMetres": 9,
+"atPx": [
+18,
+19
+]
+},
+{
+"at": [
+1.1,
+0
+],
+"z": 7.1,
+"type": "metal halide",
+"colour": "#eaf4ff",
+"rigColour": "#ffe9c4",
+"strength": 0.9,
+"radiusMetres": 9,
+"atPx": [
+88,
+19
+]
+}
+],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-1.45,
+-0.3
+],
+[
+1.45,
+-0.3
+],
+[
+1.45,
+0.3
+],
+[
+-1.45,
+0.3
+]
+]
+}
+]
+},
+"lotPole_a7ef72": {
+"piece": "lotPole",
+"w": 70,
+"h": 206,
+"pivotPx": [
+15,
+193
+],
+"sort": -0.3,
+"lights": [
+{
+"at": [
+1.1,
+0
+],
+"z": 7.1,
+"type": "metal halide",
+"colour": "#eaf4ff",
+"rigColour": "#ffe9c4",
+"strength": 0.9,
+"radiusMetres": 9,
+"atPx": [
+50,
+19
+]
+}
+],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.75,
+-0.3
+],
+[
+0.75,
+-0.3
+],
+[
+0.75,
+0.3
+],
+[
+-0.75,
+0.3
+]
+]
+}
+]
+},
+"cartCorral_14a29c": {
+"piece": "cartCorral",
+"w": 177,
+"h": 121,
+"pivotPx": [
+88,
+88
+],
+"sort": -1.2,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-2.5,
+1.2
+],
+[
+-2.5,
+-1.2
+],
+[
+2.5,
+-1.2
+],
+[
+2.5,
+1.2
+]
+]
+}
+]
+},
+"stallSign_fa9a05": {
+"piece": "stallSign",
+"w": 27,
+"h": 67,
+"pivotPx": [
+13,
+59
+],
+"sort": -0.05,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-0.2,
+-0.05
+],
+[
+0.2,
+-0.05
+],
+[
+0.2,
+0.05
+],
+[
+-0.2,
+0.05
+]
+]
+}
+]
+},
+"pylon_930735": {
+"piece": "pylon",
+"w": 141,
+"h": 161,
+"pivotPx": [
+70,
+149
+],
+"sort": -0.2,
+"lights": [
+{
+"at": [
+-0.7,
+-0.68
+],
+"z": 5.55,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+48,
+27
+]
+},
+{
+"at": [
+0.7,
+-0.68
+],
+"z": 5.55,
+"type": "incandescent",
+"colour": "#ffd9a0",
+"rigColour": "#ffd9a0",
+"strength": 0.5,
+"radiusMetres": 3.2,
+"atPx": [
+92,
+27
+]
+}
+],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-2,
+-0.2
+],
+[
+2,
+-0.2
+],
+[
+2,
+0.2
+],
+[
+-2,
+0.2
+]
+]
+}
+]
+},
+"hedge_192e43": {
+"piece": "hedge",
+"w": 904,
+"h": 53,
+"pivotPx": [
+451,
+38
+],
+"sort": -0.35,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-13.9,
+-0.35
+],
+[
+13.9,
+-0.35
+],
+[
+13.9,
+0.35
+],
+[
+-13.9,
+0.35
+]
+]
+}
+]
+},
+"hedge_557b5f": {
+"piece": "hedge",
+"w": 850,
+"h": 53,
+"pivotPx": [
+424,
+38
+],
+"sort": -0.35,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-13.05,
+-0.35
+],
+[
+13.05,
+-0.35
+],
+[
+13.05,
+0.35
+],
+[
+-13.05,
+0.35
+]
+]
+}
+]
+},
+"hedge_425ade": {
+"piece": "hedge",
+"w": 923,
+"h": 53,
+"pivotPx": [
+461,
+38
+],
+"sort": -0.35,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-14.2,
+-0.35
+],
+[
+14.2,
+-0.35
+],
+[
+14.2,
+0.35
+],
+[
+-14.2,
+0.35
+]
+]
+}
+]
+},
+"hedge_c803d8": {
+"piece": "hedge",
+"w": 183,
+"h": 48,
+"pivotPx": [
+91,
+34
+],
+"sort": -0.3,
+"lights": [],
+"colliders": [
+{
+"type": "polygon",
+"blocks": "walk",
+"pts": [
+[
+-2.64,
+-0.3
+],
+[
+2.64,
+-0.3
+],
+[
+2.64,
+0.3
+],
+[
+-2.64,
+0.3
+]
+]
+}
+]
+}
+},
+"rows": [
+[
+"structure.nmc_plaza_grocery",
+"grocery_8f3fde",
+-213,
+120.5,
+108.5
+],
+[
+"structure.nmc_plaza_lumber",
+"lumber_31621d",
+-244,
+121,
+110
+],
+[
+"vehicle.nmc_plaza_reefer",
+null,
+-195,
+111.475,
+null
+],
+[
+"vehicle.nmc_plaza_tractor",
+null,
+-195,
+101.9,
+null
+],
+[
+"prop.nmc_grocery_flowers_1",
+"flowerRack_839b01",
+-227,
+107.3,
+106.85
+],
+[
+"prop.nmc_grocery_flowers_2",
+"flowerRack_f8c690",
+-224.6,
+107.3,
+106.85
+],
+[
+"prop.nmc_grocery_produce_bins",
+"produceBins_61fa6a",
+-221.6,
+106.9,
+106.475
+],
+[
+"prop.nmc_grocery_news",
+"newsBoxes_44f27f",
+-218.95,
+107.7,
+107.5
+],
+[
+"prop.nmc_grocery_carts",
+"cartNest_d950d4",
+-205.9,
+106.8,
+105.4
+],
+[
+"prop.nmc_grocery_ice",
+"iceChest_3e58c8",
+-202.3,
+107.6,
+107.2
+],
+[
+"prop.nmc_grocery_bikes",
+"bikeRack_ad6856",
+-199.6,
+105.6,
+105.25
+],
+[
+"prop.nmc_lumber_mowers",
+"mowers_a2cf9b",
+-251.5,
+105.7,
+104.8
+],
+[
+"prop.nmc_lumber_soil",
+"soilPallets_12d047",
+-236,
+105.5,
+105
+],
+[
+"prop.nmc_lumber_bbqs",
+"bbqs_b1e43a",
+-253.4,
+108.9,
+108.6
+],
+[
+"prop.nmc_lumber_barrows",
+"wheelbarrows_3dc22f",
+-238.4,
+108.9,
+108.25
+],
+[
+"prop.nmc_lumber_propane",
+"propaneCage_8dc5d2",
+-234.4,
+109.3,
+108.95
+],
+[
+"structure.nmc_lumber_shed",
+"lumberShed_937213",
+-279,
+111,
+102
+],
+[
+"prop.nmc_yard_rack_s",
+"lumberRack_408669",
+-272.6,
+127.6,
+126.9
+],
+[
+"prop.nmc_yard_rack_n",
+"lumberRack_408669",
+-272.6,
+134.8,
+134.1
+],
+[
+"prop.nmc_yard_gatehouse",
+"yardOffice_f32635",
+-273,
+81.6,
+80.4
+],
+[
+"prop.nmc_yard_forklift",
+"forklift_a498f4",
+-269.6,
+106.5,
+105.1
+],
+[
+"prop.nmc_yard_soil",
+"soilPallets_b27b05",
+-285.2,
+83.2,
+82.7
+],
+[
+"prop.nmc_yard_pavers",
+"paverPallets_487602",
+-285.2,
+88.6,
+88.1
+],
+[
+"prop.nmc_yard_shed",
+"shedDisplay_a59ca4",
+-285,
+95,
+93.8
+],
+[
+"prop.nmc_yard_fence_s",
+"fence_189ebd",
+-273,
+78,
+77.9
+],
+[
+"prop.nmc_yard_fence_n",
+"fence_189ebd",
+-273,
+142,
+141.9
+],
+[
+"prop.nmc_yard_fence_e78",
+"fence_8c25ef",
+-258,
+80.5,
+78
+],
+[
+"prop.nmc_yard_fence_e92",
+"fence_36aa04",
+-258,
+100.75,
+91.5
+],
+[
+"prop.nmc_yard_fence_e_dock",
+"fence_30f666",
+-258,
+137,
+132
+],
+[
+"prop.nmc_yard_fence_w",
+"fence_746cce",
+-288,
+110,
+78
+],
+[
+"prop.nmc_lot_strip_01",
+"island_7a1ea3",
+-251.5,
+96.75,
+96
+],
+[
+"prop.nmc_lot_strip2_w",
+"island_7a1ea3",
+-251.5,
+77.25,
+76.5
+],
+[
+"prop.nmc_lot_strip_02",
+"island_7fd7ae",
+-228.5,
+96.75,
+96
+],
+[
+"prop.nmc_lot_strip2_c",
+"island_7fd7ae",
+-228.5,
+77.25,
+76.5
+],
+[
+"prop.nmc_lot_strip_03",
+"island_fa5938",
+-203.5,
+96.75,
+96
+],
+[
+"prop.nmc_lot_strip2_e",
+"island_fa5938",
+-203.5,
+77.25,
+76.5
+],
+[
+"prop.nmc_lot_island_01",
+"island_be7f92",
+-255,
+93.25,
+90.5
+],
+[
+"prop.nmc_lot_island_02",
+"island_be7f92",
+-198,
+93.25,
+90.5
+],
+[
+"prop.nmc_lot_island_03",
+"island_be7f92",
+-255,
+80.75,
+78
+],
+[
+"prop.nmc_lot_island_04",
+"island_be7f92",
+-198,
+80.75,
+78
+],
+[
+"prop.nmc_lot_island_n2_w",
+"island_be7f92",
+-255,
+73.75,
+71
+],
+[
+"prop.nmc_lot_island_n2_e",
+"island_be7f92",
+-198,
+73.75,
+71
+],
+[
+"prop.nmc_lot_island_s2_w",
+"island_be7f92",
+-255,
+61.25,
+58.5
+],
+[
+"prop.nmc_lot_island_s2_e",
+"island_be7f92",
+-198,
+61.25,
+58.5
+],
+[
+"prop.nmc_lot_pole_01",
+"lotPole_a7f1e9",
+-251.5,
+96.75,
+96.45
+],
+[
+"prop.nmc_lot_pole_02",
+"lotPole_a7f1e9",
+-228.5,
+96.75,
+96.45
+],
+[
+"prop.nmc_lot_pole_03",
+"lotPole_a7f1e9",
+-205.5,
+96.75,
+96.45
+],
+[
+"prop.nmc_lot_pole_strip2_w",
+"lotPole_a7f1e9",
+-251.5,
+77.25,
+76.95
+],
+[
+"prop.nmc_lot_pole_strip2_c",
+"lotPole_a7f1e9",
+-228.5,
+77.25,
+76.95
+],
+[
+"prop.nmc_lot_pole_strip2_e",
+"lotPole_a7f1e9",
+-205.5,
+77.25,
+76.95
+],
+[
+"prop.nmc_lot_pole_s2_w",
+"lotPole_a7ef72",
+-255,
+61.25,
+60.95
+],
+[
+"prop.nmc_lot_pole_s2_e",
+"lotPole_a7ef72",
+-198,
+61.25,
+60.95
+],
+[
+"prop.nmc_lot_corral_1",
+"cartCorral_14a29c",
+-227.875,
+93.25,
+92.05
+],
+[
+"prop.nmc_lot_corral_2",
+"cartCorral_14a29c",
+-216.875,
+80.75,
+79.55
+],
+[
+"prop.nmc_lot_corral_3",
+"cartCorral_14a29c",
+-236.125,
+73.75,
+72.55
+],
+[
+"prop.nmc_lot_corral_4",
+"cartCorral_14a29c",
+-208.625,
+61.25,
+60.05
+],
+[
+"prop.nmc_lot_access_14",
+"stallSign_fa9a05",
+-214.125,
+95.85,
+95.8
+],
+[
+"prop.nmc_lot_access_15",
+"stallSign_fa9a05",
+-211.375,
+95.85,
+95.8
+],
+[
+"prop.nmc_lot_access_3",
+"stallSign_fa9a05",
+-244.375,
+95.85,
+95.8
+],
+[
+"prop.nmc_lot_access_4",
+"stallSign_fa9a05",
+-241.625,
+95.85,
+95.8
+],
+[
+"prop.nmc_lot_access_s2_8",
+"stallSign_fa9a05",
+-230.625,
+58.65,
+58.6
+],
+[
+"prop.nmc_lot_access_s2_9",
+"stallSign_fa9a05",
+-227.875,
+58.65,
+58.6
+],
+[
+"structure.nmc_plaza_pylon",
+"pylon_930735",
+-185.5,
+101,
+100.8
+],
+[
+"structure.nmc_plaza_cannery",
+null,
+-271.45,
+25.25,
+null
+],
+[
+"structure.nmc_plaza_walkup",
+null,
+-240.9,
+27.56,
+null
+],
+[
+"structure.nmc_plaza_terrace",
+null,
+-201.6,
+32.86,
+null
+],
+[
+"prop.nmc_flats_hedge_cannery",
+"hedge_192e43",
+-269.6,
+55.9,
+55.55
+],
+[
+"prop.nmc_flats_hedge_walkup",
+"hedge_557b5f",
+-239.65,
+55.9,
+55.55
+],
+[
+"prop.nmc_flats_hedge_terrace",
+"hedge_425ade",
+-201.2,
+55.9,
+55.55
+],
+[
+"prop.nmc_flats_bins_cannery_1",
+"binShelter_77c690",
+-274.6,
+51.6,
+51.05
+],
+[
+"prop.nmc_flats_bins_cannery_2",
+"binShelter_77c690",
+-262.6,
+51.6,
+51.05
+],
+[
+"prop.nmc_flats_bins_walkup",
+"binShelter_77c690",
+-246.5,
+51.6,
+51.05
+],
+[
+"prop.nmc_flats_bins_terrace_1",
+"binShelter_77c690",
+-210.5,
+51.6,
+51.05
+],
+[
+"prop.nmc_flats_bins_terrace_2",
+"binShelter_77c690",
+-193.5,
+51.6,
+51.05
+],
+[
+"prop.nmc_flats_bikes_cannery",
+"bikeRack_ad6856",
+-267.6,
+51.9,
+51.55
+],
+[
+"prop.nmc_flats_bikes_walkup",
+"bikeRack_ad6856",
+-235.5,
+51.9,
+51.55
+],
+[
+"prop.nmc_flats_island_w1",
+"island_49db18",
+-284.75,
+18.15,
+15.4
+],
+[
+"prop.nmc_flats_lantern_w1",
+"lampPost_53645b",
+-284.75,
+20.3,
+20.125
+],
+[
+"prop.nmc_flats_island_w2",
+"island_49db18",
+-266.25,
+18.15,
+15.4
+],
+[
+"prop.nmc_flats_lantern_w2",
+"lampPost_53645b",
+-266.25,
+20.3,
+20.125
+],
+[
+"prop.nmc_flats_island_w3",
+"island_49db18",
+-247.75,
+18.15,
+15.4
+],
+[
+"prop.nmc_flats_lantern_w3",
+"lampPost_53645b",
+-247.75,
+20.3,
+20.125
+],
+[
+"prop.nmc_flats_access_cannery",
+"stallSign_fa9a05",
+-258.37,
+21.61,
+21.56
+],
+[
+"prop.nmc_flats_access_walkup",
+"stallSign_fa9a05",
+-231.62,
+21.61,
+21.56
+],
+[
+"prop.nmc_flats_island_e1",
+"island_49db18",
+-213.5,
+18.15,
+15.4
+],
+[
+"prop.nmc_flats_lantern_e1",
+"lampPost_53645b",
+-213.5,
+20.3,
+20.125
+],
+[
+"prop.nmc_flats_island_e2",
+"island_49db18",
+-192.25,
+18.15,
+15.4
+],
+[
+"prop.nmc_flats_lantern_e2",
+"lampPost_53645b",
+-192.25,
+20.3,
+20.125
+],
+[
+"prop.nmc_flats_access_terrace",
+"stallSign_fa9a05",
+-211.12,
+21.61,
+21.56
+],
+[
+"prop.nmc_flats_verge_bench_w",
+"dockBench_6bebed",
+-247,
+4.9,
+4.65
+],
+[
+"prop.nmc_flats_verge_bench_e",
+"dockBench_6bebed",
+-219,
+4.9,
+4.65
+],
+[
+"prop.nmc_flats_cannery_bed_1",
+"gardenBed_fb967c",
+-282.6,
+26,
+25.35
+],
+[
+"prop.nmc_flats_cannery_bed_2",
+"gardenBed_fb967c",
+-275.9,
+26,
+25.35
+],
+[
+"prop.nmc_flats_cannery_bed_3",
+"gardenBed_fb967c",
+-269.2,
+26,
+25.35
+],
+[
+"prop.nmc_flats_cannery_bench",
+"planterBench_0d9234",
+-264,
+25.4,
+25
+],
+[
+"prop.nmc_flats_walkup_bed_w",
+"gardenBed_00ce2e",
+-248.3,
+28,
+27.25
+],
+[
+"prop.nmc_flats_walkup_bed_e",
+"gardenBed_00ce2e",
+-240.9,
+28,
+27.25
+],
+[
+"prop.nmc_flats_walkup_bench",
+"dockBench_814525",
+-236.3,
+26.2,
+25.95
+],
+[
+"prop.nmc_flats_walkup_bikes_front",
+"bikeRack_ad6856",
+-228.4,
+24.6,
+24.25
+],
+[
+"prop.nmc_flats_terrace_fence_1",
+"picketFence_94af3b",
+-212.1,
+23.75,
+23.65
+],
+[
+"prop.nmc_flats_terrace_mailbox_1",
+"mailbox_23254b",
+-210.67,
+24.3,
+24.05
+],
+[
+"prop.nmc_flats_terrace_bed_1",
+"gardenBed_b8e731",
+-213.9,
+33.4,
+32.85
+],
+[
+"prop.nmc_flats_terrace_birdbath_1",
+"birdbath_383990",
+-212.6,
+28.4,
+28.05
+],
+[
+"prop.nmc_flats_terrace_fence_2",
+"picketFence_973f94",
+-205.1,
+23.75,
+23.65
+],
+[
+"prop.nmc_flats_terrace_mailbox_2",
+"mailbox_f520c5",
+-203.67,
+24.3,
+24.05
+],
+[
+"prop.nmc_flats_terrace_bed_2",
+"gardenBed_03432d",
+-206.9,
+33.4,
+32.85
+],
+[
+"prop.nmc_flats_terrace_party_1",
+"hedge_fdea51",
+-208.6,
+28.3,
+24
+],
+[
+"prop.nmc_flats_terrace_fence_3",
+"picketFence_94af3b",
+-198.1,
+23.75,
+23.65
+],
+[
+"prop.nmc_flats_terrace_mailbox_3",
+"mailbox_01b9da",
+-196.67,
+24.3,
+24.05
+],
+[
+"prop.nmc_flats_terrace_bed_3",
+"gardenBed_1da619",
+-199.9,
+33.4,
+32.85
+],
+[
+"prop.nmc_flats_terrace_party_2",
+"hedge_fdea51",
+-201.6,
+28.3,
+24
+],
+[
+"prop.nmc_flats_terrace_bench_3",
+"dockBench_814525",
+-198.4,
+28.9,
+28.65
+],
+[
+"prop.nmc_flats_terrace_hedge_4",
+"hedge_c803d8",
+-191.96,
+23.75,
+23.45
+],
+[
+"prop.nmc_flats_terrace_mailbox_4",
+"mailbox_d1bfb2",
+-187.87,
+24.3,
+24.05
+],
+[
+"prop.nmc_flats_terrace_bed_4",
+"gardenBed_230ad7",
+-192.9,
+33.4,
+32.85
+],
+[
+"prop.nmc_flats_terrace_party_3",
+"hedge_fdea51",
+-194.6,
+28.3,
+24
+],
+[
+"prop.nmc_flats_terrace_raised_beds_4",
+"raisedBeds_5d45ff",
+-192,
+28.6,
+28
+],
+[
+"prop.nmc_flats_garden_beds_1",
+"raisedBeds_415102",
+-283.6,
+3.9,
+3.3
+],
+[
+"prop.nmc_flats_garden_beds_2",
+"raisedBeds_1d8d25",
+-277.4,
+3.9,
+3.3
+],
+[
+"prop.nmc_flats_garden_bench",
+"pottingBench_82a4ff",
+-272.6,
+4.9,
+4.55
+],
+[
+"prop.nmc_flats_garden_compost",
+"compost_12cce0",
+-288.2,
+4.6,
+4.1
+],
+[
+"prop.nmc_flats_garden_birdbath",
+"birdbath_383990",
+0,
+0,
+-0.35
+]
+]
+}

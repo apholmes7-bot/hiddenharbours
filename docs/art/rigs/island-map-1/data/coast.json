@@ -1,0 +1,11 @@
+{
+ "note": "Names on the coast sheet. text is the region file's DisplayName; dot is where the word starts on the sheet.",
+ "names": [
+  {"id": "cumberland", "text": "Cumberland", "region": "region.cumberland", "dot": [230, 96], "tone": "ribbonLo", "from": "Assets/_Project/Data/Regions/Cumberland.asset"},
+  {"id": "nine_mile_creek", "text": "Nine Mile Creek", "region": "region.nine_mile_creek", "dot": [214, 206], "tone": "ribbonLo", "from": "Assets/_Project/Data/Regions/NineMileCreek.asset"},
+  {"id": "rice_point", "text": "Rice Point", "region": "region.rice_point", "dot": [76, 226], "tone": "ribbonLo", "from": "Assets/_Project/Data/Regions/RicePoint.asset"},
+  {"id": "st_peters", "text": "St Peters Island", "region": "region.st_peters", "dot": [476, 316], "tone": "ribbonLo", "from": "Assets/_Project/Data/Regions/StPeters.asset"},
+  {"id": "bar", "text": "The Bar", "region": "region.st_peters", "dot": [416, 258], "tone": "ink", "from": "Assets/_Project/Data/Terrain/StPetersPlan/Coast_TheBar.asset"}
+ ],
+ "missing": "The water between St Peters, Nine Mile Creek and Cumberland has no name in the game's files, and the East, South and West Water carry the words working name; none is written on the sheet."
+}

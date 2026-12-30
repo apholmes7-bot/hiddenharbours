@@ -1,0 +1,37 @@
+{
+ "id": "boathouse",
+ "name": "the boathouse",
+ "livesOrWorksHere": "whoever has a boat to keep",
+ "onlyHere": [],
+ "axes": "house metres, as StPetersInteriors.cs: origin the floor’s centre, +y toward the front door, +x to your left as you come in. On screen +x is left (west) and +y is down (south).",
+ "footprint": { "width": 4.8, "length": 6.6 },
+ "door": [ 0, 3.3 ],
+ "floorAboveGround": 0,
+ "storeyRise": 0,
+ "assumed": "the wall height",
+ "note": null,
+ "storeys": {
+  "ground": {
+   "picture": "sheets/Room_boathouse.png",
+   "rooms": [
+    { "name": "inside", "areas": [ { "x0": -2.2, "x1": 2.2, "y0": -3.1, "y1": 3.1 } ], "floor": "greyE", "wall": "barn" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "stair": null,
+   "stairwell": null,
+   "furniture": [
+    { "key": "oars", "colourway": "blue", "x": 0.9, "y": -3.1, "faces": "south", "frame": 4 },
+    { "key": "oars", "colourway": "red", "x": -0.95, "y": -3.1, "z": 0.1, "faces": "south", "frame": 4 },
+    { "key": "workBench", "colourway": "plain", "x": 1.2, "y": -2.72, "faces": "south", "frame": 4, "blocks": { "x0": 0.4, "x1": 2, "y0": -3.04, "y1": -2.4 } },
+    { "key": "barrelRope", "colourway": "oak", "x": -0.4, "y": -2.75, "faces": "south", "frame": 4, "blocks": { "x0": -0.66, "x1": -0.14, "y0": -3.01, "y1": -2.49 } },
+    { "key": "fishCrates", "colourway": "grey", "x": -1.3, "y": -2.75, "faces": "south", "frame": 4, "blocks": { "x0": -1.7, "x1": -0.9, "y0": -3.02, "y1": -2.48 } },
+    { "key": "netFrame", "colourway": "twine", "x": -1.8, "y": -0.6, "faces": "west", "frame": 6, "blocks": { "x0": -2.08, "x1": -1.52, "y0": -1.4, "y1": 0.2 } },
+    { "key": "trapHalf", "colourway": "lath", "x": 1.9, "y": -0.6, "faces": "west", "frame": 6, "blocks": { "x0": 1.63, "x1": 2.17, "y0": -1.05, "y1": -0.15 } }
+   ],
+   "places": { "lamps": [], "seats": [], "beds": [], "wash": [], "cook": [], "toilets": [] },
+   "litAtEight": [],
+   "festive": []
+  }
+ }
+}

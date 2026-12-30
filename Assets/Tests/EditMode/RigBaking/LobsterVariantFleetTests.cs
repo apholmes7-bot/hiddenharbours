@@ -143,7 +143,7 @@ namespace HiddenHarbours.Tests.RigBaking
             // and the sport fisher made them different on 2026-08-16 and this went red counting
             // twenty-two. The control being made is about HER eighteen, so it names her file.
             var byId = HullMeshFleet.Hulls
-                .Where(h => h.IsVariant && h.ScriptPath == LobsterVariantFleet.ScriptPath)
+                .Where(h => h.GlobalName == LobsterVariantFleet.GlobalName)
                 .ToDictionary(h => h.MeshId);
             Assert.AreEqual(LobsterVariantFleet.All.Count, byId.Count,
                 "The fleet's lobster-variant rows are not the eighteen this table enumerates.");
@@ -151,7 +151,7 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (LobsterVariant v in LobsterVariantFleet.All)
             {
                 Assert.IsTrue(byId.TryGetValue(v.MeshId, out FleetHull hull), $"{v.Variant}: missing");
-                Assert.AreEqual(LobsterVariantFleet.ScriptPath, hull.ScriptPath, v.Variant);
+                Assert.AreEqual(v.ScriptPath, hull.ScriptPath, v.Variant);
                 Assert.AreEqual(LobsterVariantFleet.GlobalName, hull.GlobalName, v.Variant);
                 Assert.AreEqual(v.Extraction.FaceExpression, hull.Extraction.FaceExpression,
                     $"{v.Variant}: the fleet row names a different cell than this table does — the " +
@@ -193,8 +193,10 @@ namespace HiddenHarbours.Tests.RigBaking
 
             foreach (LobsterVariant v in LobsterVariantFleet.All)
             {
-                string sidecar = Path.Combine(RepoRoot, "docs/art/rigs/gameplay", v.SidecarFileName);
-                if (!File.Exists(sidecar)) missing.Add($"{v.Variant}: sidecar {v.SidecarFileName}");
+                // A redrawn cell is measured by her walk, the others by the old deck sidecar.
+                string file = v.Redrawn ? $"lobsterBoatVariantsIsoRig.{v.HullId}.walk.json" : v.SidecarFileName;
+                string sidecar = Path.Combine(RepoRoot, "docs/art/rigs/gameplay", file);
+                if (!File.Exists(sidecar)) missing.Add($"{v.Variant}: sidecar {file}");
 
                 var deck = AssetDatabase.LoadAssetAtPath<BoatDeckDef>(
                     $"Assets/_Project/Data/Boats/Decks/{v.AssetName}.asset");
@@ -259,8 +261,9 @@ namespace HiddenHarbours.Tests.RigBaking
                     clashes.Add($"{v.Variant} === {other}");
                 else byPrint[print] = v.Variant;
 
+                string cell = v.Redrawn ? $"{v.Extraction.HullScope}.faceList({{}})" : v.Extraction.FaceExpression;
                 Assert.AreEqual(def.SourceFaceBuilder,
-                    $"{LobsterVariantFleet.GlobalName}.{v.Extraction.FaceExpression}",
+                    $"{LobsterVariantFleet.GlobalName}.{cell}",
                     $"{v.Variant}: the committed def records a different cell than her id claims.");
             }
 

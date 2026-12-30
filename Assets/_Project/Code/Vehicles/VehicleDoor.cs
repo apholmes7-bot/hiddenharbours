@@ -31,7 +31,7 @@ namespace HiddenHarbours.Vehicles
     /// EditMode fixture) that is a no-op rather than a null reference.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat, IImplementSeat, IRoadLightSwitch
+    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat, IDriveReadout, IImplementSeat, IRoadLightSwitch
     {
         [Tooltip("How close (m) the player must stand to work the door. Forgiving enough not to hunt for " +
                  "a spot (P5), tight enough that you cannot open the driver's door from the curb side — " +
@@ -186,6 +186,25 @@ namespace HiddenHarbours.Vehicles
         /// <inheritdoc/>
         public bool RunningLights => _driving || DriveSeats.IsOccupied(this);
         private bool _driving;
+        private IHeadlampStatus _lamps;
+
+        public DriveReading Reading
+        {
+            get
+            {
+                if (!IsAlive) return default;
+                if (_controller == null && !TryGetComponent(out _controller)) return default;
+                if (_parked == null) TryGetComponent(out _parked);
+                var paint = _parked != null ? _parked.Paint : null;
+                // Dressing can happen after boarding, or replace the child while riding.
+                if (_lamps as UnityEngine.Object == null) _lamps = GetComponentInChildren<IHeadlampStatus>(true);
+                bool occupied = RunningLights;
+                return new DriveReading(_controller.SpeedMetersPerSecond, _controller.Throttle,
+                    _controller.Steer, occupied && _controller.Brake,
+                    occupied && _lamps != null && _lamps.HeadlampsLit, _controller.IsTowing,
+                    paint != null ? paint.Id : null, _controller.Vehicle != null ? _controller.Vehicle.Dash : null);
+            }
+        }
 
         public void TakeControls()
         {
@@ -217,6 +236,8 @@ namespace HiddenHarbours.Vehicles
         {
             if (_controller == null) _controller = GetComponent<VehicleController>();
             if (_controller == null) return;
+            // A modal releases the controls without unseating the rider. Input resumes without TakeControls.
+            _driving = true;
             _controller.Throttle = Mathf.Clamp(throttle, -1f, 1f);
             _controller.SteerDemand = Mathf.Clamp(steer, -1f, 1f);
             _controller.Brake = brake;
@@ -408,6 +429,12 @@ namespace HiddenHarbours.Vehicles
         {
             Interactables.Unregister(this);
             if (_altSide != null) Interactables.Unregister(_altSide);
+        }
+
+        private void OnDestroy()
+        {
+            // The seat can disappear while the controller survives.
+            if (_driving && _controller != null) ReleaseControls();
         }
     }
 }

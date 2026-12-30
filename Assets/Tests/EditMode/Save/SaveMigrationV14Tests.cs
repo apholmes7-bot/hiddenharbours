@@ -229,6 +229,33 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void FirstSwapToTowedHull_PreservesTheOutgoingTankWithoutSavingAPassiveTank()
+        {
+            var save = FreshSave();
+            GameServices.Save = save;
+            var motor = Hull(nameof(PropulsionType.Engine), 10f);
+            motor.Propulsion = PropulsionType.Engine;
+            var passive = Hull(nameof(PropulsionType.Towed), 0f);
+            passive.Propulsion = PropulsionType.Towed;
+            var go = new GameObject("fleet");
+            _spawned.Add(go);
+            var boat = go.AddComponent<BoatController>();
+            boat.SetHull(motor);
+            // Before the first swap the tank follows the controller, with no explicit hull override.
+            var tank = go.AddComponent<BoatFuelTank>();
+            tank.Draw(6f);
+            Assert.AreEqual(4f, tank.Litres);
+            boat.SetHull(passive);
+            tank.SwitchToHull(passive);
+            Assert.IsFalse(tank.HasTank);
+            boat.SetHull(motor);
+            tank.SwitchToHull(motor);
+            Assert.AreEqual(4f, tank.Litres);
+            Assert.AreEqual(1, save.Current.HullFuel.Count);
+            Assert.AreEqual(motor.Id, save.Current.HullFuel[0].HullId);
+        }
+
+        [Test]
         public void TheSaveCarriesOneRowPerHull_NotOnePerSwap()
         {
             var save = FreshSave();

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f086576addfd87a453e6075b7280e7f, type: 3}
+  m_Name: stp_mussel_bed
+  m_EditorClassIdentifier: 
+  Id: birdplace.stp_mussel_bed
+  RegionId: region.st_peters
+  Species: {fileID: 11400000, guid: 6c4b510b4a850cf88e29a97428b20df2, type: 2}
+  Site:
+    id: birdplace.stp_mussel_bed
+    away:
+      x: 0.301131
+      y: 0.953583
+    cap: 5
+    typical: 4.4
+    bed:
+    - -58
+    - 35
+    - 6
+    - 4
+    below: -0.4
+    ramp: 0.8
+    high_keep: 0
+    perches:
+    - x: -52
+      y: 35
+  Centre:
+    x: -58
+    y: 35
+  DryRefuge:
+    x: -52
+    y: 35
+  MaxStandingDepth: 0.05

@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.forklift_paint",
+ "dash": "vehicle_dash.forklift",
+ "kind": "paint",
+ "size": [348, 114],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [348, 114],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.forklift_safety_yellow"
+     ],
+     "ramp": [
+      "#4a3608",
+      "#6e5010",
+      "#97701a",
+      "#bf9324",
+      "#ddb233",
+      "#efcd55"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.forklift_yard_orange"
+     ],
+     "ramp": [
+      "#4d1f08",
+      "#72300e",
+      "#9a4414",
+      "#c05a1c",
+      "#db7429",
+      "#ec9447"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.forklift_faded_green"
+     ],
+     "ramp": [
+      "#1c2a1c",
+      "#2a3c29",
+      "#3a5038",
+      "#4c6548",
+      "#62795b",
+      "#7d9172"
+     ]
+    },
+    {
+     "frame": 3,
+     "schemes": [
+      "vehiclepaint.forklift_fleet_grey"
+     ],
+     "ramp": [
+      "#22262a",
+      "#30353a",
+      "#41474d",
+      "#555c62",
+      "#6b7278",
+      "#868d92"
+     ]
+    }
+   ],
+   "sheet": "sheets/forklift_paint_paint.png"
+  }
+ ],
+ "part": "cowl",
+ "bytes": 1269504
+}

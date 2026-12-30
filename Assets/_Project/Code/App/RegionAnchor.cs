@@ -56,7 +56,7 @@ namespace HiddenHarbours.App
     /// Self-registers into a static list so the coordinator can find the anchor in the freshly-active
     /// scene without a scene-wide search. Authored by the region builders; flagged with the travel approach.
     /// </summary>
-    public sealed class RegionAnchor : MonoBehaviour
+    public sealed class RegionAnchor : MonoBehaviour, IWalkedRegion
     {
         [Tooltip("Stable region id this anchor belongs to (matches the RegionDef.Id), e.g. region.coddle_cove.")]
         [SerializeField] private string _regionId;
@@ -262,7 +262,16 @@ namespace HiddenHarbours.App
         private void OnEnable()
         {
             if (!_live.Contains(this)) _live.Add(this);
-            if (!string.IsNullOrEmpty(_regionId)) GameServices.CurrentRegionId = _regionId;
+            WalkedPaths.Enter(this);
+            WildlifePresences.OpenRegion(this, _regionId);
+            // The boats lying in this scene know whose harbour they lie in, and so which wall.
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+                foreach (Boats.MooredBoat boat in root.GetComponentsInChildren<Boats.MooredBoat>(true)) boat.RegionId = _regionId;
+            if (!string.IsNullOrEmpty(_regionId))
+            {
+                GameServices.CurrentRegionId = _regionId;
+                EventBus.Publish(new RegionReported(_regionId));   // the carried environment service: whose wind blows
+            }
 
             // The region's EXTENT rides the same report, for the same reason: consumers that outlive
             // the region scene (the persistent camera's bounds clamp) cannot carry a rectangle of
@@ -274,6 +283,8 @@ namespace HiddenHarbours.App
         private void OnDisable()
         {
             _live.Remove(this);
+            WalkedPaths.Leave(this);
+            WildlifePresences.CloseRegion(this);
             // Only clear what this anchor still OWNS — the next region's report must never be stomped
             // (region roots toggle, and the incoming anchor enables before this one disables in some
             // orders). Same discipline for both values.

@@ -1,0 +1,1311 @@
+{
+ "wildlife.harbour_porpoise": {
+  "id": "wildlife.harbour_porpoise",
+  "length": 1.6,
+  "name": "harbour porpoise",
+  "plural": "harbour porpoises",
+  "cruise": 1.75,
+  "deep": 1.6,
+  "belly": 0.2,
+  "minWater": 3,
+  "leadScale": 1,
+  "sink": 0.45,
+  "sunk": 0.75,
+  "surface": [
+   "roll",
+   "dive"
+  ],
+  "group": [
+   1,
+   3
+  ],
+  "hours": [
+   [
+    3,
+    21.5
+   ]
+  ],
+  "pictureHours": [
+   5,
+   20
+  ],
+  "seasons": [
+   "High Summer",
+   "The Turn"
+  ],
+  "slots": [
+   [
+    0,
+    0
+   ],
+   [
+    -0.8,
+    1.3
+   ],
+   [
+    -1.75,
+    -0.9
+   ]
+  ],
+  "lag": [
+   0.5,
+   1.1
+  ],
+  "react": {
+   "fleeSpeed": 2.8,
+   "returnSpeed": 3.4,
+   "sinkSpeed": 0.8,
+   "underSeconds": 6,
+   "giveUpSeconds": 60,
+   "shySeconds": 45,
+   "turnRate": 1.6
+  },
+  "marks": {
+   "roll": [
+    "wake_small",
+    "ring_small"
+   ],
+   "dive": [
+    "wake_small"
+   ]
+  },
+  "states": {
+   "travel": {
+    "frames": 6,
+    "ms": 140,
+    "loop": true,
+    "v": 1.75,
+    "depth": [
+     0.62,
+     0.62,
+     0.62,
+     0.62,
+     0.62,
+     0.62
+    ],
+    "moment": [],
+    "next": [
+     "roll",
+     "dive",
+     "veer_left",
+     "veer_right"
+    ]
+   },
+   "roll": {
+    "frames": 8,
+    "ms": 175,
+    "loop": false,
+    "v": 1.75,
+    "depth": [
+     0.494,
+     0.288,
+     0.091,
+     -0.003,
+     0.05,
+     0.226,
+     0.441,
+     0.592
+    ],
+    "moment": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      0.203,
+      0.203,
+      0.203,
+      0.016,
+      -0.109,
+      -0.141,
+      -0.141,
+      -0.141
+     ],
+     "up": [
+      0,
+      0,
+      0.138,
+      0.165,
+      0.299,
+      0.233,
+      0,
+      0
+     ]
+    },
+    "next": [
+     "travel"
+    ]
+   },
+   "dive": {
+    "frames": 8,
+    "ms": 175,
+    "loop": false,
+    "v": 1.75,
+    "depth": [
+     0.426,
+     0.211,
+     0.042,
+     -0.003,
+     0.059,
+     0.206,
+     0.441,
+     0.761
+    ],
+    "moment": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      0.141,
+      0.141,
+      0.141,
+      -0.016,
+      -0.109,
+      -0.172,
+      -0.172,
+      -0.172
+     ],
+     "up": [
+      0,
+      0,
+      0.141,
+      0.199,
+      0.298,
+      0.204,
+      0,
+      0
+     ]
+    },
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_left": {
+    "frames": 4,
+    "ms": 160,
+    "loop": false,
+    "v": 2.2,
+    "depth": [
+     0.62,
+     0.74,
+     0.86,
+     0.98
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_right": {
+    "frames": 4,
+    "ms": 160,
+    "loop": false,
+    "v": 2.2,
+    "depth": [
+     0.62,
+     0.74,
+     0.86,
+     0.98
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   }
+  }
+ },
+ "wildlife.long_finned_pilot_whale": {
+  "id": "wildlife.long_finned_pilot_whale",
+  "length": 5,
+  "name": "pilot whale",
+  "plural": "pilot whales",
+  "cruise": 1.8,
+  "deep": 6,
+  "belly": 0.55,
+  "minWater": 8,
+  "leadScale": 1.5,
+  "sink": 0.6,
+  "sunk": 1.45,
+  "surface": [
+   "roll",
+   "log",
+   "spyhop",
+   "dive"
+  ],
+  "group": [
+   3,
+   5
+  ],
+  "hours": [
+   [
+    2.5,
+    21.5
+   ]
+  ],
+  "pictureHours": [
+   6,
+   20
+  ],
+  "seasons": [
+   "High Summer",
+   "The Turn"
+  ],
+  "slots": [
+   [
+    0,
+    0
+   ],
+   [
+    -0.55,
+    1.25
+   ],
+   [
+    -0.5,
+    -1.3
+   ],
+   [
+    -1.7,
+    0.55
+   ],
+   [
+    -1.75,
+    -0.85
+   ]
+  ],
+  "lag": [
+   0.7,
+   1.5
+  ],
+  "rest": {
+   "seconds": [
+    24,
+    38
+   ],
+   "spyhop": 0.6
+  },
+  "react": {
+   "fleeSpeed": 2.9,
+   "returnSpeed": 3.6,
+   "sinkSpeed": 0.7,
+   "underSeconds": 10,
+   "giveUpSeconds": 90,
+   "shySeconds": 60,
+   "turnRate": 0.7
+  },
+  "marks": {
+   "roll": [
+    "blow_pilot",
+    "wake_large",
+    "ring_large"
+   ],
+   "log": [
+    "blow_pilot"
+   ],
+   "spyhop": [
+    "ring_small"
+   ],
+   "dive": [
+    "blow_pilot",
+    "ring_large"
+   ]
+  },
+  "states": {
+   "travel": {
+    "frames": 8,
+    "ms": 220,
+    "loop": true,
+    "v": 1.8,
+    "depth": [
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5
+    ],
+    "moment": [],
+    "next": [
+     "roll",
+     "log",
+     "dive",
+     "veer_left",
+     "veer_right"
+    ]
+   },
+   "roll": {
+    "frames": 12,
+    "ms": 208,
+    "loop": false,
+    "v": 1.8,
+    "depth": [
+     0.778,
+     0.56,
+     0.367,
+     0.217,
+     0.125,
+     0.101,
+     0.147,
+     0.258,
+     0.424,
+     0.628,
+     0.848,
+     1.064
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      1.578,
+      1.078,
+      0.891,
+      0.766,
+      0.547,
+      0.297,
+      0.109,
+      -0.016,
+      -0.141,
+      -0.297,
+      -0.891,
+      -0.297
+     ],
+     "up": [
+      0.202,
+      0.264,
+      0.297,
+      0.384,
+      0.576,
+      0.76,
+      0.828,
+      0.785,
+      0.289,
+      0.136,
+      0.008,
+      0
+     ]
+    },
+    "next": [
+     "travel"
+    ]
+   },
+   "log": {
+    "frames": 4,
+    "ms": 600,
+    "loop": true,
+    "v": 0.15,
+    "depth": [
+     0.16,
+     0.125,
+     0.16,
+     0.195
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "fin_foot",
+     "ahead": [
+      0.407,
+      0.393,
+      0.393,
+      0.407
+     ],
+     "up": [
+      0.299,
+      0.336,
+      0.301,
+      0.264
+     ]
+    },
+    "next": [
+     "spyhop",
+     "travel"
+    ]
+   },
+   "spyhop": {
+    "frames": 10,
+    "ms": 500,
+    "loop": false,
+    "v": 0.15,
+    "depth": [
+     1.35,
+     1.55,
+     1.35,
+     1.12,
+     1.08,
+     1.12,
+     1.1,
+     1.45,
+     2.05,
+     2.75
+    ],
+    "moment": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "eye",
+     "ahead": [
+      1.559,
+      1.041,
+      0.564,
+      0.413,
+      0.413,
+      0.463,
+      0.413,
+      0.463,
+      0.614,
+      0.857
+     ],
+     "up": [
+      -0.549,
+      -0.276,
+      0.084,
+      0.328,
+      0.368,
+      0.325,
+      0.348,
+      -0.005,
+      -0.624,
+      -1.392
+     ]
+    },
+    "next": [
+     "travel"
+    ]
+   },
+   "dive": {
+    "frames": 10,
+    "ms": 208,
+    "loop": false,
+    "v": 1.8,
+    "depth": [
+     0.449,
+     0.249,
+     0.1,
+     0.015,
+     0.003,
+     0.039,
+     0.111,
+     0.214,
+     0.345,
+     0.499
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      0.984,
+      0.922,
+      0.797,
+      0.641,
+      0.422,
+      0.203,
+      0.016,
+      -0.172,
+      -0.328,
+      -0.516
+     ],
+     "up": [
+      0.354,
+      0.422,
+      0.485,
+      0.637,
+      0.794,
+      0.882,
+      0.879,
+      0.419,
+      0.352,
+      0.234
+     ]
+    },
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_left": {
+    "frames": 4,
+    "ms": 280,
+    "loop": false,
+    "v": 2,
+    "depth": [
+     1.5,
+     1.7,
+     1.9,
+     2.1
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_right": {
+    "frames": 4,
+    "ms": 280,
+    "loop": false,
+    "v": 2,
+    "depth": [
+     1.5,
+     1.7,
+     1.9,
+     2.1
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   }
+  }
+ },
+ "wildlife.minke_whale": {
+  "id": "wildlife.minke_whale",
+  "length": 8,
+  "name": "minke whale",
+  "plural": "minke whales",
+  "cruise": 2,
+  "deep": 7,
+  "belly": 0.85,
+  "minWater": 8,
+  "leadScale": 1.5,
+  "sink": 0.7,
+  "sunk": 1.7,
+  "surface": [
+   "rise",
+   "roll",
+   "arch"
+  ],
+  "group": [
+   1,
+   1
+  ],
+  "hours": [
+   [
+    2.5,
+    21.5
+   ]
+  ],
+  "pictureHours": [
+   6,
+   20
+  ],
+  "seasons": [
+   "High Summer",
+   "The Turn",
+   "Early Spring"
+  ],
+  "slots": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lag": [
+   0,
+   0
+  ],
+  "react": {
+   "fleeSpeed": 3,
+   "returnSpeed": 3.8,
+   "sinkSpeed": 0.8,
+   "underSeconds": 12,
+   "giveUpSeconds": 90,
+   "shySeconds": 60,
+   "turnRate": 0.5
+  },
+  "marks": {
+   "rise": [
+    "blow_minke"
+   ],
+   "roll": [
+    "wake_large"
+   ],
+   "arch": [
+    "wake_large",
+    "ring_large"
+   ]
+  },
+  "states": {
+   "travel": {
+    "frames": 8,
+    "ms": 300,
+    "loop": true,
+    "v": 2,
+    "depth": [
+     1.9,
+     1.9,
+     1.9,
+     1.9,
+     1.9,
+     1.9,
+     1.9,
+     1.9
+    ],
+    "moment": [],
+    "next": [
+     "rise",
+     "veer_left",
+     "veer_right"
+    ]
+   },
+   "rise": {
+    "frames": 5,
+    "ms": 200,
+    "loop": false,
+    "v": 2,
+    "depth": [
+     1.616,
+     1.461,
+     1.285,
+     1.098,
+     0.908
+    ],
+    "moment": [
+     3,
+     4
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      2.172,
+      2.172,
+      2.172,
+      2.172,
+      1.828
+     ],
+     "up": [
+      0,
+      0,
+      0,
+      0.105,
+      0.23
+     ]
+    },
+    "next": [
+     "roll",
+     "arch"
+    ]
+   },
+   "roll": {
+    "frames": 10,
+    "ms": 250,
+    "loop": false,
+    "v": 2,
+    "depth": [
+     0.703,
+     0.502,
+     0.343,
+     0.24,
+     0.2,
+     0.227,
+     0.318,
+     0.466,
+     0.66,
+     0.884
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      1.609,
+      1.359,
+      0.984,
+      0.391,
+      -0.016,
+      -0.328,
+      -0.641,
+      -0.922,
+      -1.172,
+      -1.422
+     ],
+     "up": [
+      0.383,
+      0.453,
+      0.484,
+      0.484,
+      0.539,
+      0.578,
+      0.609,
+      0.516,
+      0.515,
+      0.635
+     ]
+    },
+    "next": [
+     "travel"
+    ]
+   },
+   "arch": {
+    "frames": 10,
+    "ms": 250,
+    "loop": false,
+    "v": 2,
+    "depth": [
+     0.314,
+     0.15,
+     0.05,
+     0.02,
+     0.052,
+     0.131,
+     0.254,
+     0.414,
+     0.608,
+     0.833
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      1.297,
+      0.797,
+      0.422,
+      0.109,
+      -0.172,
+      -0.484,
+      -0.797,
+      -1.109,
+      -1.391,
+      -1.641
+     ],
+     "up": [
+      0.641,
+      0.664,
+      0.672,
+      0.703,
+      0.733,
+      0.758,
+      0.703,
+      0.699,
+      0.889,
+      0.91
+     ]
+    },
+    "next": [
+     "dive",
+     "travel"
+    ]
+   },
+   "dive": {
+    "frames": 6,
+    "ms": 300,
+    "loop": false,
+    "v": 2,
+    "depth": [
+     1.9,
+     2.35,
+     2.8,
+     3.25,
+     3.7,
+     4.15
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_left": {
+    "frames": 4,
+    "ms": 340,
+    "loop": false,
+    "v": 2.2,
+    "depth": [
+     1.9,
+     2.15,
+     2.4,
+     2.65
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_right": {
+    "frames": 4,
+    "ms": 340,
+    "loop": false,
+    "v": 2.2,
+    "depth": [
+     1.9,
+     2.15,
+     2.4,
+     2.65
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   }
+  }
+ },
+ "wildlife.humpback_whale": {
+  "id": "wildlife.humpback_whale",
+  "length": 13,
+  "name": "humpback whale",
+  "plural": "humpback whales",
+  "cruise": 1.6,
+  "deep": 9,
+  "belly": 1.55,
+  "minWater": 12,
+  "leadScale": 1.5,
+  "sink": 0.7,
+  "sunk": 2.6,
+  "surface": [
+   "rise",
+   "roll",
+   "arch",
+   "tail_up"
+  ],
+  "group": [
+   1,
+   1
+  ],
+  "hours": [
+   [
+    2.5,
+    21.5
+   ]
+  ],
+  "pictureHours": [
+   6,
+   20
+  ],
+  "seasons": [
+   "High Summer",
+   "The Turn"
+  ],
+  "slots": [
+   [
+    0,
+    0
+   ]
+  ],
+  "lag": [
+   0,
+   0
+  ],
+  "react": {
+   "fleeSpeed": 2.6,
+   "returnSpeed": 3.2,
+   "sinkSpeed": 0.9,
+   "underSeconds": 14,
+   "giveUpSeconds": 120,
+   "shySeconds": 70,
+   "turnRate": 0.35
+  },
+  "marks": {
+   "rise": [
+    "blow_humpback"
+   ],
+   "roll": [
+    "wake_large",
+    "ring_large"
+   ],
+   "arch": [
+    "ring_large"
+   ],
+   "tail_up": [
+    "splash_large"
+   ],
+   "dive": [
+    "footprint"
+   ]
+  },
+  "states": {
+   "travel": {
+    "frames": 8,
+    "ms": 420,
+    "loop": true,
+    "v": 1.6,
+    "depth": [
+     2.9,
+     2.9,
+     2.9,
+     2.9,
+     2.9,
+     2.9,
+     2.9,
+     2.9
+    ],
+    "moment": [],
+    "next": [
+     "rise",
+     "veer_left",
+     "veer_right"
+    ]
+   },
+   "rise": {
+    "frames": 4,
+    "ms": 375,
+    "loop": false,
+    "v": 1.6,
+    "depth": [
+     2.084,
+     1.833,
+     1.574,
+     1.318
+    ],
+    "moment": [
+     1,
+     2,
+     3
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      2.766,
+      2.766,
+      2.641,
+      2.484
+     ],
+     "up": [
+      0,
+      0.23,
+      0.477,
+      0.664
+     ]
+    },
+    "next": [
+     "roll",
+     "arch"
+    ]
+   },
+   "roll": {
+    "frames": 12,
+    "ms": 334,
+    "loop": false,
+    "v": 1.6,
+    "depth": [
+     1.09,
+     0.896,
+     0.728,
+     0.593,
+     0.494,
+     0.436,
+     0.42,
+     0.448,
+     0.517,
+     0.626,
+     0.771,
+     0.947
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      2.266,
+      2.047,
+      1.734,
+      1.359,
+      0.859,
+      0.453,
+      0.109,
+      -0.234,
+      -0.578,
+      -0.891,
+      -1.203,
+      -1.516
+     ],
+     "up": [
+      0.766,
+      0.828,
+      0.859,
+      0.884,
+      0.887,
+      0.891,
+      0.922,
+      0.953,
+      0.984,
+      0.984,
+      0.891,
+      0.797
+     ]
+    },
+    "next": [
+     "travel"
+    ]
+   },
+   "arch": {
+    "frames": 8,
+    "ms": 313,
+    "loop": false,
+    "v": 1.6,
+    "depth": [
+     0.43,
+     0.294,
+     0.195,
+     0.137,
+     0.12,
+     0.145,
+     0.21,
+     0.312
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "picture": {
+     "name": "Swimming",
+     "grade": "ordinary"
+    },
+    "point": {
+     "name": "back",
+     "ahead": [
+      1.578,
+      1.141,
+      0.797,
+      0.484,
+      0.203,
+      -0.109,
+      -0.453,
+      -0.797
+     ],
+     "up": [
+      1.141,
+      1.168,
+      1.172,
+      1.199,
+      1.227,
+      1.234,
+      1.294,
+      1.324
+     ]
+    },
+    "next": [
+     "tail_up"
+    ]
+   },
+   "tail_up": {
+    "frames": 10,
+    "ms": 400,
+    "loop": false,
+    "v": 0.3,
+    "depth": [
+     2.239,
+     3.194,
+     3.689,
+     4.05,
+     4.05,
+     4.2,
+     4.7,
+     5.5,
+     6.5,
+     7.6
+    ],
+    "moment": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "picture": {
+     "name": "Tail up",
+     "grade": "fine"
+    },
+    "point": {
+     "name": "tail_root",
+     "ahead": [
+      -6.855,
+      -6.713,
+      -6.173,
+      -5.742,
+      -5.729,
+      -5.722,
+      -5.711,
+      -5.694,
+      -5.666,
+      -5.638
+     ],
+     "up": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "next": [
+     "dive"
+    ]
+   },
+   "dive": {
+    "frames": 6,
+    "ms": 350,
+    "loop": false,
+    "v": 1.4,
+    "depth": [
+     7.9,
+     7.96,
+     8.02,
+     8.08,
+     8.14,
+     8.2
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_left": {
+    "frames": 4,
+    "ms": 450,
+    "loop": false,
+    "v": 1.8,
+    "depth": [
+     2.9,
+     3.15,
+     3.4,
+     3.65
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   },
+   "veer_right": {
+    "frames": 4,
+    "ms": 450,
+    "loop": false,
+    "v": 1.8,
+    "depth": [
+     2.9,
+     3.15,
+     3.4,
+     3.65
+    ],
+    "moment": [],
+    "next": [
+     "travel"
+    ]
+   }
+  }
+ }
+}

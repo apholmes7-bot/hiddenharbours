@@ -1,0 +1,185 @@
+{
+ "id": "nurses_ell",
+ "name": "the nurse’s ell",
+ "livesOrWorksHere": "the district nurse: surgery in front, home behind",
+ "onlyHere": [
+  "the couch, the scales and the eye chart",
+  "a sick room with two made beds",
+  "a glass-fronted cabinet of bottles"
+ ],
+ "axes": "house metres, as StPetersInteriors.cs: origin the floor’s centre, +y toward the front door, +x to your left as you come in. On screen +x is left (west) and +y is down (south).",
+ "footprint": { "width": 6, "length": 7 },
+ "door": [ -0.89, 6.44 ],
+ "floorAboveGround": 0.55,
+ "storeyRise": 2.5,
+ "assumed": null,
+ "note": null,
+ "storeys": {
+  "ground": {
+   "picture": "sheets/Room_nurses_ell.png",
+   "rooms": [
+    { "name": "surgery", "areas": [ { "x0": -2.75, "x1": 0.97, "y0": 3.4, "y1": 6.44 } ], "floor": "tileMint", "wall": "whiteBoard" },
+    {
+     "name": "parlour",
+     "areas": [
+      { "x0": -2.8, "x1": 0.6, "y0": -0.75, "y1": 3.4 },
+      { "x0": 0.6, "x1": 2.8, "y0": -0.75, "y1": 0.98 }
+     ],
+     "floor": "dark",
+     "wall": "sky"
+    },
+    { "name": "bathroom", "areas": [ { "x0": 0.6, "x1": 2.8, "y0": 0.98, "y1": 3.3 } ], "floor": "tileBlue", "wall": "whiteBoard" },
+    {
+     "name": "kitchen",
+     "areas": [
+      { "x0": -1.9, "x1": 2.8, "y0": -3.3, "y1": -0.75 },
+      { "x0": -2.8, "x1": -1.9, "y0": -3.3, "y1": -0.75 }
+     ],
+     "floor": "linoBlue",
+     "wall": "mintStripe"
+    }
+   ],
+   "partitions": [
+    { "x0": 0.3, "x1": 0.97, "y0": 3.34, "y1": 3.46 },
+    { "x0": -2.75, "x1": -0.7, "y0": 3.34, "y1": 3.46 },
+    { "x0": -0.225, "x1": 2.8, "y0": -0.81, "y1": -0.69 },
+    { "x0": -1.86, "x1": -1.275, "y0": -0.81, "y1": -0.69 },
+    { "x0": 0.54, "x1": 0.66, "y0": 0.98, "y1": 3.3 },
+    { "x0": 2.1, "x1": 2.8, "y0": 0.92, "y1": 1.04 },
+    { "x0": 0.6, "x1": 1.1, "y0": 0.92, "y1": 1.04 }
+   ],
+   "doorways": [
+    { "at": [ -0.2, 3.4 ], "clear": 1, "kind": "doorway" },
+    { "at": [ -0.75, -0.75 ], "clear": 1.05, "kind": "doorway" },
+    { "at": [ 1.6, 0.98 ], "clear": 1, "kind": "doorway" }
+   ],
+   "stair": { "treads": { "x0": -2.82, "x1": -1.92, "y0": -1.95, "y1": 0.9 }, "foot": [ -2.37, 1.45 ] },
+   "stairwell": null,
+   "furniture": [
+    { "key": "couch", "colourway": "green", "x": -2.2, "y": 5.2, "faces": "west", "frame": 6, "blocks": { "x0": -2.54, "x1": -1.86, "y0": 4.28, "y1": 6.12 } },
+    { "key": "nurseCabinet", "colourway": "white", "x": -1.3, "y": 3.68, "faces": "south", "frame": 4, "blocks": { "x0": -1.72, "x1": -0.88, "y0": 3.48, "y1": 3.88 } },
+    { "key": "chartStand", "colourway": "marks", "x": -1.96, "y": 3.66, "faces": "south", "frame": 4, "blocks": { "x0": -2.2, "x1": -1.72, "y0": 3.5, "y1": 3.82 } },
+    { "key": "scales", "colourway": "white", "x": -2.38, "y": 3.97, "faces": "south", "frame": 4, "blocks": { "x0": -2.58, "x1": -2.18, "y0": 3.69, "y1": 4.25 } },
+    { "key": "nurseDesk", "colourway": "white", "x": 0.46, "y": 4.9, "faces": "east", "frame": 2, "blocks": { "x0": 0.18, "x1": 0.74, "y0": 4.4, "y1": 5.4 } },
+    { "key": "kitchenChair", "colourway": "cream", "x": -0.05, "y": 4.9, "faces": "west", "frame": 6, "blocks": { "x0": -0.27, "x1": 0.17, "y0": 4.68, "y1": 5.12 } },
+    { "key": "kitchenChair", "colourway": "cream", "x": 0.5, "y": 5.98, "faces": "north", "frame": 0, "blocks": { "x0": 0.28, "x1": 0.72, "y0": 5.76, "y1": 6.2 } },
+    { "key": "doorMat", "colourway": "rope", "x": -0.89, "y": 5.95, "faces": "south", "frame": 4 },
+    { "key": "armchair", "colourway": "rose", "x": -2.3, "y": 2.4, "faces": "west", "frame": 6, "blocks": { "x0": -2.72, "x1": -1.88, "y0": 1.98, "y1": 2.82 } },
+    { "key": "sideTable", "colourway": "walnut", "x": -2.3, "y": 3.08, "faces": "south", "frame": 4, "blocks": { "x0": -2.54, "x1": -2.06, "y0": 2.84, "y1": 3.32 } },
+    { "key": "vaseFlowers", "colourway": "mixed", "x": -2.3, "y": 3.08, "z": 0.58, "faces": "south", "frame": 4 },
+    { "key": "floorLamp", "colourway": "green", "x": 0.33, "y": 1.4, "faces": "south", "frame": 4, "blocks": { "x0": 0.13, "x1": 0.53, "y0": 1.2, "y1": 1.6 }, "name": "parlour lamp" },
+    { "key": "rugWoven", "colourway": "moss", "x": -0.85, "y": 1.6, "faces": "south", "frame": 4 },
+    { "key": "parlourStove", "colourway": "green", "x": 2.45, "y": -0.42, "faces": "south", "frame": 4, "blocks": { "x0": 2.15, "x1": 2.75, "y0": -0.7, "y1": -0.14 } },
+    { "key": "radio", "colourway": "walnut", "x": -1.58, "y": -0.45, "faces": "south", "frame": 4, "blocks": { "x0": -1.88, "x1": -1.28, "y0": -0.63, "y1": -0.27 } },
+    { "key": "appliance:bath", "x": 1.75, "y": 2.88, "faces": "north", "frame": 0, "blocks": { "x0": 0.95, "x1": 2.55, "y0": 2.49, "y1": 3.27 } },
+    { "key": "appliance:toilet", "x": 2.42, "y": 1.85, "faces": "east", "frame": 2, "blocks": { "x0": 2.07, "x1": 2.77, "y0": 1.62, "y1": 2.08 } },
+    { "key": "appliance:basin", "x": 0.9, "y": 1.95, "faces": "west", "frame": 6, "blocks": { "x0": 0.68, "x1": 1.12, "y0": 1.66, "y1": 2.24 } },
+    { "key": "appliance:prepCounter", "x": 2.3, "y": -2.98, "faces": "south", "frame": 4, "blocks": { "x0": 1.85, "x1": 2.75, "y0": -3.28, "y1": -2.68 } },
+    { "key": "sinkPump", "colourway": "green", "x": 1.26, "y": -2.98, "faces": "south", "frame": 4, "blocks": { "x0": 0.76, "x1": 1.76, "y0": -3.28, "y1": -2.68 } },
+    { "key": "appliance:cookStove", "x": 0.1, "y": -2.98, "faces": "south", "frame": 4, "blocks": { "x0": -0.27, "x1": 0.47, "y0": -3.27, "y1": -2.69 } },
+    { "key": "curtainsCafe", "colourway": "sage", "x": 1.26, "y": -3.3, "faces": "south", "frame": 4 },
+    { "key": "curtains", "colourway": "sage", "x": -1.26, "y": -3.3, "faces": "south", "frame": 4 },
+    { "key": "icebox", "colourway": "white", "x": -0.72, "y": -3, "faces": "south", "frame": 4, "blocks": { "x0": -1.04, "x1": -0.4, "y0": -3.27, "y1": -2.73 } },
+    { "key": "dropLeaf", "colourway": "green", "x": 1.75, "y": -1.12, "faces": "north", "frame": 0, "blocks": { "x0": 1.33, "x1": 2.17, "y0": -1.4, "y1": -0.84 } },
+    { "key": "kitchenChair", "colourway": "green", "x": 2.42, "y": -1.12, "faces": "east", "frame": 2, "blocks": { "x0": 2.2, "x1": 2.64, "y0": -1.34, "y1": -0.9 } },
+    { "key": "kitchenChair", "colourway": "green", "x": 1.08, "y": -1.12, "faces": "west", "frame": 6, "blocks": { "x0": 0.86, "x1": 1.3, "y0": -1.34, "y1": -0.9 } },
+    { "key": "vaseFlowers", "colourway": "white", "x": 1.95, "y": -1.1, "z": 0.74, "faces": "south", "frame": 4 },
+    { "key": "oilLamp", "colourway": "blue", "x": 1.55, "y": -1.1, "z": 0.74, "faces": "south", "frame": 4, "name": "kitchen lamp" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "parlour lamp", "at": [ 0.33, 1.4, 1.36 ] },
+     { "of": "kitchen lamp", "at": [ 1.55, -1.1, 1 ] }
+    ],
+    "seats": [
+     { "on": "kitchenChair", "at": [ -0.05, 4.9, 0.45 ], "faces": "west" },
+     { "on": "kitchenChair", "at": [ 0.5, 5.98, 0.45 ], "faces": "north" },
+     { "on": "armchair", "at": [ -2.22, 2.4, 0.44 ], "faces": "west" },
+     { "on": "kitchenChair", "at": [ 2.42, -1.12, 0.45 ], "faces": "east" },
+     { "on": "kitchenChair", "at": [ 1.08, -1.12, 0.45 ], "faces": "west" }
+    ],
+    "beds": [],
+    "wash": [
+     { "on": "bath", "stand": [ 1.75, 2.17 ] },
+     { "on": "basin", "stand": [ 1.44, 1.95 ] },
+     { "on": "sinkPump", "stand": [ 1.26, -2.36 ] }
+    ],
+    "cook": [
+     { "on": "parlourStove", "stand": [ 2.45, 0.18 ] },
+     { "on": "cookStove", "stand": [ 0.1, -2.37 ] }
+    ],
+    "toilets": [
+     { "at": [ 2.42, 1.85, 0.43 ], "stand": [ 1.75, 1.85 ] }
+    ]
+   },
+   "litAtEight": [
+    "parlour lamp",
+    "kitchen lamp"
+   ],
+   "festive": [
+    { "key": "garlandWall", "colourway": "fir", "x": 0, "y": -3.29, "faces": "south", "frame": 4 },
+    { "key": "windowCandle", "colourway": "lit", "x": -1.26, "y": -3.12, "z": 0.98, "faces": "south", "frame": 4 }
+   ]
+  },
+  "upper": {
+   "picture": "sheets/Room_nurses_ell_upper.png",
+   "rooms": [
+    { "name": "landing", "areas": [ { "x0": -2.8, "x1": 2.8, "y0": -3.3, "y1": -2 } ], "floor": "dark", "wall": "mintStripe" },
+    { "name": "sick room", "areas": [ { "x0": 0.25, "x1": 2.8, "y0": -2, "y1": 3.3 } ], "floor": "paintGreen", "wall": "whiteBoard" },
+    { "name": "the nurse’s room", "areas": [ { "x0": -2.8, "x1": 0.25, "y0": -2, "y1": 3.3 } ], "floor": "dark", "wall": "roseStripe" }
+   ],
+   "partitions": [
+    { "x0": 1.9, "x1": 2.8, "y0": -2.06, "y1": -1.94 },
+    { "x0": -0.1, "x1": 0.9, "y0": -2.06, "y1": -1.94 },
+    { "x0": -1.86, "x1": -1.1, "y0": -2.06, "y1": -1.94 },
+    { "x0": 0.19, "x1": 0.31, "y0": -2, "y1": 3.3 }
+   ],
+   "doorways": [
+    { "at": [ 1.4, -2 ], "clear": 1, "kind": "doorway" },
+    { "at": [ -0.6, -2 ], "clear": 1, "kind": "doorway" }
+   ],
+   "stair": null,
+   "stairwell": { "hole": { "x0": -2.82, "x1": -1.92, "y0": -1.95, "y1": 0.9 }, "arrive": [ -2.37, -2.5 ] },
+   "furniture": [
+    { "key": "pic_islet", "colourway": "plain", "x": 0, "y": -3.3, "z": -0.15, "faces": "south", "frame": 4 },
+    { "key": "mirror", "colourway": "white", "x": 1.5, "y": -3.3, "z": -0.1, "faces": "south", "frame": 4 },
+    { "key": "hallRunner", "colourway": "green", "x": 0.5, "y": -2.65, "faces": "west", "frame": 6 },
+    { "key": "bedIronSingle", "colourway": "white", "x": 2.3, "y": 2.28, "faces": "south", "frame": 4, "blocks": { "x0": 1.82, "x1": 2.78, "y0": 1.28, "y1": 3.28 } },
+    { "key": "bedIronSingle", "colourway": "white", "x": 2.3, "y": -0.45, "faces": "south", "frame": 4, "blocks": { "x0": 1.82, "x1": 2.78, "y0": -1.45, "y1": 0.55 } },
+    { "key": "nightTable", "colourway": "white", "x": 2.55, "y": 0.9, "faces": "south", "frame": 4, "blocks": { "x0": 2.33, "x1": 2.77, "y0": 0.7, "y1": 1.1 } },
+    { "key": "oilLamp", "colourway": "blue", "x": 2.55, "y": 0.9, "z": 0.62, "faces": "south", "frame": 4, "name": "sick room lamp" },
+    { "key": "washstand", "colourway": "white", "x": 0.55, "y": 1.2, "faces": "west", "frame": 6, "blocks": { "x0": 0.33, "x1": 0.77, "y0": 0.82, "y1": 1.58 } },
+    { "key": "kitchenChair", "colourway": "cream", "x": 0.55, "y": -0.75, "faces": "west", "frame": 6, "blocks": { "x0": 0.33, "x1": 0.77, "y0": -0.97, "y1": -0.53 } },
+    { "key": "bedWoodSingle", "colourway": "rose", "x": -1.75, "y": 2.72, "faces": "west", "frame": 6, "blocks": { "x0": -2.77, "x1": -0.73, "y0": 2.22, "y1": 3.22 } },
+    { "key": "nightTable", "colourway": "walnut", "x": -0.42, "y": 2.95, "faces": "south", "frame": 4, "blocks": { "x0": -0.64, "x1": -0.2, "y0": 2.75, "y1": 3.15 } },
+    { "key": "tableLamp", "colourway": "rose", "x": -0.42, "y": 2.95, "z": 0.62, "faces": "south", "frame": 4, "name": "bedside lamp" },
+    { "key": "wardrobe", "colourway": "mirror", "x": -2.52, "y": 1.55, "faces": "west", "frame": 6, "blocks": { "x0": -2.8, "x1": -2.24, "y0": 1.03, "y1": 2.07 } },
+    { "key": "chestDrawers", "colourway": "walnut", "x": -0.07, "y": 0, "faces": "east", "frame": 2, "blocks": { "x0": -0.31, "x1": 0.17, "y0": -0.48, "y1": 0.48 } },
+    { "key": "rugBraided", "colourway": "cool", "x": -0.7, "y": 1.2, "faces": "south", "frame": 4 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "sick room lamp", "at": [ 2.55, 0.9, 0.88 ] },
+     { "of": "bedside lamp", "at": [ -0.42, 2.95, 0.98 ] }
+    ],
+    "seats": [
+     { "on": "kitchenChair", "at": [ 0.55, -0.75, 0.45 ], "faces": "west" }
+    ],
+    "beds": [
+     { "on": "bedIronSingle", "at": [ 2.3, 2.28, 0.55 ], "pillow": "north" },
+     { "on": "bedIronSingle", "at": [ 2.3, -0.45, 0.55 ], "pillow": "north" },
+     { "on": "bedWoodSingle", "at": [ -1.75, 2.72, 0.55 ], "pillow": "east" }
+    ],
+    "wash": [
+     { "on": "washstand", "stand": [ 1.15, 1.2 ] }
+    ],
+    "cook": [],
+    "toilets": []
+   },
+   "litAtEight": [
+    "sick room lamp"
+   ],
+   "festive": []
+  }
+ }
+}

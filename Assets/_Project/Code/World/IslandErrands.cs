@@ -22,12 +22,13 @@ namespace HiddenHarbours.World
             }
         }
 
+        // True when this talk gives or closes an errand.
         // The speaker must actually have reached the named stop, even on a day with a visit or a late walk.
-        public static void AddTo(Interactable speaker, ref string[] lines, ref List<DialogueOption> rows)
+        public static bool AddTo(Interactable speaker, ref string[] lines, ref List<DialogueOption> rows)
         {
             var save = GameServices.Save;
             var clock = GameServices.Clock;
-            if (clock == null || !IslandWeekStart.Begun(save)) return;
+            if (clock == null || !IslandWeekStart.Begun(save)) return false;
             foreach (var job in All)
             {
                 if (!job.Available(save, clock.DayIndex + 1)) continue;
@@ -43,7 +44,7 @@ namespace HiddenHarbours.World
                     lines.CopyTo(spoken, 1);
                     lines = spoken;
                 }
-                if (job.Arrangement != null) return; // UnderLicenceTalk has already supplied the row.
+                if (job.Arrangement != null) return true; // UnderLicenceTalk has already supplied the row.
 
                 rows ??= new List<DialogueOption> { DialogueOption.Close };
                 rows.Insert(0, new DialogueOption
@@ -52,8 +53,9 @@ namespace HiddenHarbours.World
                     Label = visit.Label,
                     ReplyAtPick = () => Pick(job, returning, save, GameServices.Wallet, SlipDoryStory.HostHere)
                 });
-                return;
+                return true;
             }
+            return false;
         }
 
         public static string[] Pick(IslandErrandDef job, bool returning, ISaveService save, IWallet wallet, bool host)

@@ -229,11 +229,11 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
 
             // Nothing called WireContent — the installed book resolved its own sources. The permanent
-            // stubs are the readable proof that it did: TASKS, DONE and MINE are furniture, and their
+            // stubs are the readable proof that it did: TASKS, DONE and NOTES are furniture, and their
             // presence means Build() ran over real suppliers rather than over four nulls.
             Assert.GreaterOrEqual(_book.Tabs.Count, 3,
                                   "the three permanent stubs at least — the book found its own contents");
-            Assert.LessOrEqual(_book.Tabs.Count, NotebookKit.MaxTabs,
+            Assert.LessOrEqual(_book.Chips().Count, 6,
                                "and never more stubs than the fore-edge holds");
 
             Assert.Greater(_book.Fit.Cols, 0, "it laid out at a real size for this screen");

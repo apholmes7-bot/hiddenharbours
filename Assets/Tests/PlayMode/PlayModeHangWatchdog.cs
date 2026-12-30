@@ -19,7 +19,7 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
     /// Turns a silent PlayMode hang on CI into a red job that names the test, minutes after it stalls instead of
-    /// at the job's 150-minute cap. See <see cref="TestHangWatch"/> for why and for the limits.
+    /// at the job deadline. See <see cref="TestHangWatch"/> for why and for the per-event limits.
     ///
     /// <para><b>What it does.</b> On every test and suite start it records the full name (in
     /// <see cref="TestHangWatch"/>), writes <c>[HangWatchdog] START &lt;name&gt;</c> to the log and overwrites
@@ -59,6 +59,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const string OptInVariable = "HH_TEST_HANG_WATCHDOG";
         const string CurrentFile = "playmode-current-test.txt";
         const string HangFile = "playmode-hang.txt";
+        const string JournalFile = "playmode-events.tsv";
+        static DateTime _deadlineUtc = DateTime.MaxValue;
 
         /// <summary>How long the editor's crash handler gets to print the stopped main thread's native stack.</summary>
         const int NativeStackWaitSeconds = 30;
@@ -125,6 +127,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!Armed || !Application.isPlaying) return;
             EnsureThread();
             Watch.Started(test.FullName, test.IsSuite, DeclaredTimeoutMs(test), DateTime.UtcNow);
+            Record(test, "START", "", 0);
             Trail("START " + (test.IsSuite ? "suite " : "") + test.FullName);
         }
 
@@ -132,7 +135,23 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             if (!_running) return;
             Watch.Finished(result.Test.FullName, result.Test.IsSuite, DateTime.UtcNow);
+            Record(result.Test, "FINISHED", result.ResultState.Status.ToString(), result.Duration);
             if (!result.Test.IsSuite) WriteCurrent("FINISHED " + result.Test.FullName + " (" + result.ResultState + ")");
+        }
+
+        // Close each row before returning to Unity. A hard stop can tear the last row only.
+        // tools/ci/playmode_cut.py uses completed cases, never suite totals or captured console output.
+        static void Record(ITest test, string phase, string outcome, double seconds)
+        {
+            try
+            {
+                string name = test.FullName.Replace('\t', ' ').Replace('\r', ' ').Replace('\n', ' ');
+                string row = string.Format(CultureInfo.InvariantCulture, "{0:o}\t{1}\t{2}\t{3}\t{4:R}\t{5}\n",
+                    DateTime.UtcNow, phase, test.IsSuite ? "suite" : "case", outcome, seconds, name);
+                Directory.CreateDirectory(Dir);
+                File.AppendAllText(Path.Combine(Dir, JournalFile), row);
+            }
+            catch (Exception) { /* Diagnostics must not change a case outcome. */ }
         }
 
         /// <summary>The test's own [Timeout], or its fixture's, in ms; 0 when neither declares one.</summary>
@@ -152,6 +171,10 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 if (_thread != null && _thread.IsAlive) return;
                 _platform = Application.platform;
+                // A progressing suite can exhaust the step too. Leave time for Actions to report and upload.
+                if (long.TryParse(System.Environment.GetEnvironmentVariable("HH_PLAYMODE_DEADLINE"),
+                    out long deadline) && deadline > 0 && deadline <= DateTimeOffset.MaxValue.ToUnixTimeSeconds())
+                    _deadlineUtc = DateTimeOffset.FromUnixTimeSeconds(deadline).UtcDateTime;
                 _running = true;
                 _thread = new Thread(Loop) { IsBackground = true, Name = "HH PlayMode hang watchdog" };
                 _thread.Start();
@@ -217,10 +240,19 @@ namespace HiddenHarbours.Tests.PlayMode
                 while (_running)
                 {
                     Thread.Sleep(PollSeconds * 1000);
-                    string verdict = Watch.Check(DateTime.UtcNow);
+                    DateTime now = DateTime.UtcNow;
+                    string verdict = Watch.Check(now);
                     if (verdict != null)
                     {
                         Fire(verdict);
+                        return;
+                    }
+                    if (now >= _deadlineUtc && Watch.Current is string current)
+                    {
+                        string cut = "CUT: PlayMode editor budget expired during " + current;
+                        TryWrite("playmode-budget.txt", cut + "\n");
+                        try { Console.Error.WriteLine(cut); Console.Error.Flush(); } catch (Exception) { }
+                        Exit(TestHangWatch.HangExitCode);
                         return;
                     }
                 }

@@ -1,0 +1,81 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+ "key": "RptHarbour_yardMud",
+ "piece": "yardMud",
+ "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+ "name": "Trodden ground",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_harbour_works",
+  "keyscene.rpt_fish_landing"
+ ],
+ "ids": [
+  "prop.rpt_yard_mud_1",
+  "prop.rpt_yard_mud_2",
+  "prop.rpt_yard_mud_3"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptHarbour_yardMud.png",
+  "w": 149,
+  "h": 56,
+  "pivotPx": [
+   75,
+   28
+  ],
+  "pivotUnity": [
+   0.503356,
+   0.5
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 4.6,
+  "n": 2.8,
+  "h": 0
+ },
+ "bounds": {
+  "e": [
+   -2.315,
+   2.273
+  ],
+  "n": [
+   -1.34,
+   1.321
+  ],
+  "z": [
+   0.003,
+   0.006
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "ground",
+ "walk": "none",
+ "mount": "ground",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -1.34,
+  "pivotYOffsetUnits": -0.861,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

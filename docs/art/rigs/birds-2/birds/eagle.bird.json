@@ -1,0 +1,204 @@
+{
+ "name": "Eagle",
+ "rig": "eagleIsoRig.js",
+ "global": "EagleIso",
+ "sprite": "eagle",
+ "plate": {
+  "rows": [
+   {
+    "ground": "rock",
+    "items": [
+     [
+      "gull",
+      "stand",
+      0
+     ],
+     [
+      "bird",
+      "perch",
+      0
+     ],
+     [
+      "bird",
+      "look_down",
+      0
+     ]
+    ]
+   },
+   {
+    "ground": "air",
+    "alt": 34,
+    "items": [
+     [
+      "gull",
+      "fly",
+      1
+     ],
+     [
+      "bird",
+      "fly",
+      0
+     ],
+     [
+      "bird",
+      "glide",
+      0
+     ]
+    ]
+   }
+  ],
+  "signature": {
+   "anim": "look_down",
+   "frame": 0,
+   "ground": "rock"
+  }
+ },
+ "gate": {
+  "facings": [
+   [
+    "rock",
+    "perch",
+    0
+   ],
+   [
+    "sand",
+    "perch",
+    1
+   ],
+   [
+    "rock",
+    "look_down",
+    0
+   ],
+   [
+    "air",
+    "fly",
+    0,
+    20
+   ],
+   [
+    "air",
+    "fly",
+    4,
+    20
+   ],
+   [
+    "air",
+    "glide",
+    0,
+    20
+   ],
+   [
+    "sea",
+    "snatch",
+    2
+   ],
+   [
+    "rock",
+    "land",
+    3
+   ]
+  ],
+  "clipDir": {
+   "alarm": 3
+  },
+  "shore": [
+   [
+    "perch",
+    0,
+    3,
+    600,
+    60
+   ],
+   [
+    "look_down",
+    0,
+    5,
+    500,
+    96
+   ],
+   [
+    "perch",
+    1,
+    2,
+    660,
+    398
+   ],
+   [
+    "glide",
+    0,
+    2,
+    200,
+    470,
+    110
+   ],
+   [
+    "fly",
+    4,
+    3,
+    420,
+    490,
+    70
+   ],
+   [
+    "snatch",
+    2,
+    2,
+    110,
+    490
+   ]
+  ],
+  "motion": [
+   [
+    "look_down",
+    3,
+    "rock"
+   ],
+   [
+    "perch",
+    3,
+    "rock"
+   ],
+   [
+    "fly",
+    2,
+    "air"
+   ],
+   [
+    "glide",
+    3,
+    "air"
+   ],
+   [
+    "launch",
+    2,
+    "rock"
+   ],
+   [
+    "snatch",
+    2,
+    "sea"
+   ],
+   [
+    "land",
+    2,
+    "rock"
+   ],
+   [
+    "alarm",
+    3,
+    "rock"
+   ],
+   [
+    "call",
+    2,
+    "rock"
+   ],
+   [
+    "preen",
+    2,
+    "rock"
+   ]
+  ]
+ }
+}

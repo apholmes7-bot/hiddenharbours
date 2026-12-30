@@ -1,0 +1,174 @@
+{
+ "rig": "docs/art/rigs/sea-mammals-1/rig/greySealRig.js",
+ "derivedFromRigSha256": "22e3d3ea8dc3c2b6c3680a4519c1e5c4d0f3685b70046def89222feb2911914b",
+ "derivedFromCoreSha256": "d0a6006eb96ec21cb7041cc723ec47d4630941cdf7c509bbd17523f98a5b02af",
+ "pixelsPerUnit": 32,
+ "sheets": [
+  {
+   "sheet": "Seal.png",
+   "look": "above",
+   "coat": "pale grey, multiplied by the game",
+   "cell": {
+    "w": 80,
+    "h": 40
+   },
+   "pivotTopLeft": {
+    "x": 40,
+    "y": 32
+   },
+   "rows": 5,
+   "columns": 6,
+   "width": 480,
+   "height": 200,
+   "requiredMaxTextureSize": 512,
+   "facing": "west, mirrored by the game",
+   "light": "straight above",
+   "layout": {
+    "rest": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ]
+    ],
+    "alert": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "slide": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "slide_dry": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "swim": [
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "dive": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "empty": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "eyePixels": 100,
+   "rgbaSha256": "a82df475e6edb9f651e4215277ec277baa310c69f1f78ca3d96695266bbeb4c7"
+  }
+ ]
+}

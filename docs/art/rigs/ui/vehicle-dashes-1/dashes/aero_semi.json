@@ -1,0 +1,151 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.aero_semi",
+ "title": "Aero sleeper semi",
+ "shape": "band",
+ "size": [1280, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.aero_semi",
+   "top_speed": 12,
+   "reverse": 3.5
+  }
+ ],
+ "speed_full_scale": 13.5,
+ "stack": [
+  {
+   "piece": "dash_piece.aero_semi_door",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.aero_semi_driver",
+   "at": [126, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.aero_semi_centre",
+   "at": [476, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.aero_semi_passenger",
+   "at": [806, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.aero_semi_paint",
+   "at": [0, 30],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.aero_semi_speed",
+   "at": [276, 38],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.aero_semi_swing",
+   "at": [568, 44],
+   "layer": "instrument",
+   "slot": "swing"
+  },
+  {
+   "piece": "dash_piece.aero_semi_lamps",
+   "at": [484, 43],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.aero_semi_lamp_switch",
+   "at": [140, 72],
+   "layer": "part",
+   "rest": 0
+  },
+  {
+   "piece": "dash_piece.aero_semi_wheel",
+   "at": [183, 30],
+   "layer": "wheel"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [276, 38, 80, 66],
+   "holds": "dash_piece.aero_semi_speed",
+   "blank": "dash_piece.aero_semi_blank"
+  },
+  {
+   "name": "swing",
+   "rect": [568, 44, 88, 52],
+   "holds": "dash_piece.aero_semi_swing",
+   "blank": "dash_piece.aero_semi_swing_blank"
+  }
+ ],
+ "tile": "dash_piece.aero_semi_tile",
+ "phone": {
+  "rows": 104,
+  "x": 0,
+  "width": 844,
+  "pedals_from": 712,
+  "note": "the stretch shown; the last 132 are under the pedals"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [198, 40, 76, 64],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [360, 40, 76, 64],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "horn",
+   "rect": [294, 60, 44, 44],
+   "control": "horn",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "lamps",
+   "rect": [131, 60, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "get out",
+   "rect": [16, 60, 90, 44],
+   "control": "get_out",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [52, 6],
+  "rows": [
+   ".......lllllllllllllllllll..........................",
+   "llll.llddwwwwwwwddddddddddll........................",
+   "ddddldddwwddfddwwdddddddfdddlllll.............llllll",
+   "dddddddwdddddddddwdddddddddddddddllllllllllllldddddd",
+   "dddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "dddddddwdddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 10416352
+}

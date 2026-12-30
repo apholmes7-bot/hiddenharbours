@@ -68,6 +68,8 @@ namespace HiddenHarbours.Tools.RigBaking
             "Object.keys(e.person).forEach(function(f){if(G.PERSON_FIELDS.indexOf(f)<0)err.push(k+'.'+f+' is not a person field');});" +
             "var row={};" +
             "for(var j=0;j<G.PERSON_FIELDS.length;j++){var f=G.PERSON_FIELDS[j],v=e.person[f];" +
+            "if(G.pass===13&&v==null&&['footwear','eyeHeight','eyeSpacing','mouthHeight'].indexOf(f)>=0)" +
+            "v=G.normBuild(k)[f];" +
             "if(v==null){err.push(k+' has no '+f);continue;}" +
             "if((retired[f]||[]).indexOf(v)>=0){err.push(k+'.'+f+' is '+v+', a retired id');continue;}" +
             "if((G.PERSON_OPTIONS[f]||[]).indexOf(v)<0){err.push(k+'.'+f+' is '+v+', which the rig does not offer');continue;}" +

@@ -1,0 +1,167 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Store",
+ "kind": "cmbYard",
+ "name": "The side of the store: gas bottles in their cage, crates and a barrel, bikes, a bench",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_store",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -179.4,
+  -131.9
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Store.png",
+  "w": 239,
+  "h": 65,
+  "pivotPx": [
+   108,
+   51
+  ],
+  "pivotUnity": [
+   0.451883,
+   0.215385
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 7.55,
+  "d": 2.8
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "gasCage",
+   "pts": [
+    [
+     -3.35,
+     0.4
+    ],
+    [
+     -2.05,
+     0.4
+    ],
+    [
+     -2.05,
+     1.1
+    ],
+    [
+     -3.35,
+     1.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "crateStack",
+   "pts": [
+    [
+     -1.65,
+     0.4
+    ],
+    [
+     0.25,
+     0.4
+    ],
+    [
+     0.25,
+     1.1
+    ],
+    [
+     -1.65,
+     1.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bench",
+   "pts": [
+    [
+     0.6,
+     0.45
+    ],
+    [
+     2.3,
+     0.45
+    ],
+    [
+     2.3,
+     1.05
+    ],
+    [
+     0.6,
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bikeRack",
+   "pts": [
+    [
+     2.2,
+     -1.15
+    ],
+    [
+     4.2,
+     -1.15
+    ],
+    [
+     4.2,
+     1.65
+    ],
+    [
+     2.2,
+     1.65
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrel",
+   "pts": [
+    [
+     -2.27,
+     -0.67
+    ],
+    [
+     -1.63,
+     -0.67
+    ],
+    [
+     -1.63,
+     -0.03
+    ],
+    [
+     -2.27,
+     -0.03
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.15,
+  "pivotYOffsetUnits": -0.739,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

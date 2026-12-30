@@ -337,10 +337,10 @@ namespace HiddenHarbours.App.Editor
                         At(17.00f, StPetersRoutines.StationCottageGarden, RoutineActivity.Work,
                            "home the length of the island to her own garden, on the cottage's sunny " +
                            "south side, in the last of the light"),
-                        At(20.00f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
+                        At(19.75f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
                            "in off the garden onto her own step, on her own ground, for the evening"),
-                        // The band (2026-12-13): she is free from eight, and the bodhran is hers. The walk in and
-                        // back is the same 85 m each way as the morning's, so two crossings more a day.
+                        // Give her the extra quarter hour for the walk through the east junction.
+                        // The band starts at its usual hour and she still brings the bodhran.
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "the length of the island again with the bodhran, into the tavern and up onto the stage for the band",
                            BandBodhran, arriveBy: true),

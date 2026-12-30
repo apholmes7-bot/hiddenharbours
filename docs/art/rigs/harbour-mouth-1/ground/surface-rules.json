@@ -1,0 +1,36 @@
+{
+ "schema": "hidden-harbours/hbm-surface-rules@1",
+ "order": "TerrainSplatSurface.cs: splat A r g b a, then B .. F",
+ "note": "one kind a texel at full weight. Roads and yards are not painted here. The bands are a fallback: the six sheets are the truth",
+ "bands": [
+  {
+   "below": -2.2,
+   "channel": 6
+  },
+  {
+   "below": 0,
+   "channel": 4
+  },
+  {
+   "below": 1.45,
+   "channel": 2
+  },
+  {
+   "below": 3.6,
+   "channel": 1
+  },
+  {
+   "below": 12,
+   "channel": 0
+  }
+ ],
+ "marsh": [],
+ "stillChannel": 19,
+ "dug": 19,
+ "rock": {
+  "cliffSteepness": 0.75,
+  "channel": 12,
+  "foot": 11
+ },
+ "fields": "grass; the hay is a crop laid on it"
+}

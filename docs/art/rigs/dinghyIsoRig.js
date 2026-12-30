@@ -478,6 +478,13 @@
   const SD = 0.24;                                         // side deck (and tank) width
   const U_A = 0.075, U_F = 0.75, Y_A = X.station(U_A).y, Y_F = X.station(U_F).y;   // the aft and fore bulkheads
   const hi = (u) => Math.max(0.02, X.station(u).ws - SD);  // the tank's inner face
+  // Where the bottom rises under the sole's edge (forward, and a little aft), the sole stops BILGE_CLEAR over the
+  // outer skin and a bilge panel climbs from its edge to the tank's foot, which stands the same clear of the skin.
+  // A flat sole run out to the tank everywhere came through the bottom forward of amidships.
+  const BILGE_CLEAR = 0.03;
+  const outerZ = (u, x) => { const st = X.station(u); return x <= st.ch ? st.kz + st.cd * x / Math.max(1e-6, st.ch) : st.kz + st.cd + (st.dep - st.cd) * (x - st.ch) / Math.max(1e-6, st.ws - st.ch); };
+  const soleHalf = (u) => Math.min(hi(u), X.halfAtZ(u, SOLE - BILGE_CLEAR, 0));
+  const footZ = (u) => Math.max(SOLE, outerZ(u, hi(u)) + BILGE_CLEAR);
   const FS = 0.84;                                         // the sheer stripe starts here up the topsides
   const MAST = { y: 1.30, r: [0.046, 0.034], head: 6.15 };
   MAST.deck = X.sheerZ(X.uOf(MAST.y));
@@ -554,17 +561,19 @@
       SIDEF[side + ':' + i] = B.face([[side * w0, Y(u0), SZ(u0)], [side * w1, Y(u1), SZ(u1)], [side * hi(u1), Y(u1), SZ(u1)], [side * hi(u0), Y(u0), SZ(u0)]], 'deck', 0.2, 0.004, [0, 0, 1]);
       if (i === 0) continue;
       B.sec = 'tank';
-      B.face([[side * hi(u0), Y(u0), SOLE], [side * hi(u1), Y(u1), SOLE], [side * hi(u1), Y(u1), SZ(u1)], [side * hi(u0), Y(u0), SZ(u0)]], 'tank', -0.5, 0.002, [-side, 0, 0]);
+      B.face([[side * hi(u0), Y(u0), footZ(u0)], [side * hi(u1), Y(u1), footZ(u1)], [side * hi(u1), Y(u1), SZ(u1)], [side * hi(u0), Y(u0), SZ(u0)]], 'tank', -0.5, 0.002, [-side, 0, 0]);
+      { const a0 = [side * soleHalf(u0), Y(u0), SOLE], a1 = [side * soleHalf(u1), Y(u1), SOLE], b0 = [side * hi(u0), Y(u0), footZ(u0)], b1 = [side * hi(u1), Y(u1), footZ(u1)];
+        B.face([a0, a1, b1], 'tank', -0.3, 0.002, [-side * 0.5, 0, 1]); B.face([a0, b1, b0], 'tank', -0.3, 0.002, [-side * 0.5, 0, 1]); }
       B.sec = 'sole';
-      SOLEF[side + ':' + i] = B.face([[0, Y(u0), SOLE], [side * hi(u0), Y(u0), SOLE], [side * hi(u1), Y(u1), SOLE], [0, Y(u1), SOLE]], 'sole', 0, 0, [0, 0, 1]); }
+      SOLEF[side + ':' + i] = B.face([[0, Y(u0), SOLE], [side * soleHalf(u0), Y(u0), SOLE], [side * soleHalf(u1), Y(u1), SOLE], [0, Y(u1), SOLE]], 'sole', 0, 0, [0, 0, 1]); }
     // the aft deck over the stern tank and its bulkhead; the foredeck over the bow tank and its bulkhead
     B.sec = 'deck';
     B.face([[-hi(0), Y(0), SZ(0)], [hi(0), Y(0), SZ(0)], [hi(U_A), Y_A, SZ(U_A)], [-hi(U_A), Y_A, SZ(U_A)]], 'deck', 0.2, 0.004, [0, 0, 1]);
     for (let i = 0; i + 1 < FO.length; i++) for (const side of [-1, 1]) { const u0 = FO[i], u1 = FO[i + 1];
       FOREF[side + ':' + i] = B.face([[0, Y(u0), SZ(u0)], [side * X.station(u0).ws, Y(u0), SZ(u0)], [side * X.station(u1).ws, Y(u1), SZ(u1)], [0, Y(u1), SZ(u1)]], 'deck', 0.2, 0.004, [0, 0, 1]); }
     B.sec = 'tank';
-    B.face([[-hi(U_A), Y_A, SOLE], [hi(U_A), Y_A, SOLE], [hi(U_A), Y_A, SZ(U_A)], [-hi(U_A), Y_A, SZ(U_A)]], 'tank', -0.1, 0.002, [0, 1, 0]);
-    B.face([[-hi(U_F), Y_F, SOLE], [hi(U_F), Y_F, SOLE], [hi(U_F), Y_F, SZ(U_F)], [-hi(U_F), Y_F, SZ(U_F)]], 'tank', -0.8, 0.002, [0, -1, 0]);
+    B.face([[-soleHalf(U_A), Y_A, SOLE], [soleHalf(U_A), Y_A, SOLE], [hi(U_A), Y_A, footZ(U_A)], [hi(U_A), Y_A, SZ(U_A)], [-hi(U_A), Y_A, SZ(U_A)], [-hi(U_A), Y_A, footZ(U_A)]], 'tank', -0.1, 0.002, [0, 1, 0]);
+    B.face([[-soleHalf(U_F), Y_F, SOLE], [soleHalf(U_F), Y_F, SOLE], [hi(U_F), Y_F, footZ(U_F)], [hi(U_F), Y_F, SZ(U_F)], [-hi(U_F), Y_F, SZ(U_F)], [-hi(U_F), Y_F, footZ(U_F)]], 'tank', -0.8, 0.002, [0, -1, 0]);
     // the centreboard trunk, capped in wood, and the thwart across it from tank to tank
     B.sec = 'trunk';
     { const c = [0, (TRUNK.y0 + TRUNK.y1) / 2, (SOLE + TRUNK.top - 0.02) / 2], h = [TRUNK.half, (TRUNK.y1 - TRUNK.y0) / 2, (TRUNK.top - 0.02 - SOLE) / 2];

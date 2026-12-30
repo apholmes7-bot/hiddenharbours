@@ -1,0 +1,717 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "sportSkiffMk2IsoRig.js",
+ "exportSymbol": "SportSkiffMk2Iso",
+ "hull": "sport_skiff_mk2",
+ "label": "Sport skiff II",
+ "kind": "open",
+ "derivedFromRigSha256": "ea1283a88c4844557e2639486c325802a704eb460e536d72782ccb101a85182d",
+ "authoring": "Written by the rig: SportSkiffMk2Iso.byId('sport_skiff_mk2').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 7,
+ "beam_m": 2.54,
+ "draught_m": 0.36,
+ "DWL": 0.36,
+ "cockpitZ": 0.46,
+ "cell": {
+  "W": 244,
+  "H": 216,
+  "pivot": {
+   "x": 122,
+   "y": 120
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis (x or y) between a0 and a1, and hold z0 / z1 beyond them. cut = the cutaway key while standing there; cutHi / cutLo replace it above / below zMid (stairs and ladders). Polygons are player-centre: already inset by radius, so the reader never insets them again.",
+  "spawn": {
+   "x": 0,
+   "y": -1.6,
+   "z": 0.46,
+   "area": "cockpit"
+  },
+  "areas": [
+   {
+    "id": "cockpit",
+    "cut": "cockpit",
+    "z": 0.46,
+    "poly": [
+     [
+      0.904,
+      -3.09
+     ],
+     [
+      0.924,
+      -2.7
+     ],
+     [
+      0.935,
+      -2.2
+     ],
+     [
+      0.934,
+      -1.7
+     ],
+     [
+      0.915,
+      -1.2
+     ],
+     [
+      0.857,
+      -0.7
+     ],
+     [
+      0.804,
+      -0.45
+     ],
+     [
+      0.749,
+      -0.2
+     ],
+     [
+      0.681,
+      0.1
+     ],
+     [
+      -0.681,
+      0.1
+     ],
+     [
+      -0.749,
+      -0.2
+     ],
+     [
+      -0.804,
+      -0.45
+     ],
+     [
+      -0.857,
+      -0.7
+     ],
+     [
+      -0.915,
+      -1.2
+     ],
+     [
+      -0.934,
+      -1.7
+     ],
+     [
+      -0.935,
+      -2.2
+     ],
+     [
+      -0.924,
+      -2.7
+     ],
+     [
+      -0.904,
+      -3.09
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -0.69,
+       -1.41
+      ],
+      [
+       0.69,
+       -1.41
+      ],
+      [
+       0.69,
+       -0.45
+      ],
+      [
+       -0.69,
+       -0.45
+      ]
+     ],
+     [
+      [
+       -0.654,
+       -0.57
+      ],
+      [
+       0.654,
+       -0.57
+      ],
+      [
+       0.654,
+       0.95
+      ],
+      [
+       -0.654,
+       0.95
+      ]
+     ],
+     [
+      [
+       -0.62,
+       0.47
+      ],
+      [
+       0.62,
+       0.47
+      ],
+      [
+       0.62,
+       1.4
+      ],
+      [
+       -0.62,
+       1.4
+      ]
+     ],
+     [
+      [
+       -0.805,
+       -1.33
+      ],
+      [
+       -0.285,
+       -1.33
+      ],
+      [
+       -0.285,
+       -0.81
+      ],
+      [
+       -0.805,
+       -0.81
+      ]
+     ],
+     [
+      [
+       -0.805,
+       0.41
+      ],
+      [
+       -0.285,
+       0.41
+      ],
+      [
+       -0.285,
+       0.93
+      ],
+      [
+       -0.805,
+       0.93
+      ]
+     ],
+     [
+      [
+       0.285,
+       -1.33
+      ],
+      [
+       0.805,
+       -1.33
+      ],
+      [
+       0.805,
+       -0.81
+      ],
+      [
+       0.285,
+       -0.81
+      ]
+     ],
+     [
+      [
+       0.285,
+       0.41
+      ],
+      [
+       0.805,
+       0.41
+      ],
+      [
+       0.805,
+       0.93
+      ],
+      [
+       0.285,
+       0.93
+      ]
+     ]
+    ],
+    "note": "the sole from the transom well to the console, and a way up each side of it. The boots’ centre point is held 0.15 m inside the liner; the shoulders pass over the rail, 0.64 m up. Past the legs of the hard top a man goes through with little to spare."
+   }
+  ]
+ },
+ "house": null,
+ "anchors": {
+  "helm": {
+   "x": 0,
+   "y": -0.92,
+   "z": 1.02
+  },
+  "helmSeat": {
+   "x": 0,
+   "y": -0.92,
+   "z": 1.02
+  },
+  "wheel": {
+   "x": 0,
+   "y": -0.48,
+   "z": 1.25
+  },
+  "pilot": {
+   "x": 0,
+   "y": -0.74,
+   "z": 0.46
+  },
+  "seats": [
+   {
+    "id": "chair_port",
+    "x": -0.23,
+    "y": -0.92,
+    "z": 1.015
+   },
+   {
+    "id": "chair_star",
+    "x": 0.23,
+    "y": -0.92,
+    "z": 1.015
+   },
+   {
+    "id": "console_seat",
+    "x": 0,
+    "y": 0.96,
+    "z": 0.93
+   }
+  ],
+  "tubs": [
+   {
+    "x": -0.56,
+    "y": -2.1,
+    "z": 0.46
+   },
+   {
+    "x": 0.56,
+    "y": -2.1,
+    "z": 0.46
+   },
+   {
+    "x": 0,
+    "y": 1.28,
+    "z": 0.46
+   }
+  ],
+  "painter": {
+   "x": 0,
+   "y": 3.1812,
+   "z": 1.0193
+  },
+  "sternEye": {
+   "x": 0,
+   "y": -3.48,
+   "z": 0.19
+  },
+  "driveMounts": [
+   {
+    "x": 0,
+    "y": -3.535,
+    "z": 1
+   },
+   {
+    "x": -0.34,
+    "y": -3.555,
+    "z": 0.9
+   },
+   {
+    "x": 0.34,
+    "y": -3.555,
+    "z": 0.9
+   }
+  ],
+  "nav": {
+   "port": {
+    "x": -0.9176,
+    "y": 1.96,
+    "z": 1.354
+   },
+   "star": {
+    "x": 0.9176,
+    "y": 1.96,
+    "z": 1.354
+   },
+   "mast": {
+    "x": 0,
+    "y": -0.8,
+    "z": 2.9161
+   }
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Helm",
+   "prompt": "Take the wheel",
+   "at": {
+    "x": 0,
+    "y": -0.48,
+    "z": 1.25
+   },
+   "reach": {
+    "x": 0,
+    "y": -1.43,
+    "z": 0.46
+   },
+   "area": "cockpit",
+   "seat": {
+    "x": 0,
+    "y": -0.92,
+    "z": 1.02
+   },
+   "stand": {
+    "x": 0,
+    "y": -0.74,
+    "z": 0.46
+   }
+  },
+  {
+   "id": "console_locker",
+   "action": "open_locker",
+   "label": "Locker",
+   "prompt": "Open the locker",
+   "at": {
+    "x": -0.41,
+    "y": 0.29,
+    "z": 0.95
+   },
+   "reach": {
+    "x": -0.68,
+    "y": -0.05,
+    "z": 0.46
+   },
+   "area": "cockpit",
+   "note": "the hinged door in the console’s port side"
+  },
+  {
+   "id": "live_well",
+   "action": "open_hold",
+   "label": "Live well",
+   "prompt": "Open the lid",
+   "at": {
+    "x": -0.49,
+    "y": -2.48,
+    "z": 0.46
+   },
+   "reach": {
+    "x": -0.49,
+    "y": -2,
+    "z": 0.46
+   },
+   "area": "cockpit"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow_1",
+   "type": "cleat",
+   "pos": [
+    0,
+    3.041,
+    1.412
+   ],
+   "note": "on the foredeck, centreline"
+  },
+  {
+   "id": "quarter_port",
+   "type": "cleat",
+   "pos": [
+    -0.94,
+    -3,
+    1.029
+   ]
+  },
+  {
+   "id": "quarter_star",
+   "type": "cleat",
+   "pos": [
+    0.94,
+    -3,
+    1.029
+   ]
+  },
+  {
+   "id": "mid_port",
+   "type": "cleat",
+   "pos": [
+    -1.06,
+    1.3,
+    1.258
+   ]
+  },
+  {
+   "id": "mid_star",
+   "type": "cleat",
+   "pos": [
+    1.06,
+    1.3,
+    1.258
+   ]
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "helm_stand",
+   "of": "area",
+   "z": 0.46,
+   "reason": "the standing room at the wheel, 0.51 m between the leaning post and the console, with the wheel hanging over it: too narrow for the walker’s 0.46 m. The helm is taken from behind the post (interact helm); the pilot stands here (anchors.pilot)."
+  },
+  {
+   "id": "fore_sole",
+   "of": "area",
+   "z": 0.46,
+   "reason": "the sole before the console: the vee narrows it to 0.78 m a side at the forward legs of the hard top, and the console and its legs take 0.57 m of that. A walker 0.46 m wide does not pass; the third tub and the console seat are worked from the bow or by a hand over the console."
+  },
+  {
+   "id": "bow_lounge",
+   "of": "area",
+   "z": 0.956,
+   "reason": "the cushioned bow, 0.496 m over the sole, over the walker’s step: a place to sit, not to walk, as today.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "gunwales",
+   "of": "area",
+   "z": 1.1,
+   "reason": "the rail, 0.64 m over the sole and 0.74 m over the water: stepped over to board, not walked. She has no ladder (ladderOn).",
+   "waitsOn": [
+    "ladderOn"
+   ]
+  },
+  {
+   "id": "chairs",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": -0.92,
+    "z": 1.02
+   },
+   "reason": "the two chairs on the leaning post, at the wheel."
+  },
+  {
+   "id": "console_seat",
+   "of": "seat",
+   "at": {
+    "x": 0,
+    "y": 0.96,
+    "z": 0.93
+   },
+   "reason": "the cushion before the console: a seat, not a step.",
+   "waitsOn": [
+    "sit"
+   ]
+  },
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "an open boat: no side deck."
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 3.8,
+  "pitchA": 2.2,
+  "heaveA": 1.5,
+  "period": 2.4
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "outside": 0,
+   "worst": 0,
+   "note": "an open boat: no room faces to check"
+  },
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "helm_seated",
+     "what": "seated at the wheel",
+     "clip": "drive",
+     "world_opts": {
+      "seatZ": 0.56,
+      "wheelZ": 0.79,
+      "wheelY": 0.42
+     },
+     "range": {
+      "seatZ": [
+       0.25,
+       0.7
+      ],
+      "wheelZ": [
+       0.45,
+       0.95
+      ],
+      "wheelY": [
+       0.2,
+       0.45
+      ]
+     },
+     "clamped": false,
+     "wheel": {
+      "hub": [
+       0,
+       -0.48,
+       1.25
+      ],
+      "rim_m": 0.18,
+      "rake_deg": -12,
+      "clip_tilt_deg": 28
+     },
+     "worst_grip_miss_m": 0.033,
+     "worst_hub_offset_m": 0,
+     "worst_ikShort_m": 0.09,
+     "note": "every build’s hands land on the rim (within 0.04 m) on every frame, the clip’s wheel on the hub",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "helm_standing",
+     "what": "standing at the wheel",
+     "clip": "helm_idle",
+     "pivot": [
+      0,
+      -0.74,
+      0.46
+     ],
+     "worst_grip_miss_m": 0.389,
+     "worst_hands_to_hub_m": 0.494,
+     "hub_over_floor_m": 0.79,
+     "hub_ahead_of_pilot_m": 0.26,
+     "grip_by_build": {
+      "over_floor_m": [
+       0.784,
+       1.231
+      ],
+      "ahead_m": [
+       0.312,
+       0.482
+      ]
+     },
+     "waitsOn": [
+      "helm_idle.wheelOpts"
+     ],
+     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.79 m), and its seat is 0.44 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.26 m behind the hub) the hands’ midpoint misses the hub by up to 0.494 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "walk_areas",
+     "what": "walk every area (1 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "aboard_from_the_water",
+     "what": "come aboard from the water (onto gunwales, 0.74 m above the waterline; no ladder)",
+     "clip": null,
+     "waitsOn": [
+      "ladderOn"
+     ],
+     "note": "no ladder on this hull: a swimmer cannot climb back aboard (see _excluded gunwales)",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "seats",
+     "what": "sit as a passenger (console_seat)",
+     "clip": null,
+     "waitsOn": [
+      "sit"
+     ],
+     "note": "10.3 has no sit clip: drive is its only seated clip, and its hands hold a wheel",
+     "builds_ok": 0,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "helm_idle.wheelOpts",
+    "ladderOn",
+    "sit"
+   ]
+  }
+ }
+}

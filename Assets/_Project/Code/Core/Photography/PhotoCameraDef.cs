@@ -4,6 +4,13 @@ using UnityEngine;
 
 namespace HiddenHarbours.Core
 {
+    [Serializable]
+    public sealed class PhotoMomentEntry
+    {
+        public string Id = "";
+        [Range(0f, 1f)] public float Quality;
+    }
+
     /// <summary>
     /// One kind of animal the camera knows how to name in the album. Keyed by the species def id the
     /// wildlife seam reports (<see cref="WildlifeSighting.SubjectId"/>, <c>wildlife.grey_seal</c>).
@@ -11,7 +18,7 @@ namespace HiddenHarbours.Core
     [Serializable]
     public sealed class PhotoSubjectEntry
     {
-        [Tooltip("The subject id, exactly as the wildlife seam reports it (wildlife.snake_case).")]
+        [Tooltip("The subject id, exactly as the wildlife seam reports it: its species' own id (wildlife.snake_case, bird.snake_case).")]
         public string SubjectId = "";
 
         [Tooltip("What the album calls one of them (\"grey seal\").")]
@@ -19,6 +26,23 @@ namespace HiddenHarbours.Core
 
         [Tooltip("What the album calls several (\"grey seals\").")]
         public string PluralName = "";
+
+        [Tooltip("Optional in WildlifePose order. Blank entries use the camera's shared words.")]
+        public string[] PoseWords = Array.Empty<string>();
+
+        [Tooltip("Album only. Leave both dimensions at zero for the full viewfinder.")]
+        [Min(0f)] public float CropWidthMetres;
+        [Min(0f)] public float CropHeightMetres;
+        [Tooltip("Metres the kept picture is raised above where the animal stands, so that its body and not its feet is in the middle.")]
+        [Min(0f)] public float CropRaiseMetres;
+
+        [Tooltip("How near is near enough for this one: sharp to here, metres. Zero in both uses the camera's own.")]
+        [Min(0f)] public float FullQualityDistanceMetres;
+        [Tooltip("As far off as this or farther it is only a speck.")]
+        [Min(0f)] public float FarDistanceMetres;
+
+        [Tooltip("Named moments (moment.snake_case) replace the pose quality for this subject only.")]
+        public List<PhotoMomentEntry> Moments = new List<PhotoMomentEntry>();
     }
 
     /// <summary>What the album calls one region.</summary>
@@ -58,6 +82,7 @@ namespace HiddenHarbours.Core
 
         /// <summary>How many poses <see cref="WildlifePose"/> has; the per-pose tables are this long.</summary>
         public const int PoseCount = 5;
+        private const float CropAspectTolerance = 0.02f;
 
         [Header("Identity")]
         [Tooltip("Stable id, append-only (photo_camera.snake_case).")]
@@ -98,6 +123,12 @@ namespace HiddenHarbours.Core
         [Tooltip("How many animals are looked at per haul-out when the shutter goes (the read buffer).")]
         [Range(1, 64)] public int MaxSightingsRead = 32;
 
+        [Tooltip("Fewer art pixels of an animal than this to be seen in the frame, past what stands before it, and it is not in the picture. 0: whatever stands in the frame counts.")]
+        [Min(0)] public int LeastSeenPixels = 12;
+
+        [Tooltip("While he aims, how often it is looked up again which animals can be seen, seconds; one that comes into the frame is looked up at once.")]
+        [Min(0.05f)] public float LookAgainSeconds = 3f;
+
         [Header("Scoring")]
         [Tooltip("Inside this distance from him an animal is as sharp as a picture gets.")]
         [Min(0f)] public float FullQualityDistanceMetres = 14f;
@@ -135,14 +166,15 @@ namespace HiddenHarbours.Core
         [Min(1)] public int AlbumCapacity = 60;
 
         [Header("The album's little Polaroids (owner 2026-11-26)")]
-        [Tooltip("Width of the small picture saved with each photo, in art pixels. Drawn one kit pixel per " +
-                 "pixel, point filtered. Each saved picture costs 2 + 2 x width x height bytes before Base64 " +
-                 "(48 x 34: 3,266 bytes, 4,356 characters; about 255 KiB at a 60-picture album).")]
-        [Range(4, 64)] public int ThumbnailWidthPx = 48;
+        [Tooltip("Width of the picture saved with each photo, in art pixels. The frame is averaged down to it, and " +
+                 "the album shows it at a whole number of pixels, one to a leaf. A change does not touch pictures " +
+                 "already kept: each carries its own size. Each costs 2 + 2 x width x height bytes before Base64 " +
+                 "(96 x 68: 13,058 bytes, 17,412 characters; about 1 MB at a 60-picture album).")]
+        [Range(4, 160)] public int ThumbnailWidthPx = 96;
 
         [Tooltip("Height of the small picture saved with each photo, in art pixels. Keep the frame's shape " +
                  "(FrameWidthMetres : FrameHeightMetres) so nothing is squashed.")]
-        [Range(4, 64)] public int ThumbnailHeightPx = 34;
+        [Range(4, 160)] public int ThumbnailHeightPx = 68;
 
         [Tooltip("The Polaroid's white border on the left, right and top, in pixels.")]
         [Range(0, 8)] public int PolaroidBorderPx = 4;
@@ -254,7 +286,21 @@ namespace HiddenHarbours.Core
             return count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + plural;
         }
 
-        /// <summary>How good a picture <paramref name="pose"/> makes (0..1); 0 for a pose the table lacks.</summary>
+        /// <summary>A named moment can replace pose quality only while the animal is visible.</summary>
+        public float QualityOf(in WildlifeSighting sighting)
+        {
+            if (!sighting.Visible) return 0f;
+            if (!string.IsNullOrEmpty(sighting.MomentId))
+            {
+                var moments = Subject(sighting.SubjectId)?.Moments;
+                if (moments != null)
+                    for (int i = 0; i < moments.Count; i++)
+                        if (moments[i]?.Id == sighting.MomentId) return Mathf.Clamp01(moments[i].Quality);
+            }
+            return QualityOf(sighting.Pose);
+        }
+
+        /// <summary>How good a picture the pose makes (0..1), or zero for a pose the table lacks.</summary>
         public float QualityOf(WildlifePose pose)
         {
             int i = (int)pose;
@@ -262,6 +308,14 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>The pose word; empty for a pose the table lacks.</summary>
+        public string PoseWord(string subjectId, WildlifePose pose)
+        {
+            var words = Subject(subjectId)?.PoseWords;
+            int i = (int)pose;
+            return words != null && i < words.Length && !string.IsNullOrWhiteSpace(words[i])
+                ? words[i] : PoseWord(pose);
+        }
+
         public string PoseWord(WildlifePose pose)
         {
             int i = (int)pose;
@@ -311,6 +365,31 @@ namespace HiddenHarbours.Core
                 PhotoSubjectEntry s = Subjects[i];
                 if (s == null || string.IsNullOrWhiteSpace(s.SubjectId)) return "A subject has no id.";
                 if (string.IsNullOrWhiteSpace(s.DisplayName)) return "Subject " + s.SubjectId + " has no name.";
+                float w = s.CropWidthMetres, h = s.CropHeightMetres;
+                if (w != 0f || h != 0f)
+                {
+                    if (!(w > 0f && h > 0f && w <= FrameWidthMetres && h <= FrameHeightMetres))
+                        return s.SubjectId + " needs two positive crop dimensions within the frame, or two zeros.";
+                    float ratio = (w * ThumbnailHeightPx) / (h * ThumbnailWidthPx);
+                    if (ratio < 1f - CropAspectTolerance || ratio > 1f + CropAspectTolerance)
+                        return s.SubjectId + " crop must match the thumbnail aspect within 2%.";
+                }
+                if ((s.FullQualityDistanceMetres != 0f || s.FarDistanceMetres != 0f)
+                    && !(s.FullQualityDistanceMetres > 0f && s.FarDistanceMetres > s.FullQualityDistanceMetres))
+                    return s.SubjectId + " needs a far distance past its near one, or two zeros.";
+                if (s.Moments != null)
+                {
+                    var ids = new HashSet<string>(StringComparer.Ordinal);
+                    foreach (var moment in s.Moments)
+                    {
+                        if (string.IsNullOrEmpty(moment?.Id) ||
+                            !System.Text.RegularExpressions.Regex.IsMatch(moment.Id, @"^moment\.[a-z][a-z0-9]*(_[a-z0-9]+)*\z"))
+                            return s.SubjectId + " needs a moment.snake_case id.";
+                        if (!ids.Add(moment.Id)) return s.SubjectId + " repeats " + moment.Id;
+                        if (!(moment.Quality >= 0f && moment.Quality <= 1f))
+                            return moment.Id + " quality must be between 0 and 1.";
+                    }
+                }
                 for (int j = 0; j < i; j++)
                     if (Subjects[j] != null && Subjects[j].SubjectId == s.SubjectId)
                         return "Subject " + s.SubjectId + " is listed twice.";

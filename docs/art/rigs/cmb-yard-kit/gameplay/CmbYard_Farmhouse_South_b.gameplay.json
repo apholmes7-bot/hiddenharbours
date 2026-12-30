@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Farmhouse_South_b",
+ "kind": "cmbYard",
+ "name": "The farm’s kitchen beds: potatoes in their drills, beans on poles",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_south_farmhouse",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -264.6,
+  -162.4
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Farmhouse_South_b.png",
+  "w": 239,
+  "h": 105,
+  "pivotPx": [
+   100,
+   73
+  ],
+  "pivotUnity": [
+   0.41841,
+   0.304762
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 7.4,
+  "d": 3
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "kitchenGarden",
+   "pts": [
+    [
+     -3.1,
+     -1.5
+    ],
+    [
+     0.9,
+     -1.5
+    ],
+    [
+     0.9,
+     1.5
+    ],
+    [
+     -3.1,
+     1.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "beanPoles",
+   "pts": [
+    [
+     1.3,
+     0.45
+    ],
+    [
+     4.3,
+     0.45
+    ],
+    [
+     4.3,
+     1.35
+    ],
+    [
+     1.3,
+     1.35
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrow",
+   "pts": [
+    [
+     1.85,
+     -1.15
+    ],
+    [
+     3.55,
+     -1.15
+    ],
+    [
+     3.55,
+     -0.25
+    ],
+    [
+     1.85,
+     -0.25
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.5,
+  "pivotYOffsetUnits": -0.964,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

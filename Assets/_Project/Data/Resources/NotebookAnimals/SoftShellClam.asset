@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: SoftShellClam
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.soft_shell_clam
+  SubjectId: fish.soft_shell_clam
+  Name: 'Soft-shell Clam'
+  Chapter: 1
+  Order: 1
+  GrownCm: 0
+  CmAtOneKg: 22.5
+  Measure: 1
+  SpanFrom: 0
+  SpanTo: 0.605
+  ShortText:
+  - 'Two small holes.'
+  - 'Dig at low water.'
+  LongText:
+  - 'Two small holes give it away.'
+  - 'Dig when the flats are bare.'
+  Plates:
+  - Key: NotebookPages/ShellPlate_soft_shell_clam_large
+    Drawn:
+      x: 4
+      y: 15
+      width: 152
+      height: 66
+  - Key: NotebookPages/ShellPlate_soft_shell_clam_small
+    Drawn:
+      x: 39
+      y: 30
+      width: 82
+      height: 36
+  Icon:
+    Key: NotebookPages/ShellIcon_soft_shell_clam
+    Drawn:
+      x: 1
+      y: 1
+      width: 30
+      height: 16

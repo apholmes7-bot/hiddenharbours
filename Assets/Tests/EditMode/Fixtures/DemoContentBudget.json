@@ -1534,7 +1534,22 @@
         "Assets/_Project/Art/Terrain/Mud_Hi.png",
         "Assets/_Project/Art/Terrain/Path_Lo.png",
         "Assets/_Project/Art/Terrain/Path.png",
-        "Assets/_Project/Art/Terrain/Path_Hi.png"
+        "Assets/_Project/Art/Terrain/Path_Hi.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Lo.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Hi.png",
+        "Assets/_Project/Art/Terrain/Heath_Lo.png",
+        "Assets/_Project/Art/Terrain/Heath.png",
+        "Assets/_Project/Art/Terrain/Heath_Hi.png",
+        "Assets/_Project/Art/Terrain/Tilled_Lo.png",
+        "Assets/_Project/Art/Terrain/Tilled.png",
+        "Assets/_Project/Art/Terrain/Tilled_Hi.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Lo.png",
+        "Assets/_Project/Art/Terrain/Grass_v2.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Hi.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Lo.png",
+        "Assets/_Project/Art/Terrain/Grass_v3.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Hi.png"
       ]
     },
     {
@@ -1542,6 +1557,7 @@
       "importer": "Assets/_Project/Art/Editor/TerrainArrayImporter.cs",
       "sources": [
         "Assets/_Project/Art/Terrain/TerrainRelight.json",
+        "Assets/_Project/Art/Terrain/GroundSeasons.json",
         "Assets/_Project/Art/Terrain/Ripple_Lo_normal.png",
         "Assets/_Project/Art/Terrain/Ripple_Lo_light.png",
         "Assets/_Project/Art/Terrain/Ripple_Lo_detail.png",
@@ -1721,7 +1737,61 @@
         "Assets/_Project/Art/Terrain/Path_detail.png",
         "Assets/_Project/Art/Terrain/Path_Hi_normal.png",
         "Assets/_Project/Art/Terrain/Path_Hi_light.png",
-        "Assets/_Project/Art/Terrain/Path_Hi_detail.png"
+        "Assets/_Project/Art/Terrain/Path_Hi_detail.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Lo_normal.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Lo_light.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Lo_detail.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Lo_normal.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Lo_light.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Lo_detail.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_normal.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_light.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_detail.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_normal.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_light.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_detail.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Hi_normal.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Hi_light.png",
+        "Assets/_Project/Art/Terrain/Grass_v2_Hi_detail.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Hi_normal.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Hi_light.png",
+        "Assets/_Project/Art/Terrain/Grass_v3_Hi_detail.png",
+        "Assets/_Project/Art/Terrain/Lawn_Lo_normal.png",
+        "Assets/_Project/Art/Terrain/Lawn_Lo_light.png",
+        "Assets/_Project/Art/Terrain/Lawn_Lo_detail.png",
+        "Assets/_Project/Art/Terrain/Lawn_normal.png",
+        "Assets/_Project/Art/Terrain/Lawn_light.png",
+        "Assets/_Project/Art/Terrain/Lawn_detail.png",
+        "Assets/_Project/Art/Terrain/Lawn_Hi_normal.png",
+        "Assets/_Project/Art/Terrain/Lawn_Hi_light.png",
+        "Assets/_Project/Art/Terrain/Lawn_Hi_detail.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Lo_normal.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Lo_light.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Lo_detail.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_normal.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_light.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_detail.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Hi_normal.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Hi_light.png",
+        "Assets/_Project/Art/Terrain/Woodsfloor_Hi_detail.png",
+        "Assets/_Project/Art/Terrain/Heath_Lo_normal.png",
+        "Assets/_Project/Art/Terrain/Heath_Lo_light.png",
+        "Assets/_Project/Art/Terrain/Heath_Lo_detail.png",
+        "Assets/_Project/Art/Terrain/Heath_normal.png",
+        "Assets/_Project/Art/Terrain/Heath_light.png",
+        "Assets/_Project/Art/Terrain/Heath_detail.png",
+        "Assets/_Project/Art/Terrain/Heath_Hi_normal.png",
+        "Assets/_Project/Art/Terrain/Heath_Hi_light.png",
+        "Assets/_Project/Art/Terrain/Heath_Hi_detail.png",
+        "Assets/_Project/Art/Terrain/Tilled_Lo_normal.png",
+        "Assets/_Project/Art/Terrain/Tilled_Lo_light.png",
+        "Assets/_Project/Art/Terrain/Tilled_Lo_detail.png",
+        "Assets/_Project/Art/Terrain/Tilled_normal.png",
+        "Assets/_Project/Art/Terrain/Tilled_light.png",
+        "Assets/_Project/Art/Terrain/Tilled_detail.png",
+        "Assets/_Project/Art/Terrain/Tilled_Hi_normal.png",
+        "Assets/_Project/Art/Terrain/Tilled_Hi_light.png",
+        "Assets/_Project/Art/Terrain/Tilled_Hi_detail.png"
       ]
     },
     {
@@ -1749,11 +1819,11 @@
   "sourceContracts": [
     {
       "path": "Assets/_Project/Art/Editor/TerrainArrayImporter.cs",
-      "sha256": "8b54dd68ce9556bfa58246af31bd440a05307035cff1c247fb6124cf088b972e"
+      "sha256": "66af1e3e01bfc792fe92d5227c2177078805f7d5a4b78c99e4c2d4f3a43e102a"
     },
     {
       "path": "Assets/_Project/Art/Editor/TerrainTexArrayBuilder.cs",
-      "sha256": "2a99ffab04333f424b7166d974debcce051bc6242d0f840bb19666761a27687a"
+      "sha256": "d7dc8f2cd390d0900044a5754158d25cbabd709c70f0e6a8a19b5937ca211cf2"
     },
     {
       "path": "Assets/_Project/Art/Editor/TerrainEdgeArrayImporter.cs",
@@ -1761,7 +1831,7 @@
     },
     {
       "path": "Assets/_Project/Art/Terrain/TerrainRelight.json",
-      "sha256": "6b8331e904fe664084b03ef74455c8ff451cbc81c919e85951999502dda4219d"
+      "sha256": "4b1a76f37c74c900dda23c1a33cc31e3e55ca7ac6828ebbabba84496d4aa796b"
     },
     {
       "path": "Packages/manifest.json",
@@ -1778,6 +1848,10 @@
     {
       "path": "Assets/_Project/Art/Resources/TerrainShoreLines/TerrainEdge256x128.hhshorearray",
       "sha256": "80f3d90666804a9335821cdb40782458835ffedaef33088bd1dc5eb3ef85ce61"
+    },
+    {
+      "path": "Assets/_Project/Art/Terrain/GroundSeasons.json",
+      "sha256": "efc945abfca6cb61042043283984a70b518376edbc7cf0b6520ab81cd8f52260"
     }
   ]
 }

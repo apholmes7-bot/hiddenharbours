@@ -4,7 +4,7 @@
     {
       "File": "Assets/_Project/Code/World/WorldStrings.cs",
       "Field": "OnboardBuyDory",
-      "Text": "Save up, then BUY the damaged dory at the Nine Mile Creek shipwright.",
+      "Text": "Save up, then BUY the damaged dory at the Nine Mile Creek boat yard.",
       "Reason": "Legacy non-island task constant. The island gate supplies its own directions. Kept for later travel and non-week saves."
     },
     {
@@ -17,12 +17,6 @@
       "File": "Assets/_Project/Code/World/WorldStrings.cs",
       "Field": "OnboardCrossBar",
       "Text": "Walk the bared sandbar east to Nine Mile Creek before the tide floods it back.",
-      "Reason": "Legacy non-island task constant. The island gate supplies its own directions. Kept for later travel and non-week saves."
-    },
-    {
-      "File": "Assets/_Project/Code/World/WorldStrings.cs",
-      "Field": "OnboardSailHome",
-      "Text": "Seaworthy at last — sail your dory home to Coddle Cove.",
       "Reason": "Legacy non-island task constant. The island gate supplies its own directions. Kept for later travel and non-week saves."
     }
   ]

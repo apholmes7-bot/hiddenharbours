@@ -1,0 +1,6 @@
+'use strict';
+/* node bake.cjs <folder> [key ...]     writes <Key>_<page>_<unlit|normal|light|detail>.png, one set a species or group piece */
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { bake, sha256 } = require('./loadRig.cjs'), { png } = require('./checks/lib.js');
+const to = process.argv[2], only = process.argv.slice(3); if (!to) throw Error('Output folder required'); fs.mkdirSync(to, { recursive: true });
+const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalog.json'), 'utf8')), want = JSON.parse(fs.readFileSync(path.join(__dirname, 'bake-hashes.json'), 'utf8')); if (cat.rigSha256 !== sha256) throw Error('catalog.json was made by another landPlantRig6.js: node checks/run.js --write');
+for (const sp of cat.species) { if (only.length && !only.includes(sp.key)) continue; sp.pages.forEach((p, i) => cat.channels.forEach(ch => { const px = bake.page(sp, i, ch), name = sp.key + '_' + i + '_' + ch; if (crypto.createHash('sha256').update(px).digest('hex') !== want[name]) throw Error(name + ' is not the picture the checks passed'); fs.writeFileSync(path.join(to, name + '.png'), png(p.w, p.h, px)); })); globalThis.LandPlantRig6.clearCache(); }

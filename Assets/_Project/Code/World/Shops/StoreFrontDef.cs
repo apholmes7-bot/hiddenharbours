@@ -13,6 +13,7 @@ namespace HiddenHarbours.World
 
         /// <summary>The picture, pivoted at its bottom centre (where it stands on the ground).</summary>
         public Sprite Sprite;
+        [Range(0f, 1f)] public float Opacity = 1f;
 
         /// <summary>Where it stands, in world metres from the building's ground point (its transform).</summary>
         public Vector2 Offset;

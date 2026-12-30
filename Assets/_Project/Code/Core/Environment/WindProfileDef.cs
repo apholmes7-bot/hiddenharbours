@@ -43,6 +43,16 @@ namespace HiddenHarbours.Core
                  "— how hard a system blows HERE — is local.")]
         public WindProfile Profile = WindProfile.CoddleCove;
 
+        [Tooltip("The one region this wind blows in (region.<snake_case>). The environment service is " +
+                 "carried from region to region, so a wind joined to it would follow the player over the " +
+                 "water; with a region named here the other regions keep the service's own wind. Empty = everywhere.")]
+        public string OnlyInRegionId = "";
+
+        /// <summary>Whether this wind blows in <paramref name="regionId"/>. No region reported yet (start-up,
+        /// a bare test rig) counts as home.</summary>
+        public bool BlowsIn(string regionId) =>
+            string.IsNullOrEmpty(OnlyInRegionId) || string.IsNullOrEmpty(regionId) || OnlyInRegionId == regionId;
+
         /// <summary>
         /// The profile a caller should actually sample, given a possibly-null asset. ⚠️ <b>Use this
         /// rather than <c>def.Profile</c>:</b> an unassigned reference and an unauthored asset both

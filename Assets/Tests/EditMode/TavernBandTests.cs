@@ -252,8 +252,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(couple.Key, Does.StartWith("couple."));
                 NpcDanceActivityDef lead = couple.Single(d => d.Role == DanceRole.Lead);
                 NpcDanceActivityDef follow = couple.Single(d => d.Role == DanceRole.Follow);
-                Assert.That(lead.StateKey, Is.EqualTo("danceLead"));
-                Assert.That(follow.StateKey, Is.EqualTo("danceFollow"));
+                Assert.That(lead.TravelsInHold, Is.EqualTo(follow.TravelsInHold));
+                Assert.That(lead.StateKey, Is.EqualTo(lead.TravelsInHold ? "waltzLead" : "danceLead"));
+                Assert.That(follow.StateKey, Is.EqualTo(follow.TravelsInHold ? "waltzFollow" : "danceFollow"));
                 Assert.That(follow.FacingDegrees, Is.EqualTo(lead.FacingDegrees), couple.Key + " faces one way");
                 float f = lead.FacingDegrees * Mathf.Deg2Rad;
                 var right = new Vector2(Mathf.Cos(f), -Mathf.Sin(f)); // 0 = North, clockwise
@@ -304,6 +305,53 @@ namespace HiddenHarbours.Tests.EditMode
             foreach ((RoutineDef r, _, RoutineEntry[] e, int i) in BandBlocks())
                 if (e[i].Doing == part) return r.Npc.Build.Visual.Skin;
             return null;
+        }
+
+        [Test]
+        public void TravellingHold_FollowsTheBandEvenOnLateEntry_AndClosesFromBothSpots()
+        {
+            var band = Band();
+            var lead = band.Dancers.Single(d => d.TravelsInHold && d.Role == DanceRole.Lead);
+            var follow = band.Dancers.Single(d => d.TravelsInHold && d.Role == DanceRole.Follow);
+            var clock = new FakeClock { VenueId = band.VenueId, Playing = true };
+            const double late = 55.25;
+            const float depth = 0.65f;
+            Vector2 Draw(NpcDanceActivityDef dancer, float ease, out float scrub)
+            {
+                dancer.WaltzPresentation(clock, late, ease, depth, out var feet, out var step, out _, out scrub);
+                return feet + new Vector2(step.x, step.y * depth);
+            }
+
+            for (int i = 0; i < 4 * 48; ++i)
+            {
+                clock.BeatsSinceStart = (i + .5) / 4d;
+                var a = Draw(lead, 1f, out float sa);
+                var b = Draw(follow, 1f, out float sb);
+                Assert.Less(Vector2.Distance(a, b), 0.0001f);
+                Assert.AreEqual(sa, sb);
+                double bandPhase = band.LoopPhase(clock, late);
+                Assert.AreEqual(i % 24, TavernClipSchedule.FrameFromLoopPhase(bandPhase, 24));
+                Assert.AreEqual(TavernClipSchedule.BeatLoopScrub((i % 48 + .5) / 48, 48), sa);
+            }
+
+            clock.BeatsSinceStart = 7.5;
+            for (int i = 0; i <= 60; i++)
+            {
+                float w = DanceCircuitMath.Ease(i * band.Circuit.EaseSeconds / 60d, band.Circuit.EaseSeconds);
+                foreach (var d in new[] { lead, follow })
+                {
+                    var full = Draw(d, 1f, out _);
+                    Assert.Less(Vector2.Distance(Vector2.Lerp(d.OffsetFromStation, full, w), Draw(d, w, out _)), 1e-5f);
+                }
+            }
+            lead.WaltzAt(late, out _, out _, out _, out float expected);
+            clock.Playing = false;
+            Draw(lead, 1f, out float silent);
+            Assert.AreEqual(expected, silent);
+            clock.Playing = true;
+            clock.VenueId = "tavern.elsewhere";
+            Draw(lead, 1f, out float elsewhere);
+            Assert.AreEqual(expected, elsewhere);
         }
 
         sealed class FakeClock : IMusicClock

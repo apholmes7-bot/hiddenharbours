@@ -1,0 +1,198 @@
+{
+ "schema": "menu-kit-1-parts@1",
+ "note": "one picture pixel is one paper pixel; paper_* stretch by repeating the middle, never by pulling",
+ "parts": {
+  "paper_page": {
+   "w": 44,
+   "h": 44,
+   "border": 10,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_card": {
+   "w": 44,
+   "h": 44,
+   "border": 10,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_slip": {
+   "w": 40,
+   "h": 40,
+   "border": 8,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_slipPressed": {
+   "w": 40,
+   "h": 40,
+   "border": 8,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_warn": {
+   "w": 40,
+   "h": 40,
+   "border": 8,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_warnIdle": {
+   "w": 40,
+   "h": 40,
+   "border": 8,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_frame": {
+   "w": 40,
+   "h": 40,
+   "border": 8,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_key": {
+   "w": 32,
+   "h": 32,
+   "border": 4,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "paper_tag": {
+   "w": 32,
+   "h": 32,
+   "border": 4,
+   "middle": 24,
+   "fill": "tiled"
+  },
+  "icon_sound": {
+   "w": 12,
+   "h": 11
+  },
+  "icon_picture": {
+   "w": 12,
+   "h": 11
+  },
+  "icon_controls": {
+   "w": 12,
+   "h": 11
+  },
+  "icon_textSize": {
+   "w": 12,
+   "h": 11
+  },
+  "icon_save": {
+   "w": 12,
+   "h": 11
+  },
+  "mark_pencil": {
+   "w": 12,
+   "h": 11
+  },
+  "mark_point": {
+   "w": 14,
+   "h": 6
+  },
+  "mark_tick": {
+   "w": 9,
+   "h": 6
+  },
+  "mark_cross": {
+   "w": 8,
+   "h": 6
+  },
+  "mark_float": {
+   "w": 7,
+   "h": 10
+  },
+  "tick_off": {
+   "w": 12,
+   "h": 12
+  },
+  "tick_on": {
+   "w": 12,
+   "h": 12
+  },
+  "pad_A": {
+   "w": 13,
+   "h": 13
+  },
+  "pad_B": {
+   "w": 13,
+   "h": 13
+  },
+  "pad_X": {
+   "w": 13,
+   "h": 13
+  },
+  "pad_Y": {
+   "w": 13,
+   "h": 13
+  },
+  "pad_dpad": {
+   "w": 13,
+   "h": 13
+  },
+  "tape_24": {
+   "w": 24,
+   "h": 9
+  },
+  "tape_30": {
+   "w": 30,
+   "h": 9
+  },
+  "tape_36": {
+   "w": 36,
+   "h": 9
+  },
+  "folded_oilskin_jacket": {
+   "w": 24,
+   "h": 17,
+   "clothing": "clothing.oilskin_jacket"
+  },
+  "folded_overalls": {
+   "w": 24,
+   "h": 17,
+   "clothing": "clothing.overalls"
+  },
+  "folded_rubber_boots": {
+   "w": 24,
+   "h": 15,
+   "clothing": "clothing.rubber_boots"
+  },
+  "folded_souwester": {
+   "w": 24,
+   "h": 13,
+   "clothing": "clothing.souwester"
+  },
+  "folded_watch_cap": {
+   "w": 24,
+   "h": 12,
+   "clothing": "clothing.watch_cap"
+  },
+  "folded_wool_sweater": {
+   "w": 24,
+   "h": 15,
+   "clothing": "clothing.wool_sweater"
+  },
+  "folded_work_gloves": {
+   "w": 24,
+   "h": 14,
+   "clothing": "clothing.work_gloves"
+  },
+  "title_words_4": {
+   "w": 184,
+   "h": 72,
+   "letters": 4
+  },
+  "title_words_3": {
+   "w": 138,
+   "h": 54,
+   "letters": 3
+  },
+  "title_wave_4": {
+   "w": 176,
+   "h": 5
+  }
+ }
+}

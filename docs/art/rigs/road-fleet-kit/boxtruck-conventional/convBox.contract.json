@@ -2331,7 +2331,7 @@
     }
   ],
   "sidecar": "convBoxIsoRig.convBox.gameplay.json",
-  "rigSha256": "f85f435fe703126720dd31dd5f548b798e0bf78ec0e96976548b42686d147674",
+  "rigSha256": "4e38fd2a793a3b8c53cbf4b5c3b45897ddd27e53245f10f1a0f3c3e3708941fe",
   "artRevision": {
     "date": "2026-09-13",
     "pass": 3,

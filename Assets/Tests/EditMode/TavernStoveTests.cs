@@ -23,7 +23,7 @@ namespace HiddenHarbours.Tests.EditMode
     {
         const string ActivityFolder = "Assets/_Project/Data/NPCs/Activities";
         const string StoveActivityPath = ActivityFolder + "/StoveKeeperActivity.asset";
-        const string KeeperSkinPath = "Assets/_Project/Data/Characters/SkinNext/hubert_rig12.asset";
+        const string KeeperSkinPath = "Assets/_Project/Data/Characters/SkinNext/hubert_rig13.asset";
 
         static RoutineDef Hubert() => StPetersRoutines.LoadRoutines().Single(r => r.Id == "routine.hubert_gaudet");
 
@@ -99,7 +99,17 @@ namespace HiddenHarbours.Tests.EditMode
             Transform stove = ground.Cast<Transform>().Single(t => t.name == StPetersTavern.StoveName);
             Assert.That(Vector2.Distance(stove.localPosition, StPetersTavern.StoveOffset), Is.LessThan(1e-3f));
             Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(stove.gameObject),
-                        Is.EqualTo(InteriorFixturePlacement.PrefabFor(RoomFixturePlan.Kind.Stove)), "the kit's Stove, no new art");
+                        Is.EqualTo(InteriorFixturePlacement.PrefabFor(RoomFixturePlan.Kind.Stove)), "the stove retains its interaction prefab");
+            foreach (string name in new[] { "kitchen range", "kettle", "chowder pot", "kitchen stores", "prep counter" })
+            {
+                var piece = ground.Find(name);
+                Assert.IsNotNull(piece, name);
+                Assert.IsNotNull(piece.GetComponent<SpriteRenderer>().sprite, name);
+            }
+            Assert.IsTrue(ground.Find("kitchen range/oven glow").GetComponent<SceneLight>().Indoor);
+            Assert.IsNotNull(ground.Find("chowder pot").GetComponent<ChimneySmoke>());
+            Assert.IsFalse(ground.Find("workbench").GetComponent<SpriteRenderer>().enabled);
+            Assert.IsFalse(ground.Find("tool shelf").GetComponent<SpriteRenderer>().enabled);
             Transform shelf = ground.Cast<Transform>().Single(t => t.name == "tool shelf");
             Assert.That(Vector2.Distance(shelf.localPosition, StPetersTavern.ToolShelfOffset), Is.LessThan(1e-4f),
                         "the tool shelf stands where the placement pass put it, in the south-east corner clear of the stove");
@@ -416,6 +426,14 @@ namespace HiddenHarbours.Tests.EditMode
 
             var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(KeeperSkinPath);
             Assert.That(skin, Is.Not.Null, KeeperSkinPath);
+            foreach (var keyName in new[] { "stirPot", "tasteSpoon" })
+            {
+                Assert.IsTrue(skin.DrawsAsMesh(keyName), keyName);
+                Assert.IsTrue(skin.TryGetClipProps(keyName, out var track));
+                Assert.AreEqual(keyName == "stirPot" ? 24 : 22, track.FrameCount);
+                for (int frame = 0; frame < track.FrameCount; ++frame)
+                    Assert.AreEqual(1, FigureClipPropMeshes.PiecesOn(track, frame), keyName + " spoon " + frame);
+            }
             var lengths = new TavernClipSchedule.SkinClipLengths(skin);
             foreach (NpcBarTask task in stove.Tasks)
                 Assert.That(TavernClipSchedule.TaskSeconds(in task, in lengths, out _), Is.True, $"{task.Loop}: his skin draws it");

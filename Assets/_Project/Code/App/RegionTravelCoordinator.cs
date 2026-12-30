@@ -45,6 +45,7 @@ namespace HiddenHarbours.App
             // The region scenes' dev boats are not: only this core's hold is listed.
             if (_hold != null) PlayerStorage.Register(_hold);
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Subscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Subscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
         }
 
@@ -52,7 +53,7 @@ namespace HiddenHarbours.App
         // (SlipDoryStory). Read at the first frame and again whenever a game is loaded over this one.
         private void Start() => ApplyBoatWithhold();
 
-        private void OnGameLoaded(GameLoaded e) => ApplyBoatWithhold();
+        private void OnGameLoaded(GameLoaded e) => ApplyBoatWithhold(loaded: true);
 
         // The mended slip dory went down the slip: the save no longer withholds his boat, so show her.
         private void OnSlipDoryLaunched(SlipDoryLaunched e) => ApplyBoatWithhold();
@@ -60,8 +61,11 @@ namespace HiddenHarbours.App
         private void OnDisable()
         {
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Unsubscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Unsubscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+            _boundVehicle?.LetGo();
+            _boundVehicle = null;
             // A rig switched off mid-fade must never leave the screen black: drop the fade and clear the cover.
             _seamFade.Reset();
             GameServices.SeamCoverAlpha = 0f;
@@ -217,6 +221,15 @@ namespace HiddenHarbours.App
                 alongside = true;
             }
             else if (boat != null && arrivalPoint != null) boat.position = arrivalPoint.position;
+            if (boat != null && (anchor.HasAuthoredBoatBerth || arrivalPoint == anchor.ArrivalPoint))
+            {
+                var controller = boat.GetComponent<BoatController>();
+                if (controller != null && controller.Hull != null)
+                {
+                    if (!controller.Berths.FitAtMark(boat, controller.Hull, false, anchor.RegionId))
+                        alongside = false;
+                }
+            }
             if (player != null && landingPoint != null) player.position = landingPoint.position;
             if (switcher != null)
             {
@@ -308,8 +321,15 @@ namespace HiddenHarbours.App
                 _alongside = null;
                 return;
             }
-            if (LiveHalfBeam(_boat, _alongside.AlongsideHalfBeamMetres) == _alongsideHalfBeam) return;
-            _alongsideHalfBeam = LayAlongside(_boat, _alongside);
+            float beam = LiveHalfBeam(_boat, _alongside.AlongsideHalfBeamMetres);
+            if (beam == _alongsideHalfBeam) return;
+            if (_boat.TryGetComponent<BoatController>(out var boat) && boat.Hull != null &&
+                boat.Berths.At(_alongside.RegionId, _boat.position) != null)
+            {
+                if (!boat.Berths.FitAtMark(_boat, boat.Hull, false, _alongside.RegionId)) _alongside = null;
+            }
+            else beam = LayAlongside(_boat, _alongside);
+            _alongsideHalfBeam = beam;
             _alongsideAt = _boat.position;
         }
 
@@ -461,6 +481,7 @@ namespace HiddenHarbours.App
             EnsureWorldFrame();
             WorldFrame frame = GameServices.WorldFrame;
             string here = GameServices.CurrentRegionId;
+            HoldDrivenVehicle(frame, here);                     // before the walker's and the boat's own rules
             if (frame == null || !frame.Contains(here)) return; // no frame, or a region off the map
             OpenSharedEdgesOnce(frame, here);                   // before anyone can reach a seam
             if (!TryGetMover(out Transform mover, out bool boatIsMover))
@@ -581,8 +602,25 @@ namespace HiddenHarbours.App
             return opened;
         }
 
+        IRegionBoundVehicle _boundVehicle;
+
+        /// <summary>
+        /// The vehicle the player is driving stays inside the region, on every side (<see cref="RegionDriveBounds"/> says how far,
+        /// and is where a later vehicle crossing opens an edge). Only hers: a parked, towed or carried vehicle is never told.
+        /// </summary>
+        void HoldDrivenVehicle(WorldFrame frame, string here)
+        {
+            IDriveSeat seat = _switcher != null && _switcher.Mode == ControlMode.Driving ? _switcher.DrivenSeat : null;
+            IRegionBoundVehicle driven = seat != null && seat.IsAlive && seat.Root != null
+                ? seat.Root.GetComponent<IRegionBoundVehicle>() : null;
+            if (!RegionDriveBounds.TryGet(frame, here, out Rect bounds)) driven = null;
+            if (_boundVehicle != null && !ReferenceEquals(_boundVehicle, driven)) _boundVehicle.LetGo();
+            _boundVehicle = driven;
+            driven?.KeepInside(bounds);
+        }
+
         /// <summary>Who is moving through the world: the walker on foot, or the boat with him aboard.
-        /// Driving is not handled here (a vehicle crossing is its own seam, not built).</summary>
+        /// Driving is not handled here: a driven vehicle does not cross (<see cref="HoldDrivenVehicle"/>).</summary>
         bool TryGetMover(out Transform mover, out bool boatIsMover)
         {
             mover = null;
@@ -895,13 +933,24 @@ namespace HiddenHarbours.App
         bool _boatWithheld;
 
         /// <summary>Re-read whether the save withholds the sailing boat and show or hide her to match. A
-        /// save without the story flag (every game begun before it, and every test boot) changes nothing.</summary>
-        void ApplyBoatWithhold()
+        /// save without the story flag (every game begun before it, and every test boot) changes nothing.
+        /// Just <paramref name="loaded"/>, she is first laid where she was delivered.</summary>
+        void ApplyBoatWithhold(bool loaded = false)
         {
             bool withheld = SlipDoryStory.WithholdsPlayersBoat(GameServices.Save);
+            string region = GameServices.CurrentRegionId;
+            if (loaded && !withheld) LayLoadedBoatWhereDelivered(region);
+            // A direct region launch can bypass activeSceneChanged entirely. Bind
+            // the authored mark even if the story already has the right visibility.
+            if (_boat != null && _boat.TryGetComponent<BoatController>(out var boat) &&
+                string.IsNullOrEmpty(boat.BerthRegionId) && !string.IsNullOrEmpty(region))
+            {
+                boat.BerthRegionId = region;
+                boat.Berths.FitAtMark(_boat, boat.Hull, false, region);
+            }
             if (withheld == _boatWithheld) return;
             _boatWithheld = withheld;
-            UpdateBoatPresence(GameServices.CurrentRegionId);
+            UpdateBoatPresence(region);
         }
 
         private GameObject _shoreRod;
@@ -922,9 +971,13 @@ namespace HiddenHarbours.App
         }
 
         /// <summary>The boat is present only in her own region (or while her region is not yet known).</summary>
-        void UpdateBoatPresence(string currentRegionId) =>
+        void UpdateBoatPresence(string currentRegionId)
+        {
+            if (_boat != null && _boat.TryGetComponent<BoatController>(out var boat))
+                boat.BerthRegionId = string.IsNullOrEmpty(_boatRegionId) ? currentRegionId : _boatRegionId;
             ShowBoat(string.IsNullOrEmpty(_boatRegionId) ||
                      string.Equals(_boatRegionId, currentRegionId, System.StringComparison.Ordinal));
+        }
 
         // ---- IWorldWhereabouts ------------------------------------------------------------------
 
@@ -936,6 +989,72 @@ namespace HiddenHarbours.App
             ? new Whereabouts(_boatRegionId, _boat.position, _boat.eulerAngles.z)
             : default;
 
+        public void OnBoatPurchased(BoatPurchased purchase)
+        {
+            bool named = !string.IsNullOrEmpty(purchase.DeliveryBerthId);
+            string why = named ? Deliver(purchase) : TakeTheOldBoatsPlace(purchase);
+            if (why != null)
+                Debug.LogError($"[Boat delivery] {purchase.BoatId} is paid for ({purchase.PricePaid}) and did not " +
+                               $"reach {(named ? purchase.DeliveryBerthId : "the place of the boat he had")}: {why}.", this);
+        }
+
+        /// <summary>An offer that names no berth puts the hull where the player's boat already lies. A boat in
+        /// sight hears the sale and changes herself (<see cref="OwnedFleet"/>). One left in another region is
+        /// hidden and off the bus, so the same change is made for her here, where she lies. Null when she is
+        /// his, or on a rig with no boat to change.</summary>
+        string TakeTheOldBoatsPlace(BoatPurchased purchase)
+        {
+            if (_boat == null || _boat.gameObject.activeInHierarchy) return null;
+            if (!_boat.TryGetComponent<OwnedFleet>(out var fleet)) return "the boat has no fleet";
+            return fleet.ApplyPurchase(purchase.BoatId) != null ? null : "the fleet has no hull with that id";
+        }
+
+        /// <summary>Lay a bought boat at the berth her offer names. The money is already gone, so every way
+        /// this can fail comes back as a reason; null when she is there.</summary>
+        string Deliver(BoatPurchased purchase)
+        {
+            if (_boat == null) return "there is no boat to put the hull on";
+            if (_switcher != null && _switcher.Mode != ControlMode.OnFoot) return "the player is aboard";
+            if (!_boat.TryGetComponent<BoatController>(out var controller)) return "the boat has no controller";
+            if (!_boat.TryGetComponent<OwnedFleet>(out var fleet)) return "the boat has no fleet";
+            var berth = controller.Berths.ById(purchase.DeliveryBerthId);
+            if (berth == null) return "no berth has that id";
+
+            // An island boat can be inactive and off the event bus. Grant her here
+            // before RestoreBoat sizes the new hull against the delivery berth.
+            var hull = fleet.ApplyDelivery(purchase.BoatId);
+            if (hull == null) return "the fleet has no hull with that id";
+            LayAt(controller, berth, hull);
+            return null;
+        }
+
+        /// <summary>
+        /// A loaded boat too big for the berth she stands at lies where she was delivered. The save keeps
+        /// which boat is in use and not where she lies, so the place comes from her hull and her offer, and it
+        /// is the same after every load, wherever she was left. Her hull goes on before she is laid: she is
+        /// hidden with her region, and a hidden boat no longer hears the load.
+        /// </summary>
+        void LayLoadedBoatWhereDelivered(string region)
+        {
+            if (_boat == null || !_boat.TryGetComponent<BoatController>(out var controller) ||
+                !_boat.TryGetComponent<OwnedFleet>(out var fleet)) return;
+            var hull = fleet.SavedHull(GameServices.Save?.Current);
+            var berth = fleet.DeliveryOnLoad(hull, region);
+            if (berth == null) return;
+            fleet.ApplyDelivery(hull.Id);
+            LayAt(controller, berth, hull);
+            EventBus.Publish(new DevNotice(
+                $"The {hull.DisplayName} is at the {RegionDisplayNames.Resolve(berth.RegionId, "home")} wharf."));
+        }
+
+        void LayAt(BoatController controller, PlayerBerth berth, BoatHullDef hull)
+        {
+            if (_boat.TryGetComponent<BoatMooring>(out var line) && !line.CastOff()) line.Stow();
+            if (_boat.TryGetComponent<BoatAnchor>(out var anchor) && anchor.IsDown) anchor.Weigh();
+            RestoreBoat(new Whereabouts(berth.RegionId, berth.Centre(hull), -berth.Heading));
+            controller.Stop();
+        }
+
         public void RestoreBoat(Whereabouts boat)
         {
             if (_boat == null || !boat.IsKnown) return;
@@ -943,8 +1062,13 @@ namespace HiddenHarbours.App
             _boatRegionId = boat.RegionId;
             _boat.SetPositionAndRotation(new Vector3(boat.X, boat.Y, _boat.position.z),
                                          Quaternion.Euler(0f, 0f, boat.HeadingDegrees));
+            if (_boat.TryGetComponent<BoatController>(out var controller))
+            {
+                controller.Berths.LayOffTheWall(_boat, controller.Hull, boat.RegionId);
+                controller.Berths.FitAtMark(_boat, controller.Hull, false, boat.RegionId);
+            }
             var body = _boat.GetComponent<Rigidbody2D>();
-            if (body != null) { body.position = _boat.position; body.rotation = boat.HeadingDegrees; }
+            if (body != null) { body.position = _boat.position; body.rotation = _boat.eulerAngles.z; }
             UpdateBoatPresence(GameServices.CurrentRegionId);
         }
 

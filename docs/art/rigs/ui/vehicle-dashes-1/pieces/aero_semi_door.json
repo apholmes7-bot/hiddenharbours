@@ -1,0 +1,22 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.aero_semi_door",
+ "dash": "vehicle_dash.aero_semi",
+ "kind": "body",
+ "size": [126, 144],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/aero_semi_door_body.png",
+  "cell": [126, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [],
+ "bytes": 290304
+}

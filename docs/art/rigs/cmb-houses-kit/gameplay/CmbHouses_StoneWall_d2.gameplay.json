@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_StoneWall_d2",
+ "piece": "stoneWall",
+ "kind": "stoneWall",
+ "name": "A dry-stone wall",
+ "defType": "SetPieceDef",
+ "scenes": [],
+ "ids": [],
+ "kitPiece": true,
+ "reuses": "NmcShoreEstates stoneWall (south-shore/nmcShoreEstates.js), as it is",
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_StoneWall_d2.png",
+  "w": 16,
+  "h": 154,
+  "pivotPx": [
+   8,
+   86
+  ],
+  "pivotUnity": [
+   0.5,
+   0.441558
+  ],
+  "ppu": 32,
+  "dir": 2,
+  "glow": null,
+  "rowFacings": [],
+  "drawnAt": "a kit piece: no row places it yet"
+ },
+ "size": {
+  "w": 1,
+  "d": 1,
+  "h": 0.85,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -3,
+   3
+  ],
+  "n": [
+   -0.225,
+   0.225
+  ],
+  "z": [
+   -0.2,
+   0.982
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -12,
+  12,
+  -12,
+  12
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the wall",
+   "pts": [
+    [
+     -3,
+     -0.225
+    ],
+    [
+     3,
+     -0.225
+    ],
+    [
+     3,
+     0.225
+    ],
+    [
+     -3,
+     0.225
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.225,
+  "pivotYOffsetUnits": -0.145,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "len": 6,
+  "h": 0.85,
+  "t": 0.45,
+  "g": {
+   "e0": -20,
+   "n0": -20,
+   "s": 40,
+   "w": 2,
+   "h": 2,
+   "z": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

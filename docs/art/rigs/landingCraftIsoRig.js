@@ -791,6 +791,14 @@
   const renderRamp=layer(2), renderCrane=layer(3), renderLoad=layer(4);
   const _scr=(dir,opts,pts)=>{ const B=camBasis(Object.assign({}, norm(opts), {dir})); return pts.map(m=>{ const p=projVert(m.x,m.y,m.z,B); return { x:p.sx, y:p.sy }; }); };
   // nav lights: sidelights on the wheelhouse sides, the stern light on its post at the taffrail, the masthead light
+  // One lit wheelhouse. The flat window probe takes a single aft strip:
+  // use the wider port pane, never a strip spanning the door between panes.
+  const HOUSE = {
+    soleZ:WZ0, door:WDOOR, hx:HXw, yAft:WYa, yFwd:FYb, roofZ:ROOFZ, eaveZ:WZ1,
+    front:{ yBot:FYb, yTop:FYt, zBot:WZ0, glass:{ z0:GZ0, z1:GZ1, panes:W_FRONT } },
+    sideGlass:{ z0:GZ0, z1:GZ1, runs:W_SIDE },
+    aftGlass:{ x0:W_AFT[0][0], x1:W_AFT[0][1], z0:GZ0, z1:GZ1, panes:W_AFT }
+  };
   const NAV = { port:{ x:-(HXw+0.16), y:-5.60, z:4.62 }, star:{ x:HXw+0.16, y:-5.60, z:4.62 }, stern:{ x:-0.70, y:YS+0.07, z:SD+1.04 }, mast:{ x:0, y:MAST.y-0.14, z:MAST.zt } };
   function navMounts(dir, opts){ const p=_scr(dir,opts,[NAV.port,NAV.star,NAV.stern,NAV.mast]); return { port:p[0], star:p[1], stern:p[2], mast:p[3] }; }
 
@@ -1611,7 +1619,7 @@
   const HULL_OBJ={ id:HULL_ID, label:HULL_LABEL, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, KEY, cell:{ W, H, pivot:{ x:cx, y:cy }, PX, defaultElev:DEFAULT_ELEV },
     schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL, cockpitZ:DECK, loa:LOA,
-    DIRS:8, navMounts, station };
+    DIRS:8, navMounts, HOUSE, station };
   const HULLS={ island_landing_craft:HULL_OBJ };
   function byId(id){ return HULLS[id]||null; }
 
@@ -1620,7 +1628,7 @@
     HULL, BOOT, CREAM, DECKF, WOOD, GLAS, BUFF, STEEL, IRON, SAFE, KEY,
     render, renderCut, renderRamp, renderCrane, renderLoad,
     allFaces:(o)=>{ const s=stateOf(o||{}); return assemble(s).F.concat(doorFaces(s.door)); },
-    ROCK, rock:rockMotion, HELM, navMounts, DOOR:WDOOR, WDOOR, geometry, doorFaces, LEVEL_IDS:LV,
+    ROCK, rock:rockMotion, HELM, navMounts, HOUSE, DOOR:WDOOR, WDOOR, geometry, doorFaces, LEVEL_IDS:LV,
     WHEEL_GEO, WHEEL_HUB, PILOT, rampTip, cranePose,
     loft:{ station, skin, dfrac, bowRake, L, TH, DECK, SD, NSEG, shade:{ GAIN, BIAS, LN, BAYER, KEY, EDGE:0.30 }, cell:{ W, H, cx, cy, S } },
     SCHEMES, schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, SLOTS,

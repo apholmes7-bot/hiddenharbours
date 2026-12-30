@@ -656,6 +656,12 @@ namespace HiddenHarbours.App.Editor
                     if (row.Variants == null || !row.Variants.Contains(KeySceneDef.Today)) continue;
                     if (only.Count > 0 && !only.Contains(row.Id)) continue;
                     Resolved art = Resolve(row, manifest, defs);
+                    if (art != null && row.Id == "structure.nmc_camp_pool")
+                    {
+                        art.Sprite = NmcOutskirtsLayer.Load("campPool_day");
+                        art.Glow = art.Night = null;
+                        art.GlowPath = null;
+                    }
                     if (art != null) Fit(scene, row, art, fittings);
                     if (art == null)
                     {

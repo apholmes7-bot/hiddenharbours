@@ -80,6 +80,7 @@ namespace HiddenHarbours.Tests.RigBaking
             meshId == "hullmesh.lobster_carrier_iso" ? "lobsterCarrierIsoRig.js" :
             meshId == "hullmesh.purse_seiner_iso" ? "purseSeinerIsoRig.js" :
             meshId == "hullmesh.scallop_dragger_iso" ? "scallopDraggerIsoRig.js" :
+            meshId == "hullmesh.deck_barge_iso" ? "deckBargeIsoRig.js" :
             meshId == "hullmesh.harbour_tug_iso" ? "harbourTugIsoRig.js" :
             null;
 
@@ -169,6 +170,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 ["hullmesh.lobster_carrier_iso"] = new Flotation("lobster collector", 0.80f, 1.25f, 2.82f, 2.50f),
                 ["hullmesh.purse_seiner_iso"] = new Flotation("purse seiner", 1.15f, 2.45f, 4.51f, 4.00f),
                 ["hullmesh.scallop_dragger_iso"] = new Flotation("scallop dragger", 0.95f, 2.10f, 3.95f, 3.50f),
+                ["hullmesh.deck_barge_iso"] = new Flotation("deck barge", 0.80f, 1.68f, 3.29f, 3.00f),
                 ["hullmesh.harbour_tug_iso"] = new Flotation("harbour tug", 1.60f, 2.50f, 4.51f, 4.00f),
             };
 

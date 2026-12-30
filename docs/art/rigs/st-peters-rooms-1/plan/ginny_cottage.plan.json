@@ -1,0 +1,160 @@
+{
+ "id": "ginny_cottage",
+ "name": "aunt Ginny’s cottage",
+ "livesOrWorksHere": "Aunt Ginny, and the player upstairs",
+ "onlyHere": [
+  "a pair of oars nobody uses",
+  "the clock and the barometer side by side",
+  "plants on the kitchen floor"
+ ],
+ "axes": "house metres, as StPetersInteriors.cs: origin the floor’s centre, +y toward the front door, +x to your left as you come in. On screen +y is right (east) and +x is up (north).",
+ "footprint": { "width": 7.2, "length": 9.1 },
+ "door": [ 0, 4.55 ],
+ "floorAboveGround": 0.55,
+ "storeyRise": 2.8,
+ "assumed": null,
+ "note": null,
+ "storeys": {
+  "ground": {
+   "picture": "sheets/Room_ginny_cottage.png",
+   "rooms": [
+    { "name": "living room", "areas": [ { "x0": -3.4, "x1": 3.4, "y0": 0.15, "y1": 4.35 } ], "floor": "honeyE", "wall": "mint" },
+    { "name": "kitchen", "areas": [ { "x0": -0.45, "x1": 3.4, "y0": -4.35, "y1": 0.15 } ], "floor": "linoGreen", "wall": "butter" },
+    { "name": "washroom", "areas": [ { "x0": -3.4, "x1": -0.45, "y0": -4.35, "y1": 0.15 } ], "floor": "tileMint", "wall": "whiteBoard" }
+   ],
+   "partitions": [
+    { "x0": -3.4, "x1": -2.45, "y0": 0.09, "y1": 0.21 },
+    { "x0": -0.95, "x1": -0.1, "y0": 0.09, "y1": 0.21 },
+    { "x0": 1.25, "x1": 3.4, "y0": 0.09, "y1": 0.21 },
+    { "x0": -0.51, "x1": -0.39, "y0": -4.35, "y1": 0.15 }
+   ],
+   "doorways": [
+    { "at": [ -1.7, 0.15 ], "clear": 1.5, "kind": "doorway" },
+    { "at": [ 0.575, 0.15 ], "clear": 1.35, "kind": "doorway" }
+   ],
+   "stair": { "treads": { "x0": 2.25, "x1": 3.3, "y0": 0.3, "y1": 3.15 }, "foot": [ 2.775, 3.7 ] },
+   "stairwell": null,
+   "furniture": [
+    { "key": "tableSquare", "colourway": "cloth", "x": 0.09, "y": -3.05, "faces": "south", "frame": 4, "blocks": { "x0": -0.36, "x1": 0.54, "y0": -3.5, "y1": -2.6 } },
+    { "key": "kitchenChair", "colourway": "green", "x": 0.82, "y": -2.5, "faces": "south", "frame": 4, "blocks": { "x0": 0.6, "x1": 1.04, "y0": -2.72, "y1": -2.28 } },
+    { "key": "kitchenChair", "colourway": "green", "x": 0.82, "y": -3.6, "faces": "south", "frame": 4, "blocks": { "x0": 0.6, "x1": 1.04, "y0": -3.82, "y1": -3.38 } },
+    { "key": "appliance:kitchenSink", "x": 3.08, "y": -2.92, "faces": "south", "frame": 4, "blocks": { "x0": 2.78, "x1": 3.38, "y0": -3.42, "y1": -2.42 } },
+    { "key": "appliance:cookStove", "x": 3.08, "y": -3.88, "faces": "south", "frame": 4, "blocks": { "x0": 2.79, "x1": 3.37, "y0": -4.25, "y1": -3.51 } },
+    { "key": "plateDresser", "colourway": "green", "x": 3.12, "y": -1.13, "faces": "south", "frame": 4, "blocks": { "x0": 2.88, "x1": 3.36, "y0": -1.75, "y1": -0.51 } },
+    { "key": "curtainsCafe", "colourway": "red", "x": 3.4, "y": -2.92, "faces": "south", "frame": 4 },
+    { "key": "curtainsCafe", "colourway": "red", "x": 3.4, "y": 0, "faces": "south", "frame": 4 },
+    { "key": "icebox", "colourway": "white", "x": 3.1, "y": -2.09, "faces": "south", "frame": 4, "blocks": { "x0": 2.83, "x1": 3.37, "y0": -2.41, "y1": -1.77 } },
+    { "key": "potPlant", "colourway": "bloom", "x": 3.1, "y": -0.2, "faces": "south", "frame": 4, "blocks": { "x0": 2.92, "x1": 3.28, "y0": -0.38, "y1": -0.02 } },
+    { "key": "oilLamp", "colourway": "blue", "x": 0.2, "y": -3.05, "z": 0.75, "faces": "south", "frame": 4, "name": "kitchen lamp" },
+    { "key": "appliance:bath", "x": -2.95, "y": -3.4, "faces": "north", "frame": 0, "blocks": { "x0": -3.34, "x1": -2.56, "y0": -4.2, "y1": -2.6 } },
+    { "key": "appliance:toilet", "x": -1.4, "y": -3.95, "faces": "east", "frame": 2, "blocks": { "x0": -1.63, "x1": -1.17, "y0": -4.3, "y1": -3.6 } },
+    { "key": "appliance:basin", "x": -0.75, "y": -2.6, "faces": "south", "frame": 4, "blocks": { "x0": -0.97, "x1": -0.53, "y0": -2.89, "y1": -2.31 } },
+    { "key": "sofaCamel", "colourway": "rose", "x": -2.95, "y": 3.3, "faces": "north", "frame": 0, "blocks": { "x0": -3.37, "x1": -2.53, "y0": 2.35, "y1": 4.25 } },
+    { "key": "armchair", "colourway": "moss", "x": -3, "y": 0.75, "faces": "north", "frame": 0, "blocks": { "x0": -3.42, "x1": -2.58, "y0": 0.33, "y1": 1.17 } },
+    { "key": "rugBraided", "colourway": "warm", "x": -1.3, "y": 2.4, "faces": "south", "frame": 4 },
+    { "key": "floorLamp", "colourway": "rose", "x": -3.15, "y": 1.5, "faces": "south", "frame": 4, "blocks": { "x0": -3.35, "x1": -2.95, "y0": 1.3, "y1": 1.7 }, "name": "front room lamp" },
+    { "key": "woolBasket", "colourway": "mixed", "x": -1.95, "y": 4.05, "faces": "south", "frame": 4, "blocks": { "x0": -2.13, "x1": -1.77, "y0": 3.83, "y1": 4.27 } },
+    { "key": "longClock", "colourway": "walnut", "x": 1.35, "y": 4.1, "faces": "west", "frame": 6, "blocks": { "x0": 1.11, "x1": 1.59, "y0": 3.95, "y1": 4.25 } },
+    { "key": "barometer", "colourway": "walnut", "x": 3.4, "y": 3.95, "faces": "south", "frame": 4 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "kitchen lamp", "at": [ 0.2, -3.05, 1.01 ] },
+     { "of": "front room lamp", "at": [ -3.15, 1.5, 1.36 ] }
+    ],
+    "seats": [
+     { "on": "kitchenChair", "at": [ 0.82, -2.5, 0.45 ], "faces": "south" },
+     { "on": "kitchenChair", "at": [ 0.82, -3.6, 0.45 ], "faces": "south" },
+     { "on": "sofaCamel", "at": [ -2.85, 3.75, 0.44 ], "faces": "north" },
+     { "on": "sofaCamel", "at": [ -2.85, 2.85, 0.44 ], "faces": "north" },
+     { "on": "armchair", "at": [ -2.92, 0.75, 0.44 ], "faces": "north" }
+    ],
+    "beds": [],
+    "wash": [
+     { "on": "kitchenSink", "stand": [ 2.46, -2.92 ] },
+     { "on": "bath", "stand": [ -2.24, -3.4 ] },
+     { "on": "basin", "stand": [ -1.29, -2.6 ] }
+    ],
+    "cook": [
+     { "on": "cookStove", "stand": [ 2.47, -3.88 ] }
+    ],
+    "toilets": [
+     { "at": [ -1.4, -3.95, 0.43 ], "stand": [ -1.4, -3.28 ] }
+    ]
+   },
+   "litAtEight": [
+    "kitchen lamp",
+    "front room lamp"
+   ],
+   "festive": [
+    { "key": "festiveTree", "colourway": "dressed", "x": 1.75, "y": 0.75, "faces": "south", "frame": 4, "blocks": { "x0": 1.33, "x1": 2.17, "y0": 0.33, "y1": 1.17 } },
+    { "key": "stockings", "colourway": "four", "x": 3.4, "y": -1.1, "z": 0.62, "faces": "south", "frame": 4 },
+    { "key": "windowCandle", "colourway": "lit", "x": 3.25, "y": 0, "z": 0.98, "faces": "south", "frame": 4 }
+   ]
+  },
+  "upper": {
+   "picture": "sheets/Room_ginny_cottage_upper.png",
+   "rooms": [
+    { "name": "corridor", "areas": [ { "x0": 1.85, "x1": 3.4, "y0": -4.35, "y1": 4.35 } ], "floor": "honeyE", "wall": "mint" },
+    { "name": "the player’s room", "areas": [ { "x0": -3.4, "x1": 1.85, "y0": -0.85, "y1": 4.35 } ], "floor": "honeyE", "wall": "sky" },
+    { "name": "Ginny’s room", "areas": [ { "x0": -3.4, "x1": 1.85, "y0": -4.35, "y1": -0.85 } ], "floor": "honeyE", "wall": "rose" }
+   ],
+   "partitions": [
+    { "x0": 1.79, "x1": 1.91, "y0": -4.35, "y1": -2.1 },
+    { "x0": 1.79, "x1": 1.91, "y0": -1.1, "y1": -0.7 },
+    { "x0": 1.79, "x1": 1.91, "y0": 0.3, "y1": 4.35 },
+    { "x0": -3.4, "x1": 1.85, "y0": -0.91, "y1": -0.79 }
+   ],
+   "doorways": [
+    { "at": [ 1.85, -1.6 ], "clear": 1, "kind": "doorway" },
+    { "at": [ 1.85, -0.2 ], "clear": 1, "kind": "doorway" }
+   ],
+   "stair": null,
+   "stairwell": { "hole": { "x0": 2.25, "x1": 3.3, "y0": 0.3, "y1": 3.15 }, "arrive": [ 2.65, -0.2 ] },
+   "furniture": [
+    { "key": "curtains", "colourway": "linen", "x": 3.4, "y": -2.92, "faces": "south", "frame": 4 },
+    { "key": "curtains", "colourway": "linen", "x": 3.4, "y": 0, "faces": "south", "frame": 4 },
+    { "key": "oars", "colourway": "red", "x": 3.4, "y": -1.46, "z": 0.1, "faces": "south", "frame": 4 },
+    { "key": "pic_couple", "colourway": "plain", "x": 3.4, "y": -3.9, "faces": "south", "frame": 4 },
+    { "key": "pic_dory", "colourway": "plain", "x": 3.4, "y": 1.45, "faces": "south", "frame": 4 },
+    { "key": "blanketBox", "colourway": "green", "x": 3.12, "y": -3.75, "faces": "south", "frame": 4, "blocks": { "x0": 2.88, "x1": 3.36, "y0": -4.25, "y1": -3.25 } },
+    { "key": "bedWoodSingle", "colourway": "patch", "x": -2.35, "y": 2.5, "faces": "north", "frame": 0, "blocks": { "x0": -3.37, "x1": -1.33, "y0": 2, "y1": 3 } },
+    { "key": "wardrobe", "colourway": "blue", "x": -0.75, "y": 4.05, "faces": "west", "frame": 6, "blocks": { "x0": -1.27, "x1": -0.23, "y0": 3.77, "y1": 4.33 } },
+    { "key": "washstand", "colourway": "white", "x": 0.4, "y": 4.1, "faces": "west", "frame": 6, "blocks": { "x0": 0.02, "x1": 0.78, "y0": 3.88, "y1": 4.32 } },
+    { "key": "nightTable", "colourway": "white", "x": -3.1, "y": 1.6, "faces": "south", "frame": 4, "blocks": { "x0": -3.3, "x1": -2.9, "y0": 1.38, "y1": 1.82 } },
+    { "key": "oilLamp", "colourway": "blue", "x": -3.1, "y": 1.6, "z": 0.62, "faces": "south", "frame": 4, "name": "the player’s lamp" },
+    { "key": "rugHooked", "colourway": "boat", "x": -1.5, "y": 1.2, "faces": "south", "frame": 4 },
+    { "key": "bookShelfLow", "colourway": "pine", "x": 1.6, "y": 2.6, "faces": "south", "frame": 4, "blocks": { "x0": 1.45, "x1": 1.75, "y0": 2.15, "y1": 3.05 } },
+    { "key": "bedWoodDouble", "colourway": "star", "x": -2.33, "y": -2.6, "faces": "north", "frame": 0, "blocks": { "x0": -3.38, "x1": -1.28, "y0": -3.35, "y1": -1.85 } },
+    { "key": "nightTable", "colourway": "walnut", "x": -3.1, "y": -3.75, "faces": "south", "frame": 4, "blocks": { "x0": -3.3, "x1": -2.9, "y0": -3.97, "y1": -3.53 } },
+    { "key": "tableLamp", "colourway": "rose", "x": -3.1, "y": -3.75, "z": 0.62, "faces": "south", "frame": 4, "name": "Ginny’s lamp" },
+    { "key": "chestDrawers", "colourway": "cream", "x": 1.55, "y": -3.4, "faces": "south", "frame": 4, "blocks": { "x0": 1.31, "x1": 1.79, "y0": -3.88, "y1": -2.92 } },
+    { "key": "rockingChair", "colourway": "walnut", "x": -1.6, "y": -1.35, "faces": "west", "frame": 6, "blocks": { "x0": -1.92, "x1": -1.28, "y0": -1.8, "y1": -0.9 } },
+    { "key": "rugBraided", "colourway": "cool", "x": -0.4, "y": -2.6, "faces": "south", "frame": 4 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "the player’s lamp", "at": [ -3.1, 1.6, 0.88 ] },
+     { "of": "Ginny’s lamp", "at": [ -3.1, -3.75, 0.98 ] }
+    ],
+    "seats": [
+     { "on": "blanketBox", "at": [ 3.12, -3.75, 0.5 ], "faces": "south" },
+     { "on": "rockingChair", "at": [ -1.6, -1.4, 0.42 ], "faces": "west" }
+    ],
+    "beds": [
+     { "on": "bedWoodSingle", "at": [ -2.35, 2.5, 0.55 ], "pillow": "south" },
+     { "on": "bedWoodDouble", "at": [ -2.33, -2.6, 0.55 ], "pillow": "south" }
+    ],
+    "wash": [
+     { "on": "washstand", "stand": [ 0.4, 3.5 ] }
+    ],
+    "cook": [],
+    "toilets": []
+   },
+   "litAtEight": [
+    "Ginny’s lamp"
+   ],
+   "festive": []
+  }
+ }
+}

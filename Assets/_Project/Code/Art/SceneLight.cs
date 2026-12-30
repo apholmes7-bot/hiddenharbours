@@ -350,12 +350,16 @@ namespace HiddenHarbours.Art
         public float FlickerAmount { get => _flickerAmount; set => _flickerAmount = Mathf.Clamp01(value); }
         /// <summary>Does the ground pool (<see cref="LampPoolSystem"/>) flicker with this light's flicker?</summary>
         public bool PoolFlickers { get => _poolFlickers; set => _poolFlickers = value; }
+        /// <summary>The share of this lamp's light a sheet of blown spray is taking at the moment, 0 to 1: bloom and
+        /// pool alike (<see cref="GaleSpray"/>). 0 in any ordinary wind; never saved, never authored.</summary>
+        public float PassingSpray { get => _passingSpray; set => _passingSpray = Mathf.Clamp01(value); }
+        private float _passingSpray;
 
         /// <summary>The share of its intensity the ground pool takes now: this light's deterministic flicker (the same
         /// one its bloom takes) when <see cref="PoolFlickers"/> is on, else exactly 1.</summary>
         public float PoolFlickerNow()
         {
-            return _poolFlickers ? FlickerNow() : 1f;
+            return (_poolFlickers ? FlickerNow() : 1f) * (1f - _passingSpray);
         }
 
         // Deterministic flicker (rule 5): a pure hash of (seed, time). Use the unscaled game time so it is
@@ -871,7 +875,7 @@ namespace HiddenHarbours.Art
             // Deterministic flicker (rule 5): a pure hash of (seed, time). Use the unscaled game time so it is
             // reproducible and pause-aware; it is purely cosmetic and saves nothing.
             double seconds = FlickerSeconds();
-            float flicker = FlickerAt(FlickerSeed(), seconds);
+            float flicker = FlickerAt(FlickerSeed(), seconds) * (1f - _passingSpray);
 
             // Geometry the shader needs to know in QUAD SPACE (q in [-1,1]^2): where the lamp sits and how far
             // it throws. A cone's lamp is at the bottom-centre (0,-1) throwing "up" 2 units across the quad; a

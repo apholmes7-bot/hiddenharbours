@@ -1,0 +1,129 @@
+basil.after_the_blow | Plank and nails, oakum, paint. Somebody's got it put by. | That's what I meant about her. Yesterday noon you'd have called me an old woman.
+basil.after_the_blow | That's the lot. Get her up on the blocks and go at it. | That's what I meant about her. Yesterday noon you'd have called me an old woman.
+basil.dory_bought | Plank and nails, oakum, paint. Somebody's got it put by. | She's yours, then. I'll stop looking at her as if she was mine, give me a week.
+basil.dory_bought | That's the lot. Get her up on the blocks and go at it. | She's yours, then. I'll stop looking at her as if she was mine, give me a week.
+basil.dory_needs_named | Plank and nails, oakum, paint. Somebody's got it put by. | Hang the plank first. A man who has his plank up has started.
+basil.fish_from_dory | Plank and nails, oakum, paint. Somebody's got it put by. | You kept a fish from her. That's all a boat ever wanted.
+basil.fish_from_dory | That's the lot. Get her up on the blocks and go at it. | You kept a fish from her. That's all a boat ever wanted.
+basil.friday | Plank and nails, oakum, paint. Somebody's got it put by. | A morning like this makes a liar of me. Forty-one years of warnings, and look at her.
+basil.friday | That's the lot. Get her up on the blocks and go at it. | A morning like this makes a liar of me. Forty-one years of warnings, and look at her.
+basil.met_hubert | Plank and nails, oakum, paint. Somebody's got it put by. | Hubert will tell you I'm a talker. He has it backwards.
+basil.met_hubert | That's the lot. Get her up on the blocks and go at it. | Hubert will tell you I'm a talker. He has it backwards.
+basil.monday | Plank and nails, oakum, paint. Somebody's got it put by. | I was behind you on this wharf. I had you down as Ned's before you turned your head.
+basil.monday | That's the lot. Get her up on the blocks and go at it. | I was behind you on this wharf. I had you down as Ned's before you turned your head.
+basil.old_pots_given | Plank and nails, oakum, paint. Somebody's got it put by. | Those pots were dry too long. It does me good to think of them wet.
+basil.old_pots_given | That's the lot. Get her up on the blocks and go at it. | Those pots were dry too long. It does me good to think of them wet.
+basil.photo_taken | Plank and nails, oakum, paint. Somebody's got it put by. | You took the picture and left the thing where it was. More should.
+basil.photo_taken | That's the lot. Get her up on the blocks and go at it. | You took the picture and left the thing where it was. More should.
+basil.plank_hung | Plank and nails, oakum, paint. Somebody's got it put by. | You can strike the plank off my list. I'd not have hung it finer.
+basil.plank_hung | That's the lot. Get her up on the blocks and go at it. | You can strike the plank off my list. I'd not have hung it finer.
+basil.shellfish_sold | Plank and nails, oakum, paint. Somebody's got it put by. | Shellfish first, then fish. That's the right way about, and most won't wait for it.
+basil.shellfish_sold | That's the lot. Get her up on the blocks and go at it. | Shellfish first, then fish. That's the right way about, and most won't wait for it.
+basil.sunday | Plank and nails, oakum, paint. Somebody's got it put by. | I never fished a Sunday. She'd have let me, mind, and I'd have paid for it.
+basil.sunday | That's the lot. Get her up on the blocks and go at it. | I never fished a Sunday. She'd have let me, mind, and I'd have paid for it.
+basil.thursday | Plank and nails, oakum, paint. Somebody's got it put by. | I went home blind in thicker than this once, by the smell of the cannery. Can't do that now.
+basil.thursday | That's the lot. Get her up on the blocks and go at it. | I went home blind in thicker than this once, by the smell of the cannery. Can't do that now.
+basil.tuesday | Plank and nails, oakum, paint. Somebody's got it put by. | I can't see my own hook. The fish can't either, so we're even.
+basil.tuesday | That's the lot. Get her up on the blocks and go at it. | I can't see my own hook. The fish can't either, so we're even.
+ginny.after_the_blow | Come by this evening, child. We'll talk then. | I heard that wind lie down before light. I was awake to hear it, and so was half the island.
+ginny.after_the_blow | Finish putting that dory right, child. We're in no hurry off this island. | I heard that wind lie down before light. I was awake to hear it, and so was half the island.
+ginny.after_the_blow | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | I heard that wind lie down before light. I was awake to hear it, and so was half the island.
+ginny.after_the_blow | Have a fish from that dory you can keep, child. You'll know her better for it. | I heard that wind lie down before light. I was awake to hear it, and so was half the island.
+ginny.after_the_blow | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | I heard that wind lie down before light. I was awake to hear it, and so was half the island.
+ginny.cod_licence | Come by this evening, child. We'll talk then. | You've your cod licence. I'll move the big pot to where I can reach it.
+ginny.cod_licence | Finish putting that dory right, child. We're in no hurry off this island. | You've your cod licence. I'll move the big pot to where I can reach it.
+ginny.cod_licence | Have a fish from that dory you can keep, child. You'll know her better for it. | You've your cod licence. I'll move the big pot to where I can reach it.
+ginny.cod_licence | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | You've your cod licence. I'll move the big pot to where I can reach it.
+ginny.cod_licence | Stay a little yet, child. There's time to learn this shore before you take on the next. | You've your cod licence. I'll move the big pot to where I can reach it.
+ginny.dory_bought | Finish putting that dory right, child. We're in no hurry off this island. | So you've bought yourself trouble with oars. Ned would have done the very same.
+ginny.dory_mended | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | She's tight, and you did it yourself. Show me those hands.
+ginny.dory_mended | Have a fish from that dory you can keep, child. You'll know her better for it. | She's tight, and you did it yourself. Show me those hands.
+ginny.fish_from_dory | Come by this evening, child. We'll talk then. | A fish out of your own boat. I want to hear it slow, with nothing left out.
+ginny.fish_from_dory | Finish putting that dory right, child. We're in no hurry off this island. | A fish out of your own boat. I want to hear it slow, with nothing left out.
+ginny.fish_from_dory | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | A fish out of your own boat. I want to hear it slow, with nothing left out.
+ginny.fish_from_dory | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | A fish out of your own boat. I want to hear it slow, with nothing left out.
+ginny.fish_from_dory | Stay a little yet, child. There's time to learn this shore before you take on the next. | A fish out of your own boat. I want to hear it slow, with nothing left out.
+ginny.friday | Finish putting that dory right, child. We're in no hurry off this island. | Hardly a breath on her. A morning like this is lent to you, not given.
+ginny.friday | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | Hardly a breath on her. A morning like this is lent to you, not given.
+ginny.friday | Have a fish from that dory you can keep, child. You'll know her better for it. | Hardly a breath on her. A morning like this is lent to you, not given.
+ginny.friday | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | Hardly a breath on her. A morning like this is lent to you, not given.
+ginny.friday | Stay a little yet, child. There's time to learn this shore before you take on the next. | Hardly a breath on her. A morning like this is lent to you, not given.
+ginny.letter_read | Come by this evening, child. We'll talk then. | You've read Ned's letter, then. He wrote it out four times before he'd let me see it.
+ginny.letter_read | Finish putting that dory right, child. We're in no hurry off this island. | You've read Ned's letter, then. He wrote it out four times before he'd let me see it.
+ginny.letter_read | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | You've read Ned's letter, then. He wrote it out four times before he'd let me see it.
+ginny.letter_read | Have a fish from that dory you can keep, child. You'll know her better for it. | You've read Ned's letter, then. He wrote it out four times before he'd let me see it.
+ginny.letter_read | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | You've read Ned's letter, then. He wrote it out four times before he'd let me see it.
+ginny.letter_read | Stay a little yet, child. There's time to learn this shore before you take on the next. | You've read Ned's letter, then. He wrote it out four times before he'd let me see it.
+ginny.licence_fee_fronted | Come by this evening, child. We'll talk then. | That fee's down in the book under my name, child. I'm not counting, I'm only saying.
+ginny.licence_fee_fronted | Finish putting that dory right, child. We're in no hurry off this island. | That fee's down in the book under my name, child. I'm not counting, I'm only saying.
+ginny.licence_fee_fronted | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | That fee's down in the book under my name, child. I'm not counting, I'm only saying.
+ginny.licence_fee_fronted | Have a fish from that dory you can keep, child. You'll know her better for it. | That fee's down in the book under my name, child. I'm not counting, I'm only saying.
+ginny.licence_fee_fronted | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | That fee's down in the book under my name, child. I'm not counting, I'm only saying.
+ginny.licence_fee_fronted | Stay a little yet, child. There's time to learn this shore before you take on the next. | That fee's down in the book under my name, child. I'm not counting, I'm only saying.
+ginny.monday | Finish putting that dory right, child. We're in no hurry off this island. | She'll not go lower than this all week, child. Get your boots on.
+ginny.monday | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | She'll not go lower than this all week, child. Get your boots on.
+ginny.monday | Have a fish from that dory you can keep, child. You'll know her better for it. | She'll not go lower than this all week, child. Get your boots on.
+ginny.monday | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | She'll not go lower than this all week, child. Get your boots on.
+ginny.monday | Stay a little yet, child. There's time to learn this shore before you take on the next. | She'll not go lower than this all week, child. Get your boots on.
+ginny.muddy | Finish putting that dory right, child. We're in no hurry off this island. | Wash first, child. The flats can stay out on the step.
+ginny.muddy | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | Wash first, child. The flats can stay out on the step.
+ginny.muddy | Have a fish from that dory you can keep, child. You'll know her better for it. | Wash first, child. The flats can stay out on the step.
+ginny.muddy | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | Wash first, child. The flats can stay out on the step.
+ginny.muddy | Stay a little yet, child. There's time to learn this shore before you take on the next. | Wash first, child. The flats can stay out on the step.
+ginny.seals_done | Come by this evening, child. We'll talk then. | Odile showed you her seals, did she? She doesn't do that for everybody.
+ginny.seals_done | Finish putting that dory right, child. We're in no hurry off this island. | Odile showed you her seals, did she? She doesn't do that for everybody.
+ginny.seals_done | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | Odile showed you her seals, did she? She doesn't do that for everybody.
+ginny.seals_done | Have a fish from that dory you can keep, child. You'll know her better for it. | Odile showed you her seals, did she? She doesn't do that for everybody.
+ginny.seals_done | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | Odile showed you her seals, did she? She doesn't do that for everybody.
+ginny.seals_done | Stay a little yet, child. There's time to learn this shore before you take on the next. | Odile showed you her seals, did she? She doesn't do that for everybody.
+ginny.shellfish_sold | Finish putting that dory right, child. We're in no hurry off this island. | You sold your first bucket. Marguerite told Fernand, and Fernand told the green.
+ginny.sunday | Come by this evening, child. We'll talk then. | There's nothing wants doing today that won't keep. Sit, if you know how.
+ginny.sunday | Finish putting that dory right, child. We're in no hurry off this island. | There's nothing wants doing today that won't keep. Sit, if you know how.
+ginny.sunday | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | There's nothing wants doing today that won't keep. Sit, if you know how.
+ginny.sunday | Have a fish from that dory you can keep, child. You'll know her better for it. | There's nothing wants doing today that won't keep. Sit, if you know how.
+ginny.sunday | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | There's nothing wants doing today that won't keep. Sit, if you know how.
+ginny.thursday | Finish putting that dory right, child. We're in no hurry off this island. | Boat day. Fernand will be sore by noon and proud of it by supper.
+ginny.thursday | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | Boat day. Fernand will be sore by noon and proud of it by supper.
+ginny.thursday | Have a fish from that dory you can keep, child. You'll know her better for it. | Boat day. Fernand will be sore by noon and proud of it by supper.
+ginny.thursday | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | Boat day. Fernand will be sore by noon and proud of it by supper.
+ginny.thursday | Stay a little yet, child. There's time to learn this shore before you take on the next. | Boat day. Fernand will be sore by noon and proud of it by supper.
+ginny.tuesday | Finish putting that dory right, child. We're in no hurry off this island. | You can't hurry a fog. Go and see is anybody wanting a hand.
+ginny.tuesday | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | You can't hurry a fog. Go and see is anybody wanting a hand.
+ginny.tuesday | Have a fish from that dory you can keep, child. You'll know her better for it. | You can't hurry a fog. Go and see is anybody wanting a hand.
+ginny.tuesday | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | You can't hurry a fog. Go and see is anybody wanting a hand.
+ginny.tuesday | Stay a little yet, child. There's time to learn this shore before you take on the next. | You can't hurry a fog. Go and see is anybody wanting a hand.
+ginny.wednesday | Finish putting that dory right, child. We're in no hurry off this island. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.
+ginny.wednesday | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.
+ginny.wednesday | Have a fish from that dory you can keep, child. You'll know her better for it. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.
+ginny.wednesday | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.
+ginny.wednesday | Stay a little yet, child. There's time to learn this shore before you take on the next. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.
+odile.after_the_blow | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | They sat that night out better than we did. Every one is back on its own rock.
+odile.after_the_blow | The seals are still up by my window. I say good morning to them. | They sat that night out better than we did. Every one is back on its own rock.
+odile.dory_mended | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | She is mended. Then keep her well off the rocks, and row past softly.
+odile.dory_mended | The seals are still up by my window. I say good morning to them. | She is mended. Then keep her well off the rocks, and row past softly.
+odile.dory_needs_named | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | I had a plank by, and a boat I do not row. One of them can still be of use.
+odile.dory_needs_named | The seals are still up by my window. I say good morning to them. | I had a plank by, and a boat I do not row. One of them can still be of use.
+odile.fish_from_dory | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | You took your fish and came home. The gannets do not have your manners.
+odile.fish_from_dory | The seals are still up by my window. I say good morning to them. | You took your fish and came home. The gannets do not have your manners.
+odile.friday | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | No wind, so keep your voice down. They hear a boot on grass.
+odile.friday | The seals are still up by my window. I say good morning to them. | No wind, so keep your voice down. They hear a boot on grass.
+odile.gave_them_today | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | You have been kind once today. Once is just right.
+odile.gave_them_today | The seals are still up by my window. I say good morning to them. | You have been kind once today. Once is just right.
+odile.monday | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | The rocks are baring. Sit down slowly, and they will not mind you.
+odile.monday | The seals are still up by my window. I say good morning to them. | The rocks are baring. Sit down slowly, and they will not mind you.
+odile.photo_taken | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | You have been using the camera, then. Most people only carry one.
+odile.photo_taken | The seals are still up by my window. I say good morning to them. | You have been using the camera, then. Most people only carry one.
+odile.plank_hung | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | That is my plank in the side of your boat. It looks better there.
+odile.plank_hung | The seals are still up by my window. I say good morning to them. | That is my plank in the side of your boat. It looks better there.
+odile.seals_asked | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | There is no hurry with the picture. Come at low water, and come alone.
+odile.seals_done | The seals are still up by my window. I say good morning to them. | Your picture is still by the window. One of them is looking at you.
+odile.shellfish_sold | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | You are selling shellfish, then. If a plover shouts at you on the flats, walk where it is not.
+odile.shellfish_sold | The seals are still up by my window. I say good morning to them. | You are selling shellfish, then. If a plover shouts at you on the flats, walk where it is not.
+odile.sunday | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | I counted them twice and got two numbers. I have kept the larger.
+odile.sunday | The seals are still up by my window. I say good morning to them. | I counted them twice and got two numbers. I have kept the larger.
+odile.thursday | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | The terns came over the roof at five. I was up, it would have been rude not to be.
+odile.thursday | The seals are still up by my window. I say good morning to them. | The terns came over the roof at five. I was up, it would have been rude not to be.
+odile.tuesday | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | I cannot see them, but I can hear them breathe. That is nearly better.
+odile.tuesday | The seals are still up by my window. I say good morning to them. | I cannot see them, but I can hear them breathe. That is nearly better.
+odile.wednesday | No seals in it yet? They lie out when the tide is down. Go soft, or they slip into the water. | There is a young one that waits to be last. Bring your camera, and leave the talk.
+odile.wednesday | The seals are still up by my window. I say good morning to them. | There is a young one that waits to be last. Bring your camera, and leave the talk.

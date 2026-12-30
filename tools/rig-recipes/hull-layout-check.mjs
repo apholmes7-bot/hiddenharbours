@@ -257,7 +257,7 @@ function checkHull(boat, C, flot) {
   });
 
   check('A9 cell: PX, W, H, pivot, defaultElev', () => {
-    const c = G.cell || {}, ok = Number.isInteger(H.PX) && Number.isInteger(H.W) && Number.isInteger(H.H) && H.W > 0 && H.H > 0 &&
+    const c = G.cell || H.cell || {}, ok = Number.isInteger(H.PX) && Number.isInteger(H.W) && Number.isInteger(H.H) && H.W > 0 && H.H > 0 &&
       fin(H.pivot.x) && fin(H.pivot.y) && H.pivot.x >= 0 && H.pivot.x < H.W && H.pivot.y >= 0 && H.pivot.y < H.H && fin(H.defaultElev) &&
       c.W === H.W && c.H === H.H && c.PX === H.PX && same(c.pivot, H.pivot) && c.defaultElev === H.defaultElev;
     return [ok, H.PX + ' px/m, ' + H.W + ' x ' + H.H + ', pivot (' + H.pivot.x + ', ' + H.pivot.y + '), elevation ' + H.defaultElev + '°'];
@@ -456,9 +456,12 @@ function checkHull(boat, C, flot) {
 
   check('B15 anchors: helm {x, y, z}; berths', () => {
     const A = w.anchors || {}, bad = [];
-    if (!xyz(A.helm)) bad.push('helm');
+    if (boat.towed) {
+      if (A.helm != null || H.kind !== 'open') bad.push('towed hull must be open without a helm');
+      if (!xyz(A.tow?.bowBridle) || !xyz(A.tow?.sternEye)) bad.push('both towing eyes required');
+    } else if (!xyz(A.helm)) bad.push('helm');
     for (const b of A.berths || []) if (!(str(b.id) && iid.has(b.interact) && ccw(b.poly) && fin(b.topZ) && fin(b.deckheadZ) && b.deckheadZ > b.topZ)) bad.push('berth ' + b.id);
-    return [!bad.length, bad.length ? list(bad) : 'helm (' + [A.helm.x, A.helm.y, A.helm.z].join(', ') + '); ' + (A.berths || []).length + ' berths' +
+    return [!bad.length, bad.length ? list(bad) : boat.towed ? 'towed, bow bridle and stern eye' : 'helm (' + [A.helm.x, A.helm.y, A.helm.z].join(', ') + '); ' + (A.berths || []).length + ' berths' +
       ((A.berths || []).length ? ' (' + A.berths.map((b) => b.id + ' top ' + b.topZ + ', deckhead ' + b.deckheadZ).join('; ') + ')' : '') + '; also ' + Object.keys(A).filter((k) => k !== 'helm' && k !== 'berths').join(', ')];
   });
 

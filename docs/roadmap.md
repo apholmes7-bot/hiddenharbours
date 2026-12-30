@@ -183,6 +183,8 @@ wanting one more run."
 
 ### M1 — Vertical Slice ("St Peters" — re-scoped 2026-08-01; the Coddle Cove text below is the original framing)
 
+> Coddle Cove was retired by the owner on 2026-12-24; St Peters is the home island. See the names table in [`vision-and-pillars.md`](vision-and-pillars.md) §5.3.
+
 > **The question this answers:** *Is this game worth making?* M0 proved the loop works; M1 makes one slice of it
 > genuinely, shippably **good** — the candidate for a first soft-launch (a Steam / itch.io closed playtest, ADR 0005).
 > **The current M1 spec is [`../backlog/plan-to-m1.md`](../backlog/plan-to-m1.md)** (the St Peters arc, owner

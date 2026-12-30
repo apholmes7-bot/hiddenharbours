@@ -52,7 +52,11 @@ namespace HiddenHarbours.Player
 
         private void OnGameLoadedRestoreHeld(GameLoaded _) => RestoreHeld(GameServices.Save?.Current);
 
-        private void OnSaveSnapshottingWriteHeld(SaveSnapshotting _) => WriteHeld(GameServices.Save?.Current);
+        private void OnSaveSnapshottingWriteHeld(SaveSnapshotting _)
+        {
+            WriteHeld(GameServices.Save?.Current);
+            WriteGround(GameServices.Save?.Current);
+        }
 
         // ---- write ---------------------------------------------------------------------------------
 

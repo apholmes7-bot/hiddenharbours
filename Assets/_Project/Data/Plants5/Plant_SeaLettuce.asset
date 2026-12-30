@@ -3392,3 +3392,6 @@ MonoBehaviour:
       height: 28
     Pivot: {x: 30, y: 13}
     HeightM: 0.1009138
+  UnderWaterTint: {r: 0.4, g: 0.38, b: 0.16, a: 1}
+  UnderWaterTintAmount: 0
+  UnderWaterShade: 1

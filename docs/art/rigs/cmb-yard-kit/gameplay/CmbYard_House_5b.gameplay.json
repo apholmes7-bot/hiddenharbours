@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_House_5b",
+ "kind": "cmbYard",
+ "name": "The widow’s garden: a dug bed of cabbages, bean poles, a barrow",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_house_5",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  10.4,
+  -15.6
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_House_5b.png",
+  "w": 166,
+  "h": 129,
+  "pivotPx": [
+   78,
+   95
+  ],
+  "pivotUnity": [
+   0.46988,
+   0.263566
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 5.2,
+  "d": 4.05
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "kitchenGarden",
+   "pts": [
+    [
+     -2.4,
+     -1.6
+    ],
+    [
+     1.6,
+     -1.6
+    ],
+    [
+     1.6,
+     1.4
+    ],
+    [
+     -2.4,
+     1.4
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "beanPoles",
+   "pts": [
+    [
+     -2.1,
+     1.55
+    ],
+    [
+     0.9,
+     1.55
+    ],
+    [
+     0.9,
+     2.45
+    ],
+    [
+     -2.1,
+     2.45
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrow",
+   "pts": [
+    [
+     1.9,
+     -0.65
+    ],
+    [
+     2.8,
+     -0.65
+    ],
+    [
+     2.8,
+     1.05
+    ],
+    [
+     1.9,
+     1.05
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.6,
+  "pivotYOffsetUnits": -1.028,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

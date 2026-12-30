@@ -30,6 +30,8 @@ MonoBehaviour:
   DepartJitterMinutes: 20
   SecondTripPots: 3
   SecondTripDepartHour: 15.33
+  StaysInFromWind: 6
+  WaitsForWindHours: 3
   PassageOut:
   - {x: 222, y: -9}
   - {x: 252, y: -9}

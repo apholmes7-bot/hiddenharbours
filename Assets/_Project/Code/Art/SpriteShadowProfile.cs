@@ -145,6 +145,10 @@ namespace HiddenHarbours.Art
                  "wrong in, and the owner has picked.")]
         [SerializeField] private bool _screenSpaceShade = true;
 
+        [Tooltip("Standing sprites this tall (metres) contribute their solid rows to the sunlight height mask.")]
+        [Min(0f)] [SerializeField] private float _receiverMinHeight = 3f;
+        public float ReceiverMinHeight => _receiverMinHeight;
+
         [Tooltip("The roof keeps the sun off the room the player is in (RoomRoofShade): while the cutaway " +
                  "shows a room, no sun shade lands on its floor or far walls, whoever casts it - a tree " +
                  "outside, a post at the door, the people inside. The ground outside the walls keeps its " +

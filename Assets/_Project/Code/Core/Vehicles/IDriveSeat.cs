@@ -171,5 +171,14 @@ namespace HiddenHarbours.Core
             Vector2 alt = seat.AltDoorWorldPosition;
             return (alt - from).sqrMagnitude < (preferred - from).sqrMagnitude ? alt : preferred;
         }
+
+        /// <summary>The way off that <see cref="NearestDoor"/> did not pick, for when that one gives onto a
+        /// wall. The same door again on a machine with a single way on.</summary>
+        public static Vector2 OtherDoor(IDriveSeat seat, Vector2 from)
+        {
+            if (seat == null || !seat.HasAltDoor) return NearestDoor(seat, from);
+            Vector2 preferred = seat.DoorWorldPosition;
+            return NearestDoor(seat, from) == preferred ? seat.AltDoorWorldPosition : preferred;
+        }
     }
 }

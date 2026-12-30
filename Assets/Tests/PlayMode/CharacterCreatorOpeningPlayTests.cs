@@ -172,7 +172,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
             Assert.IsNotNull(presenter.Skin);
-            Assert.AreEqual("charskin.ginny", presenter.Skin.Id);
+            Assert.AreEqual("charskin.ginny_rig13", presenter.Skin.Id);
 
             double productHour = clock.TotalSeconds;
             // Fixture clock only: the opening's authored hour and the forthcoming sun model are untouched.

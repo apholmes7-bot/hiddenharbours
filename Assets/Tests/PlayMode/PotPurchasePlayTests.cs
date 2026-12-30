@@ -156,7 +156,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             // --- broke of pots: T is the cozy refusal, nothing conjured ---------------------------
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock, dev.DropTrap());
-            CollectionAssert.Contains(_notices, "No spare pots aboard — the shipwright sells them");
+            CollectionAssert.Contains(_notices, "No spare pots aboard — the boat yard sells them");
             Assert.AreEqual(0, svc.Live.Count);
             Assert.AreEqual(200, _wallet.Money, "no charge for a refusal");
 
@@ -178,7 +178,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // --- stock exhausted: the next fresh T is the refusal again ---------------------------
             _notices.Clear();
             Assert.AreEqual(PlacedTrapService.PlaceResult.NoPotStock, dev.DropTrap());
-            CollectionAssert.Contains(_notices, "No spare pots aboard — the shipwright sells them");
+            CollectionAssert.Contains(_notices, "No spare pots aboard — the boat yard sells them");
             Assert.AreEqual(1, svc.Live.Count, "still just the one pot down");
 
             // --- buy another: the wheel turns ------------------------------------------------------

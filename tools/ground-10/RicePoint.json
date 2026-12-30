@@ -1,0 +1,18 @@
+{
+  "height": "RicePointGround/RicePointSeabed_HeightTex_plan.png",
+  "plan": "RicePointGround/plan.json",
+  "range": [
+    -10,
+    6
+  ],
+  "shore": 3.25,
+  "cap": 3.9,
+  "verge": 2,
+  "rank": 8,
+  "drift": 0.64,
+  "short": -1.25,
+  "barren": 8,
+  "doors": [],
+  "lawns": [],
+  "rough": []
+}

@@ -149,6 +149,10 @@ namespace HiddenHarbours.Tests.RigBaking
                 $"{g}.CAST no longer matches the cast bake. The rig is the authority on its cast.");
         }
 
+        static (string path, string id) ShippedSkin(string preset) =>
+            (CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig13, preset),
+             CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig13, preset));
+
         [Test]
         public void EveryCastPresetHasABuildsEntry()
         {
@@ -180,7 +184,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 }
                 if (visual.Skin == null) continue;
                 string linked = AssetDatabase.GetAssetPath(visual.Skin);
-                string own = CharacterSkinAssetBaker.AssetPathFor(preset);
+                string own = ShippedSkin(preset).path;
                 if (!string.Equals(linked, own, StringComparison.Ordinal))
                     problems.Add($"{stem}Iso links {linked}, not {own}");
             }
@@ -330,12 +334,12 @@ namespace HiddenHarbours.Tests.RigBaking
                 CharacterSkinDef skin = visual != null ? visual.Skin : null;
                 if (skin == null) missing.Add($"{stem}Iso has no skin");
                 else if (!skin.IsUsable()) missing.Add($"{stem}Iso links an unusable '{skin.Id}'");
-                else if (skin.Id != CharacterSkinAssetBaker.IdFor(preset)) missing.Add($"{stem}Iso links '{skin.Id}'");
+                else if (skin.Id != ShippedSkin(preset).id) missing.Add($"{stem}Iso links '{skin.Id}'");
                 else if (skin.MeshStates == null || skin.MeshStates.Length == 0)
                     missing.Add($"'{skin.Id}' switches on no state and draws nothing");
             }
             Assert.IsEmpty(missing,
-                "run the cast bake (CharacterSkinAssetBaker.BakeCastCli) and commit the skins and the " +
+                "run the cast bake (CharacterSkinAssetBaker.BakePlayer13Cli) and commit the skins and the " +
                 "links:\n" + string.Join("\n", missing));
         }
 

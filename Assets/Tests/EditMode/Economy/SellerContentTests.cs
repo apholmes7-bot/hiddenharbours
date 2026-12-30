@@ -110,7 +110,7 @@ namespace HiddenHarbours.Tests.Economy
         {
             var sellers = Resources.LoadAll<SellerDef>(SellerDirectory.ResourceFolder).ToDictionary(s => s.Id);
             var offers = Offers();
-            Assert.That(offers.Length, Is.EqualTo(78),
+            Assert.That(offers.Length, Is.EqualTo(79),
                 "including the four unlisted mending supplies, the starting headlamp and the two limited-class licences");
             var expected = new Dictionary<string, int>
             {
@@ -123,13 +123,13 @@ namespace HiddenHarbours.Tests.Economy
                 { "seller.nmc_industrial_yard", 4 },
                 { "seller.nmc_vehicle_dealer", 14 },
                 { "seller.nmc_wharf_market", 0 },
-                { "seller.nmc_yard", 20 },
+                { "seller.nmc_yard", 21 },
             };
             Assert.That(sellers.Keys, Is.EquivalentTo(expected.Keys));
             foreach (var row in expected)
                 Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Count(id => id == row.Key)),
                     Is.EqualTo(row.Value), row.Key);
-            Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Length), Is.EqualTo(85));
+            Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Length), Is.EqualTo(86));
         }
 
         // Main carries no classification or seller-region fields. Derive the same hardware rule from

@@ -46,9 +46,9 @@ namespace HiddenHarbours.Tests.Support
     /// destroyed was pending: the destroy was queued by GAME code still running on the persistent
     /// (DontDestroyOnLoad) hosts while the preload thread was reading the scene file, which takes a few
     /// hundred milliseconds of frames. So a test-issued load now also HOLDS the main thread, inside the
-    /// frame that issues it, until the preload thread has finished reading
-    /// (<see cref="StartLoad"/>): no PostLateUpdate, so no delayed destroy, can run while
-    /// <c>LoadSceneOperation::Perform</c> is on the preload thread. The hold is bounded
+    /// frame that issues it, to the progress ceiling (<see cref="StartLoad"/>). This keeps delayed
+    /// destroys out of the bulk read. Preallocated objects can still be read after 0.9, so the
+    /// operation remains tracked until completion. The hold is bounded
     /// (<see cref="HoldSeconds"/>) and falls back to the plain async load.</para>
     ///
     /// <para><b>Third slice (2026-11-16).</b> The hold now lives in Core (<see cref="SceneLoadHold"/>) and the
@@ -221,7 +221,7 @@ namespace HiddenHarbours.Tests.Support
         /// scene (<see cref="SceneLoadHold.CapSeconds"/>).</summary>
         public const float HoldSeconds = SceneLoadHold.CapSeconds;
 
-        /// <summary>The <c>progress</c> an async load reports once its threaded read is done
+        /// <summary>The progress ceiling while activation is disabled
         /// (<see cref="SceneLoadHold.ReadDoneProgress"/>).</summary>
         public const float ReadDoneProgress = SceneLoadHold.ReadDoneProgress;
 
@@ -236,7 +236,7 @@ namespace HiddenHarbours.Tests.Support
 
         /// <summary>
         /// <see cref="SceneManager.LoadSceneAsync(string, LoadSceneMode)"/>, with the main thread held in this
-        /// frame until the preload thread has finished reading the scene (see the class notes). Returns the
+        /// frame to the progress ceiling (see the class notes). Returns the
         /// operation, already allowed to activate, for the caller to wait on; null when the engine refused
         /// the load, exactly as <c>LoadSceneAsync</c> does. Call it from test code, never from a physics
         /// callback or <c>OnDestroy</c>.

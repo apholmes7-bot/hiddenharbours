@@ -5,7 +5,7 @@
   "body": "wharf_service",
   "label": "Wharf service pickup",
   "kind": "road_vehicle",
-  "rigSha256": "cefe55dd76ff8060fd4be0cce2c168614cf4a4dd7c4de591d1867094819e80f7",
+  "rigSha256": "66064ed907b6c7d4a501207e9468a1ed76b411305a51ef8de62b192372ba8fdc",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -329,7 +329,7 @@
           "parent": "body",
           "faces": [
             1458,
-            1591
+            1567
           ],
           "axis": "x",
           "pivot": [
@@ -349,8 +349,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1592,
-            1725
+            1568,
+            1677
           ],
           "axis": "x",
           "pivot": [
@@ -370,8 +370,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1726,
-            1859
+            1678,
+            1787
           ],
           "axis": "x",
           "pivot": [
@@ -391,8 +391,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1860,
-            1993
+            1788,
+            1897
           ],
           "axis": "x",
           "pivot": [
@@ -613,7 +613,7 @@
           "parent": "body",
           "faces": [
             1486,
-            1619
+            1595
           ],
           "axis": "x",
           "pivot": [
@@ -633,8 +633,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1620,
-            1753
+            1596,
+            1705
           ],
           "axis": "x",
           "pivot": [
@@ -654,8 +654,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1754,
-            1887
+            1706,
+            1815
           ],
           "axis": "x",
           "pivot": [
@@ -675,8 +675,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            1888,
-            2021
+            1816,
+            1925
           ],
           "axis": "x",
           "pivot": [

@@ -214,6 +214,9 @@ namespace HiddenHarbours.Core
             {
                 new GroundZoneSurface { Zone = "grass", Surface = GroundSurface.Grass },
                 new GroundZoneSurface { Zone = "lawn", Surface = GroundSurface.Grass },
+                new GroundZoneSurface { Zone = "woodsfloor", Surface = GroundSurface.Grass },
+                new GroundZoneSurface { Zone = "heath", Surface = GroundSurface.Grass },
+                new GroundZoneSurface { Zone = "tilled", Surface = GroundSurface.Dirt },
                 new GroundZoneSurface { Zone = "sedge", Surface = GroundSurface.Grass },
                 new GroundZoneSurface { Zone = "marram", Surface = GroundSurface.Sand },
                 new GroundZoneSurface { Zone = "sand", Surface = GroundSurface.Sand },

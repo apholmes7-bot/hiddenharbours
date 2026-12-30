@@ -492,8 +492,11 @@ namespace HiddenHarbours.Art
         private static bool s_artRulesLoaded;
         // One answer per distinct sprite: Sprite.name allocates, and a walking figure swaps several times a
         // second. A gull sheet is 384 cells; the bound only keeps runtime-minted sprites from piling up.
-        private const int ExcludedSpriteCacheBound = 4096;
+        internal const int ExcludedSpriteCacheBound = 4096;
         private static readonly System.Collections.Generic.Dictionary<Sprite, bool> s_excludedSprites = new();
+        // Prewarmed sheets are finite and their owners never ask twice, so the bound must not evict them:
+        // a long session's other art would send every bird back to Sprite.name in the middle of a frame.
+        private static readonly System.Collections.Generic.Dictionary<Sprite, bool> s_prewarmedSprites = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetExcludedArtCache()
@@ -501,6 +504,7 @@ namespace HiddenHarbours.Art
             s_artRules = null;
             s_artRulesLoaded = false;
             s_excludedSprites.Clear();
+            s_prewarmedSprites.Clear();
         }
 
         /// <summary>
@@ -512,14 +516,18 @@ namespace HiddenHarbours.Art
         public static void PrewarmExcludedArt(System.Collections.Generic.IReadOnlyList<Sprite> sprites)
         {
             if (sprites == null) return;
-            // Make room first, so the bound's clear cannot evict half of the page being prewarmed.
-            if (s_excludedSprites.Count + sprites.Count > ExcludedSpriteCacheBound) s_excludedSprites.Clear();
-            for (int i = 0; i < sprites.Count; i++) IsExcludedSprite(sprites[i]);
+            for (int i = 0; i < sprites.Count; i++)
+            {
+                Sprite sprite = sprites[i];
+                if (sprite == null) continue;
+                bool excluded = IsExcludedSprite(sprite);
+                if (s_artRules != null) s_prewarmedSprites[sprite] = excluded;
+            }
         }
 
         /// <summary>Whether a verdict for this sprite is already cached (tests prove the cache with it).</summary>
         internal static bool HasExcludedArtVerdict(Sprite sprite)
-            => sprite != null && s_excludedSprites.ContainsKey(sprite);
+            => sprite != null && (s_prewarmedSprites.ContainsKey(sprite) || s_excludedSprites.ContainsKey(sprite));
 
         internal static bool IsExcludedSprite(Sprite sprite)
         {
@@ -530,7 +538,8 @@ namespace HiddenHarbours.Art
                 s_artRulesLoaded = true;
             }
             if (s_artRules == null) return false;
-            if (s_excludedSprites.TryGetValue(sprite, out bool excluded)) return excluded;
+            if (s_prewarmedSprites.TryGetValue(sprite, out bool excluded)) return excluded;
+            if (s_excludedSprites.TryGetValue(sprite, out excluded)) return excluded;
             if (s_excludedSprites.Count >= ExcludedSpriteCacheBound) s_excludedSprites.Clear();
             excluded = s_artRules.IsExcludedSprite(sprite);
             s_excludedSprites.Add(sprite, excluded);
@@ -610,6 +619,10 @@ namespace HiddenHarbours.Art
         // is IDENTICAL across the frames of one animation row, so a walking fisher recomputes it once per
         // turn rather than once per step. Identity until a sprite arrives.
         private Vector2 _shearMap = IdentityShearMap;
+        // The mask pass draws this same sprite unprojected. Use the cell's world height
+        // in both passes so sheet padding and off-centre pivots cancel out.
+        private Vector4 HeightMap(float height) => new Vector4(_shearMap.x, _shearMap.y, height, _heightAboveGround);
+        private bool _receivesShade;
         // uv per OBJECT unit for the current cell — (ppu / texWidth, ppu / texHeight). The shade arm needs
         // it to convert the vertex shear back into texture space and find the caster's own texel under a
         // shade fragment; see UvPerObjectUnit. Cached and republished exactly like _shearMap.
@@ -1030,7 +1043,7 @@ namespace HiddenHarbours.Art
             if (texMoved) _mpb.SetTexture(IdMainTex, tex);
             if (mapMoved)
             {
-                _mpb.SetVector(IdShadowUV, _shearMap);
+                _mpb.SetVector(IdShadowUV, HeightMap(CasterWorldHeight()));
                 PublishSelfLookup(_mpb);
             }
             _shadow.SetPropertyBlock(_mpb);
@@ -1167,7 +1180,7 @@ namespace HiddenHarbours.Art
             // Republished on every tick as well as on the sprite change above: this is the block write that
             // seeds a caster which never changes sprite (all of the decor), so the anchor is right from the
             // first frame without depending on a silhouette swap ever happening.
-            _mpb.SetVector(IdShadowUV, _shearMap);
+            _mpb.SetVector(IdShadowUV, HeightMap(worldHeight));
             PublishSelfLookup(_mpb);
             // Republished every tick: a property block is sticky, and the default must read as no floor.
             _mpb.SetFloat(IdShadowCastFloor,
@@ -1186,6 +1199,14 @@ namespace HiddenHarbours.Art
             // THE ARM. Re-read every tick and applied by reference compare, so flipping the profile switch
             // in the inspector moves every caster in the scene at the next tick.
             bool shade = look.ScreenSpaceShade;
+            bool receiver = shade && worldHeight >= look.ReceiverMinHeight && _heightAboveGround <= 0f;
+            if (receiver != _receivesShade)
+            {
+                _receivesShade = receiver;
+                _shadow.renderingLayerMask = receiver
+                    ? _shadow.renderingLayerMask | SilhouetteRegistry.RenderingLayer
+                    : _shadow.renderingLayerMask & ~SilhouetteRegistry.RenderingLayer;
+            }
             Material arm = ArmMaterial(shade);
             if (arm != null && _shadow.sharedMaterial != arm) _shadow.sharedMaterial = arm;
 

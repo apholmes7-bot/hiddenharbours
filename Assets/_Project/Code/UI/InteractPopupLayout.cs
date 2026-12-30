@@ -36,7 +36,7 @@ namespace HiddenHarbours.UI
         /// sort order is the belt to that braces: even if a feeder were ever late to clear, the popup
         /// cannot land on top of the paper.</para>
         /// </summary>
-        public const int SortingOrder = 208;
+        public const int SortingOrder = ReadingSurface.Offer;
 
         /// <summary>Reference units per kit pixel — the speech bubble's own art scale, on the same 1280x720
         /// reference (owner ruling: the action UI wears the notebook and chat-bubble language).</summary>
@@ -232,6 +232,9 @@ namespace HiddenHarbours.UI
 
             if (QuestNoteFootprint.IsEmpty(tasksPx)) return new Vector2(0f, helmLift);
 
+            // The bubble grows left from the panel's right edge. Reserve its longest
+            // line even before an offer arrives, so a label change cannot cover the note.
+            at.xMin = at.xMax - MaxBubbleWidth * s;
             bool reaches = at.xMin < tasksPx.xMax + gapX && at.xMax > tasksPx.xMin - gapX
                         && at.yMin < tasksPx.yMax + gapY && at.yMax > tasksPx.yMin - gapY;
             if (!reaches) return new Vector2(0f, helmLift);

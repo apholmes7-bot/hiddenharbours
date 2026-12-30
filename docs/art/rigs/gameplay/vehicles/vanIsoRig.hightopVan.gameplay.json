@@ -2,7 +2,7 @@
   "rig": "vanIsoRig.js",
   "exportSymbol": "VanIso",
   "variant": "hightopVan",
-  "derivedFromRigSha256": "ebfeff32d9cf82aa05bd694419df3a08b1213e60282e261e949629d74d134684",
+  "derivedFromRigSha256": "eb7a3d0ec85481ff58e9c95fbb02c3fe6aa4fb56402e07caee0a10ed0bfccafa",
   "kind": "road_vehicle",
   "label": "Hightop Van",
   "generated": "measured off the rig source by hand-transcription with per-value provenance; no generator in the rig",
@@ -1122,7 +1122,7 @@
   "CAB_FIT": {
     "schema": 1,
     "space": "rig-local metres, unsuspended and untilted",
-    "derivedFromRigSha256": "ebfeff32d9cf82aa05bd694419df3a08b1213e60282e261e949629d74d134684",
+    "derivedFromRigSha256": "eb7a3d0ec85481ff58e9c95fbb02c3fe6aa4fb56402e07caee0a10ed0bfccafa",
     "profile": {
       "belt": 1.42,
       "rake": 0.35,

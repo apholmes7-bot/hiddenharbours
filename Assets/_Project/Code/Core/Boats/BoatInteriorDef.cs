@@ -206,6 +206,11 @@ namespace HiddenHarbours.Core
         [Tooltip("Where the player stands to reach it, hull-local metres.")]
         public Vector3 ReachPoint = Vector3.zero;
 
+        [Tooltip("For a bunk: how close the player must stand to be offered it, metres. 0 = the shared setting " +
+                 "(GameConfig, Bunk Reach Metres). Smaller in a one-room house, where the shared reach covers " +
+                 "the door and the wheel as well.")]
+        [Min(0f)] public float ReachMetres;
+
         [Tooltip("The facings this reads from — the kit's own 8-facing names. Empty means every facing.")]
         public string[] VisibleFacings = Array.Empty<string>();
 
@@ -339,6 +344,26 @@ namespace HiddenHarbours.Core
 
         [Tooltip("Where she stands on ToLevel at the other end — hull-local metres.")]
         public Vector3 ToPoint = Vector3.zero;
+
+        [Serializable]
+        public struct EndReach
+        {
+            [Tooltip("Zero uses the hull reach at the landing point.")]
+            [Min(0f)] public float RadiusMetres;
+            [Tooltip("Shift the catch in hull metres without moving the arrival point.")]
+            public Vector2 OffsetMetres;
+        }
+
+        public EndReach FromReach;
+        public EndReach ToReach;
+
+        public (Vector3 centre, float radius) CatchAt(bool from, BoatInteriorDef interior)
+        {
+            Vector3 point = from ? FromPoint : ToPoint;
+            EndReach reach = from ? FromReach : ToReach;
+            if (reach.RadiusMetres <= 0f) return (point, interior.RouteEndReach);
+            return (point + (Vector3)reach.OffsetMetres, reach.RadiusMetres);
+        }
 
         [Tooltip("Why this route is not placed, naming the end and the metres. Empty when Placed.")]
         public string NotPlacedBecause = "";

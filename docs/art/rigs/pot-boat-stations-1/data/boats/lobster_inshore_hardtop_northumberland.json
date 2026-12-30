@@ -1,0 +1,16 @@
+{
+  "hull": "lobster_inshore_hardtop_northumberland",
+  "rig": "docs/art/rigs/fleet-finish-1/src/lobsterBoatVariantsIsoRig.js",
+  "frame": "metres; +x starboard, +y bow, +z up; 0 amidships at the keel's bottom; facing in degrees clockwise from the bow",
+  "deck": 0.44,
+  "note": "Places only. Move a station by changing its line here; no drawing changes. rail and wheel stand where she already has her hauler, pot table and wheel.",
+  "stations": {
+    "wheel": { "at": [0, 0.633, 0.44], "facing": 0 },
+    "rail": { "at": [1.19, -1.76, 0.44], "facing": 90 },
+    "sort": { "at": [1.12, -0.43, 0.44], "facing": 90 },
+    "band": { "at": [-1.13, -1.16, 0.44], "facing": 270 },
+    "keep": { "at": [-1.04, -1.93, 0.44], "facing": 270 },
+    "stack": { "at": [-0.84, -2.94, 0.44], "facing": 270 },
+    "bait": { "at": [0.52, -3.79, 0.44], "facing": 180 }
+  }
+}

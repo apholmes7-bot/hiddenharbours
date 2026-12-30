@@ -293,8 +293,11 @@ namespace HiddenHarbours.Tests.PlayMode
 
             boat.SetHull(dory);
             yield return null;
-            Rect card = HelmOverlayLayout.CardRect(TillerRigRender.W, TillerRigRender.H,
-                                                   GameServices.HelmOverlay, Screen.width, Screen.height);
+            for (int i = 0; i < 600 && host.Dash == null; i++) yield return null;      // it is loaded behind the scenes
+            yield return null;
+            Assert.IsNotNull(host.Dash, "premise: the outboard dory has a dash of her own");
+            Rect card = HelmOverlayLayout.OwnCardRect(host.Dash.CardSize, HelmBandLayout.K(Screen.height),
+                                                      GameServices.HelmOverlay, Screen.width);
             HelmFootprintArea said = HelmOverlayHost.FootprintOf(HelmOverlayHost.HelmCardKind.Tiller, card,
                                                                  Screen.height);
             for (int i = 0; i < 30; i++)

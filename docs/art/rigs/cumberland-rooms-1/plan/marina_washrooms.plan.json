@@ -1,0 +1,169 @@
+{
+ "id": "marina_washrooms",
+ "name": "the marina washrooms",
+ "record": "structure.cmb_marina_washrooms",
+ "use": "public",
+ "who": "crews",
+ "theOneBigThing": "a row of striped shower curtains across the back",
+ "outside": "CmbMarina_Washrooms.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.15,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_marina_washrooms.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the men", "areas": [ { "x0": 0, "x1": 2.85, "y0": -2.35, "y1": 2.35 } ], "floor": "tileBlue", "wall": "tileClub" },
+    { "name": "the women", "areas": [ { "x0": -2.85, "x1": 0, "y0": -2.35, "y1": 2.35 } ], "floor": "tileMint", "wall": "tileClub" }
+   ],
+   "partitions": [
+    { "x0": -0.06, "x1": 0.06, "y0": -2.35, "y1": 2.35 }
+   ],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 2.2, 2.55 ], "drawnWidth": 0.9, "clear": 1 },
+    { "wall": "south", "onScreen": "south", "at": [ -2.2, 2.55 ], "drawnWidth": 0.9, "clear": 1 }
+   ],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": 0, "width": 2.3, "sill": 1.45, "head": 1.78, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "showerCubicle",
+     "picture": "rf_showerCubicle_347c4_S",
+     "options": { "cur": "rfSea" },
+     "x": 2.33,
+     "y": -1.86,
+     "faces": "south",
+     "blocks": { "x0": 1.855, "x1": 2.805, "y0": -2.335, "y1": -1.385 },
+     "sortsAt": 1.385
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "showerCubicle",
+     "picture": "rf_showerCubicle_71208_S",
+     "options": { "cur": "rfTeal" },
+     "x": 1.36,
+     "y": -1.86,
+     "faces": "south",
+     "blocks": { "x0": 0.885, "x1": 1.835, "y0": -2.335, "y1": -1.385 },
+     "sortsAt": 1.385
+    },
+    { "kit": "appliance-kit", "key": "toilet", "x": 0.5, "y": -1.95, "faces": "south", "frame": 4, "blocks": { "x0": 0.27, "x1": 0.73, "y0": -2.3, "y1": -1.6 }, "sortsAt": 1.6 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "basinRow",
+     "picture": "rf_basinRow_9ac63_W",
+     "options": { "k": 2, "mat": "rfSea", "mirror": 0 },
+     "x": 0.42,
+     "y": 1.2,
+     "faces": "west",
+     "blocks": { "x0": 0.17, "x1": 0.67, "y0": 0.48, "y1": 1.92 },
+     "sortsAt": -1.92
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "changeBench",
+     "picture": "rf_changeBench_863d4_E",
+     "options": { "w": 1.2 },
+     "x": 2.6,
+     "y": -0.2,
+     "faces": "east",
+     "blocks": { "x0": 2.4, "x1": 2.8, "y0": -0.8, "y1": 0.4 },
+     "sortsAt": -0.4
+    },
+    { "kit": "shop-fittings-1", "key": "doormat", "options": { "w": 0.9, "d": 0.6, "mat": "sfNavy" }, "x": 2.2, "y": 1.9, "faces": "south", "sortsAt": "floor" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "showerCubicle",
+     "picture": "rf_showerCubicle_532d3_S",
+     "options": { "cur": "rfPlum" },
+     "x": -2.33,
+     "y": -1.86,
+     "faces": "south",
+     "blocks": { "x0": -2.805, "x1": -1.855, "y0": -2.335, "y1": -1.385 },
+     "sortsAt": 1.385
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "showerCubicle",
+     "picture": "rf_showerCubicle_25d25_S",
+     "options": { "cur": "rfRed" },
+     "x": -1.36,
+     "y": -1.86,
+     "faces": "south",
+     "blocks": { "x0": -1.835, "x1": -0.885, "y0": -2.335, "y1": -1.385 },
+     "sortsAt": 1.385
+    },
+    { "kit": "appliance-kit", "key": "toilet", "x": -0.5, "y": -1.95, "faces": "south", "frame": 4, "blocks": { "x0": -0.73, "x1": -0.27, "y0": -2.3, "y1": -1.6 }, "sortsAt": 1.6 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "basinRow",
+     "picture": "rf_basinRow_60ba9_E",
+     "options": { "k": 2, "mat": "rfPlum", "mirror": 0 },
+     "x": -0.42,
+     "y": 1.2,
+     "faces": "east",
+     "blocks": { "x0": -0.67, "x1": -0.17, "y0": 0.48, "y1": 1.92 },
+     "sortsAt": -1.92
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "changeBench",
+     "picture": "rf_changeBench_863d4_W",
+     "options": { "w": 1.2 },
+     "x": -2.6,
+     "y": -0.2,
+     "faces": "west",
+     "blocks": { "x0": -2.8, "x1": -2.4, "y0": -0.8, "y1": 0.4 },
+     "sortsAt": -0.4
+    },
+    { "kit": "shop-fittings-1", "key": "doormat", "options": { "w": 0.9, "d": 0.6, "mat": "sfNavy" }, "x": -2.2, "y": 1.9, "faces": "south", "sortsAt": "floor" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampWallM", "picture": "rf_lampWallM_S", "x": 1.85, "y": -2.35, "z": 0.3, "faces": "south", "sortsAt": "wall", "name": "lamp west" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampWallM", "picture": "rf_lampWallM_S", "x": -1.85, "y": -2.35, "z": 0.3, "faces": "south", "sortsAt": "wall", "name": "lamp east" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "lamp west", "at": [ 1.85, -2.23, 2.3 ] },
+     { "of": "lamp east", "at": [ -1.85, -2.23, 2.3 ] }
+    ],
+    "seats": [
+     { "on": "rf:changeBench", "at": [ 2.6, 0.1, 0.45 ], "faces": "east" },
+     { "on": "rf:changeBench", "at": [ 2.6, -0.5, 0.45 ], "faces": "east" },
+     { "on": "rf:changeBench", "at": [ -2.6, -0.5, 0.45 ], "faces": "west" },
+     { "on": "rf:changeBench", "at": [ -2.6, 0.1, 0.45 ], "faces": "west" }
+    ],
+    "wash": [
+     { "on": "rf:showerCubicle", "at": [ 2.33, -1.01 ] },
+     { "on": "rf:showerCubicle", "at": [ 1.36, -1.01 ] },
+     { "on": "rf:basinRow", "at": [ 1.02, 0.84 ] },
+     { "on": "rf:basinRow", "at": [ 1.02, 1.56 ] },
+     { "on": "rf:showerCubicle", "at": [ -2.33, -1.01 ] },
+     { "on": "rf:showerCubicle", "at": [ -1.36, -1.01 ] },
+     { "on": "rf:basinRow", "at": [ -1.02, 1.56 ] },
+     { "on": "rf:basinRow", "at": [ -1.02, 0.84 ] }
+    ],
+    "toilets": [
+     { "on": "ap:toilet", "at": [ 0.5, -1.95, 0.43 ] },
+     { "on": "ap:toilet", "at": [ -0.5, -1.95, 0.43 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "lamp west", "lamp east" ], "night": [ "lamp west", "lamp east" ] },
+   "festive": [
+    { "kit": "home-furniture-1", "key": "garlandWall", "colourway": "fir", "x": 1.43, "y": -2.35, "z": 0.28, "faces": "south", "frame": 4, "sortsAt": "wall" }
+   ],
+   "sets": {}
+  }
+ }
+}

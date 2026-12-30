@@ -110,6 +110,8 @@ namespace HiddenHarbours.Tests.EditMode
                     AssertClear("nothing at the helm", HelmFootprintArea.None, lines, s);
                     AssertClear("the helm band", Band(s), lines, s);
                     AssertClear("the tiller card", TillerCard(cfg, s), lines, s);
+                    foreach (HelmDashDef dash in HelmOwnTillerTests.OwnCards())
+                        AssertClear(dash.Id, HelmOwnTillerTests.Footprint(dash, cfg, s), lines, s);
                 }
             }
         }

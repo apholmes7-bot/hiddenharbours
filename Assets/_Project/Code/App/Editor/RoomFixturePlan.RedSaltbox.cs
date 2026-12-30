@@ -5,8 +5,8 @@ namespace HiddenHarbours.App.Editor
 {
     public static partial class RoomFixturePlan
     {
-        /// <summary>The red saltbox: its front door wall faces west.</summary>
-        public const Compass RedSaltboxDoor = Compass.West;
+        /// <summary>The red saltbox: its front door wall faces south.</summary>
+        public const Compass RedSaltboxDoor = Compass.South;
 
         // Its furniture already fills the back-right corner, so the closet is the front-right one.
         static IEnumerable<Row> RedSaltboxRows()

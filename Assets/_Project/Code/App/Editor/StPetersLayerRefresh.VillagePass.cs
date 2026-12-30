@@ -71,9 +71,9 @@ namespace HiddenHarbours.App.Editor
                 Lights = plan.LightIds.Select(StPetersVillageYards.Read<LightPostDef>).ToArray(), Stations = VillageStationRows(moves),
                 Lanes = new Dictionary<string, Vector2>
                 {
-                    [StPetersRoutines.LaneSchool] = stands[StPetersRoutines.LaneSchool].Position,
-                    [StPetersRoutines.LaneStore] = stands[StPetersRoutines.StationStoreCounter].Position,
-                    [StPetersRoutines.LaneSageCottage] = stands[StPetersRoutines.StationSageDooryard].Position,
+                    [StPetersRoutines.LaneSchool] = plan.Tree.Single(n => n.Node == StPetersRoutines.LaneSchool).Position,
+                    [StPetersRoutines.LaneStore] = plan.Tree.Single(n => n.Node == StPetersRoutines.LaneStore).Position,
+                    [StPetersRoutines.LaneSageCottage] = plan.Tree.Single(n => n.Node == StPetersRoutines.LaneSageCottage).Position,
                 },
                 People = people, Counter = StPetersBuilder.GeneralStoreCounterPos,
                 Machines = Enumerable.Range(0, beams.Count).Select(i => StPetersMachines.StandFor(i, beams)).ToArray(),

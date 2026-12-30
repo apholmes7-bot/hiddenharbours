@@ -74,7 +74,8 @@ namespace HiddenHarbours.World
 
         /// <summary>How much of the screen the note may occupy, width and height. Small on purpose: the
         /// picture is the game.</summary>
-        public const float RoomWidthFraction = 0.34f;
+        // A 179-pixel leaf needs 358 pixels at 2x on a 960-wide window.
+        public const float RoomWidthFraction = 0.38f;
         public const float RoomHeightFraction = 0.30f;
 
         /// <summary>The inset from the screen corner, in the note's OWN pixels — so it sits eight of its

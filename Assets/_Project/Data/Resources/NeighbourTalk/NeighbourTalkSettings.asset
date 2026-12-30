@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2754cd9de1cf64f89020cf6ad9761c46, type: 3}
+  m_Name: NeighbourTalkSettings
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkSettings
+  NearTurnHours: 0.75
+  BareAtMetres: 0
+  LowSearchStepHours: 0.25
+  FogBelow: 0.65
+  ClearFrom: 0.85
+  RainSeaFrom: 0.3
+  RainSeaFull: 1
+  RainViewFull: 0.4
+  RainViewNone: 0.65
+  RainFrom: 0.15
+  DryBelow: 0.02
+  EasyBelow: 3
+  TooMuchFrom: 8
+  GaleFrom: 11
+  WindLookHours: 2
+  WindLookSamples: 5
+  BlowComingHours: 4
+  LookStepHours: 0.5
+  NightFrom: 21
+  NightTo: 5
+  MuddyFrom: 0.5

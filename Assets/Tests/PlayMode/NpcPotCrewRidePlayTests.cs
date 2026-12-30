@@ -20,6 +20,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// Her track is the clock's the whole time: the hull is where <see cref="NpcPotDay.PoseAt"/> says with him
     /// aboard exactly as without him.
     /// </summary>
+    [CheckPlayModeState]
     public class NpcPotCrewRidePlayTests
     {
         const string DefPath = "Assets/_Project/Data/Traps/NmcDoironYvettePotDay.asset";
@@ -30,14 +31,17 @@ namespace HiddenHarbours.Tests.PlayMode
         const int WorkedDay = 2;
         const float OnDeckSlackMetres = 0.02f;
         const float DrawnLiftSlackMetres = 1f;   // a deck point is drawn lifted by its height above the keel
-        const float StepTimeoutSeconds = 5f;
+        // No ladder stands in this fixture, so he hops the whole way from the wharf's top to her deck: some five
+        // seconds, now that she lies at the wall as it is drawn.
+        const float StepTimeoutSeconds = 7f;
 
         sealed class Sea : IEnvironmentService
         {
             public float Level;
+            public Vector2 Wind;
             public int WorldSeed => 4242;
             public TideProfile ActiveTideProfile { get; set; }
-            public EnvironmentSample Sample() => default;
+            public EnvironmentSample Sample() => Wind == Vector2.zero ? default : new EnvironmentSample(Wind, Vector2.zero, Level, SeaState.Gale, 1f);
             public float TideHeightAt(double totalSeconds) => Level;
             public float WaterLevelAt(double totalSeconds) => Level;
         }
@@ -163,10 +167,16 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
         }
 
-        IEnumerator Until(System.Func<bool> done, string what)
+        IEnumerator Until(System.Func<bool> done, string what, float within = StepTimeoutSeconds)
         {
-            float until = Time.unscaledTime + StepTimeoutSeconds;
-            while (!done() && Time.unscaledTime < until) yield return null;
+            // NpcPotCrewRide advances in Update by deltaTime. A stalled frame spends only
+            // maximumDeltaTime of this budget, just as it does of the hop.
+            double until = Time.timeAsDouble + within;
+            while (!done() && Time.timeAsDouble < until)
+            {
+                Assert.That(Time.timeScale, Is.EqualTo(1f), "the crew hop needs a running simulation");
+                yield return null;
+            }
             Assert.IsTrue(done(), what);
         }
 
@@ -208,6 +218,73 @@ namespace HiddenHarbours.Tests.PlayMode
             IReadOnlyList<IInteractable> all = Interactables.Active;
             for (int i = 0; i < all.Count; i++) if (all[i].Id == id) return all[i];
             return null;
+        }
+
+        /// <summary>A gale over her berth, with the clock running, till she has been thrown and swung by it.</summary>
+        IEnumerator BlowTillSheIsThrown(MooredTug tug)
+        {
+            ((Sea)GameServices.Environment).Wind = new Vector2(11f, -11f);
+            _clock.IsPaused = false;
+            yield return Until(() => tug.Offset.magnitude > 0.12f && Mathf.Abs(tug.YawDegrees) > 0.8f, "the gale throws her at her line", 20f);
+        }
+
+        [UnityTest]
+        public IEnumerator InAGale_SheLiesStillUnderHim_AndStirsAgainWhenHeHasGone()
+        {
+            _boats.Unbind(_def.Id);
+            Assert.IsTrue(_boats.TryBind(_def, _hull));
+            double berth = _today.DayStartSeconds + 5.0;
+            yield return At(berth);
+            EnsureDeck();
+            Assert.IsTrue(GameServices.CrewAboard.SignOnPlayer(_def.OwnerId, PlayerId).Allowed);
+            yield return At(berth);
+            var tug = _hull.GetComponent<MooredTug>();
+            yield return BlowTillSheIsThrown(tug);
+
+            Assert.IsTrue(_ride.TryBoard(_def.Id));
+            yield return Until(() => _ride.IsAboard, "the hop aboard lands");
+            yield return Wait(0.3f);
+            for (float t = 0f; t < 3f; t += Time.deltaTime)
+            {
+                Assert.AreEqual(0f, tug.Offset.magnitude, 1e-5f, "she slides about under his feet");
+                Assert.AreEqual(0f, tug.YawDegrees, 1e-5f, "she swings under his feet");
+                yield return null;
+            }
+
+            Assert.IsTrue(_ride.TryStepAshore());
+            yield return Until(() => !_ride.IsRiding, "the hop ashore lands");
+            yield return BlowTillSheIsThrown(tug);
+        }
+
+        [UnityTest]
+        public IEnumerator InAGale_WhatIsDrawnOnHerDeck_TurnsWithHerPicture()
+        {
+            _boats.Unbind(_def.Id);
+            Assert.IsTrue(_boats.TryBind(_def, _hull));
+            yield return At(_today.DayStartSeconds + 5.0);
+            EnsureDeck();
+            var tug = _hull.GetComponent<MooredTug>();
+            yield return BlowTillSheIsThrown(tug);
+            _clock.IsPaused = true;   // as she is thrown, she holds
+            yield return null;
+            yield return null;
+            var drawn = _hull.GetComponentInChildren<HiddenHarbours.Art.IsoFacetHullRenderer>();
+            Assert.IsNotNull(drawn, "harness: a mesh hull");
+            Assert.Greater(Mathf.Abs(tug.YawDegrees), 0.5f, "control: her head is off");
+            NpcPotDeck deck = _boats.DeckOf(_def.Id);
+            for (int g = 0; g < deck.GradeCount; g++)
+            {
+                Vector2 at = deck.CrateDeckMeters(g);
+                int hint = 0;
+                Vector2 on = Deck.ClampToWalkable(at, ref hint, out float height);
+                Vector2 picture = drawn.PosedMesh.TransformPoint(new Vector3(on.x, on.y, height));
+                Assert.Less(Vector2.Distance(deck.DrawnStandFeet(at), picture), 0.02f, $"where a man stands by crate {g} slides on her deck");
+            }
+        }
+
+        IEnumerator Wait(float seconds)
+        {
+            for (float t = 0f; t < seconds; t += Time.deltaTime) yield return null;
         }
 
         [UnityTest]

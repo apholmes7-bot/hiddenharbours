@@ -205,8 +205,10 @@ namespace HiddenHarbours.Boats
                 EvaluateGate();
             }
 
+            // The gate above looks only twice a second, so the services may be gone while a fleet still counts as active.
             var clock = GameServices.Clock;
-            if (clock == null) return;
+            var sea = GameServices.Environment;
+            if (clock == null || sea == null) return;
 
             // Game-time delta (the BoatWaveMotion pattern): a paused clock freezes the whole fleet.
             double time = clock.TotalSeconds;
@@ -219,15 +221,15 @@ namespace HiddenHarbours.Boats
             {
                 _nextSlowTick = Time.unscaledTime + SlowTickSeconds;
                 _tickTerrain = GameServices.TidalTerrain;
-                var env = GameServices.Environment;
-                _tickWaterLevel = env != null ? env.WaterLevelAt(time) : 0f;
+                _tickWaterLevel = sea.WaterLevelAt(time);
             }
 
             for (int i = 0; i < _fleets.Count; i++)
             {
                 var fleet = _fleets[i];
                 if (!fleet.Active) continue;
-                if (clock.DayIndex != fleet.PlannedDayIndex) PlanFleetDay(fleet);   // fishers shift grounds daily
+                if (clock.DayIndex != fleet.PlannedDayIndex || sea.WorldSeed != fleet.PlannedSeed)
+                    PlanFleetDay(fleet);   // fishers shift grounds daily, and a new game is another sea
                 UpdateFleet(fleet, clock, dt, slowTick);
             }
         }
@@ -361,6 +363,7 @@ namespace HiddenHarbours.Boats
 
                     var wave = fisher.Root.AddComponent<BoatWaveMotion>();
                     wave.Configure(visualGo.transform, (IBoatHullPresenter)null);
+                    BoatHullSkinner.EnsureTideRide(fisher.Root);   // on the same sea as her buoys
 
                     // Still one boat among the scenery (ADR 0059 step 3), as the skinned branch is.
                     BoatSortingGroup.Install(fisher.Root);
@@ -436,6 +439,7 @@ namespace HiddenHarbours.Boats
 
             var def = fleet.Def;
             fleet.PlannedDayIndex = clock.DayIndex;
+            fleet.PlannedSeed = env.WorldSeed;
 
             // The tide's all-time floor (spring low): the depth gate that makes routes safe at EVERY phase.
             TideProfile profile = env.ActiveTideProfile;
@@ -678,7 +682,8 @@ namespace HiddenHarbours.Boats
             var c = buoy.Renderer.color;
             c.a = shown01;
             buoy.Renderer.color = c;
-            buoy.Visual.localPosition = new Vector3(0f, -def.BuoyDipMeters * (1f - shown01), 0f);
+            buoy.Visual.localPosition = new Vector3(0f, buoy.WaveVisual.TideRiseNow()
+                                                        - def.BuoyDipMeters * (1f - shown01), 0f);
 
             if (t < 1f) return;
             // Beat done: restore the base sprite state and hand back to (or fully drop) the wave rider.
@@ -819,6 +824,7 @@ namespace HiddenHarbours.Boats
             public GameObject Root;
             public bool Active;
             public int PlannedDayIndex = int.MinValue;
+            public int PlannedSeed;
             public Fisher[] Boats = System.Array.Empty<Fisher>();
             public Vector2[] BoatPositions = System.Array.Empty<Vector2>();
             public AmbientFleetWater Water;       // measured once per terrain and tide floor (WaterFor)

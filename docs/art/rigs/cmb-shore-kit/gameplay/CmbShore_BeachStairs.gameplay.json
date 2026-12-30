@@ -1,0 +1,390 @@
+{
+ "schema": "hidden-harbours/cmb-shore-piece@1",
+ "generatedBy": "cmb-shore-kit/bake.cjs, CmbShorePieces 1.0 (2026-12-05: Group D)",
+ "key": "CmbShore_BeachStairs",
+ "piece": "beachStairs",
+ "kind": "cmbBeachStairs",
+ "name": "The beach stairs",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_north_beach"
+ ],
+ "ids": [
+  "structure.cmb_beach_stairs"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbShore_BeachStairs.png",
+  "w": 295,
+  "h": 125,
+  "pivotPx": [
+   147,
+   63
+  ],
+  "pivotUnity": [
+   0.498305,
+   0.496
+  ],
+  "ppu": 32,
+  "dir": 6,
+  "glow": null,
+  "rowFacings": [
+   6
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 1.62,
+  "d": 9,
+  "h": 3.48,
+  "floor": 0.84
+ },
+ "bounds": {
+  "e": [
+   -0.81,
+   0.81
+  ],
+  "n": [
+   -4.577,
+   4.55
+  ],
+  "z": [
+   -1.819,
+   1.86
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.81,
+  0.81,
+  -4.5,
+  4.5
+ ],
+ "layer": "raised",
+ "walk": "stairs",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the rail",
+   "pts": [
+    [
+     -0.81,
+     -4.5
+    ],
+    [
+     -0.71,
+     -4.5
+    ],
+    [
+     -0.71,
+     4.5
+    ],
+    [
+     -0.81,
+     4.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the rail",
+   "pts": [
+    [
+     0.71,
+     -4.5
+    ],
+    [
+     0.81,
+     -4.5
+    ],
+    [
+     0.81,
+     4.5
+    ],
+    [
+     0.71,
+     4.5
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "walk1",
+   "floor": [
+    0.84,
+    0.5
+   ],
+   "stairs": false,
+   "pts": [
+    [
+     -0.7,
+     2
+    ],
+    [
+     0.7,
+     2
+    ],
+    [
+     0.7,
+     4.5
+    ],
+    [
+     -0.7,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "flight2",
+   "floor": [
+    0.5,
+    -0.121
+   ],
+   "stairs": true,
+   "pts": [
+    [
+     -0.7,
+     -0.4
+    ],
+    [
+     0.7,
+     -0.4
+    ],
+    [
+     0.7,
+     2
+    ],
+    [
+     -0.7,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "landing3",
+   "floor": -0.121,
+   "stairs": false,
+   "pts": [
+    [
+     -0.7,
+     -1.2
+    ],
+    [
+     0.7,
+     -1.2
+    ],
+    [
+     0.7,
+     -0.4
+    ],
+    [
+     -0.7,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "flight4",
+   "floor": [
+    -0.121,
+    -1.64
+   ],
+   "stairs": true,
+   "pts": [
+    [
+     -0.7,
+     -4.5
+    ],
+    [
+     0.7,
+     -4.5
+    ],
+    [
+     0.7,
+     -1.2
+    ],
+    [
+     -0.7,
+     -1.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -4.5,
+  "pivotYOffsetUnits": -2.893,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "head",
+   "verb": "descend",
+   "at": [
+    0,
+    4.5,
+    0.84
+   ],
+   "stand": [
+    0,
+    5.2
+   ],
+   "px": [
+    3,
+    42.409
+   ]
+  },
+  {
+   "id": "foot",
+   "verb": "climb",
+   "at": [
+    0,
+    -4.5,
+    -1.64
+   ],
+   "stand": [
+    0,
+    -5.2
+   ],
+   "px": [
+    291,
+    103.202
+   ]
+  }
+ ],
+ "options": {
+  "w": 1.4,
+  "segs": [
+   [
+    "walk",
+    4.5,
+    2,
+    0.84,
+    0.5
+   ],
+   [
+    "flight",
+    2,
+    -0.4,
+    0.5,
+    -0.121,
+    4
+   ],
+   [
+    "landing",
+    -0.4,
+    -1.2,
+    -0.121,
+    -0.121
+   ],
+   [
+    "flight",
+    -1.2,
+    -4.5,
+    -0.121,
+    -1.64,
+    8
+   ]
+  ],
+  "ground": [
+   [
+    4.5,
+    0.84
+   ],
+   [
+    3.5,
+    0.75
+   ],
+   [
+    2.5,
+    0.6
+   ],
+   [
+    1.5,
+    0.4
+   ],
+   [
+    0.5,
+    0.14
+   ],
+   [
+    -0.5,
+    -0.15
+   ],
+   [
+    -1.5,
+    -0.49
+   ],
+   [
+    -2.5,
+    -0.86
+   ],
+   [
+    -3.5,
+    -1.24
+   ],
+   [
+    -4.5,
+    -1.64
+   ]
+  ]
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "ground": {
+  "profile": [
+   [
+    4.5,
+    0.84
+   ],
+   [
+    3.5,
+    0.75
+   ],
+   [
+    2.5,
+    0.6
+   ],
+   [
+    1.5,
+    0.4
+   ],
+   [
+    0.5,
+    0.14
+   ],
+   [
+    -0.5,
+    -0.15
+   ],
+   [
+    -1.5,
+    -0.49
+   ],
+   [
+    -2.5,
+    -0.86
+   ],
+   [
+    -3.5,
+    -1.24
+   ],
+   [
+    -4.5,
+    -1.64
+   ]
+  ],
+  "note": "the bank under the stairs’ line, sampled each metre from the plan’s height texture, in the piece’s frame (n, z): the posts and piles stop on it"
+ }
+}

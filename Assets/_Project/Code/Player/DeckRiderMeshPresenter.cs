@@ -436,8 +436,13 @@ namespace HiddenHarbours.Player
             string stateKey = moveKey;
             bool fellBack = false;
             int rowFrame = 0;
+            Vector3 bunkLocal = default;
+            float bunkYaw = 0f;
+            bool sleeping = !clipPose && _rider != null && _rider.TryBunkPose(out bunkLocal, out bunkYaw)
+                         && skin.TryGetClip("sleep", out _);
             string seatedKey = _rider != null ? _rider.SeatedHelmStateKey : null;
-            if (!clipPose && !string.IsNullOrEmpty(seatedKey)) stateKey = seatedKey;
+            if (sleeping) stateKey = "sleep";
+            else if (!clipPose && !string.IsNullOrEmpty(seatedKey)) stateKey = seatedKey;
             // At the oars and they are stroking: he rows, frame-locked to the blade. Resting oars
             // fall through to the state map, which gives his idle back.
             else if (!clipPose && _rowing.TryPose(skin, stand, character.Stance, out string rowKey, out rowFrame))
@@ -453,7 +458,7 @@ namespace HiddenHarbours.Player
             }
             FellBackToGait = fellBack;
             ApplyTwoHand(skin, character, meshOnly,
-                         apply: !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey), ref stateKey);
+                         apply: !sleeping && !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey), ref stateKey);
 
             var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
                 hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, _rider != null ? _rider.DeckFooting : config.DeckStances.CrewFooting);
@@ -507,7 +512,13 @@ namespace HiddenHarbours.Player
             // Placed BEFORE the pose: at the oars the pose is solved onto the oar handles, which the boat
             // answers on her own posed mesh, and the root's place on that mesh is what takes them into
             // the figure's frame.
-            Place(stand, skin, clipPose, moveHeading);
+            if (sleeping && stateKey == "sleep")
+            {
+                FigureLocalMetres = bunkLocal;
+                FigureYawDegrees = bunkYaw;
+                _figureRoot.SetLocalPositionAndRotation(bunkLocal, Quaternion.AngleAxis(bunkYaw, Vector3.forward));
+            }
+            else Place(stand, skin, clipPose, moveHeading);
 
             // At the oars, rowing or resting on them: sat on the thwart (resting, his hands let go).
             bool atOars = Rowing || (!clipPose && string.IsNullOrEmpty(seatedKey) && character.Stance == CharacterStance.Oars);
@@ -548,6 +559,13 @@ namespace HiddenHarbours.Player
             // targets are solved from where he is GOING, so his hand lands on the grip exactly).
             bool seatedNow = !string.IsNullOrEmpty(seatedKey) || atOars;
             StepHelmMove(config, seatedNow, ref life);
+            // Place resets the transform each frame. Apply the cutaway's depth only
+            // after the move so neither the blend nor the next pose inherits it.
+            if (_rider != null && hull.CutawayShown.Opens)
+            {
+                float depth = _rider.RoomDepth;
+                if (depth > 0f) _figureRoot.position -= Vector3.forward * depth;
+            }
             if (!_figure.SetPose(stateKey, frame, life)) { Stop($"could not pose '{stateKey}' frame {frame}"); return; }
             // His footfalls on deck, on the frames this figure plants a foot (his sheet is hidden meanwhile).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
@@ -680,7 +698,8 @@ namespace HiddenHarbours.Player
                 _ashoreStateKey = stateKey;
                 _ashoreStateStartSeconds = now;
             }
-            // RULE 5, exactly as aboard: loops from absolute game time, one-shots from their entry.
+            // Default clock sample. Ordinary walk frames are replaced by the
+            // distance sample below, after we know the figure's ground heading.
             double clipStart = clip.Loop ? 0d : _ashoreStateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
             int frame = SabotageHoldFrameZero
@@ -697,11 +716,6 @@ namespace HiddenHarbours.Player
                 stateKey = fidgetKey;
                 frame = fidgetFrame;
             }
-            if (!_ashoreFigure.SetPose(stateKey, frame, life)) { HoldSprite($"could not pose '{stateKey}' frame {frame}"); return; }
-            // His footfalls ashore, on the frames this figure plants a foot (his sheet is hidden meanwhile).
-            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
-                       aboard: false, character.GetEntityId().GetHashCode());
-            ApplyAshoreWaterline(skin, clip, stateKey, water, config, body);
 
             // Her facing: the sprite's own compass heading, through the def's MEASURED azimuth sign. The
             // ashore frame is a hull frame at heading 0, where a deck bearing and a compass heading are
@@ -710,6 +724,14 @@ namespace HiddenHarbours.Player
             heading = FigureHeadingDial.Heading(heading, FigureHeadingDial.LiveSteps);   // the pixel look's dial; 0: as is
             float yaw = skin.AzimuthCounterClockwise ? -heading : heading;
             _ashoreFigure.SetAshoreYaw(yaw);
+            bool posed = clipPose || SabotageHoldFrameZero
+                ? _ashoreFigure.SetPose(stateKey, frame, life)
+                : _ashoreFigure.SetLocomotionPose(stateKey, ref frame, life, GameServices.Clock?.FlowSeconds ?? now);
+            if (!posed) { HoldSprite($"could not pose '{stateKey}' frame {frame}"); return; }
+            // Footfalls follow the frame chosen by the distance cycle.
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
+                       aboard: false, character.GetEntityId().GetHashCode());
+            ApplyAshoreWaterline(skin, clip, stateKey, water, config, body);
             PlaceLadderForeground(skin);
             AshoreYawDegrees = yaw;
 

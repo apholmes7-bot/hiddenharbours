@@ -3,7 +3,7 @@
   "status": "art candidate; requires game integration review",
   "rig": "modern3500.rig.js",
   "exportSymbol": "ModernTruck3500",
-  "rigSha256": "0601bc98435533aa024804532725c491d3cdc31b86b506706cd4cff79d3ced27",
+  "rigSha256": "23ed1a5edbdf27970bd7ab0824f27fd15fd4cbcb5ddab0229447d58a768ca574",
   "source": "New geometry from user-supplied Ram 3500 reference collage; renderer/helpers adapted from user-supplied vehicleIsoRig.js.",
   "bake": {
     "scale_px_per_m": 32,
@@ -239,8 +239,8 @@
     }
   },
   "mesh": {
-    "faces": 2738,
-    "triangles": 6728,
+    "faces": 2578,
+    "triangles": 6280,
     "groups": [
       "body",
       "frontClip",

@@ -19,8 +19,6 @@ namespace HiddenHarbours.Tests.Art.EditMode
         static readonly string[] KnownSquarePrefabs =
         {
             "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab",
-            "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab",
-            "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishPlant.prefab",
             "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab",
             "Assets/_Project/Prefabs/Props/Storage/CamperShoreLead.prefab",
             "Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab",

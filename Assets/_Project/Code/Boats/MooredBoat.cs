@@ -58,13 +58,20 @@ namespace HiddenHarbours.Boats
             {
                 // A declared berth or a holding anchor wins. BoatAnchor delegates to this answer,
                 // so two IVesselWay components never disagree, even on the arrival's moving hull.
-                var anchor = GetComponent<BoatAnchor>();
-                return _way == VesselWay.Moored || (anchor != null && anchor.IsHolding)
+                // (TryGetComponent: a plain miss makes garbage, and this is read every frame.)
+                return _way == VesselWay.Moored || (TryGetComponent(out BoatAnchor anchor) && anchor.IsHolding)
                     ? VesselWay.Moored : VesselWay.UnderWay;
             }
         }
 
         private VesselWay _way = VesselWay.Moored;
+
+        /// <summary>The region of the scene she lies in, given by its anchor; null for one brought in later.</summary>
+        public string RegionId { get; set; }
+
+        /// <summary>He is standing aboard her, or stepping over: said by whoever carries him. She then lies still
+        /// under him in a gale (<see cref="MooredTug"/>).</summary>
+        public bool PlayerAboard { get; set; }
 
         /// <summary>
         /// <b>Declare how she is lying</b> — under way while somebody is running her, moored once her
@@ -270,6 +277,9 @@ namespace HiddenHarbours.Boats
             if (_owner == null) return;
             if (_owner.Skipper == null || _owner.AboardCount() <= 0) return;
             if (_rig.Visual == null) return;
+
+            // Switched off and on again with her region: the one from before still stands there.
+            if (_skipper != null) Destroy(_skipper.gameObject);
 
             var child = new GameObject(SkipperChildName);
             child.transform.SetParent(_rig.Visual, worldPositionStays: false);

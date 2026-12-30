@@ -1,0 +1,254 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantLunchTable
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_lunch_table
+  DisplayName: Lunch table
+  RigKey: plantLunchTable
+  SceneId: 
+  BakedOptionsJson: '{"dressed":true}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -1.2, y: -0.8, z: 0}
+  BoundsMax: {x: 1.2, y: 0.8, z: 1.04}
+  Frames:
+  - Sprite: {fileID: -4612329640356849496, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 84, y: 49}
+    NativePivot: {x: 42, y: 32}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 38, y: 29}
+  - Sprite: {fileID: -6728472982002691222, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 96, y: 73}
+    NativePivot: {x: 48, y: 45}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 44, y: 41}
+  - Sprite: {fileID: -3581832473236269555, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 59, y: 71}
+    NativePivot: {x: 29, y: 46}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 26, y: 43}
+  - Sprite: {fileID: -5061156300236005256, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 73}
+    NativePivot: {x: 48, y: 45}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 44, y: 41}
+  - Sprite: {fileID: -5741369382187480493, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 84, y: 49}
+    NativePivot: {x: 42, y: 31}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 38, y: 28}
+  - Sprite: {fileID: -1602607133725973514, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 73}
+    NativePivot: {x: 48, y: 45}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 44, y: 41}
+  - Sprite: {fileID: -4897214245399171829, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 59, y: 71}
+    NativePivot: {x: 29, y: 46}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 26, y: 43}
+  - Sprite: {fileID: -5750798544339052555, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 96, y: 73}
+    NativePivot: {x: 48, y: 45}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 44, y: 41}
+  CellSize: {x: 88, y: 65}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -1.22, y: -0.82}
+    - {x: 1.22, y: -0.82}
+    - {x: 1.22, y: 0.82}
+    - {x: -1.22, y: 0.82}
+  Anchors:
+  - Name: seatBack
+    Position: {x: 0, y: -0.65, z: 0.45}
+  - Name: seatFront
+    Position: {x: 0, y: 0.65, z: 0.45}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantLunchTable\",\"id\":\"prop.nmc_plant_lunch_table\",\"name\":\"Lunch
+    table\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the piece\u2019s
+    own frame: +x right, +y the show face, +z up from its ground point (the pivot)\",\"bounds\":{\"x\":[-1.2,1.2],\"y\":[-0.8,0.8],\"z\":[0,1.04]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.22,-0.82],[1.22,-0.82],[1.22,0.82],[-1.22,0.82]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":84,\"h\":49,\"pivot\":[42,32]},{\"dir\":1,\"w\":96,\"h\":73,\"pivot\":[48,45]},{\"dir\":2,\"w\":59,\"h\":71,\"pivot\":[29,46]},{\"dir\":3,\"w\":96,\"h\":73,\"pivot\":[48,45]},{\"dir\":4,\"w\":84,\"h\":49,\"pivot\":[42,31]},{\"dir\":5,\"w\":96,\"h\":73,\"pivot\":[48,45]},{\"dir\":6,\"w\":59,\"h\":71,\"pivot\":[29,46]},{\"dir\":7,\"w\":96,\"h\":73,\"pivot\":[48,45]}],\"anchors\":{\"seatFront\":[0,0.65,0.45],\"seatBack\":[0,-0.65,0.45],\"px\":{\"seatFront\":[42,33.3],\"seatBack\":[42,6.6]}},\"options\":{\"dressed\":true},\"light\":null,\"notes\":\"Long
+    side east-west (local x). Seats both sides. The break on the table is dressing;
+    o.dressed false for a bare table.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants:
+  - Name: dressed=false
+    BakedOptionsJson: '{"dressed":false}'
+    GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+      1.1.0\",\"key\":\"plantLunchTable\",\"id\":\"prop.nmc_plant_lunch_table\",\"name\":\"Lunch
+      table\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the
+      piece\u2019s own frame: +x right, +y the show face, +z up from its ground point
+      (the pivot)\",\"bounds\":{\"x\":[-1.2,1.2],\"y\":[-0.8,0.8],\"z\":[0,0.74]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.22,-0.82],[1.22,-0.82],[1.22,0.82],[-1.22,0.82]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+      back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+      back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+      show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+      show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+      show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+      back\"}],\"cells\":[{\"dir\":0,\"w\":84,\"h\":49,\"pivot\":[42,31]},{\"dir\":1,\"w\":96,\"h\":73,\"pivot\":[48,45]},{\"dir\":2,\"w\":59,\"h\":71,\"pivot\":[29,46]},{\"dir\":3,\"w\":96,\"h\":73,\"pivot\":[48,45]},{\"dir\":4,\"w\":84,\"h\":49,\"pivot\":[42,31]},{\"dir\":5,\"w\":96,\"h\":73,\"pivot\":[48,45]},{\"dir\":6,\"w\":59,\"h\":71,\"pivot\":[29,46]},{\"dir\":7,\"w\":96,\"h\":73,\"pivot\":[48,45]}],\"anchors\":{\"seatFront\":[0,0.65,0.45],\"seatBack\":[0,-0.65,0.45],\"px\":{\"seatFront\":[42,33.3],\"seatBack\":[42,6.6]}},\"options\":{\"dressed\":false},\"light\":null,\"notes\":\"Long
+      side east-west (local x). Seats both sides. The break on the table is dressing;
+      o.dressed false for a bare table.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+    BoundsMin: {x: -1.2, y: -0.8, z: 0}
+    BoundsMax: {x: 1.2, y: 0.8, z: 0.74}
+    Frames:
+    - Sprite: {fileID: -5328667636618483488, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 84, y: 49}
+      NativePivot: {x: 42, y: 31}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 38, y: 28}
+    - Sprite: {fileID: 7236887995662806914, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 96, y: 73}
+      NativePivot: {x: 48, y: 45}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 44, y: 41}
+    - Sprite: {fileID: 7638027544823775196, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 59, y: 71}
+      NativePivot: {x: 29, y: 46}
+      Crop: {x: 3, y: 3}
+      Pivot: {x: 26, y: 43}
+    - Sprite: {fileID: 5749030728724089779, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 73}
+      NativePivot: {x: 48, y: 45}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 44, y: 41}
+    - Sprite: {fileID: -599735254, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 84, y: 49}
+      NativePivot: {x: 42, y: 31}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 38, y: 28}
+    - Sprite: {fileID: 893191932, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 73}
+      NativePivot: {x: 48, y: 45}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 44, y: 41}
+    - Sprite: {fileID: 1498963711, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 59, y: 71}
+      NativePivot: {x: 29, y: 46}
+      Crop: {x: 3, y: 3}
+      Pivot: {x: 26, y: 43}
+    - Sprite: {fileID: -2040960851, guid: fd4e84ca933537d46b3203e7603aab5e, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 96, y: 73}
+      NativePivot: {x: 48, y: 45}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 44, y: 41}
+    Anchors:
+    - Name: seatBack
+      Position: {x: 0, y: -0.65, z: 0.45}
+    - Name: seatFront
+      Position: {x: 0, y: 0.65, z: 0.45}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -1.22, y: -0.82}
+      - {x: 1.22, y: -0.82}
+      - {x: 1.22, y: 0.82}
+      - {x: -1.22, y: 0.82}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

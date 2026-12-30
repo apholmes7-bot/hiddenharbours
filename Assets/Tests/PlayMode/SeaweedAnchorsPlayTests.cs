@@ -42,12 +42,13 @@ namespace HiddenHarbours.Tests.PlayMode
             public Vector2 Current = new Vector2(0.25f, 0.1f);
             public Vector2 Wind = new Vector2(4f, 0f);
             public float SeaState01 = 0.3f;
+            public float Level;
             public int WorldSeed => 4242;
             public TideProfile ActiveTideProfile { get; set; }
             public EnvironmentSample Sample()
                 => new EnvironmentSample(Wind, Current, 0f, SeaState.Light, 1f, SeaState01);
-            public float TideHeightAt(double totalSeconds) => 0f;
-            public float WaterLevelAt(double totalSeconds) => 0f;
+            public float TideHeightAt(double totalSeconds) => Level;
+            public float WaterLevelAt(double totalSeconds) => Level;
         }
 
         private sealed class SteppedClock : IGameClock
@@ -349,6 +350,41 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.Greater(snaggedSeen, 0, "nothing snagged — the round-1 path was not exercised");
             Debug.Log($"[SeaweedPoseSheet:knob0] sha256={Sha256Hex(sb.ToString())} steps={SixtySeconds} bytes={sb.Length}");
+        }
+
+        /// <summary>The same instant of the same bed at spring low, mean and spring high: every live piece, drifting or
+        /// caught on the buoy, is drawn as much higher as the sea is, and its place does not move.</summary>
+        [Test]
+        public void EveryPiece_IsDrawnOnTheSea_AtEveryWater()
+        {
+            var presenter = Install(MakeDef(MakeKit()));
+            PlaceTrap("test.buoy.a", 6f, 0.5f);
+            int drifting = 0, caught = 0;
+            for (int s = 0; s < SixtySeconds; s++)
+            {
+                Step(s);
+                if (s % 60 != 59) continue;
+                var bed = presenter.BedsForTests[0];
+                var middle = new float[bed.Pos.Length];
+                var place = (Vector2[])bed.Pos.Clone();
+                foreach (float water in new[] { 0f, -2.2f, 2.2f })
+                {
+                    _sea.Level = water;
+                    presenter.StepForTests(0f, false);
+                    for (int i = 0; i < bed.Pos.Length; i++)
+                    {
+                        if (bed.State[i] == SeaweedMath.StateDormant) continue;
+                        float drawn = bed.Renderers[i].transform.position.y;
+                        if (water == 0f) { middle[i] = drawn; continue; }
+                        Assert.AreEqual(water * IsoGround.HeightScale, drawn - middle[i], 0.01f, $"step {s} piece {i} at {water}");
+                        Assert.AreEqual(place[i], bed.Pos[i], $"step {s} piece {i} at {water}: its place moved");
+                        if (bed.State[i] == SeaweedMath.StateSnagged) caught++; else drifting++;
+                    }
+                }
+                _sea.Level = 0f;
+            }
+            Assert.Greater(drifting, 0, "nothing drifted");
+            Assert.Greater(caught, 0, "nothing was caught on the buoy");
         }
 
         // ---- round 2: the tail trails the sea ---------------------------------------------------

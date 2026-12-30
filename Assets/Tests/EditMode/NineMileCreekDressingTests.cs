@@ -904,9 +904,9 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             const string catalog = "Assets/_Project/Data/Resources/Catalog/Shipwright/";
-            var expected = new[] { "PuntOffer", "PuntUpgradedOffer", "LobsterPotOffer", "CrabPotOffer", "DamagedDoryOffer" };
+            var expected = new[] { "PuntOffer", "PuntUpgradedOffer", "MusselBoatOffer", "LobsterPotOffer", "CrabPotOffer", "DamagedDoryOffer" };
             CollectionAssert.AreEquivalent(expected.Select(id => NineMileCreekLiveGround.GuidOf(catalog + id + ".asset")), wares,
-                "both Punts, both pots and the damaged dory must all clear the approach");
+                "both Punts, the mussel boat, both pots and the damaged dory must all clear the approach");
             TestContext.WriteLine($"yard sightline {approach} to {NineMileCreekDory.HaulOutPos}: " +
                                   $"{Props().Count} props and {wares.Count} wares, minimum clearance {minimum:0.000000} m");
         }

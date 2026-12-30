@@ -186,6 +186,13 @@ function routeOf(RK, o, from, extra = {}) {
   if (extra.part) r.part = extra.part;
   r.from = from;
   r.cls = cls;
+  // These public streets meet town kerbs at grade. Leave their original surface,
+  // width, verge and group intact. Wharf already shares Route 91's group. On the
+  // other three, a tie would still let the town gutter draw across the carriage.
+  if (r.id === 'road.nmc_wharf_road') r.pri = RK.CLASSES.town.pri;
+  // Preserve Route 91's precedence at the east end of gravel Mill Road.
+  if (['road.nmc_north_creek_lane', 'road.nmc_creek_lane_south', 'road.nmc_mill_road', 'road.nmc_route_91'].includes(r.id))
+    r.pri = RK.CLASSES.town.pri + 1;
   r.w = +(extra.w || o.width || RK.CLASSES[cls].w);
   const surf = extra.surf !== undefined ? extra.surf : o.surface;
   if (surf) { if (!RK.SURF[surf]) throw new Error(`${o.id}: the kit has no surface ${surf}`); if (surf !== RK.CLASSES[cls].surf) r.surf = surf; }
@@ -195,8 +202,32 @@ function routeOf(RK, o, from, extra = {}) {
   if (ends) r.ends = ends;
   if (OFF_VEHICLES[r.id]) { r.vehicles = false; r.vehiclesWhy = OFF_VEHICLES[r.id]; }
   if (extra.clip) r.clip = extra.clip;
+  if (/^lot\.nmc_(water_street_stalls_[ab]|main_street_row_(s0|s1|n0)|east_court)$/.test(r.id)) {
+    r.marks = {};
+    // Perpendicular stalls: the same 2.6 m pitch, 5.1 m depth and 120 mm stripe as Creek Service.
+    const pitch = 2.6, depth = 5.1, stripe = .12;
+    const length = lengthOf(o.pts), count = Math.floor(length / pitch);
+    r.stallLines = [];
+    for (let i = 0; i <= count; i++) {
+      const s = (length - count * pitch) / 2 + i * pitch;
+      const [x, y, dx, dy] = pointAt(o.pts, s);
+      const k = depth / 2;
+      const end = sign => [r3(x + sign * dy * k), r3(y - sign * dx * k)];
+      r.stallLines.push({ colour: 'W', w: stripe, pts: [end(-1), end(1)] });
+    }
+  }
   if (extra.stalls) r.stalls = extra.stalls;
   r.pts = (extra.pts || o.pts).map((p) => [r3(p[0]), r3(p[1])]);
+  if (r.id === 'road.nmc_wharf_road') {
+    // Publish the same centripetal spline the carriage uses. The long straight before
+    // the ramp bows well away from a chord through the authored knots.
+    const curve = RK.spline(r.pts.map(([x, y]) => [x * RK.PPM, y * RK.PPM]), r.w);
+    const stride = Math.round(RK.PPM / curve.ds); // about one metre
+    r.travel = [];
+    for (let i = curve.n - 1; i >= 0; i -= stride)
+      r.travel.unshift([r3(curve.x[i] / RK.PPM), r3(curve.y[i] / RK.PPM)]);
+    if (r.travel[0][0] !== r.pts[0][0]) r.travel.unshift(r.pts[0]);
+  }
   return r;
 }
 
@@ -375,6 +406,7 @@ function layFlares(RK, G, high, plan, routes, bridges, opts) {
     const r = { id: f.id, from: `flares[${i}]`, on: on.id };
     if (on.part) r.onPart = on.part;
     r.cls = cls;
+    if (on.pri !== undefined) r.pri = on.pri;
     r.w = r3(f.w);
     if (surf !== RK.CLASSES[cls].surf) r.surf = surf;
     if (on.cls === 'lane') r.bands = []; else if (on.bands) r.bands = on.bands;

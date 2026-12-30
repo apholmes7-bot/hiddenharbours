@@ -69,6 +69,8 @@ namespace HiddenHarbours.Core
                 if (hands > handPlaces) return No(VoyageRefusal.CrewOutnumberBunks);
             }
 
+            if (spec.RequiresTow) return No(VoyageRefusal.RequiresTow);
+
             if (!string.IsNullOrEmpty(plan.WorkId))
             {
                 if (!spec.TryGetWork(plan.WorkId, out var work)) return No(VoyageRefusal.WorkNotFittedToHull, plan.WorkId);

@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Cottage_1_ground",
+ "kind": "cmbYardGround",
+ "name": "A hammock, two chairs",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_resort_cottage_1",
+ "scene": "keyscene.cmb_resort",
+ "at": [
+  291,
+  -98.6
+ ],
+ "z": 5.1,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_resort, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Cottage_1_ground.png",
+  "w": 102,
+  "h": 21,
+  "pivotPx": [
+   52,
+   20
+  ],
+  "pivotUnity": [
+   0.509804,
+   0.047619
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.05,
+  "d": 4
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

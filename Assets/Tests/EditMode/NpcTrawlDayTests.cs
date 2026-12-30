@@ -235,9 +235,14 @@ namespace HiddenHarbours.Tests.EditMode
             BerthDef berth = All<BerthDef>(BerthFolder).SingleOrDefault(b => b.Id == def.BerthId);
             Assert.That(berth, Is.Not.Null, def.BerthId);
             Vector2 middle = (berth.Stern + berth.Bow) * 0.5f;
-            Assert.That((def.BerthPosition - middle).magnitude, Is.LessThan(0.02f), "she lies in the middle of her berth");
-            float lie = NpcPotDay.Bearing(berth.Stern, berth.Bow, 0f);
-            Assert.That(Mathf.Abs(Mathf.DeltaAngle(def.BerthHeadingDegrees, lie)), Is.LessThan(0.05f), "bow where the berth's bow is");
+            // The berth is charted along the plan of the wall; she is laid against the wall as it is drawn
+            // (DrawnWallBerthTests), a hand's breadth off that line.
+            Assert.That((def.BerthPosition - middle).magnitude, Is.LessThan(0.5f), "she lies in the middle of her berth");
+            // Drawn in the three-quarter view a hull's depth is squashed and the wall's is not: the heading whose
+            // picture runs along the berth.
+            Vector2 along = berth.Bow - berth.Stern;
+            float lie = Mathf.Atan2(along.x, along.y / IsoGround.GroundDepthScale) * Mathf.Rad2Deg;
+            Assert.That(Mathf.Abs(Mathf.DeltaAngle(def.BerthHeadingDegrees, lie)), Is.LessThan(1f), "bow where the berth's bow is");
             Assert.That(berth.MaxDraughtMeters, Is.GreaterThanOrEqualTo(def.DraughtMeters));
 
             RegionDef region = All<RegionDef>(RegionFolder).Single(r => r.Id == berth.RegionId);

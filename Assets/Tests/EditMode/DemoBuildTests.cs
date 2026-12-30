@@ -17,6 +17,58 @@ namespace HiddenHarbours.Tests.EditMode
 {
     public class DemoBuildTests
     {
+        [TestCase("Assets/_Project/Art/Boats/Interiors/TankerIsoInterior3.png", true)]
+        [TestCase("Assets/_Project/Art/Resources/HouseSnow/NmcCreek_creekHouse_d4.png", true)]
+        [TestCase(@"Assets\StreamingAssets\RoadFloor\NineMileCreek\RoadFloor.json", true)]
+        [TestCase("Assets/_Project/Data/Boats/Voyages/VoyageTanker.asset", true)]
+        [TestCase("Assets/_Project/Data/Resources/Catalog/Shipwright/MusselBoatOffer.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/MusselBoat.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/FuelSpeed/MusselBoatFuelSpeedProfile.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Voyages/VoyageMusselBoat.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Decks/MusselBoatIso.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Interiors/MusselBoatIso.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/HullMeshes/MusselBoatIsoHullMesh.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Visuals/MusselBoatIso.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/LobsterCarrier.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/FuelSpeed/LobsterCarrierFuelSpeedProfile.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Voyages/VoyageLobsterCarrier.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Decks/LobsterCarrierIso.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Interiors/LobsterCarrierIso.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/HullMeshes/LobsterCarrierIsoHullMesh.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/Visuals/LobsterCarrierIso.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/NovelHull.asset", true)]
+        [TestCase("Assets/_Project/Data/Regions/NineMileCreek.asset", false)]
+        [TestCase("Assets/_Project/Scenes/NineMileCreek.unity", true)]
+        [TestCase("Assets/_Project/Scenes/EastWater.unity", false)]
+        [TestCase("Assets/_Project/Data/Boats/LobsterInshoreHardtopNorthumberland.asset", false)]
+        [TestCase("Assets/_Project/Art/Boats/CapeIslanderIsoRock1.png", false)]
+        [TestCase("Assets/_Project/Art/Boats/PuntIso.png", false)]
+        [TestCase("Assets/_Project/Data/Boats/Dory.asset", false)]
+        public void PackedDemoChecksActualAssetPaths(string path, bool excluded)
+        {
+            Type policy = Type.GetType("HiddenHarbours.Tools.Editor.DemoPayload, HiddenHarbours.Tools.Editor", true);
+            Assert.AreEqual(excluded, policy.GetMethod("Excluded").Invoke(null, new object[] { path }), path);
+        }
+
+        [Test]
+        public void DemoStageRemovesTheMusselBoatFromTheAmbientPunt()
+        {
+            const string path = "Assets/_Project/Data/Boats/Punt.asset";
+            var punt = Object.Instantiate(AssetDatabase.LoadAssetAtPath<BoatHullDef>(path));
+            try
+            {
+                Assert.IsTrue(punt.PurchaseVariants.Any(h => h.Id == "boat.mussel_boat"));
+                using var data = new SerializedObject(punt);
+                string field = nameof(BoatHullDef.PurchaseVariants);
+                var stage = Type.GetType("HiddenHarbours.Tools.Editor.DemoBuildStage, HiddenHarbours.Tools.Editor", true);
+                stage.GetMethod("FilterReferences", BindingFlags.NonPublic | BindingFlags.Static)
+                    .Invoke(null, new object[] { data.FindProperty(field), path, field, null });
+                data.ApplyModifiedPropertiesWithoutUndo();
+                Assert.IsEmpty(punt.PurchaseVariants, "Both purchase variants belong to the mainland");
+            }
+            finally { Object.DestroyImmediate(punt); }
+        }
+
         readonly List<GameObject> _hosts = new();
         const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
@@ -104,7 +156,7 @@ namespace HiddenHarbours.Tests.EditMode
             MethodInfo select = builder.GetMethod("ScenePaths", BindingFlags.Public | BindingFlags.Static);
             var full = (string[])select.Invoke(null, new object[] { false });
             var demo = (string[])select.Invoke(null, new object[] { true });
-            Assert.AreEqual(6, full.Length);
+            Assert.AreEqual(7, full.Length);
             CollectionAssert.AreEqual(new[] { "Assets/_Project/Scenes/StPeters.unity",
                 "Assets/_Project/Scenes/EastWater.unity" }, demo);
             CollectionAssert.AreEqual(DemoBuild.ScenePaths(), demo);

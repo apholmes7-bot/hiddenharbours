@@ -178,6 +178,11 @@ has no heading, so its sheet axes are **variant × sway frame**, not direction.
 > (`TREE_BAKE6`) builds all ten of pass 4's species on pass 4's own trees, with stepped normals, a `_form` sheet, a
 > ramp table per state and a season function. Kit, checks and proof sheets: [`../tree-rig-kit-v6/`](../tree-rig-kit-v6/).
 > Pass 4 stays the live rig and pass 5 stays as it was.
+>
+> **PASS 7 grows its own trees, and nothing draws it yet.** `treeIsoRig7.js` (`TreeRig7`, harness `_treeBake7.js`,
+> `TREE_BAKE7`) keeps pass 6's leaves, light, year and channels and needs only `weatherSky.js`: no pass 4. A species grows by
+> where it stands (`mature`, `yard`, `coast`), with white spruce, sugar maple, mountain ash and dead wood added. Kit:
+> [`../tree-rig-kit-v7/`](../tree-rig-kit-v7/README.md); what the game needs: [`../tree-pass-7-intake.md`](../tree-pass-7-intake.md).
 
 **NOT A RIG AT ALL — the building lifecycle PASS (2026-08-19)** —
 `building-lifecycle-kit/buildingLifecycleRig.js` (`BuildingLifecycle`). The only entry in the catalog that
@@ -1160,3 +1165,11 @@ the bed and narrows the table's footprint from 2.315 m to 1.415 m (measured in
 
 Provenance, layout and the paths the move changed: [`multiunit-kit/README.md`](multiunit-kit/README.md).
 Guard: `MultiunitKitIntakeTests` (EditMode, RigBaking).
+
+## Land plants, rig 6 (2026-12-23): thickets, drifts and meadow
+
+**[`plants-land-6/`](plants-land-6/)** (`LandPlantRig6`) redraws the 36 land species of plant rig 5.1 under the same keys, and adds
+28 group pieces (thickets, mats, drifts, meadow and its rims, wet stands) and three new species. Same light, maps and catalog
+format as [`plants/`](plants/), which stays the source of the shore and water species. How it works:
+[`plants-land-6/README.md`](plants-land-6/README.md). What the game side needs to know:
+[`../land-plants-6-intake.md`](../land-plants-6-intake.md).

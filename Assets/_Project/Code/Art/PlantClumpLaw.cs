@@ -116,7 +116,7 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>Value noise on a lattice of <paramref name="metres"/>, 0..1, smoothstep between corners.</summary>
-        static double Lattice(double worldX, double worldY, double metres, int seed, int salt)
+        internal static double Lattice(double worldX, double worldY, double metres, int seed, int salt)
         {
             if (!(metres > 1e-6)) metres = 1e-6;
             double fx = worldX / metres, fy = worldY / metres;

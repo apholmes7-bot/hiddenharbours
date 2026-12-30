@@ -8,26 +8,26 @@ namespace HiddenHarbours.Core
     {
         public const int FirstSlot = 6;
 
-        public static Vector2 Direction(in SwellClimateSettings climate, int seed, double time, float secondsPerDay)
+        public static Vector2 Direction(in SwellClimateSettings climate, WeatherSeeds seed, double time, float secondsPerDay)
         {
             double days = time / Math.Max(1.0, secondsPerDay);
             double cycle = WaveFetch.Positive(climate.DirectionCycleDays, 6f, 1f, 60f);
             double angle = (climate.FromBearingDegrees + Mathf.Clamp(climate.DirectionDriftDegrees, 0f, 45f)
-                * Math.Sin(2.0 * Math.PI * (days / cycle + Hash01(seed, 0)))) * Math.PI / 180.0;
+                * Math.Sin(2.0 * Math.PI * (days / cycle + Phase(in seed, 0, days)))) * Math.PI / 180.0;
             return new Vector2(-(float)Math.Sin(angle), -(float)Math.Cos(angle));
         }
 
-        public static float Height(in SwellClimateSettings climate, int seed, double time, float secondsPerDay)
+        public static float Height(in SwellClimateSettings climate, WeatherSeeds seed, double time, float secondsPerDay)
         {
             double days = time / Math.Max(1.0, secondsPerDay);
             double cycle = WaveFetch.Positive(climate.HeightCycleDays, 4f, 1f, 60f);
             return Mathf.Clamp(climate.HeightMeters, 0f, 2f) * (float)(1.0
-                + Mathf.Clamp01(climate.HeightDriftFraction) * Math.Sin(2.0 * Math.PI * (days / cycle + Hash01(seed, 1))));
+                + Mathf.Clamp01(climate.HeightDriftFraction) * Math.Sin(2.0 * Math.PI * (days / cycle + Phase(in seed, 1, days))));
         }
 
         /// <summary>Keep the six wind rungs byte for byte, without renormalizing their energy.</summary>
         public static WaveTrains Compose(in WaveTrains wind, in SwellClimateSettings climate,
-                                         int seed, double time, float secondsPerDay, float gravity)
+                                         WeatherSeeds seed, double time, float secondsPerDay, float gravity)
         {
             Span<WaveTrain> trains = stackalloc WaveTrain[WaveTrains.MaxTrains];
             for (int i = 0; i < Math.Min(FirstSlot, wind.Count); i++) trains[i] = wind[i];
@@ -36,10 +36,11 @@ namespace HiddenHarbours.Core
             float wavelength = WaveFetch.Positive(climate.WavelengthMeters, 40f, 1f, 200f);
             float ratio = WaveFetch.Positive(climate.SecondaryWavelengthRatio, 0.81f, 0.5f, 1f);
             float primary = Mathf.Clamp01(climate.PrimaryShare);
+            double turned = time / Math.Max(1.0, secondsPerDay);
             trains[6] = new WaveTrain(direction, wavelength, amplitude * primary,
-                Hash01(seed, 2) * (2f * Mathf.PI), gravity);
+                Phase(in seed, 2, turned) * (2f * Mathf.PI), gravity);
             trains[7] = new WaveTrain(direction, wavelength * ratio, amplitude * (1f - primary),
-                Hash01(seed, 3) * (2f * Mathf.PI), gravity);
+                Phase(in seed, 3, turned) * (2f * Mathf.PI), gravity);
             int dominant = 0;
             for (int i = 1; i < WaveTrains.MaxTrains; i++)
                 if (trains[i].Amplitude > trains[dominant].Amplitude) dominant = i;
@@ -73,6 +74,16 @@ namespace HiddenHarbours.Core
             => WaveFetch.Positive(climate.ShelterStepMeters, 4f, 0.05f, 16f);
         public static float ShelterBand(in SwellClimateSettings climate)
             => WaveFetch.Positive(climate.ShelterDepthBandMeters, 0.25f, 0.001f, 2f);
+
+        // A cycle's place at the start of the world, 0..1: the seed's. Where the authored days end it slides,
+        // the shorter way round, from the authored place to the game's own.
+        private static float Phase(in WeatherSeeds seeds, int stream, double days)
+        {
+            float own = Hash01(seeds.Own, stream), turned = seeds.SwellTurned(days * 24.0);
+            if (turned >= 1f) return own;
+            float authored = Hash01(seeds.Authored, stream), way = own - authored;
+            return authored + (way - (float)Math.Round(way)) * turned;
+        }
 
         private static float Hash01(int seed, int stream)
         {

@@ -23,6 +23,26 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(budget.foreignFolderPrefixes.Length, 0, "DemoContent.NoForeignFolders");
             var index = RegionSceneTileRefsTests.IndexMetas(RegionSceneTileRefsTests.MetaRoots);
             var report = DemoContentClosure.Build(Directory.GetCurrentDirectory(), budget, index);
+            // Runtime scripts are always roots. Check each piece of authored content separately
+            // from that source budget, including each mesh even if its prefab is unreachable.
+            const string boats = "Assets/_Project/Data/Boats/";
+            const string prefabs = "Assets/_Project/Prefabs/Boats/";
+            var serviceAssets = new[]
+            {
+                boats + "DeckBarge.asset",
+                boats + "Decks/DeckBargeIso.asset",
+                boats + "HullMeshes/DeckBargeIsoHullMesh.asset",
+                boats + "PaintSchemes/DeckBargeIso_WharfGreen.asset",
+                boats + "Visuals/DeckBargeIso.asset",
+                boats + "HullProps/DeckMortarFour.asset",
+                boats + "HullProps/DeckMortarSix.asset",
+                prefabs + "DeckMortarFour.prefab",
+                prefabs + "DeckMortarSix.prefab"
+            };
+            foreach (string path in serviceAssets)
+                Assert.That(report.Assets.ContainsKey(path), Is.True, "Missing from source index " + path);
+            CollectionAssert.IsEmpty(serviceAssets.Where(report.Parent.ContainsKey).ToList(),
+                "Harbour service hulls and parade loads must stay outside the island demo.");
             var problems = DemoContentClosure.Violations(report, budget);
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
             Assert.That(report.Parent.ContainsKey("Assets/_Project/Resources/BoatInteriorCells/interior_tanker_iso.asset"), Is.True,

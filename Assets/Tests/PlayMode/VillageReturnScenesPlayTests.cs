@@ -157,7 +157,8 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator EveryHouseInStPeters_Lights_OnItsOwnSheets() =>
-            EveryHouseLights("StPeters", expectedHouses: 11, expectedOthers: 9); // Basil's house on the tavern street is the eleventh (2026-12-15); the tavern street's woodshed and net loft (stage 1) are the eighth and ninth others. O3 adds bait store, loft and shed; ice house waits. The village pass adds creamSaltbox, harbourGable and whiteGable. The cottage above the Whelps is the ninth house; the tavern is the tenth.
+            // Basil lives in the same prefab. Its former whiteGable shell is now the Hall Square gambrel.
+            EveryHouseLights("StPeters", expectedHouses: 10, expectedOthers: 9);
 
         [UnityTest]
         public IEnumerator EveryHouseInNineMileCreek_Lights_OnItsOwnSheets() =>
@@ -180,7 +181,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Load(sceneName);
 
             var failures = new List<string>();
-            int houses = 0, others = 0;
+            int houses = 0, others = 0, gambrels = 0, iceHouses = 0;
             var block = new MaterialPropertyBlock();
             foreach (SpriteRenderer sr in Object.FindObjectsByType<SpriteRenderer>(
                          FindObjectsInactive.Include))
@@ -189,7 +190,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (albedo == null || !albedo.name.StartsWith(VillageSheetPrefix, StringComparison.Ordinal))
                     continue;
                 string key = albedo.name.Substring(VillageSheetPrefix.Length);
-                if (!rigOf.TryGetValue(key, out string rig)) continue;   // a channel sheet or another kit's
+                bool basil = key == "basilGambrel_d4";
+                if (!rigOf.TryGetValue(key, out string rig) && !basil) continue;   // another kit
+                if (basil) rig = HouseRig;
 
                 string who = $"{sr.gameObject.name} ({albedo.name})";
                 var binder = sr.GetComponent<SpriteLightBinder>();
@@ -197,13 +200,13 @@ namespace HiddenHarbours.Tests.PlayMode
 
                 if (rig != HouseRig)
                 {
-                    others++;
+                    if (key == "stPetersIceHouse") iceHouses++; else others++;
                     if (binder != null) failures.Add($"{who}: a {rig} has no channels, yet carries a binder");
                     if (material == LitMaterialName) failures.Add($"{who}: a {rig} draws with the lit house material");
                     continue;
                 }
 
-                houses++;
+                if (basil) gambrels++; else houses++;
                 if (material != LitMaterialName) failures.Add($"{who}: draws with '{material}', not {LitMaterialName}");
                 if (binder == null)
                 {
@@ -223,8 +226,10 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.IsEmpty(failures, $"{sceneName}: a placed village building does not light as its bake says:\n  " +
                                      string.Join("\n  ", failures));
+            Assert.AreEqual(sceneName == "StPeters" ? 1 : 0, gambrels, "Basil’s gambrel");
             Assert.AreEqual(expectedHouses, houses,
                             $"{sceneName} places {houses} house(s); this test was written against {expectedHouses}");
+            Assert.AreEqual(sceneName == "StPeters" ? 1 : 0, iceHouses, "ice house at the landing");
             Assert.AreEqual(expectedOthers, others,
                             $"{sceneName} places {others} other village building(s); written against {expectedOthers}");
         }

@@ -1,0 +1,564 @@
+fileFormatVersion: 2
+guid: 7a223167bc79615449f9d28dd2fed378
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3099552410068237074
+    second: SetPiece_plantGate_0
+  - first:
+      213: 2975676472433458926
+    second: SetPiece_plantGate_1
+  - first:
+      213: -1118040172696934671
+    second: SetPiece_plantGate_2
+  - first:
+      213: 6332307380715781127
+    second: SetPiece_plantGate_3
+  - first:
+      213: -7784583309286932963
+    second: SetPiece_plantGate_4
+  - first:
+      213: -6575577608913069816
+    second: SetPiece_plantGate_5
+  - first:
+      213: -2399812448012976647
+    second: SetPiece_plantGate_6
+  - first:
+      213: 977877956019497605
+    second: SetPiece_plantGate_7
+  - first:
+      213: 6452943817805052556
+    second: SetPiece_plantGate_8
+  - first:
+      213: 3269872814479311046
+    second: SetPiece_plantGate_9
+  - first:
+      213: -7301483677113052641
+    second: SetPiece_plantGate_10
+  - first:
+      213: 5319514631525930992
+    second: SetPiece_plantGate_11
+  - first:
+      213: 2111442679340929023
+    second: SetPiece_plantGate_12
+  - first:
+      213: 8723608868386631851
+    second: SetPiece_plantGate_13
+  - first:
+      213: -7648795880358425477
+    second: SetPiece_plantGate_14
+  - first:
+      213: -4268308472208321798
+    second: SetPiece_plantGate_15
+  - first:
+      213: 6776058054473845969
+    second: SetPiece_plantGate_16
+  - first:
+      213: 3570642068481057727
+    second: SetPiece_plantGate_17
+  - first:
+      213: 1891832742792443827
+    second: SetPiece_plantGate_18
+  - first:
+      213: 70043913662725542
+    second: SetPiece_plantGate_19
+  - first:
+      213: 5448915664642158489
+    second: SetPiece_plantGate_20
+  - first:
+      213: -3258874860433424453
+    second: SetPiece_plantGate_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SetPiece_plantGate_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1296
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.016891891, y: 0.4398148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21bb2dcae72d30b20800000000000000
+      internalID: 3099552410068237074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_1
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 1296
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.35472974, y: 0.5671296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee32e16cf9bb4920800000000000000
+      internalID: 2975676472433458926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_2
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 1296
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f668c5f26ceb70f0800000000000000
+      internalID: -1118040172696934671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_3
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 1296
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.45945945, y: 0.5300926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cf5244300e0e750800000000000000
+      internalID: 6332307380715781127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 864
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.3260135, y: 0.4398148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e748589ba97f390800000000000000
+      internalID: -7784583309286932963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_5
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 864
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.45945945, y: 0.4814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80959bbe00bdeb4a0800000000000000
+      internalID: -6575577608913069816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_6
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 864
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5, y: 0.599537}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd30a41b4722bed0800000000000000
+      internalID: -2399812448012976647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_7
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 864
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.35472974, y: 0.4814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a2a3ae1de129d00800000000000000
+      internalID: 977877956019497605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.016891891, y: 0.4398148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8ab2df86367d8950800000000000000
+      internalID: 6452943817805052556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_9
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 432
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.35472974, y: 0.5671296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c00fbf000ce06d20800000000000000
+      internalID: 3269872814479311046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_10
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 432
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f121d54d74bebaa90800000000000000
+      internalID: -7301483677113052641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_11
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 432
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.35472974, y: 0.5300926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f798959f56b2d940800000000000000
+      internalID: 5319514631525930992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.016891891, y: 0.4398148}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff07b11ee95d4d10800000000000000
+      internalID: 2111442679340929023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_13
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 0
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.35472974, y: 0.5300926}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0f1afcb0c701970800000000000000
+      internalID: 8723608868386631851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_14
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 0
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7cc3cffba40ad590800000000000000
+      internalID: -7648795880358425477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantGate_15
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 0
+        width: 592
+        height: 432
+      alignment: 9
+      pivot: {x: 0.35472974, y: 0.5671296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af29b3a1f0ce3c4c0800000000000000
+      internalID: -4268308472208321798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6c31990c2ce658d49b84d6481daee583
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SetPiece_plantGate_0: 3099552410068237074
+      SetPiece_plantGate_1: 2975676472433458926
+      SetPiece_plantGate_10: -7301483677113052641
+      SetPiece_plantGate_11: 5319514631525930992
+      SetPiece_plantGate_12: 2111442679340929023
+      SetPiece_plantGate_13: 8723608868386631851
+      SetPiece_plantGate_14: -7648795880358425477
+      SetPiece_plantGate_15: -4268308472208321798
+      SetPiece_plantGate_2: -1118040172696934671
+      SetPiece_plantGate_3: 6332307380715781127
+      SetPiece_plantGate_4: -7784583309286932963
+      SetPiece_plantGate_5: -6575577608913069816
+      SetPiece_plantGate_6: -2399812448012976647
+      SetPiece_plantGate_7: 977877956019497605
+      SetPiece_plantGate_8: 6452943817805052556
+      SetPiece_plantGate_9: 3269872814479311046
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

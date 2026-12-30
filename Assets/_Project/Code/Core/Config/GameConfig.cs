@@ -446,6 +446,12 @@ namespace HiddenHarbours.Core
         public float WeatherChangeHours = 6f;
         [Tooltip("Base fog tendency for the world (0..1). Regions add their own bias later.")]
         [Range(0f, 1f)] public float BaseFogBias = 0.15f;
+        [Tooltip("Every new game draws a seed: how long the first week's written weather blows, and what the " +
+                 "weather after it must hold for a seed to be taken.")]
+        public WorldSeedSettings WorldSeed = WorldSeedSettings.Default;
+        [Tooltip("What each season makes of the wind, the storms and the fog, after the first week.")]
+        public SeasonWeatherSettings SeasonWeather = new SeasonWeatherSettings();
+        public WeatherYear WeatherYear => new WeatherYear(SeasonWeather, StartDayOfYear, DaysPerSeason);
 
         [Header("On-foot / Wading")]
         [Tooltip("Deepest water still WALKABLE on foot (m). At/under this the player wades — walkable but " +
@@ -475,6 +481,12 @@ namespace HiddenHarbours.Core
                  "not to her root, so a long hull is boardable from her own stern. Ships at the 3.5 m " +
                  "the switcher carried as a serialized field until 2026-09-03.")]
         [Min(0.1f)] public float BoardReachMetres = 3.5f;
+        [Tooltip("How near his boat the player comes, in metres from her outline, before her helm is made " +
+                 "ready, so that it is there when he takes the wheel. Only the one boat's is ever held.")]
+        [Min(0f)] public float HelmReadyMetres = 10f;
+        [Tooltip("How far off his boat he walks before her helm is let go again. More than the distance " +
+                 "above, so walking to and fro by her berth does not load it over and over.")]
+        [Min(0f)] public float HelmLetGoMetres = 14f;
         [Tooltip("How far a registered standing surface (a wharf deck) may be from the hull's WALKABLE " +
                  "deck edge and still be somewhere you can step ashore onto, in metres. ⚠ It must span " +
                  "more than the fendering gap: a hull's walkable strip is set in from her rail, so the " +
@@ -483,6 +495,9 @@ namespace HiddenHarbours.Core
                  "boat lying a little off her lines — while staying small enough that it never invents " +
                  "a step across open water to a pier you are not actually alongside.")]
         [Min(0.1f)] public float StepAshoreReachMetres = 1.5f;
+        [Tooltip("How far inside the DRAWN edge of a wharf a fisher is put down when he steps ashore, in metres. " +
+                 "Some wharves are drawn above their plan, so the first plank by plan is the wall's face on screen.")]
+        [Min(0f)] public float StepAshoreInsideEdgeMetres = 0.5f;
         [Tooltip("How wide the arc must be, in DEGREES of full width centred on the way she is looking, " +
                  "for a press on deck to mean 'step ashore' (owner playtest 2026-09-07: 'im also close " +
                  "to the dock so i understand why it happens but this will be an everyday occurance " +
@@ -1633,7 +1648,7 @@ namespace HiddenHarbours.Core
                  "St Peters fisher once the dory is mended (Resources/Arrangements), fished under his licence.")]
         public PotStarterEntry[] StarterPotKit =
         {
-            new PotStarterEntry("trap.crab", 1),
+            new PotStarterEntry("trap.crab", 1, "bait.fish_scrap", 6),
         };
 
         [Header("Player zoom (the wheel is the player's eye — owner ruling 2026-08-19)")]
@@ -1985,6 +2000,13 @@ namespace HiddenHarbours.Core
                  "through before the new scene appears.")]
         [Min(0f)] public float RegionCrossingHysteresisMetres = DefaultRegionCrossingHysteresisMetres;
 
+        /// <summary>Shipped room at a region's edge for a driven vehicle (m), also the fallback for a rig with no GameConfig.</summary>
+        public const float DefaultVehicleRegionEdgeMetres = 1.25f;
+
+        [Tooltip("How far (m) inside a region's edge the body of a vehicle the player drives is stopped. It leaves the " +
+                 "driver room to step out on the inside, whichever side the door is on.")]
+        [Min(0f)] public float VehicleRegionEdgeMetres = DefaultVehicleRegionEdgeMetres;
+
         /// <summary>Shipped preload distance (m), also the fallback for a rig with no GameConfig.</summary>
         public const float DefaultRegionPreloadDistanceMetres = 40f;
 
@@ -2111,6 +2133,12 @@ namespace HiddenHarbours.Core
                  "flushes, the player climbs into the bath, and suds froth while a soaped wash runs. The " +
                  "picture only; nothing here is saved. Read through WashVisualsSettings.Current.")]
         public WashVisualsSettings WashVisuals = WashVisualsSettings.Default;
+
+        [Header("A hard wind (the look, not the sea)")]
+        [Tooltip("From a fresh breeze up to a gale: plants lie over and shake, smoke is torn, boats jerk at their " +
+                 "lines, spray blows through the lamps by the water. Pictures only; nothing under its start wind. " +
+                 "Read through GameServices.GaleLook.")]
+        public GaleLookSettings GaleLook = GaleLookSettings.Default;
 
         public float SecondsPerHour => SecondsPerDay / 24f;
         public float SecondsPerWeek => SecondsPerDay * DaysPerWeek;
@@ -2314,6 +2342,22 @@ namespace HiddenHarbours.Core
                  "drive across its FULL range (up = ahead). Smaller = twitchier.")]
         [Min(1f)] public float TillerDragFullDrivePx;
 
+        [Tooltip("How often a boat's own drawn sounder, radar and chart are read, times a second. Higher = " +
+                 "a smoother radar sweep, for more work each second.")]
+        [Min(0.5f)] public float DashScreenHz;
+
+        [Tooltip("How many points of the seabed the strip's chart and radar together ask for in one frame while " +
+                 "either is drawn up. The chart is 7,680 points, the radar's coast up to 4,608: higher = they " +
+                 "are up sooner, for more work in each of those frames.")]
+        [Min(96)] public int DashChartSamplesPerFrame;
+
+        [Tooltip("How much of the throttle the rev counter still shows with a dry tank, 0 to 1. 0.1 = the " +
+                 "engine only ticks over however far the lever is pushed, as she crawls home.")]
+        [Range(0f, 1f)] public float DryTankRevShare;
+
+        [Tooltip("While a boat's own dash comes up at the wheel, the most pictures sent to the graphics card in one frame. Fewer: a steadier frame, and the dash a frame or two later. 0 sends them all at once.")]
+        [Min(0)] public int PicturesSentAFrame;
+
         /// <summary>Native-size card CENTRED AT THE BOTTOM (the owner's 2026-08-03 placement
         /// ruling).</summary>
         public static HelmOverlaySettings Default => new HelmOverlaySettings
@@ -2323,6 +2367,10 @@ namespace HiddenHarbours.Core
             MarginY = 16f,
             GrabRadiusPx = 30f,
             TillerDragFullDrivePx = 140f,
+            DashScreenHz = 6f,
+            DashChartSamplesPerFrame = 480,
+            DryTankRevShare = 0.1f,
+            PicturesSentAFrame = 3,
         };
     }
 
@@ -3063,6 +3111,10 @@ namespace HiddenHarbours.Core
                  "is a SUSTAINED overload (a tide that has run away from your scope) that loses the boat.")]
         [Min(0f)] public float SlipGraceSeconds;
 
+        [Tooltip("How fast (m/s) a tied-up boat eases off a quay she was laid too close to, till her side " +
+                 "lies at the wall as it is drawn. Slow enough to look like a boat settling. 0 = at once.")]
+        [Min(0f)] public float BerthGlideMetresPerSecond;
+
         /// <summary>The St Peters reference tuning: arm's reach to a fitting, a forgiving 1.5 m catch on
         /// the throw, 9 m of scope to start, stepped by the metre between 2 m and 16 m, and a loop that
         /// takes a quarter again its length of strain for a couple of seconds before it surrenders. Sized
@@ -3078,6 +3130,7 @@ namespace HiddenHarbours.Core
             ScopeStepMetres = 1f,
             WorkingLoadFactor = 1.25f,
             SlipGraceSeconds = 2f,
+            BerthGlideMetresPerSecond = 1f,
         };
     }
 
@@ -3476,10 +3529,19 @@ namespace HiddenHarbours.Core
         [Tooltip("How many of this pot the starter kit grants. 0 disables the entry.")]
         public int Count;
 
-        public PotStarterEntry(string trapDefId, int count)
+        [Tooltip("The bait that comes with the pot, by BaitDef id: the one she takes. Empty = none.")]
+        public string BaitId;
+
+        [Min(0)]
+        [Tooltip("How many of that bait.")]
+        public int BaitCount;
+
+        public PotStarterEntry(string trapDefId, int count, string baitId = "", int baitCount = 0)
         {
             TrapDefId = trapDefId;
             Count = count;
+            BaitId = baitId;
+            BaitCount = baitCount;
         }
     }
 

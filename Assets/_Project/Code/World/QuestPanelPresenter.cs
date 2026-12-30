@@ -19,7 +19,7 @@ namespace HiddenHarbours.World
     /// <para><b>It folds, and it hides</b> (owner asks 2026-11-16: "a way to minimize hide the current
     /// tasks ui", then "hide it entirely"). Three modes (<see cref="TasksNoteMode"/>, Core's
     /// <see cref="TasksNoteFold"/>): shown; a chip in the same corner reading "TASKS 1"; or hidden, with
-    /// nothing drawn at all. T or the pad's west button cycles them; a click on the head folds to the
+    /// nothing drawn at all. J or the pad's west button cycles them; a click on the head folds to the
     /// chip and a click on the chip opens it; the settings sheet sets any of the three. As a chip, a new or
     /// finished task flashes it gold for a moment (<see cref="QuestChipSignal"/>) and never opens the note
     /// by itself. Hidden, a task change is silent: no chip, no flash, no box stated, and the Notebook's
@@ -41,7 +41,7 @@ namespace HiddenHarbours.World
         /// Under the notebook (400) and the shell, alongside the HUD band — the sorting order the banner
         /// this replaced already had, so nothing else on screen changed order underneath it.
         /// </summary>
-        public const int SortingOrder = 94;
+        public const int SortingOrder = ReadingSurface.Tasks;
 
         private Canvas _canvas;
         private RectTransform _noteRect;
@@ -400,8 +400,7 @@ namespace HiddenHarbours.World
             canvasGo.transform.SetParent(transform, false);
 
             _canvas = canvasGo.GetComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = SortingOrder;
+            ReadingSurface.Configure(_canvas, SortingOrder);
 
             // ConstantPixelSize, like the book: the note is drawn in whole kit pixels at a whole scale,
             // and a scaler that resampled it would undo the very thing that keeps the face crisp.

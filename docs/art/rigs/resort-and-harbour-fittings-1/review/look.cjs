@@ -1,0 +1,5 @@
+'use strict';
+/* look.cjs: some pieces side by side. node look.cjs out.png scale 'key' 'key:{"w":3}:E' ... ; no keys: every piece as it comes */
+const H = require('../lib/host.cjs'), D = require('../lib/draw.cjs'), fs = require('fs'), c = H.load(), RF = c.ResortFittings;
+function sheet(list, k, W0) { const im = list.map(q => { const m = /^(\w+)(?::(\{.*\}))?(?::([SENW]))?$/.exec(q); return D.trim(D.draw(c, [{ C: RF.make(m[1], Object.assign({ face: m[3] || 'S' }, m[2] ? JSON.parse(m[2]) : {})), face: m[3] || 'S' }])); }); let x = 6, y = 6, rowH = 0; const at = []; for (const s of im) { if (x + s.w * k + 8 > W0) { x = 6; y += rowH + 10; rowH = 0; } at.push([x, y]); x += s.w * k + 10; rowH = Math.max(rowH, s.h * k); } const H0 = y + rowH + 6, o = D.sheet(W0, H0, [88, 84, 80]); im.forEach((s, i) => D.blit(o, s, at[i][0], at[i][1], k)); return o; }
+module.exports = { sheet, RF, c }; if (require.main === module) { const a = process.argv.slice(2), k = +a[1] || 1, o = sheet(a.length > 2 ? a.slice(2) : RF.ORDER, k, 1400); fs.writeFileSync(a[0], H.png(o.w, o.h, o.rgba)); console.log(o.w, o.h); }

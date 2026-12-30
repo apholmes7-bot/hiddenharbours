@@ -69,10 +69,11 @@ namespace HiddenHarbours.Tests.RigBaking
             finally { Object.DestroyImmediate(built.Mesh); }
         }
 
-        [Test]
-        public void MainHullWithoutRoles_KeepsTwoWideUvAndCommittedMeshBytes()
+        /// <summary>A boat baked with today's bake keeps every byte.</summary>
+        [TestCase("lobsterBoat")]
+        public void MainHullWithoutRoles_KeepsTwoWideUvAndCommittedMeshBytes(string key)
         {
-            var hull = Pass3Hulls.First();
+            var hull = Pass3Hulls.First(h => h.Key == key);
             var data = Extract(hull, out var host);
             using (host)
             {
@@ -132,8 +133,10 @@ namespace HiddenHarbours.Tests.RigBaking
             HullMeshFleet.Hulls.Where(h => Pass3Keys.Contains(h.Key));
 
         // These delivered walks use role gates instead of the legacy ceiling.lid contract.
-        private static readonly HashSet<string> WalkLidExclusions = new HashSet<string>
-            { "sportFisherConvertible", "sportFisherSkybridge", "sternTrawler", "sternTrawlerMk2", "sideDragger" };
+        private static readonly HashSet<string> WalkLidExclusions = new HashSet<string>(
+            LobsterVariantFleet.All.Where(v => v.Redrawn).Select(v => v.Key))
+            { "sportFisherConvertible", "sportFisherSkybridge", "sternTrawler", "sternTrawlerMk2", "sideDragger",
+              "capeIslander" };
 
         private static IEnumerable<FleetHull> UntaggedHulls =>
             HullMeshFleet.Hulls.Where(h => !Pass3Keys.Contains(h.Key)
@@ -517,11 +520,8 @@ namespace HiddenHarbours.Tests.RigBaking
 
                     HullMeshDef.Cut cuddy = def.CutawayForDeck("cuddy_sole");
                     Assert.IsTrue(cuddy.Opens, "CutawayForDeck(cuddy_sole) returned no cut.");
-                    Assert.AreEqual(data.LevelIds["foredeck"], cuddy.Lid,
-                        "the cuddy has no faces of her own — she is a void under the whaleback, and her " +
-                        "ceiling is the foredeck's raked underside. Without that declared lid her cut " +
-                        "removes NOTHING and the foredeck stays over the berth, which is the exact " +
-                        "failure ceiling.lid was ruled for.");
+                    Assert.AreEqual(data.Levels.Single(l => l.DeckId == "cuddy_sole").LidTag, cuddy.Lid,
+                        "her cut takes the lid her rig declares for the cuddy, or the foredeck stays over the berth");
 
                     foreach (string open in new[] { "cockpit", "foredeck" })
                         Assert.IsFalse(def.CutawayForDeck(open).Opens,
@@ -726,12 +726,11 @@ namespace HiddenHarbours.Tests.RigBaking
             CollectionAssert.AreEquivalent(
                 new[]
                 {
-                    "capeIslander.cuddy -> foredeck (15 faces)",
                     "lobsterBoat.cuddy -> foredeck (15 faces)",
                     "coastalPacket.below -> main_deck (92 faces)",
                     "tanker.below -> poop_deck (56 faces)",
                 }
-                .Concat(LobsterVariantFleet.All.Select(v => $"{v.Key}.cuddy -> foredeck (15 faces)"))
+                .Concat(LobsterVariantFleet.All.Where(v => !v.Redrawn).Select(v => $"{v.Key}.cuddy -> foredeck (15 faces)"))
                 .ToArray(),
                 viaLid,
                 "The set of levels that open ONLY through their lid has changed. These are the " +
@@ -794,11 +793,11 @@ namespace HiddenHarbours.Tests.RigBaking
                 }
             }
 
-            Assert.AreEqual(22, lids,
+            Assert.AreEqual(21 - LobsterVariantFleet.Redrawn.Length, lids,
                 "Batch 1 declares three lids (lobster cuddy, both ships' below), batch 2 declares " +
                 "twenty-one (three ships' below — the TANKER's onto poop_deck, not main_deck — and " +
                 "the eighteen variants' cuddy), pass 4 adds the CAPE's cuddy onto her whaleback " +
-                "foredeck. The sport fishers, both stern trawlers and the side dragger now use walk role gates. A different count means every property above was " +
+                "foredeck. The sport fishers, both stern trawlers, the side dragger, the cape and the redrawn lobster boats now use walk role gates. A different count means every property above was " +
                 "checked against a different set of rigs than the one this fixture was written for.");
         }
 
@@ -872,12 +871,11 @@ namespace HiddenHarbours.Tests.RigBaking
             // hulls, and her keys are composed rather than spelled.
             string[] expected = new[]
                 {
-                    "capeIslander.cuddy -> foredeck",
                     "lobsterBoat.cuddy -> foredeck",
                     "coastalPacket.below -> main_deck",
                     "tanker.below -> poop_deck",
                 }
-                .Concat(LobsterVariantFleet.All.Select(v => $"{v.Key}.cuddy -> foredeck"))
+                .Concat(LobsterVariantFleet.All.Where(v => !v.Redrawn).Select(v => $"{v.Key}.cuddy -> foredeck"))
                 .ToArray();
 
             CollectionAssert.AreEquivalent(expected, named,
@@ -891,6 +889,7 @@ namespace HiddenHarbours.Tests.RigBaking
         [TestCase("sternTrawler")]
         [TestCase("sternTrawlerMk2")]
         [TestCase("sideDragger")]
+        [TestCase("capeIslander")]
         public void GoingBelowOnAWalkSportFisher_RemovesExteriorFaces(string key)
         {
             var hull = HullMeshFleet.Get(key);

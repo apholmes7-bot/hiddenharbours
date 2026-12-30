@@ -86,7 +86,14 @@ namespace HiddenHarbours.Tests.EditMode
                     $"starter kit entry '{entry.TrapDefId}' must name an authored TrapDef " +
                     "(a typo would grant phantom pots)");
                 Assert.GreaterOrEqual(entry.Count, 0, "starter counts are never negative");
+                if (entry.Count <= 0) continue;
+                Assert.AreEqual(AllTraps().First(t => t.Id == entry.TrapDefId).RequiredBaitId, entry.BaitId,
+                    "she comes with the bait she takes: the first press of the pot key works");
+                Assert.Greater(entry.BaitCount, 0);
             }
+            var save = new SaveData();
+            HiddenHarbours.Economy.StartingPots.Grant(save, config.StarterPotKit);
+            Assert.IsTrue(config.StarterPotKit.All(e => e.Count <= 0 || TackleBox.BaitCount(save, e.BaitId) == e.BaitCount));
         }
 
         [Test]

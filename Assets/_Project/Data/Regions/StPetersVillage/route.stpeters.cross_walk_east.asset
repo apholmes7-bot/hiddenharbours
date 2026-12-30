@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RouteDef
   Id: "route.stpeters.cross_walk_east"
   Class: "footpath"
-  WidthMetres: 1.5
+  WidthMetres: 2.5
   Points:
-  - {x: 2.598, y: 12.5}
-  - {x: 13.25, y: 12.5}
+  - {x: 2.5, y: 11}
+  - {x: 50.4, y: 11}
   LotId: ""

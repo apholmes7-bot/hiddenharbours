@@ -1,0 +1,155 @@
+{
+  "scenes": [
+    "fork",
+    "village",
+    "route_91",
+    "marina_ashore",
+    "marina",
+    "resort",
+    "clubhouse",
+    "course",
+    "north_beach"
+  ],
+  "kits": [
+    "BarFloat",
+    "Course",
+    "Houses",
+    "Marina",
+    "MarinaWater",
+    "Resort",
+    "Shore",
+    "Village",
+    "Yard"
+  ],
+  "omit": [
+    "prop.cmb_travel_lift"
+  ],
+  "coast": [
+    "CmbShore_Ledge_",
+    "CmbShore_BankFace_"
+  ],
+  "reuse": {
+    "prop.cmb_life_ring_1": "NineMileCreek/Landing/SetPiece_nmc_lifeRingPost",
+    "prop.cmb_life_ring_2": "NineMileCreek/Landing/SetPiece_nmc_lifeRingPost",
+    "prop.cmb_life_ring_3": "NineMileCreek/Landing/SetPiece_nmc_lifeRingPost",
+    "prop.cmb_life_ring_4": "NineMileCreek/Landing/SetPiece_nmc_lifeRingPost",
+    "prop.cmb_life_ring_5": "NineMileCreek/Landing/SetPiece_nmc_lifeRingPost",
+    "prop.cmb_bench_1": "NineMileCreek/Landing/SetPiece_nmc_bench",
+    "prop.cmb_bench_2": "NineMileCreek/Landing/SetPiece_nmc_bench",
+    "prop.cmb_lawn_bench_1": "NineMileCreek/Landing/SetPiece_nmc_bench",
+    "prop.cmb_lawn_bench_2": "NineMileCreek/Landing/SetPiece_nmc_bench",
+    "prop.cmb_lawn_bench_3": "NineMileCreek/Landing/SetPiece_nmc_bench",
+    "prop.cmb_store_pump_1": "GasStation/Iso/dispenser_sTwin",
+    "prop.cmb_store_pump_2": "GasStation/Iso/dispenser_sTwin",
+    "prop.cmb_picnic_table_1": "NineMileCreek/FuelStop/SetPiece_picnic",
+    "prop.cmb_picnic_table_2": "NineMileCreek/FuelStop/SetPiece_picnic",
+    "boat.cmb_hauled_1": "NineMileCreek/Yard/SetPiece_hardA",
+    "boat.cmb_hauled_2": "NineMileCreek/Yard/SetPiece_hardB",
+    "boat.cmb_hauled_3": "NineMileCreek/Yard/SetPiece_hardC",
+    "navmark.cmb_breakwater_light": "Utility/beacon",
+    "prop.cmb_fork_stop_sign": "NineMileCreek/FuelStop/SetPiece_stopSign",
+    "prop.cmb_resort_flagpole": "Cumberland/Marina/CmbMarina_Flagpole"
+  },
+  "footpathWidth": 1.6,
+  "cartWidth": 2.6,
+  "jointOverlap": 0.12,
+  "roadModule": 7,
+  "lampScale": 1,
+  "floatDraught": 0.4,
+  "adjust": {
+    "prop.cmb_club_gate_sign": [
+      223,
+      16
+    ],
+    "prop.cmb_yard_clubhouse": [
+      226.5,
+      53.5
+    ],
+    "prop.cmb_yard_clubhouse_ground": [
+      226.5,
+      53.5
+    ],
+    "vehicle.cmb_golf_cart_5": [
+      232,
+      49
+    ],
+    "prop.cmb_lawn_bench_2": [
+      228,
+      -81.6
+    ]
+  },
+  "starts": {
+    "path.cmb_beach_walk": [
+      192,
+      -62
+    ],
+    "path.cmb_marina_steps": [
+      225,
+      -66
+    ]
+  },
+  "ends": {
+    "drive.cmb_route_house_2_drive": [
+      -217.4,
+      -198
+    ],
+    "drive.cmb_church_walk": [
+      -98,
+      -36.2
+    ],
+    "drive.cmb_club_drive": [
+      240,
+      54.8
+    ],
+    "path.cmb_club_walk": [
+      236,
+      54.5
+    ],
+    "drive.cmb_north_barn_track": [
+      -272,
+      140.8
+    ],
+    "drive.cmb_south_barn_track": [
+      -296,
+      -172.8
+    ]
+  },
+  "reuseSize": {
+    "SetPiece_nmc_bench": [
+      1.8,
+      0.6
+    ],
+    "SetPiece_picnic": [
+      2,
+      1.4
+    ],
+    "SetPiece_hardA": [
+      3,
+      6.5
+    ],
+    "SetPiece_hardB": [
+      3,
+      6.5
+    ],
+    "SetPiece_hardC": [
+      3,
+      6.5
+    ],
+    "SetPiece_stopSign": [
+      0.16,
+      0.16
+    ],
+    "dispenser_sTwin": [
+      0.55,
+      1
+    ],
+    "beacon": [
+      0.45,
+      0.45
+    ],
+    "SetPiece_nmc_lifeRingPost": [
+      0.2,
+      0.2
+    ]
+  }
+}

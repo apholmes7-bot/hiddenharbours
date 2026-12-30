@@ -18,6 +18,10 @@ MonoBehaviour:
   - Material: 9
     Density: 0.81033617
     Choices:
+    - Species: 53
+      Weight: 6
+      MinElevation: -100
+      MaxElevation: 100
     - Species: 9
       Weight: 5
       MinElevation: -100

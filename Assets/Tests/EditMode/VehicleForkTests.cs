@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
 using HiddenHarbours.Vehicles;
@@ -538,6 +539,41 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(m.Forks.LiftDemand, Is.EqualTo(0.75f));
             door.ReleaseControls();
             Assert.That(m.Forks.LiftDemand, Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void FinishedOrInterruptedJobCannotDriveAgainWithoutBegin()
+        {
+            Machine m = BuildMachine(Forks());
+            var door = m.Go.AddComponent<VehicleDoor>();
+            var job = m.Go.AddComponent<ForkJobRunner>();
+            job.Configure(new[] { new ForkJobStep(ForkJobStepKind.Reverse, null, 0) });
+            Assert.IsTrue(job.Begin());
+            job.Tick();
+            Assert.IsTrue(job.Done);
+            CheckParked();
+
+            job.Configure(new[] { new ForkJobStep(ForkJobStepKind.Reverse, null, 2) });
+            Assert.IsTrue(job.Begin());
+            job.Tick();
+            typeof(ForkJobRunner).GetMethod("OnDisable", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(job, null);
+            CheckParked();
+
+            Assert.IsTrue(job.Begin());
+            DriveSeats.Release(door);
+            CheckParked();
+
+            void CheckParked()
+            {
+                job.Tick();
+                Assert.IsFalse(job.Running);
+                Assert.IsFalse(door.RunningLights);
+                Assert.IsTrue(m.Controller.Brake);
+                Assert.IsFalse(door.Reading.Brake);
+                Assert.IsFalse(door.Reading.HeadlampsLit);
+                Assert.Zero(m.Controller.Throttle);
+            }
         }
 
         [Test]

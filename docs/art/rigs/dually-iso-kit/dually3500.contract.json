@@ -2,7 +2,7 @@
   "kit": "vehicle-rig-pack/dually-3500",
   "rig": "vehicleIsoRig.js",
   "exportSymbol": "VehicleIso",
-  "rigSha256": "748f96ebfc0a7e32bddf6f2f2dc9b457c803fa6dd9919e041967e098fca2df7a",
+  "rigSha256": "59ca63f13667d1dfb61d46466dd68d76c4d73dff902812f03fa1c418662718cb",
   "body": "dually3500",
   "label": "Dually 3500",
   "kind": "pickup",

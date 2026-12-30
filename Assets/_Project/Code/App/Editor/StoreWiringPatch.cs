@@ -147,6 +147,7 @@ namespace HiddenHarbours.App.Editor
         {
             new Seller(NineMileCreekWharfYard.CatalogueName, typeof(Shipwright), "boat.punt", NineMileCreekBuilder.SellerYard),
             new Seller(NineMileCreekWharfYard.CatalogueName, typeof(Shipwright), "boat.punt_upgraded", NineMileCreekBuilder.SellerYard),
+            new Seller(NineMileCreekWharfYard.CatalogueName, typeof(Shipwright), "boat.mussel_boat", NineMileCreekBuilder.SellerYard),
             new Seller(NineMileCreekWharfYard.CatalogueName, typeof(PotShop), "offer.lobster_pot", NineMileCreekBuilder.SellerYard),
             new Seller(NineMileCreekWharfYard.CatalogueName, typeof(PotShop), "offer.crab_pot", NineMileCreekBuilder.SellerYard),
             new Seller(NineMileCreekWharfLandSide.OfficeVendorName, typeof(LicenseVendor), "license.cod", NineMileCreekBuilder.SellerHarbourmaster),

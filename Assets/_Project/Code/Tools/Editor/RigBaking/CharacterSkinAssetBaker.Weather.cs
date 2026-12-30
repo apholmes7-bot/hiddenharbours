@@ -15,6 +15,8 @@ namespace HiddenHarbours.Tools.RigBaking
         const string Wardrobe = "Assets/_Project/Data/Characters/Weather";
         public const string WeatherKit = "docs/art/rigs/character/rig12/Art/characterIsoRig12.weather.js";
 
+        static string[] WeatherKeys => Array.ConvertAll(CharacterOutfits.Rig13Villagers, o => o.Key);
+
         public static void BakeRain() => BakeWeather("rain");
         public static void BakeWinter() => BakeWeather("winter");
 
@@ -24,10 +26,10 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             string[] args = System.Environment.GetCommandLineArgs();
             int at = Array.IndexOf(args, "-outfitKeys");
-            string[] keys = at < 0 ? CharacterOutfits.Rig12VillagerKeys : args[at + 1].Split(',');
+            string[] keys = at < 0 ? WeatherKeys : args[at + 1].Split(',');
             foreach (string key in keys)
-                if (Array.IndexOf(CharacterOutfits.Rig12VillagerKeys, key) < 0)
-                    throw new ArgumentException($"Unknown rig 12 villager {key}");
+                if (Array.IndexOf(WeatherKeys, key) < 0)
+                    throw new ArgumentException($"Unknown rig 13 villager {key}");
             BakeWeather("winter", keys);
             BakeWeather("rain", keys);
         }
@@ -36,12 +38,12 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             EnsureFolder(Wardrobe);
             using var host = RigScriptHostFactory.Create();
-            CharacterSkinExtractor.Load9ForSkins(host, CharacterRigKit.Rig12);
-            host.Execute(File.ReadAllText(WeatherKit));
-            foreach (string key in keys ?? CharacterOutfits.Rig12VillagerKeys)
+            CharacterSkinExtractor.Load9ForSkins(host, CharacterRigKit.Rig13);
+            foreach (string key in keys ?? WeatherKeys)
             {
-                var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(VariantPathFor(CharacterRigKit.Rig12, key));
-                host.Execute($"CharacterIso12.dressForWeather('{key}','{weather}');");
+                var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(VariantPathFor(CharacterRigKit.Rig13, key));
+                host.Execute($"(function(C,r){{if(r.weather){{Object.assign(C.BUILDS[r.key],r.weather['{weather}']);" +
+                    $"C.clearCache();}}else C.dressForWeather(r.key,'{weather}');}})(CharacterIso13,__hhPeople.find(r=>r.key==='{key}'));");
                 var (bones, groups, _, mats, _, _, built) = BindV9(host, key, null);
                 if (bones.Length != skin.BoneCount || !System.Linq.Enumerable.SequenceEqual(groups, skin.FaceGroups))
                     throw new InvalidOperationException($"Face or bone contract changed on {key}");
@@ -109,6 +111,8 @@ namespace HiddenHarbours.Tools.RigBaking
             using var data = new MemoryStream();
             using (var output = new BinaryWriter(new DeflateStream(data, System.IO.Compression.CompressionLevel.Optimal, true)))
             {
+                bool skirtWeights = target.boneWeights.Any(w => w.weight2 != 0f);
+                if (skirtWeights) output.Write((ushort)0);
                 output.Write(checked((ushort)target.vertexCount));
                 void Vector(BinaryWriter w, Vector3 v) { w.Write(v.x); w.Write(v.y); w.Write(v.z); }
                 WriteStream(output, source.vertices, target.vertices, Vector);
@@ -117,6 +121,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 {
                     w.Write(checked((byte)b.boneIndex0)); w.Write(b.weight0);
                     w.Write(checked((byte)b.boneIndex1)); w.Write(b.weight1);
+                    if (skirtWeights) { w.Write(checked((byte)b.boneIndex2)); w.Write(b.weight2); }
                 });
                 for (int channel = 0; channel < 3; ++channel)
                     WriteStream(output, CharacterAttireDef.Channel(source, channel),
@@ -147,11 +152,11 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             const string path = Wardrobe + "/WeatherPalette.txt";
             var outfits = new Dictionary<CharacterAttireDef, CharacterOutfits.Outfit>();
-            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            foreach (string key in WeatherKeys)
                 foreach (string season in new[] { "winter", "rain" })
                 {
                     var def = AssetDatabase.LoadAssetAtPath<CharacterAttireDef>($"{Wardrobe}/{key}_{season}.asset");
-                    if (def) outfits.Add(def, CharacterOutfits.Find(CharacterRigKit.Rig12, key));
+                    if (def) outfits.Add(def, CharacterOutfits.Find(CharacterRigKit.Rig13, key));
                 }
             int width = outfits.Keys.Max(d => d.Materials.Max(m => m.Colors.Length));
             using var bytes = new MemoryStream();
@@ -165,6 +170,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 var wearer = outfits[def];
                 var build = AssetDatabase.LoadAssetAtPath<CharacterBuildDef>(
                     $"Assets/_Project/Data/Characters/VillagerBuilds/{wearer.Stem}Build.asset");
+                if (!build) build = AssetDatabase.LoadAssetAtPath<CharacterBuildDef>(
+                    $"Assets/_Project/Data/Characters/Builds/{wearer.Stem}Build.asset");
                 if (!build) continue;
                 if (!CharacterBuilder.TryRepaint(CharacterBuilderDef.LoadShipped(), def.Wearer, wearer.BasePreset,
                         build, out var colours, out var problem)) throw new InvalidDataException(problem);

@@ -1,0 +1,100 @@
+{
+ "id": "den.nmc_fuel_stop_raccoon",
+ "idIsProposal": true,
+ "region": "nine_mile_creek",
+ "species": "wildlife.raccoon",
+ "home": "The fuel stop",
+ "den": {
+  "node": "den",
+  "heading": 0,
+  "prop": null
+ },
+ "slots": [
+  "a"
+ ],
+ "nodes": {
+  "den": [-150, 146.6],
+  "n1": [-140, 149],
+  "n2": [-128, 150.5],
+  "b0": [-117.5, 147.6],
+  "sb": [-119.57, 149.4],
+  "m1": [-122, 146],
+  "far": [-104, 147.6],
+  "s0": [-137, 146.2],
+  "nn": [-119.2, 152.2]
+ },
+ "legs": [
+  ["den", "n1"],
+  ["n1", "n2"],
+  ["n1", "s0"],
+  ["n2", "m1"],
+  ["m1", "b0"],
+  ["b0", "sb"],
+  ["b0", "far"],
+  ["sb", "nn"],
+  ["nn", "n2"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "s0",
+   "kind": "round the skip"
+  },
+  {
+   "node": "n2",
+   "kind": "beetles"
+  },
+  {
+   "node": "m1",
+   "kind": "crumbs"
+  }
+ ],
+ "bask": [],
+ "cover": ["den", "far"],
+ "lookouts": [
+  {
+   "id": "forecourt_bin",
+   "nodes": [
+    "sb"
+   ],
+   "standing": [
+    {
+     "x": -103.32,
+     "y": 152.27,
+     "from": [-100, 150]
+    },
+    {
+     "x": -108.96,
+     "y": 136.76,
+     "from": [-106, 136]
+    },
+    {
+     "x": -130.18,
+     "y": 162.04,
+     "from": [-130, 170]
+    }
+   ],
+   "near": [
+    {
+     "x": -127.6,
+     "y": 158.98,
+     "from": [-128, 160]
+    }
+   ]
+  }
+ ],
+ "face": {
+  "sb": 6
+ },
+ "perch": {
+  "sb": {
+   "prop": "binOpen",
+   "piece": "station.nmc_bin_stream",
+   "x": -120.22,
+   "y": 149.4,
+   "height": 0.92
+  }
+ },
+ "waterEntries": [],
+ "note": "It lives under the back of the store. The bin at -151.7,132.6 stands against walls on its open side, so nothing climbs it."
+}

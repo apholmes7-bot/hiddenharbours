@@ -1,0 +1,17 @@
+{
+ "id": "wildlife.beaver", "idIsProposal": true, "displayName": "Beaver", "idle": "stand", "takesTurns": true,
+ "beatSeconds": 45,
+ "travel": { "farMetres": 99, "far": "walk", "near": "walk", "swim": "swim", "carry": ["drag", "haul"], "leave": "surface" },
+ "out": [[17.6, 5.4]],
+ "momentHours": [[18, 5]],
+ "share": 1,
+ "bask": null,
+ "acts": {
+  "cut": { "filler": "gnaw", "phrases": [[{ "s": "gnaw", "t": [6, 10] }, { "s": "sitdown" }, { "s": "feed", "t": [6, 10] }, { "s": "sitdown", "rev": true }]] },
+  "door": { "filler": "under", "phrases": [[{ "s": "dive" }, { "s": "under", "hide": 1, "t": [1, 1] }]] },
+  "roam": { "filler": "float", "phrases": [[{ "s": "float", "t": [6, 14], "free": 1 }]] },
+  "moment": { "filler": "stand", "phrases": [[{ "s": "drag", "t": [0, 0] }, { "s": "haul", "t": [0, 0] }]] }
+ },
+ "staysHome": { "wind": 15, "sea01": 0.85, "rain": 0.85, "snow": 0.85, "visibility": 0.05 },
+ "react": { "look": 12, "leave": 6, "upwind": 1.5, "downwind": 0.7, "fullScentWind": 4, "stillSpeed": 0.15, "startleSpeed": 1.4, "sprintSpeed": 3.4, "alertSeconds": 3, "settleSeconds": 6, "walkSeconds": 12, "fleeSeconds": 5, "hideSeconds": 25, "returnSeconds": 12 }
+}

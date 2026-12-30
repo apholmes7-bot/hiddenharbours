@@ -8,22 +8,8 @@ namespace HiddenHarbours.Art
     /// 2026-08-16: "slight occlusion, you always know where you are, never lose your character").
     /// In the shipped game that set is exactly one: the fisher.
     ///
-    /// <para>Exists for the same two narrow reasons <see cref="ReflectionRegistry"/> does:</para>
-    ///
-    /// <list type="number">
-    /// <item><b>The zero-cost guarantee.</b> <see cref="SilhouetteMaskFeature"/> consults
-    /// <see cref="Count"/> and enqueues the mask pass only when something is actually silhouetted, so
-    /// a scene with no player — the menu, a bare art scene, every EditMode fixture — pays nothing at
-    /// all (CLAUDE.md rule 7).</item>
-    /// <item><b>Membership is EXPLICIT.</b> A renderer joins the mask list only by carrying
-    /// <see cref="RenderingLayer"/>, which only <see cref="SilhouetteMaskSource"/> sets. The
-    /// <c>HHSilhouette</c> LightMode tag alone would be *sufficient today* — nothing but the mask
-    /// material uses that shader — and that is precisely why the bit is here anyway: "sufficient
-    /// today" is what the displaced water believed about the water shader before the flat Sea sprite
-    /// shared it, and what the reflection pass believed before every tree turned out to carry an
-    /// HHReflect pass. The bit costs one assignment and makes the set impossible to join by
-    /// accident.</item>
-    /// </list>
+    /// The red channel belongs to these sources. Standing SpriteShadow children
+    /// use the same layer and tag for the independent green height channel.
     ///
     /// <para><b>Why there is no cap.</b> <see cref="ReflectionRegistry"/> needs
     /// <c>MaxReflectors</c> because "reflective" is a property someone can put on any prefab and the
@@ -45,8 +31,7 @@ namespace HiddenHarbours.Art
         static readonly List<SilhouetteMaskSource> s_Live = new List<SilhouetteMaskSource>();
         static Texture2D s_ClearFallback;
 
-        /// <summary>How many silhouette sources are live. The feature's cheap gate — 0 means the pass
-        /// is never enqueued and the foliage's own read is switched off at the global (see
+        /// <summary>How many silhouette sources are live. The foliage read gate (see
         /// <see cref="SilhouetteShaderIds.Params"/>).</summary>
         public static int Count => s_Live.Count;
 

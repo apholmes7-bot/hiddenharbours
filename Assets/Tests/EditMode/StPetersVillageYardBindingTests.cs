@@ -9,11 +9,11 @@ namespace HiddenHarbours.Tests.EditMode
     public sealed class StPetersVillageYardBindingTests
     {
         [Test]
-        public void OnlyFiveActiveYardsBindV1Data()
+        public void SevenActiveYardsBindV1Data()
         {
-            foreach (string name in new[] { "School", "GeneralStore", "SageCottage", "HarbourGable", "WhiteGable" })
+            foreach (string name in new[] { "School", "GeneralStore", "SageCottage", "HarbourGable", "WhiteGable", "WhiteFarmhouse", "RedSaltbox" })
                 Assert.That(StPetersVillageYards.TryKey(name, out _), Is.True, name);
-            foreach (string name in new[] { "WhiteFarmhouse", "RedSaltbox", "PostOffice", "CreamSaltbox", "GinnyPlot", "CamperLot" })
+            foreach (string name in new[] { "PostOffice", "CreamSaltbox", "GinnyPlot", "CamperLot" })
                 Assert.That(StPetersVillageYards.TryKey(name, out _), Is.False, name);
         }
 

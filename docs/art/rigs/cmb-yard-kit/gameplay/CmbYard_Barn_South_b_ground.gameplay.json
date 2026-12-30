@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Barn_South_b_ground",
+ "kind": "cmbYardGround",
+ "name": "Milk cans waiting at the barn door",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_south_farm_barn",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -299.5,
+  -175.5
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Barn_South_b_ground.png",
+  "w": 99,
+  "h": 22,
+  "pivotPx": [
+   49,
+   9
+  ],
+  "pivotUnity": [
+   0.494949,
+   0.590909
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 1.83,
+  "d": 0.88
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

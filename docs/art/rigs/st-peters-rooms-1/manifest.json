@@ -1,0 +1,1098 @@
+{
+ "kit": "st-peters-rooms-1",
+ "pixelsPerMetre": 32,
+ "elevationDeg": 40,
+ "pivot": "the footprint’s centre at that storey’s floor, in pixels from the top left",
+ "rooms": {
+  "Room_teachers_cape": {
+   "sheet": "sheets/Room_teachers_cape.png",
+   "size": [ 228, 216 ],
+   "pivot": [ 114, 151 ],
+   "bytes": 196992,
+   "strips": {
+    "sheet": "sheets/Room_teachers_cape_parts.png",
+    "size": [ 14, 86 ],
+    "bytes": 4816,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 6, 48 ],
+      "pivot": [ -24, -7 ],
+      "sortsAt": 2.8
+     },
+     {
+      "id": "part2",
+      "rect": [ 7, 0, 6, 86 ],
+      "pivot": [ -24, 79 ],
+      "sortsAt": 0.325
+     }
+    ]
+   }
+  },
+  "Room_teachers_cape_upper": {
+   "sheet": "sheets/Room_teachers_cape_upper.png",
+   "size": [ 228, 159 ],
+   "pivot": [ 114, 94 ],
+   "bytes": 145008,
+   "strips": {
+    "sheet": "sheets/Room_teachers_cape_upper_parts.png",
+    "size": [ 164, 103 ],
+    "bytes": 67568,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 29, 25 ],
+      "pivot": [ 106, -6 ],
+      "sortsAt": 1.5
+     },
+     {
+      "id": "rail2",
+      "rect": [ 30, 0, 3, 84 ],
+      "pivot": [ 77, 53 ],
+      "sortsAt": 1.45
+     },
+     {
+      "id": "part3",
+      "rect": [ 34, 0, 16, 28 ],
+      "pivot": [ 74, 53 ],
+      "sortsAt": -1.24
+     },
+     {
+      "id": "part4",
+      "rect": [ 51, 0, 80, 28 ],
+      "pivot": [ 29, 53 ],
+      "sortsAt": -1.24
+     },
+     {
+      "id": "part5",
+      "rect": [ 132, 0, 26, 28 ],
+      "pivot": [ -80, 53 ],
+      "sortsAt": -1.24
+     },
+     {
+      "id": "part6",
+      "rect": [ 159, 0, 4, 103 ],
+      "pivot": [ -28, 48 ],
+      "sortsAt": 2.8
+     }
+    ]
+   }
+  },
+  "Room_nurses_ell": {
+   "sheet": "sheets/Room_nurses_ell.png",
+   "size": [ 196, 297 ],
+   "pivot": [ 98, 162 ],
+   "bytes": 232848,
+   "strips": {
+    "sheet": "sheets/Room_nurses_ell_parts.png",
+    "size": [ 263, 49 ],
+    "bytes": 51548,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 23, 28 ],
+      "pivot": [ 31, -44 ],
+      "sortsAt": 3.46
+     },
+     {
+      "id": "part2",
+      "rect": [ 24, 0, 67, 28 ],
+      "pivot": [ -21, -44 ],
+      "sortsAt": 3.46
+     },
+     {
+      "id": "part3",
+      "rect": [ 92, 0, 99, 28 ],
+      "pivot": [ 90, 42 ],
+      "sortsAt": -0.69
+     },
+     {
+      "id": "part4",
+      "rect": [ 192, 0, 21, 28 ],
+      "pivot": [ -39, 42 ],
+      "sortsAt": -0.69
+     },
+     {
+      "id": "part5",
+      "rect": [ 214, 0, 4, 49 ],
+      "pivot": [ 21, 2 ],
+      "sortsAt": 3.3
+     },
+     {
+      "id": "part6",
+      "rect": [ 219, 0, 24, 28 ],
+      "pivot": [ 90, 6 ],
+      "sortsAt": 1.04
+     },
+     {
+      "id": "part7",
+      "rect": [ 244, 0, 18, 28 ],
+      "pivot": [ 37, 6 ],
+      "sortsAt": 1.04
+     }
+    ]
+   }
+  },
+  "Room_nurses_ell_upper": {
+   "sheet": "sheets/Room_nurses_ell_upper.png",
+   "size": [ 196, 238 ],
+   "pivot": [ 98, 163 ],
+   "bytes": 186592,
+   "strips": {
+    "sheet": "sheets/Room_nurses_ell_upper_parts.png",
+    "size": [ 133, 127 ],
+    "bytes": 67564,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 29, 24 ],
+      "pivot": [ -61, 5 ],
+      "sortsAt": 0.95
+     },
+     {
+      "id": "rail2",
+      "rect": [ 30, 0, 3, 84 ],
+      "pivot": [ -59, 64 ],
+      "sortsAt": 0.9
+     },
+     {
+      "id": "part3",
+      "rect": [ 34, 0, 31, 29 ],
+      "pivot": [ 90, 68 ],
+      "sortsAt": -1.94
+     },
+     {
+      "id": "part4",
+      "rect": [ 66, 0, 35, 29 ],
+      "pivot": [ 30, 68 ],
+      "sortsAt": -1.94
+     },
+     {
+      "id": "part5",
+      "rect": [ 102, 0, 25, 29 ],
+      "pivot": [ -34, 68 ],
+      "sortsAt": -1.94
+     },
+     {
+      "id": "part6",
+      "rect": [ 128, 0, 4, 127 ],
+      "pivot": [ 10, 62 ],
+      "sortsAt": 3.3
+     }
+    ]
+   }
+  },
+  "Room_island_hall": {
+   "sheet": "sheets/Room_island_hall.png",
+   "size": [ 428, 277 ],
+   "pivot": [ 214, 181 ],
+   "bytes": 474224,
+   "strips": {
+    "sheet": "sheets/Room_island_hall_parts.png",
+    "size": [ 233, 52 ],
+    "bytes": 48464,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 5, 41 ],
+      "pivot": [ -100, -45 ],
+      "sortsAt": 4.3
+     },
+     {
+      "id": "part2",
+      "rect": [ 6, 0, 5, 52 ],
+      "pivot": [ -100, 7 ],
+      "sortsAt": 2.15
+     },
+     {
+      "id": "part3",
+      "rect": [ 12, 0, 5, 34 ],
+      "pivot": [ -100, 41 ],
+      "sortsAt": -0.325
+     },
+     {
+      "id": "part4",
+      "rect": [ 18, 0, 5, 27 ],
+      "pivot": [ -100, 68 ],
+      "sortsAt": -2.025
+     },
+     {
+      "id": "part5",
+      "rect": [ 24, 0, 5, 27 ],
+      "pivot": [ -100, 111 ],
+      "sortsAt": -4.15
+     },
+     {
+      "id": "part6",
+      "rect": [ 30, 0, 100, 25 ],
+      "pivot": [ -105, 39 ],
+      "sortsAt": -0.69
+     },
+     {
+      "id": "part7",
+      "rect": [ 131, 0, 101, 25 ],
+      "pivot": [ -104, -3 ],
+      "sortsAt": 1.36
+     }
+    ]
+   }
+  },
+  "Room_school": {
+   "sheet": "sheets/Room_school.png",
+   "size": [ 208, 222 ],
+   "pivot": [ 104, 141 ],
+   "bytes": 184704,
+   "strips": {
+    "sheet": "sheets/Room_school_parts.png",
+    "size": [ 170, 28 ],
+    "bytes": 19040,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 77, 28 ],
+      "pivot": [ 95, -17 ],
+      "sortsAt": 2.16
+     },
+     {
+      "id": "part2",
+      "rect": [ 78, 0, 77, 28 ],
+      "pivot": [ -18, -17 ],
+      "sortsAt": 2.16
+     },
+     {
+      "id": "part3",
+      "rect": [ 156, 0, 6, 25 ],
+      "pivot": [ 46, -48 ],
+      "sortsAt": 3.615
+     },
+     {
+      "id": "part4",
+      "rect": [ 163, 0, 6, 27 ],
+      "pivot": [ 46, -21 ],
+      "sortsAt": 2.325
+     }
+    ]
+   }
+  },
+  "Room_white_gable": {
+   "sheet": "sheets/Room_white_gable.png",
+   "size": [ 224, 272 ],
+   "pivot": [ 112, 182 ],
+   "bytes": 243712,
+   "strips": {
+    "sheet": "sheets/Room_white_gable_parts.png",
+    "size": [ 185, 73 ],
+    "bytes": 54020,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 74, 28 ],
+      "pivot": [ 72, 19 ],
+      "sortsAt": 0.41
+     },
+     {
+      "id": "part2",
+      "rect": [ 75, 0, 66, 28 ],
+      "pivot": [ -37, 19 ],
+      "sortsAt": 0.41
+     },
+     {
+      "id": "part3",
+      "rect": [ 142, 0, 4, 73 ],
+      "pivot": [ -36, 103 ],
+      "sortsAt": -1.45
+     },
+     {
+      "id": "part4",
+      "rect": [ 147, 0, 23, 28 ],
+      "pivot": [ -38, 56 ],
+      "sortsAt": -1.39
+     },
+     {
+      "id": "part5",
+      "rect": [ 171, 0, 13, 28 ],
+      "pivot": [ -90, 56 ],
+      "sortsAt": -1.39
+     }
+    ]
+   }
+  },
+  "Room_white_gable_upper": {
+   "sheet": "sheets/Room_white_gable_upper.png",
+   "size": [ 224, 286 ],
+   "pivot": [ 112, 196 ],
+   "bytes": 256256,
+   "strips": {
+    "sheet": "sheets/Room_white_gable_upper_parts.png",
+    "size": [ 161, 160 ],
+    "bytes": 103040,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 28, 26 ],
+      "pivot": [ 103, 25 ],
+      "sortsAt": 0
+     },
+     {
+      "id": "rail2",
+      "rect": [ 29, 0, 4, 83 ],
+      "pivot": [ 76, 83 ],
+      "sortsAt": -0.05
+     },
+     {
+      "id": "part3",
+      "rect": [ 34, 0, 42, 28 ],
+      "pivot": [ 74, 83 ],
+      "sortsAt": -2.69
+     },
+     {
+      "id": "part4",
+      "rect": [ 77, 0, 35, 28 ],
+      "pivot": [ 3, 83 ],
+      "sortsAt": -2.69
+     },
+     {
+      "id": "part5",
+      "rect": [ 113, 0, 42, 28 ],
+      "pivot": [ -61, 83 ],
+      "sortsAt": -2.69
+     },
+     {
+      "id": "part6",
+      "rect": [ 156, 0, 4, 160 ],
+      "pivot": [ -9, 79 ],
+      "sortsAt": 4.035
+     }
+    ]
+   }
+  },
+  "Room_red_saltbox": {
+   "sheet": "sheets/Room_red_saltbox.png",
+   "size": [ 228, 248 ],
+   "pivot": [ 114, 156 ],
+   "bytes": 226176,
+   "strips": {
+    "sheet": "sheets/Room_red_saltbox_parts.png",
+    "size": [ 182, 56 ],
+    "bytes": 40768,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 5, 56 ],
+      "pivot": [ 28, -27 ],
+      "sortsAt": 4.14
+     },
+     {
+      "id": "part2",
+      "rect": [ 6, 0, 5, 35 ],
+      "pivot": [ 28, 8 ],
+      "sortsAt": 1.395
+     },
+     {
+      "id": "part3",
+      "rect": [ 12, 0, 5, 48 ],
+      "pivot": [ 28, 56 ],
+      "sortsAt": -0.275
+     },
+     {
+      "id": "part4",
+      "rect": [ 18, 0, 5, 51 ],
+      "pivot": [ 28, 107 ],
+      "sortsAt": -2.725
+     },
+     {
+      "id": "part5",
+      "rect": [ 24, 0, 79, 25 ],
+      "pivot": [ 105, 41 ],
+      "sortsAt": -0.79
+     },
+     {
+      "id": "part6",
+      "rect": [ 104, 0, 77, 25 ],
+      "pivot": [ 105, -4 ],
+      "sortsAt": 1.41
+     }
+    ]
+   }
+  },
+  "Room_cream_saltbox": {
+   "sheet": "sheets/Room_cream_saltbox.png",
+   "size": [ 224, 272 ],
+   "pivot": [ 112, 182 ],
+   "bytes": 243712,
+   "strips": {
+    "sheet": "sheets/Room_cream_saltbox_parts.png",
+    "size": [ 196, 61 ],
+    "bytes": 47824,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 21, 28 ],
+      "pivot": [ 103, 18 ],
+      "sortsAt": 0.46
+     },
+     {
+      "id": "part2",
+      "rect": [ 22, 0, 42, 28 ],
+      "pivot": [ 53, 18 ],
+      "sortsAt": 0.46
+     },
+     {
+      "id": "part3",
+      "rect": [ 65, 0, 49, 28 ],
+      "pivot": [ -24, 18 ],
+      "sortsAt": 0.46
+     },
+     {
+      "id": "part4",
+      "rect": [ 115, 0, 6, 33 ],
+      "pivot": [ 38, -48 ],
+      "sortsAt": 4.035
+     },
+     {
+      "id": "part5",
+      "rect": [ 122, 0, 6, 61 ],
+      "pivot": [ 38, 13 ],
+      "sortsAt": 2.425
+     },
+     {
+      "id": "part6",
+      "rect": [ 129, 0, 66, 24 ],
+      "pivot": [ 103, -17 ],
+      "sortsAt": 2.01
+     }
+    ]
+   }
+  },
+  "Room_cream_saltbox_upper": {
+   "sheet": "sheets/Room_cream_saltbox_upper.png",
+   "size": [ 224, 286 ],
+   "pivot": [ 112, 196 ],
+   "bytes": 256256,
+   "strips": {
+    "sheet": "sheets/Room_cream_saltbox_upper_parts.png",
+    "size": [ 160, 159 ],
+    "bytes": 101760,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 28, 26 ],
+      "pivot": [ -75, 25 ],
+      "sortsAt": 0
+     },
+     {
+      "id": "rail2",
+      "rect": [ 29, 0, 4, 83 ],
+      "pivot": [ -72, 83 ],
+      "sortsAt": -0.05
+     },
+     {
+      "id": "part3",
+      "rect": [ 34, 0, 31, 28 ],
+      "pivot": [ 103, 84 ],
+      "sortsAt": -2.74
+     },
+     {
+      "id": "part4",
+      "rect": [ 66, 0, 57, 28 ],
+      "pivot": [ 43, 84 ],
+      "sortsAt": -2.74
+     },
+     {
+      "id": "part5",
+      "rect": [ 124, 0, 30, 28 ],
+      "pivot": [ -43, 84 ],
+      "sortsAt": -2.74
+     },
+     {
+      "id": "part6",
+      "rect": [ 155, 0, 4, 159 ],
+      "pivot": [ 5, 78 ],
+      "sortsAt": 4.035
+     }
+    ]
+   }
+  },
+  "Room_harbour_gable": {
+   "sheet": "sheets/Room_harbour_gable.png",
+   "size": [ 270, 235 ],
+   "pivot": [ 135, 163 ],
+   "bytes": 253800,
+   "strips": {
+    "sheet": "sheets/Room_harbour_gable_parts.png",
+    "size": [ 80, 38 ],
+    "bytes": 12160,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 6, 38 ],
+      "pivot": [ 64, -25 ],
+      "sortsAt": 3.16
+     },
+     {
+      "id": "part2",
+      "rect": [ 7, 0, 6, 26 ],
+      "pivot": [ 64, 1 ],
+      "sortsAt": 1.225
+     },
+     {
+      "id": "part3",
+      "rect": [ 14, 0, 65, 25 ],
+      "pivot": [ 126, 3 ],
+      "sortsAt": 1.06
+     }
+    ]
+   }
+  },
+  "Room_harbour_gable_upper": {
+   "sheet": "sheets/Room_harbour_gable_upper.png",
+   "size": [ 270, 183 ],
+   "pivot": [ 135, 111 ],
+   "bytes": 197640,
+   "strips": {
+    "sheet": "sheets/Room_harbour_gable_upper_parts.png",
+    "size": [ 205, 118 ],
+    "bytes": 96760,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 28, 25 ],
+      "pivot": [ -98, 0 ],
+      "sortsAt": 1.2
+     },
+     {
+      "id": "rail2",
+      "rect": [ 29, 0, 3, 84 ],
+      "pivot": [ -95, 59 ],
+      "sortsAt": 1.15
+     },
+     {
+      "id": "part3",
+      "rect": [ 33, 0, 57, 28 ],
+      "pivot": [ 126, 60 ],
+      "sortsAt": -1.59
+     },
+     {
+      "id": "part4",
+      "rect": [ 91, 0, 58, 28 ],
+      "pivot": [ 40, 60 ],
+      "sortsAt": -1.59
+     },
+     {
+      "id": "part5",
+      "rect": [ 150, 0, 49, 28 ],
+      "pivot": [ -46, 60 ],
+      "sortsAt": -1.59
+     },
+     {
+      "id": "part6",
+      "rect": [ 200, 0, 4, 118 ],
+      "pivot": [ 16, 55 ],
+      "sortsAt": 3.16
+     }
+    ]
+   }
+  },
+  "Room_sage_cottage": {
+   "sheet": "sheets/Room_sage_cottage.png",
+   "size": [ 216, 233 ],
+   "pivot": [ 108, 147 ],
+   "bytes": 201312,
+   "strips": {
+    "sheet": "sheets/Room_sage_cottage_parts.png",
+    "size": [ 88, 74 ],
+    "bytes": 26048,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 5, 45 ],
+      "pivot": [ -28, -31 ],
+      "sortsAt": 3.825
+     },
+     {
+      "id": "part2",
+      "rect": [ 6, 0, 5, 56 ],
+      "pivot": [ -28, 25 ],
+      "sortsAt": 1.475
+     },
+     {
+      "id": "part3",
+      "rect": [ 12, 0, 5, 74 ],
+      "pivot": [ -28, 99 ],
+      "sortsAt": -1.225
+     },
+     {
+      "id": "part4",
+      "rect": [ 18, 0, 69, 25 ],
+      "pivot": [ -30, 5 ],
+      "sortsAt": 0.96
+     }
+    ]
+   }
+  },
+  "Room_basil_house": {
+   "sheet": "sheets/Room_basil_house.png",
+   "size": [ 224, 272 ],
+   "pivot": [ 112, 182 ],
+   "bytes": 243712,
+   "strips": {
+    "sheet": "sheets/Room_basil_house_parts.png",
+    "size": [ 117, 114 ],
+    "bytes": 53352,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 6, 30 ],
+      "pivot": [ -10, -9 ],
+      "sortsAt": 1.9
+     },
+     {
+      "id": "part2",
+      "rect": [ 7, 0, 6, 114 ],
+      "pivot": [ -10, 105 ],
+      "sortsAt": 0.5
+     },
+     {
+      "id": "part3",
+      "rect": [ 14, 0, 90, 24 ],
+      "pivot": [ -13, -16 ],
+      "sortsAt": 1.96
+     },
+     {
+      "id": "part4",
+      "rect": [ 105, 0, 5, 37 ],
+      "pivot": [ -36, -44 ],
+      "sortsAt": 4.035
+     },
+     {
+      "id": "part5",
+      "rect": [ 111, 0, 5, 26 ],
+      "pivot": [ -36, -18 ],
+      "sortsAt": 2.125
+     }
+    ]
+   }
+  },
+  "Room_basil_house_upper": {
+   "sheet": "sheets/Room_basil_house_upper.png",
+   "size": [ 224, 291 ],
+   "pivot": [ 112, 201 ],
+   "bytes": 260736,
+   "strips": {
+    "sheet": "sheets/Room_basil_house_upper_parts.png",
+    "size": [ 154, 159 ],
+    "bytes": 97944,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 28, 26 ],
+      "pivot": [ 103, 25 ],
+      "sortsAt": 0
+     },
+     {
+      "id": "rail2",
+      "rect": [ 29, 0, 4, 83 ],
+      "pivot": [ 76, 83 ],
+      "sortsAt": -0.05
+     },
+     {
+      "id": "part3",
+      "rect": [ 34, 0, 30, 28 ],
+      "pivot": [ 73, 84 ],
+      "sortsAt": -2.74
+     },
+     {
+      "id": "part4",
+      "rect": [ 65, 0, 51, 28 ],
+      "pivot": [ 14, 84 ],
+      "sortsAt": -2.74
+     },
+     {
+      "id": "part5",
+      "rect": [ 117, 0, 31, 28 ],
+      "pivot": [ -72, 84 ],
+      "sortsAt": -2.74
+     },
+     {
+      "id": "part6",
+      "rect": [ 149, 0, 4, 159 ],
+      "pivot": [ -14, 78 ],
+      "sortsAt": 4.035
+     }
+    ]
+   }
+  },
+  "Room_white_farmhouse": {
+   "sheet": "sheets/Room_white_farmhouse.png",
+   "size": [ 250, 307 ],
+   "pivot": [ 125, 202 ],
+   "bytes": 307000,
+   "strips": {
+    "sheet": "sheets/Room_white_farmhouse_parts.png",
+    "size": [ 226, 119 ],
+    "bytes": 107576,
+    "pieces": [
+     {
+      "id": "part1",
+      "rect": [ 0, 0, 6, 55 ],
+      "pivot": [ 27, -41 ],
+      "sortsAt": 4.77
+     },
+     {
+      "id": "part2",
+      "rect": [ 7, 0, 6, 56 ],
+      "pivot": [ 27, 15 ],
+      "sortsAt": 1.975
+     },
+     {
+      "id": "part3",
+      "rect": [ 14, 0, 6, 105 ],
+      "pivot": [ 27, 120 ],
+      "sortsAt": -0.725
+     },
+     {
+      "id": "part4",
+      "rect": [ 21, 0, 6, 43 ],
+      "pivot": [ -21, -53 ],
+      "sortsAt": 4.77
+     },
+     {
+      "id": "part5",
+      "rect": [ 28, 0, 6, 54 ],
+      "pivot": [ -21, 1 ],
+      "sortsAt": 2.575
+     },
+     {
+      "id": "part6",
+      "rect": [ 35, 0, 6, 119 ],
+      "pivot": [ -21, 120 ],
+      "sortsAt": 0
+     },
+     {
+      "id": "part7",
+      "rect": [ 42, 0, 90, 25 ],
+      "pivot": [ 116, 12 ],
+      "sortsAt": 0.61
+     },
+     {
+      "id": "part8",
+      "rect": [ 133, 0, 92, 24 ],
+      "pivot": [ -24, -13 ],
+      "sortsAt": 1.81
+     }
+    ]
+   }
+  },
+  "Room_white_farmhouse_upper": {
+   "sheet": "sheets/Room_white_farmhouse_upper.png",
+   "size": [ 250, 324 ],
+   "pivot": [ 125, 219 ],
+   "bytes": 324000,
+   "strips": {
+    "sheet": "sheets/Room_white_farmhouse_upper_parts.png",
+    "size": [ 186, 188 ],
+    "bytes": 139872,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 29, 25 ],
+      "pivot": [ 116, 36 ],
+      "sortsAt": -0.55
+     },
+     {
+      "id": "rail2",
+      "rect": [ 30, 0, 4, 83 ],
+      "pivot": [ 88, 94 ],
+      "sortsAt": -0.6
+     },
+     {
+      "id": "part3",
+      "rect": [ 35, 0, 35, 29 ],
+      "pivot": [ 85, 97 ],
+      "sortsAt": -3.36
+     },
+     {
+      "id": "part4",
+      "rect": [ 71, 0, 61, 29 ],
+      "pivot": [ 21, 97 ],
+      "sortsAt": -3.36
+     },
+     {
+      "id": "part5",
+      "rect": [ 133, 0, 47, 29 ],
+      "pivot": [ -69, 97 ],
+      "sortsAt": -3.36
+     },
+     {
+      "id": "part6",
+      "rect": [ 181, 0, 4, 188 ],
+      "pivot": [ -8, 92 ],
+      "sortsAt": 4.77
+     }
+    ]
+   }
+  },
+  "Room_ginny_cottage": {
+   "sheet": "sheets/Room_ginny_cottage.png",
+   "size": [ 296, 248 ],
+   "pivot": [ 148, 171 ],
+   "bytes": 293632,
+   "strips": {
+    "sheet": "sheets/Room_ginny_cottage_parts.png",
+    "size": [ 260, 91 ],
+    "bytes": 94640,
+    "pieces": [
+     {
+      "id": "stairRail",
+      "rect": [ 0, 0, 93, 91 ],
+      "pivot": [ -10, 136 ],
+      "sortsAt": 2.22
+     },
+     {
+      "id": "part2",
+      "rect": [ 94, 0, 6, 42 ],
+      "pivot": [ -2, -25 ],
+      "sortsAt": -3.4
+     },
+     {
+      "id": "part3",
+      "rect": [ 101, 0, 6, 44 ],
+      "pivot": [ -2, 23 ],
+      "sortsAt": -0.95
+     },
+     {
+      "id": "part4",
+      "rect": [ 108, 0, 6, 65 ],
+      "pivot": [ -2, 90 ],
+      "sortsAt": 1.25
+     },
+     {
+      "id": "part5",
+      "rect": [ 115, 0, 144, 25 ],
+      "pivot": [ 139, 14 ],
+      "sortsAt": -0.51
+     }
+    ]
+   }
+  },
+  "Room_ginny_cottage_upper": {
+   "sheet": "sheets/Room_ginny_cottage_upper.png",
+   "size": [ 296, 219 ],
+   "pivot": [ 148, 142 ],
+   "bytes": 259296,
+   "strips": {
+    "sheet": "sheets/Room_ginny_cottage_upper_parts.png",
+    "size": [ 324, 127 ],
+    "bytes": 164592,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 91, 9 ],
+      "pivot": [ -10, 70 ],
+      "sortsAt": 2.2
+     },
+     {
+      "id": "rail2",
+      "rect": [ 92, 0, 3, 31 ],
+      "pivot": [ -100, 92 ],
+      "sortsAt": 2.25
+     },
+     {
+      "id": "part3",
+      "rect": [ 96, 0, 73, 28 ],
+      "pivot": [ 139, 64 ],
+      "sortsAt": 1.79
+     },
+     {
+      "id": "part4",
+      "rect": [ 170, 0, 16, 28 ],
+      "pivot": [ 37, 64 ],
+      "sortsAt": 1.79
+     },
+     {
+      "id": "part5",
+      "rect": [ 187, 0, 131, 28 ],
+      "pivot": [ -8, 64 ],
+      "sortsAt": 1.79
+     },
+     {
+      "id": "part6",
+      "rect": [ 319, 0, 4, 127 ],
+      "pivot": [ 29, 60 ],
+      "sortsAt": -3.4
+     }
+    ]
+   }
+  },
+  "Room_general_store_flat_upper": {
+   "sheet": "sheets/Room_general_store_flat_upper.png",
+   "size": [ 260, 309 ],
+   "pivot": [ 130, 203 ],
+   "bytes": 321360,
+   "strips": {
+    "sheet": "sheets/Room_general_store_flat_upper_parts.png",
+    "size": [ 420, 89 ],
+    "bytes": 149520,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 30, 25 ],
+      "pivot": [ 122, 36 ],
+      "sortsAt": -0.55
+     },
+     {
+      "id": "rail2",
+      "rect": [ 31, 0, 3, 83 ],
+      "pivot": [ 93, 95 ],
+      "sortsAt": -0.6
+     },
+     {
+      "id": "part3",
+      "rect": [ 35, 0, 36, 28 ],
+      "pivot": [ 90, 98 ],
+      "sortsAt": -3.44
+     },
+     {
+      "id": "part4",
+      "rect": [ 72, 0, 57, 28 ],
+      "pivot": [ 22, 98 ],
+      "sortsAt": -3.44
+     },
+     {
+      "id": "part5",
+      "rect": [ 130, 0, 55, 28 ],
+      "pivot": [ -67, 98 ],
+      "sortsAt": -3.44
+     },
+     {
+      "id": "part6",
+      "rect": [ 186, 0, 5, 55 ],
+      "pivot": [ -12, -41 ],
+      "sortsAt": 4.8
+     },
+     {
+      "id": "part7",
+      "rect": [ 192, 0, 5, 45 ],
+      "pivot": [ -12, 4 ],
+      "sortsAt": 1.975
+     },
+     {
+      "id": "part8",
+      "rect": [ 198, 0, 5, 89 ],
+      "pivot": [ -12, 93 ],
+      "sortsAt": -0.225
+     },
+     {
+      "id": "part9",
+      "rect": [ 204, 0, 107, 25 ],
+      "pivot": [ -15, 42 ],
+      "sortsAt": -0.84
+     },
+     {
+      "id": "part10",
+      "rect": [ 312, 0, 107, 25 ],
+      "pivot": [ -15, -3 ],
+      "sortsAt": 1.36
+     }
+    ]
+   }
+  },
+  "Room_post_office_loft_upper": {
+   "sheet": "sheets/Room_post_office_loft_upper.png",
+   "size": [ 228, 271 ],
+   "pivot": [ 114, 181 ],
+   "bytes": 247152,
+   "strips": {
+    "sheet": "sheets/Room_post_office_loft_upper_parts.png",
+    "size": [ 259, 118 ],
+    "bytes": 122248,
+    "pieces": [
+     {
+      "id": "rail1",
+      "rect": [ 0, 0, 30, 26 ],
+      "pivot": [ -76, 26 ],
+      "sortsAt": -0.05
+     },
+     {
+      "id": "rail2",
+      "rect": [ 31, 0, 3, 80 ],
+      "pivot": [ -74, 82 ],
+      "sortsAt": -0.1
+     },
+     {
+      "id": "part3",
+      "rect": [ 35, 0, 34, 28 ],
+      "pivot": [ 106, 83 ],
+      "sortsAt": -2.69
+     },
+     {
+      "id": "part4",
+      "rect": [ 70, 0, 46, 28 ],
+      "pivot": [ 43, 83 ],
+      "sortsAt": -2.69
+     },
+     {
+      "id": "part5",
+      "rect": [ 117, 0, 39, 28 ],
+      "pivot": [ -35, 83 ],
+      "sortsAt": -2.69
+     },
+     {
+      "id": "part6",
+      "rect": [ 157, 0, 6, 42 ],
+      "pivot": [ 22, -39 ],
+      "sortsAt": 4.05
+     },
+     {
+      "id": "part7",
+      "rect": [ 164, 0, 6, 118 ],
+      "pivot": [ 22, 79 ],
+      "sortsAt": 1.875
+     },
+     {
+      "id": "part8",
+      "rect": [ 171, 0, 87, 25 ],
+      "pivot": [ 106, -1 ],
+      "sortsAt": 1.26
+     }
+    ]
+   }
+  },
+  "Room_boathouse": {
+   "sheet": "sheets/Room_boathouse.png",
+   "size": [ 158, 198 ],
+   "pivot": [ 79, 127 ],
+   "bytes": 125136,
+   "strips": null
+  },
+  "Room_root_cellar": {
+   "sheet": "sheets/Room_root_cellar.png",
+   "size": [ 94, 116 ],
+   "pivot": [ 47, 83 ],
+   "bytes": 43616,
+   "strips": null
+  },
+  "Room_fuel_shed": {
+   "sheet": "sheets/Room_fuel_shed.png",
+   "size": [ 108, 108 ],
+   "pivot": [ 54, 82 ],
+   "bytes": 46656,
+   "strips": null
+  },
+  "Room_net_loft": {
+   "sheet": "sheets/Room_net_loft.png",
+   "size": [ 136, 176 ],
+   "pivot": [ 68, 116 ],
+   "bytes": 95744,
+   "strips": null
+  },
+  "Room_ice_house": {
+   "sheet": "sheets/Room_ice_house.png",
+   "size": [ 206, 257 ],
+   "pivot": [ 103, 164 ],
+   "bytes": 211768,
+   "strips": null
+  }
+ },
+ "bytes": 7750164
+}

@@ -291,6 +291,8 @@ namespace HiddenHarbours.Tests.EditMode
             // Re-pinned for the wharf extension (2026-12-19): 168 documents (the extension's deck, fittings, fender strings,
             // cleats, ladder picture and lamp); the Ladders transform's child list gains the extension's runtime ladder
             // (Ladder_1) and is the only protected change.
+            // Re-pinned for the two lamps in the middle of the wharf (step night lamps, 2026-12-25): 182 documents (two
+            // posts of seven, under Lamps); no protected document changes.
             Assert.That(scene.SubtreeOf(wharf.FileId).Count, Is.EqualTo(proof.expectedWharfDocuments));
             string text = string.Join("\n", proof.protectedWharfIds.OrderBy(id => id).Select(id => scene.Require(id, "protected wharf document").Text));
             Assert.That(proof.protectedWharfIds.Length, Is.EqualTo(35));

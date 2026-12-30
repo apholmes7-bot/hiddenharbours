@@ -1,0 +1,114 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.trike_200",
+ "title": "Trike",
+ "shape": "pod",
+ "size": [480, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.trike_200",
+   "top_speed": 7,
+   "reverse": 2
+  }
+ ],
+ "speed_full_scale": 8,
+ "stack": [
+  {
+   "piece": "dash_piece.trike_200_frame",
+   "at": [100, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.trike_200_paint",
+   "at": [182, 104],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.trike_200_speed",
+   "at": [216, 16],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.trike_200_lamps",
+   "at": [205, 87],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.trike_200_bars_left",
+   "at": [8, 12],
+   "layer": "wheel"
+  },
+  {
+   "piece": "dash_piece.trike_200_bars_right",
+   "at": [240, 12],
+   "layer": "wheel"
+  },
+  {
+   "piece": "dash_piece.trike_200_wet",
+   "at": [100, 0],
+   "layer": "wet"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [216, 16, 48, 48],
+   "holds": "dash_piece.trike_200_speed",
+   "blank": "dash_piece.trike_200_blank"
+  }
+ ],
+ "tile": null,
+ "phone": {
+  "rows": 104,
+  "x": null,
+  "width": 480,
+  "pedals_from": null,
+  "note": "centred"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [6, 30, 150, 70],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [324, 30, 150, 70],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "lamps",
+   "rect": [218, 60, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [20, 6],
+  "rows": [
+   "........lll.........",
+   ".wwwwwwwdfdwwwwwww..",
+   "ww......www......ww.",
+   "........ddd.........",
+   "........dddl........",
+   ".......ldddd........"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 10198980
+}

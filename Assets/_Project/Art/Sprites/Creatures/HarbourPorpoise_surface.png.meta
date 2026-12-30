@@ -1,0 +1,2902 @@
+fileFormatVersion: 2
+guid: f1287f0136b3e3b74bb8ae8ad67f6140
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 1024
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43317f39f8ea46803b25de8bb48dcb50
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d0
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 590c0795fc98e338618a2e23325e6df3
+      internalID: 21300001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d0
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b25c15dfc2f98c3787845976fd24d0c0
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d0
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 226b236c6cb796fa93dcb45c4d4f65b4
+      internalID: 21300003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d0
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63dee58203badca42849d1c549c75ccb
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d0
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69113f22b5c7e089be301d54b63f1534
+      internalID: 21300005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d0
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3e66c32328b6ab53db35d9454a339bf
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d0
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f06d077247b6b1135903da74ac8908
+      internalID: 21300007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d0
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76b0f8bc32cc6fcfed376e2d4c63fe5b
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d0
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a779b381db5608e2305a825a99d4cd2e
+      internalID: 21300009
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d0
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3240f6dde27d90ffdbffb39371fed6b
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d0
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b98876797d1d03f4748c4819d303d3d
+      internalID: 21300011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d0
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa1d8f182a0ff151eec9d55b967c7774
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d0
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ff3e2a4d4fe728594afcbc842af5ce3
+      internalID: 21300013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d0
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a57e97541939cc5f07c03a8cb8970d2c
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d0
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 406
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de13599e9bfd19ea7d09ae27c07eb55a
+      internalID: 21300015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8930b3cbbb519373375311ba23a4bec
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a56256867a631c6ccbcc45ee851fb98
+      internalID: 21300017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d1
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a42bfac71674bfa9df55e0d113aebadc
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d1
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff50d69541d1e4bcdb0c48fda0786e36
+      internalID: 21300019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d1
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1846a09b57f14b5d1270a35892c99815
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db33e740eb23fc3b47ec12a52b07c0eb
+      internalID: 21300021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e3c7f615157c3bd2717b29f4abe75f4
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d1
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2658e5ff27214879f9237a3ec05f6c3a
+      internalID: 21300023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d1
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 934d170d2291540a88482bad2c59843e
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d1
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 059c1c4c488efc97d51ef2f064a7b04f
+      internalID: 21300025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d1
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bad2085c9dda9ca4e5dab81ef444d5a
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d1
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37b45c33049e93931e3a7955cfeae693
+      internalID: 21300027
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d1
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1919e966cda70b039f56c510e1c76baa
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d1
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abc6611934e9bd7c03a495ec3acf5c38
+      internalID: 21300029
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d1
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c6fc0378dae37ffaa77c4c8b0642cc
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d1
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 348
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 753e55cacc81a5c7eb0e374ec2780105
+      internalID: 21300031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4bb95f8ec0f0196aa8c17694944e65e
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4b1d09abc26694d9222d96239f02b26
+      internalID: 21300033
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d2
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 159831b8483e6830bf5501a41c5a4846
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f978dda179bcfce35abcceef16d0214e
+      internalID: 21300035
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d2
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5ed853b12351154a5c4ebc7232420d4
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d2
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f402963e0865e44b849db4bf57de9dbb
+      internalID: 21300037
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d2
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1fda675e72833e47fd600f7d11721a7
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d2
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4abd3f9abfacd26ea41e210925782a97
+      internalID: 21300039
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d2
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5702f819928968421c96aafe957d8ce
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d2
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6c439343d7240c8b2c99c26974a9a1e
+      internalID: 21300041
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ef585b3781f76e15af1c1b2f0a697da
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d2
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0dc702ef6cb57d0077701bfd397547f
+      internalID: 21300043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d2
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6f09b96a342d5fab388accbcd0b057c
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d2
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00d97d6d82c1cde91c4d2bff630df0ff
+      internalID: 21300045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d2
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16b187d15c2e8eb0f48947b36a7ff293
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d2
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 290
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 765b267fbf0fabdeafa71a6c774a1969
+      internalID: 21300047
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f7e9f707fa49d9cf57c3530a7941fb
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d3
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0c1bdc38c9494f10a27045ac0a6a7a6
+      internalID: 21300049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd89380159c6dc32393308b9b6addf59
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d3
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d0942039d631a68802131106f6b1297
+      internalID: 21300051
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e8cbae51a7b94c3764a1fcb101a38ee
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3686182db0aacd04b01111cb1a0d0c61
+      internalID: 21300053
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d3
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2332f86f8bb005c01183c2185a9ab44
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d3
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13afe700891da96f4181bda540dd0be8
+      internalID: 21300055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d16d754e1939a976089396ac60a30a2
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d3
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58cca5bda726dfda28584d9b2c587b96
+      internalID: 21300057
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d3
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fad9de8f202440e31f59f4814822e69b
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d3
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d3c60800d893ab5f730f6e1df7b196f
+      internalID: 21300059
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d3
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603992d7ae7fcbccb9247c9aab4e6f85
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d3
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db797eaa25f980f827118fbf66ed50ff
+      internalID: 21300061
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d3
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ae51694bf8e1cae5aab90a66b0cacda
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 232
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a349ecd596dcfe6edef129346071f0a1
+      internalID: 21300063
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce82b7ea7561fe88424776c8a43be441
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d4
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f9d8cf5ae2588a2bc6c9aeb47b813f
+      internalID: 21300065
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d4
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b91b71f43fe3beacf18c14eac91e4ee2
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d4
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f8e0edad508d1a87ce68ed3992d6b91
+      internalID: 21300067
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d4
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4d4f575c52577cea7d291584e4837d
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d4
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 657171ddea3b96d369e4aed84b665047
+      internalID: 21300069
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d4
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f0f51150e21e289f81dea524273586d
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d4
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 699a73005d5fcf92fa54446eda7749d8
+      internalID: 21300071
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d4
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4004bc30768527707e2b5d1ca9495e34
+      internalID: 21300072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d4
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09357aad518b3d34eac3605523d40b4c
+      internalID: 21300073
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d4
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5b1dbb79f52891904dd4f17e5ab0920
+      internalID: 21300074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d4
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d683e64066ee7b6f062fbd0092850f71
+      internalID: 21300075
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d4
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f5b18f2a5afd0d22cc02e332dd7d47b
+      internalID: 21300076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d4
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b47d982b6216a134e5e2ec264955000
+      internalID: 21300077
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d4
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08bfd90eebf3697acd8b4eb4b1789803
+      internalID: 21300078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d4
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 174
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d7c49d6c7f031a5101b42cfc701eef3
+      internalID: 21300079
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f542df28ea04d3a662700a03688acabd
+      internalID: 21300080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d5
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c79ce763c044da7fba358c9e5fa0d651
+      internalID: 21300081
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d5
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a63e4c92e6b4238d5a4dda0e23b8303
+      internalID: 21300082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d5
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bf9890cc186ce891921f9f03622acf0
+      internalID: 21300083
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf92ee67e6c4a86843e2acd5d88e29c
+      internalID: 21300084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d5
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf5ed80a9fae1c85594f9a3708222e7
+      internalID: 21300085
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d5
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5bdf4f0ae533389c8dd03a87027fb8
+      internalID: 21300086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d5
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 873a7b01c9b126dbd91e3d648f16cfef
+      internalID: 21300087
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b5557249998a2ba6e2fe561830c53d6
+      internalID: 21300088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d5
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd6455375027ca9e4bd7c7f24b3d08ce
+      internalID: 21300089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d5
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccd60d36d318e9fab45cc21af2bf6a99
+      internalID: 21300090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d5
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69227387d0b6fa9b0a986890cc26f85d
+      internalID: 21300091
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d5
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8b47383ae06f974b023a4c05603488b
+      internalID: 21300092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d5
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 754e6a24befaedd6ef0737ee27e4bdc5
+      internalID: 21300093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d5
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccd00a876da0fef9320ca523bdcc3f41
+      internalID: 21300094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 116
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb515c4659f766a78d4575c79326240
+      internalID: 21300095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d993e1890a1c00d6838ba594350fc93d
+      internalID: 21300096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d6
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19a042b2af1e793a6b9d220e9a56c371
+      internalID: 21300097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d6
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3b52b1040110a6cbe28609a864876a3
+      internalID: 21300098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d6
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71b0833b3f20742f08128219c41db3f6
+      internalID: 21300099
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d6
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68156322883407f80882cca3b98d4c82
+      internalID: 21300100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d6
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc9284dc307e55f5a3d2a428ec1699b6
+      internalID: 21300101
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d6
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc2f11254953e897080ccf8538a44e9b
+      internalID: 21300102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d6
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1e43fa093f180c618bd08c5da676cb
+      internalID: 21300103
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6107d8d3318d6df33e74f3479db2fcd
+      internalID: 21300104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d6
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29bc336e539e1194d8d8ea6b4858dbb4
+      internalID: 21300105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de9903d3b266111048d40f362e1e3970
+      internalID: 21300106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d6
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c467d6d5eb5224d381c288d72117254f
+      internalID: 21300107
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d6
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e1de3be9aa80e03be67e4c5c1beb57e
+      internalID: 21300108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d6
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12833a57661feb685896cd8f4ab3d043
+      internalID: 21300109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d6
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b61c089658a32044836a630cf289bc
+      internalID: 21300110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d6
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 58
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d22d4ea4bdf9ffc78e707e1d3b5f8f8
+      internalID: 21300111
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_0_d7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc263ee2e49a21d683ada7f132a12ee6
+      internalID: 21300112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_1_d7
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 275c143ddacaf86395792e1493df0376
+      internalID: 21300113
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_2_d7
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22e727d4f9db108c10d822566372dc0e
+      internalID: 21300114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_3_d7
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f11e79f47040330f0406323d27174c
+      internalID: 21300115
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_4_d7
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ae0dcbed8ed3ada5c5faa4d380c83a8
+      internalID: 21300116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_5_d7
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcbbeb5f65552cba6aa156bccb36e224
+      internalID: 21300117
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_6_d7
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ce5547acd644d37f49b039c0344dae3
+      internalID: 21300118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_roll_7_d7
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa8c25c3c2fd4acd24a12a873c937870
+      internalID: 21300119
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_0_d7
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf36186e0b00a0303e78ad0b0258563
+      internalID: 21300120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_1_d7
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33ef509ef628a2a81f578a94510217d0
+      internalID: 21300121
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_2_d7
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 711fab149393d9fa2d12f057021447f9
+      internalID: 21300122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_3_d7
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c18f92bc2c12a9e9643e237a0be5ce51
+      internalID: 21300123
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_4_d7
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db32b2021046daf6e29bea2ed2233b4
+      internalID: 21300124
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_5_d7
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab4b1b33733d0a22f12ffec18d96c789
+      internalID: 21300125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_6_d7
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01ce96a7a5616b26ee38a87c5c78e07
+      internalID: 21300126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HarbourPorpoise_surface_dive_7_d7
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 60
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7068965517241379}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f3d99bbfc9d404b67526dffb29cb1d
+      internalID: 21300127
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    nameFileIdTable:
+      HarbourPorpoise_surface_roll_0_d0: 21300000
+      HarbourPorpoise_surface_roll_1_d0: 21300001
+      HarbourPorpoise_surface_roll_2_d0: 21300002
+      HarbourPorpoise_surface_roll_3_d0: 21300003
+      HarbourPorpoise_surface_roll_4_d0: 21300004
+      HarbourPorpoise_surface_roll_5_d0: 21300005
+      HarbourPorpoise_surface_roll_6_d0: 21300006
+      HarbourPorpoise_surface_roll_7_d0: 21300007
+      HarbourPorpoise_surface_dive_0_d0: 21300008
+      HarbourPorpoise_surface_dive_1_d0: 21300009
+      HarbourPorpoise_surface_dive_2_d0: 21300010
+      HarbourPorpoise_surface_dive_3_d0: 21300011
+      HarbourPorpoise_surface_dive_4_d0: 21300012
+      HarbourPorpoise_surface_dive_5_d0: 21300013
+      HarbourPorpoise_surface_dive_6_d0: 21300014
+      HarbourPorpoise_surface_dive_7_d0: 21300015
+      HarbourPorpoise_surface_roll_0_d1: 21300016
+      HarbourPorpoise_surface_roll_1_d1: 21300017
+      HarbourPorpoise_surface_roll_2_d1: 21300018
+      HarbourPorpoise_surface_roll_3_d1: 21300019
+      HarbourPorpoise_surface_roll_4_d1: 21300020
+      HarbourPorpoise_surface_roll_5_d1: 21300021
+      HarbourPorpoise_surface_roll_6_d1: 21300022
+      HarbourPorpoise_surface_roll_7_d1: 21300023
+      HarbourPorpoise_surface_dive_0_d1: 21300024
+      HarbourPorpoise_surface_dive_1_d1: 21300025
+      HarbourPorpoise_surface_dive_2_d1: 21300026
+      HarbourPorpoise_surface_dive_3_d1: 21300027
+      HarbourPorpoise_surface_dive_4_d1: 21300028
+      HarbourPorpoise_surface_dive_5_d1: 21300029
+      HarbourPorpoise_surface_dive_6_d1: 21300030
+      HarbourPorpoise_surface_dive_7_d1: 21300031
+      HarbourPorpoise_surface_roll_0_d2: 21300032
+      HarbourPorpoise_surface_roll_1_d2: 21300033
+      HarbourPorpoise_surface_roll_2_d2: 21300034
+      HarbourPorpoise_surface_roll_3_d2: 21300035
+      HarbourPorpoise_surface_roll_4_d2: 21300036
+      HarbourPorpoise_surface_roll_5_d2: 21300037
+      HarbourPorpoise_surface_roll_6_d2: 21300038
+      HarbourPorpoise_surface_roll_7_d2: 21300039
+      HarbourPorpoise_surface_dive_0_d2: 21300040
+      HarbourPorpoise_surface_dive_1_d2: 21300041
+      HarbourPorpoise_surface_dive_2_d2: 21300042
+      HarbourPorpoise_surface_dive_3_d2: 21300043
+      HarbourPorpoise_surface_dive_4_d2: 21300044
+      HarbourPorpoise_surface_dive_5_d2: 21300045
+      HarbourPorpoise_surface_dive_6_d2: 21300046
+      HarbourPorpoise_surface_dive_7_d2: 21300047
+      HarbourPorpoise_surface_roll_0_d3: 21300048
+      HarbourPorpoise_surface_roll_1_d3: 21300049
+      HarbourPorpoise_surface_roll_2_d3: 21300050
+      HarbourPorpoise_surface_roll_3_d3: 21300051
+      HarbourPorpoise_surface_roll_4_d3: 21300052
+      HarbourPorpoise_surface_roll_5_d3: 21300053
+      HarbourPorpoise_surface_roll_6_d3: 21300054
+      HarbourPorpoise_surface_roll_7_d3: 21300055
+      HarbourPorpoise_surface_dive_0_d3: 21300056
+      HarbourPorpoise_surface_dive_1_d3: 21300057
+      HarbourPorpoise_surface_dive_2_d3: 21300058
+      HarbourPorpoise_surface_dive_3_d3: 21300059
+      HarbourPorpoise_surface_dive_4_d3: 21300060
+      HarbourPorpoise_surface_dive_5_d3: 21300061
+      HarbourPorpoise_surface_dive_6_d3: 21300062
+      HarbourPorpoise_surface_dive_7_d3: 21300063
+      HarbourPorpoise_surface_roll_0_d4: 21300064
+      HarbourPorpoise_surface_roll_1_d4: 21300065
+      HarbourPorpoise_surface_roll_2_d4: 21300066
+      HarbourPorpoise_surface_roll_3_d4: 21300067
+      HarbourPorpoise_surface_roll_4_d4: 21300068
+      HarbourPorpoise_surface_roll_5_d4: 21300069
+      HarbourPorpoise_surface_roll_6_d4: 21300070
+      HarbourPorpoise_surface_roll_7_d4: 21300071
+      HarbourPorpoise_surface_dive_0_d4: 21300072
+      HarbourPorpoise_surface_dive_1_d4: 21300073
+      HarbourPorpoise_surface_dive_2_d4: 21300074
+      HarbourPorpoise_surface_dive_3_d4: 21300075
+      HarbourPorpoise_surface_dive_4_d4: 21300076
+      HarbourPorpoise_surface_dive_5_d4: 21300077
+      HarbourPorpoise_surface_dive_6_d4: 21300078
+      HarbourPorpoise_surface_dive_7_d4: 21300079
+      HarbourPorpoise_surface_roll_0_d5: 21300080
+      HarbourPorpoise_surface_roll_1_d5: 21300081
+      HarbourPorpoise_surface_roll_2_d5: 21300082
+      HarbourPorpoise_surface_roll_3_d5: 21300083
+      HarbourPorpoise_surface_roll_4_d5: 21300084
+      HarbourPorpoise_surface_roll_5_d5: 21300085
+      HarbourPorpoise_surface_roll_6_d5: 21300086
+      HarbourPorpoise_surface_roll_7_d5: 21300087
+      HarbourPorpoise_surface_dive_0_d5: 21300088
+      HarbourPorpoise_surface_dive_1_d5: 21300089
+      HarbourPorpoise_surface_dive_2_d5: 21300090
+      HarbourPorpoise_surface_dive_3_d5: 21300091
+      HarbourPorpoise_surface_dive_4_d5: 21300092
+      HarbourPorpoise_surface_dive_5_d5: 21300093
+      HarbourPorpoise_surface_dive_6_d5: 21300094
+      HarbourPorpoise_surface_dive_7_d5: 21300095
+      HarbourPorpoise_surface_roll_0_d6: 21300096
+      HarbourPorpoise_surface_roll_1_d6: 21300097
+      HarbourPorpoise_surface_roll_2_d6: 21300098
+      HarbourPorpoise_surface_roll_3_d6: 21300099
+      HarbourPorpoise_surface_roll_4_d6: 21300100
+      HarbourPorpoise_surface_roll_5_d6: 21300101
+      HarbourPorpoise_surface_roll_6_d6: 21300102
+      HarbourPorpoise_surface_roll_7_d6: 21300103
+      HarbourPorpoise_surface_dive_0_d6: 21300104
+      HarbourPorpoise_surface_dive_1_d6: 21300105
+      HarbourPorpoise_surface_dive_2_d6: 21300106
+      HarbourPorpoise_surface_dive_3_d6: 21300107
+      HarbourPorpoise_surface_dive_4_d6: 21300108
+      HarbourPorpoise_surface_dive_5_d6: 21300109
+      HarbourPorpoise_surface_dive_6_d6: 21300110
+      HarbourPorpoise_surface_dive_7_d6: 21300111
+      HarbourPorpoise_surface_roll_0_d7: 21300112
+      HarbourPorpoise_surface_roll_1_d7: 21300113
+      HarbourPorpoise_surface_roll_2_d7: 21300114
+      HarbourPorpoise_surface_roll_3_d7: 21300115
+      HarbourPorpoise_surface_roll_4_d7: 21300116
+      HarbourPorpoise_surface_roll_5_d7: 21300117
+      HarbourPorpoise_surface_roll_6_d7: 21300118
+      HarbourPorpoise_surface_roll_7_d7: 21300119
+      HarbourPorpoise_surface_dive_0_d7: 21300120
+      HarbourPorpoise_surface_dive_1_d7: 21300121
+      HarbourPorpoise_surface_dive_2_d7: 21300122
+      HarbourPorpoise_surface_dive_3_d7: 21300123
+      HarbourPorpoise_surface_dive_4_d7: 21300124
+      HarbourPorpoise_surface_dive_5_d7: 21300125
+      HarbourPorpoise_surface_dive_6_d7: 21300126
+      HarbourPorpoise_surface_dive_7_d7: 21300127

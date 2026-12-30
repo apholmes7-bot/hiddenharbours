@@ -64,9 +64,9 @@ MonoBehaviour:
     Disembark: {x: -56, y: -108.4}
     OnFootOnly: 0
     Shut: 0
-  PlayerStart: {x: -56, y: -108.4}
-  BoatStart: {x: -53.285, y: -109.825}
-  BoatHeading: 28
+  PlayerStart: {x: -68.68, y: -122.6}
+  BoatStart: {x: -68.74, y: -126.4}
+  BoatHeading: 129.46
   DevHull: {fileID: 11400000, guid: 0a2bd7c6d85101b489fd6647b1aab278, type: 2}
   DevFish:
   - {fileID: 11400000, guid: fb6307e1beba81b489d45e74a83f1eb9, type: 2}

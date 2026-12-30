@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_House_1_ground",
+ "kind": "cmbYardGround",
+ "name": "The neat gardener’s beds: raised beds, bean poles, a barrow and a tub of flowers",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_house_1",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  -125.9,
+  -87
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_House_1_ground.png",
+  "w": 228,
+  "h": 62,
+  "pivotPx": [
+   111,
+   29
+  ],
+  "pivotUnity": [
+   0.486842,
+   0.532258
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 5.43,
+  "d": 2.55
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

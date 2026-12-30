@@ -1,0 +1,201 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.lease_scow",
+ "no": 12,
+ "name": "Lease scow",
+ "kind": "stern",
+ "hulls": [
+  "boat.lease_scow"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 0,
+  "lever": "tiller"
+ },
+ "tells": "painted steel with a bare alloy cap, a steel helm box to port, a red tank, the foot of the davit",
+ "trim": {
+  "default": "lease-grey",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "lease-grey": {
+    "day": [
+     "#444c53",
+     "#586169",
+     "#848e95",
+     "#9ca5aa"
+    ],
+    "night": [
+     "#161c27",
+     "#1c222f",
+     "#28303f",
+     "#2e3746"
+    ],
+    "lamp1": [
+     "#4c3922",
+     "#5c462a",
+     "#80623b",
+     "#937043"
+    ],
+    "lamp2": [
+     "#312a24",
+     "#3c342c",
+     "#55493d",
+     "#625445"
+    ]
+   },
+   "bare-alloy": {
+    "day": [
+     "#565f66",
+     "#7a858c",
+     "#9fabb1",
+     "#c3ced2"
+    ],
+    "night": [
+     "#1b222e",
+     "#252d3b",
+     "#2f3849",
+     "#394355"
+    ],
+    "lamp1": [
+     "#5b4529",
+     "#785c37",
+     "#957445",
+     "#b28a52"
+    ],
+    "lamp2": [
+     "#3b332b",
+     "#4f4539",
+     "#635647",
+     "#776754"
+    ]
+   },
+   "oxide-red": {
+    "day": [
+     "#5a2218",
+     "#7a3022",
+     "#a8452f",
+     "#bd5d45"
+    ],
+    "night": [
+     "#1c0f12",
+     "#251315",
+     "#311a1a",
+     "#372122"
+    ],
+    "lamp1": [
+     "#5e1f0b",
+     "#78280f",
+     "#9c3514",
+     "#ad441c"
+    ],
+    "lamp2": [
+     "#3e160d",
+     "#4f1d11",
+     "#682616",
+     "#74321e"
+    ]
+   },
+   "spruce-green": {
+    "day": [
+     "#183524",
+     "#20472f",
+     "#39714c",
+     "#4c8760"
+    ],
+    "night": [
+     "#0a1516",
+     "#0d1a1a",
+     "#132724",
+     "#192e2c"
+    ],
+    "lamp1": [
+     "#292b10",
+     "#303614",
+     "#44501f",
+     "#535e26"
+    ],
+    "lamp2": [
+     "#191f12",
+     "#1e2716",
+     "#2b3b21",
+     "#364528"
+    ]
+   },
+   "safety-yellow": {
+    "day": [
+     "#7a6228",
+     "#987c34",
+     "#cdae5a",
+     "#dec274"
+    ],
+    "night": [
+     "#252217",
+     "#2d2a1c",
+     "#3b3929",
+     "#403f33"
+    ],
+    "lamp1": [
+     "#784711",
+     "#905716",
+     "#ba7624",
+     "#c8822e"
+    ],
+    "lamp2": [
+     "#4f3413",
+     "#604018",
+     "#7d5826",
+     "#866130"
+    ]
+   }
+  }
+ },
+ "tiller": "punt_tiller",
+ "stern": {
+  "sheet": "sheets/dashes/12_lease_scow_stern.png",
+  "cell": [384, 96],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "at": [0, 160],
+  "pivot": [192, 218],
+  "canvas": [384, 256],
+  "trim": {
+   "sheet": "sheets/dashes/12_lease_scow_trim.png",
+   "cell": [158, 8],
+   "at": [112, 74],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "lists": {
+  "now": {
+   "pieces": []
+  },
+  "full": {
+   "pieces": [
+    {
+     "kind": "new:PortableTank",
+     "piece": "portable_tank_bare",
+     "at": [4, 112]
+    }
+   ]
+  },
+  "phone": {
+   "pieces": []
+  }
+ },
+ "phone_drops": [
+  "portable_tank_bare"
+ ],
+ "damage": "the plating dented and rusting, the box sprung",
+ "memory_mb": 0.9
+}

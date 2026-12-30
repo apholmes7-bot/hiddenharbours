@@ -4,6 +4,7 @@
     "references": [
         "HiddenHarbours.Core",
         "HiddenHarbours.Boats",
+        "HiddenHarbours.Environment",
         "HiddenHarbours.Player",
         "HiddenHarbours.Art.Editor",
         "HiddenHarbours.Tools.RigBaking.Editor"

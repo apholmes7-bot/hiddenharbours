@@ -1,0 +1,5246 @@
+{
+ "schema": "hidden-harbours/character-clips@1",
+ "rig": "characterIsoRig13.js",
+ "authoring": "tools/clips.cjs, from the rig: every clip rig 12 has not. Places are metres in the figure frame (x to the right hand, y ahead, z up) on the fisher, or the boy for the children's clips. Frame numbers count from 0.",
+ "total": {
+  "clips": 84,
+  "frames": 1025,
+  "common": 226,
+  "job": 799,
+  "fromTheDrafts": 243,
+  "carriedFromRig10": 40,
+  "new": 742
+ },
+ "pairs": [
+  {
+   "name": "the chase",
+   "a": "chaseRun",
+   "b": "chaseFlee",
+   "at": [
+    0,
+    0.66,
+    0
+   ],
+   "facing": 0
+  },
+  {
+   "name": "the tag",
+   "a": "chaseTag",
+   "b": "chaseCaught",
+   "at": [
+    0,
+    0.66,
+    0
+   ],
+   "facing": 0,
+   "hand": {
+    "on": 3,
+    "off": 3
+   }
+  },
+  {
+   "name": "waltzStart",
+   "a": "waltzStartLead",
+   "b": "waltzStartFollow",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "facing": 0
+  },
+  {
+   "name": "twoHandTurnStart",
+   "a": "twoHandTurnStart",
+   "b": "twoHandTurnStart",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "facing": 180
+  },
+  {
+   "name": "waltz",
+   "a": "waltzLead",
+   "b": "waltzFollow",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "facing": 0
+  },
+  {
+   "name": "twoHandTurn",
+   "a": "twoHandTurn",
+   "b": "twoHandTurn",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "facing": 180
+  },
+  {
+   "name": "waltzEnd",
+   "a": "waltzEndLead",
+   "b": "waltzEndFollow",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "facing": 0
+  },
+  {
+   "name": "twoHandTurnEnd",
+   "a": "twoHandTurnEnd",
+   "b": "twoHandTurnEnd",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "facing": 180
+  },
+  {
+   "name": "crate up to the wharf",
+   "a": "crateUpToWharf",
+   "b": "crateTakeFromBoat",
+   "at": [
+    0,
+    0.84,
+    1.25
+   ],
+   "facing": 180,
+   "hand": {
+    "on": 7,
+    "off": 9
+   }
+  },
+  {
+   "name": "a fish",
+   "a": "fishPass",
+   "b": "fishTake",
+   "at": [
+    0,
+    0.94,
+    0
+   ],
+   "facing": 180,
+   "hand": {
+    "on": 5,
+    "off": 7
+   }
+  },
+  {
+   "name": "a bucket",
+   "a": "bucketPass",
+   "b": "bucketTake",
+   "at": [
+    0,
+    0.96,
+    0
+   ],
+   "facing": 180,
+   "hand": {
+    "on": 5,
+    "off": 7
+   }
+  },
+  {
+   "name": "two loads",
+   "a": "swapLoads",
+   "b": "swapLoads",
+   "at": [
+    0,
+    0.94,
+    0
+   ],
+   "facing": 180,
+   "hand": {
+    "on": 5,
+    "off": 8
+   },
+   "cross": true
+  },
+  {
+   "name": "one crate, two people: up",
+   "a": "crewLift",
+   "b": "crewLift",
+   "at": [
+    0,
+    1.69,
+    0
+   ],
+   "facing": 180
+  },
+  {
+   "name": "one crate, two people: held",
+   "a": "crewCarryIdle",
+   "b": "crewCarryIdle",
+   "at": [
+    0,
+    1.69,
+    0
+   ],
+   "facing": 180
+  },
+  {
+   "name": "one crate, two people: walked",
+   "a": "crewCarryWalk",
+   "b": "crewCarryBack",
+   "at": [
+    0,
+    1.69,
+    0
+   ],
+   "facing": 180
+  },
+  {
+   "name": "one crate, two people: down",
+   "a": "crewSet",
+   "b": "crewSet",
+   "at": [
+    0,
+    1.69,
+    0
+   ],
+   "facing": 180
+  }
+ ],
+ "clips": [
+  {
+   "id": "turnRight",
+   "group": "turn",
+   "set": "common",
+   "from": "new",
+   "frames": 10,
+   "ms": 85,
+   "seconds": 0.85,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0, facing 90 degrees further to the right"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": [
+    0,
+    3.11,
+    7.88,
+    26.65,
+    44.86,
+    50.01,
+    62.59,
+    78.81,
+    89.34,
+    90
+   ],
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "turnLeft",
+   "group": "turn",
+   "set": "common",
+   "from": "new",
+   "frames": 10,
+   "ms": 85,
+   "seconds": 0.85,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0, facing 90 degrees further to the left"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": [
+    0,
+    -3.11,
+    -7.88,
+    -26.65,
+    -44.86,
+    -50.01,
+    -62.59,
+    -78.81,
+    -89.34,
+    -90
+   ],
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "leanWallIn",
+   "group": "wait",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 95,
+   "seconds": 0.76,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "leanWall f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "leanWall",
+   "group": "wait",
+   "set": "common",
+   "from": "new",
+   "frames": 12,
+   "ms": 210,
+   "seconds": 2.52,
+   "once": false,
+   "bodies": "every body",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "own pocket",
+      "from": 0,
+      "to": 11,
+      "at": [
+       -0.103,
+       -0.078,
+       0.714
+      ],
+      "atTo": [
+       -0.103,
+       -0.078,
+       0.714
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "own pocket",
+      "from": 0,
+      "to": 11,
+      "at": [
+       0.138,
+       -0.082,
+       0.71
+      ],
+      "atTo": [
+       0.138,
+       -0.082,
+       0.71
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "leanWallOut",
+   "group": "wait",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 90,
+   "seconds": 0.72,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "leanWall f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "sitWait",
+   "group": "wait",
+   "set": "common",
+   "from": "new",
+   "frames": 18,
+   "ms": 140,
+   "seconds": 2.52,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "sitIdle f0",
+    "sitIdle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "lookSea",
+   "group": "wait",
+   "set": "common",
+   "from": "new",
+   "frames": 18,
+   "ms": 130,
+   "seconds": 2.34,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "own brow",
+      "from": 7,
+      "to": 10,
+      "at": [
+       -0.016,
+       0.235,
+       1.725
+      ],
+      "atTo": [
+       0.159,
+       0.196,
+       1.723
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "warmHands",
+   "group": "wait",
+   "set": "common",
+   "from": "new",
+   "frames": 18,
+   "ms": 120,
+   "seconds": 2.16,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "other hand",
+      "from": 5,
+      "to": 14,
+      "at": [
+       -0.018,
+       0.249,
+       1.497
+      ],
+      "atTo": [
+       -0.019,
+       0.369,
+       1.234
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "other hand",
+      "from": 5,
+      "to": 14,
+      "at": [
+       0.026,
+       0.249,
+       1.497
+      ],
+      "atTo": [
+       0.025,
+       0.344,
+       1.216
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "nudgeStone",
+   "group": "wait",
+   "set": "common",
+   "from": "new",
+   "frames": 12,
+   "ms": 105,
+   "seconds": 1.26,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": {
+    "stone": {
+     "from": 0,
+     "to": 11,
+     "held": []
+    }
+   },
+   "shared_frames": null,
+   "contact": "frame 5, the toe meets the stone",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "wave",
+   "group": "talk",
+   "set": "common",
+   "from": "new",
+   "frames": 14,
+   "ms": 95,
+   "seconds": 1.33,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "walkNod",
+   "group": "talk",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 110,
+   "seconds": 0.88,
+   "once": false,
+   "bodies": "every body",
+   "ends": null,
+   "speed_mps": 1.195,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "fisher": 1.195,
+    "ginny": 1.123,
+    "skipper": 1.064,
+    "nan": 1.019,
+    "deckboss": 1.274,
+    "packer": 1.106,
+    "cutter": 1.017,
+    "hand": 1.138,
+    "boy": 0.609,
+    "girl": 0.611
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "pointWay",
+   "group": "talk",
+   "set": "common",
+   "from": "new",
+   "frames": 18,
+   "ms": 115,
+   "seconds": 2.07,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": "35 degrees to the right of his facing"
+  },
+  {
+   "id": "peckish",
+   "group": "need",
+   "set": "common",
+   "from": "new",
+   "frames": 16,
+   "ms": 120,
+   "seconds": 1.92,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "own stomach",
+      "from": 4,
+      "to": 11,
+      "at": [
+       0.041,
+       0.142,
+       1.105
+      ],
+      "atTo": [
+       0.036,
+       0.142,
+       1.105
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "yawn",
+   "group": "need",
+   "set": "common",
+   "from": "new",
+   "frames": 16,
+   "ms": 130,
+   "seconds": 2.08,
+   "once": true,
+   "bodies": "every body",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "over the mouth",
+      "from": 6,
+      "to": 9,
+      "at": [
+       -0.01,
+       0.056,
+       1.589
+      ],
+      "atTo": [
+       -0.01,
+       0.059,
+       1.589
+      ]
+     }
+    ],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "hungryIdle",
+   "group": "need",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 230,
+   "seconds": 1.84,
+   "once": false,
+   "bodies": "every body",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "own stomach",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.053,
+       0.133,
+       1.107
+      ],
+      "atTo": [
+       0.051,
+       0.134,
+       1.106
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "hungryWalk",
+   "group": "need",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 122,
+   "seconds": 0.98,
+   "once": false,
+   "bodies": "every body",
+   "ends": null,
+   "speed_mps": 1.077,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "fisher": 1.077,
+    "ginny": 1.013,
+    "skipper": 0.959,
+    "nan": 0.919,
+    "deckboss": 1.149,
+    "packer": 0.997,
+    "cutter": 0.917,
+    "hand": 1.026,
+    "boy": 0.549,
+    "girl": 0.551
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "own stomach",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.012,
+       0.139,
+       1.058
+      ],
+      "atTo": [
+       0.026,
+       0.136,
+       1.086
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "wornIdle",
+   "group": "need",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 260,
+   "seconds": 2.08,
+   "once": false,
+   "bodies": "every body",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "wornWalk",
+   "group": "need",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 122,
+   "seconds": 0.98,
+   "once": false,
+   "bodies": "every body",
+   "ends": null,
+   "speed_mps": 1.077,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "fisher": 1.077,
+    "ginny": 1.013,
+    "skipper": 0.959,
+    "nan": 0.919,
+    "deckboss": 1.149,
+    "packer": 0.997,
+    "cutter": 0.917,
+    "hand": 1.026,
+    "boy": 0.549,
+    "girl": 0.551
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "drive_helm_go_fast",
+   "group": "helm",
+   "set": "job",
+   "from": "rig 10",
+   "frames": 6,
+   "ms": 170,
+   "seconds": 1.02,
+   "once": false,
+   "bodies": "the player, and whoever drives that boat",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.139,
+       0.354,
+       0.866
+      ],
+      "atTo": [
+       -0.147,
+       0.36,
+       0.855
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       0.139,
+       0.354,
+       0.866
+      ],
+      "atTo": [
+       0.13,
+       0.348,
+       0.877
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "drive_helm_bowrider",
+   "group": "helm",
+   "set": "job",
+   "from": "rig 10",
+   "frames": 6,
+   "ms": 170,
+   "seconds": 1.02,
+   "once": false,
+   "bodies": "the player, and whoever drives that boat",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.139,
+       0.334,
+       0.746
+      ],
+      "atTo": [
+       -0.147,
+       0.34,
+       0.735
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       0.139,
+       0.334,
+       0.746
+      ],
+      "atTo": [
+       0.13,
+       0.329,
+       0.757
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "drive_helm_express_cruiser",
+   "group": "helm",
+   "set": "job",
+   "from": "rig 10",
+   "frames": 6,
+   "ms": 170,
+   "seconds": 1.02,
+   "once": false,
+   "bodies": "the player, and whoever drives that boat",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.139,
+       0.354,
+       0.876
+      ],
+      "atTo": [
+       -0.147,
+       0.36,
+       0.865
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       0.139,
+       0.354,
+       0.876
+      ],
+      "atTo": [
+       0.13,
+       0.348,
+       0.887
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "astride_helm_jet_ski",
+   "group": "helm",
+   "set": "job",
+   "from": "rig 10",
+   "frames": 6,
+   "ms": 170,
+   "seconds": 1.02,
+   "once": false,
+   "bodies": "the player, and whoever drives that boat",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.27,
+       0.392,
+       0.688
+      ],
+      "atTo": [
+       -0.27,
+       0.392,
+       0.688
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "wheel or bars",
+      "from": 0,
+      "to": 5,
+      "at": [
+       0.27,
+       0.392,
+       0.688
+      ],
+      "atTo": [
+       0.27,
+       0.392,
+       0.688
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "row_oars",
+   "group": "helm",
+   "set": "job",
+   "from": "rig 10",
+   "frames": 16,
+   "ms": 55,
+   "seconds": 0.88,
+   "once": false,
+   "bodies": "the player, and whoever rows",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "oar grip",
+      "from": 0,
+      "to": 15,
+      "at": [
+       -0.251,
+       0.473,
+       0.841
+      ],
+      "atTo": [
+       -0.249,
+       0.464,
+       0.886
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "oar grip",
+      "from": 0,
+      "to": 15,
+      "at": [
+       0.249,
+       0.472,
+       0.839
+      ],
+      "atTo": [
+       0.251,
+       0.465,
+       0.89
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "tiller_helm_dory",
+   "group": "helm",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 170,
+   "seconds": 1.02,
+   "once": false,
+   "bodies": "whoever runs an outboard",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "tiller",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.3,
+       -0.135,
+       0.717
+      ],
+      "atTo": [
+       -0.3,
+       -0.135,
+       0.715
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "own knee",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.237,
+       0.357,
+       0.547
+      ],
+      "atTo": [
+       -0.237,
+       0.357,
+       0.543
+      ]
+     }
+    ]
+   },
+   "props": {
+    "tiller grip": {
+     "from": 0,
+     "to": 5,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "tiller_helm_dory_back",
+   "group": "helm",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 170,
+   "seconds": 1.02,
+   "once": false,
+   "bodies": "whoever runs an outboard",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "tiller",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.3,
+       -0.135,
+       0.717
+      ],
+      "atTo": [
+       -0.3,
+       -0.135,
+       0.715
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "own knee",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.237,
+       0.357,
+       0.547
+      ],
+      "atTo": [
+       -0.237,
+       0.357,
+       0.543
+      ]
+     }
+    ]
+   },
+   "props": {
+    "tiller grip": {
+     "from": 0,
+     "to": 5,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "tiller_swing_dory",
+   "group": "helm",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 90,
+   "seconds": 0.72,
+   "once": true,
+   "bodies": "whoever runs an outboard",
+   "ends": [
+    "the engine at -18 degrees",
+    "the engine at +24 degrees"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "tiller",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.115,
+       -0.164,
+       0.717
+      ],
+      "atTo": [
+       -0.544,
+       -0.187,
+       0.717
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "own knee",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.237,
+       0.357,
+       0.547
+      ],
+      "atTo": [
+       -0.237,
+       0.357,
+       0.547
+      ]
+     }
+    ]
+   },
+   "props": {
+    "tiller grip": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": "by the engine's angle: frame k is steer -18 + 6k degrees",
+   "points": null
+  },
+  {
+   "id": "danceHoldLead",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 24,
+   "ms": 227,
+   "seconds": 5.45,
+   "once": false,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 23,
+      "at": [
+       -0.54,
+       0.18,
+       1.4
+      ],
+      "atTo": [
+       -0.54,
+       0.125,
+       1.4
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's back",
+      "from": 0,
+      "to": 23,
+      "at": [
+       0.09,
+       0.43,
+       1.1
+      ],
+      "atTo": [
+       0.09,
+       0.375,
+       1.1
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldFollow",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldFollow",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 24,
+   "ms": 227,
+   "seconds": 5.45,
+   "once": false,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's arm",
+      "from": 0,
+      "to": 23,
+      "at": [
+       -0.032,
+       0.254,
+       1.24
+      ],
+      "atTo": [
+       -0.032,
+       0.309,
+       1.24
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 23,
+      "at": [
+       0.658,
+       0.144,
+       1.4
+      ],
+      "atTo": [
+       0.658,
+       0.199,
+       1.4
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldLead",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldInLead",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's hand",
+      "from": 7,
+      "to": 11,
+      "at": [
+       -0.493,
+       0.18,
+       1.4
+      ],
+      "atTo": [
+       -0.54,
+       0.18,
+       1.4
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's back",
+      "from": 7,
+      "to": 11,
+      "at": [
+       0.137,
+       0.43,
+       1.1
+      ],
+      "atTo": [
+       0.09,
+       0.43,
+       1.1
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldInFollow",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldInFollow",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's arm",
+      "from": 7,
+      "to": 11,
+      "at": [
+       -0.079,
+       0.254,
+       1.24
+      ],
+      "atTo": [
+       -0.032,
+       0.254,
+       1.24
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's hand",
+      "from": 7,
+      "to": 11,
+      "at": [
+       0.611,
+       0.144,
+       1.4
+      ],
+      "atTo": [
+       0.658,
+       0.144,
+       1.4
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldInLead",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldOutLead",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 4,
+      "at": [
+       -0.54,
+       0.18,
+       1.4
+      ],
+      "atTo": [
+       -0.493,
+       0.18,
+       1.4
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's back",
+      "from": 0,
+      "to": 4,
+      "at": [
+       0.09,
+       0.43,
+       1.1
+      ],
+      "atTo": [
+       0.137,
+       0.43,
+       1.1
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldOutFollow",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldOutFollow",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's arm",
+      "from": 0,
+      "to": 4,
+      "at": [
+       -0.032,
+       0.254,
+       1.24
+      ],
+      "atTo": [
+       -0.079,
+       0.254,
+       1.24
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 4,
+      "at": [
+       0.658,
+       0.144,
+       1.4
+      ],
+      "atTo": [
+       0.611,
+       0.144,
+       1.4
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldOutLead",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldLeadMirrored",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 24,
+   "ms": 227,
+   "seconds": 5.45,
+   "once": false,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's back",
+      "from": 0,
+      "to": 23,
+      "at": [
+       -0.09,
+       0.43,
+       1.1
+      ],
+      "atTo": [
+       -0.09,
+       0.375,
+       1.1
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 23,
+      "at": [
+       0.54,
+       0.18,
+       1.4
+      ],
+      "atTo": [
+       0.54,
+       0.125,
+       1.4
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldFollowMirrored",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldFollowMirrored",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 24,
+   "ms": 227,
+   "seconds": 5.45,
+   "once": false,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 23,
+      "at": [
+       -0.658,
+       0.144,
+       1.4
+      ],
+      "atTo": [
+       -0.658,
+       0.199,
+       1.4
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's arm",
+      "from": 0,
+      "to": 23,
+      "at": [
+       0.032,
+       0.254,
+       1.24
+      ],
+      "atTo": [
+       0.032,
+       0.309,
+       1.24
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldLeadMirrored",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldInLeadMirrored",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's back",
+      "from": 7,
+      "to": 11,
+      "at": [
+       -0.137,
+       0.43,
+       1.1
+      ],
+      "atTo": [
+       -0.09,
+       0.43,
+       1.1
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's hand",
+      "from": 7,
+      "to": 11,
+      "at": [
+       0.493,
+       0.18,
+       1.4
+      ],
+      "atTo": [
+       0.54,
+       0.18,
+       1.4
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldInFollowMirrored",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldInFollowMirrored",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's hand",
+      "from": 7,
+      "to": 11,
+      "at": [
+       -0.611,
+       0.144,
+       1.4
+      ],
+      "atTo": [
+       -0.658,
+       0.144,
+       1.4
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's arm",
+      "from": 7,
+      "to": 11,
+      "at": [
+       0.079,
+       0.254,
+       1.24
+      ],
+      "atTo": [
+       0.032,
+       0.254,
+       1.24
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldInLeadMirrored",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldOutLeadMirrored",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's back",
+      "from": 0,
+      "to": 4,
+      "at": [
+       -0.09,
+       0.43,
+       1.1
+      ],
+      "atTo": [
+       -0.137,
+       0.43,
+       1.1
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 4,
+      "at": [
+       0.54,
+       0.18,
+       1.4
+      ],
+      "atTo": [
+       0.493,
+       0.18,
+       1.4
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldOutFollowMirrored",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "danceHoldOutFollowMirrored",
+   "group": "dance",
+   "set": "job",
+   "from": "draft",
+   "frames": 12,
+   "ms": 227,
+   "seconds": 2.72,
+   "once": true,
+   "bodies": "grown-ups who dance",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's hand",
+      "from": 0,
+      "to": 4,
+      "at": [
+       -0.658,
+       0.144,
+       1.4
+      ],
+      "atTo": [
+       -0.611,
+       0.144,
+       1.4
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's arm",
+      "from": 0,
+      "to": 4,
+      "at": [
+       0.032,
+       0.254,
+       1.24
+      ],
+      "atTo": [
+       0.079,
+       0.254,
+       1.24
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "danceHoldOutLeadMirrored",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "waltzLead",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 48,
+   "ms": 227,
+   "seconds": 10.9,
+   "once": false,
+   "bodies": "whoever dances; grown-ups",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "her right hand",
+      "from": 0,
+      "to": 47,
+      "at": [
+       -0.405,
+       -0.007,
+       1.33
+      ],
+      "atTo": [
+       0.049,
+       -0.402,
+       1.33
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "her left side",
+      "from": 0,
+      "to": 47,
+      "at": [
+       0.222,
+       0.181,
+       1.169
+      ],
+      "atTo": [
+       -0.208,
+       0.208,
+       1.169
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "waltzFollow",
+   "beats": 12,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "waltzStartLead",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 227,
+   "seconds": 1.82,
+   "once": true,
+   "bodies": "whoever dances; grown-ups",
+   "ends": [
+    "idle f0, at his or her own place",
+    "waltzLead f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "her right hand",
+      "from": 5,
+      "to": 7,
+      "at": [
+       -0.405,
+       -0.007,
+       1.33
+      ],
+      "atTo": [
+       -0.405,
+       -0.007,
+       1.33
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "her left side",
+      "from": 5,
+      "to": 7,
+      "at": [
+       0.222,
+       0.181,
+       1.169
+      ],
+      "atTo": [
+       0.222,
+       0.181,
+       1.169
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "waltzStartFollow",
+   "beats": 2,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "waltzEndLead",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 227,
+   "seconds": 1.82,
+   "once": true,
+   "bodies": "whoever dances; grown-ups",
+   "ends": [
+    "waltzLead f0",
+    "idle f0, at his or her own place"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "her right hand",
+      "from": 0,
+      "to": 0,
+      "at": [
+       -0.405,
+       -0.007,
+       1.33
+      ],
+      "atTo": [
+       -0.405,
+       -0.007,
+       1.33
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "her left side",
+      "from": 0,
+      "to": 0,
+      "at": [
+       0.222,
+       0.181,
+       1.169
+      ],
+      "atTo": [
+       0.222,
+       0.181,
+       1.169
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "waltzEndFollow",
+   "beats": 2,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "waltzFollow",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 48,
+   "ms": 227,
+   "seconds": 10.9,
+   "once": false,
+   "bodies": "whoever dances; grown-ups",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "his right arm",
+      "from": 0,
+      "to": 47,
+      "at": [
+       0.158,
+       -0.182,
+       1.25
+      ],
+      "atTo": [
+       0.16,
+       0.173,
+       1.25
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "his left hand",
+      "from": 0,
+      "to": 47,
+      "at": [
+       -0.405,
+       0.017,
+       1.33
+      ],
+      "atTo": [
+       0.025,
+       -0.405,
+       1.33
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "waltzLead",
+   "beats": 12,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "waltzStartFollow",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 227,
+   "seconds": 1.82,
+   "once": true,
+   "bodies": "whoever dances; grown-ups",
+   "ends": [
+    "idle f0, at his or her own place",
+    "waltzFollow f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "his right arm",
+      "from": 5,
+      "to": 7,
+      "at": [
+       0.158,
+       -0.182,
+       1.25
+      ],
+      "atTo": [
+       0.158,
+       -0.182,
+       1.25
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "his left hand",
+      "from": 5,
+      "to": 7,
+      "at": [
+       -0.405,
+       0.017,
+       1.33
+      ],
+      "atTo": [
+       -0.405,
+       0.017,
+       1.33
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "waltzStartLead",
+   "beats": 2,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "waltzEndFollow",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 227,
+   "seconds": 1.82,
+   "once": true,
+   "bodies": "whoever dances; grown-ups",
+   "ends": [
+    "waltzFollow f0",
+    "idle f0, at his or her own place"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "his right arm",
+      "from": 0,
+      "to": 0,
+      "at": [
+       0.158,
+       -0.182,
+       1.25
+      ],
+      "atTo": [
+       0.158,
+       -0.182,
+       1.25
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "his left hand",
+      "from": 0,
+      "to": 0,
+      "at": [
+       -0.405,
+       0.017,
+       1.33
+      ],
+      "atTo": [
+       -0.405,
+       0.017,
+       1.33
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "waltzEndLead",
+   "beats": 2,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "twoHandTurn",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 24,
+   "ms": 227,
+   "seconds": 5.45,
+   "once": false,
+   "bodies": "whoever dances; grown-ups",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": [
+    0,
+    -7.5,
+    -15,
+    -22.5,
+    -30,
+    -37.5,
+    -45,
+    -52.5,
+    -60,
+    -67.5,
+    -75,
+    -82.5,
+    -90,
+    -97.5,
+    -105,
+    -112.5,
+    -120,
+    -127.5,
+    -135,
+    -142.5,
+    -150,
+    -157.5,
+    -165,
+    -172.5
+   ],
+   "hands": {
+    "L": [
+     {
+      "what": "partner's right hand",
+      "from": 0,
+      "to": 23,
+      "at": [
+       -0.273,
+       -0.012,
+       1.019
+      ],
+      "atTo": [
+       0.27,
+       -0.024,
+       1.006
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's left hand",
+      "from": 0,
+      "to": 23,
+      "at": [
+       0.273,
+       -0.012,
+       1.019
+      ],
+      "atTo": [
+       -0.267,
+       0.047,
+       1.006
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "twoHandTurn, facing the other way",
+   "beats": 6,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "twoHandTurnStart",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 227,
+   "seconds": 1.82,
+   "once": true,
+   "bodies": "whoever dances; grown-ups",
+   "ends": [
+    "idle f0, at the dancer's own place",
+    "twoHandTurn f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's right hand",
+      "from": 5,
+      "to": 7,
+      "at": [
+       -0.273,
+       -0.012,
+       1.019
+      ],
+      "atTo": [
+       -0.273,
+       -0.012,
+       1.019
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's left hand",
+      "from": 5,
+      "to": 7,
+      "at": [
+       0.273,
+       -0.012,
+       1.019
+      ],
+      "atTo": [
+       0.273,
+       -0.012,
+       1.019
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "twoHandTurnStart, facing the other way",
+   "beats": 2,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "twoHandTurnEnd",
+   "group": "dance",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 227,
+   "seconds": 1.82,
+   "once": true,
+   "bodies": "whoever dances; grown-ups",
+   "ends": [
+    "twoHandTurn f0",
+    "idle f0, at the dancer's own place"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "partner's right hand",
+      "from": 0,
+      "to": 0,
+      "at": [
+       -0.273,
+       -0.012,
+       1.019
+      ],
+      "atTo": [
+       -0.273,
+       -0.012,
+       1.019
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "partner's left hand",
+      "from": 0,
+      "to": 0,
+      "at": [
+       0.273,
+       -0.012,
+       1.019
+      ],
+      "atTo": [
+       0.273,
+       -0.012,
+       1.019
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "twoHandTurnEnd, facing the other way",
+   "beats": 2,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "crateUpToWharf",
+   "group": "wharf",
+   "set": "job",
+   "from": "new",
+   "frames": 16,
+   "ms": 90,
+   "seconds": 1.44,
+   "once": true,
+   "bodies": "whoever works a boat",
+   "ends": [
+    "carryCrateIdle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 9,
+      "at": [
+       -0.275,
+       0.324,
+       0.992
+      ],
+      "atTo": [
+       -0.275,
+       0.35,
+       1.267
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 9,
+      "at": [
+       0.271,
+       0.324,
+       0.992
+      ],
+      "atTo": [
+       0.275,
+       0.35,
+       1.267
+      ]
+     }
+    ]
+   },
+   "props": {
+    "crate": {
+     "from": 0,
+     "to": 9,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "shared_frames": [
+    7,
+    9
+   ],
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "crateTakeFromBoat",
+   "group": "wharf",
+   "set": "job",
+   "from": "new",
+   "frames": 16,
+   "ms": 90,
+   "seconds": 1.44,
+   "once": true,
+   "bodies": "whoever works a boat",
+   "ends": [
+    "idle f0",
+    "carryCrateIdle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "crate",
+      "from": 7,
+      "to": 15,
+      "at": [
+       -0.275,
+       0.35,
+       0.017
+      ],
+      "atTo": [
+       -0.275,
+       0.324,
+       0.992
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "crate",
+      "from": 7,
+      "to": 15,
+      "at": [
+       0.275,
+       0.35,
+       0.017
+      ],
+      "atTo": [
+       0.271,
+       0.324,
+       0.992
+      ]
+     }
+    ]
+   },
+   "props": {
+    "crate": {
+     "from": 7,
+     "to": 15,
+     "held": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   },
+   "shared_frames": [
+    7,
+    9
+   ],
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "lineCatch",
+   "group": "wharf",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 90,
+   "seconds": 1.08,
+   "once": true,
+   "bodies": "whoever works a boat or a wharf",
+   "ends": [
+    "idle f0",
+    "lineMakeFast f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "line",
+      "from": 5,
+      "to": 11,
+      "at": [
+       -0.113,
+       0.469,
+       1.525
+      ],
+      "atTo": [
+       -0.056,
+       0.319,
+       1.006
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "line",
+      "from": 5,
+      "to": 11,
+      "at": [
+       0.141,
+       0.52,
+       1.615
+      ],
+      "atTo": [
+       0.065,
+       0.363,
+       0.957
+      ]
+     }
+    ]
+   },
+   "props": {
+    "line": {
+     "from": 5,
+     "to": 11,
+     "held": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": "frame 5, the line is in his hands",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "lineMakeFast",
+   "group": "wharf",
+   "set": "job",
+   "from": "new",
+   "frames": 16,
+   "ms": 95,
+   "seconds": 1.52,
+   "once": true,
+   "bodies": "whoever works a boat or a wharf",
+   "ends": [
+    "lineCatch f11",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "line",
+      "from": 0,
+      "to": 11,
+      "at": [
+       -0.056,
+       0.319,
+       1.006
+      ],
+      "atTo": [
+       -0.142,
+       0.35,
+       0.16
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "line",
+      "from": 0,
+      "to": 11,
+      "at": [
+       0.065,
+       0.363,
+       0.957
+      ],
+      "atTo": [
+       -0.091,
+       0.451,
+       0.13
+      ]
+     }
+    ]
+   },
+   "props": {
+    "line": {
+     "from": 0,
+     "to": 11,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": "frames 4 to 11, the line on the cleat",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "lineLetGo",
+   "group": "wharf",
+   "set": "job",
+   "from": "new",
+   "frames": 16,
+   "ms": 95,
+   "seconds": 1.52,
+   "once": true,
+   "bodies": "whoever works a boat or a wharf",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "line",
+      "from": 4,
+      "to": 8,
+      "at": [
+       -0.11,
+       0.36,
+       0.17
+      ],
+      "atTo": [
+       -0.11,
+       0.36,
+       0.17
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "line",
+      "from": 4,
+      "to": 12,
+      "at": [
+       -0.091,
+       0.451,
+       0.13
+      ],
+      "atTo": [
+       0.275,
+       0.56,
+       1.171
+      ]
+     }
+    ]
+   },
+   "props": {
+    "line": {
+     "from": 4,
+     "to": 12,
+     "held": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": "frames 4 to 8 at the cleat; the line leaves his hand after frame 12",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "displayLift",
+   "group": "shop",
+   "set": "job",
+   "from": "draft",
+   "frames": 16,
+   "ms": 80,
+   "seconds": 1.28,
+   "once": true,
+   "bodies": "whoever keeps a stall",
+   "ends": [
+    "idle f0",
+    "displayIdle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 15,
+      "at": [
+       -0.211,
+       0.014,
+       0.799
+      ],
+      "atTo": [
+       -0.25,
+       0.3,
+       0.905
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 15,
+      "at": [
+       0.201,
+       0.022,
+       0.795
+      ],
+      "atTo": [
+       0.25,
+       0.3,
+       0.905
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "displayIdle",
+   "group": "shop",
+   "set": "job",
+   "from": "draft",
+   "frames": 6,
+   "ms": 170,
+   "seconds": 1.02,
+   "once": false,
+   "bodies": "whoever keeps a stall",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.25,
+       0.3,
+       0.905
+      ],
+      "atTo": [
+       -0.257,
+       0.291,
+       0.887
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 5,
+      "at": [
+       0.25,
+       0.3,
+       0.905
+      ],
+      "atTo": [
+       0.243,
+       0.291,
+       0.887
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "displayStart",
+   "group": "shop",
+   "set": "job",
+   "from": "draft",
+   "frames": 5,
+   "ms": 90,
+   "seconds": 0.45,
+   "once": true,
+   "bodies": "whoever keeps a stall",
+   "ends": [
+    "displayIdle f0",
+    "displayCarryWalk f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 4,
+      "at": [
+       -0.25,
+       0.3,
+       0.905
+      ],
+      "atTo": [
+       -0.295,
+       0.29,
+       0.849
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 4,
+      "at": [
+       0.25,
+       0.3,
+       0.905
+      ],
+      "atTo": [
+       0.205,
+       0.29,
+       0.849
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "displayCarryWalk",
+   "group": "shop",
+   "set": "job",
+   "from": "draft",
+   "frames": 8,
+   "ms": 110,
+   "seconds": 0.88,
+   "once": false,
+   "bodies": "whoever keeps a stall",
+   "ends": null,
+   "speed_mps": 1.195,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "fisher": 1.195,
+    "ginny": 1.123,
+    "skipper": 1.064,
+    "nan": 1.019,
+    "deckboss": 1.274,
+    "packer": 1.106,
+    "cutter": 1.017,
+    "hand": 1.138,
+    "boy": 0.609,
+    "girl": 0.611
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.295,
+       0.29,
+       0.849
+      ],
+      "atTo": [
+       -0.275,
+       0.286,
+       0.874
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.205,
+       0.29,
+       0.849
+      ],
+      "atTo": [
+       0.226,
+       0.286,
+       0.874
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "displaySet",
+   "group": "shop",
+   "set": "job",
+   "from": "draft",
+   "frames": 16,
+   "ms": 80,
+   "seconds": 1.28,
+   "once": true,
+   "bodies": "whoever keeps a stall",
+   "ends": [
+    "displayIdle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 15,
+      "at": [
+       -0.25,
+       0.3,
+       0.905
+      ],
+      "atTo": [
+       -0.211,
+       0.014,
+       0.799
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "display",
+      "from": 0,
+      "to": 15,
+      "at": [
+       0.25,
+       0.3,
+       0.905
+      ],
+      "atTo": [
+       0.201,
+       0.022,
+       0.795
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "sweep",
+   "group": "shop",
+   "set": "job",
+   "from": "new",
+   "frames": 10,
+   "ms": 115,
+   "seconds": 1.15,
+   "once": false,
+   "bodies": "shop, tavern and house people",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "broom",
+      "from": 0,
+      "to": 9,
+      "at": [
+       -0.061,
+       0.305,
+       1.144
+      ],
+      "atTo": [
+       -0.044,
+       0.303,
+       1.144
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "broom",
+      "from": 0,
+      "to": 9,
+      "at": [
+       -0.082,
+       0.396,
+       0.883
+      ],
+      "atTo": [
+       -0.05,
+       0.391,
+       0.88
+      ]
+     }
+    ]
+   },
+   "props": {
+    "broom": {
+     "from": 0,
+     "to": 9,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "turnSign",
+   "group": "shop",
+   "set": "job",
+   "from": "new",
+   "frames": 14,
+   "ms": 95,
+   "seconds": 1.33,
+   "once": true,
+   "bodies": "whoever keeps a shop",
+   "ends": [
+    "idle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "sign",
+      "from": 4,
+      "to": 9,
+      "at": [
+       0.21,
+       0.44,
+       1.39
+      ],
+      "atTo": [
+       -0.09,
+       0.44,
+       1.39
+      ]
+     }
+    ]
+   },
+   "props": {
+    "sign": {
+     "from": 0,
+     "to": 13,
+     "held": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": "frames 4 to 9, the hand on the card",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "stackShelf",
+   "group": "shop",
+   "set": "job",
+   "from": "new",
+   "frames": 14,
+   "ms": 100,
+   "seconds": 1.4,
+   "once": true,
+   "bodies": "shop and store people",
+   "ends": [
+    "twoHandIdle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "box",
+      "from": 0,
+      "to": 8,
+      "at": [
+       -0.157,
+       0.337,
+       1.099
+      ],
+      "atTo": [
+       -0.158,
+       0.48,
+       1.46
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "box",
+      "from": 0,
+      "to": 8,
+      "at": [
+       0.159,
+       0.334,
+       1.096
+      ],
+      "atTo": [
+       0.158,
+       0.48,
+       1.46
+      ]
+     }
+    ]
+   },
+   "props": {
+    "box": {
+     "from": 0,
+     "to": 13,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": "frame 8, the box is down on the shelf",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "fishPass",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 95,
+   "seconds": 1.14,
+   "once": true,
+   "bodies": "anyone who handles fish; the player",
+   "ends": [
+    "idle f0, the fish hanging from his left hand by the gills",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "fish, by the gills",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.211,
+       0.014,
+       0.799
+      ],
+      "atTo": [
+       -0.165,
+       0.47,
+       1.02
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "fish, under the tail",
+      "from": 5,
+      "to": 7,
+      "at": [
+       0.065,
+       0.47,
+       1.02
+      ],
+      "atTo": [
+       0.065,
+       0.47,
+       1.02
+      ]
+     }
+    ]
+   },
+   "props": {
+    "fish": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": [
+    5,
+    7
+   ],
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "fishTake",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 95,
+   "seconds": 1.14,
+   "once": true,
+   "bodies": "anyone who handles fish; the player",
+   "ends": [
+    "idle f0",
+    "idle f0, the fish hanging from his right hand by the gills"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "fish, under the tail",
+      "from": 5,
+      "to": 7,
+      "at": [
+       -0.145,
+       0.47,
+       1.02
+      ],
+      "atTo": [
+       -0.145,
+       0.47,
+       1.02
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "fish, by the gills",
+      "from": 5,
+      "to": 11,
+      "at": [
+       0.085,
+       0.47,
+       1.02
+      ],
+      "atTo": [
+       0.201,
+       0.022,
+       0.795
+      ]
+     }
+    ]
+   },
+   "props": {
+    "fish": {
+     "from": 5,
+     "to": 11,
+     "held": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "shared_frames": [
+    5,
+    7
+   ],
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "bucketPass",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 95,
+   "seconds": 1.14,
+   "once": true,
+   "bodies": "anyone who carries; the player",
+   "ends": [
+    "carryBucketIdle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "the bail",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.323,
+       0.014,
+       0.739
+      ],
+      "atTo": [
+       0.04,
+       0.48,
+       0.84
+      ]
+     }
+    ]
+   },
+   "props": {
+    "bucket": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": [
+    5,
+    7
+   ],
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "bucketTake",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 95,
+   "seconds": 1.14,
+   "once": true,
+   "bodies": "anyone who carries; the player",
+   "ends": [
+    "idle f0",
+    "carryBucketIdle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "the bail",
+      "from": 5,
+      "to": 11,
+      "at": [
+       0.04,
+       0.48,
+       0.84
+      ],
+      "atTo": [
+       0.323,
+       0.014,
+       0.739
+      ]
+     }
+    ]
+   },
+   "props": {
+    "bucket": {
+     "from": 5,
+     "to": 11,
+     "held": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "shared_frames": [
+    5,
+    7
+   ],
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "swapLoads",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 14,
+   "ms": 95,
+   "seconds": 1.33,
+   "once": true,
+   "bodies": "anyone who carries",
+   "ends": [
+    "twoHandIdle f0, with his own load",
+    "twoHandIdle f0, with the other's"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "his own load",
+      "from": 0,
+      "to": 1,
+      "at": [
+       -0.157,
+       0.337,
+       1.099
+      ],
+      "atTo": [
+       -0.143,
+       0.346,
+       1.092
+      ]
+     },
+     {
+      "what": "the other's load",
+      "from": 5,
+      "to": 13,
+      "at": [
+       -0.19,
+       0.415,
+       0.898
+      ],
+      "atTo": [
+       -0.157,
+       0.337,
+       1.099
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "his own load",
+      "from": 0,
+      "to": 8,
+      "at": [
+       0.159,
+       0.334,
+       1.096
+      ],
+      "atTo": [
+       0.19,
+       0.415,
+       0.898
+      ]
+     },
+     {
+      "what": "the other's load",
+      "from": 12,
+      "to": 13,
+      "at": [
+       0.141,
+       0.348,
+       1.091
+      ],
+      "atTo": [
+       0.159,
+       0.334,
+       1.096
+      ]
+     }
+    ]
+   },
+   "props": {
+    "box": {
+     "from": 0,
+     "to": 8,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    "box (the other's)": {
+     "from": 5,
+     "to": 13,
+     "held": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    }
+   },
+   "shared_frames": [
+    5,
+    8
+   ],
+   "contact": null,
+   "partner": "swapLoads, facing the other way",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "crewLift",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 95,
+   "seconds": 1.14,
+   "once": true,
+   "bodies": "whoever works a boat or a wharf, in twos",
+   "ends": [
+    "idle f0",
+    "crewCarryIdle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "crate",
+      "from": 4,
+      "to": 11,
+      "at": [
+       -0.24,
+       0.37,
+       0.3
+      ],
+      "atTo": [
+       -0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "crate",
+      "from": 4,
+      "to": 11,
+      "at": [
+       0.24,
+       0.37,
+       0.3
+      ],
+      "atTo": [
+       0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ]
+   },
+   "props": {
+    "bigCrate": {
+     "from": 0,
+     "to": 11,
+     "held": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "shared_frames": [
+    4,
+    11
+   ],
+   "contact": null,
+   "partner": "crewLift, facing the other way",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "crewCarryIdle",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 180,
+   "seconds": 1.08,
+   "once": false,
+   "bodies": "whoever works a boat or a wharf, in twos",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 5,
+      "at": [
+       -0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       -0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 5,
+      "at": [
+       0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ]
+   },
+   "props": {
+    "bigCrate": {
+     "from": 0,
+     "to": 5,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "shared_frames": [
+    0,
+    5
+   ],
+   "contact": null,
+   "partner": "crewCarryIdle, facing the other way",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "crewCarryWalk",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 125,
+   "seconds": 1,
+   "once": false,
+   "bodies": "whoever works a boat or a wharf, in twos",
+   "ends": null,
+   "speed_mps": 0.5,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "fisher": 0.5,
+    "ginny": 0.5,
+    "skipper": 0.5,
+    "nan": 0.5,
+    "deckboss": 0.5,
+    "packer": 0.5,
+    "cutter": 0.5,
+    "hand": 0.5,
+    "boy": 0.5,
+    "girl": 0.5
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       -0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ]
+   },
+   "props": {
+    "bigCrate": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": [
+    0,
+    7
+   ],
+   "contact": null,
+   "partner": "crewCarryBack, facing the other way",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "crewCarryBack",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 125,
+   "seconds": 1,
+   "once": false,
+   "bodies": "whoever works a boat or a wharf, in twos",
+   "ends": null,
+   "speed_mps": 0.5,
+   "travel_deg": 180,
+   "speed_by_body": {
+    "fisher": 0.5,
+    "ginny": 0.5,
+    "skipper": 0.5,
+    "nan": 0.5,
+    "deckboss": 0.5,
+    "packer": 0.5,
+    "cutter": 0.5,
+    "hand": 0.5,
+    "boy": 0.5,
+    "girl": 0.5
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       -0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       0.24,
+       0.37,
+       0.74
+      ]
+     }
+    ]
+   },
+   "props": {
+    "bigCrate": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": [
+    0,
+    7
+   ],
+   "contact": null,
+   "partner": "crewCarryWalk, facing the other way",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "crewSet",
+   "group": "two",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 95,
+   "seconds": 1.14,
+   "once": true,
+   "bodies": "whoever works a boat or a wharf, in twos",
+   "ends": [
+    "crewCarryIdle f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       -0.24,
+       0.37,
+       0.3
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "crate",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.24,
+       0.37,
+       0.74
+      ],
+      "atTo": [
+       0.24,
+       0.37,
+       0.3
+      ]
+     }
+    ]
+   },
+   "props": {
+    "bigCrate": {
+     "from": 0,
+     "to": 11,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": [
+    0,
+    7
+   ],
+   "contact": null,
+   "partner": "crewSet, facing the other way",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "skip",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 10,
+   "ms": 80,
+   "seconds": 0.8,
+   "once": false,
+   "bodies": "the children",
+   "ends": null,
+   "speed_mps": 1.25,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "boy": 1.25,
+    "girl": 1.25
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "poolDown",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 95,
+   "seconds": 0.57,
+   "once": true,
+   "bodies": "the children",
+   "ends": [
+    "idle f0",
+    "poolLook f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "the rock",
+      "from": 5,
+      "to": 5,
+      "at": [
+       -0.125,
+       0.235,
+       0.045
+      ],
+      "atTo": [
+       -0.125,
+       0.235,
+       0.045
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "the water",
+      "from": 5,
+      "to": 5,
+      "at": [
+       0.06,
+       0.25,
+       0.035
+      ],
+      "atTo": [
+       0.06,
+       0.25,
+       0.035
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "poolLook",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 12,
+   "ms": 170,
+   "seconds": 2.04,
+   "once": false,
+   "bodies": "the children",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "the rock",
+      "from": 0,
+      "to": 11,
+      "at": [
+       -0.125,
+       0.235,
+       0.045
+      ],
+      "atTo": [
+       -0.125,
+       0.235,
+       0.045
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "the water",
+      "from": 0,
+      "to": 11,
+      "at": [
+       0.06,
+       0.25,
+       0.035
+      ],
+      "atTo": [
+       0.06,
+       0.255,
+       0.04
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "poolUp",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 95,
+   "seconds": 0.57,
+   "once": true,
+   "bodies": "the children",
+   "ends": [
+    "poolLook f0",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "the rock",
+      "from": 0,
+      "to": 0,
+      "at": [
+       -0.125,
+       0.235,
+       0.045
+      ],
+      "atTo": [
+       -0.125,
+       0.235,
+       0.045
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "the water",
+      "from": 0,
+      "to": 0,
+      "at": [
+       0.06,
+       0.25,
+       0.035
+      ],
+      "atTo": [
+       0.06,
+       0.25,
+       0.035
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "throwStone",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 14,
+   "ms": 75,
+   "seconds": 1.05,
+   "once": true,
+   "bodies": "the children",
+   "ends": [
+    "idle f0, the stone in his right hand",
+    "idle f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "stone",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.184,
+       0.022,
+       0.475
+      ],
+      "atTo": [
+       -0.003,
+       0.442,
+       0.917
+      ]
+     }
+    ]
+   },
+   "props": {
+    "stone": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": "the stone leaves the hand after frame 7",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "chaseRun",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 80,
+   "seconds": 0.48,
+   "once": false,
+   "bodies": "the children",
+   "ends": null,
+   "speed_mps": 1.675,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "boy": 1.675,
+    "girl": 1.681
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "chaseFlee",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "chaseFlee",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 80,
+   "seconds": 0.48,
+   "once": false,
+   "bodies": "the children",
+   "ends": null,
+   "speed_mps": 1.675,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "boy": 1.675,
+    "girl": 1.681
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "chaseRun",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "chaseTag",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 80,
+   "seconds": 0.48,
+   "once": true,
+   "bodies": "the children",
+   "ends": [
+    "chaseRun f0",
+    "then chaseRun f0"
+   ],
+   "speed_mps": 1.675,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "boy": 1.675,
+    "girl": 1.681
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": [
+     {
+      "what": "the other's back",
+      "from": 3,
+      "to": 3,
+      "at": [
+       0.02,
+       0.535,
+       0.8
+      ],
+      "atTo": [
+       0.02,
+       0.535,
+       0.8
+      ]
+     }
+    ]
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": "frame 3, the hand on the other's back",
+   "partner": "chaseCaught",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "chaseCaught",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 6,
+   "ms": 80,
+   "seconds": 0.48,
+   "once": true,
+   "bodies": "the children",
+   "ends": [
+    "chaseFlee f0",
+    "then chaseFlee f0"
+   ],
+   "speed_mps": 1.675,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "boy": 1.675,
+    "girl": 1.681
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": "chaseTag",
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "schoolWalk",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 110,
+   "seconds": 0.88,
+   "once": false,
+   "bodies": "the children",
+   "ends": null,
+   "speed_mps": 0.609,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "boy": 0.609,
+    "girl": 0.611
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "the bag's strap",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.105,
+       0.166,
+       0.669
+      ],
+      "atTo": [
+       -0.088,
+       0.171,
+       0.688
+      ]
+     }
+    ],
+    "R": []
+   },
+   "props": {
+    "bag": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "deskRead",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 230,
+   "seconds": 1.84,
+   "once": false,
+   "bodies": "the children",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "book",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.125,
+       0.19,
+       0.57
+      ],
+      "atTo": [
+       -0.125,
+       0.19,
+       0.57
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "book",
+      "from": 0,
+      "to": 4,
+      "at": [
+       0.125,
+       0.19,
+       0.57
+      ],
+      "atTo": [
+       0.125,
+       0.19,
+       0.57
+      ]
+     },
+     {
+      "what": "the page",
+      "from": 5,
+      "to": 7,
+      "at": [
+       0.096,
+       0.204,
+       0.596
+      ],
+      "atTo": [
+       0.051,
+       0.213,
+       0.572
+      ]
+     }
+    ]
+   },
+   "props": {
+    "book": {
+     "from": 0,
+     "to": 7,
+     "held": []
+    }
+   },
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "deskWrite",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 8,
+   "ms": 140,
+   "seconds": 1.12,
+   "once": false,
+   "bodies": "the children",
+   "ends": null,
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "the page",
+      "from": 0,
+      "to": 7,
+      "at": [
+       -0.115,
+       0.205,
+       0.562
+      ],
+      "atTo": [
+       -0.115,
+       0.205,
+       0.562
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "pencil",
+      "from": 0,
+      "to": 7,
+      "at": [
+       0.015,
+       0.225,
+       0.58
+      ],
+      "atTo": [
+       0.065,
+       0.225,
+       0.608
+      ]
+     }
+    ]
+   },
+   "props": {
+    "book": {
+     "from": 0,
+     "to": 7,
+     "held": []
+    },
+    "pencil": {
+     "from": 0,
+     "to": 7,
+     "held": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "deskHandUp",
+   "group": "child",
+   "set": "job",
+   "from": "new",
+   "frames": 10,
+   "ms": 100,
+   "seconds": 1,
+   "once": true,
+   "bodies": "the children",
+   "ends": [
+    "deskRead f0",
+    "deskRead f0"
+   ],
+   "speed_mps": null,
+   "travel_deg": 0,
+   "speed_by_body": null,
+   "heading_deg": null,
+   "hands": {
+    "L": [
+     {
+      "what": "book",
+      "from": 0,
+      "to": 9,
+      "at": [
+       -0.125,
+       0.19,
+       0.57
+      ],
+      "atTo": [
+       -0.125,
+       0.19,
+       0.57
+      ]
+     }
+    ],
+    "R": [
+     {
+      "what": "book",
+      "from": 0,
+      "to": 0,
+      "at": [
+       0.125,
+       0.19,
+       0.57
+      ],
+      "atTo": [
+       0.125,
+       0.19,
+       0.57
+      ]
+     },
+     {
+      "what": "book",
+      "from": 9,
+      "to": 9,
+      "at": [
+       0.125,
+       0.19,
+       0.57
+      ],
+      "atTo": [
+       0.125,
+       0.19,
+       0.57
+      ]
+     }
+    ]
+   },
+   "props": {
+    "book": {
+     "from": 0,
+     "to": 9,
+     "held": []
+    }
+   },
+   "shared_frames": null,
+   "contact": "frames 4 and 5 alternate for as long as the hand stays up",
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  },
+  {
+   "id": "walkSlow",
+   "group": "walk",
+   "set": "common",
+   "from": "new",
+   "frames": 8,
+   "ms": 150,
+   "seconds": 1.2,
+   "once": false,
+   "bodies": "everyone",
+   "ends": null,
+   "speed_mps": 0.657,
+   "travel_deg": 0,
+   "speed_by_body": {
+    "fisher": 0.657,
+    "ginny": 0.618,
+    "skipper": 0.586,
+    "nan": 0.561,
+    "deckboss": 0.701,
+    "packer": 0.608,
+    "cutter": 0.56,
+    "hand": 0.626,
+    "boy": 0.335,
+    "girl": 0.336
+   },
+   "heading_deg": null,
+   "hands": {
+    "L": [],
+    "R": []
+   },
+   "props": null,
+   "shared_frames": null,
+   "contact": null,
+   "partner": null,
+   "beats": null,
+   "held_by": null,
+   "points": null
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Barn_North_b",
+ "kind": "cmbYard",
+ "name": "Milk cans on their way out, the chopping block, a mower",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_north_farm_barn",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -266.3,
+  139
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Barn_North_b.png",
+  "w": 138,
+  "h": 66,
+  "pivotPx": [
+   51,
+   39
+  ],
+  "pivotUnity": [
+   0.369565,
+   0.409091
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.35,
+  "d": 2.25
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "milkCans",
+   "pts": [
+    [
+     -1.65,
+     0.1
+    ],
+    [
+     -0.15,
+     0.1
+    ],
+    [
+     -0.15,
+     0.8
+    ],
+    [
+     -1.65,
+     0.8
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bales",
+   "pts": [
+    [
+     0.5,
+     -0.1
+    ],
+    [
+     2.7,
+     -0.1
+    ],
+    [
+     2.7,
+     0.9
+    ],
+    [
+     0.5,
+     0.9
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "mower",
+   "pts": [
+    [
+     -0.6,
+     -1.35
+    ],
+    [
+     0.7,
+     -1.35
+    ],
+    [
+     0.7,
+     -0.45
+    ],
+    [
+     -0.6,
+     -0.45
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.35,
+  "pivotYOffsetUnits": -0.868,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

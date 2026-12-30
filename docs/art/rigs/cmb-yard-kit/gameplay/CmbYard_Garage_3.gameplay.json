@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Garage_3",
+ "kind": "cmbYard",
+ "name": "Kindling and an old barrow beside the garage",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_garage_3",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  -25.7,
+  -17.6
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Garage_3.png",
+  "w": 133,
+  "h": 85,
+  "pivotPx": [
+   58,
+   62
+  ],
+  "pivotUnity": [
+   0.43609,
+   0.270588
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 3.92,
+  "d": 2.25
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "woodpile",
+   "pts": [
+    [
+     -1.75,
+     0
+    ],
+    [
+     2.1,
+     0
+    ],
+    [
+     2.1,
+     1.05
+    ],
+    [
+     -1.75,
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrow",
+   "pts": [
+    [
+     -0.35,
+     -1.2
+    ],
+    [
+     1.35,
+     -1.2
+    ],
+    [
+     1.35,
+     -0.3
+    ],
+    [
+     -0.35,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrel",
+   "pts": [
+    [
+     -1.82,
+     -0.72
+    ],
+    [
+     -1.18,
+     -0.72
+    ],
+    [
+     -1.18,
+     -0.08
+    ],
+    [
+     -1.82,
+     -0.08
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.2,
+  "pivotYOffsetUnits": -0.771,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

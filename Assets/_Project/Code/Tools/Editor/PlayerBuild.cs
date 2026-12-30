@@ -28,7 +28,8 @@ namespace HiddenHarbours.Tools.Editor
             "Assets/_Project/Scenes/RicePoint.unity",
             "Assets/_Project/Scenes/Cumberland.unity",
             "Assets/_Project/Scenes/EastWater.unity",
-            "Assets/_Project/Scenes/SouthWater.unity"
+            "Assets/_Project/Scenes/SouthWater.unity",
+            "Assets/_Project/Scenes/FinnigansLanding.unity"
         };
 
         [MenuItem("Hidden Harbours/Build/Windows Player (slot required)")]
@@ -80,7 +81,9 @@ namespace HiddenHarbours.Tools.Editor
             output = Path.GetFullPath(output);
             string buildRoot = Path.GetFullPath("C:/hh-builds").TrimEnd(
                 Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            if (!output.StartsWith(buildRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            string demoRoot = Path.GetFullPath("D:/hh-boxes/builds") + Path.DirectorySeparatorChar;
+            if (!output.StartsWith(buildRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) &&
+                !(demo && output.StartsWith(demoRoot, StringComparison.OrdinalIgnoreCase)))
                 throw new BuildFailedException("Player output must be under the private build root.");
             string project = Path.GetFullPath(Path.Combine(Application.dataPath, "..")).TrimEnd(
                 Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -100,7 +103,8 @@ namespace HiddenHarbours.Tools.Editor
             if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any())
                 throw new BuildFailedException("Use an empty output folder so stale player files cannot ship.");
 
-            EnsureRoadBake();
+            DemoBuildStage.CheckClean();
+            if (!demo) EnsureRoadBake();
             EnsureCliffBake();
             Directory.CreateDirectory(output);
             string oldProduct = PlayerSettings.productName;
@@ -117,11 +121,15 @@ namespace HiddenHarbours.Tools.Editor
                 BuildOptions options = BuildOptions.DetailedBuildReport;
                 if (development) options |= BuildOptions.Development;
                 if (lz4hc) options |= BuildOptions.CompressWithLz4HC;
+                string playerDirectory = demo ? Path.Combine(output, "Player") : output;
+                Directory.CreateDirectory(playerDirectory);
+                using var stage = demo ? new DemoBuildStage() : null;
+                stage?.Prepare();
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = scenes,
                     extraScriptingDefines = demo ? new[] { DemoBuild.ScriptingDefine } : Array.Empty<string>(),
-                    locationPathName = Path.Combine(output, product + ".exe"),
+                    locationPathName = Path.Combine(playerDirectory, product + ".exe"),
                     target = BuildTarget.StandaloneWindows64,
                     options = options
                 });
@@ -129,6 +137,11 @@ namespace HiddenHarbours.Tools.Editor
                 WriteReport(output, report, scenes);
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Player build failed: " + report.summary.result);
+                if (demo)
+                {
+                    DemoPayload.Verify(output, playerDirectory, product, report);
+                    BuildLoadingCard(output, product);
+                }
                 File.WriteAllLines(Path.Combine(output, "build-info.txt"), new[]
                 {
                     "main-commit: " + mainCommit,
@@ -150,8 +163,31 @@ namespace HiddenHarbours.Tools.Editor
                 PlayerSettings.companyName = oldCompany;
                 PlayerSettings.bundleVersion = oldVersion;
                 PlayerSettings.SetScriptingBackend(target, oldBackend);
+                // A rejected payload exits batch mode by exception, without the usual quit-time save.
+                if (demo && Application.isBatchMode) AssetDatabase.SaveAssets();
             }
             Debug.Log("[player-build] Completed; product, company, version and backend restored.");
+        }
+
+        // The Windows demo must show feedback before Unity even loads Mono. Compile
+        // the small desktop entry point with the Windows inbox .NET Framework tools.
+        static void BuildLoadingCard(string output, string product)
+        {
+            string compiler = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.Windows),
+                "Microsoft.NET", "Framework64", "v4.0.30319", "csc.exe");
+            string source = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "tools", "build", "DemoLoadingCard.cs"));
+            if (!File.Exists(compiler) || !File.Exists(source))
+                throw new BuildFailedException("Windows demo needs .NET Framework 4 csc and " + source);
+            string exe = Path.Combine(output, product + ".exe");
+            var start = new ProcessStartInfo(compiler,
+                $"/nologo /target:winexe /platform:x64 /optimize+ /out:\"{exe}\" \"{source}\"")
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true
+            };
+            using var process = Process.Start(start);
+            string diagnostics = process.StandardOutput.ReadToEnd();
+            process.WaitForExit();
+            if (process.ExitCode != 0) throw new BuildFailedException(diagnostics);
         }
 
         static void EnsureCliffBake()
@@ -165,12 +201,19 @@ namespace HiddenHarbours.Tools.Editor
                 throw new BuildFailedException("The cliff face bake is incomplete.");
         }
 
+        /// <summary>The baked street floors. Their pictures are never committed, so a build bakes them first.</summary>
+        internal static readonly string[] RoadFloors =
+        {
+            "Assets/StreamingAssets/RoadFloor/NineMileCreek",
+            "Assets/StreamingAssets/RoadFloor/FinnigansLanding",
+        };
+
         static void EnsureRoadBake()
         {
-            const string root = "Assets/StreamingAssets/RoadFloor/NineMileCreek";
-            if (!File.Exists(Path.Combine(root, "RoadFloor.json")) ||
-                Directory.GetFiles(root, "*.png").Length == 0)
-                throw new BuildFailedException("Run tools/build/build-windows.ps1 to bake the road floor first.");
+            foreach (string root in RoadFloors)
+                if (!File.Exists(Path.Combine(root, "RoadFloor.json")) ||
+                    Directory.GetFiles(root, "*.png").Length == 0)
+                    throw new BuildFailedException("Run tools/build/build-windows.ps1 to bake the road floor first: " + root);
         }
 
         static void WriteReport(string output, BuildReport report, string[] scenes)

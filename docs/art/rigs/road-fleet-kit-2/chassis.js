@@ -389,11 +389,23 @@ function assemble(s){
           disc('rubber',-half,half,r,20,-.85);
           if(j===xs.length-1){
             disc('steel',half,half+.018,r*.67);
-            disc('iron',half+.018,half+.025,r*.52);
-            disc('bright',half+.025,half+.05,r*.31,10);
-            for(let u=0;u<8;u++){
-              const a=u*Math.PI/4, Y=y+Math.cos(a)*r*.415,Z=r+Math.sin(a)*r*.415;
-              rod(u?'steel':'bright',[x+t*(half+.023),Y,Z],[x+t*(half+.054),Y,Z],u?.026:.039,6,1);
+            // The pressed centre sits inside the rim. Keep the axle cap proud.
+            disc('steel',half+.018,half+.025,r*.605,16,1);
+            disc('bright',half+.025,half+.05,r*.21,10);
+            if(g.key==='banks_pickup'){
+              // Three flared alloy pockets. Face winding follows the outboard side.
+              for(let i=0;i<3;i++){
+                const a=i*2*Math.PI/3;
+                const point=(angle,rad)=>[x+t*(half+.029),y+Math.cos(a+angle)*r*rad,r+Math.sin(a+angle)*r*rad];
+                const vent=[point(-.43,.24),point(-.62,.48),point(-.40,.56),
+                            point(.40,.56),point(.62,.48),point(.43,.24)];
+                face('iron',t>0?vent:vent.reverse(),-.6);
+              }
+            }else{
+              for(let i=0;i<4;i++){
+                const a=Math.PI/8+i*Math.PI/2, Y=y+Math.cos(a)*r*.415,Z=r+Math.sin(a)*r*.415;
+                rod('iron',[x+t*(half+.025),Y,Z],[x+t*(half+.031),Y,Z],r*.158,8,-.6);
+              }
             }
           }
         });

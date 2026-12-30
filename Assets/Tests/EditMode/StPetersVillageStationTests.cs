@@ -22,7 +22,7 @@ namespace HiddenHarbours.Tests.EditMode
             new Vector2(x0,y0), new Vector2(x1,y0), new Vector2(x1,y1), new Vector2(x0,y1) });
 
         [Test]
-        public void BuilderBindings_UseCheckedStands_AndKeepHeldSites()
+        public void BuilderBindings_UseCheckedStands_IncludingAllThreeMovedSites()
         {
             Invalidate();
             Assert.That(StPetersInhabitants.Dooryard(StPetersBuilder.SchoolPos), Is.EqualTo(new Vector2(-11.4f,29.985f)));
@@ -32,11 +32,14 @@ namespace HiddenHarbours.Tests.EditMode
             for (int slot = -1; slot <= 1; slot++)
                 Assert.That(StPetersRoutines.CustomerSlot(slot), Is.EqualTo(Current[StPetersRoutines.CustomerSlotIds[slot+1]].Position));
             Assert.Throws<ArgumentOutOfRangeException>(() => StPetersRoutines.CustomerSlot(2));
-            foreach (Vector3 held in new[] { StPetersBuilder.RedSaltboxPos, StPetersBuilder.WhiteFarmhousePos, StPetersShops.PostOfficePos })
+            foreach (var (site,expected) in new[] {
+                (StPetersBuilder.RedSaltboxPos,new Vector2(23.4f,12.35f)),
+                (StPetersBuilder.WhiteFarmhousePos,new Vector2(39.2f,12.7f)),
+                (StPetersShops.PostOfficePos,new Vector2(18.18f,31.85f)) })
             {
-                Assert.That(TryDooryard(held,out _), Is.False);
-                Vector2 site = held;
-                Assert.That(StPetersInhabitants.Dooryard(held), Is.EqualTo(site + (StPetersBuilder.VillageGreen-site).normalized * StPetersInhabitants.DoorstepMetres));
+                Assert.That(TryDooryard(site,out var at), Is.True);
+                Assert.That(Vector2.Distance(at,expected),Is.LessThan(.001f));
+                Assert.That(StPetersInhabitants.Dooryard(site),Is.EqualTo(at));
             }
         }
 
@@ -44,7 +47,8 @@ namespace HiddenHarbours.Tests.EditMode
         public void CommittedFrames_KeepStreetRowAndResolveBothOwnWalks()
         {
             var rows = Read();
-            Assert.That(rows.Count, Is.EqualTo(7));
+            // Add the two turned homes and the post office to the seven verified frames.
+            Assert.That(rows.Count, Is.EqualTo(10));
             string[] ids = { StPetersRoutines.StationStoreCounter, StPetersRoutines.StationStoreCustomerA,
                 StPetersRoutines.StationStoreCustomerB, StPetersRoutines.StationStoreCustomerC };
             // 2026-12-19: the storekeeper at the store's own counter under the awning, at the foot of its porch, and

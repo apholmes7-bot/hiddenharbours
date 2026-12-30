@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantTimeClock
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_time_clock
+  DisplayName: Time clock
+  RigKey: plantTimeClock
+  SceneId: 
+  BakedOptionsJson: '{"cards":19}'
+  Layer: raised
+  Walk: around
+  Mount: wall
+  BoundsMin: {x: -0.82, y: 0, z: 0}
+  BoundsMax: {x: 0.82, y: 0.22, z: 1.82}
+  Frames:
+  - Sprite: {fileID: 4692579587829140382, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 60, y: 29}
+    NativePivot: {x: 30, y: 49}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 26, y: 46}
+  - Sprite: {fileID: -6803671964337550159, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 46, y: 52}
+    NativePivot: {x: 22, y: 60}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 19, y: 57}
+  - Sprite: {fileID: 2496080672697152604, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 15, y: 61}
+    NativePivot: {x: 4, y: 65}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 0, y: 62}
+  - Sprite: {fileID: -6376104600074338525, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 46, y: 52}
+    NativePivot: {x: 22, y: 60}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 19, y: 57}
+  - Sprite: {fileID: -983091343600467209, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 60, y: 28}
+    NativePivot: {x: 30, y: 48}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 26, y: 45}
+  - Sprite: {fileID: 5606584695990695627, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 46, y: 52}
+    NativePivot: {x: 23, y: 60}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 19, y: 57}
+  - Sprite: {fileID: -1061495730, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 15, y: 61}
+    NativePivot: {x: 11, y: 65}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 7, y: 62}
+  - Sprite: {fileID: -441030558, guid: 8f5fd8be6f0e2504985e728d1f343ca6, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 46, y: 52}
+    NativePivot: {x: 23, y: 60}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 19, y: 57}
+  CellSize: {x: 52, y: 63}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: punch
+    Position: {x: 0, y: 0.7, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantTimeClock\",\"id\":\"prop.nmc_plant_time_clock\",\"name\":\"Time
+    clock\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the piece\u2019s
+    own frame: +x right, +y the show face, +z up from its ground point (the pivot)\",\"bounds\":{\"x\":[-0.82,0.82],\"y\":[0,0.22],\"z\":[0,1.82]},\"layer\":\"raised\",\"walk\":\"around\",\"mount\":\"wall\",\"colliders\":[],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":60,\"h\":29,\"pivot\":[30,49]},{\"dir\":1,\"w\":46,\"h\":52,\"pivot\":[23,60]},{\"dir\":2,\"w\":15,\"h\":61,\"pivot\":[11,65]},{\"dir\":3,\"w\":46,\"h\":52,\"pivot\":[23,60]},{\"dir\":4,\"w\":60,\"h\":28,\"pivot\":[30,48]},{\"dir\":5,\"w\":46,\"h\":52,\"pivot\":[22,60]},{\"dir\":6,\"w\":15,\"h\":61,\"pivot\":[4,65]},{\"dir\":7,\"w\":46,\"h\":52,\"pivot\":[22,60]}],\"anchors\":{\"punch\":[0,0.7,0],\"px\":{\"punch\":[30,62.4]}},\"options\":{\"cards\":19},\"light\":null,\"notes\":\"Mount
+    at 1.0 to 1.8 m on the staff entrance wall, by the way in. o.cards (0 to 24)
+    clocked in: their cards sit in the left rack, the rest in the right.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

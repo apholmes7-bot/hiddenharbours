@@ -103,6 +103,15 @@ namespace HiddenHarbours.Fishing
             public DeckAnimalFate Fate;
             /// <summary>How many grab attempts this animal has seen (the nip stream's attempt index).</summary>
             public int GrabAttempts;
+            /// <summary>The share of the ruleset's hand times it takes (<see cref="DeckWork.Handling"/>).</summary>
+            public float Handling = 1f;
+            /// <summary>Its place in the row of keepers on the deck, the nearest free one when it was set down;
+            /// -1 while it is not waiting there.</summary>
+            public int DeckSlot = -1;
+            /// <summary>There was no room for it when it was banded: the next hold may let it go.</summary>
+            public bool RefusedRoom;
+            /// <summary>The size he is told and the gauge compares, whole millimetres.</summary>
+            public int ShownMm => DeckWork.ShownMm(SizeMm);
         }
 
         private readonly List<Animal> _animals;
@@ -186,6 +195,16 @@ namespace HiddenHarbours.Fishing
                     a.SizeMm = DeckWork.SizeMm(sizeHash, rule.SizeMinMm, rule.SizeMaxMm);
                     a.Berried = DeckWork.RollBerried(berriedHash, rule.CanBeBerried, rule.BerriedChance01);
                     a.Keeper = DeckWork.IsKeeper(a.SizeMm, a.Berried, rule.MinKeepSizeMm);
+                    a.Handling = DeckWork.Handling(
+                        UnityEngine.Mathf.InverseLerp(rule.SizeMinMm, rule.SizeMaxMm, a.SizeMm),
+                        def.LightHandling01, rule.HandlingScale);
+                    if (rule.TryGetArt(a.ShownMm, a.Berried, out SizedDeckArt art))
+                    {
+                        a.SpriteOverride = art.Still;
+                        a.CrawlFrames = art.Crawl;
+                        a.RearSprite = art.Rear;
+                        a.DefendSprite = art.Defend;
+                    }
                 }
                 else
                 {
@@ -281,6 +300,11 @@ namespace HiddenHarbours.Fishing
         /// <see cref="GrabOutcome.None"/>).
         /// </summary>
         public GrabOutcome TryGrabNext(float heldSeconds, out Animal grabbed)
+            => TryGrabNext(heldSeconds, Def != null ? Def.FullGrabSeconds : 0f, out grabbed);
+
+        /// <summary>As above, with the hold that is a full, careful grab for THIS animal at the pace he works
+        /// (<paramref name="fullGrabSeconds"/>): a small one is lifted clear sooner than a big one.</summary>
+        public GrabOutcome TryGrabNext(float heldSeconds, float fullGrabSeconds, out Animal grabbed)
         {
             grabbed = NextInPot();
             if (grabbed == null || Def == null) return GrabOutcome.None;
@@ -288,7 +312,7 @@ namespace HiddenHarbours.Fishing
             int attempt = grabbed.GrabAttempts;
             grabbed.GrabAttempts = attempt + 1;
 
-            float care = DeckWork.Care01(heldSeconds, Def.QuickGrabSeconds, Def.FullGrabSeconds);
+            float care = DeckWork.Care01(heldSeconds, Def.QuickGrabSeconds, fullGrabSeconds);
             float chance = DeckWork.NipChance01(care, Def.NipChanceRushed01, Def.NipChanceCareful01);
             uint nipHash = DeckWork.AnimalHash(WorldSeed, InstanceId, PlacementGameTimeSeconds,
                                                grabbed.Item.SpeciesId, grabbed.Index, DeckWork.NipChannel, attempt);
@@ -296,6 +320,7 @@ namespace HiddenHarbours.Fishing
 
             if (grabbed.Keeper)
             {
+                grabbed.DeckSlot = FreeSlot();
                 grabbed.Fate = DeckAnimalFate.OnDeck;
                 return GrabOutcome.Keeper;
             }
@@ -305,20 +330,48 @@ namespace HiddenHarbours.Fishing
             return grabbed.Berried ? GrabOutcome.ReturnedBerried : GrabOutcome.ReturnedShort;
         }
 
+        /// <summary>The lowest place in the row no waiting keeper lies in.</summary>
+        private int FreeSlot()
+        {
+            for (int slot = 0; ; slot++)
+            {
+                bool taken = false;
+                for (int i = 0; i < _animals.Count && !taken; i++)
+                    taken = _animals[i].Fate == DeckAnimalFate.OnDeck && _animals[i].DeckSlot == slot;
+                if (!taken) return slot;
+            }
+        }
+
+        /// <summary>A waiting keeper he lets go: over the side, worth nothing. False when it is not waiting.</summary>
+        public bool LetGo(Animal keeper)
+        {
+            if (keeper == null || keeper.Fate != DeckAnimalFate.OnDeck) return false;
+            keeper.Fate = DeckAnimalFate.Returned;
+            keeper.DeckSlot = -1;
+            return true;
+        }
+
         /// <summary>
         /// Band the next waiting keeper and stow it: <see cref="IHold.TryAdd"/> with EXACTLY the resolved
         /// <see cref="CatchItem"/> — the same downstream path the old instant-land used (the caller
         /// publishes <see cref="FishCaught"/> on <see cref="BandOutcome.Banded"/>). A full hold leaves the
         /// keeper on deck, no penalty.
         /// </summary>
-        public BandOutcome TryBandNext(IHold hold, out Animal banded)
+        public BandOutcome TryBandNext(IHold hold, out Animal banded) => TryBand(banded = NextOnDeck(), hold);
+
+        /// <summary>As <see cref="TryBandNext"/>, for the keeper he has in his hands.</summary>
+        public BandOutcome TryBand(Animal keeper, IHold hold)
         {
-            banded = NextOnDeck();
-            if (banded == null) return BandOutcome.None;
+            if (keeper == null || keeper.Fate != DeckAnimalFate.OnDeck) return BandOutcome.None;
             // Stamp the freshness clock at banding (M1 §7.3) — stowing is when it becomes held catch.
             // Species/weight/value stay EXACTLY the resolver's (the zero-economy-change promise).
-            if (hold == null || !hold.TryAdd(Stamped(banded.Item))) return BandOutcome.NoRoom;
-            banded.Fate = DeckAnimalFate.Banded;
+            if (hold == null || !hold.TryAdd(Stamped(keeper.Item)))
+            {
+                keeper.RefusedRoom = true;
+                return BandOutcome.NoRoom;
+            }
+            keeper.Fate = DeckAnimalFate.Banded;
+            keeper.DeckSlot = -1;
             return BandOutcome.Banded;
         }
 
@@ -380,6 +433,7 @@ namespace HiddenHarbours.Fishing
                 }
                 else
                 {
+                    a.Fate = DeckAnimalFate.Returned;   // nowhere to put it: over the side
                     noRoom++;   // honest count — the toast says it, nothing vanishes silently
                 }
             }

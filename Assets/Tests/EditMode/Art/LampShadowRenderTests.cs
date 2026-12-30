@@ -75,6 +75,142 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         // =============================================================================================
         //  The acceptance
+
+        [TestCase(1)]
+        [TestCase(3)]
+        public void VillageGlass_GreyStoneRemainsGoldUnderOverlappingPools(int count)
+        {
+            RequireAGraphicsDevice();
+            // Bound exposure on the grey card so even three pools stay below white.
+            var stone = UnderVillageLanterns(count, .55f, 1.3f, true, "village-glass-" + count);
+            Color.RGBToHSV(stone, out float hue, out float saturation, out _);
+            Debug.Log($"[village-glass] {count} pools {stone} hue {hue * 360} degrees");
+            Assert.That(stone.r, Is.InRange(135, 254));
+            Assert.That(saturation, Is.GreaterThan(.025f));
+            Assert.That(hue * 360, Is.InRange(32f, 56f), stone.ToString());
+        }
+
+        /// <summary>With no limit the pools stack as they did before there was one: each multiplies what the last left.</summary>
+        [Test]
+        public void WithTheLimitOff_StackedPoolsMultiplyOneAnother()
+        {
+            RequireAGraphicsDevice();
+            Color card = ((Color)new Color32(128, 128, 128, 255)).linear;
+            Color one = ((Color)UnderVillageLanterns(1, .3f, 0f, true, "limit-off-1")).linear;
+            TearDown();
+            SetUp();
+            Color three = ((Color)UnderVillageLanterns(3, .3f, 0f, true, "limit-off-3")).linear;
+            for (int c = 0; c < 3; c++)
+            {
+                float each = one[c] / card[c];
+                Assert.Greater(each, 1.02f, "one pool does not show");
+                Assert.AreEqual(each * each * each, three[c] / card[c], .05f, "channel " + c);
+            }
+        }
+
+        /// <summary>Every held pool is one drawing, and an 8-bit frame cuts what one drawing adds at the ground once more.
+        /// The game's frame holds more; whatever draws the world into a picture must too (PhotoThumbnailCapture).</summary>
+        [Test]
+        public void AnEightBitFrame_CutsTheHeldPoolsAtTwiceTheGround_AndTheGamesFrameDoesNot()
+        {
+            RequireAGraphicsDevice();
+            float card = ((Color)new Color32(128, 128, 128, 255)).linear.r;
+            float cut = ((Color)UnderVillageLanterns(3, .55f, 1.3f, false, "eight-bit-3")).linear.r;
+            TearDown();
+            SetUp();
+            float whole = ((Color)UnderVillageLanterns(3, .55f, 1.3f, true, "whole-3")).linear.r;
+            Assert.AreEqual(2f, cut / card, .03f);
+            Assert.Greater(whole / card, 2.5f);
+        }
+
+        /// <summary>The middle of a grey card under so many of the village's lanterns, all in one place.</summary>
+        private Color32 UnderVillageLanterns(int count, float gain, float limit, bool whole, string name)
+        {
+            BuildTheStage();
+            if (whole)
+            {
+                // As the game draws: held pools share one quad, whose lift passes 2 where they stack, and an 8-bit
+                // frame would clip every channel of that alike.
+                _cam.allowHDR = true;
+                var frame = new RenderTexture(ShotPx, ShotPx, 24, RenderTextureFormat.ARGBHalf) { filterMode = FilterMode.Point };
+                _spawned.Add(frame);
+                _cam.targetTexture = frame;
+            }
+            var pools = _system.gameObject.AddComponent<LampPoolSystem>();
+            LampShadowProfile look = Object.Instantiate(pools.Profile);
+            _spawned.Add(look);
+            look.PoolHoldAt = limit;
+            pools.Profile = look;
+            for (int i = 0; i < count; i++)
+            {
+                var lamp = LitLamp(Vector2.zero, .3f);
+                var fitting = lamp.gameObject.AddComponent<PreconfiguredLight>();
+                fitting.Preset = LightPresets.Kind.HungLantern;
+                fitting.FittingColour = LampPalette.Current.VillageGlass;
+                Invoke(fitting, "Awake");
+                lamp.DrawsBloom = false;
+                lamp.Staggers = false;
+                lamp.LampHeightMeters = 2f;
+                lamp.PoolMaxGain = gain;
+            }
+            pools.PublishFrame(_cam);
+            Assert.AreEqual(count, pools.ActivePoolCount);
+            Assert.AreEqual(limit > 0f ? count : 0f, Shader.GetGlobalFloat("_HHPoolHoldCount"));
+            Color32 middle = Shoot(name, 0, false)[(ShotPx + 1) * (ShotPx / 2)];
+            pools.DisableAll();
+            Assert.AreEqual(0f, Shader.GetGlobalFloat("_HHPoolHoldCount"), "with every pool down none is held");
+            return middle;
+        }
+
+        [Test]
+        public void SunReceiver_LowBehindCannotShadeRoof_TallInFrontCan()
+        {
+            RequireAGraphicsDevice();
+            BuildTheStage();
+            // At (0,1) the wall is four metres above its foot. The two
+            // projections cross that exact pixel from opposite sides in Y.
+            SpriteRenderer Stand(string label, int width, int height, float x, float y, float rake)
+            {
+                var go = new GameObject(label);
+                _spawned.Add(go);
+                go.transform.position = new Vector3(x, y, 0);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sharedMaterial = _unlit;
+                var tex = Solid(width, height, new Color32(190, 190, 190, 255));
+                sr.sprite = Sprite.Create(tex, new Rect(0, 0, width, height), new Vector2(.5f, 0), 32);
+                _spawned.Add(sr.sprite);
+                var caster = go.AddComponent<SpriteShadow>();
+                caster.CastsGroundContact = false;
+                Invoke(caster, "Awake");
+                Invoke(caster, "OnEnable");
+                var shadow = go.transform.Find("SpriteShadow").GetComponent<SpriteRenderer>();
+                var block = new MaterialPropertyBlock();
+                shadow.GetPropertyBlock(block);
+                block.SetVector("_ShadowDir", new Vector4(1, 0, 0, 0));
+                block.SetFloat("_ShadowLen", rake);
+                block.SetColor("_ShadowColor", new Color(0, 0, 0, .5f));
+                shadow.SetPropertyBlock(block);
+                shadow.enabled = true;
+                return shadow;
+            }
+
+            var wall = Stand("wall", 96, 192, 0, -3, 0);
+            var low = Stand("picket", 16, 32, -2, .5f, 4);
+            var tall = Stand("tree", 24, 192, -4, -4, 4.8f);
+            int px = (ShotPx / 2 + (int)PxPerMetre) * ShotPx + ShotPx / 2;
+            int Sample(string id) => Shoot("sun-receiver-" + id, 0, false)[px].r;
+            low.enabled = tall.enabled = false;
+            int clear = Sample("clear");
+            low.enabled = true;
+            Assert.AreEqual(clear, Sample("behind"));
+            wall.enabled = false; // remove just the height writer, leaving the wall itself
+            Assert.Less(Sample("unprotected"), clear - 20, "the picket actually crosses the roof");
+            wall.enabled = true;
+            low.enabled = false;
+            tall.enabled = true;
+            Assert.Less(Sample("front"), clear - 20, "the crown reaches above the roof");
+        }
+
         // =============================================================================================
 
         /// <summary>
@@ -386,6 +522,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             _cam.Render();   // the second is read: a cold shader cache has faked a regression here before
 
             RenderTexture prev = RenderTexture.active;
+            if (_cam.targetTexture != _rt)   // an HDR frame, brought down to the 8 bits that are read
+            {
+                bool write = GL.sRGBWrite;
+                GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
+                Graphics.Blit(_cam.targetTexture, _rt);
+                GL.sRGBWrite = write;
+            }
             RenderTexture.active = _rt;
             var tex = new Texture2D(ShotPx, ShotPx, TextureFormat.RGBA32, false);
             tex.ReadPixels(new Rect(0, 0, ShotPx, ShotPx), 0, 0);

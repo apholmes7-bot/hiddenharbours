@@ -1,0 +1,58 @@
+/* BLACK GUILLEMOT iso rig (Cepphus grylle), summer dress. Same turntable as the herring gull (45deg steps CW, elev 40, 32 px = 1 m),
+   flat stepped tones, no outline, no shadow baked. STRICT WORLD SCALE: 0.33 m bill to tail, 0.55 m span: a small bird, 11 px long.
+   What names it at 1x: a little round black bird with a big white patch on the wing and bright red feet, bolt upright on a ledge,
+   whirring low over the water. The pale winter dress is not drawn. State names are the cormorant's and the gull's where they fit.
+   Assembled from birds/src/ by birds/tools/assemble.cjs: edit the source, not this file. Exposes globalThis.GuillemotIso. */
+  const BODY={ label:'BLACK GUILLEMOT', length_m:0.33, wingspan_m:0.55, mass_kg:0.4, standZ:0.130, perchZ:0.130, floatZ:0.012, draft:0.06 };
+  const MATS={
+    black: { ramp:['#07090b','#0c0f12','#13181b','#1b2125','#272f34'] },
+    white: { ramp:['#8f9696','#b3b9b8','#d7dbd8','#e9ecea','#f6f8f6'] },
+    bill:  { ramp:['#0b0d0f','#14171a','#1f2427','#2d3337','#3c4348'] },
+    leg:   { ramp:['#7a1a12','#ab2719','#dc3a26','#e96350','#f29183'] },
+    fish:  { ramp:['#5d6b73','#8795a0','#b3c0c8','#d5dfe4','#eef3f5'] },
+  };
+  const N={ out:{ hdy:0.066, hdz:0.014, na:0.1, ne:0.05, hp:-0.02 }, swim:{ hdy:0.030, hdz:0.062, na:0.8, ne:0.8, hp:0.05 }, stand:{ hdy:0.030, hdz:0.056, na:0.8, ne:0.8, hp:0.02 }, tall:{ hdy:0.018, hdz:0.086, na:1.2, ne:1.3, hp:0.08 }, low:{ hdy:0.055, hdz:0.034, na:0.5, ne:0.3, hp:0 } };
+  const W0={ waterZ:0 }, ST=mk({ f:1, pitch:0.72, z:0.130, tl:0.1, ta:0.2, lm:1, fl:[0.006,0], fr:[-0.004,0] },N.stand), st=(...o)=>mk(ST,...o), sw=(...o)=>mk({ f:1, pitch:0.08, z:0.012, tl:0.1, ta:0.2 },W0,N.swim,...o), AIR={ pitch:0.05, tl:0.3 };
+  const CLIPS=[
+    { id:'fly', n:8, ms:35, loop:1, surface:'air', gull:'fly', motion:{ v:8.5, vz:0, alt:[0.4,1.5], note:'a whirr low over the water: the white patches flicker, the red feet stick out behind' }, pose:i=>mk(AIR,N.out,flyBeat(i,0.80,0.012,{ fold:0.8 }),{ lm:3 }) },
+    { id:'glide', n:2, ms:220, loop:1, surface:'air', gull:'glide', motion:{ v:7.0, vz:-0.8, alt:[0.3,1.2] }, pose:i=>mk(AIR,N.out,{ f:0, dh:0.14+0.04*i, eh:0.04+0.04*i, ph:-0.08, sw:0.04, es:0.04, hs:0.26, tl:0.7, roll:i?-0.05:0.05, lm:3 }) },
+    { id:'dive', n:4, ms:95, surface:'water', gull:'peck', motion:{ v:0.8, vz:0, alt:[0,0], next:'surface', travel:0.2, ring_frame:3, note:'opens its wings as it goes under: it flies down there. Then hidden for UNDER.spell_s; ring at f3' },
+      keys:[[0,sw({ pitch:0.02, f:0.45, dh:0.40, eh:0.45, ph:0.2, ck:0.85, hdz:0.050, hp:-0.4 })],[1,sw({ pitch:-0.50, z:0.022, f:0.35, dh:0.45, eh:0.45, ph:0.2, ck:0.9, hdy:0.050, hdz:-0.030, na:-0.5, ne:-0.9, hp:-1.0, tl:0.5 })],[2,sw({ pitch:-0.95, z:0.004, f:0.45, dh:0.35, eh:0.35, ph:0.1, ck:0.85, hdy:0.034, hdz:-0.052, na:-0.9, ne:-1.2, hp:-1.2, tl:0.6, lm:3 })],[3,sw({ pitch:-1.20, z:-0.060, hdy:0.022, hdz:-0.052, na:-1.1, ne:-1.3, hp:-1.3, tl:0.6, lm:3 })]] },
+    { id:'surface', n:3, ms:115, surface:'water', gull:'float', motion:{ v:0.2, vz:0, alt:[0,0], next:'float', travel:0.1, ring_frame:0 }, keys:[[0,sw({ pitch:0.55, z:-0.075, hdz:0.074 })],[1,sw({ pitch:0.30, z:-0.028 })],[2,sw({ pitch:0.14, z:0.018, puff:0.5 })]] },
+    { id:'splash', n:4, ms:100, surface:'water', gull:'splash', motion:{ v:2.0, vz:-0.5, alt:[0.2,0], next:'float', travel:0.7, ring_frame:1, note:'drops in on its breast, feet spread' },
+      keys:[[0,mk(W0,N.low,{ f:0, dh:0.60,eh:0.50,ph:0.30,sw:0,es:0,hs:0.25, wp:0.5, pitch:0.45, tl:1, lm:2, ha:0.5, z:0.15 })],[1,mk(W0,N.low,{ f:0, dh:0.05,eh:0.0,ph:0.0,sw:0,es:-0.05,hs:0.25, wp:0.3, pitch:0.34, tl:1, lm:2, ha:0.7, z:0.075 })],[2,mk(W0,N.swim,{ f:0.40, dh:0.55,eh:0.55,ph:0.25,ck:0.85, pitch:0.18, tl:0.6, z:0.018 })],[3,sw({ puff:0.5, tl:0.4 })]] },
+    { id:'float', n:3, ms:440, loop:1, surface:'water', gull:'float', motion:{ v:0.35, vz:0, alt:[0,0], note:'sits like a cork, tail cocked' }, pose:i=>sw({ hy:[0,0.55,-0.45][i], z:[0.012,0.018,0.014][i] }) },
+    { id:'patter', n:4, ms:60, loop:1, surface:'water', gull:'takeoff', motion:{ v:3.0, vz:0.2, alt:[0,0.2], cycles:[3,5], next:'fly', ring_frame:0, note:'a short scamper along the water; a foot strikes on f0 and f2' },
+      pose:i=>mk(W0,{ pitch:0.24, tl:0.5, lm:1, fl:[[0.030,-0.015,-0.060,-0.010][i],[0,0,0.030,0.035][i]], fr:[[-0.060,-0.010,0.030,-0.015][i],[0.030,0.035,0,0][i]] },N.low,beat([5,7,1,3][i],0.75,0.006,{ rise:0.14, fold:0.8 }),{ z:0.085+0.012*(i%2) }) },
+    { id:'land', n:6, ms:90, surface:'ground', gull:'land', motion:{ v:1.6, vz:-0.6, alt:[0.4,0], next:'stand', travel:0.4, note:'swings up to the ledge, two back-beats, red feet first' },
+      keys:[[0,mk(N.low,{ f:0, dh:0.32,eh:0.26,ph:0.1,sw:0,es:0,hs:0.25, pitch:0.40, tl:1, lm:2, ha:0.4, z:0.36 })],[1,mk(N.low,{ f:0, dh:0.75,eh:0.65,ph:0.45,sw:-0.05,es:-0.05,hs:0.25, wp:0.7, pitch:0.55, tl:1, lm:2, ha:0.45, z:0.29 })],[2,mk(N.low,{ f:0, dh:-0.15,eh:-0.18,ph:-0.1,sw:-0.1,es:-0.1,hs:0.25, wp:0.5, pitch:0.60, tl:1, lm:2, ha:0.4, z:0.22 })],[3,mk(N.low,{ f:0, dh:0.70,eh:0.64,ph:0.4,sw:0,es:-0.05,hs:0.4, wp:0.5, pitch:0.62, tl:0.8, lm:2, ha:0.2, z:0.165 })],[4,mk(ST,{ f:0.40, dh:0.50,eh:0.55,ph:0.2,ck:0.85, z:0.126, pitch:0.66 })],[5,mk(ST,{ dh:0.15, puff:0.6, tl:0.4 })]] },
+    { id:'stand', n:4, ms:560, loop:1, surface:'ground', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], note:'THE PICTURE: upright on its ledge, white patch and red feet showing' }, pose:i=>st({ hy:[0,0.60,0.15,-0.55][i] }) },
+    { id:'perch', n:2, ms:620, loop:1, surface:'perch', gull:'perch', motion:{ v:0, vz:0, alt:[0,0] }, pose:i=>st({ hy:i?-0.45:0.35, hdz:0.050 }) },
+    { id:'takeoff', n:4, ms:90, surface:'ground', gull:'takeoff', motion:{ v:2.5, vz:1.0, alt:[0,0.4], next:'fly', travel:0.8, note:'tips off the ledge into quick beats' },
+      keys:[[0,mk(ST,N.low,{ f:0.35, dh:0.55,eh:0.55,ph:0.3, pitch:0.42, z:0.112 })],[1,mk(N.low,{ f:0, dh:0.85,eh:0.72,ph:0.62,sw:0,es:0,hs:0.15, pitch:0.34, tl:0.8, lm:2, ha:-0.2, z:0.180 })],[2,mk(N.low,{ f:0, dh:-0.04,eh:0,ph:0.18,sw:0,es:-0.05,hs:0.15, pitch:0.24, tl:0.6, lm:2, ha:-0.8, z:0.270 })],[3,mk(N.out,{ f:0, dh:-0.44,eh:-0.46,ph:-0.42,sw:0.02,es:-0.04,hs:0.15, pitch:0.14, tl:0.4, lm:3, z:0.360 })]] },
+    { id:'walk', n:8, ms:70, loop:1, surface:'ground', gull:'walk', motion:{ v:0.20, vz:0, alt:[0,0], note:'a few quick upright steps' }, pose:i=>walk(st({ pitch:0.70 }),i,8,0.20,70,{ y0:0.001, lift:0.032, head:0.5, roll:0.0 }) },
+    { id:'preen', n:3, ms:240, loop:1, surface:'ground', gull:'preen', motion:{ v:0, vz:0, alt:[0,0], cycles:[4,8] }, pose:i=>st([{ hdy:0.044, hdz:0.016, na:0.6, ne:-0.7, hp:-1.1 },{ hdy:0.018, hdz:0.034, na:0.9, ne:-0.3, hp:-0.7, hy:1.4, dh:0.15 },{ hdy:0.016, hdz:0.020, na:0.9, ne:-0.5, hp:-0.9, hy:1.8, dh:0.25 }][i]) },
+    { id:'gulp', n:4, ms:400, surface:'water', gull:'peck', motion:{ v:0, vz:0, alt:[0,0], next:'float', note:'the fish across the bill, then down' }, keys:[[0,sw({ fish:1, hp:0.05 })],[1,sw({ fish:1, hp:0.35, hy:0.5, hdz:0.070 })],[2,sw({ hp:0.95, hdz:0.074, hdy:0.018 })],[3,sw({ hp:-0.25, hdz:0.044, hdy:0.040, hy:-0.4 })]] },
+    { id:'flap', n:3, ms:200, surface:'water', gull:'float', motion:{ v:0, vz:0, alt:[0,0], next:'float', note:'rears up and beats once: both white patches at a time' }, pose:i=>i===2?sw({ puff:0.6, tl:0.5, pitch:0.24, z:0.024, f:0.55, dh:0.4, eh:0.4, ph:0.1, ck:0.8 }):mk(W0,N.stand,{ pitch:0.75, z:0.050, tl:0.8, ta:0.3, f:0, dh:i?0.05:0.75, eh:i?0:0.64, ph:i?-0.1:0.45, sw:0, es:0, hs:0.25, wp:0.55 }) },
+    { id:'alert', n:1, ms:380, loop:1, surface:'ground', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], note:'the warning: neck up' }, pose:()=>st(N.tall,{ pitch:0.86 }) },
+    { id:'alert_float', n:1, ms:380, loop:1, surface:'water', gull:'float', motion:{ v:0, vz:0, alt:[0,0], note:'the warning on the water; then it dives or patters' }, pose:()=>sw(N.tall,{ z:0.002 }) },
+    { id:'crouch', n:1, ms:180, surface:'ground', gull:'takeoff', motion:{ v:0, vz:0, alt:[0,0], next:'alarm' }, pose:()=>st(N.low,{ z:0.104, pitch:0.38, dh:0.25 }) },
+    { id:'alarm', n:3, ms:70, surface:'ground', gull:'takeoff', motion:{ v:3.5, vz:1.5, alt:[0,0.4], next:'fly', travel:0.7 },
+      keys:[[0,mk(N.low,{ f:0, dh:0.92,eh:0.84,ph:0.75,sw:0,es:0,hs:0.12, pitch:0.52, tl:0.9, lm:2, ha:-0.1, z:0.160 })],[1,mk(N.low,{ f:0, dh:0,eh:0.02,ph:0.2,sw:-0.05,es:-0.05,hs:0.12, wp:0.3, pitch:0.46, tl:0.9, lm:2, ha:-0.5, z:0.265 })],[2,mk(N.out,{ f:0, dh:-0.52,eh:-0.54,ph:-0.5,sw:0.02,es:-0.04,hs:0.15, pitch:0.30, tl:0.7, lm:3, z:0.370 })]] },
+    { id:'settle', n:2, ms:240, surface:'ground', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], next:'stand' }, keys:[[0,st({ hdz:0.072, hdy:0.024, na:1.0, ne:1.0, pitch:0.80 })],[1,st({ puff:1, hy:0.2 })]] },
+    { id:'sleep', n:1, ms:900, loop:1, surface:'ground', gull:'stand', motion:{ v:0, vz:0, alt:[0,0] }, pose:()=>st({ pitch:0.45, z:0.112, hdy:0.004, hdz:0.034, na:0.9, ne:2.0, hp:-0.2, hy:2.4, puff:0.6 }) },
+  ];
+  const SP={
+    file:'guillemotIsoRig.js', global:'GuillemotIso', cell:[28,48], pivotY:34, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, exports:{ MARKMATS:['white'] },   // the wing patch names it: it may not blink
+    TRUNK:{ nose:0.018, rump:0.02, st:[[0.080,0.028,0.026,-0.028],[0.050,0.044,0.040,-0.044],[0.000,0.050,0.044,-0.050],[-0.050,0.040,0.038,-0.040],[-0.090,0.021,0.024,-0.018]], mat:()=>'black' },
+    NECK:{ seg:3, r:t=>0.030-0.005*t, mat:()=>'black' },
+    HEAD:{ root:[0,0.070,0.014], follow:0.4, r:0.031, l:1.25, w:0.92, mat:()=>'black', eye:[0,0], eyeSee:9, eyeTone:2, tip:[0,0.076,-0.004], bill:()=>[{ a:[0,0.034,-0.002],b:[0,0.080,-0.004],mat:'bill',tone:3 }], lines:[] },
+    WING:{ root:[0.032,0.034,0.024], arm:0.075, fore:0.085, hand:0.100, chord:[0.088,0.092,0.082,0.060,0.022], lead:0.34, covert:0.72, under:(i,j)=>i<2?'white':'black', upper:(i,j)=>j===0&&(i===0||i===1)?'white':'black',
+      shell:[[0.066,0.014,0.032,0.038,0.022,0.044,0.002],[0.030,0.006,0.046,0.050,0.030,0.055,-0.010],[-0.020,0.004,0.045,0.049,0.028,0.053,-0.010],[-0.070,0.004,0.034,0.032,0.024,0.034,0.000],[-0.110,0.002,0.024,0.012,0.018,0.012,0.008]], shellMat:(i,j)=>i<=2&&j>=1?'white':'black' },
+    TAIL:{ y:-0.084, z:0.006, len:0.048, quads:(t)=>{ const w=0.014+0.018*t; return [{ p:[[-0.013,0],[0.013,0],[w,0.048],[-w,0.048]], mat:'black' }]; } },
+    LEG:{ hip:[0.020,-0.030,-0.026], up:0.036, low:0.042, track:0.024, foot:[0.030,0.030], web:1, tone:2 }, fish:0.07,
+    creature:{ label:BODY.label, species_id_proposed:'bird.black_guillemot', length_m:0.33, wingspan_m:0.55, mass_kg:0.4, body_centre_z:{ stand:0.130, perch:0.130, float:0.012 }, draft_m:0.06, footprint_m:{ stand:[0.10,0.14], wings_open:[0.55,0.25] } },
+    TRANSITIONS:[['float','dive'],['dive','surface'],['surface','float'],['surface','gulp'],['gulp','float'],['float','flap'],['flap','float'],['float','patter'],['patter','fly'],['fly','glide'],['glide','fly'],['fly','splash'],['glide','splash'],['splash','float'],['fly','land'],['glide','land'],['land','stand'],['land','perch'],['stand','takeoff'],['perch','takeoff'],['takeoff','fly'],
+      ['stand','walk'],['walk','stand'],['stand','preen'],['preen','stand'],['stand','sleep'],['sleep','stand'],['stand','perch'],['perch','stand'],['stand','alert'],['perch','alert'],['walk','alert'],['preen','alert'],['sleep','alert'],['alert','settle'],['settle','stand'],['alert','crouch'],['crouch','alarm'],['alarm','fly'],['float','alert_float'],['gulp','alert_float'],['alert_float','float'],['alert_float','dive'],['alert_float','patter']],
+    anchorsAt:{ stand:{anim:'stand'}, float:{anim:'float'}, perch:{anim:'perch'} }, SECTIONS:__SECTIONS__,
+  };

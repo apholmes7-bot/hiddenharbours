@@ -1,0 +1,7 @@
+# Ground pass 10. Pictures go through Git LFS; the scripts and documents keep their line endings,
+# because the checksums in bake/TerrainRelight.json are over the bytes of the scripts.
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.js   text eol=lf
+*.cjs  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf

@@ -24,6 +24,18 @@ namespace HiddenHarbours.World
         /// <summary>The pictures he has kept (save v28), newest first. Present only once there is one,
         /// like the catch page.</summary>
         Photos,
+
+        /// <summary>The tide, drawn (<see cref="NotebookTidePage"/>), with the lesson on reading it behind.</summary>
+        Tide,
+
+        /// <summary>The animals he has looked at through the camera. Never a catch.</summary>
+        Seen,
+
+        /// <summary>The drawn how-tos, with the written lessons behind them.</summary>
+        HowTo,
+
+        /// <summary>The paper map of the region she is in (<see cref="LocalMapPages"/>).</summary>
+        Map,
     }
 
     /// <summary>How the album draws its little Polaroids, all from the camera's def, kit pixels: the card's
@@ -99,6 +111,13 @@ namespace HiddenHarbours.World
         public readonly string Caption;
         public readonly string CaptionWhen;
 
+        // For a species whose name cannot fit the strip, write its pose there
+        // and leave the whole counted name beside the date.
+        public readonly string StripPose;
+
+        /// <summary>What it was doing, where its kind has a word of its own for that ("Rolling"); else empty.</summary>
+        public readonly string Pose;
+
         /// <summary>The stored thumbnail (<see cref="PhotoThumbnail"/>), or empty: the card is then drawn
         /// with no picture in it.</summary>
         public readonly string Thumbnail;
@@ -109,13 +128,16 @@ namespace HiddenHarbours.World
             : this(number, head, lines, "", "", "", default) { }
 
         public NotebookPhotoEntry(int number, string head, IReadOnlyList<string> lines, string caption,
-                                  string captionWhen, string thumbnail, NotebookPolaroidStyle style)
+                                  string captionWhen, string thumbnail, NotebookPolaroidStyle style, string stripPose = null,
+                                  string pose = "")
         {
             Number = number;
             Head = head ?? "";
             Lines = lines;
             Caption = caption ?? "";
             CaptionWhen = captionWhen ?? "";
+            StripPose = stripPose;
+            Pose = pose ?? "";
             Thumbnail = thumbnail ?? "";
             Style = style;
         }
@@ -162,7 +184,8 @@ namespace HiddenHarbours.World
         public List<string> CaptionLines(in NotebookPhotoEntry photo)
         {
             var lines = new List<string>();
-            if (!photo.Style.WritesOnTheCard) WrapWords(photo.Caption, SlotCols, lines);
+            if (!photo.Style.WritesOnTheCard || !string.IsNullOrEmpty(photo.StripPose))
+                WrapWords(photo.Caption, SlotCols, lines);
             WrapWords(photo.CaptionWhen, SlotCols, lines);
             return lines;
         }
@@ -170,7 +193,7 @@ namespace HiddenHarbours.World
         /// <summary>The line written ON <paramref name="photo"/>'s card, as people write on a Polaroid's
         /// strip; empty when the card has no strip for it (it is then written under).</summary>
         public static string OnCardCaption(in NotebookPhotoEntry photo) =>
-            photo.Style.WritesOnTheCard ? Shortened(photo.Caption, photo.Style.OnCardCols) : "";
+            photo.Style.WritesOnTheCard ? Shortened(photo.StripPose ?? photo.Caption, photo.Style.OnCardCols) : "";
 
         /// <summary>
         /// <paramref name="text"/> cut to <paramref name="cols"/> characters by whole words, never by
@@ -256,13 +279,28 @@ namespace HiddenHarbours.World
         /// <summary>The blocks this tab's leaves are flowed from.</summary>
         public IReadOnlyList<NotebookBlock> Blocks { get; }
 
-        public NotebookTab(string key, string label, NotebookPageKind kind, IReadOnlyList<NotebookBlock> blocks)
+        // The drawn spreads that stand before the blocks, worked out only when the tab is turned to.
+        private readonly System.Func<IReadOnlyList<NotebookPageDrawing>> _drawn;
+
+        public NotebookTab(string key, string label, NotebookPageKind kind, IReadOnlyList<NotebookBlock> blocks,
+                           System.Func<IReadOnlyList<NotebookPageDrawing>> drawn = null, System.Func<int> opensAt = null)
         {
             Key = key ?? "";
             Label = label ?? "";
             Kind = kind;
             Blocks = blocks ?? new List<NotebookBlock>();
+            _drawn = drawn;
+            _opensAt = opensAt;
         }
+
+        private readonly System.Func<int> _opensAt;
+
+        /// <summary>The spread this tab opens at, the first unless it says otherwise.</summary>
+        public int OpensAt() => _opensAt?.Invoke() ?? 0;
+
+        /// <summary>The drawn spreads of this tab at this moment; empty for a tab that is only written.</summary>
+        public IReadOnlyList<NotebookPageDrawing> Draw() =>
+            _drawn?.Invoke() ?? System.Array.Empty<NotebookPageDrawing>();
     }
 
     /// <summary>
@@ -289,7 +327,7 @@ namespace HiddenHarbours.World
         /// <summary>Labels are CAPS because the kit letters chips as labels, not as voice.</summary>
         public const string LabelQuests = "TASKS";
         public const string LabelDone = "DONE";
-        public const string LabelNotes = "MINE";
+        public const string LabelNotes = "NOTES";
 
         /// <summary>The catch page's stub. Keyed like the others; lettered within
         /// <see cref="NotebookKit.ChipChars"/> (5) so the chip never clips it, which is why it reads
@@ -305,7 +343,15 @@ namespace HiddenHarbours.World
 
         /// <summary>The album's stub (save v28). Lettered within the chip's five.</summary>
         public const string TabPhotos = "tab.photos";
+        public const string TabMap = "tab.map";
         public const string LabelPhotos = "PHOTO";
+
+        /// <summary>The tide's tab: the key the shipped lesson on reading the tide already stands under, so the
+        /// drawn page and the lesson are one tab.</summary>
+        public const string TabTide = "tab.water";
+
+        public const string TabSeen = "tab.seen";
+        public const string TabHow = "tab.how";
 
         /// <summary>Source-id prefix for a picture's block.</summary>
         public const string PhotoSourcePrefix = "photo.";
@@ -328,7 +374,8 @@ namespace HiddenHarbours.World
         /// stubs plus one per distinct knowledge tab id, in first-seen order. The kit fits eight stubs
         /// on the fore-edge at any legal size, so anything past <see cref="NotebookKit.MaxTabs"/> is
         /// dropped and REPORTED through <paramref name="droppedTabs"/> rather than silently trimmed —
-        /// a stub that vanishes with no word is indistinguishable from one that was never authored.</para>
+        /// a stub that vanishes with no word is indistinguishable from one that was never authored. A book
+        /// that folds its tabs into groups passes a larger <paramref name="maxTabs"/> and drops nothing.</para>
         /// </summary>
         public static List<NotebookTab> Build(
             IReadOnlyList<QuestDef> quests,
@@ -340,7 +387,8 @@ namespace HiddenHarbours.World
             IReadOnlyList<CaughtSpeciesEntry> caught = null,
             IReadOnlyList<NotebookGearHolding> gear = null,
             NotebookGearPageDef gearPage = null,
-            IReadOnlyList<NotebookPhotoEntry> photos = null)
+            IReadOnlyList<NotebookPhotoEntry> photos = null,
+            int maxTabs = NotebookKit.MaxTabs)
         {
             var tabs = new List<NotebookTab>
             {
@@ -372,11 +420,11 @@ namespace HiddenHarbours.World
 
             tabs.Add(new NotebookTab(TabNotes, LabelNotes, NotebookPageKind.Notes, NoteBlocks(notes, cols)));
 
-            if (tabs.Count > NotebookKit.MaxTabs)
+            if (tabs.Count > maxTabs)
             {
                 // Trim from the knowledge run — the permanent four are furniture and My Notes must stay
                 // reachable, so the sub-tabs are the only ones it is ever right to drop.
-                int excess = tabs.Count - NotebookKit.MaxTabs;
+                int excess = tabs.Count - maxTabs;
                 for (int i = tabs.Count - 2; i >= 0 && excess > 0; i--)
                 {
                     if (tabs[i].Kind != NotebookPageKind.Knowledge) continue;

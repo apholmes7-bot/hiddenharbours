@@ -1,0 +1,12 @@
+'use strict';
+/* sheets.cjs: outside above, inside below, on one ground line and one scale; by day and in the evening (a flat tint; only a lamp's own glass is left bright). */
+const fs = require('fs'), path = require('path'), P = require('../lib/plan.cjs'), H = require('../lib/host.cjs'), A = require('../lib/all.cjs'), M = require('../lib/people.cjs'), { D } = H, BG = [58, 57, 62];
+const outside = (b) => { const d = JSON.parse(fs.readFileSync(find('gameplay', b.shell + '.gameplay.json'))), f = glob(path.join(H.ROOT, 'Assets/_Project/Art/Sprites', b.place === 'cmb' ? 'Cumberland' : 'RicePoint'), d.sprite.file); return Object.assign(H.unpng(fs.readFileSync(f)), { px: d.sprite.pivotPx[0], py: d.sprite.pivotPx[1] }); };
+function find(sub, name) { for (const k of ['cmb-houses-kit', 'cmb-village-kit', 'cmb-resort-kit', 'cmb-marina-kit', 'cmb-course-kit', 'cmb-shore-kit', 'rice-point-kit']) { const f = path.join(H.RIGS, k, sub, name); if (fs.existsSync(f)) return f; } throw new Error('no ' + name); }
+function glob(dir, name) { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { if (e.name === 'Snow') continue; const p = path.join(dir, e.name); if (e.isDirectory()) { const r = glob(p, name); if (r) return r; } else if (e.name === name) return p; } return null; }
+const PPL = (b, n) => (((b.people || {})[n]) || []).map(q => M.at(...q));
+/* put pictures at places on one sheet; { im, x, y } */
+function board(list, file, w0) { const W = Math.max(w0 || 0, ...list.map(q => q.x + q.im.w)) + 10, HH = Math.max(...list.map(q => q.y + q.im.h)) + 10, o = D.sheet(W, HH, BG); for (const q of list) D.blit(o, q.im, q.x, q.y, 1); fs.writeFileSync(file, H.png(W, HH, o.rgba)); console.log(path.basename(file), W, HH); }
+/* one building as a column: outside, then its storeys, all with their ground points on one line */
+function column(b, x, o) { o = o || {}; const L = [], out = outside(b), day = Object.keys(b.levels).map(n => P.compose(b, n, { people: PPL(b, n), at: o.at, set: o.set })), left = Math.max(out.px, ...day.map(d => d.ox)); let y = 10; if (!o.noOut) { L.push({ im: out, x: x + left - out.px, y }); y += out.h + 12; } const right = []; for (const d of day.reverse()) { L.push({ im: d.im, x: x + left - d.ox, y: y - 40 }); y += d.im.h - 40 + 12; } return { L, w: Math.max(...L.map(q => q.x + q.im.w)) - x, h: y }; }
+module.exports = { outside, board, column, PPL, D, H, P, A, M, glob, find };

@@ -26,9 +26,10 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             if (host == null) throw new ArgumentNullException(nameof(host));
             if (string.IsNullOrEmpty(preset)) throw new ArgumentNullException(nameof(preset));
-            if (CharacterSkinExtractor.KitOf(host) != CharacterRigKit.Rig12 || !CharacterSkinExtractor.HoldsClipAddOns(host))
-                throw new InvalidOperationException("The tavern states are read on a host holding rig 12 with its clip add-ons.");
-            string g = CharacterRigKit.Rig12.GlobalName;
+            var kit = CharacterSkinExtractor.KitOf(host);
+            if ((kit != CharacterRigKit.Rig12 && kit != CharacterRigKit.Rig13) || !CharacterSkinExtractor.HoldsClipAddOns(host))
+                throw new InvalidOperationException("The tavern states are read on a host holding rig 12 or 13 with its clip add-ons.");
+            string g = kit.GlobalName;
             string p = "'" + preset.Replace("\\", "\\\\").Replace("'", "\\'") + "'";
             string list = host.EvaluateString(
                 $"{g}.TAVERN.clips.filter(function(n){{return {g}.TAVERN.fits(n,{p});}}).join(',')");

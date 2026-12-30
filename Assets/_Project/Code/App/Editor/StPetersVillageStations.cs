@@ -31,7 +31,7 @@ namespace HiddenHarbours.App.Editor
         public sealed class Ground
         {
             public float X0, Y1, Mpp, Min, Max;
-            public TerrainPlanPng.Image Height, Path;
+            public TerrainPlanPng.Image Height, Path, Dirt;
             public int X(Vector2 p) => (int)Math.Floor((p.x - X0) / Mpp);
             public int Y(Vector2 p) => (int)Math.Floor((Y1 - p.y) / Mpp);
             public float Elevation(Vector2 p)
@@ -47,7 +47,9 @@ namespace HiddenHarbours.App.Editor
                 {
                     int xx = x + dx, yy = y + dy;
                     if (xx < 0 || yy < 0 || xx >= Path.Width || yy >= Path.Height) continue;
-                    if (Path.Samples[(yy * Path.Width + xx) * Path.Channels] == 0) continue;
+                    int index = (yy * Path.Width + xx) * Path.Channels;
+                    // School and cottage retain dirt walks. The turned doorways use stone.
+                    if (Path.Samples[index] == 0 && (Dirt == null || Dirt.Samples[index+3] == 0)) continue;
                     Vector2 centre = new Vector2(X0 + (xx + .5f) * Mpp, Y1 - (yy + .5f) * Mpp);
                     for (int i = 0; i + 1 < walk.Length; i++)
                         if (Distance(centre, Project(centre, walk[i], walk[i + 1])) <= width * .5f) return true;
@@ -173,7 +175,7 @@ namespace HiddenHarbours.App.Editor
             string Map(string role) => manifest.Get("maps").Items.Single(r => r.Get("role").Text == role).Get("path").Text;
             var ground = new Ground { X0 = grid.Get("x0").Float("x0"), Y1 = grid.Get("y1").Float("y1"), Mpp = grid.Get("mpp").Float("mpp"),
                 Min = manifest.Get("heightRange").Items[0].Float("min"), Max = manifest.Get("heightRange").Items[1].Float("max"),
-                Height = TerrainPlanPng.ReadFile(Map("height")), Path = TerrainPlanPng.ReadFile(Map("splatF")) };
+                Height = TerrainPlanPng.ReadFile(Map("height")), Dirt = TerrainPlanPng.ReadFile(Map("splatB")), Path = TerrainPlanPng.ReadFile(Map("splatF")) };
             if (ground.Height.BitDepth != 16 || ground.Height.Channels != 1 || ground.Path.BitDepth != 8 || ground.Path.Channels != 4 ||
                 ground.Height.Width != ground.Path.Width || ground.Height.Height != ground.Path.Height) throw new Refusal("Station maps have incompatible grids.");
             var output = new Dictionary<string, Placement>(StringComparer.Ordinal);
@@ -204,6 +206,9 @@ namespace HiddenHarbours.App.Editor
         {
             string id = site == StPetersBuilder.GeneralStorePos ? StPetersRoutines.StationStoreCounter :
                 site == StPetersBuilder.SchoolPos ? StPetersRoutines.LaneSchool :
+                site == StPetersBuilder.RedSaltboxPos ? StPetersRoutines.StationSaltboxDooryard :
+                site == StPetersBuilder.WhiteFarmhousePos ? StPetersRoutines.StationFarmhouseDooryard :
+                site == StPetersShops.PostOfficePos ? StPetersRoutines.StationPostOfficeDoor :
                 site == StPetersBuilder.SageCottagePos ? StPetersRoutines.StationSageDooryard : null;
             position = id == null ? Vector2.zero : Current[id].Position;
             return id != null;

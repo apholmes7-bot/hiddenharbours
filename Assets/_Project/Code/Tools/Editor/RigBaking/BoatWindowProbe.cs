@@ -35,8 +35,8 @@ namespace HiddenHarbours.Tools.RigBaking
     /// here and <see cref="BoatWindowPaneTests"/> cross-checks each against the flat <c>hx</c> the
     /// same record publishes, so a swap is caught by arithmetic rather than by eye.</para>
     ///
-    /// <para><b>⚠️ AND `aftGlass` HAS TWO SCHEMAS UNDER ONE NAME.</b> A wheelhouse's is a single
-    /// strip, <c>{x0,x1,z0,z1}</c>; a bridge's is a pane LIST, <c>{z0,z1,panes:[[x0,x1]…]}</c>.
+    /// <para><b>⚠️ AND `aftGlass` HAS TWO SCHEMAS UNDER ONE NAME.</b> A wheelhouse can use a single
+    /// strip, <c>{x0,x1,z0,z1}</c>; a bridge or divided wheelhouse has a pane LIST, <c>{z0,z1,panes:[[x0,x1]…]}</c>.
     /// Reading either shape with the other's keys yields <c>undefined</c> → NaN, which silently
     /// becomes a pane at the origin. Both are decoded explicitly and an unrecognised shape is
     /// REFUSED with a message rather than defaulted.</para>
@@ -412,7 +412,7 @@ namespace HiddenHarbours.Tools.RigBaking
 
         /// <summary>
         /// A flat wheelhouse record: a raked FRONT with a pane list, side lights on both sides, and
-        /// one aft strip. Every rectangle published here IS the glass — the rigs draw the dark trim
+        /// one or more fixed aft strips. Every rectangle published here IS the glass — the rigs draw the dark trim
         /// OUTSIDE it — so nothing is inset.
         /// </summary>
         static void ReadWheelhouse(IRigScriptHost host, string H, HullWindows w)
@@ -479,9 +479,14 @@ namespace HiddenHarbours.Tools.RigBaking
                 }
             }
 
-            // ---- the aft light: ONE strip, {x0,x1,z0,z1} ---------------------------------------
+            // ---- fixed aft lights either side of the door ---------------------------------------
             if (host.EvaluateBool($"{H}.aftGlass != null"))
             {
+                if (host.EvaluateBool($"{H}.aftGlass.panes != null"))
+                {
+                    ReadAftPanes(host, H, yAft, w.Panes);
+                    return;
+                }
                 if (!host.EvaluateBool($"{H}.aftGlass.x0 != null"))
                 {
                     w.Refusal = "her aftGlass is not the wheelhouse family's {x0,x1,z0,z1} strip. " +
@@ -610,19 +615,21 @@ namespace HiddenHarbours.Tools.RigBaking
                 }
             }
 
-            // ⚠️ The bridge's aftGlass is the PANE-LIST schema, not the wheelhouse's strip.
             if (host.EvaluateBool($"{br}.aftGlass != null && {br}.aftGlass.panes != null"))
+                ReadAftPanes(host, br, y0, into);
+        }
+
+        static void ReadAftPanes(IRigScriptHost host, string br, float y0, List<HullPane> into)
+        {
+            float z0 = (float)host.EvaluateNumber($"{br}.aftGlass.z0");
+            float z1 = (float)host.EvaluateNumber($"{br}.aftGlass.z1");
+            int n = (int)host.EvaluateNumber($"{br}.aftGlass.panes.length");
+            for (int i = 0; i < n; i++)
             {
-                float z0 = (float)host.EvaluateNumber($"{br}.aftGlass.z0");
-                float z1 = (float)host.EvaluateNumber($"{br}.aftGlass.z1");
-                int n = (int)host.EvaluateNumber($"{br}.aftGlass.panes.length");
-                for (int i = 0; i < n; i++)
-                {
-                    float x0 = (float)host.EvaluateNumber($"{br}.aftGlass.panes[{i}][0]");
-                    float x1 = (float)host.EvaluateNumber($"{br}.aftGlass.panes[{i}][1]");
-                    AddAftPane(into, 0.5f * (x0 + x1), y0, 0.5f * (z0 + z1),
-                               0.5f * (x1 - x0), 0.5f * (z1 - z0));
-                }
+                float x0 = (float)host.EvaluateNumber($"{br}.aftGlass.panes[{i}][0]");
+                float x1 = (float)host.EvaluateNumber($"{br}.aftGlass.panes[{i}][1]");
+                AddAftPane(into, 0.5f * (x0 + x1), y0, 0.5f * (z0 + z1),
+                           0.5f * (x1 - x0), 0.5f * (z1 - z0));
             }
         }
 

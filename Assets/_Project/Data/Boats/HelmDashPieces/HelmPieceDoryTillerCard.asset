@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceDoryTillerCard
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HelmPieceDef
+  Id: helm_piece.dory_tiller_card
+  Size: {x: 179, y: 216}
+  Body: {fileID: 0}
+  Overlay: {fileID: 0}
+  Screen:
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  Parts:
+  - Name: arm
+    Sheet: {fileID: 2800000, guid: 8f65620bfde542ef8708fdb0145843c3, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 179, y: 216}
+    Frames: 9
+    Columns: 9
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+    PivotEach:
+    - {x: 150, y: 150}
+    - {x: 123, y: 171}
+    - {x: 91, y: 187}
+    - {x: 56, y: 195}
+    - {x: 30, y: 196}
+    - {x: 31, y: 195}
+    - {x: 31, y: 187}
+    - {x: 30, y: 171}
+    - {x: 29, y: 150}
+    FrameNames: []
+    Sockets: []
+    Tones: []
+  - Name: throttle_seg
+    Sheet: {fileID: 2800000, guid: ddcab7823b2b4f5088faeebbb8814e7d, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 13, y: 13}
+    Frames: 72
+    Columns: 72
+    LinesPerState: 1
+    StateRows: 1
+    AtEach:
+    - {x: 105, y: 83}
+    - {x: 98, y: 75}
+    - {x: 90, y: 67}
+    - {x: 82, y: 59}
+    - {x: 74, y: 52}
+    - {x: 67, y: 44}
+    - {x: 59, y: 36}
+    - {x: 51, y: 28}
+    - {x: 91, y: 97}
+    - {x: 85, y: 88}
+    - {x: 79, y: 79}
+    - {x: 73, y: 70}
+    - {x: 67, y: 61}
+    - {x: 61, y: 52}
+    - {x: 54, y: 43}
+    - {x: 48, y: 34}
+    - {x: 73, y: 110}
+    - {x: 69, y: 100}
+    - {x: 65, y: 90}
+    - {x: 61, y: 80}
+    - {x: 57, y: 69}
+    - {x: 52, y: 59}
+    - {x: 48, y: 49}
+    - {x: 43, y: 39}
+    - {x: 52, y: 118}
+    - {x: 50, y: 107}
+    - {x: 48, y: 96}
+    - {x: 47, y: 85}
+    - {x: 45, y: 75}
+    - {x: 42, y: 64}
+    - {x: 40, y: 53}
+    - {x: 37, y: 42}
+    - {x: 41, y: 121}
+    - {x: 41, y: 110}
+    - {x: 41, y: 99}
+    - {x: 42, y: 88}
+    - {x: 42, y: 77}
+    - {x: 42, y: 66}
+    - {x: 41, y: 55}
+    - {x: 41, y: 44}
+    - {x: 55, y: 124}
+    - {x: 57, y: 113}
+    - {x: 59, y: 102}
+    - {x: 62, y: 92}
+    - {x: 64, y: 81}
+    - {x: 66, y: 70}
+    - {x: 68, y: 59}
+    - {x: 70, y: 48}
+    - {x: 67, y: 122}
+    - {x: 71, y: 112}
+    - {x: 75, y: 102}
+    - {x: 80, y: 92}
+    - {x: 84, y: 82}
+    - {x: 89, y: 72}
+    - {x: 92, y: 61}
+    - {x: 96, y: 51}
+    - {x: 77, y: 116}
+    - {x: 83, y: 106}
+    - {x: 89, y: 97}
+    - {x: 95, y: 88}
+    - {x: 102, y: 79}
+    - {x: 108, y: 70}
+    - {x: 113, y: 60}
+    - {x: 119, y: 51}
+    - {x: 84, y: 105}
+    - {x: 92, y: 98}
+    - {x: 100, y: 90}
+    - {x: 108, y: 82}
+    - {x: 115, y: 74}
+    - {x: 123, y: 67}
+    - {x: 131, y: 59}
+    - {x: 138, y: 51}
+    PivotEach: []
+    FrameNames: []
+    Sockets: []
+    Tones: []
+  - Name: run_lamps
+    Sheet: {fileID: 2800000, guid: 411e341286aa46d18ab22a423ac35ac3, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 17, y: 13}
+    Frames: 9
+    Columns: 9
+    LinesPerState: 1
+    StateRows: 1
+    AtEach:
+    - {x: 101, y: 107}
+    - {x: 81, y: 121}
+    - {x: 58, y: 132}
+    - {x: 33, y: 137}
+    - {x: 17, y: 137}
+    - {x: 29, y: 135}
+    - {x: 40, y: 129}
+    - {x: 50, y: 116}
+    - {x: 59, y: 101}
+    PivotEach: []
+    FrameNames: []
+    Sockets: []
+    Tones: []

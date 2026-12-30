@@ -13,14 +13,18 @@ namespace HiddenHarbours.Tests.RigBaking
 {
     public class SeatedHelmContractTests
     {
-        [Serializable] class WalkPins { public AnchorPins anchors; }
-        [Serializable] class AnchorPins { public Vector3 helm, pilot, wheel; public SidePin[] feet, grips; }
+        [Serializable] class WalkPins { public AnchorPins anchors; public Use[] interact; }
+        [Serializable] class Use { public string id; public Vector3 reach; }
+        [Serializable] class AnchorPins { public Vector3 helm, helmSeat, pilot, wheel; public SidePin[] feet, grips; }
         [Serializable] class SidePin { public string id; public float x, y, z; public Vector3 V => new Vector3(x, y, z); }
         static Vector3 Side(SidePin[] pins, string id) => pins.Single(p => p.id == id).V;
-        [Test]
-        public void TenCommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig(bool current)
         {
-            var contract = CharacterSkinAssetBaker.ReadSeatedHelmContract();
+            var kit = current ? CharacterRigKit.Rig13 : CharacterRigKit.Rig10;
+            string path = current ? CharacterSkinAssetBaker.SeatedHelmContractPath13 : CharacterSkinAssetBaker.SeatedHelmContractPath;
+            var contract = CharacterSkinAssetBaker.ReadSeatedHelmContract(path);
             Assert.AreEqual(4, contract.rows.Length);
             foreach (var row in contract.rows)
             {
@@ -46,12 +50,11 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.AreEqual(a.wheel.z-a.pilot.z,row.wheelZ,.00001f);
                 Assert.AreEqual(a.wheel.y-row.floorOrigin.y,row.wheelY,.00001f);
             }
-            string hash = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot,
-                CharacterSkinAssetBaker.SeatedHelmContractPath));
+            string hash = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot, path));
             int skins = 0, frames = 0;
             using var host = RigScriptHostFactory.Create();
-            CharacterSkinExtractor.Load9(host, CharacterRigKit.Rig10);
-            foreach (string file in Directory.GetFiles("Assets/_Project/Data/Characters/Skin", "*.asset"))
+            CharacterSkinExtractor.Load9(host, kit);
+            foreach (string file in Files(current))
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(file.Replace('\\', '/'));
                 Assert.AreEqual(contract.rigSha256, skin.SourceRigSha256, file);
@@ -84,7 +87,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     for (int f = 0; f < 6; f++)
                     {
                         string u = (f / 6d).ToString("R", CultureInfo.InvariantCulture);
-                        string packed = host.EvaluateString("(function(){var C=CharacterIso10,P=C.pinsOf(C.evalClip('" + row.Clip + "'," +
+                        string packed = host.EvaluateString("(function(){var C=" + kit.GlobalName + ",P=C.pinsOf(C.evalClip('" + row.Clip + "'," +
                             u + ",__hhClip.build," + row.OptionsJson + "));return P.handL.concat(P.handR,P.footL,P.footR).join(',');})()");
                         var p = packed.Split(',').Select(v => float.Parse(v, CultureInfo.InvariantCulture)).ToArray();
                         Vector3[] actual = { clip.HandLeftPins[f], clip.HandRightPins[f], clip.FootLeftPins[f], clip.FootRightPins[f] };
@@ -97,11 +100,20 @@ namespace HiddenHarbours.Tests.RigBaking
             }
             // The ten rig presets plus charskin.basil, charskin.hubert and the twenty-nine villagers' outfits:
             // 41 skins x 4 rows x 6 frames (re-counted from the skin folder, 2026-12-19, after the St Peters households' three).
-            Assert.AreEqual(41, skins); Assert.AreEqual(984, frames);
+            Assert.AreEqual(current ? 8 : 41, skins);
+            Assert.AreEqual(current ? 192 : 984, frames);
+        }
+
+        internal static string[] Files(bool current)
+        {
+            if (!current) return Directory.GetFiles("Assets/_Project/Data/Characters/Skin", "*.asset");
+            return CharacterBuilderDef.LoadShipped().Builds
+                .Where(b => CharacterBuilder.RefusePreset(CharacterBuilderDef.LoadShipped(), b.Preset, CharacterAudience.Player) == null)
+                .Select(b => AssetDatabase.GetAssetPath(b.Visual.Skin)).ToArray();
         }
 
         [Test]
-        public void OnlyTheContractsHullVisualsOptIn_AndStandingAnchorIsUnchanged()
+        public void FourCalibrationsFitSixHelms_StandingAnchorsStayIndependent()
         {
             int enrolled = 0;
             foreach (string file in Directory.GetFiles("Assets/_Project/Data/Boats/Visuals", "*.asset"))
@@ -109,8 +121,34 @@ namespace HiddenHarbours.Tests.RigBaking
                 var v = AssetDatabase.LoadAssetAtPath<BoatVisualDef>(file.Replace('\\', '/'));
                 if (v != null && !string.IsNullOrEmpty(v.SeatedHelmState)) enrolled++;
             }
-            Assert.AreEqual(CharacterSkinAssetBaker.ReadSeatedHelmContract().rows.Length, enrolled);
-            Assert.AreEqual(4, enrolled);
+            // The other wheelhouses use the same chair and wheel offsets. Prove
+            // those contacts against the source pins before counting it as covered.
+            var rows = CharacterSkinAssetBaker.ReadSeatedHelmContract().rows;
+            var row = rows.Single(r => r.state == "drive_helm_express_cruiser");
+            var redrawn = LobsterVariantFleet.All.Where(v => v.Redrawn).ToArray();
+            foreach (var (visual, walk) in new[]
+            {
+                ("MusselBoatIso", "musselBoatIsoRig.mussel_boat"),
+                ("LobsterCarrierIso", "lobsterCarrierIsoRig.lobster_carrier"),
+                ("CapeIslanderIso", "capeIslanderIsoRig.cape_islander"),
+            }.Concat(redrawn.Select(v => (v.AssetName, "lobsterBoatVariantsIsoRig." + v.HullId))))
+            {
+                var boat = AssetDatabase.LoadAssetAtPath<BoatVisualDef>($"Assets/_Project/Data/Boats/Visuals/{visual}.asset");
+                var sheet = JsonUtility.FromJson<WalkPins>(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot,
+                    $"docs/art/rigs/gameplay/{walk}.walk.json")));
+                var pins = sheet.anchors;
+                Assert.AreEqual(row.state, boat.SeatedHelmState);
+                // The carrier's pilot pin locates the feet ahead of the chair.
+                // Place the clip origin by its seated contact, at sole height.
+                Vector3 origin = boat.SeatedHelmFloorOrigin;
+                if (visual == "MusselBoatIso") Assert.AreEqual(pins.pilot, origin);
+                Assert.AreEqual(pins.pilot.z, origin.z);
+                Assert.Less(Vector3.Distance(pins.helmSeat - origin, row.seat - row.floorOrigin), .00001f);
+                Assert.Less(Vector3.Distance(pins.wheel - origin, row.wheel - row.floorOrigin), .00001f);
+                Assert.AreEqual(sheet.interact.Single(i => i.id == "helm").reach, boat.Interior.Anchors.Single(a => a.Id == "helm").ReachPoint);
+                Assert.IsTrue(boat.HelmUsesRoomDepth);
+            }
+            Assert.AreEqual(rows.Length + 3 + redrawn.Length, enrolled);
             var ski = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/JetSkiIso.asset");
             Assert.AreEqual("astride_helm_jet_ski", ski.SeatedHelmState);
             var gf = AssetDatabase.LoadAssetAtPath<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/GoFastIso.asset");

@@ -60,7 +60,7 @@ namespace HiddenHarbours.World
 
         /// <summary>One under the modal bubble (110). An overheard line never covers the conversation the
         /// player is in.</summary>
-        public const int SortingOrder = 109;
+        public const int SortingOrder = ReadingSurface.Ambient;
 
         /// <summary>
         /// <b>What the player's own thought looks like</b> — owner ruling 2026-09-06, asked before it was
@@ -772,8 +772,7 @@ namespace HiddenHarbours.World
             var canvasGo = new GameObject("AmbientSpeech_Canvas", typeof(Canvas), typeof(PixelSnappedCanvasScaler));
             canvasGo.transform.SetParent(transform, false);
             _canvas = canvasGo.GetComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = SortingOrder;
+            ReadingSurface.Configure(_canvas, SortingOrder);
 
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;

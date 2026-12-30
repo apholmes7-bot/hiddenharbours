@@ -89,6 +89,9 @@ namespace HiddenHarbours.Core
         /// animation of them.</summary>
         public readonly float TrailerLegsUp;
 
+        public readonly float MachineTravelMeters, TrailerTravelMeters;
+        public readonly float CurvaturePerMeter, TurnRadians;
+
         public VehicleTripPose(Vector2 machinePosition, Vector2 machineDirection, Vector2 driverPosition,
                                Vector2 driverDirection, bool driverAboard, bool moving, bool driverWalking,
                                int legIndex, VehicleTripStage stage)
@@ -101,7 +104,8 @@ namespace HiddenHarbours.Core
                                Vector2 driverDirection, bool driverAboard, bool moving, bool driverWalking,
                                int legIndex, VehicleTripStage stage, bool hasTrailer,
                                Vector2 trailerPosition, Vector2 trailerDirection, bool trailerCoupled,
-                               float trailerLegsUp)
+                               float trailerLegsUp, float machineTravelMeters = 0f, float trailerTravelMeters = 0f,
+                               float curvaturePerMeter = 0f, float turnRadians = 0f)
         {
             MachinePosition = machinePosition;
             MachineDirection = machineDirection;
@@ -117,6 +121,10 @@ namespace HiddenHarbours.Core
             TrailerDirection = trailerDirection;
             TrailerCoupled = trailerCoupled;
             TrailerLegsUp = trailerLegsUp;
+            MachineTravelMeters = machineTravelMeters;
+            TrailerTravelMeters = trailerTravelMeters;
+            CurvaturePerMeter = curvaturePerMeter;
+            TurnRadians = turnRadians;
         }
     }
 
@@ -353,6 +361,7 @@ namespace HiddenHarbours.Core
         public readonly float SecondsPerGameHour;
 
         private readonly ScheduledLegs _machine;
+        private readonly (float distance, float radians)[] _bends;
         private readonly ScheduledLegs _driver;
 
         /// <summary>Which way she is pointing at the start and the end of each boarding block, indexed by
@@ -378,6 +387,22 @@ namespace HiddenHarbours.Core
             Stages = stages;
             DriverAboard = driverAboard;
             _machine = machine;
+            _bends = new (float, float)[machine.Waypoints.Length];
+            for (int leg = 0; leg < machine.LegCount; leg++)
+            {
+                Vector2 previous = Vector2.zero;
+                float distance = 0f;
+                int start = machine.Start[leg];
+                for (int i = start + 1; i < start + machine.Count[leg]; i++)
+                {
+                    Vector2 segment = machine.Waypoints[i] - machine.Waypoints[i - 1];
+                    if (segment == Vector2.zero) continue;
+                    if (previous != Vector2.zero)
+                        _bends[i] = (distance, Vector2.SignedAngle(previous, segment) * Mathf.Deg2Rad);
+                    distance += segment.magnitude;
+                    previous = segment;
+                }
+            }
             _driver = driver;
             _turnFrom = turnFrom;
             _turnTo = turnTo;
@@ -846,7 +871,9 @@ namespace HiddenHarbours.Core
         /// <para>⚠️ <b>A TOWING PLAN NEVER TURNS IN EITHER BAY</b> — <see cref="Build"/> refuses the
         /// geometry that would need it, so <c>_turnTo</c> is empty and the trailer behind her is safe.</para>
         /// </summary>
-        public VehicleTripPose SampleAt(float hourOfDay)
+        public VehicleTripPose SampleAt(float hourOfDay) => SampleAt(hourOfDay, 0f);
+
+        public VehicleTripPose SampleAt(float hourOfDay, float wheelbaseMeters)
         {
             int leg = DaySchedule.BlockIndexAt(hourOfDay, DepartureHours);
             if (leg < 0)
@@ -865,15 +892,52 @@ namespace HiddenHarbours.Core
                                       Progress(elapsed, _driver.TravelHours(leg, SecondsPerGameHour)));
 
             bool aboard = DriverAboard[leg];
-            if (!Tows)
-                return new VehicleTripPose(machineAt, machineDir, driverAt, driverDir, aboard,
-                                           machineMoving, driverMoving && !aboard, leg, Stages[leg]);
+            // Both roads run nose first, including a retraced route after a bay turn.
+            // Keep the arrival phase through the stop. The next departure starts a new circuit.
+            int outward = Tows ? TowedLegDriveOut : LegDriveOut;
+            int home = Tows ? TowedLegDriveHome : LegDriveHome;
+            float distance = MachineDistance(leg, elapsed);
+            float outMeters = leg == outward ? distance : _machine.LengthMetres[outward];
+            float homeMeters = leg == home ? distance :
+                leg < outward || leg > home ? _machine.LengthMetres[home] : 0f;
+            float curvature = 0f, turn = 0f;
+            if (wheelbaseMeters > 0f)
+            {
+                Bend(outward, outMeters, wheelbaseMeters, ref curvature, ref turn);
+                Bend(home, homeMeters, wheelbaseMeters, ref curvature, ref turn);
+            }
 
-            TrailerAt(leg, elapsed, out Vector2 trailerAt, out float trailerHeading, out bool coupled,
-                      out float legsUp);
+            Vector2 trailerAt = Vector2.zero;
+            float trailerHeading = 0f, legsUp = 0f, trailerTravel = 0f;
+            bool coupled = false;
+            if (Tows)
+            {
+                TrailerAt(leg, elapsed, out trailerAt, out trailerHeading, out coupled, out legsUp);
+                trailerTravel = _trackOut.TravelAt(outMeters) + _trackHome.TravelAt(homeMeters);
+            }
             return new VehicleTripPose(machineAt, machineDir, driverAt, driverDir, aboard, machineMoving,
-                                       driverMoving && !aboard, leg, Stages[leg], true, trailerAt,
-                                       NavMath.DirectionFromBearing(trailerHeading), coupled, legsUp);
+                                       driverMoving && !aboard, leg, Stages[leg], Tows, trailerAt,
+                                       NavMath.DirectionFromBearing(trailerHeading), coupled, legsUp,
+                                       outMeters + homeMeters, trailerTravel, machineMoving ? curvature : 0f, turn);
+        }
+
+        // Spread each corner across a wheelbase on either side. Smoothstep gives cumulative yaw
+        // for skid tracks, its derivative gives curvature for steering. No frame history.
+        private void Bend(int leg, float distance, float span, ref float curvature, ref float turn)
+        {
+            int start = _machine.Start[leg];
+            for (int i = start + 2; i < start + _machine.Count[leg]; i++)
+            {
+                var bend = _bends[i];
+                if (bend.radians == 0f) continue;
+                float from = Mathf.Max(0f, bend.distance - span);
+                float to = Mathf.Min(_machine.LengthMetres[leg], bend.distance + span);
+                if (distance <= from) break;
+                if (distance >= to) { turn += bend.radians; continue; }
+                float t = (distance - from) / (to - from);
+                turn += Mathf.SmoothStep(0f, bend.radians, t);
+                curvature += bend.radians * 6f * t * (1f - t) / (to - from);
+            }
         }
 
         /// <summary>

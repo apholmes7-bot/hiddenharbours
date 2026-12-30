@@ -32,8 +32,10 @@ namespace HiddenHarbours.Tests.EditMode
             string src = File.ReadAllText(Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
                                                        IncludePath));
             int tile = Define(src, "TL6_TILE"), paramsAt = Define(src, "TL6_RAMP_PARAMS");
-            Match pal = Regex.Match(src, @"LOAD_TEXTURE2D\(_RelightRamp, int2\(p \* (\d+) \+ b, s\)\)");
+            Match pal = Regex.Match(src, @"int2 first = int2\(p \* (\d+) \+ b, s \+ \(int\)_GroundYear.x\)");
             Assert.IsTrue(pal.Success, "the include's TL6Pal no longer reads the ramp at x = p * bands + b");
+            StringAssert.Contains("LOAD_TEXTURE2D(_RelightRamp, first)", src);
+            StringAssert.Contains("LOAD_TEXTURE2D(_RelightRamp, next)", src);
             int bands = int.Parse(pal.Groups[1].Value);
 
             Assert.AreEqual(tile, TerrainSplatSurface.RelightTileTexels,

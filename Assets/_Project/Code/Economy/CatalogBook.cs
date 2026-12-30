@@ -16,6 +16,8 @@ namespace HiddenHarbours.Economy
         /// <summary>The shelf is empty: faint ink, the name ruled through, "Sold out." — nothing to buy
         /// whatever the purse (store sold-out slice). Appended; earlier values never shift.</summary>
         SoldOut = 3,
+        /// <summary>The seller will not sell it yet: faint ink, and what to do first. Appended.</summary>
+        HeldBack = 4,
     }
 
     /// <summary>
@@ -205,6 +207,7 @@ namespace HiddenHarbours.Economy
         {
             if (row.Quote.Owned) return CatalogRowState.Owned;
             if (row.Quote.SoldOut) return CatalogRowState.SoldOut;
+            if (row.Quote.HeldBack) return CatalogRowState.HeldBack;
             return row.Quote.Affordable ? CatalogRowState.Affordable : CatalogRowState.TooDear;
         }
 
@@ -243,6 +246,8 @@ namespace HiddenHarbours.Economy
                     return "You're " + Price(row.Quote.Price - Purse) + " short.";
                 case CatalogRowState.SoldOut:
                     return SoldOutStatus;
+                case CatalogRowState.HeldBack:
+                    return HeldBackStatus;
                 default:
                     return VerbFor(row);
             }
@@ -250,6 +255,9 @@ namespace HiddenHarbours.Economy
 
         /// <summary>The buy line of a row whose shelf is empty, the same words as the card on the shelf.</summary>
         public const string SoldOutStatus = "Sold out.";
+
+        /// <summary>The buy line of any other boat while the first dory is still on the slip.</summary>
+        public const string HeldBackStatus = "Launch the dory first.";
 
         /// <summary>A price as the book writes it — the same as every other price in the game
         /// (<see cref="MoneyFormat.Balance"/>: the mark, then grouped digits).</summary>

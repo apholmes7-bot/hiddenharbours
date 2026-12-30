@@ -1,0 +1,45 @@
+{
+ "note": "the gear ramp of each paint, read from the ferry rig on branch art/harbour-mouth-1, which is not on this branch yet",
+ "gear": {
+  "coal-black": [
+   "#660920",
+   "#7d252b",
+   "#903934",
+   "#a14c3d",
+   "#ba6954",
+   "#d99079"
+  ],
+  "harbour-blue": [
+   "#6e151e",
+   "#8a332e",
+   "#a04b3b",
+   "#b56148",
+   "#ca7d62",
+   "#df9a7f"
+  ],
+  "bank-green": [
+   "#5a610f",
+   "#807d0b",
+   "#a39531",
+   "#c4ab4e",
+   "#dbbf6b",
+   "#ead188"
+  ],
+  "north-grey": [
+   "#7a260c",
+   "#984622",
+   "#af6233",
+   "#c57c45",
+   "#d69462",
+   "#e6ac7f"
+  ],
+  "shell-white": [
+   "#5c5103",
+   "#846d0a",
+   "#a88322",
+   "#c99a46",
+   "#d9ad65",
+   "#e6c082"
+  ]
+ }
+}

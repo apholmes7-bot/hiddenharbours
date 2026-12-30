@@ -21,7 +21,6 @@ namespace HiddenHarbours.Tests.EditMode
     public class RodFightPiecesTests
     {
         const string LibraryPath = "Assets/_Project/Data/Art/CatchItemLibrary.asset";
-        const string FisherPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         const string Cod = "fish.atlantic_cod";
 
         static readonly MethodInfo s_figureOnDestroy =
@@ -502,7 +501,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(art, $"harness: no library at {LibraryPath}");
             var figure = new GameObject("LandedCatchHoldFisher").AddComponent<IsoCharacterFigureRenderer>();
             _figures.Add(figure);
-            figure.Configure(AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherPath));
+            figure.Configure(ShippedCharacterSkin.Fisher);
             figure.Visible = true;
             Assert.IsTrue(figure.IsConfigured, "harness: the fisher did not configure");
             Assert.IsTrue(figure.SetPose("idle", 0));

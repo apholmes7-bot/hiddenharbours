@@ -1,0 +1,628 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_east_block",
+ "picture": "nmRoom_east_block",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [12.6, 12.4],
+ "floorM": 0.15,
+ "outline": [
+  [-6.3, 0],
+  [6.3, 0],
+  [6.3, 12.4],
+  [-6.3, 12.4]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-5.95, 0.26],
+   "to": [-4.95, 0.26],
+   "room": "seafood"
+  },
+  {
+   "id": "front.1",
+   "from": [0.68, 0.12],
+   "to": [1.73, 0.12],
+   "room": "hall"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-4.88, 0.06],
+   "to": [-0.2, 0.06]
+  },
+  {
+   "from": [2.78, 0.1],
+   "to": [3.83, 0.1]
+  },
+  {
+   "from": [4.77, 0.1],
+   "to": [5.83, 0.1]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "seafood",
+   "name": "The fish market",
+   "kind": "shop",
+   "areas": [
+    [-6.1, 0.1, 0, 7.6]
+   ]
+  },
+  {
+   "id": "seafood_back",
+   "name": "The cutting room",
+   "kind": "back",
+   "areas": [
+    [-6.1, 0.1, 7.6, 12.2]
+   ]
+  },
+  {
+   "id": "hall",
+   "name": "The flats’ hall",
+   "kind": "hall",
+   "areas": [
+    [0.1, 2.3, 0, 12.2]
+   ]
+  },
+  {
+   "id": "flat_later",
+   "name": "The ground floor flat (a home: for a later pass)",
+   "kind": "room",
+   "areas": [
+    [2.3, 6.1, 0, 12.2]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "e": 0.1,
+   "n0": 0.2,
+   "n1": 12.2,
+   "heightM": 2.7,
+   "doors": []
+  },
+  {
+   "e": 2.3,
+   "n0": 0.2,
+   "n1": 12.2,
+   "heightM": 2.7,
+   "doors": [
+    [3, 4.2]
+   ]
+  },
+  {
+   "n": 7.6,
+   "e0": -6.1,
+   "e1": 0.03,
+   "heightM": 0.9,
+   "doors": [
+    [-1.35, -0.35]
+   ]
+  },
+  {
+   "n": 10.2,
+   "e0": -1.3,
+   "e1": 0.03,
+   "heightM": 0.9,
+   "doors": [
+    [-1.12, -0.18]
+   ]
+  },
+  {
+   "e": -1.3,
+   "n0": 10.13,
+   "n1": 12.2,
+   "heightM": 0.9,
+   "doors": []
+  }
+ ],
+ "stairs": [
+  {
+   "e": 1.27,
+   "n0": 8.6,
+   "n1": 12.2,
+   "w": 0.95
+  }
+ ],
+ "backDoors": [
+  {
+   "e0": 0.3,
+   "e1": 1.1,
+   "mat": "sfNavy"
+  }
+ ],
+ "rows": [
+  {
+   "id": "iceBed.0",
+   "piece": "iceBed",
+   "picture": "sf_iceBed_5a129_S",
+   "from": "shop-fittings-1",
+   "at": [-3.2, 5.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3.6, 1.1],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 4.55
+  },
+  {
+   "id": "counter.1",
+   "piece": "counter",
+   "picture": "sf_counter_98be5_S",
+   "from": "shop-fittings-1",
+   "at": [-0.85, 5.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5.05
+  },
+  {
+   "id": "till.2",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [-0.75, 5.35],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.15
+  },
+  {
+   "id": "stage.3",
+   "piece": "stage",
+   "picture": "sf_stage_effba_S",
+   "from": "shop-fittings-1",
+   "at": [-2.55, 0.48],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [4.5, 0.5],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.23
+  },
+  {
+   "id": "doormat.4",
+   "piece": "doormat",
+   "picture": "sf_doormat_77cc8_S",
+   "from": "shop-fittings-1",
+   "at": [-5.45, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.95, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.5
+  },
+  {
+   "id": "lobsterTank.5",
+   "piece": "lobsterTank",
+   "picture": "sf_lobsterTank_W",
+   "from": "shop-fittings-1",
+   "at": [-0.35, 2.7],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.6, 1.3],
+   "topM": 1.25,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.05
+  },
+  {
+   "id": "stepShelf.6",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_preserves_86284_E",
+   "from": "shop-fittings-1",
+   "at": [-5.75, 2.4],
+   "z": 0,
+   "face": "E",
+   "goods": "preserves",
+   "footprint": [0.6, 1.6],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.6
+  },
+  {
+   "id": "chowderPot.7",
+   "piece": "chowderPot",
+   "picture": "sf_chowderPot_S",
+   "from": "shop-fittings-1",
+   "at": [-5.7, 7.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.6, 0.6],
+   "topM": 1.15,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.8
+  },
+  {
+   "id": "gutTable.8",
+   "piece": "gutTable",
+   "picture": "sf_gutTable_96a03_S",
+   "from": "shop-fittings-1",
+   "at": [-4.9, 9.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.7, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.25
+  },
+  {
+   "id": "gutTable.9",
+   "piece": "gutTable",
+   "picture": "sf_gutTable_b011f_S",
+   "from": "shop-fittings-1",
+   "at": [-3.1, 9.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.4, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.25
+  },
+  {
+   "id": "iceBin.10",
+   "piece": "iceBin",
+   "picture": "sf_iceBin_S",
+   "from": "shop-fittings-1",
+   "at": [-5.2, 11.7],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.95],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.23
+  },
+  {
+   "id": "dishSink.11",
+   "piece": "dishSink",
+   "picture": "sf_dishSink_e257f_S",
+   "from": "shop-fittings-1",
+   "at": [-3.4, 11.85],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.65],
+   "topM": 0.92,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.53
+  },
+  {
+   "id": "fishCrates.12",
+   "piece": "fishCrates",
+   "picture": "sf_fishCrates_S",
+   "from": "shop-fittings-1",
+   "at": [-2, 11.85],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.95, 0.6],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.55
+  },
+  {
+   "id": "toilet.13",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-0.75, 11.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.45
+  },
+  {
+   "id": "mopBucket.14",
+   "piece": "mopBucket",
+   "picture": "sf_mopBucket_S",
+   "from": "shop-fittings-1",
+   "at": [-5.75, 10.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.45, 0.4],
+   "topM": 1.4,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 10.2
+  },
+  {
+   "id": "hallRunner.15",
+   "piece": "home:hallRunner",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0.85, 4.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.64, 2.2],
+   "topM": 0.01,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 3.3
+  },
+  {
+   "id": "deskLamp.16",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_55a46_S",
+   "from": "shop-fittings-1",
+   "at": [-1.12, 5.4],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.3
+  },
+  {
+   "id": "sconce.17",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-4.4, 12.2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 12.2
+  }
+ ],
+ "keepers": [
+  {
+   "room": "seafood",
+   "at": [-3.4, 6.5],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "seafood": [
+   [-3.4, 4],
+   [-1, 2.6],
+   [-4.9, 2.4]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "counter.1",
+    "at": [-0.85, 4.55],
+    "face": "N"
+   },
+   {
+    "row": "iceBin.10",
+    "at": [-5.2, 10.8],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "iceBed.0",
+    "at": [-3.2, 6.1],
+    "face": "S"
+   },
+   {
+    "row": "counter.1",
+    "at": [-0.85, 6.1],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "iceBed.0",
+    "at": [-3.2, 4.05],
+    "face": "N"
+   },
+   {
+    "row": "stage.3",
+    "at": [-2.55, 1.23],
+    "face": "S"
+   },
+   {
+    "row": "lobsterTank.5",
+    "at": [-1.15, 2.7],
+    "face": "E"
+   },
+   {
+    "row": "stepShelf.6",
+    "at": [-4.95, 2.4],
+    "face": "W"
+   }
+  ],
+  "sit": [],
+  "cook": [
+   {
+    "row": "chowderPot.7",
+    "at": [-5.7, 6.4],
+    "face": "N"
+   }
+  ],
+  "wash": [
+   {
+    "row": "dishSink.11",
+    "use": "dishSink",
+    "at": [-3.4, 11.1],
+    "face": "N"
+   },
+   {
+    "row": "toilet.13",
+    "use": "toilet",
+    "at": [-0.75, 11.1],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "deskLamp.16",
+   "at": [-1.12, 5.4, 1.3],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": true,
+   "flicker": false
+  },
+  {
+   "row": "sconce.17",
+   "at": [-4.4, 12.04, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false,
+   "flicker": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "seafood",
+    "at": [-4.55, 1.9],
+    "night": false
+   },
+   {
+    "room": "seafood",
+    "at": [-4.55, 5.699999999999999],
+    "night": false
+   },
+   {
+    "room": "seafood",
+    "at": [-1.4500000000000002, 1.9],
+    "night": false
+   },
+   {
+    "room": "seafood",
+    "at": [-1.4500000000000002, 5.699999999999999],
+    "night": false
+   },
+   {
+    "room": "seafood_back",
+    "at": [-4.55, 9.899999999999999],
+    "night": false
+   },
+   {
+    "room": "seafood_back",
+    "at": [-1.4500000000000002, 9.899999999999999],
+    "night": false
+   },
+   {
+    "room": "hall",
+    "at": [1.2, 2.033333333333333],
+    "night": false
+   },
+   {
+    "room": "hall",
+    "at": [1.2, 6.099999999999999],
+    "night": false
+   },
+   {
+    "room": "hall",
+    "at": [1.2, 10.166666666666666],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_6a529_S",
+    "from": "shop-fittings-1",
+    "at": [-2.55, 0.48],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "blind",
+    "picture": "sf_blind_165c1_S",
+    "from": "shop-fittings-1",
+    "at": [0.7000000000000001, 12.200000000000001],
+    "z": 0,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_a72bb_S",
+   "from": "shop-fittings-1",
+   "at": [-0.85, 5.35],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [-5.779999999999999, 7.529999999999999],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "home:festiveTree",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-0.5, 6.9],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

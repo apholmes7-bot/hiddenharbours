@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.trike_200_paint",
+ "dash": "vehicle_dash.trike_200",
+ "kind": "paint",
+ "size": [116, 40],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": null,
+ "parts": [
+  {
+   "name": "paint",
+   "at": [0, 0],
+   "frames": 4,
+   "columns": 4,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [116, 40],
+   "drive": "frame = the paint she wears",
+   "value": {
+    "value": "paint",
+    "source": "paint",
+    "status": "live"
+   },
+   "paints": [
+    {
+     "frame": 0,
+     "schemes": [
+      "vehiclepaint.trike_200_mustard"
+     ],
+     "ramp": [
+      "#5e4a12",
+      "#7c6119",
+      "#987a26",
+      "#b39440",
+      "#c8ab5e",
+      "#dbc182"
+     ]
+    },
+    {
+     "frame": 1,
+     "schemes": [
+      "vehiclepaint.trike_200_faded_red"
+     ],
+     "ramp": [
+      "#4f2725",
+      "#63322f",
+      "#7a3f3b",
+      "#914e49",
+      "#a8625b",
+      "#bf786f"
+     ]
+    },
+    {
+     "frame": 2,
+     "schemes": [
+      "vehiclepaint.trike_200_dory_white"
+     ],
+     "ramp": [
+      "#8c928c",
+      "#a6aaa2",
+      "#bfc2b9",
+      "#d5d8cf",
+      "#e7e9e0",
+      "#f3f4ec"
+     ]
+    },
+    {
+     "frame": 3,
+     "schemes": [
+      "vehiclepaint.trike_200_teal"
+     ],
+     "ramp": [
+      "#123a3a",
+      "#1b4d4b",
+      "#26635e",
+      "#357b73",
+      "#4d968b",
+      "#6cb1a4"
+     ]
+    }
+   ],
+   "sheet": "sheets/trike_200_paint_paint.png"
+  }
+ ],
+ "part": "tank",
+ "bytes": 148480
+}

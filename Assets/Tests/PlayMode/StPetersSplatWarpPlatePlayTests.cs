@@ -847,6 +847,8 @@ namespace HiddenHarbours.Tests.PlayMode
             void Begin(ScriptableRenderContext context, Camera camera)
             {
                 if (camera != null && _subject(camera)) camera.GetUniversalAdditionalCameraData().scriptableRenderer.EnqueuePass(_pass);
+                // The plants' own time; GrassWindBridge writes it again next frame.
+                if (camera != null && _subject(camera)) Shader.SetGlobalFloat("_SwaySeconds", Seconds);
             }
 
             public void Dispose()

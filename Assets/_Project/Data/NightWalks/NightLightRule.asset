@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1018ed5122554d20b97ac614810c73a9, type: 3}
+  m_Name: NightLightRule
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NightLightRuleDef
+  Id: rule.night_light
+  EveningHour: 23
+  SleepingHour: 2
+  FogVisibility: 0.15
+  LitLevel: 0.14
+  MaxBlackMetres: 8
+  SightMetres: 1.5
+  MaxPoolsInView: 20
+  ViewMetres: {x: 30, y: 16.9}
+  PassMetres: 1.1
+  PostOffDoorMetres: 1.1
+  StepMetres: 0.5
+  Why: 'Where people live a player finds the way after dark; the countryside stays dark and the night itself is untouched.'

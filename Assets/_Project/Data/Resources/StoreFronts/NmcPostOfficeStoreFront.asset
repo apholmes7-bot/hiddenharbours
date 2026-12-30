@@ -21,6 +21,7 @@ MonoBehaviour:
   NightSortingOrder: 32765
   LitFromHour: 0
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  Keeper: {fileID: 0}
   Pieces:
   - Id: front.night
     Sprite: {fileID: 0}
@@ -33,14 +34,17 @@ MonoBehaviour:
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
     GlowRangeMetres: 1.25
     GlowIntensity: 1
-    NightSprite: {fileID: 3890199170891649171, guid: ec59737fab0f903f9aa39152e19cba82, type: 3}
+    NightSprite: {fileID: 21300000, guid: bdc5901fd9c84ff48b281c408a624188, type: 3}
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
     NightSpriteWhileOpen: {fileID: 0}
+    OnlyWhileClosed: 0
+    ByKeepersHand: 0
+    CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.lamp_pendant0
     Sprite: {fileID: 0}
-    Offset: {x: -3, y: 0.055244446}
+    Offset: {x: -2.98, y: -0.034508705}
     SortingOrder: 0
     OnlyWhileOpen: 0
     HideWhileInside: 1
@@ -54,9 +58,12 @@ MonoBehaviour:
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
     NightSpriteWhileOpen: {fileID: 0}
+    OnlyWhileClosed: 0
+    ByKeepersHand: 0
+    CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.lamp_pendant1
     Sprite: {fileID: 0}
-    Offset: {x: 2.96875, y: 0.055244446}
+    Offset: {x: 2.98, y: -0.034508705}
     SortingOrder: 0
     OnlyWhileOpen: 0
     HideWhileInside: 1
@@ -70,3 +77,6 @@ MonoBehaviour:
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
     NightSpriteWhileOpen: {fileID: 0}
+    OnlyWhileClosed: 0
+    ByKeepersHand: 0
+    CarriedOffset: {x: 0, y: 0, z: 0}

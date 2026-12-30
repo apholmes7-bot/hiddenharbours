@@ -8,7 +8,7 @@
   "variant": "topper",
   "kind": "road_vehicle",
   "label": "Island work pickup",
-  "derivedFromRigSha256": "8f57344de46731d2b63aa618da269ff4c7940517acf50709651819e25f1c2fb8",
+  "derivedFromRigSha256": "6e1cf84f55d88f76e6f169348f3a665be657556280c3e249224a42ff39678b55",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -252,7 +252,7 @@
       "parent": "body",
       "faces": [
         1254,
-        1387
+        1326
       ],
       "axis": "x",
       "pivot": [
@@ -272,8 +272,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1388,
-        1521
+        1327,
+        1399
       ],
       "axis": "x",
       "pivot": [
@@ -293,8 +293,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1522,
-        1655
+        1400,
+        1472
       ],
       "axis": "x",
       "pivot": [
@@ -314,8 +314,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1656,
-        1789
+        1473,
+        1545
       ],
       "axis": "x",
       "pivot": [

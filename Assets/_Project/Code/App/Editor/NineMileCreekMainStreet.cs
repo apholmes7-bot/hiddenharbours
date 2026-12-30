@@ -71,6 +71,7 @@ namespace HiddenHarbours.App.Editor
                     if (OwnedByOtherSteps.Contains(p.row.Id)) plan.Waiting.Add(p.row);
                     else plan.Placed.Add(p);
                 plan.Waiting.AddRange(all.Waiting);
+                NmcTownLayer.Dress(plan);
                 return plan;
             }
             finally { UnityEngine.Object.DestroyImmediate(open); }

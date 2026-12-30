@@ -1,0 +1,74 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.banks_pickup_trailer",
+ "dash": "vehicle_dash.banks_pickup",
+ "kind": "lamps",
+ "size": [88, 33],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/banks_pickup_trailer_body.png",
+  "cell": [88, 33],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lit",
+   "frames": 3,
+   "columns": 3,
+   "lines_per_state": 1,
+   "rows": [
+    "day and night"
+   ],
+   "cell": [21, 17],
+   "drive": "draw frame i at lamps[i].at while its value is true; none in off or broken",
+   "lamps": [
+    {
+     "lamp": "aligned",
+     "picture": "aligned",
+     "colour": "white",
+     "frame": 0,
+     "at": [8, 8],
+     "value": {
+      "value": "trailer.aligned",
+      "source": "not known to the game",
+      "status": "proposal"
+     }
+    },
+    {
+     "lamp": "coupled",
+     "picture": "coupled",
+     "colour": "green",
+     "frame": 1,
+     "at": [33, 8],
+     "value": {
+      "value": "trailer.coupled",
+      "source": "VehicleHitch.IsCoupled, or BallHitch.Trailer",
+      "status": "live"
+     }
+    },
+    {
+     "lamp": "refused",
+     "picture": "refuse",
+     "colour": "red",
+     "frame": 2,
+     "at": [58, 8],
+     "value": {
+      "value": "trailer.refused",
+      "source": "not known to the game",
+      "status": "proposal"
+     }
+    }
+   ],
+   "sheet": "sheets/banks_pickup_trailer_lit.png"
+  }
+ ],
+ "note": "a box bolted on afterwards: only the crew cab with the short bed draws a trailer",
+ "bytes": 50748
+}

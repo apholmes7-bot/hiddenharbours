@@ -82,6 +82,14 @@ namespace HiddenHarbours.Core
             boneIndex1 = r.ReadByte(), weight1 = r.ReadSingle()
         };
 
+        static BoneWeight SkirtWeight(BinaryReader r)
+        {
+            BoneWeight weight = Weight(r);
+            weight.boneIndex2 = r.ReadByte();
+            weight.weight2 = r.ReadSingle();
+            return weight;
+        }
+
         public static Vector4[] Channel(Mesh mesh, int channel)
         {
             var values = new List<Vector4>(mesh.vertexCount);
@@ -95,10 +103,13 @@ namespace HiddenHarbours.Core
             Mesh source = Wearer.BindMesh;
             using var data = new MemoryStream(Convert.FromBase64String(Patch));
             using var input = new BinaryReader(new DeflateStream(data, CompressionMode.Decompress));
+            // Zero cannot be a vertex count. It marks three-weight literals.
             int count = input.ReadUInt16();
+            bool skirtWeights = count == 0;
+            if (skirtWeights) count = input.ReadUInt16();
             var vertices = Read(input, source.vertices, count, Position);
             var normals = Read(input, source.normals, count, Position);
-            var weights = Read(input, source.boneWeights, count, Weight);
+            var weights = Read(input, source.boneWeights, count, skirtWeights ? (Func<BinaryReader, BoneWeight>)SkirtWeight : Weight);
             var attributes = Read(input, Channel(source, 0), count, Attribute);
             var face = Read(input, Channel(source, 1), count, Attribute);
             var mark = Read(input, Channel(source, 2), count, Attribute);

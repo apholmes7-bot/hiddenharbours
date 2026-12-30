@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2ab51a486d4c0fb8a48a4f389bbb33, type: 3}
+  m_Name: LandDen_stp_north_wood_hare
+  m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.LandDenDef
+  Id: den.stp_north_wood_hare
+  RegionId: region.st_peters
+  Species: {fileID: 11400000, guid: bc89bd5e78b14dad92c980067721ac71, type: 2}
+  Range:
+    den: form
+    heading: 6
+    apart: 1.5
+    coat: 
+    slots:
+    - a
+    - b
+    nodes:
+    - key: form
+      x: 113.5
+      y: 34
+    - key: g
+      x: 109
+      y: 34.5
+    - key: a1
+      x: 105.8
+      y: 34.6
+    - key: a2
+      x: 105.2
+      y: 37.2
+    - key: b1
+      x: 102
+      y: 29.7
+    - key: b2
+      x: 109.5
+      y: 27.5
+    - key: r1
+      x: 97
+      y: 33.8
+    - key: r2
+      x: 109.5
+      y: 30.5
+    - key: r3
+      x: 107.5
+      y: 42.2
+    - key: bush
+      x: 115.6
+      y: 44.5
+    - key: bush2
+      x: 116
+      y: 29
+    - key: birch
+      x: 106.2
+      y: 13.2
+    - key: shed
+      x: 93.5
+      y: 37.8
+    legs:
+    - a: form
+      b: g
+    - a: g
+      b: a1
+    - a: g
+      b: a2
+    - a: a1
+      b: a2
+    - a: g
+      b: r2
+    - a: r2
+      b: b1
+    - a: r2
+      b: b2
+    - a: b1
+      b: b2
+    - a: a1
+      b: r1
+    - a: a2
+      b: r3
+    - a: r3
+      b: bush
+    - a: b2
+      b: bush2
+    - a: b2
+      b: birch
+    - a: r1
+      b: shed
+    - a: b1
+      b: a1
+    - a: b1
+      b: shed
+    - a: r2
+      b: bush2
+    - a: r2
+      b: form
+    roam:
+    - node: r1
+      seasons: 15
+    - node: r2
+      seasons: 15
+    - node: r3
+      seasons: 9
+    - node: a1
+      seasons: 15
+    lookouts:
+    - nodes:
+      - a1
+      - a2
+    - nodes:
+      - b1
+      - b2
+    bask: []
+    cover:
+    - form
+    - bush
+    - bush2
+    - birch
+    - shed
+  Mouths: []

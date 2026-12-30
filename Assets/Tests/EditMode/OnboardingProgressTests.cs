@@ -1196,9 +1196,9 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase(nameof(WorldStrings.OnboardCrossBar), "Walk the bared sandbar east to Nine Mile Creek before the tide floods it back.")]
         [TestCase(nameof(WorldStrings.OnboardBuyLicence), "At Nine Mile Creek: sell your clams, then buy a COD LICENCE to fish.")]
         [TestCase(nameof(WorldStrings.OnboardBuyRod), "Buy a fishing ROD from the shop — then you can hand-line cod.")]
-        [TestCase(nameof(WorldStrings.OnboardBuyDory), "Save up, then BUY the damaged dory at the Nine Mile Creek shipwright.")]
-        [TestCase(nameof(WorldStrings.OnboardRepairDory), "She's yours but broken — pay the shipwright to REPAIR her.")]
-        [TestCase(nameof(WorldStrings.OnboardSailHome), "Seaworthy at last — sail your dory home to Coddle Cove.")]
+        [TestCase(nameof(WorldStrings.OnboardBuyDory), "Save up, then BUY the damaged dory at the Nine Mile Creek boat yard.")]
+        [TestCase(nameof(WorldStrings.OnboardRepairDory), "She's yours but broken — pay the boat yard to REPAIR her.")]
+        [TestCase(nameof(WorldStrings.OnboardSailHome), "Seaworthy at last — sail your dory home to St Peters.")]
         [TestCase(nameof(WorldStrings.OnboardDone), "You earned her, plank and rope. Fair winds, skipper!")]
         public void OpeningTextKeys_PinTheCurrentWording(string key, string text)
         {

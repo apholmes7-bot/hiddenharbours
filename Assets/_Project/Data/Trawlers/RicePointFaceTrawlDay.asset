@@ -15,8 +15,8 @@ MonoBehaviour:
   Id: trawlday.rpt_face
   HarbourSceneName: RicePoint
   BerthId: berth.rpt_trawler_face
-  BerthPosition: {x: -50.2, y: -111.465}
-  BerthHeadingDegrees: 27.8934
+  BerthPosition: {x: -50.539, y: -111.286}
+  BerthHeadingDegrees: 18.8
   HarbourOut:
   - {x: -49.09, y: -133}
   - {x: -46, y: -150}

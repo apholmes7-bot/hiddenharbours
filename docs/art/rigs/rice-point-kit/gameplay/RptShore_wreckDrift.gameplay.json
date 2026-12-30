@@ -1,0 +1,78 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptShore 1.0 (Rice Point group C, 12-05)",
+ "key": "RptShore_wreckDrift",
+ "piece": "wreckDrift",
+ "kit": "RptShore (rice-point-kit)",
+ "name": "The drift along the wreck",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_beached_trawler"
+ ],
+ "ids": [
+  "prop.rpt_wreck_drift_1"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptShore_wreckDrift.png",
+  "w": 1125,
+  "h": 101,
+  "pivotPx": [
+   659,
+   47
+  ],
+  "pivotUnity": [
+   0.585778,
+   0.534653
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 35.2,
+  "n": 5.4,
+  "h": 0.9
+ },
+ "bounds": {
+  "e": [
+   -20.6,
+   14.6
+  ],
+  "n": [
+   -2.618,
+   2.211
+  ],
+  "z": [
+   -0.073,
+   1.206
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "raised",
+ "walk": "none",
+ "mount": "ground",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -2.618,
+  "pivotYOffsetUnits": -1.683,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

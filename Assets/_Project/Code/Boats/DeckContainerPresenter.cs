@@ -166,11 +166,9 @@ namespace HiddenHarbours.Boats
             // swapped under us (the dev picker) is never read through a stale presenter.
             var host = GetComponent<BoatHullPresenterHost>();
             var presenter = (host != null && host.Presenter != null) ? host.Presenter : _hull;
-            float heading = presenter != null
-                ? presenter.DrawnHeadingDegrees()
-                : DirectionalBoatSprite.HeadingDegreesFromBow(transform.up);
+            float heading = DrawnHull.HeadingOf(presenter, DirectionalBoatSprite.HeadingDegreesFromBow(transform.up));
             _renderer.transform.position =
-                (Vector2)transform.position + DeckOffsetToWorld(_lastHull.DeckContainerOffset, heading);
+                DrawnHull.RootOf(transform) + DeckOffsetToWorld(_lastHull.DeckContainerOffset, heading);
             if (_renderer.transform.rotation != Quaternion.identity)
                 _renderer.transform.rotation = Quaternion.identity;
 

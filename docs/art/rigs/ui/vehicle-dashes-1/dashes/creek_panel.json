@@ -1,0 +1,144 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.creek_panel",
+ "title": "Low panel van",
+ "shape": "band",
+ "size": [1240, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.creek_panel",
+   "top_speed": 11.5,
+   "reverse": 4
+  },
+  {
+   "id": "vehicle.creek_panel_glazed",
+   "top_speed": 11.5,
+   "reverse": 4
+  }
+ ],
+ "speed_full_scale": 13,
+ "stack": [
+  {
+   "piece": "dash_piece.creek_panel_door",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.creek_panel_driver",
+   "at": [134, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.creek_panel_centre",
+   "at": [474, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.creek_panel_passenger",
+   "at": [814, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.creek_panel_paint",
+   "at": [0, 26],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.creek_panel_speed",
+   "at": [520, 10],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.creek_panel_lamps",
+   "at": [399, 54],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.creek_panel_lamp_switch",
+   "at": [632, 52],
+   "layer": "part",
+   "rest": 0
+  },
+  {
+   "piece": "dash_piece.creek_panel_wheel",
+   "at": [156, 48],
+   "layer": "wheel"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [520, 10, 80, 72],
+   "holds": "dash_piece.creek_panel_speed",
+   "blank": "dash_piece.creek_panel_blank"
+  }
+ ],
+ "tile": "dash_piece.creek_panel_tile",
+ "phone": {
+  "rows": 104,
+  "x": 0,
+  "width": 844,
+  "pedals_from": 712,
+  "note": "the stretch shown; the last 132 are under the pedals"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [160, 60, 90, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [302, 60, 90, 44],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "horn",
+   "rect": [254, 60, 44, 44],
+   "control": "horn",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "lamps",
+   "rect": [624, 44, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "get out",
+   "rect": [30, 60, 80, 44],
+   "control": "get_out",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [50, 6],
+  "rows": [
+   "....................llll..........................",
+   "llllllllllwwwlllllllddfdllllllllllllllllllllll....",
+   "dddddddwwwllwwwdddddddddddddddddddddddddddddddllll",
+   "ddddddwwddddddwwdddddddddddddddddddddddddddddddddd",
+   "ddddddwddddddddddddddddddddddddddddddddddddddddddd",
+   "dddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 9942432
+}

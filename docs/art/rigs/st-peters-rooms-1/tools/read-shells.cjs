@@ -1,0 +1,16 @@
+'use strict';
+/* read-shells.cjs: data/shells.json, read from the exterior and room rigs, never typed: each building's footprint, door, storey height, wall
+   heights and every window, turned to how the building STANDS (door south): e east, n north, metres from the footprint's centre. */
+const fs = require('fs'), path = require('path'), vm = require('vm'), VH = require('../../st-peters-village-1/lib/host.cjs'), ROOT = VH.ROOT;
+const y = VH.house(), HI = y.HouseIso, I = (() => { const c = vm.createContext({ console }); vm.runInContext(fs.readFileSync(path.join(VH.RIGS, 'village-return/houses-kit/Art/interiorIsoRig.js'), 'utf8'), c); return c.InteriorIso; })();
+const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'Assets/_Project/Art/Sprites/Buildings/Village/Buildings.json'), 'utf8').replace(/\bNaN\b/g, 'null'));
+const rows = Object.values(J).filter(Array.isArray).flat(), SV = VH.yard().SPV.houses, r3 = (v) => Math.round(v * 1000) / 1000 + 0;
+const LIST = [['teachers_cape', SV.teachersCape.opts, 2, 'cape'], ['nurses_ell', SV.nursesEll.opts, 4, 'gable'], ['basil_house', SV.basilGambrel.opts, 4, 'gambrel'],
+  ...[['school', 'school', 4, 'gable'], ['sage_cottage', 'sageCottage', 4, 'gable'], ['harbour_gable', 'harbourGable', 2, 'gable'], ['cream_saltbox', 'creamSaltbox', 4, 'saltbox'], ['white_gable', 'whiteGable', 4, 'gable'], ['red_saltbox', 'redSaltbox', 4, 'saltbox'], ['white_farmhouse', 'whiteFarmhouse', 4, 'gable']].map(([id, k, c, s]) => [id, vm.runInContext('(' + rows.find(r => r.key === k && r.optionsJs).optionsJs + ')', y), c, s])];
+const out = {};
+for (const [id, o, cell, shape] of LIST) { const m = HI.frame(0, o).mdl, en = HI.entrance(o), dir = (8 - cell) % 8, th = dir * Math.PI / 4, C = Math.round(Math.cos(th)), S = Math.round(Math.sin(th)), P = (x, yy) => [r3(x * C - yy * S), r3(x * S + yy * C)];   // the camera turns the model; screen right is e, away is n
+  const d = I.dims({ type: 'cottage', shape: shape === 'gambrel' ? 'gambrel' : shape, size: o.size }), u = I.dims({ type: 'cottage', size: o.size, storey: 'upper', shape, pitch: o.pitch != null ? o.pitch : undefined }), rise = 2.5 + 0.6 * o.size, foot = cell % 4 === 2 ? [d.Ln, d.Wd] : [d.Wd, d.Ln];
+  out[id] = { cell, size: o.size, shape, foot: foot.map(r3), door: P(en.x, en.y), floorToGrade: d.fH, storeyRise: r3(rise), ceiling: r3(Math.min(d.wallH - 0.35, rise) - 0.24), upperPlate: r3(u.plate), upperPeak: r3(u.peakZ), ridge: cell % 4 === 2 ? 'east-west' : 'north-south', chimneys: o.chimneys | 0,
+    windows: m.wins.filter(w => w.ax !== 'z').map(w => { const [e, n] = P(w.cx, w.cy), [ne, nn] = P(w.n[0], w.n[1]), up = w.z0 > d.fH + rise - 0.1; return { wall: nn > 0.5 ? 'n' : nn < -0.5 ? 's' : ne > 0.5 ? 'e' : 'w', e, n, storey: up ? 'upper' : 'ground', z0: r3(w.z0 - d.fH - (up ? rise : 0)), z1: r3(w.z1 - d.fH - (up ? rise : 0)) }; }) }; }
+fs.writeFileSync(path.join(__dirname, '../data/shells.json'), JSON.stringify(out, null, 1).replace(/\{\s+"wall"([^}]*)\}/g, (q) => q.replace(/\s+/g, ' ')) + '\n');
+for (const k in out) { const s = out[k]; console.log(k, s.foot, 'door', s.door, 'ceil', s.ceiling, 'rise', s.storeyRise, 'plate', s.upperPlate, s.upperPeak); for (const st of ['ground', 'upper']) console.log('  ', st, s.windows.filter(w => w.storey === st).map(w => w.wall + '(' + w.e + ',' + w.n + ' z' + w.z0 + '-' + w.z1 + ')').join(' ')); }

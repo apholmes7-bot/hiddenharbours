@@ -84,11 +84,8 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.AreEqual(CharacterVisualLibraryBuilder.CastVisualId(outfit.Key), b.Visual.Id,
                         $"'{b.Id}' wears outfit '{outfit.Key}' but wires visual '{b.Visual.Id}': Preset and Visual move together.");
                     // A villager moved to rig 12 draws the same outfit's rig 12 skin; every other draws the rig 10 one.
-                    bool onRig12 = System.Array.IndexOf(HiddenHarbours.Tools.RigBaking.CharacterOutfits.Rig12VillagerKeys, outfit.Key) >= 0;
-                    string skinId = onRig12
-                        ? HiddenHarbours.Tools.RigBaking.CharacterSkinAssetBaker.VariantIdFor(
-                            HiddenHarbours.Tools.RigBaking.CharacterRigKit.Rig12, outfit.Key)
-                        : "charskin." + outfit.Key;
+                    string skinId = HiddenHarbours.Tools.RigBaking.CharacterSkinAssetBaker.VariantIdFor(
+                        HiddenHarbours.Tools.RigBaking.CharacterRigKit.Rig13, outfit.Key);
                     Assert.AreEqual(skinId, b.Visual.Skin != null ? b.Visual.Skin.Id : null,
                         $"'{b.Id}': the outfit's visual does not draw the outfit's own skin.");
                     continue;
@@ -100,6 +97,15 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsTrue(b.HasBakedBody, $"'{b.Id}' has no baked sheets behind it.");
                 Assert.IsTrue(core.TryGetValue("char_build." + b.Preset, out var body),
                     $"No core build 'char_build.{b.Preset}' to compare '{b.Id}' with.");
+                if (b.Id == "char_build.sam_landry" || b.Id == "char_build.lucie_landry")
+                {
+                    string key = b.Id.Substring("char_build.".Length);
+                    Assert.AreEqual($"charskin.{key}_rig13", b.Visual.Skin.Id);
+                    CollectionAssert.AreEqual(body.Visual.WalkSheet, b.Visual.WalkSheet);
+                    foreach (var clip in b.Visual.Skin.Clips)
+                        StringAssert.DoesNotMatch("(?i)ladder|bucket", clip.StateKey);
+                    continue;
+                }
                 Assert.AreSame(body.Visual, b.Visual,
                     $"'{b.Id}' says it stands on '{b.Preset}' but wires a different visual: Preset and Visual move together.");
             }

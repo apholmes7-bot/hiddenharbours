@@ -1,0 +1,398 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.sport_fisher_closed",
+ "no": 28,
+ "name": "Sport fisher, closed bridge",
+ "kind": "band",
+ "hulls": [
+  "boat.sport_fisher_skybridge"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 1,
+  "spokes": 3,
+  "spokesFrom": "none drawn in the rig: proposed",
+  "lever": "right"
+ },
+ "tells": "glass wrapping right round to her elbows, dark teak and a deep roll of tan leather",
+ "trim": {
+  "default": "gelcoat",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "gelcoat": {
+    "day": [
+     "#17457a",
+     "#245f9c",
+     "#3878ba",
+     "#5391cf"
+    ],
+    "night": [
+     "#0a1a35",
+     "#0e2241",
+     "#13294c",
+     "#1a3154"
+    ],
+    "lamp1": [
+     "#283530",
+     "#33453d",
+     "#435449",
+     "#586451"
+    ],
+    "lamp2": [
+     "#192632",
+     "#20333f",
+     "#2b3e4b",
+     "#3a4a53"
+    ]
+   },
+   "navy": {
+    "day": [
+     "#99782b",
+     "#ae8d46",
+     "#c3a35e",
+     "#d9b977"
+    ],
+    "night": [
+     "#2d2918",
+     "#332f22",
+     "#39362b",
+     "#3f3d34"
+    ],
+    "lamp1": [
+     "#905412",
+     "#a1611d",
+     "#b26f26",
+     "#c47d2f"
+    ],
+    "lamp2": [
+     "#603e14",
+     "#6c481f",
+     "#775328",
+     "#835d31"
+    ]
+   },
+   "gunmetal": {
+    "day": [
+     "#a5a8aa",
+     "#bbbec0",
+     "#d2d5d7",
+     "#e9ecee"
+    ],
+    "night": [
+     "#313746",
+     "#363e4e",
+     "#3d4556",
+     "#434c5f"
+    ],
+    "lamp1": [
+     "#9a7243",
+     "#ac804b",
+     "#be8e54",
+     "#d09c5c"
+    ],
+    "lamp2": [
+     "#675545",
+     "#735f4d",
+     "#806a56",
+     "#8c755e"
+    ]
+   },
+   "ivory": {
+    "day": [
+     "#223b6b",
+     "#324c7c",
+     "#435d8d",
+     "#556f9e"
+    ],
+    "night": [
+     "#0d1730",
+     "#121c36",
+     "#16213c",
+     "#1b2642"
+    ],
+    "lamp1": [
+     "#312f2b",
+     "#3e3931",
+     "#4c4438",
+     "#5a4f3e"
+    ],
+    "lamp2": [
+     "#1f222d",
+     "#282a33",
+     "#31323a",
+     "#3b3a40"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/28_sport_fisher_closed_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/28_sport_fisher_closed_trim.png",
+   "cell": [1012, 3],
+   "at": [110, 112],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/28_sport_fisher_closed_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/28_sport_fisher_closed_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/28_sport_fisher_closed_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_yacht3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "new:Tanks",
+     "piece": "tanks_bare",
+     "w": 88,
+     "plate": 64,
+     "touch": false
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "cabin",
+      "bilge"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "tach_twin_bare",
+  "tanks_bare",
+  "compass_bare"
+ ],
+ "damage": "the veneer lifted, the leather slit",
+ "memory_mb": 9.1
+}

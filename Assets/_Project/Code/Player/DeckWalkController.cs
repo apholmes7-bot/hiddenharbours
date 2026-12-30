@@ -106,10 +106,18 @@ namespace HiddenHarbours.Player
         private BoatInteriorDef _routesOf;
         private bool _routesSeeded;
 
+        // The key she was steering with, from the moment she steps back from the wheel until she has let go
+        // of it and pressed again (StepBackFromTheWheel). While it lasts no stair takes her, and no door out
+        // of a room her walk is held to: a hand still on the key is steering, not walking to the stairs.
+        private enum WheelKey : byte { None, StillHeld, LetGo }
+        private WheelKey _wheelKey;
+
         /// <summary>How far past <see cref="BoatInteriorDef.RouteEndReach"/> she must walk from BOTH ends
         /// of a route before it will carry her again, as a multiple of that reach. Hysteresis, not a feel
         /// knob: at 1 a walker standing on the reach circle would re-arm and re-take a stair on float
-        /// noise; at 2 she has visibly walked away. The reach itself is the owner's, on the def.</summary>
+        /// noise; at 2 she has visibly walked away. The reach itself is the owner's, on the def.
+        /// An end with a reach of its own (<see cref="BoatInteriorRoute.CatchAt"/>) adds the HULL's margin to
+        /// it, never its own width again: a wide catch would stay dead halfway across the room.</summary>
         private const float RouteRearmReachMultiple = 2f;
 
         // The player's position IN THE HULL FRAME — the authoritative state on the polygon path, because
@@ -261,21 +269,25 @@ namespace HiddenHarbours.Player
         public static Vector2 StepOnInteriorLevel(Vector2 local, Vector2 moveInput, float speed, float dt,
                                                   float drawnHeadingDeg, float bakeElevationDegrees,
                                                   BoatInteriorLevel level)
-            => BoatCabinWalkMath.ClampToSole(level,
-                   StepInHullFrame(local, moveInput, speed, dt, drawnHeadingDeg, bakeElevationDegrees), local);
+        {
+            // A long frame in short pieces, or it carries her through the furniture (LongestStrideMetres).
+            int strides = BoatCabinWalkMath.StridesIn(Mathf.Min(1f, moveInput.magnitude) * speed * dt);
+            for (int i = 0; i < strides; i++)
+                local = BoatCabinWalkMath.ClampToSole(level,
+                    StepInHullFrame(local, moveInput, speed, dt / strides, drawnHeadingDeg, bakeElevationDegrees), local);
+            return local;
+        }
 
         /// <summary>
         /// Put her on <paramref name="level"/> as near <paramref name="wanted"/> as the room allows — the
-        /// seat for a walker arriving on a level (through her door, off a stair, out of a helm). Falls back
-        /// to the level's centroid when that is standable, the same rule as the arrival's own start point,
+        /// seat for a walker arriving on a level (through her door, off a stair, out of a helm). Beside
+        /// the furniture where that holds the place, else in the middle of the floor (<see cref="BoatCabinWalkMath.ClampToSole"/>),
         /// so a seat can never leave her wedged in a locker.
         /// </summary>
         public static Vector2 SeatOnLevel(BoatInteriorLevel level, Vector2 wanted)
         {
             if (level == null || !level.IsUsable()) return wanted;
-            Vector2 centre = BoatCabinWalkMath.CentroidOf(level.Outline);
-            return BoatCabinWalkMath.ClampToSole(level, wanted,
-                                                 BoatCabinWalkMath.IsStandable(level, centre) ? centre : wanted);
+            return BoatCabinWalkMath.ClampToSole(level, wanted, wanted);
         }
 
         /// <summary>
@@ -357,17 +369,29 @@ namespace HiddenHarbours.Player
             return -1;
         }
 
+        private static readonly System.Predicate<BoatInteriorRoute> IsOutdoors = r => r == null || r.Exterior;
+
         /// <summary>
-        /// Does <paramref name="levelId"/> carry a route she can take — placed, and with neither end
-        /// <see cref="RouteEnd.None"/>? This is what switches the walk onto a level: a floor with no way
-        /// off it but her door is walked on the deck areas exactly as it always was, which is what keeps
-        /// the cape and the lobster boat (whose one companionway is unplaced) walking bit-for-bit as
-        /// before.
+        /// A placed route with two usable ends, or a single wheelhouse with its own door directly
+        /// onto the deck. Older cabins with unplaced stairs still walk on their deck polygons.
         /// </summary>
         public static bool CarriesATakeableRoute(ICabinFloors floors, BoatDeckDef deck, string levelId)
         {
             BoatInteriorDef def = floors != null ? floors.Def : null;
             if (def == null || def.Routes == null || string.IsNullOrEmpty(levelId)) return false;
+            // A rig can supply the wheelhouse sole separately from the outdoor deck without any
+            // stairs. Only stand her there if the helm is inside and the door gives a way out.
+            // A stair on the deck outside (washboard steps) is no way into or out of the room either.
+            if (System.Array.TrueForAll(def.Routes, IsOutdoors) && def.Levels != null && def.Levels.Length == 1 &&
+                deck != null && deck.HasHelmStation && def.Door != null && def.Door.ClearWidthMeters > 0f)
+            {
+                var room = def.Levels[0];
+                Vector3 helm = deck.HelmStationLocalMeters;
+                return room != null && room.Id == levelId && room.IsUsable() &&
+                       Mathf.Abs(helm.z - room.SoleZMeters) <= def.FloorTolerance &&
+                       DeckAreaMath.Contains(room.Outline, helm) &&
+                       BoatCabinThreshold.TryWallLine(def, def.Door, out _, out _, out _);
+            }
             for (int i = 0; i < def.Routes.Length; i++)
             {
                 BoatInteriorRoute r = def.Routes[i];
@@ -617,6 +641,34 @@ namespace HiddenHarbours.Player
             int room = ChooseTheFloorNearest(deck, floors, hullLocal, _onWashboard, out _, out bool measured,
                                              out _, out int deckArea, out _);
             return room < 0 && measured && deckArea >= 0 && _deckArea == deckArea;
+        }
+
+        /// <summary>
+        /// ⭐ <b>She has just let go of the wheel, and perhaps not of the key</b> (2026-12-24). The switcher
+        /// calls this as it stands her back from the helm. The key that steered the boat walks her from the
+        /// next tick on, and on the lobster carrier the stairs begin 0.4 m to starboard of the wheel: steering
+        /// that way as she stepped back, she was below in a sixth of a second. So the held key still walks her,
+        /// but no stair takes her until she has let go of it and pressed one again.
+        ///
+        /// <para><b>Doors wait too, where the door is what lets her out</b>: a room walked on its own level,
+        /// whose outline stops her at the sill. The cape's wheelhouse and the lobster boats' are walked on the
+        /// deck areas, which run straight out under the doorway with the wheel right in front of it. There the
+        /// door only records what her feet have already done, and a door that waited would leave her standing
+        /// in the cockpit while her cabin still counted her inside.</para>
+        ///
+        /// <para>Nothing held as she steps back is a key let go already, so the next press is an ordinary one.
+        /// Taking the wheel again, or anything else that ends the deck walk, forgets it.</para>
+        /// </summary>
+        public void StepBackFromTheWheel() => _wheelKey = WheelKey.StillHeld;
+
+        /// <summary>Is this tick's key still the one she steered with, or none since? Moves the latch on:
+        /// held, let go, pressed again and done.</summary>
+        private bool IsTheKeyFromTheWheel(Vector2 input)
+        {
+            if (_wheelKey == WheelKey.None) return false;
+            if (input.sqrMagnitude <= 1e-8f) _wheelKey = WheelKey.LetGo;
+            else if (_wheelKey == WheelKey.LetGo) _wheelKey = WheelKey.None;
+            return _wheelKey != WheelKey.None;
         }
 
         /// <summary>Have her cabin put her on <paramref name="level"/>: she stays if she is on it, changes
@@ -1097,6 +1149,7 @@ namespace HiddenHarbours.Player
             BoatDeckDef deck = LiveDeck();
             // THE ONE READ PER FRAME (ADR 0043 §2); the gates are applied inside the source.
             Vector2 input = DeckInputSource.Read().Move;
+            bool wheelKey = IsTheKeyFromTheWheel(input);
             // Traits slice 1 missed the deck: the same trait x needs factor the shore walk reads
             // (CharacterFactors), once per frame, exactly 1 when fed, rested and trait-less.
             float moveSpeed = CharacterFactors.ApplyPlayer(_moveSpeed, TraitStat.WalkSpeed);
@@ -1226,11 +1279,16 @@ namespace HiddenHarbours.Player
             // ladder or a stair the def places, taken by stepping onto its end (TakeACabinRoute). Only
             // where the floor is known, because a route end is a height as much as a place — the
             // flybridge's end of the Convertible's stair stands 3.08 m over the saloon's.
+            //
+            // ⭐ Neither, on the key she steered with (StepBackFromTheWheel): the doors and the entry stair ask
+            // for a key, so they are handed none, and a cabin route is told in its own loop. Her door only
+            // waits where she is held to a room's own floor, which is where it is the way out.
             if (!_onWashboard)
             {
-                if (WalkThroughAnOpenCabinDoor(floorKnown, held))
+                Vector2 doorKey = wheelKey && (level != null || entrySurface != null) ? Vector2.zero : held;
+                if (WalkThroughAnOpenCabinDoor(floorKnown, doorKey))
                     _routesSeeded = false;   // a doorway is a transition: the stairs re-read where she is
-                else if (floorKnown && (TakeEntryLandingRoute(floors, deck, held)
+                else if (floorKnown && (TakeEntryLandingRoute(floors, deck, wheelKey ? Vector2.zero : held)
                                        || TakeACabinRoute(floors, deck, level != null)))
                     transform.position = boatPos + DeckAreaMath.DeckToWorld(_deckLocal, _deckHeight,
                                                                             drawnHeading, BakeElevationDegrees());
@@ -1344,6 +1402,8 @@ namespace HiddenHarbours.Player
             return host != null ? host.Presenter : null;
         }
 
+        internal bool InsideCabin => LiveCabinFloors()?.IsInside == true;
+
         /// <summary>
         /// This hull's cabin floors, or null — <see cref="LiveCabinThresholds"/>' discipline exactly: one
         /// search per root-and-skin (rule 7; most of the fleet has no cabin and must not pay a hierarchy
@@ -1402,7 +1462,7 @@ namespace HiddenHarbours.Player
         /// ⭐ <b>Has she just stepped onto the end of one of her cabin's routes — and if so, take it.</b>
         /// A companionway, a stair or a ladder leg is a <see cref="BoatInteriorRoute"/> with a point at
         /// each end, placed by the importer on the floor each end names; stepping within
-        /// <see cref="BoatInteriorDef.RouteEndReach"/> of an end, at that end's height to within
+        /// the reach given by <see cref="BoatInteriorRoute.CatchAt"/>, at that end's height to within
         /// <see cref="BoatInteriorDef.FloorTolerance"/>, carries her to the other. Deck to room goes in
         /// (<see cref="ICabinFloors.TryEnter"/>), room to room changes level
         /// (<see cref="ICabinFloors.TryGoToLevel"/>), room to deck comes out
@@ -1415,7 +1475,7 @@ namespace HiddenHarbours.Player
         ///
         /// <para><b>One route per arrival.</b> Each route is latched as the doorway once was: spent on any attempt,
         /// taken or refused, and re-armed only once she stands clear of both its ends
-        /// (<see cref="RouteRearmReachMultiple"/> × the reach, or off the ends' floors). After every
+        /// (<see cref="RouteRearmReachMultiple"/>, or off the ends' floors). After every
         /// transition the latches re-seed from where she now stands, so she arrives ON the far end
         /// without being carried straight back. One transition a tick.</para>
         /// </summary>
@@ -1464,9 +1524,10 @@ namespace HiddenHarbours.Player
                 }
                 else
                 {
+                    var foot = route.CatchAt(!fromHigh, def);
                     if (landing.EntryLandingDoor != null || sign > 0f || floors.Level != room
                         || !IsOnRouteEnd(new Vector3(_deckLocal.x, _deckLocal.y, _deckHeight),
-                                         lower, def.RouteEndReach, def.FloorTolerance)) continue;
+                                         foot.centre, foot.radius, def.FloorTolerance)) continue;
                     if (!landing.TryGoToLanding(door)) continue;
                     Vector3 arrival = landing.EntryLandingArrivalPoint;
                     _deckLocal = arrival;
@@ -1491,7 +1552,6 @@ namespace HiddenHarbours.Player
             if (inside && !walkingALevel) return false;
 
             Vector3 here = new Vector3(_deckLocal.x, _deckLocal.y, _deckHeight);
-            float reach = def.RouteEndReach;
             float tolerance = def.FloorTolerance;
 
             if (!ReferenceEquals(_routesOf, def) || _routeArmed.Length != routes.Length)
@@ -1500,29 +1560,33 @@ namespace HiddenHarbours.Player
                 _routeArmed = new bool[routes.Length];   // on a new def only, never per tick (rule 7)
                 _routesSeeded = false;
             }
-            if (!_routesSeeded)
-            {
-                for (int i = 0; i < routes.Length; i++)
-                    _routeArmed[i] = routes[i] != null
-                                     && !IsOnRouteEnd(here, routes[i].FromPoint, reach, tolerance)
-                                     && !IsOnRouteEnd(here, routes[i].ToPoint, reach, tolerance);
-                _routesSeeded = true;
-            }
+            float margin = (RouteRearmReachMultiple - 1f) * def.RouteEndReach;
+            bool seed = !_routesSeeded;
+            _routesSeeded = true;
 
             for (int i = 0; i < routes.Length; i++)
             {
                 BoatInteriorRoute r = routes[i];
                 if (r == null || !r.Placed) continue;
                 if (EntryDoorForRoute(def, r.Id) != null) continue; // Never a deck bypass of its door.
+                var from = r.CatchAt(true, def);
+                var to = r.CatchAt(false, def);
+                if (seed)
+                {
+                    _routeArmed[i] = !IsOnRouteEnd(here, from.centre, from.radius, tolerance)
+                                     && !IsOnRouteEnd(here, to.centre, to.radius, tolerance);
+                    continue;
+                }
                 if (!_routeArmed[i])
                 {
-                    _routeArmed[i] = IsClearOfRouteEnd(here, r.FromPoint, reach, tolerance)
-                                     && IsClearOfRouteEnd(here, r.ToPoint, reach, tolerance);
+                    _routeArmed[i] = IsClearOfRouteEnd(here, from.centre, from.radius, margin, tolerance)
+                                     && IsClearOfRouteEnd(here, to.centre, to.radius, margin, tolerance);
                     continue;
                 }
 
-                bool fromHere = IsOnRouteEnd(here, r.FromPoint, reach, tolerance);
-                if (!fromHere && !IsOnRouteEnd(here, r.ToPoint, reach, tolerance)) continue;
+                bool fromHere = IsOnRouteEnd(here, from.centre, from.radius, tolerance);
+                if (!fromHere && !IsOnRouteEnd(here, to.centre, to.radius, tolerance)) continue;
+                if (_wheelKey != WheelKey.None) continue;   // still armed: her next key takes it
 
                 RouteEnd near = ClassifyRouteEnd(floors, deck, fromHere ? r.FromLevel : r.ToLevel,
                                                  fromHere ? r.FromPoint : r.ToPoint, out int nearLevel);
@@ -1571,12 +1635,12 @@ namespace HiddenHarbours.Player
             return dx * dx + dy * dy <= reach * reach && Mathf.Abs(here.z - end.z) <= tolerance;
         }
 
-        /// <summary>Has she walked clear of this route end — past <see cref="RouteRearmReachMultiple"/>
-        /// × the reach in plan, or off its floor?</summary>
-        private static bool IsClearOfRouteEnd(Vector3 here, Vector3 end, float reach, float tolerance)
+        /// <summary>Has she walked clear of this route end — past its reach and
+        /// the hull's re-arm margin in plan, or off its floor?</summary>
+        private static bool IsClearOfRouteEnd(Vector3 here, Vector3 end, float reach, float margin, float tolerance)
         {
             float dx = here.x - end.x, dy = here.y - end.y;
-            float clear = RouteRearmReachMultiple * reach;
+            float clear = reach + margin;
             return dx * dx + dy * dy > clear * clear || Mathf.Abs(here.z - end.z) > tolerance;
         }
 
@@ -1616,6 +1680,7 @@ namespace HiddenHarbours.Player
         {
             DeckStance.Clear(this);
             _heldDeck = Vector2.zero;   // a key held on the last deck tick is not held ashore
+            _wheelKey = WheelKey.None;
         }
 
         private void LateUpdate()

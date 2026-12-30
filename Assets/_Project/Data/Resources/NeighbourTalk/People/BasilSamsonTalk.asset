@@ -1,0 +1,346 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77059d0aafcaa95c56baac9d478ca79c, type: 3}
+  m_Name: BasilSamsonTalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NeighbourTalkDef
+  Id: neighbour_talk.basil_samson
+  Npc: {fileID: 11400000, guid: 70e4a1dce6de42f88b5f991f3b8c0d05, type: 2}
+  GreetingLeadsUntil: {fileID: 0}
+  Lines:
+  - Id: basil.monday
+    Text: 'I was behind you on this wharf. I had you down as Ned''s before you turned your head.'
+    When:
+      Days: 1
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 8.4167
+      ToHour: 11.25
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.wharf_head
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: basil.tuesday
+    Text: 'I can''t see my own hook. The fish can''t either, so we''re even.'
+    When:
+      Days: 2
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 13
+      ToHour: 14.25
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.wharf_head
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: basil.wednesday
+    Text: 'There''s nothing wrong with that old dory that work won''t cure. I''d say it louder, but she''d get ideas.'
+    When:
+      Days: 4
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 11.75
+      ToHour: 12.5
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.slip_head
+    Needs:
+    - {fileID: 11400000, guid: 948feae113f935b7bad565693fac4041, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    AgainAfterDays: 7
+  - Id: basil.thursday
+    Text: 'I went home blind in thicker than this once, by the smell of the cannery. Can''t do that now.'
+    When:
+      Days: 8
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 10.25
+      ToHour: 11.25
+      Tide: 0
+      Sky: 1
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.wharf_head
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: basil.friday
+    Text: 'A morning like this makes a liar of me. Forty-one years of warnings, and look at her.'
+    When:
+      Days: 16
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 8.4167
+      ToHour: 11.25
+      Tide: 0
+      Sky: 0
+      Wind: 1
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.wharf_head
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: basil.sunday
+    Text: 'I never fished a Sunday. She''d have let me, mind, and I''d have paid for it.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 8.4167
+      ToHour: 11.25
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.wharf_head
+    Needs: []
+    Unless: []
+    AgainAfterDays: 7
+  - Id: basil.after_the_blow
+    Text: 'That''s what I meant about her. Yesterday noon you''d have called me an old woman.'
+    When:
+      Days: 64
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 7
+      FromHour: 8.4167
+      ToHour: 11.25
+      Tide: 0
+      Sky: 0
+      Wind: 8
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations:
+    - station.st_peters.wharf_head
+    Needs: []
+    Unless: []
+    AgainAfterDays: 0
+  - Id: basil.dory_bought
+    Text: 'She''s yours, then. I''ll stop looking at her as if she was mine, give me a week.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9b9e71207c05add08e67f2de6d154bca, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: basil.dory_needs_named
+    Text: 'Hang the plank first. A man who has his plank up has started.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 24db554651a3a1c3edc510bd024a3baf, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
+    AgainAfterDays: 0
+  - Id: basil.plank_hung
+    Text: 'You can strike the plank off my list. I''d not have hung it finer.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: basil.dory_mended
+    Text: 'I walked down and put my hand on her. I''ll say no more than that.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    AgainAfterDays: 0
+  - Id: basil.fish_from_dory
+    Text: 'You kept a fish from her. That''s all a boat ever wanted.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
+    AgainAfterDays: 0
+  - Id: basil.shellfish_sold
+    Text: 'Shellfish first, then fish. That''s the right way about, and most won''t wait for it.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 9a1c37059137738cee31be6d6fa47d62, type: 2}
+    Unless:
+    - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
+    AgainAfterDays: 0
+  - Id: basil.old_pots_given
+    Text: 'Those pots were dry too long. It does me good to think of them wet.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: a524cc1226f582d0dce7157ecb321199, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: basil.photo_taken
+    Text: 'You took the picture and left the thing where it was. More should.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: c8ccbc5516e012749a1f744dbfeae397, type: 2}
+    Unless: []
+    AgainAfterDays: 0
+  - Id: basil.met_hubert
+    Text: 'Hubert will tell you I''m a talker. He has it backwards.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: cfce09b5872d2cfaa689eb183e165a7b, type: 2}
+    Unless: []
+    AgainAfterDays: 0

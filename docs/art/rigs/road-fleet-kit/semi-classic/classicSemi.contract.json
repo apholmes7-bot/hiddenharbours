@@ -2283,7 +2283,7 @@
     }
   ],
   "sidecar": "classicSemiIsoRig.classicSemi.gameplay.json",
-  "rigSha256": "e426416186bebd8848faa49f00d7d84f944db1ca7f39bb350686e3b067ce9138",
+  "rigSha256": "8b612b9ea5e82e677970f27d0340311cbafb7fbc61e89f6c0d4ee0c46d65a84a",
   "artRevision": {
     "date": "2026-09-13",
     "pass": 3,

@@ -118,7 +118,7 @@ namespace HiddenHarbours.App.Editor
         static void DockLamps(SceneYaml scene, LayerPatch patch, Doc rootTr)
         {
             long lampsGo = DockId("lamps"), lampsTr = DockId("lamps/transform");
-            var sites = StPetersWharf.LampPostSites().Concat(StPetersWharf.ExtensionLampPostSites()).ToList();
+            var sites = StPetersWharf.AllLampPostSites();
             var children = new List<long>();
             string sheet = "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png";
             string meta = File.ReadAllText(sheet + ".meta").Replace("\r\n", "\n");
@@ -180,16 +180,21 @@ namespace HiddenHarbours.App.Editor
             patch.Edit(rootTr, SetRefList(rootTr.Text, "m_Children", rootTr.FieldRefs("m_Children").Concat(new[] { lampsTr }).Distinct().ToList()), "StPetersWharf: owned lamps child");
         }
 
+        // The north pocket still serves old saves and the development boat. The scene
+        // fallback for a newly mended boat must match the slip's authored launch point.
+        static Vector2 LaunchMark() =>
+            StPetersVillageYards.Read<Economy.DoryMendingStationDef>("slipmend.basils_dory").LaunchBerth;
+
         public static LayerPatch LandingDory(SceneYaml scene)
         {
             Doc go = scene.RootNamed("Dory");
             var patch = new LayerPatch("landing-dory", "Dory", go.FileId) { AddAfter = scene.TransformOf(go).FileId };
-            DockMove(scene, patch, go, StPetersBuilder.DoryMooredPos);
+            DockMove(scene, patch, go, LaunchMark());
             long ride = DockId("hull-ride"), group = DockId("hull-group"), sort = DockId("hull-sort");
             patch.Edit(go, DockComponents(go, new[] { ride, group, sort }), "Dory: authored picture components");
             DockPut(scene, patch, MonoBehaviourYaml(ride, go.FileId, DockScript("HullTideRide"), new[]
             {
-                "  _bakedWaterlineElevation: " + F(StPetersLandingLayout.DatumElevation),
+                "  _bakedWaterlineElevation: " + F(StPetersBuilder.DoryPictureDatumElevation),
                 "  _draughtOverrideMetres: -1",
             }), "Dory: HullTideRide");
             DockPut(scene, patch, string.Join("\n", Header(210, group, "SortingGroup"), Unlinked,

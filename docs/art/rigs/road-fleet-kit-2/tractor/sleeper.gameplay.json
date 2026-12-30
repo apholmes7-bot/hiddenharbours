@@ -8,7 +8,7 @@
   "variant": "sleeper",
   "kind": "road_vehicle",
   "label": "Island road tractor",
-  "derivedFromRigSha256": "da8ade67634f5664d4225159164908e314cb532dc7bac366d4daeb031c9d6efe",
+  "derivedFromRigSha256": "701e670774930406c6b934da6ff984a651b841f4e0b807100224f46b2ffacf23",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -137,7 +137,7 @@
       "parent": "body",
       "faces": [
         1346,
-        1479
+        1455
       ],
       "axis": "x",
       "pivot": [
@@ -157,8 +157,8 @@
       "param": "wRL1",
       "parent": "body",
       "faces": [
-        1480,
-        1635
+        1456,
+        1587
       ],
       "axis": "x",
       "pivot": [
@@ -178,8 +178,8 @@
       "param": "wRL2",
       "parent": "body",
       "faces": [
-        1636,
-        1791
+        1588,
+        1719
       ],
       "axis": "x",
       "pivot": [
@@ -199,8 +199,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1792,
-        1925
+        1720,
+        1829
       ],
       "axis": "x",
       "pivot": [
@@ -220,8 +220,8 @@
       "param": "wRR1",
       "parent": "body",
       "faces": [
-        1926,
-        2081
+        1830,
+        1961
       ],
       "axis": "x",
       "pivot": [
@@ -241,8 +241,8 @@
       "param": "wRR2",
       "parent": "body",
       "faces": [
-        2082,
-        2237
+        1962,
+        2093
       ],
       "axis": "x",
       "pivot": [

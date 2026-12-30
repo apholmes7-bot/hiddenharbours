@@ -909,7 +909,6 @@ namespace HiddenHarbours.Tools.RigBaking
         public static readonly string[] MeshInteriorHulls =
         {
             "LobsterBoatIso",
-            "CapeIslanderIso",
             // The eighteen lobster VARIANTS share one rig global (LobsterVariantFleet.GlobalName) and
             // convert as a family; each hull's own room comes from the variant triple her
             // RigHullExtraction carries, handed to the interior rig nested under `variant`.
@@ -921,10 +920,28 @@ namespace HiddenHarbours.Tools.RigBaking
             "CoastalPacketIso",
         };
 
+        /// <summary>
+        /// <b>The converted hulls whose cabin floor ends inside the hull, behind her near rail and side.</b> The room is
+        /// drawn in front of the whole hull so that her near side does not hide it; the floor must not be, or it lies
+        /// across her rail like a board, and forward it reaches past her side. A rig global, and for a generator hull her
+        /// variant after it. Add a boat here when she is next baked; one left out keeps the floor she has.
+        /// </summary>
+        public static readonly string[] FloorInsideHull =
+        {
+            "LobsterBoatIso",
+            LobsterVariantFleet.GlobalName + " {size:'standard',style:'hardtop',region:'northumberland'}",
+            LobsterVariantFleet.GlobalName + " {size:'standard',style:'open',region:'fundy'}",
+        };
+
         /// <summary>Is this hull converted — is her rig family on the switch? One predicate for
         /// the bake, the fleet adjudicator and the fixtures.</summary>
         public static bool IsMeshInteriorHull(string globalName)
             => MeshInteriorHulls.Contains(globalName, StringComparer.Ordinal);
+
+        /// <summary>Per hull: one of a family that has moved to its own published scope brings its rooms
+        /// itself and no longer takes the kit's.</summary>
+        public static bool IsMeshInteriorHull(FleetHull hull)
+            => IsMeshInteriorHull(hull.GlobalName) && string.IsNullOrEmpty(hull.Extraction?.HullScope);
 
         /// <summary>
         /// Which key in the interior rig's own <c>HULLS</c> table is this hull — derived by asking
@@ -982,8 +999,9 @@ namespace HiddenHarbours.Tools.RigBaking
             // that is not hers, and nothing downstream would notice.
             string variantLiteral = extraction != null ? extraction.ViewOptions : null;
 
-            var room = BoatInteriorGeometryExtractor.Extract(host, interiorKey, data, interiorRig,
-                                                             variantLiteral);
+            string hullName = variantLiteral == null ? globalName : globalName + " " + variantLiteral;
+            var room = BoatInteriorGeometryExtractor.Extract(host, interiorKey, data, interiorRig, variantLiteral,
+                                                             FloorInsideHull.Contains(hullName, StringComparer.Ordinal));
             RigRoomExtraction.RequireInteriorRampsFit(globalName, room.Materials.Count);
 
             data.Faces.AddRange(room.Faces);

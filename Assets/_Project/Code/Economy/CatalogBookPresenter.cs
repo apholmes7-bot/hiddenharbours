@@ -295,6 +295,7 @@ namespace HiddenHarbours.Economy
 
                 CatalogRowState state = CatalogBook.StateOf(row);
                 Color ink = state == CatalogRowState.TooDear || state == CatalogRowState.SoldOut
+                            || state == CatalogRowState.HeldBack
                     ? NotebookInk.InkFaint : NotebookInk.Ink;
 
                 if (r == _book.IndexOnPage)

@@ -31,7 +31,7 @@ namespace HiddenHarbours.Core
         {
             var climate = SwellClimate;
             if (climate == null) return wind;
-            return SwellMath.Compose(in wind, climate.Climate, Environment != null ? Environment.WorldSeed : 0,
+            return SwellMath.Compose(in wind, climate.Climate, Environment != null ? Environment.WeatherSeeds : 0,
                 time, SecondsPerDay, gravity);
         }
         public static IWallet Wallet { get; set; }
@@ -1018,6 +1018,11 @@ namespace HiddenHarbours.Core
             UnityEngine.Mathf.Max(0f, Config != null ? Config.RegionCrossingHysteresisMetres
                                                      : GameConfig.DefaultRegionCrossingHysteresisMetres);
 
+        /// <summary>How far (m) inside a region's edge a driven vehicle's body is stopped.</summary>
+        public static float VehicleRegionEdgeMetres =>
+            UnityEngine.Mathf.Max(0f, Config != null ? Config.VehicleRegionEdgeMetres
+                                                     : GameConfig.DefaultVehicleRegionEdgeMetres);
+
         /// <summary>How near (m) a shared edge a mover must come before the neighbour's scene starts
         /// loading in the background (PR 1223). 0 = no preload. Same <c>Config != null</c> contract.</summary>
         public static float RegionPreloadDistanceMetres =>
@@ -1223,6 +1228,11 @@ namespace HiddenHarbours.Core
         public static BoatLoadSettings BoatLoad =>
             Config != null ? Config.BoatLoad : BoatLoadSettings.Default;
 
+        /// <summary>What a hard wind looks like (plants, boats at their lines, lamps and spray by the water), same
+        /// contract as <see cref="BoatLoad"/>. Pictures only.</summary>
+        public static GaleLookSettings GaleLook =>
+            Config != null ? Config.GaleLook : GaleLookSettings.Default;
+
         /// <summary>The SEA-YAW policy (the wind and the sea turn a hull's head), same contract as
         /// <see cref="HullTrim"/>: the <c>Config != null</c> discipline and resolved per read, so the
         /// sliders move the next tick. Falls back to <see cref="SeaYawSettings.Default"/> with no config
@@ -1399,7 +1409,7 @@ namespace HiddenHarbours.Core
             float reach = SeaReach.IsActive ? SeaReach.FactorAt(worldPos, environment.WaterLevelAt(clock.TotalSeconds)) : 1f;
             var climate = SwellClimate;
             if (climate == null) return wind.WithSeaReach(reach);
-            var direction = SwellMath.Direction(climate.Climate, environment.WorldSeed, clock.TotalSeconds, SecondsPerDay);
+            var direction = SwellMath.Direction(climate.Climate, environment.WeatherSeeds, clock.TotalSeconds, SecondsPerDay);
             return wind.WithSwell(SwellMath.ShelterAt(worldPos, direction,
                 environment.WaterLevelAt(clock.TotalSeconds), TidalTerrain, climate.Climate, SwellShelter))
                        .WithSeaReach(reach);

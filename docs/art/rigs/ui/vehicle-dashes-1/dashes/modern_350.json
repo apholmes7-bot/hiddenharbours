@@ -1,0 +1,144 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.modern_350",
+ "title": "Modern pickup, 350",
+ "shape": "band",
+ "size": [1280, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.modern_350",
+   "top_speed": 11.5,
+   "reverse": 4
+  }
+ ],
+ "speed_full_scale": 13,
+ "stack": [
+  {
+   "piece": "dash_piece.modern_350_door",
+   "at": [0, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_350_driver",
+   "at": [150, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_350_centre",
+   "at": [510, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_350_passenger",
+   "at": [840, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.modern_350_paint",
+   "at": [0, 14],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.modern_350_speed",
+   "at": [274, 24],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.modern_350_lamps",
+   "at": [443, 44],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.modern_350_screen",
+   "at": [556, 44],
+   "layer": "instrument"
+  },
+  {
+   "piece": "dash_piece.modern_350_lamp_switch",
+   "at": [168, 74],
+   "layer": "part",
+   "rest": 0
+  },
+  {
+   "piece": "dash_piece.modern_350_wheel",
+   "at": [217, 21],
+   "layer": "wheel"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [274, 24, 96, 56],
+   "holds": "dash_piece.modern_350_speed",
+   "blank": "dash_piece.modern_350_blank"
+  }
+ ],
+ "tile": "dash_piece.modern_350_tile",
+ "phone": {
+  "rows": 104,
+  "x": 6,
+  "width": 844,
+  "pedals_from": 718,
+  "note": "the stretch shown; the last 132 are under the pedals"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [218, 30, 54, 74],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [372, 30, 54, 74],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "horn",
+   "rect": [300, 60, 44, 44],
+   "control": "horn",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "lamps",
+   "rect": [160, 60, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  },
+  {
+   "what": "get out",
+   "rect": [24, 58, 96, 44],
+   "control": "get_out",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [52, 6],
+  "rows": [
+   "........llllwwllll..................................",
+   "llllllllddwwddwwddllllllllllllllllllllllllllllllllll",
+   "dddddddddwddfddwwddddddddddddddddddddddddddddddddddd",
+   "dddddddddwddddddwddddddddddddddddddddddddddddddddddd",
+   "ddddddddwddddddddddddddddddddddddddddddddddddddddddd",
+   "dddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 9273884
+}

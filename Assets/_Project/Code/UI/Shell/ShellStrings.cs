@@ -24,6 +24,7 @@ namespace HiddenHarbours.UI
         /// <summary>The wordmark: the game's title, the same words the built player's window and
         /// executable carry (the player build's product name).</summary>
         public const string GameTitle = "Red Skies At Night";
+        public const string Loading = GameTitle + " Loading...";
 
         public const string Continue = "Continue";
         public const string NewGame  = "New game";
@@ -34,8 +35,10 @@ namespace HiddenHarbours.UI
         /// carries the selection without relying on the strip's tint (§8).</summary>
         public const string MenuMarker = "▸";
 
-        /// <summary>How to drive the page, said once, quietly, at the foot of it.</summary>
-        public const string MenuHint = KeyNames.UpDown + KeyNames.Says + "choose" + KeyNames.Gap + KeyNames.Confirm + KeyNames.Says + "pick";
+        /// <summary>How to drive the page, said once, quietly, at the foot of it.
+        /// Each stands beside its key, drawn as a key cap.</summary>
+        public const string HintChoose = "choose";
+        public const string HintPick   = "pick";
 
         /// <summary>Shown under Continue on a first launch, where there is nothing to go back to.</summary>
         public const string NoGameYet = "No harbour yet — start one.";
@@ -171,6 +174,7 @@ namespace HiddenHarbours.UI
         public const string DemoEndLine1  = "You mended a boat, earned your licence and found your feet on the island.";
         public const string DemoEndLine2  = "The rest of the coast is still out there. Thank you for playing.";
         public const string DemoEndLeave  = "Back to the title";
+        public const string DemoReturning = "Returning to the title...";
         public const string DemoEndSaved  = "Your island week is saved. Come back and fish whenever you like.";
     }
 }

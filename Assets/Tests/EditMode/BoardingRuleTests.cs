@@ -674,7 +674,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(BoardingAccess.Anywhere, deck.OverTheSideAccessAt(amidships, Reach),
                     $"{hull.Id}: going over the side stays allowed on the fishing hulls (open question in the PR)");
             }
-            Assert.AreEqual(23, seen, "side dragger, two stern trawlers, cape islander, lobster boat, 18 variants");
+            Assert.AreEqual(24, seen, "lobster carrier, side dragger, two stern trawlers, cape islander, lobster boat, 18 variants");
         }
 
         /// <summary>
@@ -717,7 +717,7 @@ namespace HiddenHarbours.Tests.EditMode
 
                 TearDown(); SetUp();
             }
-            Assert.AreEqual(20, seen, "cape islander, lobster boat and the 18 lobster variants");
+            Assert.AreEqual(21, seen, "lobster carrier, cape islander, lobster boat and the 18 lobster variants");
         }
 
         /// <summary>Seat ruling, 2026-11-14: the tanker is boarded from the water at two pilot ladders

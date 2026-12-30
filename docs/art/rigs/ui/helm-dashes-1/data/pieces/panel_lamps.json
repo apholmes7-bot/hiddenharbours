@@ -1,0 +1,70 @@
+{
+ "schema": "hh.helm-piece/1",
+ "id": "helm_piece.panel_lamps",
+ "name": "the light panel: navigation, deck and hold lights",
+ "size": [88, 144],
+ "scale": "drawn at 1 art px; shown at the strip's whole-number scale on a desktop, three art px to two on a phone; never rotated",
+ "kind": "band piece, no plate of its own",
+ "proposal": true,
+ "class": "housing",
+ "stack": "body, then each part in the order listed, then overlay",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/pieces/panel_lamps_body.png",
+  "cell": [88, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "overlay": {
+  "sheet": "sheets/pieces/panel_lamps_overlay.png",
+  "cell": [88, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lit",
+   "at": [0, 0],
+   "cell": [19, 19],
+   "drive": "one lit lens a socket",
+   "value": "which lights burn",
+   "sheet": "sheets/pieces/panel_lamps_lit.png",
+   "frames": 3,
+   "columns": 3,
+   "lines_per_state": 1,
+   "rows": [
+    "both"
+   ],
+   "sockets": [
+    [11, 23],
+    [35, 23],
+    [59, 23],
+    [11, 50],
+    [35, 50],
+    [59, 50],
+    [11, 77],
+    [35, 77],
+    [59, 77],
+    [11, 104],
+    [35, 104],
+    [59, 104]
+   ]
+  }
+ ],
+ "hits": {
+  "bank": {
+   "x": 4,
+   "y": 10,
+   "w": 80,
+   "h": 124
+  }
+ }
+}

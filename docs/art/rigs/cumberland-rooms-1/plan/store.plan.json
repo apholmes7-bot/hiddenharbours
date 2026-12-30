@@ -1,0 +1,383 @@
+{
+ "id": "store",
+ "name": "the general store",
+ "record": "structure.cmb_general_store",
+ "use": "public",
+ "who": "the storekeeper, and whoever is warming up",
+ "theOneBigThing": "the pot-bellied stove with a bench on either side, among the shelves",
+ "outside": "CmbVillage_Store.png",
+ "facing": 2,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 1 },
+ "onScreen": "+x is up, +y is left",
+ "floorAboveGround": 0.5,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "The storekeeper’s own record says 16 x 8 m under a front porch; the porch is no room."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_store.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the store", "areas": [ { "x0": -7.8, "x1": 4.4, "y0": -3.8, "y1": 3.8 } ], "floor": "wide", "wall": "sageBoard" },
+    { "name": "the washroom", "areas": [ { "x0": 4.4, "x1": 7.8, "y0": -3.8, "y1": -1.4 } ], "floor": "linoGreen", "wall": "whiteBoard" },
+    { "name": "the back room and stair", "areas": [ { "x0": 4.4, "x1": 7.8, "y0": -1.4, "y1": 3.8 } ], "floor": "paintGrey", "wall": "whiteBoard" }
+   ],
+   "partitions": [
+    { "x0": 4.34, "x1": 4.46, "y0": 2.95, "y1": 3.8 },
+    { "x0": 4.34, "x1": 4.46, "y0": -1.7, "y1": 1.85 },
+    { "x0": 4.34, "x1": 4.46, "y0": -3.8, "y1": -2.7 },
+    { "x0": 4.4, "x1": 7.8, "y0": -1.46, "y1": -1.34 }
+   ],
+   "doorways": [
+    { "at": [ 4.4, 2.4 ], "clear": 1.1, "kind": "doorway" },
+    { "at": [ 4.4, -2.2 ], "clear": 1, "kind": "doorway" }
+   ],
+   "outsideDoors": [
+    { "wall": "north", "onScreen": "east", "at": [ -2, -4 ], "drawnWidth": 0.95, "clear": 1.15 },
+    { "wall": "south", "onScreen": "west", "at": [ 0, 4 ], "drawnWidth": 1.6, "clear": 1.6 }
+   ],
+   "windows": [
+    { "wall": "east", "onScreen": "south", "at": 1.8, "width": 2.1, "sill": 0.6, "head": 2.25, "drawn": false },
+    { "wall": "east", "onScreen": "south", "at": -2, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "north", "onScreen": "east", "at": 5, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "north", "onScreen": "east", "at": 2, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "north", "onScreen": "east", "at": -5, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": 5.8, "width": 2, "sill": 0.08, "head": 2.45, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": 3.2, "width": 2, "sill": 0.08, "head": 2.45, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": -3.2, "width": 2, "sill": 0.08, "head": 2.45, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": -5.8, "width": 2, "sill": 0.08, "head": 2.45, "drawn": false },
+    { "wall": "west", "onScreen": "north", "at": 2, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": true },
+    { "wall": "west", "onScreen": "north", "at": -2, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": true }
+   ],
+   "stairs": [
+    { "treads": { "x0": 6.8, "x1": 7.8, "y0": -1.3, "y1": 2.75 }, "foot": [ 7.3, 3.25 ], "rises": 2.95, "leadsTo": "the stock room" }
+   ],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "potStove", "picture": "rf_potStove_S", "x": 3, "y": -1.6, "faces": "south", "blocks": { "x0": 2.625, "x1": 3.375, "y0": -1.975, "y1": -1.225 }, "sortsAt": 2.625, "name": "store stove" },
+    {
+     "kit": "shop-fittings-1",
+     "key": "readingBench",
+     "options": { "w": 1.5, "pad": "sfGreen" },
+     "x": 2.6,
+     "y": -0.2,
+     "faces": "east",
+     "blocks": { "x0": 1.85, "x1": 3.35, "y0": -0.45, "y1": 0.05 },
+     "sortsAt": 1.85
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "readingBench",
+     "options": { "w": 1.5, "pad": "sfGreen" },
+     "x": 2.4,
+     "y": -3.2,
+     "faces": "west",
+     "blocks": { "x0": 1.65, "x1": 3.15, "y0": -3.45, "y1": -2.95 },
+     "sortsAt": 1.65
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "shopShelf",
+     "picture": "rf_shopShelf_2ebc4_S",
+     "options": { "w": 2.4, "tiers": 3, "top": "tvOak" },
+     "x": 4.1,
+     "y": 0.4,
+     "faces": "south",
+     "blocks": { "x0": 3.89, "x1": 4.31, "y0": -0.8, "y1": 1.6 },
+     "sortsAt": 3.89
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_665d4_S", "options": { "kind": "boxes", "w": 0.76 }, "x": 4.06, "y": 1.16, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_4f347_S", "options": { "kind": "soap", "w": 0.76 }, "x": 4.06, "y": 0.4, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_a5030_S", "options": { "kind": "tins", "w": 0.76 }, "x": 4.06, "y": -0.36, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_a5030_S", "options": { "kind": "tins", "w": 0.76 }, "x": 4.06, "y": 1.16, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_5cc71_S", "options": { "kind": "jars", "w": 0.76 }, "x": 4.06, "y": 0.4, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_665d4_S", "options": { "kind": "boxes", "w": 0.76 }, "x": 4.06, "y": -0.36, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_5cc71_S", "options": { "kind": "jars", "w": 0.76 }, "x": 4.06, "y": 1.16, "z": 1.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_a5030_S", "options": { "kind": "tins", "w": 0.76 }, "x": 4.06, "y": 0.4, "z": 1.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_4f347_S", "options": { "kind": "soap", "w": 0.76 }, "x": 4.06, "y": -0.36, "z": 1.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    {
+     "kit": "shop-fittings-1",
+     "key": "glassCounter",
+     "options": { "goods": "deli", "w": 2.4 },
+     "x": -1.1,
+     "y": -0.4,
+     "faces": "south",
+     "blocks": { "x0": -1.45, "x1": -0.75, "y0": -1.6, "y1": 0.8 },
+     "sortsAt": -1.45
+    },
+    { "kit": "shop-fittings-1", "key": "slicer", "x": 0.75, "y": 0.4, "z": 0.95, "faces": "south", "sortsAt": "just after what it stands on" },
+    {
+     "kit": "shop-fittings-1",
+     "key": "counter",
+     "options": { "w": 2.4, "mat": "tvOak" },
+     "x": 0.75,
+     "y": -0.4,
+     "faces": "south",
+     "blocks": { "x0": 0.45, "x1": 1.05, "y0": -1.6, "y1": 0.8 },
+     "sortsAt": 0.45
+    },
+    { "kit": "shop-fittings-1", "key": "till", "x": 0.75, "y": -1.1, "z": 0.95, "faces": "south", "sortsAt": "just after what it stands on", "name": "till" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "shopShelf",
+     "picture": "rf_shopShelf_47a06_S",
+     "options": { "w": 3, "tiers": 2 },
+     "x": -3.2,
+     "y": 0.2,
+     "faces": "south",
+     "blocks": { "x0": -3.41, "x1": -2.99, "y0": -1.3, "y1": 1.7 },
+     "sortsAt": -3.41
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_92654_S", "options": { "kind": "bread", "w": 0.94 }, "x": -3.24, "y": 1.14, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_db1ac_S", "options": { "kind": "apples", "w": 0.94 }, "x": -3.24, "y": 0.2, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_1dbdd_S", "options": { "kind": "cabbages", "w": 0.94 }, "x": -3.24, "y": -0.74, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_3cdcc_S", "options": { "kind": "milk", "w": 0.94 }, "x": -3.24, "y": 1.14, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_92654_S", "options": { "kind": "bread", "w": 0.94 }, "x": -3.24, "y": 0.2, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_51396_S", "options": { "kind": "papers", "w": 0.94 }, "x": -3.24, "y": -0.74, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "shopShelf",
+     "picture": "rf_shopShelf_47a06_S",
+     "options": { "w": 3, "tiers": 2 },
+     "x": -5.5,
+     "y": 0.2,
+     "faces": "south",
+     "blocks": { "x0": -5.71, "x1": -5.29, "y0": -1.3, "y1": 1.7 },
+     "sortsAt": -5.71
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_78c84_S", "options": { "kind": "paint", "w": 0.94 }, "x": -5.54, "y": 1.14, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_cdba9_S", "options": { "kind": "rope", "w": 0.94 }, "x": -5.54, "y": 0.2, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_1fa6b_S", "options": { "kind": "lamps", "w": 0.94 }, "x": -5.54, "y": -0.74, "z": 0.12, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_83963_S", "options": { "kind": "bottles", "w": 0.94 }, "x": -5.54, "y": 1.14, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_58800_S", "options": { "kind": "tins", "w": 0.94 }, "x": -5.54, "y": 0.2, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_0d998_S", "options": { "kind": "boxes", "w": 0.94 }, "x": -5.54, "y": -0.74, "z": 0.62, "faces": "south", "sortsAt": "just after what it stands on" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "shopShelf",
+     "picture": "rf_shopShelf_4eebe_W",
+     "options": { "w": 2.4, "tiers": 3 },
+     "x": -4.8,
+     "y": -3.55,
+     "faces": "west",
+     "blocks": { "x0": -6, "x1": -3.6, "y0": -3.76, "y1": -3.34 },
+     "sortsAt": -6
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_d23bb_W", "options": { "kind": "boxes", "w": 0.74 }, "x": -5.54, "y": -3.52, "z": 0.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_4d486_W", "options": { "kind": "tins", "w": 0.74 }, "x": -4.8, "y": -3.52, "z": 0.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_38f2d_W", "options": { "kind": "bottles", "w": 0.74 }, "x": -4.06, "y": -3.52, "z": 0.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_12b8c_W", "options": { "kind": "jars", "w": 0.74 }, "x": -5.54, "y": -3.52, "z": 0.62, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_0a317_W", "options": { "kind": "soap", "w": 0.74 }, "x": -4.8, "y": -3.52, "z": 0.62, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_4d486_W", "options": { "kind": "tins", "w": 0.74 }, "x": -4.06, "y": -3.52, "z": 0.62, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_f8b60_W", "options": { "kind": "caps", "w": 0.74 }, "x": -5.54, "y": -3.52, "z": 1.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_a4b66_W", "options": { "kind": "gloves", "w": 0.74 }, "x": -4.8, "y": -3.52, "z": 1.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_87f1b_W", "options": { "kind": "towels", "w": 0.74 }, "x": -4.06, "y": -3.52, "z": 1.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "sackPile", "picture": "rf_sackPile_N", "x": -7.2, "y": -2.9, "faces": "north", "blocks": { "x0": -7.6, "x1": -6.8, "y0": -3.6, "y1": -2.2 }, "sortsAt": -7.6 },
+    { "kit": "home-furniture-1", "key": "potatoBin", "colourway": "potatoes", "x": -7.35, "y": -0.6, "faces": "north", "frame": 0, "blocks": { "x0": -7.67, "x1": -7.03, "y0": -1.15, "y1": -0.05 }, "sortsAt": -7.67 },
+    { "kit": "home-furniture-1", "key": "potatoBin", "colourway": "cabbages", "x": -7.35, "y": 0.8, "faces": "north", "frame": 0, "blocks": { "x0": -7.67, "x1": -7.03, "y0": 0.25, "y1": 1.35 }, "sortsAt": -7.67 },
+    { "kit": "home-furniture-1", "key": "barrelRope", "colourway": "oak", "x": -7.2, "y": 3.3, "faces": "south", "frame": 4, "blocks": { "x0": -7.46, "x1": -6.94, "y0": 3.04, "y1": 3.56 }, "sortsAt": -7.46 },
+    { "kit": "shop-fittings-1", "key": "doormat", "options": { "w": 1.3, "d": 1.5, "mat": "sfTaupe" }, "x": 0, "y": 3.2, "faces": "south", "sortsAt": "floor" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "drinksCooler",
+     "picture": "rf_drinksCooler_7f5f6_W",
+     "options": { "mat": "rfSea" },
+     "x": 0.4,
+     "y": -3.4,
+     "faces": "west",
+     "blocks": { "x0": -0.1, "x1": 0.9, "y0": -3.725, "y1": -3.075 },
+     "sortsAt": -0.1,
+     "name": "cooler"
+    },
+    { "kit": "home-furniture-1", "key": "floorLamp", "colourway": "green", "x": 4, "y": -1, "faces": "south", "frame": 4, "blocks": { "x0": 3.8, "x1": 4.2, "y0": -1.2, "y1": -0.8 }, "sortsAt": 3.8, "name": "stove lamp" },
+    { "kit": "appliance-kit", "key": "toilet", "x": 7.35, "y": -3.35, "faces": "south", "frame": 4, "blocks": { "x0": 7, "x1": 7.7, "y0": -3.58, "y1": -3.12 }, "sortsAt": 7 },
+    { "kit": "appliance-kit", "key": "basin", "x": 7.5, "y": -2.2, "faces": "south", "frame": 4, "blocks": { "x0": 7.28, "x1": 7.72, "y0": -2.49, "y1": -1.91 }, "sortsAt": 7.28 },
+    { "kit": "shop-fittings-1", "key": "mopBucket", "x": 5, "y": -3.5, "faces": "south", "blocks": { "x0": 4.8, "x1": 5.2, "y0": -3.725, "y1": -3.275 }, "sortsAt": 4.8 },
+    {
+     "kit": "shop-fittings-1",
+     "key": "stockRack",
+     "options": { "goods": "stock", "w": 1.5 },
+     "x": 5.6,
+     "y": -1.1,
+     "faces": "west",
+     "blocks": { "x0": 4.85, "x1": 6.35, "y0": -1.325, "y1": -0.875 },
+     "sortsAt": 4.85
+    },
+    { "kit": "shop-fittings-1", "key": "sacks", "x": 4.8, "y": 0.6, "faces": "north", "blocks": { "x0": 4.525, "x1": 5.075, "y0": 0.1, "y1": 1.1 }, "sortsAt": 4.525 },
+    { "kit": "home-furniture-1", "key": "broom", "colourway": "corn", "x": 4.9, "y": 3.6, "faces": "south", "frame": 4, "blocks": { "x0": 4.78, "x1": 5.02, "y0": 3.4, "y1": 3.8 }, "sortsAt": 4.78 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "store stove", "at": [ 2.7, -1.6, 0.5 ] },
+     { "of": "cooler", "at": [ 0.4, -3.1, 1.7 ] },
+     { "of": "stove lamp", "at": [ 4, -1, 1.36 ] }
+    ],
+    "seats": [
+     { "on": "shop:readingBench", "at": [ 2.225, -0.2 ], "faces": "east" },
+     { "on": "shop:readingBench", "at": [ 2.975, -0.2 ], "faces": "east" },
+     { "on": "shop:readingBench", "at": [ 2.775, -3.2 ], "faces": "west" },
+     { "on": "shop:readingBench", "at": [ 2.025, -3.2 ], "faces": "west" }
+    ],
+    "wash": [
+     { "on": "ap:basin", "at": [ 6.96, -2.2 ] }
+    ],
+    "toilets": [
+     { "on": "ap:toilet", "at": [ 7.35, -3.35, 0.43 ] }
+    ],
+    "serve": [
+     { "on": "shop:glassCounter", "at": [ -0.3, -0.4 ] },
+     { "on": "shop:counter", "at": [ 1.5, -0.4 ] }
+    ],
+    "stand": [
+     { "on": "rf:potStove", "at": [ 2.15, -1.6 ] },
+     { "on": "shop:glassCounter", "at": [ -1.95, -0.4 ] },
+     { "on": "shop:counter", "at": [ -0.05, -0.4 ] },
+     { "on": "rf:drinksCooler", "at": [ 0.4, -2.5 ] }
+    ],
+    "browse": [
+     { "on": "rf:shopShelf", "at": [ 3.32, 0.4 ] },
+     { "on": "rf:shopShelf", "at": [ -3.98, 0.2 ] },
+     { "on": "rf:shopShelf", "at": [ -6.28, 0.2 ] },
+     { "on": "rf:shopShelf", "at": [ -4.8, -2.77 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "store stove", "stove lamp", "cooler" ], "night": [ "cooler" ] },
+   "festive": [
+    { "kit": "home-furniture-1", "key": "garlandWall", "colourway": "fir", "x": 7.8, "y": 0.7, "z": 0.3, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "festiveTree", "colourway": "dressed", "x": 3.4, "y": 3.2, "faces": "south", "frame": 4, "blocks": { "x0": 2.98, "x1": 3.82, "y0": 2.78, "y1": 3.62 }, "sortsAt": 2.98 }
+   ],
+   "sets": {
+    "closed": {
+     "note": "after hours: a cloth over the glass counter, the till put away",
+     "takeAway": [
+      "till"
+     ],
+     "add": [
+      { "kit": "shop-fittings-1", "key": "dustCloth", "options": { "w": 2.4, "d": 0.7, "mat": "sfTaupe" }, "x": -1.1, "y": -0.4, "faces": "south", "sortsAt": -1.45 }
+     ]
+    }
+   }
+  },
+  "upper": {
+   "picture": [
+    "sheets/CmbRoom_store_upper.png"
+   ],
+   "floorAboveGroundFloor": 2.95,
+   "rooms": [
+    { "name": "the stock room", "areas": [ { "x0": -7.8, "x1": 7.8, "y0": -3.8, "y1": 3.8 } ], "floor": "pale", "wall": "pineBoard" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [],
+   "windows": [
+    { "wall": "east", "onScreen": "south", "at": 2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "east", "onScreen": "south", "at": -2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "north", "onScreen": "east", "at": 5, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "north", "onScreen": "east", "at": 2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "north", "onScreen": "east", "at": -2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "north", "onScreen": "east", "at": -5, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": 5.8, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": 3.2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": 0, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": -3.2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "south", "onScreen": "west", "at": -5.8, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": false },
+    { "wall": "west", "onScreen": "north", "at": 2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": true },
+    { "wall": "west", "onScreen": "north", "at": -2, "width": 0.9, "sill": 0.8, "head": 2.2, "drawn": true }
+   ],
+   "stairs": [],
+   "stairwells": [
+    { "hole": { "x0": 6.8, "x1": 7.8, "y0": -1.3, "y1": 2.75 }, "arrive": [ 7.3, -1.8 ] }
+   ],
+   "fixed": [],
+   "furniture": [
+    {
+     "kit": "shop-fittings-1",
+     "key": "tallRack",
+     "options": { "w": 4.2 },
+     "x": 0.6,
+     "y": 3.25,
+     "faces": "east",
+     "blocks": { "x0": -1.5, "x1": 2.7, "y0": 2.75, "y1": 3.75 },
+     "sortsAt": -1.5
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "stockRack",
+     "options": { "goods": "stock", "w": 1.6 },
+     "x": 3.4,
+     "y": -3.5,
+     "faces": "west",
+     "blocks": { "x0": 2.6, "x1": 4.2, "y0": -3.725, "y1": -3.275 },
+     "sortsAt": 2.6
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "stockRack",
+     "options": { "goods": "parcels", "w": 1.6 },
+     "x": 1.6,
+     "y": -3.5,
+     "faces": "west",
+     "blocks": { "x0": 0.8, "x1": 2.4, "y0": -3.725, "y1": -3.275 },
+     "sortsAt": 0.8
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "pallet",
+     "options": { "load": "twine" },
+     "x": 2.6,
+     "y": -0.4,
+     "faces": "south",
+     "blocks": { "x0": 2.1, "x1": 3.1, "y0": -1, "y1": 0.2 },
+     "sortsAt": 2.1
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "pallet",
+     "options": { "load": "twine" },
+     "x": -1.6,
+     "y": -0.2,
+     "faces": "south",
+     "blocks": { "x0": -2.1, "x1": -1.1, "y0": -0.8, "y1": 0.4 },
+     "sortsAt": -2.1
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "sackPile", "picture": "rf_sackPile_S", "x": -1, "y": -2.9, "faces": "south", "blocks": { "x0": -1.4, "x1": -0.6, "y0": -3.6, "y1": -2.2 }, "sortsAt": -1.4 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "sackPile",
+     "picture": "rf_sackPile_b21db_S",
+     "options": { "a": "rfRope", "b": "rfLinen" },
+     "x": -2.6,
+     "y": -2.9,
+     "faces": "south",
+     "blocks": { "x0": -3, "x1": -2.2, "y0": -3.6, "y1": -2.2 },
+     "sortsAt": -3
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "junkBoxes", "picture": "rf_junkBoxes_N", "x": -7.3, "y": -3, "faces": "north", "blocks": { "x0": -7.65, "x1": -6.95, "y0": -3.6, "y1": -2.4 }, "sortsAt": -7.65 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "junkBoxes",
+     "picture": "rf_junkBoxes_d53d8_N",
+     "options": { "seed": 4 },
+     "x": -7.3,
+     "y": -1.4,
+     "faces": "north",
+     "blocks": { "x0": -7.65, "x1": -6.95, "y0": -2, "y1": -0.8 },
+     "sortsAt": -7.65
+    },
+    { "kit": "home-furniture-1", "key": "chairStack", "colourway": "green", "x": -4.4, "y": 3.4, "faces": "south", "frame": 4, "blocks": { "x0": -4.82, "x1": -3.98, "y0": 3.16, "y1": 3.64 }, "sortsAt": -4.82 },
+    { "kit": "shop-fittings-1", "key": "trunk", "x": -7.4, "y": 0.8, "faces": "north", "blocks": { "x0": -7.65, "x1": -7.15, "y0": 0.4, "y1": 1.2 }, "sortsAt": -7.65 },
+    { "kit": "shop-fittings-1", "key": "dressForm", "x": -7.2, "y": 3.4, "faces": "south", "blocks": { "x0": -7.4, "x1": -7, "y0": 3.15, "y1": 3.65 }, "sortsAt": -7.4 },
+    { "kit": "home-furniture-1", "key": "washTub", "colourway": "tin", "x": 5.6, "y": -3.3, "faces": "south", "frame": 4, "blocks": { "x0": 5.32, "x1": 5.88, "y0": -3.62, "y1": -2.98 }, "sortsAt": 5.32 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampPost", "picture": "rf_lampPost_S", "x": 7, "y": -2.9, "faces": "south", "blocks": { "x0": 6.82, "x1": 7.18, "y0": -3.08, "y1": -2.72 }, "sortsAt": 6.82, "name": "stock lamp" }
+   ],
+   "places": { "lamps": [ { "of": "stock lamp", "at": [ 6.9, -2.9, 1.6 ] } ] },
+   "lampsLit": { "evening": [ "stock lamp" ], "night": [] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

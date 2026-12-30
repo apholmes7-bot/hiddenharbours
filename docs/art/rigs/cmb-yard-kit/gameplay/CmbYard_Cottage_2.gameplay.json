@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Cottage_2",
+ "kind": "cmbYard",
+ "name": "Kayaks on their rack, a tub, a bench",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_resort_cottage_2",
+ "scene": "keyscene.cmb_resort",
+ "at": [
+  310.9,
+  -86.4
+ ],
+ "z": 5.95,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_resort, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Cottage_2.png",
+  "w": 123,
+  "h": 85,
+  "pivotPx": [
+   68,
+   61
+  ],
+  "pivotUnity": [
+   0.552846,
+   0.282353
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 3.9,
+  "d": 2.38
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "kayakRack",
+   "pts": [
+    [
+     -2.15,
+     0
+    ],
+    [
+     1.75,
+     0
+    ],
+    [
+     1.75,
+     1.2
+    ],
+    [
+     -2.15,
+     1.2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bench",
+   "pts": [
+    [
+     -0.25,
+     -1.05
+    ],
+    [
+     1.45,
+     -1.05
+    ],
+    [
+     1.45,
+     -0.45
+    ],
+    [
+     -0.25,
+     -0.45
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "planterTub",
+   "pts": [
+    [
+     -1.78,
+     -1.18
+    ],
+    [
+     -1.02,
+     -1.18
+    ],
+    [
+     -1.02,
+     -0.42
+    ],
+    [
+     -1.78,
+     -0.42
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.18,
+  "pivotYOffsetUnits": -0.758,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

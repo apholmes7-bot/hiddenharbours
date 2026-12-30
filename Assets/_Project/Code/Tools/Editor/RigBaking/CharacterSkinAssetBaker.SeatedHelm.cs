@@ -12,6 +12,7 @@ namespace HiddenHarbours.Tools.RigBaking
 {
     public static partial class CharacterSkinAssetBaker
     {
+        public const string SeatedHelmContractPath13 = "docs/art/rigs/character/contracts13/seated-helm.contract.json";
         public const string SeatedHelmContractPath = "docs/art/rigs/character/rig10/seated-helm.contract.json";
 
         static string[] WithSeatedHelmStates(string[] legacy)
@@ -49,9 +50,9 @@ namespace HiddenHarbours.Tools.RigBaking
             public SeatedHelmRow[] rows;
         }
 
-        public static SeatedHelmContract ReadSeatedHelmContract()
+        public static SeatedHelmContract ReadSeatedHelmContract(string path = SeatedHelmContractPath)
         {
-            string abs = Path.Combine(RigCatalog.RepoRoot, SeatedHelmContractPath);
+            string abs = Path.Combine(RigCatalog.RepoRoot, path);
             var c = JsonUtility.FromJson<SeatedHelmContract>(File.ReadAllText(abs));
             if (c == null || c.schema != "hidden-harbours/seated-helm@1" || c.rows == null || c.rows.Length == 0)
                 throw new InvalidOperationException("Invalid seated helm contract.");
@@ -68,8 +69,9 @@ namespace HiddenHarbours.Tools.RigBaking
 
         static void AppendSeatedHelms(IRigScriptHost host, CharacterSkinDef def, RigBone[] bones, bool enable)
         {
-            var contract = ReadSeatedHelmContract();
-            string sha = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot, SeatedHelmContractPath));
+            string path = CharacterSkinExtractor.KitOf(host) == CharacterRigKit.Rig13 ? SeatedHelmContractPath13 : SeatedHelmContractPath;
+            var contract = ReadSeatedHelmContract(path);
+            string sha = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot, path));
             var clips = new List<CharacterSkinDef.SkinClip>(def.Clips ?? Array.Empty<CharacterSkinDef.SkinClip>());
             var states = new List<string>(def.MeshStates ?? Array.Empty<string>());
             foreach (var row in contract.rows)

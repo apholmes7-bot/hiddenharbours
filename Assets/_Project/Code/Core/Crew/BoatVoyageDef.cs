@@ -83,14 +83,14 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>The plain spec the calculator reads, joined with the two numbers the hull owns.</summary>
-        public VoyageSpec ToSpec(int crewSlots, int bunks)
+        public VoyageSpec ToSpec(int crewSlots, int bunks, bool requiresTow = false)
         {
             var mins = new[]
             {
                 MinCrewFor(TripKind.Day), MinCrewFor(TripKind.Overnight),
                 MinCrewFor(TripKind.Week), MinCrewFor(TripKind.Month),
             };
-            return new VoyageSpec(HullId, crewSlots, bunks, LongestTrip, mins, Work);
+            return new VoyageSpec(HullId, crewSlots, bunks, LongestTrip, mins, Work, requiresTow);
         }
     }
 }

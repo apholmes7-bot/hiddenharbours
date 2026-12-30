@@ -25,7 +25,6 @@ namespace HiddenHarbours.Tests.EditMode
     {
         private const string ShovelPath = "Assets/_Project/Data/Tools/Shovel.asset";
         private const string ToolsFolder = "Assets/_Project/Data/Tools";
-        private const string FisherPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         private const string CarryHandsPath = "Assets/_Project/Code/Player/CarryHands.cs";
         private const float LineWidthPx = GameConfig.DefaultHeldPropLineWidthPx;
 
@@ -96,7 +95,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(HeldPropPose.TryParseSourcePose(mesh.SourcePose, out _, out _),
                           "the shovel's baked aim cannot be read off its provenance line");
             Assert.IsTrue(HeldPropPose.TryTipLocal(mesh, out _), "the shovel plots no shaft");
-            CharacterSkinDef fisher = Load<CharacterSkinDef>(FisherPath);
+            CharacterSkinDef fisher = ShippedCharacterSkin.Fisher;
             Assert.AreNotEqual(CharacterSkinDef.NoBone, fisher.IndexOfBone(HeldPropSockets.RightHandTool));
             Assert.AreNotEqual(CharacterSkinDef.NoBone, fisher.IndexOfBone(HeldPropSockets.LeftHandTool));
         }
@@ -104,7 +103,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void EveryClipThatAimsTheShovel_AimsItOnEveryFrame()
         {
-            CharacterSkinDef fisher = Load<CharacterSkinDef>(FisherPath);
+            CharacterSkinDef fisher = ShippedCharacterSkin.Fisher;
             List<string> clips = ClipsAiming(fisher, HeldPropMeshDef.ShovelFamily);
             CollectionAssert.Contains(clips, "dig", "the fisher's dig clip no longer aims the shovel");
             foreach (string state in clips)
@@ -394,7 +393,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var figure = new GameObject("HeldShovelMeshTestsFisher").AddComponent<IsoCharacterFigureRenderer>();
             _figures.Add(figure);
-            figure.Configure(Load<CharacterSkinDef>(FisherPath));
+            figure.Configure(ShippedCharacterSkin.Fisher);
             figure.Visible = true;
             Assert.IsTrue(figure.IsConfigured, "harness: the fisher figure did not configure");
             Assert.IsNotNull(figure.FacetTransform, "harness: the fisher figure has no facet child");

@@ -46,6 +46,33 @@ namespace HiddenHarbours.UI
 
         public static Color32 Alarm => AlarmInk;
 
+        /// <summary>The small button that raises an instrument with no place in the strip: a scope with its sweep
+        /// for the radar, a coast with a mark for the plotter. No words.</summary>
+        public static void CardButton(DrawSurface s, bool chart, bool night)
+        {
+            Color32 rim = night ? RimNight : RimDay, face = night ? FaceNight : FaceDay, ink = Ink(night);
+            int w = s.Width, h = s.Height, cx = w / 2, cy = h / 2;
+            s.Clear();
+            s.FillRect(1, 0, w - 2, h, rim);
+            s.FillRect(0, 1, w, h - 2, rim);
+            s.FillRect(2, 2, w - 4, h - 4, face);
+            s.FillRect(4, 4, w - 8, h - 8, rim);
+            if (chart)
+            {
+                for (int x = 6; x < w - 6; x++) s.FillRect(x, cy + 3 - (x - 6) / 3 + (x / 4 & 1), 1, 2, ink);     // the coast
+                s.FillRect(cx - 4, cy - 6, 5, 1, ink);                                                            // the mark
+                s.FillRect(cx - 2, cy - 8, 1, 5, ink);
+                return;
+            }
+            for (int y = -9; y <= 9; y++)
+                for (int x = -9; x <= 9; x++)
+                {
+                    int d = x * x + y * y;
+                    if (d >= 64 && d < 90) s.FillRect(cx + x, cy + y, 1, 1, ink);
+                }
+            for (int i = 0; i < 6; i++) s.FillRect(cx + i, cy - i, 2, 1, ink);                                    // the sweep
+        }
+
         /// <summary>An empty housing: a recessed plate with nothing on it (the unfitted instrument,
         /// or a compass mount with no compass).</summary>
         public static void Blank(DrawSurface s, bool night)

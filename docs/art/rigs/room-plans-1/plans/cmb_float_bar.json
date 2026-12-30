@@ -1,0 +1,60 @@
+{
+ "form":1,
+ "id":"cmb.float_bar",
+ "place":"cumberland",
+ "building":"float_bar",
+ "name":"the floating bar",
+ "use":"work",
+ "record":"structure.cmb_float_bar",
+ "from":{"kit":"cumberland-rooms-1","plan":"plan/float_bar.plan.json","dialect":"house plus"},
+ "people":"two behind the counter",
+ "special":["the counter it already has"],
+ "notes":[
+  "Loose pieces only. The counter, stools, tables and stage are the float’s own pictures.",
+  "Shut in winter: the set shut takes the glass and the ice away and puts cloths on the counter."
+ ],
+ "assumed":null,
+ "outside":"CmbWater_barFloat_bar_0.png",
+ "screen":{"facing":4,"right":[-1,0],"down":[0,1]},
+ "size":[10,18],
+ "ground":[0,0],
+ "floor":0.6,
+ "storeys":[
+  {
+   "id":"ground",
+   "rise":0,
+   "pictures":[],
+   "strips":[],
+   "outline":[[[-5,-9],[5,-9],[5,9],[-5,9]]],
+   "rooms":[{"id":"deck","name":"the deck","kind":null,"floor":"pale","wall":"whiteBoard","areas":[[-4.8,-8.8,4.8,8.8]]}],
+   "partitions":[],
+   "doorways":[],
+   "doors":[],
+   "windows":[],
+   "stairs":[],
+   "holes":[],
+   "fixed":[],
+   "rows":[
+    {"id":"iceBinBar.0","kit":"resort-and-harbour-fittings-1","key":"iceBinBar","picture":"rf_iceBinBar_S","at":[2.9,-6.75],"z":0,"faces":"south","high":0.95,"rect":[2.45,-7.05,3.35,-6.45],"blocks":true,"mount":"ground","layer":"stand","near":-6.45},
+    {"id":"bottleRack.1","kit":"resort-and-harbour-fittings-1","key":"bottleRack","picture":"rf_bottleRack_S","at":[-2.45,-6.75],"z":0,"faces":"south","high":1.5,"rect":[-3.25,-6.95,-1.65,-6.55],"blocks":true,"mount":"ground","layer":"stand","near":-6.55},
+    {"id":"lampTableM.2","kit":"resort-and-harbour-fittings-1","key":"lampTableM","name":"counter lamp","options":{"mat":"rfTeal"},"picture":"rf_lampTableM_53177_S","at":[-3.1,-5.35],"z":0.95,"faces":"south","high":0.5,"rect":[-3.25,-5.5,-2.95,-5.2],"blocks":false,"mount":"table","layer":"on","near":-5.2,"on":null}
+   ],
+   "places":[],
+   "lamps":[{"id":"lampTableM.2","name":"counter lamp","at":[-3.1,-5.35],"z":1.31,"drawn":true}],
+   "lit":{"evening":["lampTableM.2"],"night":[]},
+   "sets":{
+    "shut":{
+     "note":"winter: everything loose is indoors, cloths on the counter",
+     "takeAway":["iceBinBar.0","bottleRack.1","lampTableM.2"],
+     "rows":[
+      {"id":"shut:dustCloth.0","kit":"shop-fittings-1","key":"dustCloth","options":{"w":3.4,"d":0.8,"mat":"sfTeal"},"picture":"sf_dustCloth_c7927_S","at":[1.7,-5.5],"z":0,"faces":"south","high":0.16,"rect":[0,-5.9,3.4,-5.1],"blocks":false,"mount":"ground","layer":"stand","near":-5.1},
+      {"id":"shut:dustCloth.1","kit":"shop-fittings-1","key":"dustCloth","options":{"w":3.4,"d":0.8,"mat":"sfTeal"},"picture":"sf_dustCloth_c7927_S","at":[-1.72,-5.5],"z":0,"faces":"south","high":0.16,"rect":[-3.42,-5.9,-0.02,-5.1],"blocks":false,"mount":"ground","layer":"stand","near":-5.1}
+     ],
+     "places":[],
+     "lamps":[]
+    }
+   },
+   "festive":{"rows":[],"places":[],"lamps":[]}
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "den.nmc_fields_fox",
+ "idIsProposal": true,
+ "region": "nine_mile_creek",
+ "species": "wildlife.red_fox",
+ "home": "The fields east of the coyote's",
+ "coat": "silver",
+ "den": {
+  "node": "den",
+  "heading": 4,
+  "prop": "foxDen",
+  "second": {
+   "node": "hole",
+   "heading": 4,
+   "prop": "foxDen"
+  }
+ },
+ "slots": [
+  "a"
+ ],
+ "nodes": {
+  "den": [-240, 66],
+  "d1": [-240, 62],
+  "a1": [-245, 54],
+  "a2": [-241, 51.5],
+  "b1": [-232, 42],
+  "b2": [-229, 39],
+  "m": [-236, 48],
+  "r1": [-251, 46],
+  "r2": [-228, 58],
+  "r3": [-240, 34],
+  "hole": [-226, 24.5],
+  "n1": [-248, 74],
+  "brush": [-257, 58]
+ },
+ "legs": [
+  ["den", "d1"],
+  ["d1", "a1"],
+  ["d1", "a2"],
+  ["a1", "a2"],
+  ["a2", "m"],
+  ["m", "b1"],
+  ["b1", "b2"],
+  ["a1", "r1"],
+  ["d1", "r2"],
+  ["r2", "b1"],
+  ["b1", "r3"],
+  ["b2", "hole"],
+  ["r3", "hole"],
+  ["den", "n1"],
+  ["n1", "brush"],
+  ["r1", "brush"],
+  ["a1", "brush"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "r1",
+   "kind": "beetles"
+  },
+  {
+   "node": "r2",
+   "kind": "beetles, berries"
+  },
+  {
+   "node": "r3",
+   "kind": "beetles"
+  }
+ ],
+ "bask": [
+  "a1"
+ ],
+ "cover": [
+  "den",
+  "hole",
+  "brush"
+ ],
+ "lookouts": [
+  {
+   "id": "upper_field",
+   "nodes": ["a1", "a2"],
+   "standing": [
+    {
+     "x": -229.21,
+     "y": 41.18,
+     "from": [-222, 30]
+    },
+    {
+     "x": -258.5,
+     "y": 47.11,
+     "from": [-262, 45]
+    },
+    {
+     "x": -256.79,
+     "y": 64.32,
+     "from": [-262, 70]
+    }
+   ],
+   "near": [
+    {
+     "x": -253.83,
+     "y": 46.5,
+     "from": [-262, 45]
+    }
+   ]
+  },
+  {
+   "id": "lower_field",
+   "nodes": ["b1", "b2"],
+   "standing": [
+    {
+     "x": -227.63,
+     "y": 56.75,
+     "from": [-222, 84]
+    },
+    {
+     "x": -233.37,
+     "y": 24.25,
+     "from": [-235, 20]
+    },
+    {
+     "x": -246,
+     "y": 34.86,
+     "from": [-250, 30]
+    }
+   ],
+   "near": [
+    {
+     "x": -218.19,
+     "y": 42.67,
+     "from": [-215, 40]
+    }
+   ]
+  }
+ ],
+ "waterEntries": [],
+ "plant": [
+  {
+   "key": "WildRose",
+   "x": -257,
+   "y": 59
+  }
+ ],
+ "note": "Never within 45 m of the coyote's ways. Cover: two holes and one clump of wild rose to be planted at -257,59."
+}

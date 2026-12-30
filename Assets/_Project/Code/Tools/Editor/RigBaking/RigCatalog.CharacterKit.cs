@@ -216,6 +216,10 @@ namespace HiddenHarbours.Tools.RigBaking
                     $"{RigFolder}/character/rig12/Art/characterIsoRig12.js",
                     "CharacterIso12",
                     AzimuthConvention.Clockwise),
+                ["characterRig13"] = new RigEntry(
+                    $"{RigFolder}/character/rig13/Art/characterIsoRig13.js",
+                    "CharacterIso13",
+                    AzimuthConvention.Clockwise),
             };
     }
 }

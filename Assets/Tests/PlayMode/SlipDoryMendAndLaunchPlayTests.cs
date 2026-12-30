@@ -363,7 +363,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     c.sortingLayerID = top;
                     c.sortingOrder = Mathf.Min(32000, 30000 + rec.Order);
                 }
-                // Two frames so the canvases lay out against the picture's size and the bubbles re-aim.
+                // Let the canvases and water settle after a clock or camera step.
+                yield return null;
                 yield return null;
                 yield return null;
                 Canvas.ForceUpdateCanvases();
@@ -691,6 +692,24 @@ namespace HiddenHarbours.Tests.PlayMode
             Note($"reloaded: boat at {(Vector2)boatAgain.position}, active {boatAgain.gameObject.activeInHierarchy}; launches {_launches}");
             yield return Shoot("10-after-reload", both, 11f, "A fresh launch of the saved game: the slip is empty, his dory is at her mooring.");
 
+            if (System.Environment.GetEnvironmentVariable("HH_VILLAGE_FINISH") == "1")
+            {
+                // Find both daylight extremes, then advance in chronological order.
+                double surveyStart = GameServices.Clock.TotalSeconds;
+                var samples = Enumerable.Range(1, 48 * 12)
+                    .Select(i => surveyStart + i * secondsPerHour / 12)
+                    .Where(t => t / secondsPerHour % 24 is >= 7 and <= 18)
+                    .OrderBy(t => GameServices.Environment.WaterLevelAt(t)).ToArray();
+                foreach (double t in new[] {samples.First(),samples.Last()}.OrderBy(x => x))
+                {
+                    Assert.IsTrue(GameServices.Clock.FastForwardTo(t));
+                    yield return Frames(12);
+                    Assert.Less(Vector2.Distance(boatAgain.position,mooring),AtMooringMetres);
+                    yield return Shoot(t == samples.First() ? "dory-low" : "dory-high",
+                        new Vector2(232.35f,4f),8f,
+                        $"Water {GameServices.Environment.WaterLevelAt(t):F3} m at {GameServices.Clock.HourOfDay:F2} h");
+                }
+            }
             ContactSheet();
         }
     }

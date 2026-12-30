@@ -1,0 +1,22 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.compact_tractor_blank",
+ "dash": "vehicle_dash.compact_tractor",
+ "kind": "blank",
+ "size": [50, 36],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/compact_tractor_blank_body.png",
+  "cell": [50, 36],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [],
+ "bytes": 28800
+}

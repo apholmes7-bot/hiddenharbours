@@ -328,6 +328,7 @@ namespace HiddenHarbours.Boats
             {
                 wave = root.GetComponent<BoatWaveMotion>();
                 if (wave == null) wave = root.AddComponent<BoatWaveMotion>();
+                MooredTug.Ensure(root, child);   // before the wave motion reads her resting line
                 wave.Configure(child, presenter);
                 EnsureTideRide(root);
             }
@@ -459,6 +460,7 @@ namespace HiddenHarbours.Boats
             var driver = root.GetComponent<MeshHullDriver>();
             if (driver == null) driver = root.AddComponent<MeshHullDriver>();
             driver.Configure(child, renderer, visual.HullMesh, visual.ZeroHeadingDegrees);
+            driver.Wears(visual.HullMesh, options.PaintScheme);
 
             var meshAnchors = new MeshHullAnchors(driver);
             if (visual.HasMotor()) meshAnchors.Define(BoatAnchorId.MotorMount, visual.MotorMountLocalMeters);
@@ -492,6 +494,7 @@ namespace HiddenHarbours.Boats
             {
                 wave = root.GetComponent<BoatWaveMotion>();
                 if (wave == null) wave = root.AddComponent<BoatWaveMotion>();
+                MooredTug.Ensure(root, child);   // before the wave motion reads her resting line
                 wave.Configure(child, presenter);
                 EnsureTideRide(root);
             }
@@ -858,7 +861,7 @@ namespace HiddenHarbours.Boats
         /// her) and her draught is read live off the hull she is. A rig that knows better calls
         /// <see cref="HullTideRide.Configure"/>.</para>
         /// </summary>
-        private static void EnsureTideRide(GameObject root)
+        internal static void EnsureTideRide(GameObject root)
         {
             if (root.GetComponent<HullTideRide>() == null) root.AddComponent<HullTideRide>();
         }

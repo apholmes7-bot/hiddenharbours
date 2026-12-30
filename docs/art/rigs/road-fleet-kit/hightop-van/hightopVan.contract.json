@@ -2,7 +2,7 @@
   "kit": "vehicle-rig-pack/hightop-van",
   "rig": "vanIsoRig.js",
   "exportSymbol": "VanIso",
-  "rigSha256": "ebfeff32d9cf82aa05bd694419df3a08b1213e60282e261e949629d74d134684",
+  "rigSha256": "eb7a3d0ec85481ff58e9c95fbb02c3fe6aa4fb56402e07caee0a10ed0bfccafa",
   "body": "hightopVan",
   "label": "Hightop Van",
   "kind": "van",

@@ -329,5 +329,109 @@ namespace HiddenHarbours.Tests.PlayMode
                 "the truck's landing moved. Her one door is the only answer there has ever been, and " +
                 "the saddle seam must hand it back untouched.");
         }
+
+        // =============================================================================================
+        //  4. BESIDE A WALL — she steps off on the side that has room, or stays on and is told so
+        // =============================================================================================
+
+        const float WalkerRadius = 0.35f;                          // the fisher's own footprint in the scenes
+        static readonly Vector2 WalkerFeet = new Vector2(0f, -0.7f);
+
+        void GiveHerFeet(Rig rig)
+        {
+            var feet = rig.PlayerGo.AddComponent<CircleCollider2D>();
+            feet.radius = WalkerRadius;
+            feet.offset = WalkerFeet;
+        }
+
+        Collider2D Block(Vector2 at, Vector2 size)
+        {
+            var go = new GameObject("Wall");
+            _spawned.Add(go);
+            go.transform.position = at;
+            var box = go.AddComponent<BoxCollider2D>();
+            box.size = size;
+            Physics2D.SyncTransforms();
+            return box;
+        }
+
+        /// <summary>A wall where she would have landed, and a thin fence with open ground beyond it: from
+        /// both she steps off on the other side instead, clear of everything.</summary>
+        [UnityTest]
+        public IEnumerator BesideAWall_SheStepsOffOnTheOtherSide([Values(true, false)] bool thinFence)
+        {
+            Rig rig = BuildRig(StreetSide, CurbSide, BikeSeat, standAt: CurbSide);
+            GiveHerFeet(rig);
+            yield return null;
+            Assert.IsTrue(rig.Switcher.TryEnterDriving(rig.Door));
+            yield return null;
+            Collider2D wall = thinFence ? Block(new Vector2(-0.55f, -1f), new Vector2(0.04f, 6f))
+                                        : Block(new Vector2(-1.6f, -1f), new Vector2(1.8f, 6f));
+
+            Assert.IsTrue(rig.Switcher.LeaveDriving(), "there is open ground on the curb side");
+            yield return null;
+
+            Assert.That(Vector2.Distance(rig.PlayerGo.transform.position, World(rig, CurbSide)), Is.LessThan(0.25f));
+            Physics2D.SyncTransforms();
+            Assert.That(rig.PlayerGo.GetComponent<CircleCollider2D>().Distance(wall).distance, Is.GreaterThan(0f),
+                "she is standing in the wall");
+        }
+
+        /// <summary>Walled in on both sides she stays in the saddle, still driving, and is told why. With one
+        /// side opened she gets off there.</summary>
+        [UnityTest]
+        public IEnumerator WalledInOnBothSides_SheStaysOn_AndIsToldWhy()
+        {
+            Rig rig = BuildRig(StreetSide, CurbSide, BikeSeat, standAt: CurbSide);
+            GiveHerFeet(rig);
+            yield return null;
+            Assert.IsTrue(rig.Switcher.TryEnterDriving(rig.Door));
+            yield return null;
+            Collider2D street = Block(new Vector2(-1.6f, -1f), new Vector2(1.8f, 6f));
+            Block(new Vector2(1.6f, -1f), new Vector2(1.8f, 6f));
+
+            var told = new List<string>();
+            void Hear(DevNotice notice) => told.Add(notice.Text);
+            EventBus.Subscribe<DevNotice>(Hear);
+            try
+            {
+                Assert.IsFalse(rig.Switcher.LeaveDriving(), "she stepped off into a wall");
+                yield return null;
+                Assert.That(rig.Switcher.Mode, Is.EqualTo(ControlMode.Driving));
+                Assert.AreSame(rig.Door, rig.Switcher.DrivenSeat);
+                Assert.IsTrue(rig.Drive.IsShowing, "she is no longer on the saddle");
+                CollectionAssert.AreEqual(new[] { ControlSwitcher.NoticeNoRoomToStepOff }, told);
+
+                street.enabled = false;
+                Assert.IsTrue(rig.Switcher.LeaveDriving(), "the street side is open again");
+            }
+            finally { EventBus.Unsubscribe<DevNotice>(Hear); }
+        }
+
+        /// <summary>A trigger is a place and a cab has one door: neither rule reaches them.</summary>
+        [UnityTest]
+        public IEnumerator ATriggerIsNoWall_AndACabStillUsesHerOneDoor()
+        {
+            Rig bike = BuildRig(StreetSide, CurbSide, BikeSeat, standAt: CurbSide);
+            GiveHerFeet(bike);
+            yield return null;
+            Assert.IsTrue(bike.Switcher.TryEnterDriving(bike.Door));
+            Collider2D wall = Block(new Vector2(-1.6f, -1f), new Vector2(1.8f, 6f));
+            wall.isTrigger = true;
+            Assert.IsTrue(bike.Switcher.LeaveDriving());
+            yield return null;
+            Assert.That(Vector2.Distance(bike.PlayerGo.transform.position, World(bike, StreetSide)), Is.LessThan(0.25f));
+            Object.Destroy(bike.Switcher.gameObject);
+            Object.Destroy(bike.PlayerGo);
+            Object.Destroy(bike.MachineGo);
+            yield return null;
+
+            Rig cab = BuildRig(CabDoor, Vector2.zero, seat: Vector3.zero, standAt: CabDoor);
+            GiveHerFeet(cab);
+            yield return null;
+            Assert.IsTrue(cab.Switcher.TryEnterDriving(cab.Door));
+            wall.isTrigger = false;
+            Assert.IsTrue(cab.Switcher.LeaveDriving(), "a driver must never be shut in a cab");
+        }
     }
 }

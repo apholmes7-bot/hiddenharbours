@@ -45,6 +45,15 @@ namespace HiddenHarbours.World
         [Tooltip("How far each pole's pool reaches on the ground, metres (the shared floodlight preset's is 7).")]
         [Min(0f)] public float PoleReachMetres = 7f;
 
+        [Min(0f)] public float PoleMaxGain;
+        [Min(0f)] public float LanternMaxGain;
+
+        [Header("Restaurant window spill")]
+        public Vector2[] RestaurantSites = new Vector2[0];
+        [Min(0f)] public float RestaurantReachMetres;
+        [Min(0f)] public float RestaurantIntensityScale;
+        [Min(0f)] public float RestaurantHeight;
+
         [Header("Harbour lights (the breakwater heads' green and red)")]
         [Tooltip("The marker glow's radius in metres, drawn on the lens. A navigation light reads as a small bright point " +
                  "from a boat; it does not flood the breakwater.")]

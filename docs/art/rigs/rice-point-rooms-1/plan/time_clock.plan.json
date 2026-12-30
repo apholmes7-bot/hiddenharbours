@@ -1,0 +1,49 @@
+{
+ "id": "time_clock",
+ "name": "the time clock",
+ "record": "structure.rpt_time_clock",
+ "use": "work",
+ "who": "every hand, twice a day",
+ "theOneBigThing": "the clock itself, straight in from the door",
+ "outside": "RptLanding_timeClockShed.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.02,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "One standing place, straight in from the door. No route is asked of it."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/RptRoom_time_clock.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the clock booth", "areas": [ { "x0": -0.7, "x1": 0.7, "y0": -0.55, "y1": 0.55 } ], "floor": "driftE", "wall": "slateBoard" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 0.4, 0.75 ], "drawnWidth": 0.92, "clear": 1 }
+   ],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": -0.45, "width": 0.54, "sill": 0.98, "head": 1.63, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "timeClock", "picture": "rf_timeClock_S", "x": 0.38, "y": -0.55, "faces": "south", "sortsAt": "wall" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "cardRack", "picture": "rf_cardRack_S", "x": -0.12, "y": -0.55, "faces": "south", "sortsAt": "wall" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "boothStove", "picture": "rf_boothStove_S", "x": -0.46, "y": -0.26, "faces": "south", "blocks": { "x0": -0.67, "x1": -0.25, "y0": -0.47, "y1": -0.05 }, "sortsAt": 0.05, "name": "stove" }
+   ],
+   "places": { "lamps": [ { "of": "stove", "at": [ -0.46, -0.06, 0.4 ] } ] },
+   "lampsLit": { "evening": [ "stove" ], "night": [ "stove" ] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

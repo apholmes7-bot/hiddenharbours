@@ -2185,7 +2185,7 @@
     }
   ],
   "sidecar": "boxIsoRig.caboverBox.gameplay.json",
-  "rigSha256": "bdcb5e7ff73d387d015bc9fb1ed0811585d8e0231386c6f2ae2b19c77755a12c",
+  "rigSha256": "87daa1f5f87489624f029b076b111104783cf8768fe1ab750aa85d852e799151",
   "artRevision": {
     "date": "2026-09-13",
     "pass": 3,

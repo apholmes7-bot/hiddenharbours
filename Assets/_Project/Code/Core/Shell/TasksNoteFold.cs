@@ -85,7 +85,7 @@ namespace HiddenHarbours.Core
     /// (<see cref="SetClickTarget"/>) the same way it states its footprint
     /// (<see cref="QuestNoteFootprint"/>).</para>
     ///
-    /// <para><b>The press cycles, a click only folds and opens.</b> T or the pad's west button goes
+    /// <para><b>The press cycles, a click only folds and opens.</b> J or the pad's west button goes
     /// shown, chip, hidden, shown. A click on the open note's head folds it to the chip and a click on
     /// the chip opens it; hidden draws nothing, so there is nothing to click, and a mouse-only player
     /// can never put it away by accident. The key and the settings sheet bring it back.</para>

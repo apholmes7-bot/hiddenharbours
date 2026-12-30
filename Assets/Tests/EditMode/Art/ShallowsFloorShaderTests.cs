@@ -120,7 +120,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             foreach (string before in new[]
                      {
                          "#define TSA_SAMPLE_SPLAT(", "#define TSA_SAMPLE_KIT(", "#define TSA_TABLES_DEFINED",
-                         "#define HH_MAT_COUNT 21", "static const float MAT_SLICE[21]",
+                         "#define HH_MAT_COUNT 24", "static const float MAT_SLICE[24]",
                      })
             {
                 int i = terrain.IndexOf(before, System.StringComparison.Ordinal);
@@ -171,8 +171,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 CollectionAssert.AreEqual(Table(terrain, table), Table(copy, table),
                     table + ": the include's copy is the terrain's, entry for entry");
             // Twenty-one materials, 0 grass .. 20 path (the terrain's material table comment).
-            Assert.AreEqual(21, Table(copy, "MAT_SLICE").Length);
-            StringAssert.Contains("#define HH_MAT_COUNT 21", copy);
+            Assert.AreEqual(24, Table(copy, "MAT_SLICE").Length);
+            StringAssert.Contains("#define HH_MAT_COUNT 24", copy);
         }
 
         /// <summary>
@@ -252,10 +252,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string water = Code(WaterPath);
             string terrain = Code(TerrainPath);
             Assert.AreEqual(1, Count(water, Regex.Escape(IncludeLine)), "the sea includes the ground's albedo once");
-            CollectionAssert.AreEquivalent(IncludeFloats.Concat(IncludeFloat4s).Concat(IncludeSplats).ToArray(),
+            StringAssert.DoesNotContain("TSA_GROUND_PAINT", Code(IncludePath),
+                "the packed lookup must be shared unconditionally");
+            CollectionAssert.AreEquivalent(IncludeFloats.Concat(IncludeFloat4s).Concat(IncludeSplats)
+                    .Concat(new[] { "_GroundPaint" }).ToArray(),
                 Regex.Matches(Code(IncludePath), @"(?<![A-Za-z0-9_])_[A-Z][A-Za-z0-9_]*").Cast<Match>()
                     .Select(m => m.Value).Distinct().ToArray(),
-                "the include reads the thirty values and the six splats named here, and nothing else");
+                "the include reads only the named inputs and the shared visual overlay");
 
             // The floor's block: desktop only, its declarations, its two sampling macros, then the include.
             StringAssert.Contains("#if!defined(SHADER_API_MOBILE)#defineHH_SHALLOWS_FLOOR1#endif", Squash(water),
@@ -291,6 +294,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 AssertDeclaredAsTheTerrainDoes(name, "float4", terrain, water, block, properties);
             foreach (string name in IncludeSplats)
                 AssertDeclaredAsTheTerrainDoes(name, "TEXTURE2D", terrain, water, block, properties);
+            CollectionAssert.AreEqual(new[] { "TEXTURE2D" }, Declarations(Code(IncludePath), "_GroundPaint"));
+            CollectionAssert.IsEmpty(Declarations(terrain + "\n" + water, "_GroundPaint"));
+            StringAssert.DoesNotContain("_GroundPaint", properties);
             AssertDeclaredAsTheTerrainDoes("_DetailArr256", "TEXTURE2D_ARRAY", terrain, water, block, properties);
 
             // The floor reads the ground where the terrain does: the terrain's own statements at the floor's

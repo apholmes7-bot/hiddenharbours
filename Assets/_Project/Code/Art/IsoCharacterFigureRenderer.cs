@@ -105,6 +105,8 @@ namespace HiddenHarbours.Art
         // and a counter bumped on every re-skin: what a cast silhouette reads (MeshFigureCastSilhouette).
         private int[] _triangles;
         private RowingPoseSolver.FootPlant _plant;
+        private WalkCycle _walk;
+        private bool _walkPosed;
         private SpriteRenderer _leftPool, _rightPool;
         private Sprite _sole;
         private Texture2D _contact;
@@ -151,6 +153,7 @@ namespace HiddenHarbours.Art
             get => _meshRenderer != null && _meshRenderer.enabled;
             set
             {
+                if (!value) _walk?.Reset();
                 if (_meshRenderer != null) _meshRenderer.enabled = value;
                 if (_overlayRenderer != null) _overlayRenderer.enabled = value;
                 if (_leftPool) _leftPool.enabled = _rightPool.enabled = value && OnFloor;
@@ -255,6 +258,9 @@ namespace HiddenHarbours.Art
 
             /// <summary>0 draws the captured pose, 1 the frame asked for (<see cref="FigurePoseBlend"/>).</summary>
             public float BlendWeight;
+
+            /// <summary>Fraction towards the next honest pose for a continuously scrubbed hand motion.</summary>
+            public float FrameFraction;
             public float? DeckWeight;
         }
 
@@ -290,7 +296,7 @@ namespace HiddenHarbours.Art
         // allocated with _world in Configure, so a blend costs no allocation).
         private Matrix4x4[] _drawnWorld, _blendFrom, _blendOut;
         private bool _hasDrawnPose;
-        private float _deckWeight = 1f;
+        private float _deckWeight = 1f, _frameFraction;
         private bool _drawnBlending;
         private float _drawnBlendWeight = 1f;
 
@@ -491,6 +497,8 @@ namespace HiddenHarbours.Art
                 _skin = new Matrix4x4[bones];
                 // The skin's own torso, measured once from its bind mesh: the arms are kept out of it.
                 _rowSolver = new RowingPoseSolver(def.Bones, RowingBodyVolume.Of(def));
+                _walk = new WalkCycle(def, _rowSolver, _world);
+                _walkPosed = false;
                 _drawnRowing = false;
             }
 
@@ -933,18 +941,34 @@ namespace HiddenHarbours.Art
         /// facet shader lights each such face by (<see cref="CharacterSkinPose.PoseSmoothNormals"/>).</item>
         /// </list>
         /// </summary>
-        public bool SetPose(string stateKey, int frame, in Life life)
+        public bool SetPose(string stateKey, int frame, in Life life) =>
+            PoseFigure(stateKey, ref frame, life, false, 0d);
+
+        /// <summary>Ordinary ashore movement only. Set yaw first. Returns the chosen
+        /// distance frame to the presenter for footfalls and contacts.</summary>
+        public bool SetLocomotionPose(string stateKey, ref int frame, in Life life, double now) =>
+            PoseFigure(stateKey, ref frame, life, true, now);
+
+        private bool PoseFigure(string stateKey, ref int frame, in Life life, bool locomotion, double now)
         {
             if (!IsConfigured || string.IsNullOrEmpty(stateKey)) return false;
             if (!_def.TryGetClip(stateKey, out CharacterSkinDef.SkinClip clip)) return false;
             if (clip.FrameCount <= 0) return false;
+
+            bool walking = locomotion && IsAshore && _walk != null && _walk.Advance(stateKey, clip.FrameCount,
+                IsoGround.ToGround(transform.position) + _ashoreStep, _meshChild.localRotation, now, ref frame);
+            if (!locomotion || !IsAshore) _walk?.Reset();
 
             frame = Mathf.Clamp(frame, 0, clip.FrameCount - 1);
             int drawn = _honestFrames.TryGetValue(stateKey, out int[] map) && frame < map.Length
                         ? map[frame] : frame;
 
             float weight = life.DeckWeight ?? 1f;
-            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight;
+            // Never interpolate through a fenced key or beyond the last frame.
+            float fraction = drawn == frame && frame + 1 < clip.FrameCount &&
+                             (map == null || map[frame + 1] == frame + 1) ? life.FrameFraction : 0f;
+            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight && fraction == _frameFraction;
+            _frameFraction = fraction;
             _deckWeight = weight;
             bool composed = false;
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
@@ -954,7 +978,7 @@ namespace HiddenHarbours.Art
             // The station itself may walk, and the renderer snaps it to the
             // pixel grid. Plant in that drawn space, independent of both.
             Vector2 ground = _ashoreStep;
-            if (dance)
+            if (dance || walking)
             {
                 var root = FigurePixelGrid.SnapDrawnRoot(transform.position, GameServices.FigurePixelTarget,
                     GameServices.WorldUnitsPerRenderedPixel);
@@ -975,17 +999,19 @@ namespace HiddenHarbours.Art
             // A helm blend re-poses every call it runs, and once more on the call it ends, so the last
             // blended frame is never left standing.
             bool blending = life.Blend && life.BlendWeight < 1f && _blendFrom != null;
-            if (stepping || !sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
+            bool moveFeet = walking != _walkPosed || (walking &&
+                (_walk.Settling || _lastStep != ground || _lastFacing != _meshChild.localRotation));
+            if (moveFeet || stepping || !sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
                 || tableMoved || blending || _drawnBlending)
             {
-                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
+                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight, _frameFraction);
                 if (_lookYaw != 0d || _lookPitch != 0d)
                 {
                     var limits = CharacterFigureLook.Limits.Of(_def);
                     CharacterSkinPose.ApplyTurn(
                         clip, drawn, _def.Bones, _world,
                         _def.LookNeckBone, CharacterFigureLook.TurnOf(_lookYaw, _lookPitch, _def.LookSplitNeck, limits),
-                        _def.LookHeadBone, CharacterFigureLook.TurnOf(_lookYaw, _lookPitch, _def.LookSplitHead, limits));
+                        _def.LookHeadBone, CharacterFigureLook.TurnOf(_lookYaw, _lookPitch, _def.LookSplitHead, limits), _frameFraction);
                 }
                 // At the oars: sat on the thwart, feet braced, hands on the handles. After the clip and
                 // the look, before the skin; the composition the skin reads is the solved one.
@@ -1007,6 +1033,13 @@ namespace HiddenHarbours.Art
                     int beat = frame * 6 / clip.FrameCount;
                     _rowSolver.PlantStep(_world, _lastStep, _lastFacing, beat, ref _plant);
                 }
+                if (walking)
+                {
+                    _lastStep = ground;
+                    _lastFacing = _meshChild.localRotation;
+                    _walk.Solve(_rowSolver, _world, ground);
+                }
+                _walkPosed = walking;
                 _drawnSurface = surface;
                 if (surface.TryDrinkAt(_def, stateKey, drawn, out _, out var grip, out bool reach) && reach)
                     _rowSolver.ReachRightTool(_world, grip.Position);
@@ -1103,7 +1136,7 @@ namespace HiddenHarbours.Art
             _gaze = CharacterFigureLook.GazeOpen;
             if (!_def.HasLook || !life.HasTarget || !(life.HeadLook || life.EyeLook)) return false;
 
-            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
+            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight, _frameFraction);
             CharacterFigureLook.Result r = CharacterSkinPose.LookAtFrame(
                 _def, _world, life.Target, life.HeadLook ? _def.LookHeadShare : 0d);
             if (life.HeadLook)
@@ -1307,6 +1340,7 @@ namespace HiddenHarbours.Art
         private void DestroyAshoreObjects()
         {
             _plant = default;
+            _walk?.Reset();
             if (_leftPool) _leftPool.sprite = null;
             if (_rightPool) _rightPool.sprite = null;
             if (_sole) DestroySafely(_sole);
@@ -1368,6 +1402,7 @@ namespace HiddenHarbours.Art
         /// <summary>The step this figure is drawn ahead by (<see cref="SetAshoreStepMetres"/>), ground metres.</summary>
         public float AshoreStepMetres => _ashoreStepMetres;
 
+        internal bool RaisedAshore => IsAshore && _ashoreLiftMetres > 0f;
         private float _ashoreLiftMetres, _ashoreStepMetres;
 
         private void ApplyAshoreGroundOffset()
@@ -1543,6 +1578,7 @@ namespace HiddenHarbours.Art
             _props.SetFloat(IsoFacetShaderIds.HullId, _figureId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, 0f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, 0f);
+            _props.SetFloat(IsoFacetFigureShaderIds.FigureAboard, 0f);
             _meshRenderer.SetPropertyBlock(_props);
             if (OnFloor)
             {
@@ -1550,6 +1586,7 @@ namespace HiddenHarbours.Art
                 DrawContacts();
             }
             RoomAmbient.SetFigureLight(_props, p);
+            _props.SetFloat(IsoFacetFigureShaderIds.FigureOverlay, 1f);
             _overlayRenderer.SetPropertyBlock(_props);
 
             if (_sortSource == null) return;
@@ -1645,6 +1682,7 @@ namespace HiddenHarbours.Art
             _props.SetVector(IsoFacetShaderIds.HullOrigin, new Vector4(p.x, p.y, 0f, 0f));
             _props.SetVector(IsoFacetShaderIds.HullShear, _hull.DepthShear);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hull.HullId / 255f);
+            _props.SetFloat(IsoFacetFigureShaderIds.FigureAboard, 1f);
             _meshRenderer.SetPropertyBlock(_props);
         }
 
@@ -1740,6 +1778,10 @@ namespace HiddenHarbours.Art
         /// keyword, set on the figure's own material instance.</summary>
         public const string FigureKeyword = "HH_FIGURE";
 
+        /// <summary>1 on the overlay of a figure on her own feet (<c>_HHFigureOverlay</c>): the lamps light her
+        /// as they light the ground she stands on, not face by face as they light a hull.</summary>
+        public static readonly int FigureOverlay = Shader.PropertyToID("_HHFigureOverlay");
+
         /// <summary><c>float4[32]</c>, per material <c>(len, off, lo, hi)</c>.</summary>
         public static readonly int RampMetaFigure = Shader.PropertyToID("_RampMetaFigure");
 
@@ -1792,6 +1834,10 @@ namespace HiddenHarbours.Art
         /// <summary><c>float4</c>, per material: <c>(dim, drawn, 0, 0)</c>. <c>drawn</c> 1 draws the part
         /// under the line tinted and dimmed by <c>dim</c>; 0 discards it (the hard cut).</summary>
         public static readonly int FigureWaterLook = Shader.PropertyToID("_HHFigureWaterLook");
+
+        /// <summary>1 while a figure stands aboard a hull: the interior guard marks it, so the sea is kept off it
+        /// as it is kept off the deck.</summary>
+        public static readonly int FigureAboard = Shader.PropertyToID("_HHFigureAboard");
 
         /// <summary><see cref="FigureInkOn"/> for a figure inked by its rig's rules, keyline ring and all
         /// (rig 9).</summary>

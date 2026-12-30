@@ -1,0 +1,480 @@
+{
+ "about": "Five tones an animal, darkest first, and its mark colours. water: the same tones under the sea, drawn at alpha 210.",
+ "water": {
+  "alpha": 210,
+  "grey": 0.3,
+  "tint": [
+   0.8,
+   1,
+   1.04
+  ],
+  "stretch": 1.12,
+  "pivot": 62,
+  "sea": [
+   [
+    "0 to 0.5 m",
+    "#8ea59c"
+   ],
+   [
+    "to 1.3 m",
+    "#61817b"
+   ],
+   [
+    "to 2.1 m",
+    "#406160"
+   ],
+   [
+    "to 2.8 m",
+    "#27454e"
+   ]
+  ]
+ },
+ "species": {
+  "lobster": {
+   "name": "American lobster",
+   "file": "lobster",
+   "ramps": {
+    "shell": [
+     "#1f2410",
+     "#2f3719",
+     "#454e24",
+     "#5a6430",
+     "#717b3d"
+    ],
+    "claw": [
+     "#22280f",
+     "#3c451e",
+     "#5b6830",
+     "#87934c",
+     "#a3ab6e"
+    ],
+    "leg": [
+     "#1f2410",
+     "#2f3719",
+     "#454836",
+     "#565a3c",
+     "#6e6f48"
+    ],
+    "feeler": [
+     "#4a3f22",
+     "#4a3f22",
+     "#5b4f2d",
+     "#5b4f2d",
+     "#6c5f39"
+    ]
+   },
+   "marks": {
+    "eye": "#14130c",
+    "belly": "#5f6440",
+    "joint": "#5b4f2d",
+    "clawEdge": "#a3ab6e"
+   },
+   "cooked": {
+    "shell": [
+     "#5c150e",
+     "#8f2519",
+     "#c33a29",
+     "#e5604a",
+     "#eb8372"
+    ],
+    "claw": [
+     "#651710",
+     "#9a2b1d",
+     "#d04434",
+     "#f06e55",
+     "#f38e7a"
+    ],
+    "joint": [
+     "#a85c22",
+     "#a85c22",
+     "#e08a3e",
+     "#f4ab62",
+     "#f6bd85"
+    ]
+   },
+   "from": "crustaceanRig2.js LIVE (shell 0, 2 to 4 as they are; tone 1 a step darker, claw tones 2 to 4 lighter); feelers new, olive brown in place of rust",
+   "water": {
+    "shell": [
+     "#152011",
+     "#23341e",
+     "#374d2f",
+     "#4a6640",
+     "#5e7f52"
+    ],
+    "claw": [
+     "#172411",
+     "#2f4327",
+     "#4b6a41",
+     "#729966",
+     "#8ab58b"
+    ],
+    "leg": [
+     "#152011",
+     "#23341e",
+     "#36483d",
+     "#455c47",
+     "#5a7358"
+    ],
+    "feeler": [
+     "#383f2a",
+     "#383f2a",
+     "#475139",
+     "#475139",
+     "#566348"
+    ]
+   },
+   "waterMarks": {
+    "eye": "#0a0e09",
+    "belly": "#4e674e",
+    "joint": "#475139",
+    "clawEdge": "#8ab58b"
+   }
+  },
+  "crab": {
+   "name": "Rock crab",
+   "file": "rock_crab",
+   "ramps": {
+    "shell": [
+     "#452419",
+     "#693725",
+     "#8a4a2f",
+     "#a45d3d",
+     "#c08763"
+    ],
+    "claw": [
+     "#452419",
+     "#693725",
+     "#955237",
+     "#b36d4b",
+     "#cb9672"
+    ],
+    "leg": [
+     "#452419",
+     "#693725",
+     "#7a412b",
+     "#8f5136",
+     "#a45d3d"
+    ],
+    "feeler": [
+     "#46231a",
+     "#46231a",
+     "#6c3527",
+     "#6c3527",
+     "#8f4a33"
+    ]
+   },
+   "marks": {
+    "eye": "#1c100c",
+    "belly": "#c9a987",
+    "tooth": "#cb9672",
+    "clawTip": "#3a2019"
+   },
+   "from": "crustaceanRig2.js P1.crab, less red and a little darker: brick brown, not salmon",
+   "water": {
+    "shell": [
+     "#30241d",
+     "#4d3b2e",
+     "#67513e",
+     "#7d6751",
+     "#99947d"
+    ],
+    "claw": [
+     "#30241d",
+     "#4d3b2e",
+     "#715a48",
+     "#8b7862",
+     "#a3a58e"
+    ],
+    "leg": [
+     "#30241d",
+     "#4d3b2e",
+     "#5a4637",
+     "#6c5946",
+     "#7d6751"
+    ],
+    "feeler": [
+     "#30231d",
+     "#30231d",
+     "#4f3930",
+     "#4f3930",
+     "#6b5242"
+    ]
+   },
+   "waterMarks": {
+    "eye": "#0f0c09",
+    "belly": "#a6b8a4",
+    "tooth": "#a3a58e",
+    "clawTip": "#271f1b"
+   }
+  },
+  "greencrab": {
+   "name": "Green crab",
+   "file": "green_crab",
+   "ramps": {
+    "shell": [
+     "#14210e",
+     "#223915",
+     "#355826",
+     "#4a7131",
+     "#668a46"
+    ],
+    "claw": [
+     "#14210e",
+     "#223915",
+     "#3d622b",
+     "#547a3d",
+     "#74935a"
+    ],
+    "leg": [
+     "#14210e",
+     "#223915",
+     "#355826",
+     "#4a7131",
+     "#668a46"
+    ],
+    "feeler": [
+     "#14210e",
+     "#14210e",
+     "#223915",
+     "#223915",
+     "#355826"
+    ]
+   },
+   "marks": {
+    "eye": "#0e150a",
+    "belly": "#7d8a4c",
+    "patch": "#9a9c55",
+    "tooth": "#668a46"
+   },
+   "from": "coastSpeciesRig.js GREEN, tones 2 to 4 a little lighter so that it reads on mud; the yellow mottle is now one pale patch",
+   "water": {
+    "shell": [
+     "#0c1c0d",
+     "#1a351a",
+     "#2d5631",
+     "#407141",
+     "#598d5b"
+    ],
+    "claw": [
+     "#0c1c0d",
+     "#1a351a",
+     "#356138",
+     "#497b4f",
+     "#659870"
+    ],
+    "leg": [
+     "#0c1c0d",
+     "#1a351a",
+     "#2d5631",
+     "#407141",
+     "#598d5b"
+    ],
+    "feeler": [
+     "#0c1c0d",
+     "#0c1c0d",
+     "#1a351a",
+     "#1a351a",
+     "#2d5631"
+    ]
+   },
+   "waterMarks": {
+    "eye": "#060f07",
+    "belly": "#699063",
+    "patch": "#81a471",
+    "tooth": "#598d5b"
+   }
+  },
+  "clam": {
+   "name": "Soft-shell clam",
+   "file": "soft_shell_clam",
+   "ramps": {
+    "shell": [
+     "#6f6d66",
+     "#928f86",
+     "#bcb9ae",
+     "#dad8cd",
+     "#f0eee6"
+    ]
+   },
+   "marks": {
+    "edge": "#7c7a72",
+    "siphon": "#6d5f50",
+    "siphonLight": "#8d7c68",
+    "tip": "#40362d"
+   },
+   "from": "shellfishRig2.js PAL.clam was tan: now chalk white with a grey edge",
+   "water": {
+    "shell": [
+     "#5b7372",
+     "#7b9998",
+     "#a0c8c7",
+     "#bbeaeb",
+     "#cfffff"
+    ]
+   },
+   "waterMarks": {
+    "edge": "#678180",
+    "siphon": "#57645c",
+    "siphonLight": "#73847a",
+    "tip": "#303631"
+   }
+  },
+  "mussel": {
+   "name": "Blue mussel",
+   "file": "blue_mussel",
+   "ramps": {
+    "shell": [
+     "#10151a",
+     "#1c2331",
+     "#2b3449",
+     "#454e6e",
+     "#8d8fb4"
+    ]
+   },
+   "marks": {
+    "light": "#8d8fb4",
+    "beak": "#5a5570",
+    "open": "#d8a868"
+   },
+   "from": "shellfishRig2.js PAL.mussel, its light turned from sea green to violet",
+   "water": {
+    "shell": [
+     "#081015",
+     "#13202d",
+     "#213346",
+     "#39506e",
+     "#789abf"
+    ]
+   },
+   "waterMarks": {
+    "light": "#789abf",
+    "beak": "#495973",
+    "open": "#afb78b"
+   }
+  },
+  "oyster": {
+   "name": "American oyster",
+   "file": "american_oyster",
+   "ramps": {
+    "shell": [
+     "#54493c",
+     "#77705f",
+     "#9d988a",
+     "#bfbbae",
+     "#e0dccf"
+    ]
+   },
+   "marks": {
+    "edge": "#6b5640",
+    "frill": "#e0dccf"
+   },
+   "from": "shellfishRig2.js PAL.oyster, lighter and greyer, its darkest tone brown for the edge",
+   "water": {
+    "shell": [
+     "#414b44",
+     "#61766d",
+     "#84a39e",
+     "#a3cac8",
+     "#c0efee"
+    ]
+   },
+   "waterMarks": {
+    "edge": "#545a4c",
+    "frill": "#c0efee"
+   }
+  },
+  "scallop": {
+   "name": "Sea scallop",
+   "file": "sea_scallop",
+   "ramps": {
+    "shell": [
+     "#5e2f24",
+     "#83463a",
+     "#a8634f",
+     "#c48670",
+     "#dcab95"
+    ]
+   },
+   "marks": {
+    "under": "#efe9dc",
+    "underShade": "#cfc8b8",
+    "edge": "#efe9dc"
+   },
+   "from": "shellfishRig2.js PAL.scallop, redder brown; the under valve white",
+   "water": {
+    "shell": [
+     "#44322b",
+     "#624d46",
+     "#826e62",
+     "#9c9488",
+     "#b4bcb2"
+    ]
+   },
+   "waterMarks": {
+    "under": "#cdfefd",
+    "underShade": "#b0d9d5",
+    "edge": "#cdfefd"
+   }
+  },
+  "quahog": {
+   "name": "Northern quahog",
+   "file": "northern_quahog",
+   "ramps": {
+    "shell": [
+     "#504940",
+     "#6d655a",
+     "#8e8577",
+     "#aea594",
+     "#cbc3b2"
+    ]
+   },
+   "marks": {
+    "ring": "#6d655a",
+    "lip": "#6c5070"
+   },
+   "from": "coastSpeciesRig.js SHELLS.quahog, browner and a step darker; violet only as a lip on the plate",
+   "water": {
+    "shell": [
+     "#3f4b47",
+     "#586a66",
+     "#768e88",
+     "#92b2ab",
+     "#acd3ce"
+    ]
+   },
+   "waterMarks": {
+    "ring": "#586a66",
+    "lip": "#555674"
+   }
+  },
+  "surfclam": {
+   "name": "Atlantic surf clam",
+   "file": "atlantic_surf_clam",
+   "ramps": {
+    "shell": [
+     "#7a6040",
+     "#a88d5c",
+     "#d2bd86",
+     "#e8d9a8",
+     "#f6ecc8"
+    ]
+   },
+   "marks": {
+    "edge": "#6e5030"
+   },
+   "from": "coastSpeciesRig.js SHELLS.surfclam, a clearer cream yellow, the skin at its edge brown",
+   "water": {
+    "shell": [
+     "#606650",
+     "#899776",
+     "#afcca8",
+     "#c4ebcd",
+     "#d2ffee"
+    ]
+   },
+   "waterMarks": {
+    "edge": "#55543e"
+   }
+  }
+ }
+}

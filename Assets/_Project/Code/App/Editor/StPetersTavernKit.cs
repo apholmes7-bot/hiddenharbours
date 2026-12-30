@@ -2,6 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
+using HiddenHarbours.Core;
+using HiddenHarbours.World;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -147,7 +150,7 @@ namespace HiddenHarbours.App.Editor
             new KitPiece("wood box", "woodBox", FacingCamera, new Vector2(-5.3f, -0.78f), Bar),
 
             // ---- the backroom
-            new KitPiece("picture schooner", "pictureSchooner", FacingCamera, new Vector2(3.55f, BackWallY), Back, Mount.Wall),
+            new KitPiece("picture schooner", "pictureSchooner", FacingCamera, new Vector2(3.87f, BackWallY), Back, Mount.Wall, hookZ: 3.6f),
 
             // ---- the flat
             new KitPiece("braided rug", "braidedRug", FacingCamera, new Vector2(-1.0f, -0.5f), Flat, Mount.FloorLayer),
@@ -429,6 +432,192 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>The component, added when missing (a Unity object's missing component is not a C# null, so ?? cannot be used).</summary>
+        const string RoomArt = StPetersTavern.InteriorArtFolder + "/SetPiece_tavern_";
+        // The west chimney takes half a metre of the stock platform. Keep the end of
+        // the nosing and cut whole pixels from the boards, leaving the east end fixed.
+        const int ChimneyCutPx = 16;
+
+        // Import only the displayed cell. Keep pivots in the source's top-left pixel convention.
+        [Serializable] sealed class Manifest { public Cell[] pieces; }
+        [Serializable] sealed class Cell { public string key; public string sheet; public int[] cell; }
+
+        internal static void ImportRoomSprites()
+        {
+            const string source = "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/";
+            var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(source + "TavernStageKitchen.json"));
+            foreach (var piece in manifest.pieces)
+            {
+                if (piece.key is "stageStep" or "stageSmall") continue;
+                var sheet = new Texture2D(2, 2);
+                int w = piece.cell[0], h = piece.cell[1];
+                int cut = piece.key == "stage" ? ChimneyCutPx : 0;
+                var face = new Texture2D(w - cut, h, TextureFormat.RGBA32, false);
+                string path = RoomArt + piece.key + ".png";
+                try
+                {
+                    if (!sheet.LoadImage(File.ReadAllBytes(source + piece.sheet)) || sheet.width != 8 * w || sheet.height != h)
+                        throw new Refusal("Bad sheet: " + piece.sheet);
+                    int cell = piece.key == "prepCounter" ? 2 : FacingCamera;
+                    face.SetPixels(sheet.GetPixels(cell * w + cut, 0, w - cut, h));
+                    if (cut > 0) face.SetPixels(0, 0, 2, h, sheet.GetPixels(cell * w, 0, 2, h));
+                    face.Apply();
+                    var bytes = face.EncodeToPNG();
+                    if (!File.Exists(path) || !File.ReadAllBytes(path).SequenceEqual(bytes)) File.WriteAllBytes(path, bytes);
+                }
+                finally { Object.DestroyImmediate(face); Object.DestroyImmediate(sheet); }
+                AssetDatabase.ImportAsset(path);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = 32;
+                importer.filterMode = FilterMode.Point;
+                importer.mipmapEnabled = false;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.SaveAndReimport();
+            }
+        }
+
+        internal static int DressRoom(Transform ground, bool apply)
+        {
+            // Rehang the schooner above the stovepipe, using its original kit placement.
+            var picture = Plan(new EditorKitAssets(), Vector2.zero).Single(s => s.Piece.Name == "picture schooner");
+            int edits = Stand(ground, null, new[] { picture }, apply).Count(p => p.change != Change.Unchanged);
+            var band = StPetersTavern.LoadBand();
+            var (lo, hi) = StPetersTavern.StageBox(band);
+            var stage = Picture("stage", "band platform", (lo + hi) * .5f, 86 - ChimneyCutPx / 2, 63, hi.y);
+            if (stage)
+            {
+                var stop = stage.GetComponent<BoxCollider2D>();
+                if (!stop || stop.size != hi - lo || stop.offset != (lo + hi) * .5f - (Vector2)stage.localPosition)
+                {
+                    edits++;
+                    if (apply)
+                    {
+                        stop = Ensure<BoxCollider2D>(stage.gameObject);
+                        stop.size = hi - lo;
+                        stop.offset = (lo + hi) * .5f - (Vector2)stage.localPosition;
+                    }
+                }
+            }
+            foreach (string name in StPetersTavern.StageStoolNames)
+            {
+                var seat = ground.Find(name);
+                if (!seat) { if (apply) throw new Refusal(name); continue; }
+                Replace(seat);
+                Picture("stageChair", name + " chair", (Vector2)seat.localPosition + Vector2.up * band.StageLift,
+                        10, 27, seat.localPosition.y + OverRankMetres);
+            }
+            var board = Picture("musicBoard", "music tonight", new Vector2(hi.x - .68f, hi.y + 3.24f * IsoGround.HeightScale),
+                                18, 12, hi.y - OverRankMetres);
+            var lamps = new SerializedObject(ground.GetComponentInParent<TavernLamps>(true));
+            Reference("_band", band);
+            if (board) Reference("_musicBoard", board.gameObject);
+            if (apply) lamps.ApplyModifiedPropertiesWithoutUndo();
+
+            // Keep the existing fixture, its interaction id and the walking clearances.
+            // The slimmer counter faces across the room on the old bench's north/south axis.
+            var bench = ground.Find("workbench");
+            Replace(bench);
+            Picture("prepCounter", "prep counter", bench.localPosition, 21, 36, bench.localPosition.y);
+            var shelf = ground.Find("tool shelf");
+            Replace(shelf);
+            Picture("storesShelf", "kitchen stores", (Vector2)shelf.localPosition + Vector2.left * .18f,
+                    26, 63, shelf.localPosition.y);
+            var stove = ground.Find(StPetersTavern.StoveName);
+            foreach (var sr in stove.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (sr.forceRenderingOff || !sr.enabled) continue;
+                edits++;
+                if (apply) sr.enabled = false;
+            }
+            var at = StPetersTavern.StoveOffset + Vector2.right * .13f;
+            var range = Picture("kitchenRange", "kitchen range", at, 21, 70, at.y);
+            // The kit's x points to the cook's left, y out into the room.
+            Vector2 Top(float x, float y) => at + new Vector2(-x, .82f * IsoGround.HeightScale - y * IsoGround.GroundDepthScale);
+            var pot = Picture("cookPot", "chowder pot", Top(-.27f, .04f), 7, 9, at.y - OverRankMetres);
+            Picture("kettle", "kettle", Top(.27f, -.02f), 5, 8, at.y - OverRankMetres);
+            if (pot && !pot.GetComponent<ChimneySmoke>())
+            {
+                edits++;
+                if (apply)
+                {
+                    var steam = new SerializedObject(pot.gameObject.AddComponent<ChimneySmoke>());
+                    steam.FindProperty("_chimneyOffset").vector2Value = Top(-.27f, .04f) +
+                        Vector2.up * (.2f * IsoGround.HeightScale) - (Vector2)pot.localPosition;
+                    var config = steam.FindProperty("_config");
+                    config.FindPropertyRelative("MaxPuffs").intValue = 5;
+                    config.FindPropertyRelative("Lifetime").floatValue = 1.1f;
+                    config.FindPropertyRelative("StartSize").floatValue = .12f;
+                    config.FindPropertyRelative("RiseSpeed").floatValue = .55f;
+                    config.FindPropertyRelative("WindResponse").floatValue = 0f;
+                    config.FindPropertyRelative("SwayAmp").floatValue = .025f;
+                    config.FindPropertyRelative("Color").colorValue = Color.white;
+                    steam.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
+            if (range && !range.Find("oven glow"))
+            {
+                edits++;
+                if (apply)
+                {
+                    var glow = new GameObject("oven glow");
+                    glow.transform.SetParent(range, false);
+                    glow.transform.localPosition = at + new Vector2(.2f, -.2f) - (Vector2)range.localPosition;
+                    var light = glow.AddComponent<SceneLight>();
+                    light.Indoor = true;
+                    light.PoolFlickers = true;
+                    light.LampHeightMeters = .36f;
+                    var preset = glow.AddComponent<PreconfiguredLight>();
+                    preset.Preset = LightPresets.Kind.Lantern;
+                    preset.ReachOverrideMetres = 1.1f;
+                    var settings = new SerializedObject(preset);
+                    settings.FindProperty("_poolOnly").boolValue = true;
+                    settings.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
+
+            return edits;
+
+            void Reference(string field, Object target)
+            {
+                var property = lamps.FindProperty(field);
+                if (property.objectReferenceValue == target) return;
+                edits++;
+                if (apply) property.objectReferenceValue = target;
+            }
+
+            void Replace(Transform old)
+            {
+                var renderer = old.GetComponent<SpriteRenderer>();
+                if (!renderer.enabled) return;
+                edits++;
+                if (apply) renderer.enabled = false;
+            }
+
+            Transform Picture(string key, string name, Vector2 foot, int px, int py, float sortY)
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(RoomArt + key + ".png");
+                if (!sprite) throw new Refusal("Missing tavern art: " + key);
+                Vector2 centre = foot + (sprite.pivot - new Vector2(px, sprite.rect.height - py)) / sprite.pixelsPerUnit;
+                var at = ground.Find(name);
+                if (at && at.GetComponent<SpriteRenderer>().sprite == sprite &&
+                    ((Vector2)at.localPosition - centre).sqrMagnitude < 1e-8f &&
+                    Mathf.Abs(at.GetComponent<YSortSprite>().SortPivotYOffset - (sortY - centre.y)) < 1e-4f) return at;
+                edits++;
+                if (!apply) return at;
+                if (!at)
+                {
+                    at = new GameObject(name).transform;
+                    at.SetParent(ground, false);
+                }
+                at.localPosition = centre;
+                Ensure<SpriteRenderer>(at.gameObject).sprite = sprite;
+                Ensure<YSortSprite>(at.gameObject).SortPivotYOffset = sortY - centre.y;
+                return at;
+            }
+        }
+
         static T Ensure<T>(GameObject go) where T : Component
         {
             T c = go.GetComponent<T>();

@@ -1,0 +1,33 @@
+{
+ "id": "fuel_shed",
+ "name": "the fuel shed",
+ "livesOrWorksHere": "the wharf",
+ "onlyHere": [],
+ "axes": "house metres, as StPetersInteriors.cs: origin the floor’s centre, +y toward the front door, +x to your left as you come in. On screen +x is left (west) and +y is down (south).",
+ "footprint": { "width": 3.2, "length": 2.2 },
+ "door": [ 0.85, 1.1 ],
+ "floorAboveGround": 0,
+ "storeyRise": 0,
+ "assumed": "the wall height",
+ "note": null,
+ "storeys": {
+  "ground": {
+   "picture": "sheets/Room_fuel_shed.png",
+   "rooms": [
+    { "name": "inside", "areas": [ { "x0": -1.4, "x1": 1.4, "y0": -0.9, "y1": 0.9 } ], "floor": "slab", "wall": "redBoard" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "stair": null,
+   "stairwell": null,
+   "furniture": [
+    { "key": "oilDrum", "colourway": "red", "x": -0.95, "y": -0.42, "faces": "west", "frame": 6, "blocks": { "x0": -1.27, "x1": -0.63, "y0": -0.87, "y1": 0.03 } },
+    { "key": "oilDrum", "colourway": "blue", "x": -0.25, "y": -0.42, "faces": "west", "frame": 6, "blocks": { "x0": -0.57, "x1": 0.07, "y0": -0.87, "y1": 0.03 } },
+    { "key": "wallShelf", "colourway": "tins", "x": 0.85, "y": -0.9, "faces": "south", "frame": 4 }
+   ],
+   "places": { "lamps": [], "seats": [], "beds": [], "wash": [], "cook": [], "toilets": [] },
+   "litAtEight": [],
+   "festive": []
+  }
+ }
+}

@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using HiddenHarbours.Art;
 using HiddenHarbours.Art.Editor;
+using HiddenHarbours.Core;
 using HiddenHarbours.World;
 using UnityEngine;
 
@@ -30,7 +31,9 @@ namespace HiddenHarbours.App.Editor
             public VillageRoomProp[] Props = Array.Empty<VillageRoomProp>();
         }
 
-        public static VillageMove[] ReadVillageMoves()
+        public static VillageMove[] ReadVillageMoves() => ReadVillageMoves(false);
+
+        static VillageMove[] ReadVillageMoves(bool square)
         {
             SpriteRef Sprite(Sprite sprite, string key)
             {
@@ -38,7 +41,7 @@ namespace HiddenHarbours.App.Editor
                 return EditorShoreRockSprites.RefOf(sprite);
             }
             var rows = new List<VillageMove>();
-            foreach (var site in StPetersVillage.Sites.Where(s => s.Key == "school" || s.Key == "sageCottage"))
+            foreach (var site in StPetersVillage.Sites.Where(s => square ? s.Key == "whiteFarmhouse" || s.Key == "redSaltbox" : s.Key == "school" || s.Key == "sageCottage"))
             {
                 var shell = VillageBuildingCatalog.Find(site.Key);
                 var room = InteriorCatalog.FindRoom(site.Key);
@@ -48,13 +51,26 @@ namespace HiddenHarbours.App.Editor
                 var footprint = new InteriorFootprint(Vector2.zero, room.Entry.footprintWidthMetres, room.Entry.footprintLengthMetres,
                     inside, room.Entry.facings, SpriteLightMath.GroundDepthScale, door.y >= 0 ? 1 : -1, door.x);
                 var props = new List<VillageRoomProp>();
-                foreach (var furnishing in StPetersInteriors.FurnishingsFor(room.Entry.key))
+                var furnishings = StPetersInteriors.FurnishingsFor(room.Entry.key);
+                // At table corners both offsets can be equal on paper. Choose the side in
+                // the placed frame, including the precision of the final world coordinates.
+                Vector2 Placed(Vector2 model) =>
+                    footprint.WorldToModel((site.Position + footprint.ModelToWorld(model)) - site.Position);
+                var tables = furnishings.Where(f => f.PropKey == "table").Select(f => Placed(f.RoomMetres)).ToArray();
+                foreach (var furnishing in furnishings)
                 {
                     var prop = InteriorCatalog.FindProp(furnishing.PropKey);
                     if (!prop.IsValid) throw new Refusal("Missing room prop: " + furnishing.PropKey);
                     if (furnishing.Fixture != StPetersInteriors.InteriorFixture.None)
                         throw new Refusal("Moved village room has an unexpected interactive fixture.");
-                    int cell = ((inside + furnishing.FacingOffset) % room.Entry.facings + room.Entry.facings) % room.Entry.facings;
+                    int offset = furnishing.FacingOffset;
+                    if (furnishing.PropKey == "chair" && tables.Length > 0)
+                    {
+                        Vector2 chair = Placed(furnishing.RoomMetres);
+                        Vector2 table = tables.OrderBy(t => (t - chair).sqrMagnitude).First();
+                        offset = StPetersInteriors.ChairFacingOffset(chair * footprint.DoorSign, table * footprint.DoorSign);
+                    }
+                    int cell = ((inside + offset) % room.Entry.facings + room.Entry.facings) % room.Entry.facings;
                     Vector2 at = footprint.ModelToWorld(furnishing.RoomMetres);
                     props.Add(new VillageRoomProp
                     {
@@ -62,14 +78,14 @@ namespace HiddenHarbours.App.Editor
                         Label = prop.Entry.label, RoomMetres = furnishing.RoomMetres,
                         LocalPosition = at, Sprite = Sprite(InteriorCatalog.LoadFacing(prop, cell), furnishing.PropKey),
                         Quad = BuildingInteriorStander.ToLocal(footprint.PropQuad(furnishing.RoomMetres,
-                            prop.Entry.propFootprintWidth, prop.Entry.propFootprintDepth, furnishing.FacingOffset), at),
+                            prop.Entry.propFootprintWidth, prop.Entry.propFootprintDepth, offset), at),
                     });
                 }
                 rows.Add(new VillageMove { Root = StPetersVillage.RootName, Key = site.Key, Position = site.Position,
                     Shell = Sprite(VillageBuildingCatalog.LoadFacing(shell, facing), site.Key),
                     Room = Sprite(InteriorCatalog.LoadFacing(room, inside), site.Key), Footprint = footprint, Props = props.ToArray() });
             }
-            var store = StPetersShops.Sites.Single(s => s.Key == "generalStore");
+            var store = StPetersShops.Sites.Single(s => s.Key == (square ? "postOffice" : "generalStore"));
             var shop = ShopCatalog.FindShell(store.Key);
             var level = ShopCatalog.FindLevel(store.Key, ShopKit.GroundLevel);
             if (!shop.IsValid || !level.IsValid) throw new Refusal("Missing store shell or room.");
@@ -97,18 +113,32 @@ namespace HiddenHarbours.App.Editor
 
         public static List<LayerPatch> MoveVillageBuildings(SceneYaml scene, IReadOnlyList<VillageMove> moves)
         {
-            if (!moves.Select(m => m.Root + "/" + m.Key).OrderBy(s => s, StringComparer.Ordinal).SequenceEqual(new[]
+            return MoveVillageBuildings(scene, moves, false);
+        }
+
+        static List<LayerPatch> MoveVillageBuildings(SceneYaml scene, IReadOnlyList<VillageMove> moves, bool square)
+        {
+            if (!moves.Select(m => m.Root + "/" + m.Key).OrderBy(s => s, StringComparer.Ordinal).SequenceEqual(square ?
+                new[] { "IslandShops/postOffice", "IslandVillage/redSaltbox", "IslandVillage/whiteFarmhouse" } : new[]
                 { "IslandShops/generalStore", "IslandVillage/sageCottage", "IslandVillage/school" }))
-                throw new Refusal("Building moves must be the store, school and sage cottage only.");
+                throw new Refusal("Unexpected building set in village move.");
             var result = new List<LayerPatch>();
             foreach (var group in moves.GroupBy(m => m.Root).OrderBy(g => g.Key, StringComparer.Ordinal))
             {
                 var root = scene.RootNamed(group.Key);
                 var patch = new LayerPatch("VillageMoves", group.Key, root.FileId);
+                var ids = new IdAllocator(scene, new HashSet<long>());
                 foreach (var move in group)
                 {
                     var go = scene.ChildNamed(scene.TransformOf(root), move.Key);
                     var tr = scene.TransformOf(go);
+                    if (square && !scene.ComponentsOf(go).Any(c => c.IsScript(typeof(WakeClearance).FullName)))
+                    {
+                        long marker = ids.Next(group.Key + "/" + move.Key + "/WakeClearance");
+                        patch.Add(MonoBehaviourYaml(marker,go.FileId,new EditorVillageLightAssets().ScriptFor(typeof(WakeClearance)),
+                            Array.Empty<string>()),move.Key + " wake marker");
+                        patch.Edit(go,WithComponentListed(go.Text,marker),move.Key + " wake marker");
+                    }
                     var fp = move.Footprint;
                     if (fp.Centre != Vector2.zero) throw new Refusal("Moved room geometry must be local to its building.");
                     patch.Edit(tr, SetField(tr.Text, "m_LocalPosition", Vec3Yaml(move.Position.x, move.Position.y, 0)), move.Key + " site");
