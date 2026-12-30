@@ -413,7 +413,8 @@ namespace HiddenHarbours.Player
         private CarriableCatch HeldCatch()
         {
             ResolveHands();
-            return CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
+            var held = CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
+            return held != null && held.HasItem && UsedUnits < CapacityUnits ? held : null;
         }
 
         // ---- which of two held things to set down (the choice list) -------------------------------
