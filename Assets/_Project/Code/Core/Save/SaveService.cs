@@ -67,7 +67,12 @@ namespace HiddenHarbours.Core
             // The test runner's redirect must already be in place here, at BeforeSceneLoad: its setup sets it
             // before the runner enters play mode (SaveStore.ActivePath). The file opened now is the one every
             // later write goes to, the quit's included.
+#if HH_DEVICE_TEST && !UNITY_EDITOR
+            _path = Path.Combine(Application.persistentDataPath, "device-test", SaveStore.DefaultFileName);
+            PrepareDeviceRun();
+#else
             Open(SaveStore.ActivePath);
+#endif
 
             GameServices.Save = this;
 
@@ -89,6 +94,22 @@ namespace HiddenHarbours.Core
             // bus; this turns them into dirt. Same lifetime as the two above.
             CleanlinessResponder.Install();
         }
+
+#if HH_DEVICE_TEST || UNITY_EDITOR
+        // The single-region trial starts fresh on every launch, including after a forced quit.
+        // Mirror the prepared playtest's first afternoon without loading a campaign file.
+        public void PrepareDeviceRun()
+        {
+            Current = SaveMigration.NewGame();
+            Current.WorldSeed = 12345;
+            Current.GameTimeSeconds = 975;
+            Current.ActiveHullId = "boat.dory";
+            Current.OwnedBoats.Add(Current.ActiveHullId);
+            Current.RepairedBoats.Add(Current.ActiveHullId);
+            Current.OnboardingFlags.Add(new SaveFlag("arrived_st_peters", true));
+            LoadedExistingSave = true;
+        }
+#endif
 
         private void OnDestroy()
         {
