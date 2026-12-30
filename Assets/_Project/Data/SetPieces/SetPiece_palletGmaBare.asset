@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_palletGmaBare
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.pallet_gma_bare
+  DisplayName: 'Pallet'
+  RigKey: palletGmaBare
+  SceneId: 
+  BakedOptionsJson: '{"state":"bare"}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.508, y: -0.6095, z: 0}
+  BoundsMax: {x: 0.508, y: 0.6095, z: 0.14}
+  Frames:
+  - Sprite: {fileID: -613374480533730362, guid: b2b7272d5a06306608d0ef7e3ffa9b5e, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: an end and its two fork pockets
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 48, y: 84}
+    Pivot: {x: 16, y: 16}
+  - Sprite: {fileID: 6360744283691807372, guid: ecbfa616dcd754151cdf240509e543a0, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 80}
+    Pivot: {x: 25, y: 20}
+  - Sprite: {fileID: 5741635797851109361, guid: f6715271560b6de7d5567dcb33fc2efa, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: a long side, the solid side stringer (the ends are edge-on)
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 44, y: 86}
+    Pivot: {x: 20, y: 14}
+  - Sprite: {fileID: -7880513733857994405, guid: dc7299b17af751e1f62208f48be3ab80, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 80}
+    Pivot: {x: 25, y: 20}
+  - Sprite: {fileID: 6523783086063206181, guid: 0c70edb0059505abbf63ed6dfccef7b3, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: an end and its two fork pockets
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 48, y: 84}
+    Pivot: {x: 16, y: 16}
+  - Sprite: {fileID: -365448155469610700, guid: ececbce8c17d900e62d559a657158584, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 80}
+    Pivot: {x: 25, y: 20}
+  - Sprite: {fileID: 1507295640814937937, guid: e57f2d5864af22bad569cca30dd460fd, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: a long side, the solid side stringer (the ends are edge-on)
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 44, y: 86}
+    Pivot: {x: 20, y: 14}
+  - Sprite: {fileID: -5110860009790608365, guid: 9be61952205c85a731a07b85469a6842, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 80}
+    Pivot: {x: 25, y: 20}
+  CellSize: {x: 50, y: 36}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.508, y: 0.6095}
+    - {x: -0.508, y: 0.6095}
+    - {x: -0.508, y: -0.6095}
+    - {x: 0.508, y: -0.6095}
+  Anchors:
+  - Name: centreOfMass
+    Position: {x: 0, y: 0, z: 0.07}
+  - Name: deckTop
+    Position: {x: 0, y: 0, z: 0.14}
+  - Name: loadTop
+    Position: {x: 0, y: 0, z: 0.14}
+  - Name: pocketBackL
+    Position: {x: -0.2445, y: -0.6095, z: 0.0605}
+  - Name: pocketBackR
+    Position: {x: 0.2445, y: -0.6095, z: 0.0605}
+  - Name: pocketFrontL
+    Position: {x: -0.2445, y: 0.6095, z: 0.0605}
+  - Name: pocketFrontR
+    Position: {x: 0.2445, y: 0.6095, z: 0.0605}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/pallet-load@1","key":"palletGmaBare","id":"prop.pallet_gma_bare","state":"bare","pallet":"pallet.gma","goods":[],"load":{"what":"nothing: the bare pallet","count":0,"unit":null,"unitSize":null,"unitKg":null,"sizeM":null,"heightAboveDeckM":0,"overallHeightM":0.14,"goodsKg":0,"goodsLitres":0,"extraKg":0,"extraNote":null},"tareKg":20,"grossKg":20,"forkCodeGrossKg":20,"centreOfMassM":[0,0,0.07],"liftable":{"by":"implement.tractor_forks","canPickUp":true,"ratedAtPickupKg":490.14,"maxLiftM":2.2},"pocketsClear":true,"fourWay":false,"anchor":"the ground under the middle of the pallet (on forks: the same point, raised by the lift)","footprint":[[0.508,0.6095],[-0.508,0.6095],[-0.508,-0.6095],[0.508,-0.6095]],"view":"the true 40 degree view at all eight facings (the diagonals too), as main\u2019s vehicle rigs and its wharf pallet draw it","lights":null}'
+  State: bare
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

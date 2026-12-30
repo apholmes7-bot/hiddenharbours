@@ -1,0 +1,247 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_palletGmaFishTotes
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.pallet_gma_fish_totes
+  DisplayName: 'Pallet of fish totes'
+  RigKey: palletGmaFishTotes
+  SceneId: 
+  BakedOptionsJson: '{"state":"full"}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.508, y: -0.6095, z: 0}
+  BoundsMax: {x: 0.508, y: 0.6095, z: 1.34}
+  Frames:
+  - Sprite: {fileID: 1590125739421942565, guid: a6257e184509be2aaa458ab0df87f252, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: an end and its two fork pockets
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 48, y: 57}
+    Pivot: {x: 16, y: 43}
+  - Sprite: {fileID: 8411773617463664096, guid: 1eef137d89240447254cf3f799653bda, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 54}
+    Pivot: {x: 25, y: 46}
+  - Sprite: {fileID: -7954675661031906069, guid: 6b43b32c846425fbd547b35bc58896e7, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: a long side, the solid side stringer (the ends are edge-on)
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 44, y: 59}
+    Pivot: {x: 20, y: 41}
+  - Sprite: {fileID: 356797066620926068, guid: 7120c5b66aa7d7e8da6fa788118f3063, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 54}
+    Pivot: {x: 25, y: 46}
+  - Sprite: {fileID: 1755087229075321076, guid: b259d4486dc960c2006a57962caf2fce, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: an end and its two fork pockets
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 48, y: 57}
+    Pivot: {x: 16, y: 43}
+  - Sprite: {fileID: 3573715799445165912, guid: ba68db01b4b72e57faecacd3cf6f7e5d, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 54}
+    Pivot: {x: 25, y: 46}
+  - Sprite: {fileID: -9008473841654414223, guid: 50c118c400c053136ac0d373b457a4d6, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: a long side, the solid side stringer (the ends are edge-on)
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 44, y: 59}
+    Pivot: {x: 20, y: 41}
+  - Sprite: {fileID: 6696658248552779739, guid: 7b77659fc3586a5b4953ab25098edf9e, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: an end (its two fork pockets) and a long side
+    NativeSize: {x: 128, y: 128}
+    NativePivot: {x: 64, y: 100}
+    Crop: {x: 39, y: 54}
+    Pivot: {x: 25, y: 46}
+  CellSize: {x: 50, y: 62}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.508, y: 0.6095}
+    - {x: -0.508, y: 0.6095}
+    - {x: -0.508, y: -0.6095}
+    - {x: 0.508, y: -0.6095}
+  Anchors:
+  - Name: centreOfMass
+    Position: {x: 0, y: 0, z: 0.6981}
+  - Name: deckTop
+    Position: {x: 0, y: 0, z: 0.14}
+  - Name: loadTop
+    Position: {x: 0, y: 0, z: 1.34}
+  - Name: pocketBackL
+    Position: {x: -0.2445, y: -0.6095, z: 0.0605}
+  - Name: pocketBackR
+    Position: {x: 0.2445, y: -0.6095, z: 0.0605}
+  - Name: pocketFrontL
+    Position: {x: -0.2445, y: 0.6095, z: 0.0605}
+  - Name: pocketFrontR
+    Position: {x: 0.2445, y: 0.6095, z: 0.0605}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/pallet-load@1","key":"palletGmaFishTotes","id":"prop.pallet_gma_fish_totes","state":"full","pallet":"pallet.gma","goods":[{"good":"islandgood.bait","units":300}],"load":{"what":"12 fish totes full of herring on ice (bait), stacked 6 high, two to a layer","count":12,"unit":"fish tote","unitSize":[0.8,0.5,0.2],"unitKg":25,"sizeM":[0.8,1,1.2],"heightAboveDeckM":1.2,"overallHeightM":1.34,"goodsKg":300,"goodsLitres":360,"extraKg":0,"extraNote":null},"tareKg":20,"grossKg":320,"forkCodeGrossKg":320,"centreOfMassM":[0,0,0.6981],"liftable":{"by":"implement.tractor_forks","canPickUp":true,"ratedAtPickupKg":490.14,"maxLiftM":2.2},"pocketsClear":true,"fourWay":false,"anchor":"the ground under the middle of the pallet (on forks: the same point, raised by the lift)","footprint":[[0.508,0.6095],[-0.508,0.6095],[-0.508,-0.6095],[0.508,-0.6095]],"view":"the true 40 degree view at all eight facings (the diagonals too), as main\u2019s vehicle rigs and its wharf pallet draw it","lights":null}'
+  State: full
+  Variants:
+  - Name: state=half
+    BakedOptionsJson: '{"state":"half"}'
+    GameplayJson: '{"schema":"hidden-harbours/pallet-load@1","key":"palletGmaFishTotes","id":"prop.pallet_gma_fish_totes","state":"half","pallet":"pallet.gma","goods":[{"good":"islandgood.bait","units":150}],"load":{"what":"6 fish totes full of herring on ice (bait), stacked 3 high, two to a layer","count":6,"unit":"fish tote","unitSize":[0.8,0.5,0.2],"unitKg":25,"sizeM":[0.8,1,0.6],"heightAboveDeckM":0.6,"overallHeightM":0.74,"goodsKg":150,"goodsLitres":180,"extraKg":0,"extraNote":null},"tareKg":20,"grossKg":170,"forkCodeGrossKg":170,"centreOfMassM":[0,0,0.3965],"liftable":{"by":"implement.tractor_forks","canPickUp":true,"ratedAtPickupKg":490.14,"maxLiftM":2.2},"pocketsClear":true,"fourWay":false,"anchor":"the ground under the middle of the pallet (on forks: the same point, raised by the lift)","footprint":[[0.508,0.6095],[-0.508,0.6095],[-0.508,-0.6095],[0.508,-0.6095]],"view":"the true 40 degree view at all eight facings (the diagonals too), as main\u2019s vehicle rigs and its wharf pallet draw it","lights":null}'
+    BoundsMin: {x: -0.508, y: -0.6095, z: 0}
+    BoundsMax: {x: 0.508, y: 0.6095, z: 0.74}
+    Frames:
+    - Sprite: {fileID: -8281768255514930767, guid: 61b0f484feb42b5f281e6b6a8c0e0b0e, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: an end and its two fork pockets
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 48, y: 72}
+      Pivot: {x: 16, y: 28}
+    - Sprite: {fileID: 7078877396580646457, guid: aad39f7862b1f7f2cdc42b84294a29fa, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: an end (its two fork pockets) and a long side
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 39, y: 69}
+      Pivot: {x: 25, y: 31}
+    - Sprite: {fileID: 4015977489287128014, guid: 1841027fbbdf412616207e5e44299710, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: a long side, the solid side stringer (the ends are edge-on)
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 44, y: 74}
+      Pivot: {x: 20, y: 26}
+    - Sprite: {fileID: 6141484793847428901, guid: 3876800c58b1f94bec37950c915dd17f, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: an end (its two fork pockets) and a long side
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 39, y: 69}
+      Pivot: {x: 25, y: 31}
+    - Sprite: {fileID: -6688194678975987450, guid: 269c8d01697e98b1633ab99ebeb8467e, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: an end and its two fork pockets
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 48, y: 72}
+      Pivot: {x: 16, y: 28}
+    - Sprite: {fileID: 4170431684850921452, guid: faa8c02b8434355ee32fadc803aab13a, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: an end (its two fork pockets) and a long side
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 39, y: 69}
+      Pivot: {x: 25, y: 31}
+    - Sprite: {fileID: -792662676767779981, guid: c5ecf7e4ff90001c403a502a130838fc, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: a long side, the solid side stringer (the ends are edge-on)
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 44, y: 74}
+      Pivot: {x: 20, y: 26}
+    - Sprite: {fileID: -1807726101471826498, guid: 3558c18c9c6cefe0fc151767d6401000, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: an end (its two fork pockets) and a long side
+      NativeSize: {x: 128, y: 128}
+      NativePivot: {x: 64, y: 100}
+      Crop: {x: 39, y: 69}
+      Pivot: {x: 25, y: 31}
+    Anchors:
+    - Name: centreOfMass
+      Position: {x: 0, y: 0, z: 0.3965}
+    - Name: deckTop
+      Position: {x: 0, y: 0, z: 0.14}
+    - Name: loadTop
+      Position: {x: 0, y: 0, z: 0.74}
+    - Name: pocketBackL
+      Position: {x: -0.2445, y: -0.6095, z: 0.0605}
+    - Name: pocketBackR
+      Position: {x: 0.2445, y: -0.6095, z: 0.0605}
+    - Name: pocketFrontL
+      Position: {x: -0.2445, y: 0.6095, z: 0.0605}
+    - Name: pocketFrontR
+      Position: {x: 0.2445, y: 0.6095, z: 0.0605}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: 0.508, y: 0.6095}
+      - {x: -0.508, y: 0.6095}
+      - {x: -0.508, y: -0.6095}
+      - {x: 0.508, y: -0.6095}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
