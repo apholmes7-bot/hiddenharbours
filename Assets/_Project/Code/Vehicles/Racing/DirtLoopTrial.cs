@@ -15,7 +15,8 @@ namespace HiddenHarbours.Vehicles
         private readonly Dictionary<string, float> _best = new Dictionary<string, float>();
         private DirtLoopDef _loop;
         private GateRun _run;
-        private SpriteRenderer[] _stakes;
+        private SpriteRenderer[] _stakes, _flags;
+        private Sprite _patch;
         private IDriveSeat _seat;
         private VehicleController _machine;
         private LoopPostedTime[] _posted;
@@ -53,6 +54,8 @@ namespace HiddenHarbours.Vehicles
             EventBus.Unsubscribe<ControlModeChanged>(OnMode);
             LetGo();
         }
+
+        private void OnDestroy() { if (_patch != null) Destroy(_patch); }
 
         private void OnVehicle(ActiveVehicleChanged e) => Mount(e.Seat);
         private void OnMode(ControlModeChanged e) { if (e.Mode != ControlMode.Driving) Mount(null); }
@@ -171,11 +174,15 @@ namespace HiddenHarbours.Vehicles
         private void PlantStakes()
         {
             _stakes = new SpriteRenderer[_loop.Gates.Length * 2];
+            _flags = new SpriteRenderer[_stakes.Length];
+            Texture2D white = Texture2D.whiteTexture;
+            _patch = Sprite.Create(white, new Rect(0f, 0f, white.width, white.height), new Vector2(0f, 1f), white.width);
             for (int i = 0; i < _loop.Gates.Length; i++)
             {
                 RaceLine line = _loop.Gates[i].Line;
                 _stakes[i * 2] = Plant(line.A);
                 _stakes[i * 2 + 1] = Plant(line.B);
+                for (int side = i * 2; side <= i * 2 + 1; side++) _flags[side] = Hoist(_stakes[side]);
             }
             foreach (Vector2 at in _loop.Markers) Plant(at).color = _loop.OtherTint;
             Light();
@@ -193,13 +200,30 @@ namespace HiddenHarbours.Vehicles
             return stake;
         }
 
+        private SpriteRenderer Hoist(SpriteRenderer stake)
+        {
+            var flag = new GameObject("Flag").AddComponent<SpriteRenderer>();
+            flag.transform.SetParent(stake.transform, false);
+            flag.transform.localPosition = new Vector3(0f, _loop.FlagTopMetres, 0f);
+            flag.transform.localScale = new Vector3(_loop.FlagSizeMetres.x, _loop.FlagSizeMetres.y, 1f);
+            flag.sprite = _patch;
+            flag.sharedMaterial = stake.sharedMaterial;
+            flag.sortingOrder = stake.sortingOrder;
+            return flag;
+        }
+
         // The next gate's two stakes are the bright ones.
         private void Light()
         {
             int next = Stage == LoopRunStage.Riding || Stage == LoopRunStage.Countdown ? _run.Next : _run.Count - 1;
             if (next == _lit) return;
             _lit = next;
-            for (int i = 0; i < _stakes.Length; i++) _stakes[i].color = i / 2 == next ? _loop.NextTint : _loop.OtherTint;
+            for (int i = 0; i < _stakes.Length; i++)
+            {
+                bool isNext = i / 2 == next;
+                _stakes[i].color = isNext ? _loop.NextTint : _loop.OtherTint;
+                _flags[i].color = isNext ? _loop.NextFlag : _loop.OtherFlag;
+            }
         }
     }
 }

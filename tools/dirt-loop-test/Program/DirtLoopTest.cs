@@ -18,8 +18,8 @@ public sealed class DirtLoopTest : MonoBehaviour
     public const string Product = "Dirt Loop Test";
     private const int ScreenOrder = 900, Rows = 2, StartRow = 1;
     private const float TidySeconds = 1f, RowTop = 250f, RowStep = 72f, FirstX = 430f, OptionWidth = 230f, OptionHeight = 52f;
-    private const int Day = 2;
-    private const float Hour = 11f, RunUpMetres = 8f, SeatedWithinSeconds = 10f;
+    private const int Days = 7, FirstHour = 9, LastHour = 15;
+    private const float RunUpMetres = 8f, SeatedWithinSeconds = 10f;
     private static readonly string[] Titles = { "Machine" };
     private static readonly string[][] Options = { new[] { "quad", "trike", "dirt bike" } };
     private static readonly string[] Parked = { "UtilityQuadAtTheStore", "Trike200AtTheStore", "Enduro250AtTheStore" };
@@ -211,7 +211,24 @@ public sealed class DirtLoopTest : MonoBehaviour
         GameServices.Clock.IsHeld = GameServices.Clock.IsPaused = false;
         GameServices.Clock.TimeScale = 1f;
         Time.timeScale = 1f;
-        GameServices.Clock.SeekTo((Day - 1 + Hour / 24.0) * GameServices.Config.SecondsPerDay);
+        GameServices.Clock.SeekTo(ClearestHour());
+    }
+
+    /// <summary>The clearest, calmest hour of the first week in this world: the loop is for dry days.</summary>
+    private static double ClearestHour()
+    {
+        double best = 0d;
+        float most = float.NegativeInfinity;
+        for (int day = 0; day < Days; day++)
+            for (int hour = FirstHour; hour <= LastHour; hour++)
+            {
+                double at = (day + hour / 24.0) * GameServices.Config.SecondsPerDay;
+                GameServices.Clock.SeekTo(at);
+                EnvironmentSample sky = GameServices.Environment.Sample();
+                float clear = sky.Visibility - sky.SeaState01;
+                if (clear > most) { most = clear; best = at; }
+            }
+        return best;
     }
 
     private static void Put(Transform root, Vector3 place, Quaternion turn)

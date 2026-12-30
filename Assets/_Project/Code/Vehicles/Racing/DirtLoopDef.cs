@@ -57,9 +57,14 @@ namespace HiddenHarbours.Vehicles
         [Header("What stands on the ground")]
         public Sprite Stake;
         public Material StakeMaterial;
-        [Tooltip("The two stakes of the gate that is next.")]
         public Color NextTint = Color.white;
         public Color OtherTint = Color.white;
+        [Tooltip("The plain flag on each gate stake: a flat patch of colour until somebody draws one.")]
+        public Vector2 FlagSizeMetres = new Vector2(0.9f, 0.55f);
+        [Min(0f)] public float FlagTopMetres = 2.1f;
+        [Tooltip("The flags of the gate that is next.")]
+        public Color NextFlag = Color.red;
+        public Color OtherFlag = Color.white;
         [Tooltip("Single stakes that mark where not to ride, such as the outside of a bend by the cliff.")]
         public Vector2[] Markers = Array.Empty<Vector2>();
 

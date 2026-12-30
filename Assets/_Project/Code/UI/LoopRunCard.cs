@@ -77,7 +77,7 @@ namespace HiddenHarbours.UI
                     int seconds = Mathf.FloorToInt(v.TotalSeconds);
                     Turn.text = $"{seconds / 60}:{seconds % 60:00}";
                     int next = NextToBeat(posted, v.TotalSeconds);
-                    Small.text = next < 0 ? "" : $"{posted[next].Name}: {Clock(posted[next].Seconds)}";
+                    Small.text = next < 0 ? "" : $"{posted[next].Name}: {Whole(posted[next].Seconds)}";
                     Foot.text = v.MissedGates > 0 ? $"{v.MissedGates} missed: {v.MissedSeconds:0} s added" : "";
                     break;
             }
@@ -102,15 +102,21 @@ namespace HiddenHarbours.UI
         // The quickest one still to be had: posted slowest first.
         private static int NextToBeat(LoopPostedTime[] posted, float seconds)
         {
-            for (int i = posted.Length - 1; i >= 0; i--) if (seconds < posted[i].Seconds) { int k = i; while (k > 0 && seconds < posted[k - 1].Seconds) k--; return k; }
+            for (int i = posted.Length - 1; i >= 0; i--) if (seconds < posted[i].Seconds) return i;
             return -1;
         }
 
         private static string Times(LoopPostedTime[] posted)
         {
             string line = "";
-            for (int i = 0; i < posted.Length; i++) line += (i > 0 ? "  " : "") + $"{posted[i].Name} {posted[i].Seconds:0.0}";
+            for (int i = 0; i < posted.Length; i++) line += (i > 0 ? "  " : "") + Whole(posted[i].Seconds);
             return line;
+        }
+
+        private static string Whole(float seconds)
+        {
+            int whole = Mathf.RoundToInt(seconds);
+            return $"{whole / 60}:{whole % 60:00}";
         }
 
         private static string Clock(float seconds)
