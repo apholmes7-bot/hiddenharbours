@@ -2,7 +2,7 @@
  "schema": "people.v13@1",
  "rig": "characterIsoRig13",
  "status": "proposal: nothing in the game reads this file",
- "howToRead": "One row a person. build holds the twenty saved build fields, person the kit's own fields beside them (headSize, stance, footwear, eyeHeight, eyeSpacing, mouthHeight). Clothes, skin and hair colours are what the game dresses them in today (rigs/villager-outfits-kit/outfits.json); `was` names what rig 13 proposes to change from rig 12's row, which is only ever the head, the hair's cut, the beard or the eye shape. fidgets are the idles this person falls into. weather holds whole outfits for the four pupils; grown people are dressed by the weather add-on. ask is a change of clothes the likeness gate wants and only the director can allow: it is not applied.",
+ "howToRead": "One row a person. build holds the twenty saved build fields, person the kit's own fields beside them (headSize, stance, footwear, eyeHeight, eyeSpacing, mouthHeight). Clothes, skin and hair colours are what the game dresses them in today (rigs/villager-outfits-kit/outfits.json); `was` names what rig 13 proposes to change from rig 12's row, which is only ever the head, the hair's cut, the beard or the eye shape. fidgets are the idles this person falls into. weather holds whole outfits for the four pupils; grown people are dressed by the weather add-on. agreed is a change of clothes the likeness gate wanted and the director allowed, [old, new]: build already wears the new one. ask would be one still waiting for an answer, not applied; there is none.",
  "people": [
   {
    "key": "aunt_ginny",
@@ -291,7 +291,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "hips",
+    "stance": "easy",
     "footwear": "shoes",
     "eyeHeight": "mid",
     "eyeSpacing": "mid",
@@ -381,7 +381,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "hips",
+    "stance": "easy",
     "footwear": "shoes",
     "eyeHeight": "mid",
     "eyeSpacing": "close",
@@ -426,7 +426,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "hips",
+    "stance": "plain",
     "footwear": "rubber",
     "eyeHeight": "mid",
     "eyeSpacing": "mid",
@@ -599,7 +599,7 @@
     "shirt": "red",
     "hat": "ballcap",
     "hatCol": "teal",
-    "apronCol": "orange",
+    "apronCol": "white",
     "bottom": "trousers",
     "sex": "m",
     "frame": "lean"
@@ -620,11 +620,15 @@
     "hairStyle": "crop",
     "beard": "none"
    },
-   "ask": {
+   "agreed": {
+    "date": "2026-12-23",
     "clothes": {
-     "apronCol": "white"
+     "apronCol": [
+      "orange",
+      "white"
+     ]
     },
-    "why": "Monique and Dougie both stand at St Peters in orange under a teal cap (0.75). No face or haircut brings them under the likeness gate. Rig 12 proposed a dark rubber apron, but that makes Dougie read as Raymond (0.71); a white cannery apron clears both. It needs the director."
+    "why": "Monique and Dougie both stood at St Peters in orange under a teal cap (0.75). The director agreed a white cannery apron for Dougie. The game's own outfit table still has the old colour: see the intake page, section 3."
    }
   },
   {
@@ -705,7 +709,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "hips",
+    "stance": "easy",
     "footwear": "work",
     "eyeHeight": "mid",
     "eyeSpacing": "close",
@@ -751,7 +755,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "hips",
+    "stance": "plain",
     "footwear": "work",
     "eyeHeight": "mid",
     "eyeSpacing": "mid",
@@ -970,7 +974,7 @@
     "outfit": "slate",
     "shirt": "white",
     "hat": "ballcap",
-    "hatCol": "rust",
+    "hatCol": "white",
     "apronCol": "canvas",
     "bottom": "trousers",
     "sex": "m",
@@ -992,11 +996,15 @@
     "hairStyle": "mop",
     "beard": "stubble"
    },
-   "ask": {
+   "agreed": {
+    "date": "2026-12-23",
     "clothes": {
-     "hatCol": "white"
+     "hatCol": [
+      "rust",
+      "white"
+     ]
     },
-    "why": "Wendell and Lionel both stand at Nine Mile Creek in dark blue-grey under a rust cap (0.73). No face or haircut brings them under the likeness gate. Rig 12 proposed a white cap for Lionel; it needs the director."
+    "why": "Wendell and Lionel both stood at Nine Mile Creek in dark blue-grey under a rust cap (0.73). The director agreed a white cap for Lionel. The game's own outfit table still has the old colour: see the intake page, section 3."
    }
   },
   {
@@ -1167,7 +1175,7 @@
    "person": {
     "headSize": "big",
     "stance": "folded",
-    "footwear": "rubber",
+    "footwear": "yellowboots",
     "eyeHeight": "mid",
     "eyeSpacing": "mid",
     "mouthHeight": "low"
@@ -1303,7 +1311,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "hips",
+    "stance": "easy",
     "footwear": "rubber",
     "eyeHeight": "mid",
     "eyeSpacing": "mid",
@@ -1532,7 +1540,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "hips",
+    "stance": "easy",
     "footwear": "shoes",
     "eyeHeight": "mid",
     "eyeSpacing": "mid",
@@ -1847,7 +1855,7 @@
    },
    "person": {
     "headSize": "big",
-    "stance": "folded",
+    "stance": "easy",
     "footwear": "rubber",
     "eyeHeight": "mid",
     "eyeSpacing": "mid",

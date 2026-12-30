@@ -174,7 +174,7 @@
   clip('lookSea', { frames: 18, ms: 130, oneShot: true, group: 'wait', set: 'common', ends: IDLE_ENDS }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), k = hump(t, 0.02, 0.36, 0.66, 1), q = clamp01(t < 0.5 ? t / 0.36 : (1 - t) / 0.36); copy(I, J0); shift(I, K, 0.7 * k); lean(I, 3.5 * k, 0.6);
     look(I, key(t, [[0, 0], [0.26, -10], [0.38, -34], [0.44, -34], [0.64, 30], [0.72, 30], [0.92, 0], [1, 0]]), -4 * k); const s = 'R', A = J0.arms[s], from = handOf(I, K, s, A), P = [from, chestPt(I, K, VISOR.chest), headPt(I, K, VISOR.chin), headPt(I, K, VISOR.brow)], e = sm(q) * 3, i = Math.min(2, Math.floor(e));
     const E = [elOf(A, s), [0.6, -0.6, -0.6], [0.9, -0.1, -0.7], [0.95, 0.10, -0.75]]; if (q > 0) I.arms[s] = { w: inReach(I, K, s, lerp3(P[i], P[i + 1], e - i)), el: lerp3(E[i], E[i + 1], e - i) };
-    face(I, q >= 1 ? 'narrow' : 'open', q >= 1 ? 'knit' : 'flat', 'flat'); pin(I, { phase: q >= 1 ? 'looking out' : t < 0.5 ? 'hand up' : 'hand down', contact: { L: null, R: q >= 1 ? { what: 'own brow' } : null } }); });
+    face(I, q >= 1 ? 'half' : 'open', q >= 1 ? 'knit' : 'flat', 'flat'); pin(I, { phase: q >= 1 ? 'looking out' : t < 0.5 ? 'hand up' : 'hand down', contact: { L: null, R: q >= 1 ? { what: 'own brow' } : null } }); });
 
   /* cold hands: up to the mouth, a breath into them, a rub, and down */
   clip('warmHands', { frames: 18, ms: 120, oneShot: true, group: 'wait', set: 'common', ends: IDLE_ENDS }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), up = hump(t, 0.02, 0.24, 0.84, 1), blow = hump(t, 0.24, 0.32, 0.44, 0.52), rubK = hump(t, 0.50, 0.58, 0.80, 0.88), r = Math.sin(TAU * (t - 0.50) * 9) * rubK; copy(I, J0);
