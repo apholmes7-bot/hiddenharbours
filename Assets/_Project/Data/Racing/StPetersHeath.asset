@@ -75,7 +75,6 @@ MonoBehaviour:
   Markers:
   - {x: 98.60, y: -59.75}
   - {x: 88.29, y: -65.75}
-  - {x: 69.78, y: -65.61}
   - {x: 41.76, y: -57.95}
   - {x: -7.91, y: -48.51}
   - {x: -37.89, y: -24.42}
@@ -83,27 +82,27 @@ MonoBehaviour:
   - VehicleId: vehicle.utility_quad
     Times:
     - Name: Easy
-      Seconds: 75
+      Seconds: 80
     - Name: Fair
-      Seconds: 62
+      Seconds: 57
     - Name: Quick
-      Seconds: 52
+      Seconds: 45
   - VehicleId: vehicle.trike_200
     Times:
     - Name: Easy
-      Seconds: 88
+      Seconds: 95
     - Name: Fair
-      Seconds: 75
+      Seconds: 69
     - Name: Quick
-      Seconds: 64
+      Seconds: 54
   - VehicleId: vehicle.enduro_250
     Times:
     - Name: Easy
-      Seconds: 70
+      Seconds: 65
     - Name: Fair
-      Seconds: 56
+      Seconds: 45
     - Name: Quick
-      Seconds: 46
+      Seconds: 38
   RidingLine:
   - {x: 3.02, y: -9.41}
   - {x: 5.51, y: -9.26}
