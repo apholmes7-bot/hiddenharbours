@@ -30,6 +30,15 @@ MonoBehaviour:
   PendingUntilFlag: st_peters.weather_turned
   PendingDialogue: {fileID: 11400000, guid: c3f82c125c08472993659b3219517dde, type: 2}
   Opening:
+    Sale: {fileID: 11400000, guid: 5c44c122895e4595a5e20f55df8dabee, type: 2}
+    Stove: fixture.st_peters.ginny_cottage.stove
+    LowWater: "Next low water, {0}."
+    Breakfast: "Breakfast will be ready when you wake."
+    BookTitle: "GINNY'S BOOK"
+    Saving: "{0} put by. {1} more for Basil's dory."
+    Enough: "{0} put by. Enough for Basil's dory."
+    Launch: "She's ready to launch at the slip."
+    InOut: "Today, {0} in and {1} out."
     ShellfishLicenceId: license.clam
     ShellfishLine: "Get the Shellfish Licence from Marguerite at LeBlanc's. Ginny fronted the fee."
     DigLine: "Check {tide} for low tide. Dig at two squirts on the flats with the shovel from the mailbox."
@@ -41,12 +50,15 @@ MonoBehaviour:
     AskLine: "Ask Basil what she needs. The neighbours can spare it. Hold {act} at the slip to mend her."
     Jobs:
     - Gift: {fileID: 11400000, guid: 786fa411457e4752b352be1ba61d069f, type: 2}
+      NextJob: "Patch her with a plank and nails."
       AskLine: "Ask Odile at the Whelps cottage for a plank and nails. Hold {act} at the slip to patch her."
       WorkLine: "Bring the plank and nails to the slip. Hold {act} to patch the dory."
     - Gift: {fileID: 11400000, guid: b3e375a8771c48a39753cd2281e0b13c, type: 2}
+      NextJob: "Caulk the seam with oakum."
       AskLine: "Ask Rose on her step at the red saltbox at 7 am for oakum. Hold {act} at the slip to caulk."
       WorkLine: "Bring the oakum to the slip. Hold {act} to caulk the seam."
     - Gift: {fileID: 11400000, guid: 33d0ad19f52d45de8a9f77789c8e623a, type: 2}
+      NextJob: "Paint the dory."
       AskLine: "Ask Alban at the light for paint. Hold {act} at the slip to paint the dory."
       WorkLine: "Bring the paint to the slip. Hold {act} to paint the dory."
     LaunchLine: "She's sound. Press {act} at the slip to launch her."

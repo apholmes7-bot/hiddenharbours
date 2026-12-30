@@ -1,5 +1,12 @@
 namespace HiddenHarbours.Core
 {
+    /// <summary>The first worthwhile check, with no access to the catch.</summary>
+    public interface IPotTiming
+    {
+        string PotId { get; }
+        double SoakSeconds(double secondsPerDay);
+    }
+
     /// <summary>
     /// The pot LOCKER — pure, engine-free helpers over <see cref="SaveData.PotStock"/> (owned pots,
     /// counted per TrapDef id) and the honest availability derivation the trap loop gates on:

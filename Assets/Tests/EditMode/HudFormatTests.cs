@@ -64,13 +64,13 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void CatchCard_ShowsNameWeightAndValue()
         {
-            Assert.AreEqual("Atlantic Cod — 3.4 kg — ₲48!",
+            Assert.AreEqual("Atlantic Cod — 3.4 kg\nBase value ₲48!",
                 HudFormat.CatchCard("Atlantic Cod", 3.4f, 48));
-            Assert.AreEqual("Lobster — 1.0 kg — ₲1,200!",
+            Assert.AreEqual("Lobster — 1.0 kg\nBase value ₲1,200!",
                 HudFormat.CatchCard("Lobster", 1.0f, 1200), "weight is one decimal; value has thousands");
-            Assert.AreEqual("Catch — 500 g — ₲0!",
+            Assert.AreEqual("Catch — 500 g\nBase value ₲0!",
                 HudFormat.CatchCard("", 0.5f, -5), "a missing name and bad value are guarded; under a kilo reads in grams");
-            Assert.AreEqual("Rainbow Smelt — 40 g — ₲1!",
+            Assert.AreEqual("Rainbow Smelt — 40 g\nBase value ₲1!",
                 HudFormat.CatchCard("Rainbow Smelt", 0.04f, 1), "a smelt is never 0.0 kg");
         }
 
