@@ -163,7 +163,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (invitation != null)
                 {
                     Grab(picture);
-                    StringAssert.Contains(invitation.Split(' ')[0], presenter.VisibleText, id);
+                    Assert.AreEqual(invitation, presenter.VisibleText, id);
                 }
                 bool picked = false;
                 for (int i = 0; i < 80 && presenter.IsShowing; i++)
