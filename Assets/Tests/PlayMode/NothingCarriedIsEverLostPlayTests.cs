@@ -239,8 +239,16 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (string id in Things)
                 if (SavedCarriables.TryGet(id, out ISavedCarriable t) && t.Transform != null)
                     Object.DestroyImmediate(t.Transform.gameObject);
+            foreach (CarriableCatch fish in Object.FindObjectsByType<CarriableCatch>(FindObjectsInactive.Include))
+                Object.DestroyImmediate(fish.gameObject);
             _world.Clear();
             Interactables.Clear();
+        }
+
+        IEnumerable<CarriableCatch> LooseFish()
+        {
+            foreach (CarriableCatch fish in Object.FindObjectsByType<CarriableCatch>(FindObjectsInactive.Exclude))
+                if (fish.HasItem && _hands.Slots.SideOf(fish) == CarryHandSide.None) yield return fish;
         }
 
         static readonly string[] Things = { RodId, ShovelId, BucketId, HodId, ToteId };
@@ -265,6 +273,22 @@ namespace HiddenHarbours.Tests.PlayMode
             Hold(_ginny, "in Ginny's freezer");
             Hold(_camper, "in the camper freezer");
             foreach (string id in new[] { BucketId, HodId, ToteId }) Hold((IHold)Thing(id, after), "in " + id);
+            var lying = new HashSet<string>();
+            foreach (CarriableCatch fish in LooseFish())
+            {
+                Add(fish.Item, "on the ground");
+                lying.Add(fish.Id);
+                Assert.IsNotNull(GroundItemRows.Find(_save.Current, fish.Id), $"{after}: a fish on the ground with no row\n{Story()}");
+            }
+            // One left in the region he is not in waits in the save until he goes back.
+            var waiting = new List<CatchItem>();
+            foreach (GroundItemDto row in _save.Current.GroundItems)
+            {
+                if (!row.InstanceId.StartsWith("catch.loose.") || lying.Contains(row.InstanceId)) continue;
+                Assert.AreNotEqual(GameServices.CurrentRegionId, row.RegionId, $"{after}: {row.InstanceId} should lie here\n{Story()}");
+                HoldCatchCodec.Restore(StoredContainers.CatchIn(_save.Current, row.InstanceId), GameServices.CatchFactory, waiting);
+                foreach (CatchItem c in waiting) Add(c, "waiting on the ground elsewhere");
+            }
 
             var lost = _ledger.Keys.Except(seen.Keys).ToList();
             var extra = seen.Keys.Except(_ledger.Keys).ToList();
@@ -331,7 +355,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         IEnumerator Step(System.Random dice)
         {
-            switch (dice.Next(12))
+            switch (dice.Next(14))
             {
                 case 0: case 1: Land(dice); break;
                 case 2: case 3: case 4:
@@ -349,7 +373,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 case 9:
                 {
                     ICarriable held = dice.Next(2) == 0 ? _hands.Slots.Right : _hands.Slots.Left;
-                    if (held == null || held is CarriableCatch) break;
+                    if (held == null) break;
                     if (dice.Next(2) == 0)
                         _story.Add($"deck {held.DefId}: {_hands.TryPlaceOnDeck(held, _deck, new Vector3(0f, -1f + dice.Next(3), 0.5f), 0f)}");
                     else
@@ -366,6 +390,19 @@ namespace HiddenHarbours.Tests.PlayMode
                     _thereRoot.SetActive(!here);
                     GameServices.CurrentRegionId = here ? Here : There;
                     _story.Add("cross to " + GameServices.CurrentRegionId);
+                    break;
+                }
+                case 11:
+                    if (!_hands.TryPeekHand(out _)) break;
+                    StandAt(new Vector2(dice.Next(20), -9f));
+                    _story.Add($"set the fish down: {_hands.TryPlaceAhead((ICarriable)_hands.Slots.FirstOf(HandLoad.Catch))}");
+                    break;
+                case 12:
+                {
+                    CarriableCatch fish = LooseFish().FirstOrDefault();
+                    if (fish == null) break;
+                    StandAt(fish.transform.position);
+                    Press("a loose fish");
                     break;
                 }
                 default: yield return SaveAndLoad(); break;

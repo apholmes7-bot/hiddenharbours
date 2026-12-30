@@ -89,7 +89,11 @@ namespace HiddenHarbours.Player
                 !ReferenceEquals(GameServices.Hands, this)) return;
             if (ReferenceEquals(save, _groundSave) && _groundArrivals == SavedCarriables.Arrivals &&
                 string.Equals(here, _groundRegion, StringComparison.Ordinal)) return;
-            if (!ReferenceEquals(save, _groundSave)) SavedCarriables.ClearSetDown();   // another game: lay everything again
+            if (!ReferenceEquals(save, _groundSave))   // another game: lay everything again
+            {
+                SavedCarriables.ClearSetDown();
+                ForgetLooseCatch();
+            }
             _groundSave = save;
             _groundRegion = here;
             _groundArrivals = SavedCarriables.Arrivals;
@@ -97,6 +101,11 @@ namespace HiddenHarbours.Player
             for (int i = 0; i < save.GroundItems.Count; i++)
             {
                 GroundItemDto row = save.GroundItems[i];
+                if (IsLooseCatch(row.InstanceId))
+                {
+                    if (!LayLooseCatch(save, row, here)) _groundArrivals = -1;   // no fish can be rebuilt yet: ask again
+                    continue;
+                }
                 if (!SavedCarriables.TryGet(row.InstanceId, out ISavedCarriable thing) || thing.Transform == null ||
                     thing.AwayFromItsSpot || SavedCarriables.IsSetDown(thing)) continue;
                 if (string.Equals(row.RegionId, here, StringComparison.Ordinal)) LayBack(thing, row);

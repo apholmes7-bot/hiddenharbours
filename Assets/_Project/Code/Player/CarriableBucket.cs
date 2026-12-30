@@ -321,8 +321,8 @@ namespace HiddenHarbours.Player
         /// act, and it is the rung the belt pail already claims for the same reason. Otherwise the carried
         /// tool's two rungs, which close the pick-up/put-down loop with no mode flag.
         /// </summary>
-        public int Priority => HeldCatch() != null
-            ? InteractPriority.ToolTarget
+        public int Priority => HeldCatch() is CarriableCatch held
+            ? (!IsCarried && Accepts(held.Item) ? InteractPriority.NearContainer : InteractPriority.ToolTarget)
             : (IsCarried ? InteractPriority.Held : LooseRung());
 
         /// <summary>On your own two feet and on a boat's deck: set down aboard, the pail rides the hull at its

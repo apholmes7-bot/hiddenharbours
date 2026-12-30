@@ -206,6 +206,7 @@ namespace HiddenHarbours.Player
                        (TryGetComponent(out ClamBucket belt) && belt.TryAdd(item));
 
             CarriableCatch catchObject = CarriableCatch.Create(item, transform, EffectiveCatchArt);
+            catchObject.OnLifted(this);
             CarryHandSide preferred = side == CarryHandSide.Left ? CarryHandSide.Left : CarryHandSide.Right;
             if (_slots.TryTake(catchObject, cradle, preferred, out CarryHandSide actual) != HandSlotRefusal.None)
             {

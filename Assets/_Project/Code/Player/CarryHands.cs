@@ -416,6 +416,7 @@ namespace HiddenHarbours.Player
             }
 
             CarriableCatch catchObject = CarriableCatch.Create(item, transform, EffectiveCatchArt);
+            catchObject.OnLifted(this);
             CarryHandSide preferred = PreferredHand(catchObject);
             if (_slots.TryTake(catchObject, cradle, preferred, out CarryHandSide side) != HandSlotRefusal.None)
             {
@@ -589,6 +590,7 @@ namespace HiddenHarbours.Player
             _lastTaken = container;
             container.OnLifted(this);
             NoteTakenUp(container);
+            if (container is CarriableCatch fish) NoteCatchTakenUp(fish);
 
             container.Transform.SetParent(transform, worldPositionStays: false);
             ApplyCarriedPose();
@@ -640,6 +642,8 @@ namespace HiddenHarbours.Player
         // Out of his hands and onto the ground at a spot already found good.
         private CarryRefusal PlaceAshore(ICarriable thing, Vector2 spot)
         {
+            var fish = thing as CarriableCatch;
+            if (fish != null && !RoomForLooseCatch()) return CarryRefusal.TooMuchAbout;
             CarryHandSide side = _slots.SideOf(thing);
             Transform remembered = ParentFor(side);
             bool settles = side == CarryHandSide.Both && HandSlots.NeedsBothHands(thing);
@@ -666,6 +670,7 @@ namespace HiddenHarbours.Player
             thing.OnPlaced();
             if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
             NoteSetDownAshore(thing, spot, DrawnHeadingDegrees);
+            if (fish != null) NoteCatchSetDown(fish, spot);
             TakeBackSlung();
             // Where it lands is decided above; its picture follows his hands until the set-down lets go.
             if (settles) BeginSettle(thing, spot);
