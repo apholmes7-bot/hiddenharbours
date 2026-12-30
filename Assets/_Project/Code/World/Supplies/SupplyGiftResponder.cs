@@ -44,10 +44,18 @@ namespace HiddenHarbours.World
             if (hands == null || bag == null || gift.ItemIds == null || gift.ItemIds.Length == 0)
                 return SupplyGiftOutcome.NoBag;
 
+            return BagItems(save, hands, bag, gift.ItemIds);
+        }
+
+        // Errand rewards may be earned even if the player already owns another of the same item.
+        internal static SupplyGiftOutcome BagItems(ISaveService save, IShoppingBagHands hands,
+                                                    ShoppingBagDef bag, string[] ids)
+        {
+            if (hands == null || bag == null) return SupplyGiftOutcome.NoBag;
+            var data = save.Current;
             SupplyGiftOutcome room = Map(hands.CanBag(bag));
             if (room != SupplyGiftOutcome.Given) return room;
 
-            string[] ids = gift.ItemIds;
             using (save.DeferWrites())
             {
                 for (int i = 0; i < ids.Length; i++) SupplyLocker.Add(data, ids[i], 1);
