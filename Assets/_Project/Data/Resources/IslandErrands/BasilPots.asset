@@ -26,5 +26,5 @@ MonoBehaviour:
   Pot: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}
   ToSet: "Set {0} pots. Bait with herring."
   LastToSet: "Set 1 pot. Bait with herring."
-  CheckAt: "Set {0}. Check {1}"
+  CheckAt: "Set {0}, check {1}"
   CheckNow: "Set {0}. Check now."
