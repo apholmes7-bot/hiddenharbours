@@ -63,6 +63,29 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         static RoutineEntry Block(float hour, string station) => new RoutineEntry { StartHour = hour, StationId = station };
+
+        [Test]
+        public void TheLightKeepersRoutine_ImportsEveryStopAndItsFullWhyText()
+        {
+            // Check Unity's imported fields, including prose containing colons; a generic YAML
+            // parser's rejection alone is not evidence that Unity lost the keeper's schedule.
+            var routine = Load<RoutineDef>(KeepersFolder + "/AlbanDoucetRoutine.asset");
+            Assert.That(routine.Id, Is.EqualTo("routine.alban_doucet"));
+            CollectionAssert.AreEqual(new[] { 6f, 12f, 14f, 21f }, routine.Entries.Select(entry => entry.StartHour));
+            CollectionAssert.AreEqual(new[]
+            {
+                "station.st_peters.light_tower_door", "station.st_peters.light_yard",
+                "station.st_peters.light_tower_door", "station.st_peters.light_keepers_house"
+            }, routine.Entries.Select(entry => entry.StationId));
+            CollectionAssert.AreEqual(new[]
+            {
+                "the lamp is out and the glass wants cleaning: he is at the tower door all morning",
+                "dinner, and a look at the weather from the yard between the house and the tower",
+                "back to the tower: oil, wicks and the log until the light is lit",
+                "the light is turning and he is in for the night"
+            }, routine.Entries.Select(entry => entry.Why));
+        }
+
         static RoutineStationEntry Place(string id, float x, float y, float heading, bool indoors = false) =>
             new RoutineStationEntry { Id = id, Position = new Vector2(x, y), StandHeadingDegrees = heading, OutOfSight = indoors };
 

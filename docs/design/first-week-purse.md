@@ -2,7 +2,7 @@
 
 **Known shortfalls:** the ordinary player's rod is 0 coins short on day 3. The careful player's complete week is 0 coins short on day 7. The shellfish licence is funded on day 1. All three cash ledgers stay nonnegative; the careless player leaves 36 coins of planned food unfunded.
 
-These are conditional cash budgets for one carried pail per visited tide, not a maximum harvest or a successful playthrough. Finite shelf stock, travel and eating access can make the week harder. Proposed hull and repair prices are included; a cash milestone does not create an island seller for an unavailable item.
+These are conditional cash budgets for one carried bucket per visited tide, not a maximum harvest or a successful playthrough. Finite shelf stock, travel and eating access can make the week harder. The shipped broken-dory sale is included; repair materials are given in kind and carry no purchase charge or cash credit. A funded purchase does not prove collection, mending or launch.
 
 ## Careful
 
@@ -10,11 +10,11 @@ These are conditional cash budgets for one carried pail per visited tide, not a 
 |---|---:|---:|---:|---:|---:|---:|---|---:|
 | 1 | 2 | 0 | 40 | 92 | 9 | 0 | Shellfish licence; Rod; Bait lot | 8 |
 | 2 | 2 | 0 | 40 | 80 | 14 | 0 | - | 74 |
-| 3 | 2 | 0 | 40 | 80 | 14 | 0 | Dory (proposal); Patch plank (proposal); Copper nails (proposal); Oakum (proposal); Paint (proposal) | 0 |
-| 4 | 2 | 0 | 40 | 80 | 14 | 0 | Cod licence | 6 |
-| 5 | 2 | 0 | 40 | 80 | 14 | 0 | - | 72 |
-| 6 | 2 | 0 | 40 | 80 | 14 | 0 | - | 138 |
-| 7 | 1 | 0 | 20 | 40 | 14 | 0 | - | 164 |
+| 3 | 2 | 0 | 40 | 80 | 14 | 0 | Broken dory; Cod licence | 0 |
+| 4 | 2 | 0 | 40 | 80 | 14 | 0 | - | 66 |
+| 5 | 2 | 0 | 40 | 80 | 14 | 0 | - | 132 |
+| 6 | 2 | 0 | 40 | 80 | 14 | 0 | - | 198 |
+| 7 | 1 | 0 | 20 | 40 | 14 | 0 | - | 224 |
 
 Seven-day income: 532. Food paid: 93. Unfunded planned hunger relief: 0. Remaining cash shortfall, including missed food: 0.
 
@@ -27,10 +27,10 @@ Seven-day income: 532. Food paid: 93. Unfunded planned hunger relief: 0. Remaini
 | 3 | 1 | 0 | 20 | 40 | 14 | 0 | Bait lot | 20 |
 | 4 | 1 | 0 | 20 | 40 | 14 | 0 | - | 46 |
 | 5 | 1 | 0 | 20 | 40 | 14 | 0 | - | 72 |
-| 6 | 1 | 0 | 20 | 40 | 14 | 0 | Dory (proposal) | 18 |
-| 7 | 1 | 0 | 20 | 40 | 14 | 0 | Patch plank (proposal); Copper nails (proposal); Oakum (proposal) | 0 |
+| 6 | 1 | 0 | 20 | 40 | 14 | 0 | Broken dory | 18 |
+| 7 | 1 | 0 | 20 | 40 | 14 | 0 | - | 44 |
 
-Seven-day income: 292. Food paid: 93. Unfunded planned hunger relief: 0. Remaining cash shortfall, including missed food: 76.
+Seven-day income: 292. Food paid: 93. Unfunded planned hunger relief: 0. Remaining cash shortfall, including missed food: 16.
 
 ## Careless
 
@@ -44,7 +44,7 @@ Seven-day income: 292. Food paid: 93. Unfunded planned hunger relief: 0. Remaini
 | 6 | 1 | 1 | 0 | 0 | 0 | 14 | - | 0 |
 | 7 | 1 | 1 | 0 | 0 | 0 | 14 | - | 0 |
 
-Seven-day income: 132. Food paid: 57. Unfunded planned hunger relief: 3.95. Remaining cash shortfall, including missed food: 256.
+Seven-day income: 132. Food paid: 57. Unfunded planned hunger relief: 3.95. Remaining cash shortfall, including missed food: 196.
 
 ## First affordable purchase in the spending order
 
@@ -55,30 +55,37 @@ Food is budgeted each day before progression purchases. Days below include all e
 | Shellfish licence | 15 | Island counter | 1 | 1 | 1 |
 | Rod | 60 | Island counter | 1 | 2 | 4 |
 | Bait lot | 20 | Island shelf | 1 | 3 | - |
-| Dory (proposal) | 80 | PR 1539 | 3 | 6 | - |
-| Patch plank (proposal) | 24 | PR 1508 | 3 | 7 | - |
-| Copper nails (proposal) | 8 | PR 1508 | 3 | 7 | - |
-| Oakum (proposal) | 12 | PR 1508 | 3 | 7 | - |
-| Paint (proposal) | 16 | PR 1508 | 3 | - | - |
-| Cod licence | 60 | Island counter | 4 | - | - |
+| Broken dory | 80 | Island slip (slipsale.basils_dory) | 3 | 6 | - |
+| Cod licence | 60 | Island counter | 3 | - | - |
 
-Purchase list: 295 coins. Starting purse plus the one-time fronted fee: 20. Seven-day full ration budget: 93. The careful route needs 0 more coins at day 7; at the current one-coin clam price, that is the same number of additional saleable clams. Repeated trips within a tide could change this result; this model does not claim they are impossible.
+Purchase list: 235 coins. Starting purse plus the one-time fronted fee: 20. Seven-day full ration budget: 93. The careful route needs 0 more coins at day 7. Repeated trips within a tide could change this result; this model does not claim they are impossible.
+
+## Repair materials given in kind
+
+These are authored gifts, not zero-price shop purchases. Each giving supplies one of each listed item. The quantities below cover the mending plan, but no collection day or completed repair is credited by the cash model. Follow the clues, ask the giver with room in the carried bag, and carry the materials to the slip. The SupplyDef price is not charged and is not income or a resale allowance.
+
+| Material | Needed | Given | Giver | Gift data | Coins charged |
+|---|---:|---:|---|---|---:|
+| Patch plank (supply.patch_plank) | 1 | 1 | npc.odile_marchand | supplygift.st_peters_plank_and_nails | 0 |
+| Packet of copper nails (supply.copper_nails) | 1 | 1 | npc.odile_marchand | supplygift.st_peters_plank_and_nails | 0 |
+| Hank of oakum (supply.oakum) | 1 | 1 | npc.rose_macisaac | supplygift.st_peters_oakum | 0 |
+| Tin of linseed paint (supply.linseed_paint) | 1 | 1 | npc.alban_doucet | supplygift.st_peters_paint | 0 |
 
 ## The three written strategies
 
-All start at 07:30, then wake at 06:00 and turn in at 22:00 (the configured maximum 8-hour sleep). The licence is paid before retaining any clams. The placed shovel and pail are collected for free. Setup, walking, hand transfers and selling time are not simulated.
+All start at 07:30, then wake at 06:00 and turn in at 22:00 (the configured maximum 8-hour sleep). The licence is paid before retaining any clams. The placed shovel and bucket are collected for free. Setup, walking, hand transfers and selling time are not simulated.
 
 - Careful: visit every low-water cycle overlapping waking time, with one load of at most 20 clams per visit.
 - Ordinary: visit the first such window each day, with one load.
 - Careless: follow the ordinary route, miss days 2 and 5, and spend on one unnecessary bait lot before food as soon as he can. Buy the affordable units of the planned ration; show every unpaid unit as a food shortfall.
 
-Each visit uses the greatest exposed-hole count sampled during that awake window, capped by one pail. A hole yields one clam per tide. Tide cycle ids prevent counting a midnight tail as a fresh tide. The player carries and sells each load before the next visit; income is booked on that day. This assumes fresh, saleable catch and ordinary price factors. No fish income, gifts beyond the first fee, off-island trade, free working boat or resale windfall is credited.
+Each visit uses the greatest exposed-hole count sampled during that awake window, capped by one bucket. A hole yields one clam per tide. Tide cycle ids prevent counting a midnight tail as a fresh tide. The player carries and sells each load before the next visit; income is booked on that day. This assumes fresh, saleable catch and ordinary price factors. No fish income, cash gifts beyond the first fee, off-island trade, free working boat or resale windfall is credited. The repair gifts supply materials only; they do not increase the purse or finish a mending job.
 
 Hunger and tiredness advance minute by minute. Food is bought from available cash at waking and after a sale; a held food unit is eaten while awake once hunger can use its full relief. Sleep reduces tiredness but hunger keeps rising. Each visit occurs at the first minute attaining that window's greatest awake exposure. EffortGate checks the actual needs before awarding any clams. Refused visits produce no income. The careless route runs out of food money, and hunger refuses his later visits once the food money is gone.
 
 ## Tide and carry data
 
-World seed 12345; start season 1, day 1; 1800 seconds per game day. The tide is seed-independent; the seed is read and recorded, never randomly replaced. Mean 0 m, amplitude 2.2 m, phase 1 h, period 12.4206 h, lunar month 28 days, neap fraction 0.45. Read 76 placed holes and the carried pail's 20-unit capacity.
+World seed 12345; start season 1, day 1; 1800 seconds per game day. The tide is seed-independent; the seed is read and recorded, never randomly replaced. Mean 0 m, amplitude 2.2 m, phase 1 h, period 12.4206 h, lunar month 28 days, neap fraction 0.45. Read 76 placed holes and the carried bucket's 20-unit capacity.
 
 Low water here means at or below the region's mean level, not a safe bar crossing. Times are rounded to minutes. Hole exposure uses the shipped painted terrain and TidalExposure; awake counts use one-minute samples. The last column lists exposed holes / carried clams for each awake cycle, including evening windows whose minimum falls after bedtime.
 
@@ -106,8 +113,8 @@ The island buyer has price level 0.9 and demand 1. A clam has base value 8, elas
 
 ## Scope and regeneration
 
-This is a price-and-carry budget. It assumes the listed food and bait can be supplied; it does not promise shelf replenishment or subtract islanders' purchases. The cod licence has no island listing on this baseline. The dory and material offers are proposals, and physical pail sales and eating still have separate work in progress. Travel reach, safe routes, late sales, tide-window throughput, repairs, launch and the complete week need execution proof. The deficits above already exist under these optimistic access assumptions. No gameplay, asset, tuning or save change is made or required by this report.
+This is a price-and-carry budget. It assumes the listed food and bait can be supplied; it does not promise shelf replenishment or subtract islanders' purchases. The cod licence has an island counter listing. The rod's counter listing funds its price here; the missing shelf route is tracked separately. The broken dory has an island slip sale, and repair materials come from the three authored gift conversations. Travel reach, safe routes, late sales, tide-window throughput, repairs, launch and the complete week need execution proof. The deficits above already exist under these optimistic access assumptions. No gameplay, asset, tuning or save change is made or required by this report.
 
-The inputs are GameConfig, StPeters RegionDef, the scene's wallet/fee/market/pail/holes, the referenced PaintedHeightMap, the island seller and shelf definitions, catalogue licence/rod/bait/supply definitions, and FoodDefs. Only proposed prices are constants: PR 1539 for the hull and PR 1508 for one plank, one nail packet, one oakum and one paint tin.
+The inputs are GameConfig, StPeters RegionDef, the scene's wallet/fee/market/bucket/holes, the referenced PaintedHeightMap, the island seller and shelf definitions, catalogue licence/rod/bait/supply definitions, and FoodDefs. The hull price comes from SlipBoatSaleDef; SupplyGiftDefs and the station's DoryMendingDef supply the gift identities and required quantities. No hull or repair price is invented in the fixture.
 
 [FirstWeekPurseTests](../../Assets/Tests/EditMode/FirstWeekPurseTests.cs) renders this entire page and compares it byte-for-byte after newline normalization. Run its `WriteDocument` editor entry point to regenerate after reviewing changed data. The fixture reuses TideModel, TidalExposure, PaintedHeightMap, BodyMath, EffortGate, BaitShop, SellPricing, MarketMath and the existing SceneYaml reader. It complements BaitEconomyPacingTests, TidePacingInvariantTests, ClamRefinementsTests and the food content tests. Known target deficits have exact assertions; they are not skipped tests.
