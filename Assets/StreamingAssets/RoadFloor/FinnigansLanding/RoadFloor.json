@@ -13,7 +13,7 @@
   "roadPathRig4.js": "ffc3baf22d99821366cb76dc68d0c95ce7ebd4e7f236ee07cd1716abf8ae926d"
  },
  "network": "Assets/_Project/Data/Terrain/FinnigansLandingRoads/FinnigansLandingRoadNetwork.json",
- "networkSha256": "45366048d3c88d2996194084cbb5a2719b82b55d48df8071442fbb33565762d5",
+ "networkSha256": "3dd9853fdf690f8d02aa513d9099c1e1fbe49b4ea169cc1f3c8287caa5d652fe",
  "seed": 7,
  "size": 256,
  "metresPerChunk": 8,
@@ -88363,9 +88363,9 @@
     "albedo": "74eacd0def1abc2558513453cf973a0b210a9dcafe126321eec6a41baec44c55",
     "normal": "c7d17da53089c933180d022c56ea1dd06bbc125d951a8f791a1e0578b1e66964",
     "light": "68a5237fb069d8e72bbd617baad9f76ecb058f7ec473155521ccfe1be2af6d5b",
-    "detail": "2022448542f9b7ed6012224374747de815837a4cb0aca33f10ee5ac77747954f"
+    "detail": "c54776c62795df520117547fcbc28c01f61351ab53a2aa5efafe5c271a38e717"
    },
-   "bytes": 212309
+   "bytes": 212308
   },
   {
    "name": "c62_34",
@@ -94696,9 +94696,9 @@
     "albedo": "e9fe3befc731f07dc5e0752f86fcd1a5ac6af4664c9b79b44296a632e10a8649",
     "normal": "4ec1a0cfc4a5a5962d7cb227e5152f70e49babbb4efa841952c8670d6eee5494",
     "light": "e398dfbb62e77039a9cf9a401dd59e56b4cce06e2d40fc5d907c833ea0eef259",
-    "detail": "dcc031934fc76500edf014d218b17bb2a84d60e40b42be058e781dc2a942661c"
+    "detail": "69f2dd87ceeeba1ac70103b2d393131dbbf88991cc909caa61fa030476dc2b08"
    },
-   "bytes": 111824
+   "bytes": 111826
   },
   {
    "name": "c65_32",
@@ -95328,9 +95328,9 @@
     "albedo": "a9ff9f841de627eeea39fb5b6e541bdb5a9a3ee72ab035fca0342c5d6450d5f2",
     "normal": "31add915a9b0dd74a98b5c3a1caf9d2cd602b877073e45a9ec9f4c460c69c442",
     "light": "d23cb44522879d7e92c3f14837c829e4828440bfab96bb513a2d736a68039bdf",
-    "detail": "4cd08493068ccfd21affdef580bd27c2a89243541598f14583659a9036751f8e"
+    "detail": "ab019cabe20d98868d02cddc80d76588982c8644bfd0965b72bebf9f86550729"
    },
-   "bytes": 210022
+   "bytes": 210020
   },
   {
    "name": "c67_34",
@@ -96181,12 +96181,12 @@
    "heightMaxNear": 5.666793346405029,
    "pondMax": 1.2144726514816284,
    "sha256": {
-    "albedo": "042faf9aae726879e718672e9aadc988216c720f0e91567e815b6254230ce9e6",
-    "normal": "1166dc605d6afbc80abea7fc3cf99866fbe5f444ad37df38ed5d35018089f902",
-    "light": "1acf606829ec4990fb4469e0f8c7b10a370d34635b440cd7a8490bc5e9fd444c",
-    "detail": "cde26c52c172c113439a9e243fb8b6207b937dd8959c34dfb1d6f7dfb6c923fc"
+    "albedo": "9f1bfde98c03b50c07c19bce9cd0c2461243526c426f12bb1f6ad059518114d5",
+    "normal": "1d2bce7af31dffde5878a0d9cb53445f2bd12b9ddb8de882a3a18219cc7c10f1",
+    "light": "13cce5945440d256658f11e5020b15ba5e7bb3c0330ccc500d41610b025d5397",
+    "detail": "068d968b06116bde815d975c9710332ff039845980791e9d2a20627a629789dc"
    },
-   "bytes": 111597
+   "bytes": 116727
   },
   {
    "name": "c65_36",
@@ -96639,6 +96639,11 @@
     "#cea53f",
     "#d0a643",
     "#d6ac52",
+    "#8c928e",
+    "#aeb2ac",
+    "#d4d6cd",
+    "#d6d3c5",
+    "#dad2c1",
     "#4f5655",
     "#6c706c",
     "#8e8f87",
@@ -96711,12 +96716,12 @@
    "heightMaxNear": 5.659112930297852,
    "pondMax": 1.27668297290802,
    "sha256": {
-    "albedo": "f5525dc79dfe209fa3ac9d9e40d032bbcebaa1005d0be77a943a701aaf03dc70",
-    "normal": "f07969754bd9781a2808ad03821f1bd5798f135d66e88216e70c2e4509ebaab5",
-    "light": "452102176891113202f815dc25a4e992035c0a28a036574f362d8bfcf6bd353b",
-    "detail": "9b5564d8f40f5984cc22bd9e01e209fc7586ad81fcfbf0a09920685be8950e2f"
+    "albedo": "752790bb8396612d5f5c2bf962057fc794ee745f78f03132bc4cf7eb6c008f7f",
+    "normal": "5c31a2fb675a1b9b4de2edab94d185a3a28bfa3d46e062ec476e587d54d06a5d",
+    "light": "dfc5a1ee8f4396124a6b68f271048f1b7742cca3a518a5375026f55e6d75a3d9",
+    "detail": "139374942dc5d7bf5bd1f6323c3e9bbf52b19676c298af726680dd725f6fc42e"
    },
-   "bytes": 105927
+   "bytes": 111093
   },
   {
    "name": "c65_37",

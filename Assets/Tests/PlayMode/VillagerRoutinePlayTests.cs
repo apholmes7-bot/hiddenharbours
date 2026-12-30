@@ -222,6 +222,34 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;   // the shelter read, now certainly due
         }
 
+        // ---- who may be given something to say in passing ------------------------------------------
+
+        /// <summary>The chatter's own question of the schedule, asked of somebody standing at a place it knows: yes for a
+        /// neighbour, and no for the same person in the same place once they are only a passer-by.</summary>
+        [UnityTest]
+        public IEnumerator TheChatter_TakesANeighbourAtAKnownPlace_AndLeavesOutAPasserBy()
+        {
+            const string Known = "s.green_bench";
+            _stations.Configure(new[] { new RoutineStationEntry { Id = Known, Position = Green, LaneNodeName = "green", Why = "the green" },
+                                        new RoutineStationEntry { Id = "s.dooryard", Position = Lane, LaneNodeName = "lane", Why = "her own step" } });
+            RoutineDef routine = _villager.Routine;
+            routine.Entries = new[] { new RoutineEntry { StartHour = 8f, StationId = Known, Activity = RoutineActivity.Recreation },
+                                      new RoutineEntry { StartHour = 18f, StationId = "s.dooryard", Activity = RoutineActivity.Home } };
+            var npc = ScriptableObject.CreateInstance<NpcDef>();
+            _spawned.Add(npc);
+            npc.Id = "npc.playtest";
+            routine.Npc = npc;
+            _villager.Configure(routine, _stations, _lanes, _renderer);   // she plans her day over the new places
+            yield return AtSettled(12f);
+
+            var context = typeof(ChatterSchedule).GetMethod("Context", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.That(context, Is.Not.Null);
+            bool Takes() => (bool)context.Invoke(null, new object[] { _villager, null, null });
+            Assert.That(Takes(), Is.True, "a neighbour standing on the green may chat");
+            npc.PasserBy = true;
+            Assert.That(Takes(), Is.False, "a passer-by has no voice, wherever they stand");
+        }
+
         // ---- she plans herself, once the services are up -------------------------------------------
 
         [UnityTest]
