@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-327995289691600573
+--- !u!43 &-9013088374221672465
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -195,7 +195,7 @@ MonoBehaviour:
   SourceFaceBuilder: byId('sailing_dinghy').partFaces('sail',{hoist:0.5,awa:60,aws:10,main:0.7,frame:2,rudder:0.3,crew:1}).concat(DinghyIso.byId('sailing_dinghy').partFaces('rudder',{hoist:0.5,awa:60,aws:10,main:0.7,frame:2,rudder:0.3,crew:1}).filter(function(f){return
     f.mat==='spar';})).map(function(f){var ids=DinghyIso.geometry().ids,n=null;for(var
     k in ids)if(ids[k]===f.lv)n=k;return Object.assign({},f,{lv:n});})
-  Mesh: {fileID: -327995289691600573}
+  Mesh: {fileID: -9013088374221672465}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:

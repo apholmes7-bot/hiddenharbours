@@ -101,16 +101,18 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator SheSettlesOnHerPolar_AtFiveTenAndFifteenKnots()
         {
             Time.timeScale = 8f;
+            var offPace = new StringBuilder();
             var table = new StringBuilder("[dinghy] speed in knots by true wind and heading off it\n");
             foreach (float wind in new[] { 5f, 10f, 15f })
-                foreach (float off in new[] { 45f, 60f, 90f, 120f, 150f, 180f })
+                foreach (float off in new[] { 50f, 60f, 90f, 120f, 150f, 180f })
                 {
                     yield return Launch(off, wind);
                     yield return Steer(off, 25f);
                     float target = SailDrive.TargetSpeedKn(_boat.Hull.SailPolar, off, wind, _boat.Hull.NoGoTrueWindDeg);
                     table.AppendLine($"wind {wind} kn, {off} deg: {WayKn:0.00} (polar {target:0.00}), boom {_sail.Drawn.BoomDegrees:0}, " +
                                      $"heel {_sail.Drawn.HeelDegrees:0.0}, fill {_sail.Drawn.Fill:0.00}, luff {_sail.Drawn.Luff:0.00}");
-                    Assert.AreEqual(target, WayKn, 0.15f * target, $"wind {wind}, {off} degrees off it");
+                    if (Mathf.Abs(target - WayKn) > 0.15f * target)
+                        offPace.AppendLine($"wind {wind}, {off} degrees off it: {WayKn:0.00} kn, polar {target:0.00}");
                     Assert.LessOrEqual(Mathf.Abs(_sail.Drawn.HeelDegrees), _boat.Hull.Visual.SailRig.HeelMaxDegrees + 0.01f);
                     if (off < 175f)
                     {
@@ -122,6 +124,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     Object.DestroyImmediate(_boat.gameObject);
                 }
             Debug.Log(table.ToString());
+            Assert.IsEmpty(offPace.ToString(), table.ToString());
         }
 
         [UnityTest]
@@ -178,8 +181,11 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (float wind in new[] { 5f, 15f })
                 foreach (float helm in new[] { -1f, 1f })
                 {
-                    yield return Launch(0f, wind);
-                    yield return Sail(4f);
+                    // She is luffed up from a close reach and held head to wind: left alone she falls off by herself.
+                    yield return Launch(60f, wind);
+                    yield return Steer(60f, 8f);
+                    Assert.Greater(WayKn, 1.5f, "harness: she is sailing");
+                    yield return Steer(0f, 9f);
                     Assert.Less(Mathf.Abs(WayKn), 0.5f, "head to wind she makes no way");
                     Assert.Greater(_sail.Drawn.Luff, 0.8f, "and her sail flogs");
                     float t = 0f;

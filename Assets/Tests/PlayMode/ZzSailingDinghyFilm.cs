@@ -123,6 +123,15 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Clock = clock;
             GameServices.Config = clock.Config;
             yield return _stage.SetNight(11);
+            // The first bright day of the scene's own weather, so she and the water can be seen.
+            for (int day = 1; day < 60; day++)
+            {
+                clock.SeekTo((day + 11.0 / 24.0) * clock.Config.SecondsPerDay);
+                EnvironmentSample e = GameServices.Environment.Sample();
+                if (e.Visibility < 0.97f || e.SeaState01 > 0.35f) continue;
+                Debug.Log($"[dinghy film] day {day}: visibility {e.Visibility:0.00}, sea {e.SeaState01:0.00}");
+                break;
+            }
 
             var picker = Object.FindAnyObjectByType<DevBoatPicker>();
             var sw = Object.FindAnyObjectByType<ControlSwitcher>();
@@ -151,6 +160,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _follow = Object.FindFirstObjectByType<CameraFollow>();
             Transform target = _follow.Target;
             float smooth = _follow.Smooth;
+            Camera.main.aspect = 16f / 9f;
             yield return _stage.FrameOn(_boat.transform.position);
             _follow = _stage.Camera.GetComponent<CameraFollow>();
             _follow.Target = target != null ? target : _boat.transform;

@@ -187,25 +187,3 @@ MonoBehaviour:
     Offset: -1
     _hasDitherWeight: 1
     _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4293258216
-    - serializedVersion: 2
-      rgba: 4293258216
-    Offset: 0
-    _hasDitherWeight: 1
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4282409071
-    - serializedVersion: 2
-      rgba: 4283661197
-    - serializedVersion: 2
-      rgba: 4284978601
-    - serializedVersion: 2
-      rgba: 4286558147
-    - serializedVersion: 2
-      rgba: 4288267991
-    Offset: -1
-    _hasDitherWeight: 1
-    _ditherWeight: 0
