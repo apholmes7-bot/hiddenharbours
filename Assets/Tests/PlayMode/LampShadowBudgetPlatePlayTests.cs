@@ -259,6 +259,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 from = a.WorldOrigin + (a.WorldOrigin - b.WorldOrigin).normalized * (a.ReachMetres * 0.95f);
             Vector2 to = a.WorldOrigin + new Vector2(0f, -0.4f);
             Put(to);
+            yield return _stage.ReFrameOn(Vector2.Lerp(from, to, 0.5f));   // only shadows in the view are ranked
             sys.PublishFrame(_stage.Camera, true);
             int hisRank = -1;
             for (int i = 0; i < sys.ActiveShadowCount && hisRank < 0; i++)
@@ -293,7 +294,6 @@ namespace HiddenHarbours.Tests.PlayMode
             int last = hisRank;
             Note($"walk: his pair ranks {hisRank} under {a.name}; pool cut to {tight.MaxShadows}");
             Put(from);
-            yield return _stage.ReFrameOn(Vector2.Lerp(from, to, 0.5f));
             const int steps = 60;
             float prev = -1f, worstJump = 0f, worstTotalJump = 0f, prevTotal = -1f;
             int swaps = 0;

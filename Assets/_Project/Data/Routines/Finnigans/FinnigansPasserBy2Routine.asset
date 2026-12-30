@@ -26,6 +26,16 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+  - StartHour: 10
+    StationId: station.finnigans.exchange_corner
+    Activity: 3
+    Why: on the corner, looking at the freight quay
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
   - StartHour: 12
     StationId: station.finnigans.chapel_walk
     Activity: 3
@@ -36,7 +46,17 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 16
+  - StartHour: 14.5
+    StationId: station.finnigans.hotel_kerb
+    Activity: 3
+    Why: at the kerb by the hotel, waiting
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 16.5
     StationId: station.finnigans.fish_stall
     Activity: 2
     Why: at the fish stall

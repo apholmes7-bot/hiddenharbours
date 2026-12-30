@@ -17,7 +17,7 @@ MonoBehaviour:
   Npc: {fileID: 11400000, guid: ebc614cd3634c509c2938a9700681da2, type: 2}
   Entries:
   - StartHour: 9
-    StationId: station.finnigans.hotel_walk
+    StationId: station.finnigans.hotel_walk_2
     Activity: 3
     Why: outside the hotel, looking at the harbour
     Uninterruptible: 0
@@ -30,6 +30,16 @@ MonoBehaviour:
     StationId: station.finnigans.flower_stall
     Activity: 2
     Why: at the flower stall
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 13
+    StationId: station.finnigans.chapel_bench_2
+    Activity: 3
+    Why: by the bench at the chapel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -50,6 +60,16 @@ MonoBehaviour:
     StationId: station.finnigans.rail_middle
     Activity: 3
     Why: at the rail, watching the water
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 20.5
+    StationId: station.finnigans.hotel_window
+    Activity: 3
+    Why: reading the board by the hotel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
