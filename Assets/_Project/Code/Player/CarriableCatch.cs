@@ -35,7 +35,7 @@ namespace HiddenHarbours.Player
     /// candidate that offers that. Hands are freed by stacking, not by dropping.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class CarriableCatch : MonoBehaviour, ICarriable, ICarryAnchored, IHandLoad
+    public sealed partial class CarriableCatch : MonoBehaviour, ICarriable, ICarryAnchored, IHandLoad
     {
         [SerializeField] private SpriteRenderer _renderer;
 
@@ -124,6 +124,7 @@ namespace HiddenHarbours.Player
             carriable._renderer = sr;
             carriable._item = item;
             carriable._hasItem = true;
+            carriable.NameActs();
             carriable._art = art;
             // SIZED: the size rung of the species closest to this catch's weight, so a 2 kg cod is held
             // as the small cod drawing and a 12 kg one as the large. A rung with no held sheet falls
@@ -293,9 +294,9 @@ namespace HiddenHarbours.Player
 
         /// <summary>Nothing to remember — a catch has no Y-sort of its own to stand down (it never lies on
         /// the ground) and no hands to bind to (only one thing ever creates it).</summary>
-        public void OnLifted(ICarrier carrier) { }
+        public void OnLifted(ICarrier carrier) => InHand(carrier as IFishCarrier);
 
         /// <inheritdoc/>
-        public void OnPlaced() { }
+        public void OnPlaced() => OnTheGround();
     }
 }

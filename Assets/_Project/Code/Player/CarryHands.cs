@@ -416,6 +416,7 @@ namespace HiddenHarbours.Player
             }
 
             CarriableCatch catchObject = CarriableCatch.Create(item, transform, EffectiveCatchArt);
+            catchObject.OnLifted(this);
             CarryHandSide preferred = PreferredHand(catchObject);
             if (_slots.TryTake(catchObject, cradle, preferred, out CarryHandSide side) != HandSlotRefusal.None)
             {
@@ -519,6 +520,7 @@ namespace HiddenHarbours.Player
                 RememberParent(side, _slungParent);
                 _slungParent = null;
                 _lastTaken = slung;
+                NoteTakenUp(slung);
                 ApplyCarriedPose();
             }
             else
@@ -588,6 +590,7 @@ namespace HiddenHarbours.Player
             _lastTaken = container;
             container.OnLifted(this);
             NoteTakenUp(container);
+            if (container is CarriableCatch fish) NoteCatchTakenUp(fish);
 
             container.Transform.SetParent(transform, worldPositionStays: false);
             ApplyCarriedPose();
@@ -607,7 +610,7 @@ namespace HiddenHarbours.Player
         /// </summary>
         public CarryRefusal TryPlace(ICarriable thing, bool aboard)
         {
-            if (!aboard) return TryPlace(thing);
+            if (!aboard) return TryPlaceAhead(thing);
             if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
                 return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
             return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
@@ -633,8 +636,15 @@ namespace HiddenHarbours.Player
             CarryHandSide side = _slots.SideOf(thing);
             CarryRefusal refusal = CarryMath.CanPlace(side != CarryHandSide.None,
                                                       TidalWalkability.IsWalkableNow(feet));
-            if (refusal != CarryRefusal.None) return refusal;
+            return refusal != CarryRefusal.None ? refusal : PlaceAshore(thing, feet);
+        }
 
+        // Out of his hands and onto the ground at a spot already found good.
+        private CarryRefusal PlaceAshore(ICarriable thing, Vector2 spot)
+        {
+            var fish = thing as CarriableCatch;
+            if (fish != null && !RoomForLooseCatch()) return CarryRefusal.TooMuchAbout;
+            CarryHandSide side = _slots.SideOf(thing);
             Transform remembered = ParentFor(side);
             bool settles = side == CarryHandSide.Both && HandSlots.NeedsBothHands(thing);
             Forget(thing);
@@ -655,14 +665,15 @@ namespace HiddenHarbours.Player
                                : null;
             thing.Transform.SetParent(parent, worldPositionStays: false);
             if (parent == null) LeaveInThisRegion(thing.Transform.gameObject);
-            thing.Transform.position = feet;
+            thing.Transform.position = spot;
 
             thing.OnPlaced();
             if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
-            NoteSetDownAshore(thing, feet, DrawnHeadingDegrees);
+            NoteSetDownAshore(thing, spot, DrawnHeadingDegrees);
+            if (fish != null) NoteCatchSetDown(fish, spot);
             TakeBackSlung();
             // Where it lands is decided above; its picture follows his hands until the set-down lets go.
-            if (settles) BeginSettle(thing, feet);
+            if (settles) BeginSettle(thing, spot);
             return CarryRefusal.None;
         }
 

@@ -192,8 +192,10 @@ namespace HiddenHarbours.Player
         /// "a <c>CarriableBucket</c> is", so any future carried hold gets the same courtesy with no edit
         /// here.</para>
         /// </summary>
-        private static bool CarryingAPail()
-            => CarriedItem.Held(GameServices.Hands, HandLoad.Container) != null;
+        private static bool CarryingAPail() => CarryingAPail(out _);
+
+        internal static bool CarryingAPail(out ICarriable pail)
+            => (pail = CarriedItem.Held(GameServices.Hands, HandLoad.Container)) != null;
 
         /// <summary>Only offered with something in your hands to put in (see <see cref="IsAvailable"/>),
         /// so the words can assume it.</summary>
@@ -206,7 +208,7 @@ namespace HiddenHarbours.Player
         /// <c>GameServices.Hands?.Carried as CarriableCatch</c>, which was right while there was one slot
         /// and now reads only the hand she filled LAST. That helper also answers the fake-null question
         /// for us: every read on the way out is laundered, so a destroyed catch is a REAL null here.</para></summary>
-        private static CarriableCatch HeldCatch()
+        internal static CarriableCatch HeldCatch()
             => CarriedItem.Held(GameServices.Hands, HandLoad.Catch) as CarriableCatch;
 
         /// <summary>The press: stack what is in her hands, or say why it did not go in.</summary>

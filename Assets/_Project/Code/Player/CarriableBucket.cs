@@ -321,8 +321,8 @@ namespace HiddenHarbours.Player
         /// act, and it is the rung the belt pail already claims for the same reason. Otherwise the carried
         /// tool's two rungs, which close the pick-up/put-down loop with no mode flag.
         /// </summary>
-        public int Priority => HeldCatch() != null
-            ? InteractPriority.ToolTarget
+        public int Priority => HeldCatch() is CarriableCatch held
+            ? (!IsCarried && Accepts(held.Item) ? InteractPriority.NearContainer : InteractPriority.ToolTarget)
             : (IsCarried ? InteractPriority.Held : LooseRung());
 
         /// <summary>On your own two feet and on a boat's deck: set down aboard, the pail rides the hull at its
@@ -365,8 +365,9 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            if (HeldCatch() != null)
+            if (HeldCatch() is CarriableCatch fish)
             {
+                if (Accepts(fish.Item) && fish.TakesPress(this, actor)) return;
                 Stow();
                 return;
             }
@@ -413,7 +414,8 @@ namespace HiddenHarbours.Player
         private CarriableCatch HeldCatch()
         {
             ResolveHands();
-            return CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
+            var held = CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
+            return held != null && held.HasItem && UsedUnits < CapacityUnits ? held : null;
         }
 
         // ---- which of two held things to set down (the choice list) -------------------------------
@@ -491,11 +493,11 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>Puts the saved catch back exactly (the codec's restore: a species that no longer resolves
-        /// is skipped, a protected one goes back in the water) and redraws the fill.</summary>
+        /// is skipped, a protected one goes back in the water) and redraws the fill. All of it, even past the
+        /// capacity: it was legal when it was saved, and an over-full bucket only refuses more.</summary>
         public void LoadContents(IReadOnlyList<HeldCatchDto> catchRows, float litres)
         {
             HoldCatchCodec.Restore(catchRows, GameServices.CatchFactory, _items);
-            if (_items.Count > CapacityUnits) _items.RemoveRange(CapacityUnits, _items.Count - CapacityUnits);
             HoldCatchFillSource fill = GetComponent<HoldCatchFillSource>();
             if (fill != null) fill.Refresh();
         }
