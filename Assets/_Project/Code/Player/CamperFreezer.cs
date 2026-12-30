@@ -155,7 +155,7 @@ namespace HiddenHarbours.Player
 
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
 
-        public void Interact(in InteractActor actor) { if (CanReach(actor)) Exchange(); }
+        public void Interact(in InteractActor actor) { if (CanReach(actor) && !(IsOpen && FreezerExchange.LeftToTheFish(this, actor))) Exchange(); }
 
         /// <summary>The <see cref="GinnyFreezer"/> exchange: a full pail goes in, an empty pail comes away full.</summary>
         public void Exchange()

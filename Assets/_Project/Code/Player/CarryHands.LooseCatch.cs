@@ -20,6 +20,32 @@ namespace HiddenHarbours.Player
 
         CarryRefusal IFishCarrier.SetFishDown(CarriableCatch fish) => TryPlaceAhead(fish);
 
+        private InteractChoiceList _fishActs;
+        private bool _toldOfFishActs;
+        private Func<bool> _actKeyDown;
+
+        InteractChoiceList IFishCarrier.FishActs => _fishActs ??= new InteractChoiceList();
+
+        bool IFishCarrier.ActKeyDown => (_actKeyDown ??= DeviceActKey())();
+
+        /// <summary>Stand in for the interact key (tests).</summary>
+        public void UseActKey(Func<bool> isDown) => _actKeyDown = isDown;
+
+        // The Interact action itself, so any device bound to it taps and holds alike.
+        private static Func<bool> DeviceActKey()
+        {
+            UnityEngine.InputSystem.InputAction act =
+                InputBindings.Action(InputBindings.Map(InputBindings.WalkMap), DeviceWalkIntentSource.InteractAction);
+            return () => act != null && act.IsPressed();
+        }
+
+        void IFishCarrier.TellOfFishActs()
+        {
+            if (_toldOfFishActs) return;
+            _toldOfFishActs = true;
+            EventBus.Publish(new DevNotice(CarriableCatch.HoldForMoreLine));
+        }
+
         private const string LooseCatchPrefix = "catch.loose.";
 
         [Tooltip("How many loose fish may lie about at once, everywhere together. The save keeps a fixed number " +

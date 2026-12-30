@@ -365,8 +365,9 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            if (HeldCatch() != null)
+            if (HeldCatch() is CarriableCatch fish)
             {
+                if (Accepts(fish.Item) && fish.TakesPress(this, actor)) return;
                 Stow();
                 return;
             }

@@ -181,7 +181,7 @@ namespace HiddenHarbours.Player
 
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
 
-        public void Interact(in InteractActor actor) { if (CanReach(actor)) Exchange(); }
+        public void Interact(in InteractActor actor) { if (CanReach(actor) && !FreezerExchange.LeftToTheFish(this, actor)) Exchange(); }
 
         /// <summary>Carrying catch → it all goes in (what fits). Empty-handed → the lot comes out
         /// (what fits), ambient again. Public so tests drive it without input.</summary>

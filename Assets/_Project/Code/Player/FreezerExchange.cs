@@ -37,6 +37,11 @@ namespace HiddenHarbours.Player
             return asked == Offer.Put ? PutLabel : asked == Offer.Take ? TakeLabel : UseLabel;
         }
 
+        /// <summary>A fish in his hand is put in by a tap, and a hold offers the other choices.</summary>
+        internal static bool LeftToTheFish(IHold freezer, in InteractActor actor)
+            => Asked(freezer) == Offer.Put && ClamBucket.HeldCatch() is CarriableCatch fish
+               && fish.TakesPress(freezer as IInteractable, actor);
+
         /// <summary>Everything he has on him into the freezer. <paramref name="had"/>: was there anything?</summary>
         internal static int Deposit(ClamBucket belt, IHold freezer, out bool had)
         {
