@@ -1,0 +1,55 @@
+{
+  "occupants": [
+    "player",
+    "active_round"
+  ],
+  "parked": {
+    "occupied": false,
+    "lights": false
+  },
+  "indicator": {
+    "clock": "world_ms",
+    "periodMs": 800,
+    "onFraction": 0.5
+  },
+  "beacon": {
+    "stepMs": 125,
+    "strength": [
+      1,
+      0.5,
+      0,
+      1,
+      0.5,
+      0,
+      0,
+      0
+    ]
+  },
+  "paneStrength": {
+    "dome": 0.54,
+    "dash": 0.42
+  },
+  "fit": {
+    "marginM": 0.015,
+    "requireListedFit": true,
+    "proposeChangesOnlyForRegularDriver": true,
+    "bodies": [
+      "fisher",
+      "ginny",
+      "skipper",
+      "nan",
+      "deckboss",
+      "packer",
+      "cutter",
+      "hand",
+      "boy",
+      "girl"
+    ],
+    "heads": [
+      "regular",
+      "large",
+      "big",
+      "huge"
+    ]
+  }
+}
