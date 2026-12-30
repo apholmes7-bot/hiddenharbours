@@ -34,17 +34,28 @@ MonoBehaviour:
   - HullIds:
     - boat.lobster_boat
     Panel:
-      Sheet: {fileID: 2800000, guid: 606ea4b8750066e419676259351991d4, type: 3}
+      Sheet: {fileID: 2800000, guid: e7e69a069d7978b49b32d7fb4da1f0c3, type: 3}
       At: {x: 0, y: 0}
       Cell: {x: 1280, y: 144}
     Sill:
-      Sheet: {fileID: 2800000, guid: 9d4a3abb972a47c4c83e808a665a840c, type: 3}
+      Sheet: {fileID: 0}
       At: {x: 0, y: 0}
-      Cell: {x: 1280, y: 8}
+      Cell: {x: 0, y: 0}
     Trim:
-      Sheet: {fileID: 2800000, guid: 1bd121e82cf36c247a6bb5b907fcb330, type: 3}
-      At: {x: 56, y: 13}
-      Cell: {x: 1166, y: 117}
+      Sheet: {fileID: 0}
+      At: {x: 0, y: 0}
+      Cell: {x: 0, y: 0}
+    HullLine:
+      Sheet: {fileID: 2800000, guid: 1d87b02debf2a9e4f8e05880495a81bb, type: 3}
+      At: {x: 60, y: 11}
+      Cell: {x: 1152, y: 122}
+    HullLineRamp: 6
+    Ledges:
+    - OwnerId: 
+      Things:
+        Sheet: {fileID: 2800000, guid: caee981e1f8124441b684a2835eed67a, type: 3}
+        At: {x: 526, y: 22}
+        Cell: {x: 220, y: 38}
     LeftOfWheel:
     - Kind: 0
       Width: 16
@@ -127,14 +138,14 @@ MonoBehaviour:
       Switches: []
   Wheel: {fileID: 11400000, guid: e827a4cd40dab404cb0fabf7164f0271, type: 2}
   Tile:
-    Sheet: {fileID: 2800000, guid: a831fa3e3cc7c894ab80e4aee1252862, type: 3}
+    Sheet: {fileID: 2800000, guid: 54f73776a160bb94b82a1a988c1ef9e4, type: 3}
     At: {x: 0, y: 0}
     Cell: {x: 64, y: 144}
   Caps:
-    Sheet: {fileID: 2800000, guid: 4201754bacaaf584b951f5e8366b7bbf, type: 3}
+    Sheet: {fileID: 2800000, guid: 07c0809521cd1df4f8e6b49eee1abaae, type: 3}
     At: {x: 0, y: 0}
     Cell: {x: 16, y: 144}
-  PlateSheet: {fileID: 2800000, guid: 7ef039f7d720cc049902110df8cefa82, type: 3}
+  PlateSheet: {fileID: 2800000, guid: cdce3f37f81e6094aae43d2598a9e22c, type: 3}
   Plates:
   - Width: 64
     BlankX: 0

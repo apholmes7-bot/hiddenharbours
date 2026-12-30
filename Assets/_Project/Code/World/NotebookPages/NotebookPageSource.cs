@@ -28,6 +28,12 @@ namespace HiddenHarbours.World
         public Func<float> LengthCoefficient = () => GameConfig.DefaultFishLengthPerKgCubeRootMeters;
         public Func<float> SecondsPerDay = () => GameConfig.DefaultSecondsPerDay;
 
+        /// <summary>Which regions' maps are in the book; the only place that decides it.</summary>
+        public ILocalMapRegions Reached = new PresentRegionOnly();
+        public Func<string, LocalMapDef> Map = _ => null;
+        /// <summary>Where she is as the map knows it; the book sets it to its own.</summary>
+        public Func<LocalMapSpot> Spot = () => default;
+
         /// <summary>The shipped pages over the running game.</summary>
         public static NotebookPageSource Game()
         {
@@ -43,7 +49,16 @@ namespace HiddenHarbours.World
                 Seconds = () => GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d,
                 LengthCoefficient = () => GameServices.FishLengthPerKgCubeRootMeters,
                 SecondsPerDay = () => GameServices.SecondsPerDay,
+                Reached = new ReachedRegions(NotebookContentSource.Flags(), MappedRegions()),
+                Map = region => Resources.Load<LocalMapDef>(LocalMapDef.KeyFor(region)),
             };
+        }
+
+        private static IReadOnlyList<string> MappedRegions()
+        {
+            LocalMapDef[] maps = Resources.LoadAll<LocalMapDef>(LocalMapDef.ResourcesFolder);
+            Array.Sort(maps, (a, b) => string.CompareOrdinal(a.Title, b.Title));
+            return Array.ConvertAll(maps, m => m.RegionId);
         }
 
         private static NotebookSea SeaNow()
@@ -59,7 +74,7 @@ namespace HiddenHarbours.World
         /// <summary>
         /// The book's tabs with the drawn pages in them. CATCH, SEEN, PHOTO, TIDE and HOW are drawn; what was
         /// written on a tab before stays in the book, after the drawings (the tide's reading lesson behind the
-        /// tide, the gear lessons behind the how-tos). There is no MAP tab until there is a map.
+        /// tide, the gear lessons behind the how-tos). While she has last stood ashore in a region without a paper map there is no MAP tab.
         /// </summary>
         public List<NotebookTab> Weave(IReadOnlyList<NotebookTab> written, IReadOnlyList<CaughtSpeciesEntry> caught,
                                        IReadOnlyList<NotebookPhotoEntry> photos, NotebookFit fit)
@@ -78,6 +93,14 @@ namespace HiddenHarbours.World
             SaveData save = Save();
             int cols = fit.Cols, lines = fit.Lines;
             float coefficient = LengthCoefficient(), secondsPerDay = SecondsPerDay();
+
+            // The map of the shore she last stood on is the one that opens; where that region has none, there is no tab.
+            string shore = Spot().Region;
+            List<LocalMapView> maps = LocalMapPages.Views(Reached.Reached(shore), Map, fit);
+            if (maps.Exists(m => m.Map.RegionId == shore))
+                tabs.Add(new NotebookTab(NotebookContent.TabMap, NotebookPageStrings.TabMap, NotebookPageKind.Map, null,
+                                         () => LocalMapPages.Draw(maps, cols, lines),
+                                         () => LocalMapPages.OpensAt(maps, Spot())));
 
             if (Sea() != null || tideNotes.Count > 0)
                 tabs.Add(new NotebookTab(NotebookContent.TabTide, NotebookPageStrings.TabTide, NotebookPageKind.Tide,

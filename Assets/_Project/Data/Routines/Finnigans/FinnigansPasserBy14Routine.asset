@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: FinnigansPasserBy14Routine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.finnigans_passer_by_14
+  RegionId: region.finnigans_landing
+  Npc: {fileID: 11400000, guid: 7003db5370ad9cc55abaf1e26d256034, type: 2}
+  Entries:
+  - StartHour: 8
+    StationId: station.finnigans.hotel_walk
+    Activity: 3
+    Why: outside the hotel, looking at the harbour
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 9.5
+    StationId: station.finnigans.stores_window_2
+    Activity: 2
+    Why: at the hardware window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 11
+    StationId: station.finnigans.grocer_walk_2
+    Activity: 3
+    Why: talking by the grocer's
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 12.5
+    StationId: station.finnigans.post_walk
+    Activity: 3
+    Why: talking by the post office
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 14
+    StationId: station.finnigans.chandlery_window
+    Activity: 3
+    Why: at the chandlery window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 15.5
+    StationId: station.finnigans.hardware_walk_2
+    Activity: 2
+    Why: on the walk by the hardware
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 17
+    StationId: station.finnigans.chapel_walk_2
+    Activity: 3
+    Why: at the foot of the chapel steps
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 18.8
+    StationId: station.finnigans.stores_walk_2
+    Activity: 3
+    Why: outside the general stores, watching the street
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 20.4
+    StationId: station.finnigans.hardware_door
+    Activity: 0
+    Why: in at the door beside the hardware
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.1
+  ScheduleJitterMinutes: 12
+  CatchUpSpeedMultiplier: 1.6

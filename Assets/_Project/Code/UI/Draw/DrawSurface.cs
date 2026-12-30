@@ -1,3 +1,4 @@
+using Unity.Collections;
 using UnityEngine;
 
 namespace HiddenHarbours.UI
@@ -300,7 +301,7 @@ namespace HiddenHarbours.UI
         /// <summary>
         /// Upload into a reused point-filtered RGBA32 texture (created on first call / size change),
         /// flipping rows once from the canvas's top-down convention into Unity's bottom-up rows. The
-        /// scratch row buffer is reused — zero steady-state allocation (rule 7).
+        /// rows are written where the texture keeps them: no second copy, no allocation (rule 7).
         /// </summary>
         public void ToTexture(ref Texture2D texture)
         {
@@ -313,15 +314,11 @@ namespace HiddenHarbours.UI
                     name = "HHDrawSurface",
                 };
             }
-            if (_flipped == null || _flipped.Length != Pixels.Length)
-                _flipped = new Color32[Pixels.Length];
+            NativeArray<Color32> rows = texture.GetPixelData<Color32>(0);
             for (int y = 0; y < Height; y++)
-                System.Array.Copy(Pixels, y * Width, _flipped, (Height - 1 - y) * Width, Width);
-            texture.SetPixels32(_flipped);
+                NativeArray<Color32>.Copy(Pixels, y * Width, rows, (Height - 1 - y) * Width, Width);
             texture.Apply(false, false);
         }
-
-        private Color32[] _flipped;
 
         /// <summary>JS <c>Math.round</c> — half-up toward +∞ (C#'s default rounds half-to-even, which
         /// would shift scanline spans a pixel against the rig source).</summary>

@@ -94,11 +94,16 @@ namespace HiddenHarbours.Tools.Editor
         // The strips made into dashes; the other records wait for their boats' turn.
         static readonly string[] Strips = 
         {
-            "mussel_boat", "cape", "lobster", "console_skiff", "sport_skiff", "sport_skiff_2", "inflatable",
+            "mussel_boat", "cape", "console_skiff", "sport_skiff", "sport_skiff_2", "inflatable", "lobster_first_boat",
         };
+        // The lobster boats have a record each.
+        static readonly string[] StripsNamed = { "lobster_inshore_", "lobster_standard_", "lobster_offshore_" };
 
         static bool Makes(JObject r, string file)
-            => (string)r["kind"] == TillerCard || Strips.Contains(Path.GetFileNameWithoutExtension(file));
+        {
+            string name = Path.GetFileNameWithoutExtension(file);
+            return (string)r["kind"] == TillerCard || Strips.Contains(name) || StripsNamed.Any(s => name.StartsWith(s, StringComparison.Ordinal));
+        }
 
         // ---- the tiller card ------------------------------------------------------------------------------
 
@@ -161,6 +166,9 @@ namespace HiddenHarbours.Tools.Editor
                     Panel = Picture(panel, art, default),
                     Trim = Picture(panel["trim"], art, default),
                     Sill = Picture(v["sill"] ?? r["sill"], art, default),
+                    HullLine = Picture(r["line"], art, default),
+                    HullLineRamp = (int?)r["line"]?["ramp"] ?? 0,
+                    Ledges = Ledges(r, art),
                     LeftOfWheel = left.ToArray(), RightOfWheel = right.ToArray(),
                 },
             };
@@ -173,6 +181,14 @@ namespace HiddenHarbours.Tools.Editor
                 UnityEngine.Object.DestroyImmediate(layout);
                 if (!drawn) throw new InvalidDataException(dash.Id + ": her strip does not fit for " + hull);
             }
+        }
+
+        static HelmDashLedge[] Ledges(JObject r, string art)
+        {
+            var ledges = new List<HelmDashLedge>();
+            if (r["ledge"] is JObject plain) ledges.Add(new HelmDashLedge { OwnerId = "", Things = Picture(plain, art, default) });
+            if (r["owned"] is JObject hers) ledges.Add(new HelmDashLedge { OwnerId = (string)hers["owner"], Things = Picture(hers, art, default) });
+            return ledges.ToArray();
         }
 
         static readonly HelmBandPieceKind[] Bought =

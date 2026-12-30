@@ -18,7 +18,7 @@ touches Core or crosses a module boundary.
 - `Assets/_Project/Data/Config/GameConfig` — **jointly with economy-sim** (you own the engineering
   shape; they own the balance values).
 - Architecture canon: `docs/architecture/**`, the ADRs in `docs/adr/`, and editor-version pinning
-  (Unity 6.3 / 6000.3.x). Save-format stewardship: the versioned schema and forward migrations.
+  (Unity 6.5 / 6000.5.x). Save-format stewardship: the versioned schema and forward migrations.
 - The build/release path and (with qa-test) the cross-cutting **performance** and **save-migration**
   tracks from `../docs/roadmap.md` §3.
 
@@ -59,7 +59,9 @@ depend on each owner to implement against those contracts. When two modules need
 the interface and review both implementations. You co-own `GameConfig` with economy-sim and the
 performance/save tracks with qa-test.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** land the finished first-week work in order and keep `main` playable. A save-format change needs the
+  owner's yes.
 - **M0:** project bootstrap (2D URP, mobile target), asmdef layout, Git LFS, persistent-core + additive
   scene scaffold, intent-based Input System, and the save scaffold `{seed, gameTime, playerState}` —
   versioned from day one.

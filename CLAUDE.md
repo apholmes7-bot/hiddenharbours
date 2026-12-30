@@ -1,8 +1,8 @@
 # CLAUDE.md — Operating Manual for Hidden Harbours
 
 **You are an AI agent working on _Hidden Harbours_, a PC-first 2D pixel-art fishing & trade
-RPG built in Unity 6.5 (mobile kept as a viable later port).** Read this file first, every session. It is short on purpose and
-links to the detail. If anything here conflicts with another doc, **`docs/vision-and-pillars.md`
+RPG built in Unity 6.5 (mobile kept as a viable later port).** **Read [`NOW.md`](NOW.md) first, every session**: it says what we are building
+right now and what is on hold. Then read this file. It is short on purpose and links to the detail. If anything here conflicts with another doc, **`docs/vision-and-pillars.md`
 (the canon) wins**, then this file, then the rest.
 
 ---
@@ -22,7 +22,7 @@ P4 Earn It Then Automate It · P5 Cozy but with Teeth). If it serves none, don't
 - **Repo & code layout:** `docs/architecture/project-structure.md`
 - **Data model:** `docs/architecture/data-model.md`
 - **Decisions (ADRs):** `docs/adr/` — engine choice, procedural-vs-handcrafted, data-driven, scenes, PC-first target
-- **What to build & in what order:** `docs/roadmap.md`, `backlog/` ← **start here for work**
+- **What to build now:** `NOW.md` ← **start here for work**. The longer order: `docs/roadmap.md`, `backlog/`
 - **Editor-as-a-tool (Unity CLI + Pipeline + MCP):** `docs/tooling/unity-cli-and-mcp.md` + skill `.claude/skills/unity-cli` — drive the OPEN editor (`unity command …`), run tests (`unity test`); lanes without an editor keep the no-Unity paths
 
 ## 3. The ten rules (non-negotiable)
@@ -48,8 +48,8 @@ P4 Earn It Then Automate It · P5 Cozy but with Teeth). If it serves none, don't
     CI isn't an automated gate on this repo — **observe CI green before you merge** (`coordination.md` §5.2).
 
 ## 4. How to do a piece of work
-1. **Pick** the top unblocked item for *your role* from `backlog/` (M1 detail lives in
-   `backlog/milestone-1-vertical-slice.md`). Claim it (see `agents/coordination.md`).
+1. **Pick** work for *your role* from the active jobs in `NOW.md`. If a demo player would not notice it
+   in the first week, it goes on the later list. Claim it (see `agents/coordination.md`).
 2. **Branch:** `type/short-desc` (`feat/dory-controller`, `fix/tide-drift`).
 3. **Build** to the item's **acceptance criteria**, following your role charter and these rules.
 4. **Test:** add/along EditMode tests for logic & determinism, PlayMode for integration. Run them.

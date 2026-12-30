@@ -75,6 +75,7 @@ const M = {
   CARPET: R('2b333d 3a4450 4a5665 5c6b7c 73849a'),
   OCHRE: R('5c4a1e 7a6228 987c34 b59644 cdae5a dec274 ead492'),
   KNOBW: R('4a2f16 6f4823 8f5f2e b57f3e d59f56'),                 // the wooden wheel knob
+  PLY: R('392c1d 5a4532 6b543b 796848 8c7a56 b39d75'),              // the plywood the cabins are lined with, as the cabin rig draws it
   ICE: R('0a2632 0f4a63 1d7fa8 3aa8d4 6fccef'),                   // cool instrument glow
   PINET: R('1d1610 281f16 362a1e 42331f 4e3d2b 5d4a35'),          // tarred inside
 };

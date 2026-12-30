@@ -26,6 +26,16 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+  - StartHour: 9.5
+    StationId: station.finnigans.stores_window
+    Activity: 2
+    Why: at the hardware window
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
   - StartHour: 11
     StationId: station.finnigans.post_window
     Activity: 2
@@ -37,16 +47,36 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
   - StartHour: 13
-    StationId: station.finnigans.rail_west
+    StationId: station.finnigans.hotel_window_2
     Activity: 3
-    Why: at the rail, watching the water
+    Why: reading the board by the hotel
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 18
+  - StartHour: 15
+    StationId: station.finnigans.hotel_kerb_2
+    Activity: 2
+    Why: waiting by the hotel
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 17
+    StationId: station.finnigans.stores_walk
+    Activity: 3
+    Why: outside the general stores, watching the street
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 18.5
     StationId: station.finnigans.stores_door
     Activity: 0
     Why: in at the door beside the general stores
@@ -59,3 +89,78 @@ MonoBehaviour:
   WalkSpeedMetresPerSecond: 1.15
   ScheduleJitterMinutes: 12
   CatchUpSpeedMultiplier: 1.6
+  WeeklyDays:
+  - Weekday: 4
+    Why: the market's day
+    DayJitterMinutes: 8
+    Entries:
+    - StartHour: 7.5
+      StationId: station.finnigans.bread_stall
+      Activity: 2
+      Why: at the bread stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 9.5
+      StationId: station.finnigans.produce_stall_2
+      Activity: 2
+      Why: at the produce stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 11.5
+      StationId: station.finnigans.fish_stall_3
+      Activity: 2
+      Why: at the fish stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 13
+      StationId: station.finnigans.wares_stall_2
+      Activity: 2
+      Why: at the wares stall
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 15
+      StationId: station.finnigans.hotel_kerb_2
+      Activity: 2
+      Why: waiting by the hotel
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 17
+      StationId: station.finnigans.hotel_walk
+      Activity: 3
+      Why: on the walk before the hotel
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+    - StartHour: 18.5
+      StationId: station.finnigans.stores_door
+      Activity: 0
+      Why: in at the door beside the general stores
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0

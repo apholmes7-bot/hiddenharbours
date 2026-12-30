@@ -179,6 +179,7 @@ namespace HiddenHarbours.App.Editor
             foreach (var d in Load<RouteDef>())
                 if (d.Points.Length > 1) known[d.Id] = new Line { Id = d.Id, Width = d.WidthMetres, Points = d.Points };
             known["splat.stp_bar_road"] = new Line { Id = "splat.stp_bar_road", Width = 1.5f, Points = StPetersStarterSplat.VillageToBarHeadPath() };
+            foreach (var (id, points) in FinnigansLandingLife.Walks()) known[id] = new Line { Id = id, Width = 1.5f, Points = points };
             return known;
         }
 
@@ -307,6 +308,7 @@ namespace HiddenHarbours.App.Editor
         public static void MeasureStPetersBatch() => MeasureScene("StPeters");
         public static void MeasureRicePointBatch() => MeasureScene("RicePoint");
         public static void MeasureCumberlandBatch() => MeasureScene("Cumberland");
+        public static void MeasureFinnigansLandingBatch() => MeasureScene("FinnigansLanding");
         static void MeasureScene(string name)
         {
             EditorSceneManager.OpenScene("Assets/_Project/Scenes/" + name + ".unity");

@@ -1,0 +1,342 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.lobster_offshore_open_c",
+ "no": 3.16,
+ "name": "Lobster boat, plywood with an ochre band and ochre plates, a net along the rail, a broad dark wheel",
+ "kind": "band",
+ "hulls": [
+  "boat.lobster_offshore_open_newfoundland"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": "2 or 3, by hull",
+  "spokes": 3,
+  "spokesFrom": "her own",
+  "lever": "right"
+ },
+ "tells": "plywood with an ochre band and ochre plates, a net along the rail, a broad dark wheel",
+ "paint": "ochre",
+ "panel": {
+  "sheet": "sheets/dashes/03_lobster_offshore_open_c_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "line": {
+  "sheet": "sheets/dashes/03_lobster_offshore_open_c_line.png",
+  "cell": [1220, 63],
+  "at": [18, 11],
+  "states": [
+   "day",
+   "night"
+  ],
+  "ramp": 6,
+  "shows": "#3a81c6"
+ },
+ "ledge": {
+  "sheet": "sheets/dashes/03_lobster_offshore_open_c_ledge.png",
+  "cell": [232, 72],
+  "at": [529, 41],
+  "states": [
+   "day",
+   "night"
+  ]
+ },
+ "tile": {
+  "sheet": "sheets/dashes/03_lobster_offshore_open_c_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/03_lobster_offshore_open_c_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/03_lobster_offshore_open_c_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_ship3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_small",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "SpeedLog",
+     "piece": "speed_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "spot",
+      "nav",
+      "inst",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_cord1",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_small",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "SpeedLog",
+     "piece": "speed_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "spot",
+      "nav",
+      "inst",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_cord1",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "spot",
+      "nav",
+      "inst",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_cord1",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "tach_bare",
+  "tach_small",
+  "speed_bare",
+  "radar_bare",
+  "plotter_bare"
+ ],
+ "damage": "the panel cracked by the wheel",
+ "memory_mb": 9.8
+}

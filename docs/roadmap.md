@@ -12,18 +12,25 @@
 
 ---
 
-## 0.5 Where we are — snapshot 2026-09-01 (regenerate at every coordinator handoff)
+## 0.5 Where we are — snapshot 2026-12-29 (regenerate at every coordinator handoff)
 
 > This block is a **snapshot**, not the live state. The live state is the coordinator's handoff
 > (`HANDOFF-<date>-coordinator.md`, repo root, untracked) and the merged PR list; this block exists so
 > a reader of the phasing below is not misled about what already exists. Refresh it whenever the
 > phasing is re-read against reality, and date it.
 
+**The goal now: the St Peters demo.** Set by the owner on 2026-12-29: finish the first week on St Peters,
+with new places, boats and art paused until it is done. Finnigan's Landing by lamplight still goes in,
+because it is already built. The active jobs and what is on hold are in [`../NOW.md`](../NOW.md), which
+wins over the phasing below for what to work on next. The demo's release steps are in
+[`design/demo-build-checklist.md`](design/demo-build-checklist.md).
+
 **Milestones.** M0 (the greybox loop) is long done. **M1 was re-scoped on 2026-08-01 to "Vertical
 Slice — St Peters"** ([`../backlog/plan-to-m1.md`](../backlog/plan-to-m1.md), owner decisions D1–D8): dig
-clams → walk the tide-gated bar → Nine Mile Creek → buy and repair the dory → sail. **Its world is
-built** — `StPeters.unity`, `NineMileCreek.unity` and `WestWater.unity` are committed hand-authored
-scenes (ADR 0011 / 0019). **M1 verdict: GO, ruled by the owner on 2026-09-09** after playing the
+clams → walk the tide-gated bar → Nine Mile Creek → buy and repair the dory → sail. The canon has since
+moved the first week, and the dory, wholly onto St Peters (ADR 0062). **Its world is built**:
+`StPeters.unity` and `NineMileCreek.unity` are committed hand-authored scenes (ADR 0011 / 0019), as are
+Rice Point, Cumberland, East Water, South Water and Finnigan's Landing. **M1 verdict: GO, ruled by the owner on 2026-09-09** after playing the
 arc (recorded by the coordinator seat the same day). The `plan-to-m1.md` §9 checklist was not ticked
 item by item; `qa-test` still owes the written readiness verdict if he asks for it, but the gate is
 called and nothing waits on it.
@@ -35,13 +42,15 @@ real-time mesh from the dory to the tanker (ADR 0022, 0033); boat interiors as r
 (ADR 0035); the deterministic sea — one shared wave field (0018), a displaced surface (0023), the
 realness pass (0027), breaking waves (0040) — with day/night (0013), additive lights (0016) and beam
 relief on the water; splat-shaded ground (0028); the quiet, diegetic HUD and the notebook (0039);
-Nine Mile Creek's wharf, gas station, shops and clerks. Active lanes at the snapshot: **water
-fidelity** (crashing washes + a look-and-feel pass) and the **mesh-interiors fleet rollout**.
+Nine Mile Creek's wharf, gas station, shops and clerks. **For the demo, main has** the island week that
+begins with a new game, the weather on the island's four sea edges, the islander's word that ends the
+week, a closing card, and a separate demo build with its own save.
 
-**What this means for the phasing below.** M2–M4 content is landing early wherever the owner's eye
-leads; the milestone tables remain the *dependency order* and the *fun-check gates*, not a schedule.
+**What this means for the phasing below.** M2–M4 content landed early wherever the owner's eye led; that
+is paused until the demo is done. The milestone tables remain the *dependency order* and the *fun-check gates*, not a schedule.
 When a later-phase system already exists, its milestone row is still where its acceptance criteria
-live — and the gate questions in §6 still apply to it.
+live — and the gate questions in §6 still apply to it. The dated additions below stay approved, but none
+of them goes ahead of [`../NOW.md`](../NOW.md).
 
 **Owner-directed addition, 2026-09-13:** the character creator, wardrobe tools and purchasable
 clothes are now active work, sequenced as [CW-01–04](../backlog/character-creator-and-wardrobe.md).

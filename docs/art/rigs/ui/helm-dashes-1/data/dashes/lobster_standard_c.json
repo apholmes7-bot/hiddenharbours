@@ -1,0 +1,326 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.lobster_standard_c",
+ "no": 3.13,
+ "name": "Lobster boat, grey on grey with red breakers and a black eight-spoke, the handset on its hook",
+ "kind": "band",
+ "hulls": [
+  "boat.lobster_standard_hardtop_newfoundland"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": "2 or 3, by hull",
+  "spokes": 8,
+  "spokesFrom": "her own",
+  "lever": "right"
+ },
+ "tells": "grey on grey with red breakers and a black eight-spoke, the handset on its hook",
+ "paint": "fog",
+ "panel": {
+  "sheet": "sheets/dashes/03_lobster_standard_c_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "line": {
+  "sheet": "sheets/dashes/03_lobster_standard_c_line.png",
+  "cell": [1156, 57],
+  "at": [58, 11],
+  "states": [
+   "day",
+   "night"
+  ],
+  "ramp": 6,
+  "shows": "#3a81c6"
+ },
+ "ledge": {
+  "sheet": "sheets/dashes/03_lobster_standard_c_ledge.png",
+  "cell": [229, 43],
+  "at": [529, 22],
+  "states": [
+   "day",
+   "night"
+  ]
+ },
+ "tile": {
+  "sheet": "sheets/dashes/03_lobster_standard_c_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/03_lobster_standard_c_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/03_lobster_standard_c_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_bare",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "breakers_red",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "spot",
+      "nav",
+      "inst",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Switches",
+     "piece": "breakers_red",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "spot",
+      "nav",
+      "inst",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "GpsPlate",
+     "piece": "plotter_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "breakers_red",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "spot",
+      "nav",
+      "inst",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "tach_bare",
+  "tach_small",
+  "speed_bare",
+  "radar_bare",
+  "plotter_bare"
+ ],
+ "damage": "the panel cracked by the wheel",
+ "memory_mb": 5
+}

@@ -253,6 +253,9 @@ namespace HiddenHarbours.UI
         /// <summary>The <paramref name="i"/>th piece's screen rect (after <see cref="Layout"/>).</summary>
         public Rect PieceRect(int i) => _rects[i];
 
+        /// <summary>Has the <paramref name="i"/>th piece a place on this screen?</summary>
+        public bool Shows(int i) => _rects[i].width > 0f;
+
         /// <summary>The <paramref name="i"/>th piece's texture (null for the caps, and until painted).</summary>
         public Texture2D TextureOf(int i) => _textures[i];
 
@@ -274,6 +277,22 @@ namespace HiddenHarbours.UI
 
         /// <summary>Texture uploads since construction (test seam: rule 7's "only on a change").</summary>
         public int UploadCount { get; private set; }
+
+        /// <summary>The most pictures sent to the graphics card in one frame (0 = all that changed, at once). Sending
+        /// is nearly all that a strip costs, and on a busy machine eight at once take a frame. A strip that is up
+        /// takes turns: what had to wait goes first in the next frame.</summary>
+        public int MostSentAFrame { get; set; }
+
+        /// <summary>Has every piece of this strip been sent once? Until then the host does not show it.</summary>
+        public bool Whole => !_comingUp;
+
+        private bool _comingUp;
+        private int _nextSend;
+        private readonly bool[] _toSend = new bool[Max], _sent = new bool[Max];
+
+        /// <summary>Is this layout painted and sent whole, so that only what changes is left to do?</summary>
+        public bool Shown(HelmBandLayoutDef layout)
+            => layout != null && ReferenceEquals(_layoutAsked, layout) && _shownRig == _rig && !_comingUp;
 
         /// <summary>The wheel angle currently rendered (test seam).</summary>
         public double WheelDeg => _spin.Deg;
@@ -322,11 +341,9 @@ namespace HiddenHarbours.UI
             _screenW = screenW;
             _screenH = screenH;
             _k = HelmBandLayout.K(screenH);
+            // Her own strip closes up on a screen too narrow for the whole of it.
+            if (_band.Layout != null && _band.Layout.ClearEmptyMounts) { HelmBandLayout.Pack(_band, screenW, screenH, _rects); return; }
             for (int i = 0; i < _count; i++) _rects[i] = HelmBandLayout.PieceRect(_band, i, screenW, screenH);
-            // Her own strip moves over where the screen would cut her lever off; the caps stay at its edges.
-            int slide = _band.Layout != null && _band.Layout.ClearEmptyMounts ? HelmBandLayout.SlideX(_band, screenW, screenH) : 0;
-            if (slide == 0) return;
-            for (int i = 0; i < _count; i++) if (_band[i].Kind != HelmBandPieceKind.Cap) _rects[i].x += slide;
         }
 
         /// <summary>Is this screen point on the band (its full width, 144·k up from the bottom)?</summary>
@@ -721,6 +738,12 @@ namespace HiddenHarbours.UI
 
             int uploadsBefore = UploadCount;
             bool all = _rig != _shownRig;
+            if (all)
+            {
+                _comingUp = MostSentAFrame > 0;
+                System.Array.Clear(_toSend, 0, Max);
+                System.Array.Clear(_sent, 0, Max);
+            }
 
             // ---- the three chrome cuts: one raster, then only the cuts whose own state moved ----
             // A piece drawn from imported art is not cut from the chrome, so its own state moving costs
@@ -840,7 +863,26 @@ namespace HiddenHarbours.UI
             }
 
             _shownRig = _rig;
+            SendWaiting();
             return UploadCount != uploadsBefore;
+        }
+
+        // The painted pieces, a few a frame, in turn. While the strip comes up each goes once before any goes twice,
+        // so a turning needle never holds the others up.
+        private void SendWaiting()
+        {
+            if (MostSentAFrame <= 0 || _count == 0) { _comingUp = false; return; }
+            bool more = false;
+            int left = MostSentAFrame, from = _nextSend % _count;
+            for (int n = 0; n < _count; n++)
+            {
+                int i = (from + n) % _count;
+                if (!_toSend[i] || (_comingUp && _sent[i])) continue;
+                if (left-- <= 0) { more = true; break; }
+                Send(i);
+                _nextSend = i + 1;
+            }
+            if (!more) _comingUp = false;
         }
 
         private void RenderChrome(in HelmFit fit, bool running, float drive, float rpm01, float fuel01,
@@ -1188,6 +1230,14 @@ namespace HiddenHarbours.UI
 
         private void Upload(int i)
         {
+            if (MostSentAFrame > 0) _toSend[i] = true;
+            else Send(i);
+        }
+
+        private void Send(int i)
+        {
+            _toSend[i] = false;
+            _sent[i] = true;
             DrawSurface s = _surfaces[i];
             Texture2D t = _textures[i];
             if (t != null && (t.width != s.Width || t.height != s.Height))
@@ -1207,10 +1257,22 @@ namespace HiddenHarbours.UI
 
         // ---- interaction (screen px in; each piece maps it into its own px) -------------------------
 
+        /// <summary>The button of a fitted instrument whose housing the screen has no room for (the radar's and the
+        /// plotter's on a phone); a zero rect when it is not fitted or stands in the strip itself.</summary>
+        public Rect CardButton(HelmBandPieceKind kind, in HelmFit fit)
+        {
+            if (_count == 0 || SlotOf(kind, in fit) == HelmInstrumentSlot.None) return Rect.zero;
+            int i = _band.IndexOf(kind), wheel = _band.WheelIndex;
+            if (i < 0 || wheel < 0 || Shows(i)) return Rect.zero;
+            return HelmBandLayout.CardButtonRect(_rects[wheel], _k, kind == HelmBandPieceKind.GpsPlate);
+        }
+
         /// <summary>The instrument a press at <paramref name="screen"/> would raise: the fitted housing
-        /// under it, or None (an empty housing, or no housing at all).</summary>
+        /// under it or its button, or None (an empty housing, or no housing at all).</summary>
         public HelmInstrumentSlot PlateAt(in HelmFit fit, Vector2 screen)
         {
+            if (CardButton(HelmBandPieceKind.RadarPlate, in fit).Contains(screen)) return HelmInstrumentSlot.Radar;
+            if (CardButton(HelmBandPieceKind.GpsPlate, in fit).Contains(screen)) return HelmInstrumentSlot.Chartplotter;
             for (int i = 0; i < _count; i++)
             {
                 HelmBandPiece p = _band[i];

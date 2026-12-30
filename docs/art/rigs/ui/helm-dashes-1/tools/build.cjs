@@ -8,11 +8,11 @@ function build(o) {
   o = o || {}; const files = new Map(), sheets = {}, em = (dir) => (name, c) => { const f = dir + '/' + name + '.png'; if (c.w > 2048 || c.h > 2048) throw new Error(f + ' is over 2048: ' + c.w + 'x' + c.h); sheets[f] = c; return f; };
   const pieces = {}, put = (j) => { pieces[j.id] = j; return j; }, pe = em('sheets/pieces');
   if (!o.dashesOnly) { for (const id of pc.IDS) if (!/tiller|^cap$/.test(id)) put(pc.bare(id, pe)); else { const j = JSON.parse(fs.readFileSync(path.join(pc.SHARED, 'pieces', id + '.json'), 'utf8')); if (id === 'cap') put(pc.bare(id, pe)); else { j.class = 'lever'; for (const q of [j.body, j.overlay].concat(j.parts)) q.sheet = '../../../helm-instruments/' + q.sheet; j.shared = true; put(j); } }
-  for (const id of Object.keys(WHEELS)) put(pc.wheelPiece(id, pe)); for (const f of pc.LEVERS) put(pc.record(f(), pe)); for (const f of pc.EXTRA) put(pc.record(f(), pe)); put(pc.breakers(pe));
+  for (const id of Object.keys(WHEELS)) put(pc.wheelPiece(id, pe)); for (const f of pc.LEVERS) put(pc.record(f(), pe)); for (const f of pc.EXTRA) put(pc.record(f(), pe)); put(pc.breakers(pe)); put(pc.smallTach(pe));
   } else for (const f of fs.readdirSync(path.join(ROOT, 'data/pieces'))) put(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pieces', f), 'utf8')));
   const forget = { classes: {} }, dashes = []; for (const s of specs()) { if (o.only && !o.only.split(',').includes(String(s.no))) continue; const j = render(s, em('sheets/dashes'), forget); dashes.push(j); }
   // memory: what one dash asks of the game, RGBA, beside the shared pieces
-  for (const d of dashes) { const own = new Set(), v = d.variants && d.variants[0], add = (s) => { if (s) own.add(s.sheet || s); }, pn = v ? v.panel : d.panel; if (pn) { add(pn); add(pn.trim); if (v) add(v.sill); add(d.tile); add(d.caps); add(d.plates); } if (d.stern) { add(d.stern); add(d.stern.trim); } if (d.card) { add(d.card); add(d.card.trim); add(d.card.front); }
+  for (const d of dashes) { const own = new Set(), v = d.variants && d.variants[0], add = (s) => { if (s) own.add(s.sheet || s); }, pn = v ? v.panel : d.panel; if (pn) { add(pn); add(pn.trim); if (v) add(v.sill); add(d.line); add(d.ledge); add(d.owned); add(d.tile); add(d.caps); add(d.plates); } if (d.stern) { add(d.stern); add(d.stern.trim); } if (d.card) { add(d.card); add(d.card.trim); add(d.card.front); }
     const w = d.wheel && pieces['helm_piece.' + d.wheel]; let b = 0; if (w) for (const q of w.parts) if (!q.sheet.startsWith('..')) b += q.columns * q.cell[0] * q.lines_per_state * q.rows.length * q.cell[1] * 4; for (const s of own) b += sheets[s].w * sheets[s].h * 4; d.memory_mb = Math.round(b / 1048576 * 10) / 10; }
   return { sheets, pieces, dashes, forget };
 }

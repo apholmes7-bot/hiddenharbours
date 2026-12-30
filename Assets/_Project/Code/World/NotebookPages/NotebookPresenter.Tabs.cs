@@ -34,13 +34,19 @@ namespace HiddenHarbours.World
 
         private void ForgetPlaces() => _places.Clear();
 
+        private const int Opening = -1;            // the spread a page opens at by itself
+
+        /// <summary>The first spread, except on a page that knows better: the map opens where the player is.</summary>
+        private int OpeningSpread() =>
+            TabIndex < _tabs.Count ? Mathf.Clamp(_tabs[TabIndex].OpensAt(), 0, Mathf.Max(0, _spreads.Count - 1)) : 0;
+
         private void OpenAt(int tab, int spread)
         {
             if (TabIndex < _tabs.Count)
                 _places[NotebookTabGroups.GroupOf(_tabs[TabIndex])] = (_tabs[TabIndex].Key, SpreadIndex);
             TabIndex = tab;
             FlowTab();
-            SpreadIndex = Mathf.Clamp(spread, 0, Mathf.Max(0, _spreads.Count - 1));
+            SpreadIndex = spread == Opening ? OpeningSpread() : Mathf.Clamp(spread, 0, Mathf.Max(0, _spreads.Count - 1));
             if (!IsOpen) return;
             Rebuild();
             EventBus.Publish(new NotebookPageTurned(true));
@@ -52,8 +58,8 @@ namespace HiddenHarbours.World
         {
             if (!chip.IsClosedGroup)
             {
-                if (chip.Tab == TabIndex) TurnPage(-SpreadIndex);
-                else OpenAt(chip.Tab, 0);
+                if (chip.Tab == TabIndex) TurnPage(OpeningSpread() - SpreadIndex);
+                else OpenAt(chip.Tab, Opening);
                 return;
             }
 
@@ -65,7 +71,7 @@ namespace HiddenHarbours.World
             for (int i = 0; i < _tabs.Count; i++)
                 if (NotebookTabGroups.GroupOf(_tabs[i]) == chip.Group)
                 {
-                    OpenAt(i, 0);
+                    OpenAt(i, Opening);
                     return;
                 }
         }

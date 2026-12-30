@@ -41,6 +41,22 @@ namespace HiddenHarbours.Boats
     public class MeshHullDriver : MonoBehaviour, IHullWakePoseSource
     {
         private IHullMeshRenderer _renderer;
+        private HullMeshDef.Ramp[] _paint;          // the ramps she is drawn in: her scheme's, else her own
+
+        /// <summary>Say what paint she was installed in (null, or one that does not fit her = her own).</summary>
+        public void Wears(HullMeshDef hull, HullPaintSchemeDef scheme)
+            => _paint = scheme != null && scheme.IsUsableFor(hull) ? scheme.Ramps : hull != null ? hull.Ramps : null;
+
+        /// <summary>The lighter middle step of one of her paint ramps, by its place in her table; false when she
+        /// has no such ramp.</summary>
+        public bool TryPaint(int ramp, out Color32 colour)
+        {
+            colour = default;
+            Color32[] steps = _paint != null && ramp >= 0 && ramp < _paint.Length ? _paint[ramp].Colors : null;
+            if (steps == null || steps.Length == 0) return false;
+            colour = steps[steps.Length * 3 / 5];
+            return true;
+        }
         private Transform _visual;
         private float _zeroHeadingDegrees;
         private bool _azimuthCounterClockwise;

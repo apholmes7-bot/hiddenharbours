@@ -206,6 +206,10 @@ namespace HiddenHarbours.Art
                  "edge (the pool or its caster's K) fades instead of popping. 0 = a hard edge.")]
         [Range(0f, 4f)] [SerializeField] private float _budgetFadeWidth = 0.5f;
 
+        [Tooltip("How far outside the camera's view a shadow is already chosen, in metres, so that it has faded in " +
+                 "(PoolHandOverSeconds) before it is seen.")]
+        [Min(0f)] [SerializeField] private float _shadowViewMarginMetres = 2f;
+
         [Tooltip("How often (Hz) the pairing of lamps to casters is re-decided. The pose of the chosen " +
                  "shadows follows every frame regardless (a boat sails, a beam sweeps); only the CHOICE " +
                  "of which pairs to draw is throttled.")]
@@ -335,6 +339,8 @@ namespace HiddenHarbours.Art
         public int MaxShadows { get => _maxShadows; set => _maxShadows = Mathf.Clamp(value, 1, 64); }
         /// <summary>How many lamps may throw one caster's shadow at once (its strongest K).</summary>
         public int MaxShadowsPerCaster { get => _maxShadowsPerCaster; set => _maxShadowsPerCaster = Mathf.Clamp(value, 1, 8); }
+        /// <summary>How far outside the view a shadow is already chosen, metres.</summary>
+        public float ShadowViewMarginMetres { get => _shadowViewMarginMetres; set => _shadowViewMarginMetres = Mathf.Max(0f, value); }
         /// <summary>The fade at the budget's edge, as a fraction of the cut-off score (0 = hard).</summary>
         public float BudgetFadeWidth { get => _budgetFadeWidth; set => _budgetFadeWidth = Mathf.Clamp(value, 0f, 4f); }
         public float RefreshHz { get => _refreshHz; set => _refreshHz = Mathf.Max(1f, value); }

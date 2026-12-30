@@ -46,7 +46,7 @@ namespace HiddenHarbours.Tests.EditMode
         static string List(NightWalkAudit.Result r) => string.Join("\n", r.DarkStretches.Select(d => d.WayId + " " + d.From + " to " + d.To).Concat(r.UnseenSights));
 
         [Test]
-        public void EveryLitWay_CanBeWalked([Values("StPeters")] string place, [Values(false, true)] bool asleep, [Values(false, true)] bool fog)
+        public void EveryLitWay_CanBeWalked([Values("StPeters", "FinnigansLanding")] string place, [Values(false, true)] bool asleep, [Values(false, true)] bool fog)
         {
             var r = Measure(place, asleep ? Rule.SleepingHour : Rule.EveningHour, fog ? Rule.FogVisibility : 1f, asleep);
             Assert.That(r.WalkedMetres, Is.GreaterThan(100f), "the walk covers the place");
@@ -56,7 +56,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void NoPostStandsInAWay_OrADoorway([Values("StPeters")] string place) =>
+        public void NoPostStandsInAWay_OrADoorway([Values("StPeters", "FinnigansLanding")] string place) =>
             Assert.That(NightWalkAudit.PostsInTheWay(NightWalkAudit.EveryLine(Walk(place), NightWalkAudit.KnownLines()), In(place).doors, In(place).lamps, Rule), Is.Empty);
 
         [Test]

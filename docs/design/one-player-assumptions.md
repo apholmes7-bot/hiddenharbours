@@ -285,12 +285,12 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|Economy/FuelPump.cs|FuelPump.TargetVessel|GameServices.ActiveBoatFuel` (1) -- PER PLAYER -- Select the hull through the acting player; fuel remains shared hull state.
 - `service-use|Economy/StallReach.cs|StallReach.Enable|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|Fishing/FishingController.cs|FishingController.OnLanded|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
-- `service-use|Player/ControlSwitcher.cs|ControlSwitcher.OnDestroy|GameServices.Helm` (4) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
+- `service-use|Player/ControlSwitcher.cs|ControlSwitcher.OnDestroy|GameServices.Helm` (6) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
+- `service-use|Player/ControlSwitcher.cs|ControlSwitcher.PublishBoatAtHand|GameServices.Helm` (1) -- PER PLAYER -- Name the boat each player stands near to his own helm view.
 - `service-use|Player/ControlSwitcher.cs|ControlSwitcher.PublishBoatOwnership|GameServices.Helm` (2) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.BuildState|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|UI/FishFinderOverlayHost.cs|FishFinderOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
-- `service-use|UI/HelmOverlayHost.cs|HelmOverlayHost.Glance|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|UI/HelmOverlayHost.cs|HelmOverlayHost.SampleHeadingDegrees|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|UI/HelmOverlayHost.cs|HelmOverlayHost.Update|GameServices.Helm` (1) -- PER PLAYER -- Hand this player's helm slot to his view: his controls, her instruments and the boat underfoot come from it together.
 - `service-use|UI/HudController.cs|HudController.UpdateNavReads|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
@@ -396,6 +396,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.TrySpeak|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.Update|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.Update|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|World/NotebookPages/NotebookPresenter.Map.cs|NotebookPresenter.RegionNow|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation. The local map's one read of it.
 - `service-use|World/RegionPassage.cs|RegionPassage.Activate|GameServices.PendingArrivalKey` (2) -- PER PLAYER -- Keep the destination entry key on the travelling player's transition.
 - `service-use|World/RegionPassage.cs|RegionPassage.OnTriggerEnter2D|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|World/SlipDory.cs|SlipDory.Think|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
