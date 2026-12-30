@@ -15,6 +15,7 @@ namespace HiddenHarbours.UI
         protected const int BigSize = 32, SmallSize = 24;
         private const float PanelWidth = 356f, PanelHeight = 168f, Edge = 12f, NoticeY = 610f;
         private const int StayFrames = 40, Corners = 4;
+        private const float NoticeWidth = 560f;
         private const float ArrowOut = 150f, ArrowLength = 26f, ArrowThick = 6f, TagBelow = 80f;
         private static readonly Color Panel = new Color(0.035f, 0.055f, 0.082f, 0.72f);
 
@@ -27,7 +28,7 @@ namespace HiddenHarbours.UI
 
         private Canvas _canvas;
         private Camera _view;
-        private RectTransform _host, _panel, _arrow, _tag;
+        private RectTransform _host, _panel, _arrow, _tag, _noticePlate;
         private Text _tagWords;
         private int _corner, _stay;
         protected Text Big, Turn, Small, Foot, Notice;
@@ -81,6 +82,7 @@ namespace HiddenHarbours.UI
             Small = PanelLine(SmallSize, 92f, 36f, PaperUi.Chalk);
             Foot = PanelLine(SmallSize, 126f, 36f, PaperUi.ChalkFaint);
             Stand(0);
+            _noticePlate = Fill("Notice", _host, new Vector2((PaperUi.ReferenceResolution.x - NoticeWidth) * 0.5f, -NoticeY), new Vector2(NoticeWidth, 44f), Panel);
             Notice = Line(BigSize, NoticeY, 44f, PaperUi.WarnInk);
 
             _tagWords = Line(SmallSize, 0f, 30f, PaperUi.WarnInk);
@@ -130,6 +132,8 @@ namespace HiddenHarbours.UI
             if (!Say(out Places places)) return;
             if (_host.gameObject.activeSelf != places.Shown) _host.gameObject.SetActive(places.Shown);
             if (!places.Shown) return;
+            bool noticed = Notice.text.Length > 0;
+            if (_noticePlate.gameObject.activeSelf != noticed) _noticePlate.gameObject.SetActive(noticed);
             PaintArrow(in places);
             PaintTag(in places);
             KeepClear(in places);
