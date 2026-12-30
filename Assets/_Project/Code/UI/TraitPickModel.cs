@@ -55,6 +55,17 @@ namespace HiddenHarbours.UI
 
         public bool IsPicked(string id) => id != null && _picked.Contains(id);
 
+        /// <summary>True when the picks are not the ones the creator opened with.</summary>
+        public bool IsChanged
+        {
+            get
+            {
+                if (_picked.Count != _opening.Count) return true;
+                for (int i = 0; i < _picked.Count; i++) if (_picked[i] != _opening[i]) return true;
+                return false;
+            }
+        }
+
         /// <summary>Why the creator cannot continue yet, in plain words; null when it can.</summary>
         public string Why => IsComplete ? null : CharacterCreatorStrings.TraitsOwed(Remaining, Required);
 

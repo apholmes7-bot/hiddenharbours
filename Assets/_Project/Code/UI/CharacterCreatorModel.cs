@@ -20,6 +20,10 @@ namespace HiddenHarbours.UI
         private readonly List<string> _outfits = new List<string> { string.Empty };
         private readonly List<string> _colourFields = new List<string>();
         private readonly Random _random = new Random();
+        private readonly HashSet<string> _shownFields = new HashSet<string>(StringComparer.Ordinal);
+        private readonly Stack<(CharacterRecipe Recipe, string Outfit)> _history = new Stack<(CharacterRecipe, string)>();
+        private CharacterLook _look;
+        private bool _stepping, _notifyOwed;
         private CharacterRecipe _recipe;
         private string _outfit;
         private string _name;
@@ -82,6 +86,15 @@ namespace HiddenHarbours.UI
         public string Refusal { get; private set; }
         public bool IsOpen { get; private set; } = true;
         public bool NameEditing { get; private set; }
+        /// <summary>Back was pressed with choices not kept: the next Back leaves, anything else stays.</summary>
+        public bool LeaveAsked { get; private set; }
+        /// <summary>True when leaving now would lose something the player chose.</summary>
+        public bool HasChanges => !SameLook(_recipe, _openingRecipe) || _outfit != _openingOutfit
+            || _name != _openingName || TraitPicks.IsChanged;
+        /// <summary>A roll is offered only beside the body, colours and outfit, so a stray key elsewhere never takes one.</summary>
+        public bool CanRandomize => OnAppearance && _bodies.Count > 0;
+        public bool CanUndo => OnAppearance && _history.Count > 0;
+        private bool OnAppearance => IsOpen && !NameEditing && FocusRow <= OutfitRow;
         public int FocusRow { get; private set; }
         public int KeyboardIndex { get; private set; }
         public int OutfitRow => _colourFields.Count + 1;
@@ -101,6 +114,9 @@ namespace HiddenHarbours.UI
         public int ColourSlotCount => CharacterBuilder.TryBuild(_builder, _recipe,
             CharacterAudience.Player, out CharacterLook look, out _) ? look.Colours.Length : 0;
 
+        /// <summary>False for a colour the chosen body has nothing painted in: its row would do nothing.</summary>
+        public bool IsRowOffered(int row) => row <= 0 || row >= OutfitRow || _shownFields.Contains(_colourFields[row - 1]);
+
         public bool PreviewRecipe(CharacterRecipe candidate)
         {
             if (!IsOpen) return false;
@@ -108,30 +124,48 @@ namespace HiddenHarbours.UI
             _recipe = candidate.Clone();
             ReadColourFields();
             FocusRow = Math.Min(FocusRow, ConfirmRow);
+            if (!IsRowOffered(FocusRow)) FocusRow = 0;
             Refusal = null;
             Notify();
             return true;
         }
 
-        public bool SelectBody(string id) => PreviewRecipe(new CharacterRecipe { BuildId = id });
+        /// <summary>Another body, in the colours already chosen. What was never chosen is the new body's own.</summary>
+        public bool SelectBody(string id) => Step(() =>
+        {
+            var candidate = new CharacterRecipe { BuildId = id };
+            foreach (string field in _colourFields)
+            {
+                string chosen = _recipe.Get(field);
+                if (string.IsNullOrEmpty(chosen)) continue;
+                CharacterRecipe trial = candidate.Clone();
+                trial.Set(field, chosen);
+                if (Builds(trial)) candidate = trial;
+            }
+            return PreviewRecipe(candidate);
+        });
 
-        /// <summary>Roll only offered data; the name and the save stay untouched.</summary>
-        public bool Randomize(Random random = null)
+        /// <summary>Roll only offered data; the name and the save stay untouched. With <paramref name="keepBody"/> the
+        /// body stays and only its colours and outfit are rolled.</summary>
+        public bool Randomize(Random random = null, bool keepBody = false)
         {
             if (!IsOpen || _bodies.Count == 0) return false;
-            random ??= _random;
-            CharacterRecipe candidate = new CharacterRecipe { BuildId = _bodies[random.Next(_bodies.Count)] };
-            foreach (CharacterField field in _builder.Contract.Fields)
+            return Step(() => Roll(random ?? _random, keepBody));
+        }
+
+        private bool Roll(Random random, bool keepBody)
+        {
+            var candidate = new CharacterRecipe { BuildId = keepBody ? BodyId : _bodies[random.Next(_bodies.Count)] };
+            if (!CharacterBuilder.TryBuild(_builder, candidate, CharacterAudience.Player, out CharacterLook own, out string refused))
+                return Refuse(refused);
+            var shown = new HashSet<string>(StringComparer.Ordinal);
+            ReadShownFields(own, shown);
+            foreach (string field in _colourFields)
             {
-                if (field == null || field.Kind != CharacterFieldKind.Colour || field.Options == null) continue;
-                var allowed = new List<string>();
-                foreach (string value in field.Options)
-                {
-                    CharacterRecipe trial = candidate.Clone();
-                    trial.Set(field.Name, value);
-                    if (CharacterBuilder.TryBuild(_builder, trial, CharacterAudience.Player, out _, out _)) allowed.Add(value);
-                }
-                if (allowed.Count > 0) candidate.Set(field.Name, allowed[random.Next(allowed.Count)]);
+                // A colour this body does not show is not rolled: nobody has seen it, so no later body should wear it.
+                if (!shown.Contains(field)) continue;
+                List<string> pool = RollPool(candidate, own, shown, field, random);
+                if (pool.Count > 0) candidate.Set(field, pool[random.Next(pool.Count)]);
             }
             if (!CharacterBuilder.TryBuild(_builder, candidate, CharacterAudience.Player, out _, out string why)) return Refuse(why);
             if (!PreviewRecipe(candidate)) return false;
@@ -142,7 +176,48 @@ namespace HiddenHarbours.UI
             return starters.Count == 0 || SelectOutfit(starters[random.Next(starters.Count)]);
         }
 
-        public IReadOnlyList<string> ColourOptions(string field)
+        // The values a roll may pick for one field: hair greys by age, and nothing vanishes into what it is seen against.
+        private List<string> RollPool(CharacterRecipe candidate, CharacterLook own, HashSet<string> shown, string field, Random random)
+        {
+            List<string> pool = OptionsOn(candidate, field);
+            if (field == CharacterCreatorColours.Hair)
+            {
+                int age = _builder.Contract.FieldIndex(CharacterCreatorColours.Age);
+                bool grey = random.NextDouble() < CharacterCreatorColours.GreyingChance(age >= 0 ? own.Values[age] : null);
+                List<string> rolled = pool.FindAll(value => CharacterCreatorColours.IsGreying(value) == grey);
+                if (rolled.Count > 0) pool = rolled;
+            }
+            string behind = CharacterCreatorColours.SeenAgainst(field);
+            if (behind == null || !shown.Contains(behind)) return pool;
+            CharacterRamp back = _builder.Ramps.Ramp(behind, candidate.Get(behind));
+            List<string> clear = pool.FindAll(value => CharacterCreatorColours.Contrast(
+                _builder.Ramps.Ramp(field, value), back) >= GameServices.CreatorMinColourContrast);
+            return clear.Count > 0 ? clear : pool;
+        }
+
+        public IReadOnlyList<string> ColourOptions(string field) => OptionsOn(_recipe, field);
+
+        /// <summary>The colour now showing in <paramref name="field"/>: the one chosen, or the body's own.</summary>
+        public string ColourValue(string field)
+        {
+            int index = _look != null ? _builder.Contract.FieldIndex(field) : -1;
+            return index >= 0 ? _look.Values[index] : _recipe.Get(field);
+        }
+
+        /// <summary>Where the row's current choice stands among its choices ("3 of 9"), counted from one.</summary>
+        public bool TryPosition(int row, out int position, out int count)
+        {
+            position = count = 0;
+            IReadOnlyList<string> options = row == 0 ? Bodies : row > 0 && row < OutfitRow ? ColourOptions(_colourFields[row - 1])
+                : row == OutfitRow ? Outfits : null;
+            if (options == null) return false;
+            string current = row == 0 ? BodyId : row == OutfitRow ? _outfit : ColourValue(_colourFields[row - 1]);
+            count = options.Count;
+            for (int i = 0; i < count; i++) if (options[i] == current) position = i + 1;
+            return position > 0;
+        }
+
+        private List<string> OptionsOn(CharacterRecipe recipe, string field)
         {
             var options = new List<string>();
             CharacterField spec = _builder != null && _builder.Contract != null
@@ -150,9 +225,9 @@ namespace HiddenHarbours.UI
             if (spec == null || spec.Kind != CharacterFieldKind.Colour || spec.Options == null) return options;
             foreach (string value in spec.Options)
             {
-                CharacterRecipe trial = _recipe.Clone();
+                CharacterRecipe trial = recipe.Clone();
                 trial.Set(field, value);
-                if (CharacterBuilder.TryBuild(_builder, trial, CharacterAudience.Player, out _, out _)) options.Add(value);
+                if (Builds(trial)) options.Add(value);
             }
             return options;
         }
@@ -162,10 +237,21 @@ namespace HiddenHarbours.UI
             if (!_colourFields.Contains(field)) return Refuse(CharacterCreatorStrings.UnknownColour);
             CharacterRecipe candidate = _recipe.Clone();
             candidate.Set(field, value);
-            return PreviewRecipe(candidate);
+            return Step(() => PreviewRecipe(candidate));
         }
 
-        public bool SelectOutfit(string id)
+        /// <summary>One step back through the body, colour, outfit, random and reset choices. A roll is one step. The
+        /// name and the traits are not steps: a name can be typed again and a trait unpicked.</summary>
+        public bool Undo()
+        {
+            if (!CanUndo) return false;
+            (CharacterRecipe recipe, string outfit) = _history.Pop();
+            return PreviewRecipe(recipe) && WearPreview(outfit);
+        }
+
+        public bool SelectOutfit(string id) => Step(() => WearPreview(id));
+
+        private bool WearPreview(string id)
         {
             if (!IsOpen) return false;
             if (!_outfits.Contains(id ?? string.Empty)) return Refuse(CharacterCreatorStrings.UnknownOutfit);
@@ -226,8 +312,7 @@ namespace HiddenHarbours.UI
         public void Reset()
         {
             if (!IsOpen) return;
-            if (!PreviewRecipe(_openingRecipe)) return;
-            SelectOutfit(_openingOutfit);
+            if (!Step(() => PreviewRecipe(_openingRecipe) && WearPreview(_openingOutfit))) return;
             _name = _openingName;
             TraitPicks.Reset();
             NameEditing = false;
@@ -242,6 +327,7 @@ namespace HiddenHarbours.UI
             _recipe = _openingRecipe.Clone();
             _outfit = _openingOutfit;
             _name = _openingName;
+            ReadColourFields();
             IsOpen = false;
             NameEditing = false;
             Refusal = null;
@@ -250,6 +336,7 @@ namespace HiddenHarbours.UI
 
         public void Focus(int row)
         {
+            if (!IsRowOffered(row)) return;
             if (!IsOpen || NameEditing || row < 0 || row >= RowCount || FocusRow == row) return;
             FocusRow = row;
             Notify();
@@ -260,17 +347,14 @@ namespace HiddenHarbours.UI
             if (!IsOpen || NameEditing) return;
             if (FocusRow == 0)
             {
-                string current = string.IsNullOrEmpty(_recipe.BuildId) ? _builder.PlayerDefaultBuildId : _recipe.BuildId;
-                if (_bodies.Count > 0) SelectBody(_bodies[Wrap(_bodies.IndexOf(current) + direction, _bodies.Count)]);
+                if (_bodies.Count > 0) SelectBody(_bodies[Wrap(_bodies.IndexOf(BodyId) + direction, _bodies.Count)]);
             }
             else if (FocusRow < OutfitRow)
             {
                 string field = _colourFields[FocusRow - 1];
                 IReadOnlyList<string> options = ColourOptions(field);
                 if (options.Count == 0) return;
-                CharacterBuilder.TryBuild(_builder, _recipe, CharacterAudience.Player, out CharacterLook look, out _);
-                int fieldIndex = _builder.Contract.FieldIndex(field);
-                string current = look != null ? look.Values[fieldIndex] : _recipe.Get(field);
+                string current = ColourValue(field);
                 int index = 0;
                 for (int i = 0; i < options.Count; i++) if (options[i] == current) index = i;
                 SelectColour(field, options[Wrap(index + direction, options.Count)]);
@@ -294,12 +378,20 @@ namespace HiddenHarbours.UI
         public void Back()
         {
             if (NameEditing) { NameEditing = false; Notify(); }
-            else Cancel();
+            else if (!IsOpen || LeaveAsked || !HasChanges) Cancel();
+            else { Refusal = null; LeaveAsked = true; Changed?.Invoke(); }
         }
 
         public void Type(char character)
         {
-            if (NameEditing && !char.IsControl(character)) SetName(_name + character);
+            if (char.IsControl(character)) return;
+            if (!NameEditing)
+            {
+                // On the name row the first letter typed starts the name; no other row takes letters.
+                if (!IsOpen || FocusRow != NameRow || char.IsWhiteSpace(character)) return;
+                NameEditing = true;
+            }
+            SetName(_name + character);
         }
 
         public void Backspace()
@@ -334,7 +426,7 @@ namespace HiddenHarbours.UI
                 return;
             }
             if (cancel) { Back(); return; }
-            if (confirm) { Activate(); return; }
+            if (confirm) { if (LeaveAsked) Notify(); else Activate(); return; }
             if (!pushed) { _axisHeld = false; return; }
             if (_axisHeld) return;
             _axisHeld = true;
@@ -344,24 +436,28 @@ namespace HiddenHarbours.UI
                 KeyboardIndex = Wrap(KeyboardIndex + step, KeyboardKeyCount);
                 Notify();
             }
-            else if (Math.Abs(y) > Math.Abs(x)) Focus(Wrap(FocusRow + (y > 0 ? -1 : 1), RowCount));
+            else if (Math.Abs(y) > Math.Abs(x)) Focus(NextRow(y > 0 ? -1 : 1));
             else Adjust(x > 0 ? 1 : -1);
+        }
+
+        private int NextRow(int direction)
+        {
+            int row = FocusRow;
+            do row = Wrap(row + direction, RowCount); while (!IsRowOffered(row));
+            return row;
         }
 
         public string RowLabel(int row)
         {
             if (row == 0)
             {
-                CharacterBuildDef build = _builder != null
-                    ? _builder.Build(string.IsNullOrEmpty(_recipe.BuildId) ? _builder.PlayerDefaultBuildId : _recipe.BuildId) : null;
+                CharacterBuildDef build = _builder != null ? _builder.Build(BodyId) : null;
                 return CharacterCreatorStrings.Body + (build != null ? build.PlayerDisplayName : "");
             }
             if (row < OutfitRow)
             {
                 string field = _colourFields[row - 1];
-                CharacterBuilder.TryBuild(_builder, _recipe, CharacterAudience.Player, out CharacterLook look, out _);
-                string value = look != null ? look.Values[_builder.Contract.FieldIndex(field)] : _recipe.Get(field);
-                return field + ": " + value;
+                return field + ": " + ColourValue(field);
             }
             if (row == OutfitRow)
             {
@@ -395,7 +491,47 @@ namespace HiddenHarbours.UI
         private static string TraitName(TraitDef def) => string.IsNullOrWhiteSpace(def.DisplayName) ? def.Id : def.DisplayName;
 
         private bool Refuse(string reason) { Refusal = reason; Notify(); return false; }
-        private void Notify() => Changed?.Invoke();
+
+        private void Notify()
+        {
+            LeaveAsked = false;
+            if (_stepping) { _notifyOwed = true; return; }
+            Changed?.Invoke();
+        }
+
+        // One choice as the player makes it, however many parts it has: one step to undo, one redraw.
+        private bool Step(Func<bool> change)
+        {
+            if (_stepping) return change();
+            CharacterRecipe recipe = _recipe.Clone();
+            string outfit = _outfit;
+            bool done;
+            _stepping = true;
+            try { done = change(); }
+            finally { _stepping = false; }
+            // Naming the colour already showing changes nothing, so there is nothing to undo.
+            if (!SameLook(_recipe, recipe) || _outfit != outfit) _history.Push((recipe, outfit));
+            if (_notifyOwed) { _notifyOwed = false; Notify(); }
+            return done;
+        }
+
+        private string BodyId => string.IsNullOrEmpty(_recipe.BuildId) && _builder != null
+            ? _builder.PlayerDefaultBuildId : _recipe.BuildId;
+
+        private bool Builds(CharacterRecipe recipe) =>
+            CharacterBuilder.TryBuild(_builder, recipe, CharacterAudience.Player, out _, out _);
+
+        // The same person on screen, whether a colour was chosen or is the body's own.
+        private bool SameLook(CharacterRecipe a, CharacterRecipe b)
+        {
+            if (a.SameAs(b)) return true;
+            if (!CharacterBuilder.TryBuild(_builder, a, CharacterAudience.Player, out CharacterLook one, out _)
+                || !CharacterBuilder.TryBuild(_builder, b, CharacterAudience.Player, out CharacterLook other, out _)
+                || one.Build != other.Build) return false;
+            for (int i = 0; i < one.Values.Length; i++) if (one.Values[i] != other.Values[i]) return false;
+            return true;
+        }
+
         private static int Wrap(int value, int count) => (value % count + count) % count;
 
         private void ReadColourFields()
@@ -405,6 +541,24 @@ namespace HiddenHarbours.UI
             foreach (CharacterField field in _builder.Contract.Fields)
                 if (field != null && field.Kind == CharacterFieldKind.Colour)
                     _colourFields.Add(field.Name);
+            CharacterBuilder.TryBuild(_builder, _recipe, CharacterAudience.Player, out _look, out _);
+            _shownFields.Clear();
+            // With no body to read, every row stays: a refusal is shown there, not hidden.
+            if (_look == null) _shownFields.UnionWith(_colourFields);
+            else ReadShownFields(_look, _shownFields);
+        }
+
+        // The colour fields the body's own materials are painted from, by the contract's paint rules.
+        private void ReadShownFields(CharacterLook look, HashSet<string> shown)
+        {
+            if (look.Skin.Materials == null) return;
+            foreach (CharacterSkinDef.Material material in look.Skin.Materials)
+            {
+                CharacterPaintRule rule = _builder.Contract.Rule(material.Name);
+                if (rule == null) continue;
+                if (rule.Source == CharacterPaintSource.Axis) shown.Add(rule.Field);
+                else if (rule.Source == CharacterPaintSource.Table && rule.TableFields != null) shown.UnionWith(rule.TableFields);
+            }
         }
     }
 
@@ -429,6 +583,9 @@ namespace HiddenHarbours.UI
         public static readonly string[] KeyActions = { "Space", "Delete", "A/a", "Done" };
         public const string Traits = "Traits: ";
         public const string NoTraits = "none yet";
+        public const string Greying = ", greying";
+        public const string MostlyGrey = ", mostly grey";
+        public static string Position(int position, int count) => $"{position} of {count}";
         public const string UnknownTrait = "That trait is not on offer.";
         public const string NoTraitService = "Traits are unavailable, so there is nowhere to keep them.";
         public static string TraitsOwed(int remaining, int required) => remaining == required
