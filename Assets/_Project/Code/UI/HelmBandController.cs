@@ -132,6 +132,15 @@ namespace HiddenHarbours.UI
         private DrawSurface _chrome, _wheelCell, _leverCell;
         private readonly DrawSurface[] _surfaces = new DrawSurface[Max];
         private readonly Texture2D[] _textures = new Texture2D[Max];
+        // One picture for the whole strip, its pieces side by side (null = a picture for each piece).
+        private readonly bool _joined;
+        private DrawSurface _sheet;
+        private Texture2D _sheetTexture;
+        private readonly int[] _sheetX = new int[Max];
+
+        /// <param name="joined">Send the whole strip as one picture. For a strip that must be there whole in its first
+        /// frame: eight pictures sent in one frame are what takes the time, and one does not.</param>
+        public HelmBandController(bool joined = false) => _joined = joined;
 
         // ---- layout --------------------------------------------------------------------------------
         private ConsoleRigKind _rig = ConsoleRigKind.None;
@@ -257,7 +266,13 @@ namespace HiddenHarbours.UI
         public bool Shows(int i) => _rects[i].width > 0f;
 
         /// <summary>The <paramref name="i"/>th piece's texture (null for the caps, and until painted).</summary>
-        public Texture2D TextureOf(int i) => _textures[i];
+        public Texture2D TextureOf(int i) => !_joined ? _textures[i] : _surfaces[i] != null ? _sheetTexture : null;
+
+        /// <summary>The part of <see cref="TextureOf"/> the <paramref name="i"/>th piece shows: all of it, unless the
+        /// strip is one picture.</summary>
+        public Rect UvOf(int i) => _joined && _sheet != null && _surfaces[i] != null
+            ? new Rect((float)_sheetX[i] / _sheet.Width, 0f, (float)_surfaces[i].Width / _sheet.Width, 1f)
+            : new Rect(0f, 0f, 1f, 1f);
 
         /// <summary>The <paramref name="i"/>th piece's surface (test seam; null for the caps).</summary>
         public DrawSurface SurfaceOf(int i) => _surfaces[i];
@@ -374,10 +389,23 @@ namespace HiddenHarbours.UI
                     _surfaces[i] = new DrawSurface(p.W, HelmBandGeometry.H);
             }
             for (int i = _count; i < Max; i++) _surfaces[i] = null;
+            if (_joined) JoinPieces();
             int cw = HelmDashGeometry.CanvasW(rig), ch = HelmDashGeometry.CanvasH(rig);
             if (_chrome == null || _chrome.Width != cw || _chrome.Height != ch) _chrome = new DrawSurface(cw, ch);
             if (_wheelCell == null) _wheelCell = new DrawSurface(WheelRigRender.W, WheelRigRender.H);
             if (_leverCell == null) _leverCell = new DrawSurface(LeverRigRender.W, LeverRigRender.H);
+        }
+
+        // Each piece's place in the one picture, side by side.
+        private void JoinPieces()
+        {
+            int w = 0;
+            for (int i = 0; i < _count; i++)
+            {
+                _sheetX[i] = w;
+                if (_surfaces[i] != null) w += _surfaces[i].Width;
+            }
+            if (_sheet == null || _sheet.Width != w) _sheet = new DrawSurface(w, HelmBandGeometry.H);
         }
 
         // Which pieces draw from imported art: the layout names it, the painter drives that kind, the art
@@ -677,6 +705,8 @@ namespace HiddenHarbours.UI
                 if (_textures[i] != null) DestroyTexture(_textures[i]);
                 _textures[i] = null;
             }
+            if (_sheetTexture != null) DestroyTexture(_sheetTexture);
+            _sheetTexture = null;
             Invalidate();
         }
 
@@ -871,6 +901,7 @@ namespace HiddenHarbours.UI
         // so a turning needle never holds the others up.
         private void SendWaiting()
         {
+            if (_joined) { SendJoined(); return; }
             if (MostSentAFrame <= 0 || _count == 0) { _comingUp = false; return; }
             bool more = false;
             int left = MostSentAFrame, from = _nextSend % _count;
@@ -883,6 +914,26 @@ namespace HiddenHarbours.UI
                 _nextSend = i + 1;
             }
             if (!more) _comingUp = false;
+        }
+
+        // Every piece painted in this frame goes into the one picture, and that is sent once.
+        private void SendJoined()
+        {
+            _comingUp = false;
+            bool any = false;
+            for (int i = 0; i < _count; i++)
+            {
+                if (!_toSend[i]) continue;
+                _toSend[i] = false;
+                DrawSurface s = _surfaces[i];
+                for (int y = 0; y < s.Height; y++)
+                    System.Array.Copy(s.Pixels, y * s.Width, _sheet.Pixels, y * _sheet.Width + _sheetX[i], s.Width);
+                any = true;
+            }
+            if (!any) return;
+            if (_sheetTexture != null && _sheetTexture.width != _sheet.Width) { DestroyTexture(_sheetTexture); _sheetTexture = null; }
+            _sheet.ToTexture(ref _sheetTexture);
+            UploadCount++;
         }
 
         private void RenderChrome(in HelmFit fit, bool running, float drive, float rpm01, float fuel01,
@@ -1153,7 +1204,7 @@ namespace HiddenHarbours.UI
                 lit = glance.AlarmLit;
             }
             if (!all && label == _shownLabel[i] && ReferenceEquals(digits, _shownDigits[i]) && lit == _shownLit[i]
-                && night == _shownPlateNight[i] && _textures[i] != null)
+                && night == _shownPlateNight[i] && TextureOf(i) != null)
                 return;
             DrawSurface s = _surfaces[i];
             if (label == null) PaintEmpty(s, night);
@@ -1170,7 +1221,7 @@ namespace HiddenHarbours.UI
         // imported yet, so the piece is the blank housing; the frame is what the art will index.
         private void PaintDialIfChanged(int i, int frame, ref int shownFrame, bool night, bool all)
         {
-            if (!all && frame == shownFrame && night == _shownPlateNight[i] && _textures[i] != null) return;
+            if (!all && frame == shownFrame && night == _shownPlateNight[i] && TextureOf(i) != null) return;
             PaintEmpty(_surfaces[i], night);
             Upload(i);
             shownFrame = frame;
@@ -1230,7 +1281,7 @@ namespace HiddenHarbours.UI
 
         private void Upload(int i)
         {
-            if (MostSentAFrame > 0) _toSend[i] = true;
+            if (_joined || MostSentAFrame > 0) _toSend[i] = true;
             else Send(i);
         }
 

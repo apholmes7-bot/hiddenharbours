@@ -110,8 +110,9 @@ namespace HiddenHarbours.UI
         private readonly HelmBandController _bandCtl = new HelmBandController();
         private bool _bandShown;
         // The plain strip of her helm, shown at the wheel while her own is still coming. It has a painter of its own,
-        // so that hers goes on being painted behind it and takes its place whole, in one frame.
-        private readonly HelmBandController _standIn = new HelmBandController();
+        // so that hers goes on being painted behind it and takes its place whole, in one frame. It is one picture, since
+        // it has to be there whole in the very frame he takes the wheel.
+        private readonly HelmBandController _standIn = new HelmBandController(joined: true);
         private HelmBandController _applied;         // whose pictures the images show
         private HelmBand _artKept;                   // the strip whose pixel copies were last kept
 
@@ -643,6 +644,7 @@ namespace HiddenHarbours.UI
                     if (TintedCap(band, i)) continue;
                     Texture2D t = band.TextureOf(i);
                     if (_pieceImages[i].texture != t) _pieceImages[i].texture = t;
+                    _pieceImages[i].uvRect = band.UvOf(i);
                 }
                 _appliedUploads = band.UploadCount;
             }

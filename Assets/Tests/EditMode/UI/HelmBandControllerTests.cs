@@ -82,6 +82,54 @@ namespace HiddenHarbours.Tests.UI.EditMode
 
         // ---- coming up -----------------------------------------------------------------------------
 
+        /// <summary>The strip that stands in at the wheel has to be there whole in its first frame, so it is one picture:
+        /// sent once whatever changed, and every piece shows in it exactly what it shows as a picture of its own.</summary>
+        [Test]
+        public void AJoinedStrip_IsWholeInOneSending_AndShowsEveryPieceAsItIs()
+        {
+            var joined = new HelmBandController(joined: true);
+            var apart = new HelmBandController();
+            var helm = new BandHelm { Fit = new HelmFit(ConsoleRigKind.Cape, SounderKind.Depth, CompassMount.Flush, true, true) };
+            try
+            {
+                // A second rig after the first: another width, and nothing of the last strip left in it.
+                foreach (ConsoleRigKind rig in new[] { ConsoleRigKind.Cape, ConsoleRigKind.Console, ConsoleRigKind.Cape })
+                {
+                    helm.Fit = new HelmFit(rig, SounderKind.Depth, CompassMount.Flush, true, true);
+                    for (int step = 0; step < 3; step++)
+                    {
+                        helm.Drive = 0.4f * step;
+                        helm.Steer = 0.3f * step;
+                        joined.Layout(rig, 1920, 1080);
+                        apart.Layout(rig, 1920, 1080);
+                        int before = joined.UploadCount;
+                        Paint(joined, helm, 20f * step, HelmBandGlance.None);
+                        Paint(apart, helm, 20f * step, HelmBandGlance.None);
+                        Assert.AreEqual(1, joined.UploadCount - before, $"{rig}, step {step}: sent once");
+                        Assert.IsTrue(joined.Whole, $"{rig}, step {step}: whole at once");
+                        for (int i = 0; i < apart.PieceCount; i++)
+                        {
+                            Texture2D own = apart.TextureOf(i), sheet = joined.TextureOf(i);
+                            Assert.AreEqual(own == null, sheet == null, $"{rig}, piece {i}");
+                            if (own == null) continue;
+                            Rect uv = joined.UvOf(i);
+                            Assert.AreEqual(own.width, uv.width * sheet.width, 1e-3f, $"{rig}, piece {i}: its width");
+                            CollectionAssert.AreEqual(own.GetPixels(),
+                                sheet.GetPixels(Mathf.RoundToInt(uv.x * sheet.width), 0, own.width, own.height), $"{rig}, piece {i}, step {step}");
+                        }
+                    }
+                    int still = joined.UploadCount;
+                    Paint(joined, helm, 40f, HelmBandGlance.None);
+                    Assert.AreEqual(still, joined.UploadCount, "nothing changed, nothing sent");
+                }
+            }
+            finally
+            {
+                joined.ReleaseTextures();
+                apart.ReleaseTextures();
+            }
+        }
+
         [Test]
         public void ANewStrip_SendsAFewPicturesAFrame_AndIsWholeWhenEachWasSent()
         {
