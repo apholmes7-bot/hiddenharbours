@@ -120,6 +120,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Settle();
                 var npc = villagers.First(v => v.Npc != null && v.Npc.Id == id);
                 save.SetFlag(npc.CompletionFlag, true);
+                // The clock jumps hours here. Somebody caught in an overheard chat stays where it began until it ends.
+                var held = npc.GetComponent<VillagerRoutine>();
+                float until = Time.realtimeSinceStartup + 60f;
+                while (held.HoldPhase != ConversationHoldPhase.Idle && Time.realtimeSinceStartup < until) yield return null;
+                Assert.AreEqual(ConversationHoldPhase.Idle, held.HoldPhase, id + " is free to talk");
+                yield return Settle();
                 var at = npc.transform.position;
                 Debug.Log($"Spare visit {npc.name} {at} {npc.isActiveAndEnabled} {clock.HourOfDay}");
                 // A clock jump can leave the speaker hidden until the throttled interior check.

@@ -146,6 +146,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return FishBeforePassage();
             bool crossed = false;
+            double seaFlow = flow;
             float sourceHeading = 0f, targetHeading = 0f, sourceSpeed = 0f, targetSpeed = 0f;
             float sourceFrameDt = 0f;
             Vector2 sourceSeat = default, targetSeat = default;
@@ -169,6 +170,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.Less(Time.realtimeSinceStartupAsDouble, deadline, "the cape did not sail through the west door");
                     Assert.AreEqual(held, clock.TotalSeconds);
                     AssertMesh(sea);
+                    seaFlow = clock.FlowSeconds;
                     sourceSpeed = sea.Boat.Velocity.magnitude;
                     sourceFrameDt = Time.unscaledDeltaTime;
                     yield return null;
@@ -182,7 +184,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 $"the replacement copy carries her way through; last source frame dt {sourceFrameDt:R} s, "
                 + $"crossing frame dt {Time.unscaledDeltaTime:R} s");
             Assert.Less(Vector2.Distance(sourceSeat, targetSeat), 1e-4f, "the passenger keeps her metres of deck");
-            Assert.Greater(clock.FlowSeconds, flow, "the world flowed while the hour stood");
+            // Read before the crossing: coming home sets the clock, and its flow, to the start hour.
+            Assert.Greater(seaFlow, flow, "the world flowed while the hour stood");
             held = clock.StartSeconds;
             Assert.AreEqual(held, clock.TotalSeconds);
             var arrival = ArrivalOpening.SeaJourney;
