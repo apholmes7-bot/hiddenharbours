@@ -1,0 +1,1346 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.purse_seiner",
+  "rig": "purseSeinerIsoRig.js",
+  "sidecar": "gameplay/purseSeinerIsoRig.purse_seiner.walk.json",
+  "pick": "purse_seiner",
+  "derivedFromRigSha256": "8efc6743d4f08b194bdaeb135386cb4be14c7bf5710a60ba2c871f8be84668c5",
+  "cargo": {
+    "payloadKg": 512,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_purse_seiner",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            2.526,
+            -12.646
+          ],
+          [
+            2.78,
+            -10.798
+          ],
+          [
+            2.889,
+            -9.874
+          ],
+          [
+            3.091,
+            -7.102
+          ],
+          [
+            3.132,
+            -6.178
+          ],
+          [
+            3.204,
+            -3.406
+          ],
+          [
+            3.205,
+            -0.634
+          ],
+          [
+            3.195,
+            0.29
+          ],
+          [
+            -3.195,
+            0.29
+          ],
+          [
+            -3.205,
+            -0.634
+          ],
+          [
+            -3.204,
+            -3.406
+          ],
+          [
+            -3.132,
+            -6.178
+          ],
+          [
+            -3.091,
+            -7.102
+          ],
+          [
+            -2.889,
+            -9.874
+          ],
+          [
+            -2.78,
+            -10.798
+          ],
+          [
+            -2.526,
+            -12.646
+          ]
+        ],
+        "z": 2.45,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -2.685,
+              "y": -0.34,
+              "z": 2.45
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c1",
+            "access": "access.deck_purse_seiner_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_purse_seiner_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.504,
+              "y": -0.115,
+              "z": 2.45
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_purse_seiner_c2",
+            "access": "access.deck_purse_seiner_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.685,
+              "y": -1.493,
+              "z": 2.45
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c3",
+            "access": "access.deck_purse_seiner_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_purse_seiner_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.685,
+              "y": -6.071,
+              "z": 2.45
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c4",
+            "access": "access.deck_purse_seiner_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.66,
+              "y": -2.6,
+              "z": 2.45
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_purse_seiner_c5",
+            "access": "access.deck_purse_seiner_c5",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.66,
+              "y": -5.125,
+              "z": 2.45
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c6",
+            "access": "access.deck_purse_seiner_c6",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.66,
+              "y": -4.57,
+              "z": 2.45
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c7",
+            "access": "access.deck_purse_seiner_c7",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.82,
+              "y": -12.395,
+              "z": 2.45
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c8",
+            "access": "access.deck_purse_seiner_c8",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.22,
+              "y": -12.395,
+              "z": 2.45
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c9",
+            "access": "access.deck_purse_seiner_c9",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.628,
+              "y": -1.451,
+              "z": 2.45
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_purse_seiner_c10",
+            "access": "access.deck_purse_seiner_c10",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_purse_seiner_c1",
+              "slot.deck_purse_seiner_c3"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_purse_seiner_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.685,
+              "y": -0.34,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -2.1,
+              "y": -0.34,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.504,
+              "y": -0.115,
+              "z": 2.45
+            },
+            "reach": {
+              "x": 0.7,
+              "y": -0.115,
+              "z": 2.45
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.685,
+              "y": -1.493,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -2.1,
+              "y": -1.493,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.685,
+              "y": -6.071,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -2.1,
+              "y": -6.071,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.66,
+              "y": -2.6,
+              "z": 2.45
+            },
+            "reach": {
+              "x": 2.14,
+              "y": -2.6,
+              "z": 2.45
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.66,
+              "y": -5.125,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -2.14,
+              "y": -5.125,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.66,
+              "y": -4.57,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -2.14,
+              "y": -4.57,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.82,
+              "y": -12.395,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -1.3,
+              "y": -12.395,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.22,
+              "y": -12.395,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -0.7,
+              "y": -12.395,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_purse_seiner_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.628,
+              "y": -1.451,
+              "z": 2.45
+            },
+            "reach": {
+              "x": -2.1,
+              "y": -1.451,
+              "z": 2.45
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "work_deck",
+      "length": 27,
+      "beam": 8,
+      "storage": {
+        "holdUnits": 500,
+        "deckContainer": false,
+        "potStowage": null,
+        "tankHatches": 4
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.28,
+            -12.13,
+            2.28,
+            -6.27
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.69,
+            -1.98,
+            1.69,
+            -0.52
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.49,
+            -0.23,
+            0.49,
+            0.75
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.94,
+            -3.77,
+            1.94,
+            -1.83
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -1.94,
+            -5.77,
+            1.94,
+            -3.83
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            1.144,
+            -4.58,
+            3.604,
+            -3.02
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            2.07,
+            -5.95,
+            3.57,
+            -4.45
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            2.385,
+            -1.88,
+            3.745,
+            0.08
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -3.72,
+            -4.26,
+            -2.64,
+            -2.14
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -12.646,
+            0.26,
+            0.29
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.1,
+            4.75,
+            0.7,
+            5.65
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.05,
+            5.2,
+            0.55,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -1.65,
+            -0.4,
+            -0.15,
+            1.6
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            1.37,
+            1.09,
+            1.91,
+            1.51
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            1.37,
+            1.65,
+            1.91,
+            2.07
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            1.37,
+            2.21,
+            1.91,
+            2.63
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.93,
+            0.62,
+            1.47,
+            1.04
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.43,
+            0.62,
+            0.97,
+            1.04
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.3,
+            1.29,
+            0.84,
+            1.71
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.3,
+            2.01,
+            0.84,
+            2.43
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.3,
+        "y": 5.2,
+        "z": 5.49
+      },
+      "gear": null,
+      "door": {
+        "id": "house_door",
+        "kind": "hinge",
+        "face": "aft",
+        "y": 0.6,
+        "x0": -1.35,
+        "x1": -0.45,
+        "z0": 2.5,
+        "z1": 4.45,
+        "sillZ": 2.45,
+        "hinge": {
+          "x": -1.35,
+          "y": 0.585,
+          "z0": 2.5,
+          "z1": 4.45,
+          "side": "port"
+        },
+        "maxDeg": 110,
+        "swings": "aft",
+        "opensTo": "aft",
+        "clearAt": 0.564,
+        "keepClear": [
+          [
+            -1.35,
+            0.585
+          ],
+          [
+            -0.41,
+            0.585
+          ],
+          [
+            -0.437,
+            0.362
+          ],
+          [
+            -0.516,
+            0.151
+          ],
+          [
+            -0.643,
+            -0.035
+          ],
+          [
+            -0.811,
+            -0.185
+          ],
+          [
+            -1.009,
+            -0.291
+          ],
+          [
+            -1.227,
+            -0.347
+          ],
+          [
+            -1.452,
+            -0.349
+          ],
+          [
+            -1.671,
+            -0.298
+          ]
+        ],
+        "leaf": "doorFaces(t)",
+        "lv": "house",
+        "ro": "wall",
+        "clear": {
+          "width": 0.9,
+          "height": 2
+        },
+        "note": "the deckhouse door, in its aft wall on the working deck, to port of the mast: weather-tight steel, hinged on its port jamb, swinging aft. Shut until opened; E opens it. A 0.05 m coaming under it. keepClear is the swept arc: the leaf’s collider. doorFaces(t) swings both of the ship’s leaves."
+      },
+      "walkAreas": [
+        "work_deck",
+        "house_alley_star",
+        "house_alley_port",
+        "well_deck",
+        "fore_stair_port",
+        "focsle_deck_1c",
+        "focsle_deck_2c",
+        "focsle_deck_3c",
+        "house_doorway",
+        "house_sole",
+        "stair_bridge",
+        "stair_below",
+        "wheelhouse",
+        "wheelhouse_doorway",
+        "boat_deck",
+        "below_sole",
+        "head_sole"
+      ],
+      "eye": {
+        "x": 0.3,
+        "y": 5.2,
+        "z": 7.04
+      },
+      "gameplayPin": "8efc6743d4f08b194bdaeb135386cb4be14c7bf5710a60ba2c871f8be84668c5",
+      "clearM2": 19.1375,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -9.2,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -1.25,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": 0.03,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -2.8,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -4.8,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 2.1745,
+            "y": -3.8,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 2.6375,
+            "y": -5.2,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 2.795,
+            "y": -0.9,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -2.9225,
+            "y": -3.2,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -6.178,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": -0.9,
+            "y": -0.055,
+            "z": 2.45
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "work_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 2.45,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": false,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 16,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_purse_seiner_c8",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.82,
+          "y": -12.395,
+          "z": 2.45
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_purse_seiner_c1",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c2",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c3",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c4",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            }
+          ],
+          "kg": 512,
+          "centre": {
+            "x": -1.6378,
+            "y": -2.0048,
+            "z": 1.02
+          },
+          "warnings": [
+            "Off centre, check list."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_purse_seiner_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c4",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c7",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c8",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c9",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 416,
+          "centre": {
+            "x": -1.1124,
+            "y": -4.2008,
+            "z": 0.3137
+          },
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_purse_seiner_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c4",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c6",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c7",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c8",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c9",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_purse_seiner_c10",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            }
+          ],
+          "kg": 366.53,
+          "centre": {
+            "x": -0.9388,
+            "y": -4.5182,
+            "z": 0.2896
+          },
+          "warnings": []
+        }
+      },
+      "sight": "aft quarters"
+    }
+  }
+}

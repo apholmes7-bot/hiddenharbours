@@ -1,0 +1,2772 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.expedition_yacht_120",
+  "rig": "expeditionYacht120IsoRig.js",
+  "sidecar": "gameplay/expeditionYacht120IsoRig.expedition_yacht_120.walk.json",
+  "pick": "expedition_yacht_120",
+  "derivedFromRigSha256": "f63655fae986f419e4859354a8c23dd7d203a01dc7afc731757f71199b722ffb",
+  "cargo": {
+    "payloadKg": 1920,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_expedition_yacht_120",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            2.01,
+            -16.18
+          ],
+          [
+            2.65,
+            -16.17
+          ],
+          [
+            2.65,
+            -16.06
+          ],
+          [
+            2.67,
+            -16.01
+          ],
+          [
+            2.75,
+            -15.93
+          ],
+          [
+            2.75,
+            -15.52
+          ],
+          [
+            2.79,
+            -15.44
+          ],
+          [
+            2.85,
+            -15.38
+          ],
+          [
+            2.93,
+            -15.34
+          ],
+          [
+            3.52,
+            -15.34
+          ],
+          [
+            3.68,
+            -12.91
+          ],
+          [
+            3.75,
+            -10.78
+          ],
+          [
+            3.27,
+            -10.78
+          ],
+          [
+            3.27,
+            -10.87
+          ],
+          [
+            3.25,
+            -10.92
+          ],
+          [
+            3.17,
+            -11.01
+          ],
+          [
+            3.09,
+            -11.05
+          ],
+          [
+            2.6,
+            -11.05
+          ],
+          [
+            2.49,
+            -11.09
+          ],
+          [
+            1.17,
+            -11.09
+          ],
+          [
+            1.12,
+            -11.06
+          ],
+          [
+            -1.12,
+            -11.06
+          ],
+          [
+            -1.17,
+            -11.09
+          ],
+          [
+            -2.5,
+            -11.09
+          ],
+          [
+            -2.6,
+            -11.05
+          ],
+          [
+            -3.1,
+            -11.05
+          ],
+          [
+            -3.18,
+            -11.01
+          ],
+          [
+            -3.26,
+            -10.92
+          ],
+          [
+            -3.28,
+            -10.87
+          ],
+          [
+            -3.28,
+            -10.78
+          ],
+          [
+            -3.75,
+            -10.78
+          ],
+          [
+            -3.68,
+            -12.91
+          ],
+          [
+            -3.52,
+            -15.34
+          ],
+          [
+            -2.93,
+            -15.34
+          ],
+          [
+            -2.85,
+            -15.38
+          ],
+          [
+            -2.79,
+            -15.44
+          ],
+          [
+            -2.75,
+            -15.52
+          ],
+          [
+            -2.75,
+            -15.93
+          ],
+          [
+            -2.67,
+            -16.01
+          ],
+          [
+            -2.65,
+            -16.06
+          ],
+          [
+            -2.65,
+            -16.17
+          ],
+          [
+            -2.01,
+            -16.17
+          ],
+          [
+            -1.93,
+            -16.12
+          ],
+          [
+            -1.14,
+            -16.12
+          ],
+          [
+            -1.22,
+            -16.05
+          ],
+          [
+            -1.26,
+            -15.97
+          ],
+          [
+            -1.26,
+            -14.77
+          ],
+          [
+            -1.22,
+            -14.69
+          ],
+          [
+            -1.13,
+            -14.61
+          ],
+          [
+            -1.08,
+            -14.59
+          ],
+          [
+            1.08,
+            -14.59
+          ],
+          [
+            1.16,
+            -14.63
+          ],
+          [
+            1.22,
+            -14.69
+          ],
+          [
+            1.26,
+            -14.77
+          ],
+          [
+            1.26,
+            -15.97
+          ],
+          [
+            1.22,
+            -16.05
+          ],
+          [
+            1.14,
+            -16.12
+          ],
+          [
+            1.92,
+            -16.12
+          ]
+        ],
+        "z": 4.31,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": -0.848,
+              "y": -12.6655,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_p1",
+            "access": "access.deck_expedition_yacht_120_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c1",
+              "slot.deck_expedition_yacht_120_c4",
+              "slot.deck_expedition_yacht_120_c20",
+              "slot.deck_expedition_yacht_120_c21"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.848,
+              "y": -13.9095,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_p2",
+            "access": "access.deck_expedition_yacht_120_p2",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c1",
+              "slot.deck_expedition_yacht_120_c3",
+              "slot.deck_expedition_yacht_120_c4",
+              "slot.deck_expedition_yacht_120_c5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.928,
+              "y": -12.6155,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_p3",
+            "access": "access.deck_expedition_yacht_120_p3",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c6",
+              "slot.deck_expedition_yacht_120_c7",
+              "slot.deck_expedition_yacht_120_c8",
+              "slot.deck_expedition_yacht_120_c16",
+              "slot.deck_expedition_yacht_120_c19"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.888,
+              "y": -13.1405,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_p4",
+            "access": "access.deck_expedition_yacht_120_p4",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c6",
+              "slot.deck_expedition_yacht_120_c7",
+              "slot.deck_expedition_yacht_120_c8",
+              "slot.deck_expedition_yacht_120_c9",
+              "slot.deck_expedition_yacht_120_c13"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.848,
+              "y": -12.6655,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_p5",
+            "access": "access.deck_expedition_yacht_120_p5",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c7",
+              "slot.deck_expedition_yacht_120_c8",
+              "slot.deck_expedition_yacht_120_c9",
+              "slot.deck_expedition_yacht_120_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.928,
+              "y": -14.6595,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_p6",
+            "access": "access.deck_expedition_yacht_120_p6",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c11",
+              "slot.deck_expedition_yacht_120_c12",
+              "slot.deck_expedition_yacht_120_c15"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.888,
+              "y": -14.3845,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_p7",
+            "access": "access.deck_expedition_yacht_120_p7",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c11",
+              "slot.deck_expedition_yacht_120_c12",
+              "slot.deck_expedition_yacht_120_c13",
+              "slot.deck_expedition_yacht_120_c15"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.848,
+              "y": -13.9095,
+              "z": 4.31
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_p8",
+            "access": "access.deck_expedition_yacht_120_p8",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c8",
+              "slot.deck_expedition_yacht_120_c9",
+              "slot.deck_expedition_yacht_120_c10",
+              "slot.deck_expedition_yacht_120_c12",
+              "slot.deck_expedition_yacht_120_c13",
+              "slot.deck_expedition_yacht_120_c14"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -1.405,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c1",
+            "access": "access.deck_expedition_yacht_120_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p1",
+              "slot.deck_expedition_yacht_120_p2",
+              "slot.deck_expedition_yacht_120_c20",
+              "slot.deck_expedition_yacht_120_c21"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.125,
+              "y": -15.48,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c2",
+            "access": "access.deck_expedition_yacht_120_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c17"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.405,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c3",
+            "access": "access.deck_expedition_yacht_120_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.685,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c4",
+            "access": "access.deck_expedition_yacht_120_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p1",
+              "slot.deck_expedition_yacht_120_p2",
+              "slot.deck_expedition_yacht_120_c20",
+              "slot.deck_expedition_yacht_120_c21"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.685,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c5",
+            "access": "access.deck_expedition_yacht_120_c5",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.845,
+              "y": -12.652,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c6",
+            "access": "access.deck_expedition_yacht_120_c6",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p3",
+              "slot.deck_expedition_yacht_120_p4",
+              "slot.deck_expedition_yacht_120_c19"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.125,
+              "y": -12.021,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c7",
+            "access": "access.deck_expedition_yacht_120_c7",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p3",
+              "slot.deck_expedition_yacht_120_p4",
+              "slot.deck_expedition_yacht_120_p5",
+              "slot.deck_expedition_yacht_120_c16"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.125,
+              "y": -13.174,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c8",
+            "access": "access.deck_expedition_yacht_120_c8",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p3",
+              "slot.deck_expedition_yacht_120_p4",
+              "slot.deck_expedition_yacht_120_p5",
+              "slot.deck_expedition_yacht_120_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c9",
+            "access": "access.deck_expedition_yacht_120_c9",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p4",
+              "slot.deck_expedition_yacht_120_p5",
+              "slot.deck_expedition_yacht_120_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c10",
+            "access": "access.deck_expedition_yacht_120_c10",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p5",
+              "slot.deck_expedition_yacht_120_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.845,
+              "y": -14.705,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c11",
+            "access": "access.deck_expedition_yacht_120_c11",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p6",
+              "slot.deck_expedition_yacht_120_p7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.125,
+              "y": -14.327,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c12",
+            "access": "access.deck_expedition_yacht_120_c12",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p6",
+              "slot.deck_expedition_yacht_120_p7",
+              "slot.deck_expedition_yacht_120_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c13",
+            "access": "access.deck_expedition_yacht_120_c13",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p4",
+              "slot.deck_expedition_yacht_120_p7",
+              "slot.deck_expedition_yacht_120_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c14",
+            "access": "access.deck_expedition_yacht_120_c14",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.125,
+              "y": -15.48,
+              "z": 4.31
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c15",
+            "access": "access.deck_expedition_yacht_120_c15",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 4,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p6",
+              "slot.deck_expedition_yacht_120_p7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 2.78,
+              "y": -11.709,
+              "z": 4.31
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c16",
+            "access": "access.deck_expedition_yacht_120_c16",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p3",
+              "slot.deck_expedition_yacht_120_c7",
+              "slot.deck_expedition_yacht_120_c18",
+              "slot.deck_expedition_yacht_120_c19"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.78,
+              "y": -15.079,
+              "z": 4.31
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c17",
+            "access": "access.deck_expedition_yacht_120_c17",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 3.41,
+              "y": -11.694,
+              "z": 4.31
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c18",
+            "access": "access.deck_expedition_yacht_120_c18",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_c16"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 3.41,
+              "y": -12.279,
+              "z": 4.31
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_expedition_yacht_120_c19",
+            "access": "access.deck_expedition_yacht_120_c19",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p3",
+              "slot.deck_expedition_yacht_120_c6",
+              "slot.deck_expedition_yacht_120_c16"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.855,
+              "y": -12.649,
+              "z": 4.31
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c20",
+            "access": "access.deck_expedition_yacht_120_c20",
+            "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p1",
+              "slot.deck_expedition_yacht_120_c1",
+              "slot.deck_expedition_yacht_120_c4",
+              "slot.deck_expedition_yacht_120_c21"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.228,
+              "y": -12.61,
+              "z": 4.31
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_expedition_yacht_120_c21",
+            "access": "access.deck_expedition_yacht_120_c21",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_expedition_yacht_120_p1",
+              "slot.deck_expedition_yacht_120_c1",
+              "slot.deck_expedition_yacht_120_c4",
+              "slot.deck_expedition_yacht_120_c20"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_expedition_yacht_120_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.405,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.125,
+              "y": -15.48,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -1.54,
+              "y": -15.48,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.405,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.685,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.685,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.845,
+              "y": -12.652,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 2.26,
+              "y": -12.652,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.125,
+              "y": -12.021,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 1.54,
+              "y": -12.021,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.125,
+              "y": -13.174,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 1.54,
+              "y": -13.174,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 0.82,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -12.802,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.845,
+              "y": -14.705,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 2.26,
+              "y": -14.705,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c12",
+            "action": "storage",
+            "label": "Deck 12",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.125,
+              "y": -14.327,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 1.54,
+              "y": -14.327,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c13",
+            "action": "storage",
+            "label": "Deck 13",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 0.82,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c14",
+            "action": "storage",
+            "label": "Deck 14",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -13.955,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c15",
+            "action": "storage",
+            "label": "Deck 15",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.125,
+              "y": -15.48,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 1.54,
+              "y": -15.48,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c16",
+            "action": "storage",
+            "label": "Deck 16",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.78,
+              "y": -11.709,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 2.26,
+              "y": -11.709,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c17",
+            "action": "storage",
+            "label": "Deck 17",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.78,
+              "y": -15.079,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -2.26,
+              "y": -15.079,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c18",
+            "action": "storage",
+            "label": "Deck 18",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 3.41,
+              "y": -11.694,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 2.98,
+              "y": -11.694,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c19",
+            "action": "storage",
+            "label": "Deck 19",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 3.41,
+              "y": -12.279,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 2.98,
+              "y": -12.279,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c20",
+            "action": "storage",
+            "label": "Deck 20",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.855,
+              "y": -12.649,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -12.649,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_c21",
+            "action": "storage",
+            "label": "Deck 21",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.228,
+              "y": -12.61,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.7,
+              "y": -12.61,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.848,
+              "y": -12.6655,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -12.6655,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.848,
+              "y": -13.9095,
+              "z": 4.31
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -13.9095,
+              "z": 4.31
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.928,
+              "y": -12.6155,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 2.18,
+              "y": -12.6155,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.888,
+              "y": -13.1405,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 1.14,
+              "y": -13.1405,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.848,
+              "y": -12.6655,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -12.6655,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 2.928,
+              "y": -14.6595,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 2.18,
+              "y": -14.6595,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.888,
+              "y": -14.3845,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 1.14,
+              "y": -14.3845,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_expedition_yacht_120_p8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.848,
+              "y": -13.9095,
+              "z": 4.31
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -13.9095,
+              "z": 4.31
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "aft_deck",
+      "length": 36.75,
+      "beam": 8.51,
+      "storage": {
+        "holdUnits": 1400,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -3.6,
+            -14.71,
+            -1.81,
+            -11.28
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            3,
+            -13.9,
+            3.6,
+            -13.3
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -16.18,
+            0.26,
+            -10.78
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            1.225,
+            0.4,
+            2.125
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            1.675,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -1.51,
+            -11.8,
+            1.51,
+            -9.8
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            1.465,
+            0.27,
+            1.885
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -1.47,
+            1.465,
+            -0.93,
+            1.885
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.93,
+            1.465,
+            1.47,
+            1.885
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.73,
+            -4.235,
+            1.27,
+            -3.815
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0,
+        "y": 1.675,
+        "z": 7.62
+      },
+      "gear": null,
+      "door": {
+        "id": "salon_aft",
+        "kind": "slide",
+        "face": "aft",
+        "y": -10.8,
+        "x0": -1.21,
+        "x1": 1.21,
+        "z0": 4.32,
+        "z1": 6.66,
+        "sillZ": 4.32,
+        "travel": 1.15,
+        "opensTo": "aft",
+        "clearAt": 0.2,
+        "leaves": [
+          "salon_aft_port",
+          "salon_aft_stbd"
+        ],
+        "leaf": "doorFaces({ salon_aft_port: t, salon_aft_stbd: t })",
+        "lv": "house",
+        "ro": "wall",
+        "label": "Salon doors",
+        "clear": {
+          "width": 2.3,
+          "height": 2.34
+        },
+        "note": "the salon's aft doors onto the aft deck: a glass slider pair, each leaf sliding outboard over its fixed panel"
+      },
+      "walkAreas": [
+        "foyer_lower",
+        "vip_port",
+        "ensuite_vip_port",
+        "vip_stbd",
+        "ensuite_vip_stbd",
+        "crew_mess",
+        "crew_passage",
+        "crew_port",
+        "crew_stbd",
+        "crew_head",
+        "lazarette",
+        "corridor_aft",
+        "guest_aft_port",
+        "ensuite_aft_port",
+        "guest_aft_stbd",
+        "ensuite_aft_stbd",
+        "laundry",
+        "linen",
+        "lobby_aft",
+        "swim_platform",
+        "aft_deck",
+        "side_deck_port",
+        "side_deck_stbd",
+        "salon",
+        "dining",
+        "foyer",
+        "galley",
+        "day_head",
+        "master",
+        "ensuite_master",
+        "salon_aft",
+        "side_deck_fwd_port",
+        "side_deck_fwd_stbd",
+        "salon_side_port",
+        "salon_side_stbd",
+        "bridge_step_port",
+        "bridge_step_stbd",
+        "deck01_aft",
+        "deck01_side_port",
+        "deck01_side_stbd",
+        "portuguese_bridge",
+        "stair_hall",
+        "sky_lounge",
+        "corridor_01",
+        "captain",
+        "pilothouse",
+        "skylounge_aft",
+        "captain_port",
+        "captain_stbd",
+        "wing_port",
+        "wing_stbd",
+        "fly_aft_deck",
+        "fly_lounge",
+        "fly_aft",
+        "foredeck_1s1",
+        "foredeck_1p1",
+        "foredeck_2c",
+        "foredeck_3c",
+        "platform_stair_port",
+        "platform_stair_stbd",
+        "aft_to_01",
+        "01_to_fly",
+        "lower_aft",
+        "foyer_lower_stair",
+        "main_01",
+        "01_fly"
+      ],
+      "eye": {
+        "x": 0,
+        "y": 1.675,
+        "z": 9.17
+      },
+      "gameplayPin": "f63655fae986f419e4859354a8c23dd7d203a01dc7afc731757f71199b722ffb",
+      "clearM2": 19.395,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -2.705,
+            "y": -12.995,
+            "z": 4.31
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 3.3,
+            "y": -13.6,
+            "z": 4.31
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -13.48,
+            "z": 4.31
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": 0,
+            "y": -11.29,
+            "z": 4.31
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "aft_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 4.31,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": false
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 60,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_expedition_yacht_120_c17",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -2.78,
+          "y": -15.079,
+          "z": 4.31
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_expedition_yacht_120_c1",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c2",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c3",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c4",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c5",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c6",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c7",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c8",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c9",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c10",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c11",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c12",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c13",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c14",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c15",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            }
+          ],
+          "kg": 1920,
+          "centre": {
+            "x": 0.8043,
+            "y": -13.6578,
+            "z": 1.02
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_expedition_yacht_120_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c4",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c7",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c8",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c9",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c10",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c11",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c12",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c13",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c14",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c15",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c18",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            }
+          ],
+          "kg": 985,
+          "centre": {
+            "x": 0.8205,
+            "y": -13.4702,
+            "z": 0.3559
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_expedition_yacht_120_p6",
+              "key": "palletload.groceries",
+              "n": 1,
+              "grossKg": 448
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c3",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c5",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c6",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c8",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c9",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c10",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c13",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c14",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c16",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c17",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_expedition_yacht_120_c21",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            }
+          ],
+          "kg": 1104.53,
+          "centre": {
+            "x": 1.785,
+            "y": -13.724,
+            "z": 0.4003
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        }
+      },
+      "sight": "aft quarters"
+    }
+  }
+}

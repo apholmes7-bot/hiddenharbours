@@ -1,0 +1,1230 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.zodiac_hurricane",
+  "rig": "zodiacIsoRig.js",
+  "sidecar": "gameplay/zodiacHurricaneIso.gameplay.json",
+  "pick": "hurricane",
+  "derivedFromRigSha256": "66e5a977f02452c6413fb523faf21e735aa48469995810244e0a88a1efeb6e8e",
+  "cargo": {
+    "payloadKg": 100.53,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_zodiac_hurricane",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            1.03,
+            -3.5
+          ],
+          [
+            1.042,
+            -3.1
+          ],
+          [
+            1.053,
+            -2.7
+          ],
+          [
+            1.012,
+            -2.3
+          ],
+          [
+            0.965,
+            -1.9
+          ],
+          [
+            0.908,
+            -1.5
+          ],
+          [
+            0.851,
+            -1.1
+          ],
+          [
+            0.787,
+            -0.7
+          ],
+          [
+            0.716,
+            -0.3
+          ],
+          [
+            0.645,
+            0.1
+          ],
+          [
+            0.563,
+            0.5
+          ],
+          [
+            0.487,
+            0.9
+          ],
+          [
+            0.388,
+            1.3
+          ],
+          [
+            0.3,
+            1.7
+          ],
+          [
+            0.181,
+            2.1
+          ],
+          [
+            -0.181,
+            2.1
+          ],
+          [
+            -0.3,
+            1.7
+          ],
+          [
+            -0.388,
+            1.3
+          ],
+          [
+            -0.487,
+            0.9
+          ],
+          [
+            -0.563,
+            0.5
+          ],
+          [
+            -0.645,
+            0.1
+          ],
+          [
+            -0.716,
+            -0.3
+          ],
+          [
+            -0.787,
+            -0.7
+          ],
+          [
+            -0.851,
+            -1.1
+          ],
+          [
+            -0.908,
+            -1.5
+          ],
+          [
+            -0.965,
+            -1.9
+          ],
+          [
+            -1.012,
+            -2.3
+          ],
+          [
+            -1.053,
+            -2.7
+          ],
+          [
+            -1.042,
+            -3.1
+          ],
+          [
+            -1.03,
+            -3.5
+          ]
+        ],
+        "z": 0.42,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -0.121,
+              "y": -1.664,
+              "z": 0.42
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c1",
+            "access": "access.deck_zodiac_hurricane_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c4",
+              "slot.deck_zodiac_hurricane_c5",
+              "slot.deck_zodiac_hurricane_c6",
+              "slot.deck_zodiac_hurricane_c7",
+              "slot.deck_zodiac_hurricane_c9",
+              "slot.deck_zodiac_hurricane_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.121,
+              "y": -2.379,
+              "z": 0.42
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c2",
+            "access": "access.deck_zodiac_hurricane_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c7",
+              "slot.deck_zodiac_hurricane_c8",
+              "slot.deck_zodiac_hurricane_c9",
+              "slot.deck_zodiac_hurricane_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.121,
+              "y": -3.094,
+              "z": 0.42
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c3",
+            "access": "access.deck_zodiac_hurricane_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.083,
+              "y": -1.124,
+              "z": 0.42
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c4",
+            "access": "access.deck_zodiac_hurricane_c4",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c1",
+              "slot.deck_zodiac_hurricane_c5",
+              "slot.deck_zodiac_hurricane_c6",
+              "slot.deck_zodiac_hurricane_c9",
+              "slot.deck_zodiac_hurricane_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.397,
+              "y": -1.154,
+              "z": 0.42
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c5",
+            "access": "access.deck_zodiac_hurricane_c5",
+            "accepts": [
+              "container.research_hand_pail"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c1",
+              "slot.deck_zodiac_hurricane_c4",
+              "slot.deck_zodiac_hurricane_c6",
+              "slot.deck_zodiac_hurricane_c9",
+              "slot.deck_zodiac_hurricane_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.63,
+              "y": -1.176,
+              "z": 0.42
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c6",
+            "access": "access.deck_zodiac_hurricane_c6",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c1",
+              "slot.deck_zodiac_hurricane_c4",
+              "slot.deck_zodiac_hurricane_c5",
+              "slot.deck_zodiac_hurricane_c9",
+              "slot.deck_zodiac_hurricane_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.83,
+              "y": -2.097,
+              "z": 0.42
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c7",
+            "access": "access.deck_zodiac_hurricane_c7",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c1",
+              "slot.deck_zodiac_hurricane_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.83,
+              "y": -2.398,
+              "z": 0.42
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c8",
+            "access": "access.deck_zodiac_hurricane_c8",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c2",
+              "slot.deck_zodiac_hurricane_c11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.072,
+              "y": -1.569,
+              "z": 0.42
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c9",
+            "access": "access.deck_zodiac_hurricane_c9",
+            "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c1",
+              "slot.deck_zodiac_hurricane_c2",
+              "slot.deck_zodiac_hurricane_c4",
+              "slot.deck_zodiac_hurricane_c5",
+              "slot.deck_zodiac_hurricane_c6",
+              "slot.deck_zodiac_hurricane_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.445,
+              "y": -1.53,
+              "z": 0.42
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_zodiac_hurricane_c10",
+            "access": "access.deck_zodiac_hurricane_c10",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c1",
+              "slot.deck_zodiac_hurricane_c2",
+              "slot.deck_zodiac_hurricane_c4",
+              "slot.deck_zodiac_hurricane_c5",
+              "slot.deck_zodiac_hurricane_c6",
+              "slot.deck_zodiac_hurricane_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.826,
+              "y": -3.17,
+              "z": 0.42
+            },
+            "heading": 90,
+            "width": 0.276,
+            "depth": 0.146,
+            "side": "front",
+            "id": "slot.deck_zodiac_hurricane_c11",
+            "access": "access.deck_zodiac_hurricane_c11",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_zodiac_hurricane_c8"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_zodiac_hurricane_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.121,
+              "y": -1.664,
+              "z": 0.42
+            },
+            "reach": {
+              "x": 0.683,
+              "y": -1.664,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.121,
+              "y": -2.379,
+              "z": 0.42
+            },
+            "reach": {
+              "x": 0.683,
+              "y": -2.379,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.121,
+              "y": -3.094,
+              "z": 0.42
+            },
+            "reach": {
+              "x": 0.683,
+              "y": -3.094,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.083,
+              "y": -1.124,
+              "z": 0.42
+            },
+            "reach": {
+              "x": 0.603,
+              "y": -1.124,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.397,
+              "y": -1.154,
+              "z": 0.42
+            },
+            "reach": {
+              "x": 0.003,
+              "y": -1.154,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.63,
+              "y": -1.176,
+              "z": 0.42
+            },
+            "reach": {
+              "x": -0.317,
+              "y": -1.176,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.83,
+              "y": -2.097,
+              "z": 0.42
+            },
+            "reach": {
+              "x": -0.517,
+              "y": -2.097,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.83,
+              "y": -2.398,
+              "z": 0.42
+            },
+            "reach": {
+              "x": -0.517,
+              "y": -2.398,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.072,
+              "y": -1.569,
+              "z": 0.42
+            },
+            "reach": {
+              "x": 0.683,
+              "y": -1.569,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.445,
+              "y": -1.53,
+              "z": 0.42
+            },
+            "reach": {
+              "x": 0.083,
+              "y": -1.53,
+              "z": 0.42
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_zodiac_hurricane_c11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.826,
+              "y": -3.17,
+              "z": 0.42
+            },
+            "reach": {
+              "x": -0.94,
+              "y": -2.72,
+              "z": 0.42
+            },
+            "side": "front",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "cockpit",
+      "length": 7.28,
+      "beam": 2.96,
+      "storage": {
+        "holdUnits": 8,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            0.523,
+            -3.5,
+            1.043,
+            2.1
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.04,
+            -0.265,
+            0.76,
+            0.635
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.11,
+            0.185,
+            0.61,
+            120
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.09,
+            -0.025,
+            0.63,
+            0.395
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.63,
+            -0.025,
+            -0.09,
+            0.395
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.09,
+            -0.825,
+            0.63,
+            -0.405
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.63,
+            -0.825,
+            -0.09,
+            -0.405
+          ]
+        },
+        {
+          "reason": "console",
+          "box": [
+            -0.44,
+            0.11,
+            0.44,
+            1.36
+          ]
+        }
+      ],
+      "lane": 0.7829999999999999,
+      "helm": {
+        "x": 0.36,
+        "y": 0.185,
+        "z": 1.035
+      },
+      "gear": null,
+      "door": null,
+      "walkAreas": [
+        "cockpit"
+      ],
+      "support": "Use the open sole abaft the crew seats. Clear the collar and outboard mounts.",
+      "edgeMargin": 0.01,
+      "eye": {
+        "x": 0.36,
+        "y": 0.185,
+        "z": 1.815
+      },
+      "gameplayPin": "66e5a977f02452c6413fb523faf21e735aa48469995810244e0a88a1efeb6e8e",
+      "clearM2": 4.6325,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0.783,
+            "y": -0.7,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0.36,
+            "y": 0.185,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0.36,
+            "y": 1.1425,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": 0.36,
+            "y": 0.185,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": -0.36,
+            "y": 0.185,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": 0.36,
+            "y": -0.615,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": -0.36,
+            "y": -0.615,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "console",
+          "anchor": {
+            "x": 0,
+            "y": 0.735,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "slot": "slot.deck_zodiac_hurricane_c6",
+          "anchor": {
+            "x": -0.63,
+            "y": -1.176,
+            "z": 0.42
+          },
+          "blocked": true,
+          "reason": "Fuel restricted to the assigned station"
+        },
+        {
+          "slot": "slot.deck_zodiac_hurricane_c7",
+          "anchor": {
+            "x": -0.83,
+            "y": -2.097,
+            "z": 0.42
+          },
+          "blocked": true,
+          "reason": "Fuel restricted to the assigned station"
+        },
+        {
+          "slot": "slot.deck_zodiac_hurricane_c8",
+          "anchor": {
+            "x": -0.83,
+            "y": -2.398,
+            "z": 0.42
+          },
+          "blocked": true,
+          "reason": "Fuel restricted to the assigned station"
+        }
+      ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.42,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 1,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 3,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "strapped_sole",
+        "slot": "slot.deck_zodiac_hurricane_c11",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Two short straps over the can, secured to sole eyes.",
+        "position": {
+          "x": -0.826,
+          "y": -3.17,
+          "z": 0.42
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_zodiac_hurricane_c1",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c2",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c3",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c11",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 100.53,
+          "centre": {
+            "x": -0.1528,
+            "y": -2.4146,
+            "z": 0.2518
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_zodiac_hurricane_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c3",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c11",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 79.53,
+          "centre": {
+            "x": -0.1612,
+            "y": -2.0644,
+            "z": 0.2025
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_zodiac_hurricane_c3",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c10",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_zodiac_hurricane_c11",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 99.53,
+          "centre": {
+            "x": -0.3159,
+            "y": -2.3118,
+            "z": 0.2093
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        }
+      },
+      "sight": "aft quarters"
+    }
+  }
+}

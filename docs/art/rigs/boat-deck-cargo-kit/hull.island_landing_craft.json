@@ -1,0 +1,4829 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "hull.island_landing_craft",
+  "rig": "landingCraftIsoRig.js",
+  "sidecar": "gameplay/landingCraftIsoRig.island_landing_craft.walk.json",
+  "pick": "island_landing_craft",
+  "derivedFromRigSha256": "222bd9d95c9e2e7e41ef9c912c2718224c928e7547b1a1d3763b4903cdd33b71",
+  "cargo": {
+    "payloadKg": 5120,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_island_landing_craft",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            -1.22,
+            -3.15
+          ],
+          [
+            1.84,
+            -3.15
+          ],
+          [
+            1.84,
+            8.22
+          ],
+          [
+            1.62,
+            8.22
+          ],
+          [
+            1.62,
+            8.906
+          ],
+          [
+            -1.62,
+            8.906
+          ],
+          [
+            -1.62,
+            8.22
+          ],
+          [
+            -1.84,
+            8.22
+          ],
+          [
+            -1.84,
+            -1.57
+          ],
+          [
+            -1.22,
+            -1.57
+          ]
+        ],
+        "z": 1.4,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 7.829,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p1",
+            "access": "access.deck_island_landing_craft_p1",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c1",
+              "slot.deck_island_landing_craft_c34",
+              "slot.deck_island_landing_craft_c36"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.128,
+              "y": 6.5845,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_p2",
+            "access": "access.deck_island_landing_craft_p2",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c2",
+              "slot.deck_island_landing_craft_c3",
+              "slot.deck_island_landing_craft_c6",
+              "slot.deck_island_landing_craft_c38"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 6.788,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p3",
+            "access": "access.deck_island_landing_craft_p3",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c1",
+              "slot.deck_island_landing_craft_c4",
+              "slot.deck_island_landing_craft_c5",
+              "slot.deck_island_landing_craft_c34"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.128,
+              "y": 5.3405,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_p4",
+            "access": "access.deck_island_landing_craft_p4",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c6",
+              "slot.deck_island_landing_craft_c7",
+              "slot.deck_island_landing_craft_c10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 5.747,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p5",
+            "access": "access.deck_island_landing_craft_p5",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c4",
+              "slot.deck_island_landing_craft_c5",
+              "slot.deck_island_landing_craft_c8",
+              "slot.deck_island_landing_craft_c9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 4.706,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p6",
+            "access": "access.deck_island_landing_craft_p6",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c8",
+              "slot.deck_island_landing_craft_c9",
+              "slot.deck_island_landing_craft_c12",
+              "slot.deck_island_landing_craft_c13"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.128,
+              "y": 4.0965,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_p7",
+            "access": "access.deck_island_landing_craft_p7",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c10",
+              "slot.deck_island_landing_craft_c11",
+              "slot.deck_island_landing_craft_c14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 3.665,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p8",
+            "access": "access.deck_island_landing_craft_p8",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c12",
+              "slot.deck_island_landing_craft_c13",
+              "slot.deck_island_landing_craft_c15",
+              "slot.deck_island_landing_craft_c16"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.128,
+              "y": 2.8525,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_p9",
+            "access": "access.deck_island_landing_craft_p9",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c14",
+              "slot.deck_island_landing_craft_c17"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 2.624,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p10",
+            "access": "access.deck_island_landing_craft_p10",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c15",
+              "slot.deck_island_landing_craft_c16",
+              "slot.deck_island_landing_craft_c19",
+              "slot.deck_island_landing_craft_c20"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.128,
+              "y": 1.6085,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_p11",
+            "access": "access.deck_island_landing_craft_p11",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c17",
+              "slot.deck_island_landing_craft_c18",
+              "slot.deck_island_landing_craft_c21"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 1.583,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p12",
+            "access": "access.deck_island_landing_craft_p12",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c19",
+              "slot.deck_island_landing_craft_c20",
+              "slot.deck_island_landing_craft_c23",
+              "slot.deck_island_landing_craft_c24"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.128,
+              "y": 0.3645,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_p13",
+            "access": "access.deck_island_landing_craft_p13",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c21",
+              "slot.deck_island_landing_craft_c22",
+              "slot.deck_island_landing_craft_c25"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": 0.542,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p14",
+            "access": "access.deck_island_landing_craft_p14",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c23",
+              "slot.deck_island_landing_craft_c24",
+              "slot.deck_island_landing_craft_c27",
+              "slot.deck_island_landing_craft_c28"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.128,
+              "y": -0.8795,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_p15",
+            "access": "access.deck_island_landing_craft_p15",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c25",
+              "slot.deck_island_landing_craft_c26"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": -0.499,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p16",
+            "access": "access.deck_island_landing_craft_p16",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c27",
+              "slot.deck_island_landing_craft_c28",
+              "slot.deck_island_landing_craft_c29",
+              "slot.deck_island_landing_craft_c30"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": -1.54,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p17",
+            "access": "access.deck_island_landing_craft_p17",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c29",
+              "slot.deck_island_landing_craft_c30",
+              "slot.deck_island_landing_craft_c31",
+              "slot.deck_island_landing_craft_c32"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.9495,
+              "y": -2.581,
+              "z": 1.4
+            },
+            "width": 1.016,
+            "depth": 1.219,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_p18",
+            "access": "access.deck_island_landing_craft_p18",
+            "accepts": [
+              "pallet.gma",
+              "palletload.fish_totes",
+              "palletload.groceries",
+              "palletload.propane",
+              "palletload.wrapped_cartons"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c31",
+              "slot.deck_island_landing_craft_c32"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": 7.852,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c1",
+            "access": "access.deck_island_landing_craft_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p1",
+              "slot.deck_island_landing_craft_p3",
+              "slot.deck_island_landing_craft_c34",
+              "slot.deck_island_landing_craft_c36"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 7.436,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c2",
+            "access": "access.deck_island_landing_craft_c2",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p2",
+              "slot.deck_island_landing_craft_c38",
+              "slot.deck_island_landing_craft_c39"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 6.721,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c3",
+            "access": "access.deck_island_landing_craft_c3",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p2",
+              "slot.deck_island_landing_craft_c38"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": 6.699,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c4",
+            "access": "access.deck_island_landing_craft_c4",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p3",
+              "slot.deck_island_landing_craft_p5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": 6.699,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c5",
+            "access": "access.deck_island_landing_craft_c5",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p3",
+              "slot.deck_island_landing_craft_p5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 6.006,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c6",
+            "access": "access.deck_island_landing_craft_c6",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p2",
+              "slot.deck_island_landing_craft_p4",
+              "slot.deck_island_landing_craft_c38"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 5.291,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c7",
+            "access": "access.deck_island_landing_craft_c7",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": 5.546,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c8",
+            "access": "access.deck_island_landing_craft_c8",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p5",
+              "slot.deck_island_landing_craft_p6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": 5.546,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c9",
+            "access": "access.deck_island_landing_craft_c9",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p5",
+              "slot.deck_island_landing_craft_p6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 4.576,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c10",
+            "access": "access.deck_island_landing_craft_c10",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p4",
+              "slot.deck_island_landing_craft_p7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 3.861,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c11",
+            "access": "access.deck_island_landing_craft_c11",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": 4.393,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c12",
+            "access": "access.deck_island_landing_craft_c12",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p6",
+              "slot.deck_island_landing_craft_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": 4.393,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c13",
+            "access": "access.deck_island_landing_craft_c13",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p6",
+              "slot.deck_island_landing_craft_p8"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 3.146,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c14",
+            "access": "access.deck_island_landing_craft_c14",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p7",
+              "slot.deck_island_landing_craft_p9"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": 3.24,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c15",
+            "access": "access.deck_island_landing_craft_c15",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p8",
+              "slot.deck_island_landing_craft_p10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": 3.24,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c16",
+            "access": "access.deck_island_landing_craft_c16",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p8",
+              "slot.deck_island_landing_craft_p10"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 2.431,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c17",
+            "access": "access.deck_island_landing_craft_c17",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p9",
+              "slot.deck_island_landing_craft_p11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 1.716,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c18",
+            "access": "access.deck_island_landing_craft_c18",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p11"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": 2.087,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c19",
+            "access": "access.deck_island_landing_craft_c19",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p10",
+              "slot.deck_island_landing_craft_p12"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": 2.087,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c20",
+            "access": "access.deck_island_landing_craft_c20",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p10",
+              "slot.deck_island_landing_craft_p12"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 1.001,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c21",
+            "access": "access.deck_island_landing_craft_c21",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p11",
+              "slot.deck_island_landing_craft_p13"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": 0.286,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c22",
+            "access": "access.deck_island_landing_craft_c22",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p13"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": 0.934,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c23",
+            "access": "access.deck_island_landing_craft_c23",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p12",
+              "slot.deck_island_landing_craft_p14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": 0.934,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c24",
+            "access": "access.deck_island_landing_craft_c24",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p12",
+              "slot.deck_island_landing_craft_p14"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": -0.429,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c25",
+            "access": "access.deck_island_landing_craft_c25",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p13",
+              "slot.deck_island_landing_craft_p15"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.184,
+              "y": -1.144,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c26",
+            "access": "access.deck_island_landing_craft_c26",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p15"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": -0.219,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c27",
+            "access": "access.deck_island_landing_craft_c27",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p14",
+              "slot.deck_island_landing_craft_p16"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": -0.219,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c28",
+            "access": "access.deck_island_landing_craft_c28",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p14",
+              "slot.deck_island_landing_craft_p16"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": -1.372,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c29",
+            "access": "access.deck_island_landing_craft_c29",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p16",
+              "slot.deck_island_landing_craft_p17"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": -1.372,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c30",
+            "access": "access.deck_island_landing_craft_c30",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p16",
+              "slot.deck_island_landing_craft_p17"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.405,
+              "y": -2.525,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c31",
+            "access": "access.deck_island_landing_craft_c31",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p17",
+              "slot.deck_island_landing_craft_p18"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.685,
+              "y": -2.525,
+              "z": 1.4
+            },
+            "width": 1.128,
+            "depth": 0.69,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c32",
+            "access": "access.deck_island_landing_craft_c32",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 5,
+            "excludes": [
+              "slot.deck_island_landing_craft_p17",
+              "slot.deck_island_landing_craft_p18"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.9,
+              "y": 8.146,
+              "z": 1.4
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c33",
+            "access": "access.deck_island_landing_craft_c33",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_island_landing_craft_c35",
+              "slot.deck_island_landing_craft_c39"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.34,
+              "y": 7.646,
+              "z": 1.4
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c34",
+            "access": "access.deck_island_landing_craft_c34",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_island_landing_craft_p1",
+              "slot.deck_island_landing_craft_p3",
+              "slot.deck_island_landing_craft_c1"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.37,
+              "y": 8.066,
+              "z": 1.4
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c35",
+            "access": "access.deck_island_landing_craft_c35",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_c33",
+              "slot.deck_island_landing_craft_c39"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.25,
+              "y": 8.291,
+              "z": 1.4
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c36",
+            "access": "access.deck_island_landing_craft_c36",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_island_landing_craft_p1",
+              "slot.deck_island_landing_craft_c1"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.62,
+              "y": 8.626,
+              "z": 1.4
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_island_landing_craft_c37",
+            "access": "access.deck_island_landing_craft_c37",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.135,
+              "y": 6.656,
+              "z": 1.4
+            },
+            "width": 1.23,
+            "depth": 1.03,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c38",
+            "access": "access.deck_island_landing_craft_c38",
+            "accepts": [
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan",
+              "container.research_fish_tub_460",
+              "container.research_fish_tub_660",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_island_landing_craft_p2",
+              "slot.deck_island_landing_craft_c2",
+              "slot.deck_island_landing_craft_c3",
+              "slot.deck_island_landing_craft_c6"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.908,
+              "y": 8.106,
+              "z": 1.4
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_island_landing_craft_c39",
+            "access": "access.deck_island_landing_craft_c39",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_island_landing_craft_c2",
+              "slot.deck_island_landing_craft_c33",
+              "slot.deck_island_landing_craft_c35"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_island_landing_craft_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": 7.852,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 7.852,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 7.436,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 7.436,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 6.721,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 6.721,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": 6.699,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 6.699,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": 6.699,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 6.699,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 6.006,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 6.006,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 5.291,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 5.291,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": 5.546,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 5.546,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": 5.546,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 5.546,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 4.576,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 4.576,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 3.861,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 3.861,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c12",
+            "action": "storage",
+            "label": "Deck 12",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": 4.393,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 4.393,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c13",
+            "action": "storage",
+            "label": "Deck 13",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": 4.393,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 4.393,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c14",
+            "action": "storage",
+            "label": "Deck 14",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 3.146,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 3.146,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c15",
+            "action": "storage",
+            "label": "Deck 15",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": 3.24,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 3.24,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c16",
+            "action": "storage",
+            "label": "Deck 16",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": 3.24,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 3.24,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c17",
+            "action": "storage",
+            "label": "Deck 17",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 2.431,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 2.431,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c18",
+            "action": "storage",
+            "label": "Deck 18",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 1.716,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 1.716,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c19",
+            "action": "storage",
+            "label": "Deck 19",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": 2.087,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 2.087,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c20",
+            "action": "storage",
+            "label": "Deck 20",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": 2.087,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 2.087,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c21",
+            "action": "storage",
+            "label": "Deck 21",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 1.001,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 1.001,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c22",
+            "action": "storage",
+            "label": "Deck 22",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": 0.286,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 0.286,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c23",
+            "action": "storage",
+            "label": "Deck 23",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": 0.934,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 0.934,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c24",
+            "action": "storage",
+            "label": "Deck 24",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": 0.934,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 0.934,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c25",
+            "action": "storage",
+            "label": "Deck 25",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": -0.429,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": -0.429,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c26",
+            "action": "storage",
+            "label": "Deck 26",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.184,
+              "y": -1.144,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": -1.144,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c27",
+            "action": "storage",
+            "label": "Deck 27",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": -0.219,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": -0.219,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c28",
+            "action": "storage",
+            "label": "Deck 28",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": -0.219,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -0.219,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c29",
+            "action": "storage",
+            "label": "Deck 29",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": -1.372,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": -1.372,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c30",
+            "action": "storage",
+            "label": "Deck 30",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": -1.372,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -1.372,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c31",
+            "action": "storage",
+            "label": "Deck 31",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.405,
+              "y": -2.525,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": -2.525,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c32",
+            "action": "storage",
+            "label": "Deck 32",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.685,
+              "y": -2.525,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -2.525,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c33",
+            "action": "storage",
+            "label": "Deck 33",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.9,
+              "y": 8.146,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 8.146,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c34",
+            "action": "storage",
+            "label": "Deck 34",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.34,
+              "y": 7.646,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 7.646,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c35",
+            "action": "storage",
+            "label": "Deck 35",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.37,
+              "y": 8.066,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.94,
+              "y": 8.066,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c36",
+            "action": "storage",
+            "label": "Deck 36",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.25,
+              "y": 8.291,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.82,
+              "y": 8.291,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c37",
+            "action": "storage",
+            "label": "Deck 37",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.62,
+              "y": 8.626,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 8.626,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c38",
+            "action": "storage",
+            "label": "Deck 38",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.135,
+              "y": 6.656,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 6.656,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.03,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_c39",
+            "action": "storage",
+            "label": "Deck 39",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.908,
+              "y": 8.106,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 8.106,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 7.829,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 7.829,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.128,
+              "y": 6.5845,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 6.5845,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 6.788,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 6.788,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.128,
+              "y": 5.3405,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 5.3405,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 5.747,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 5.747,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 4.706,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 4.706,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.128,
+              "y": 4.0965,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 4.0965,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p8",
+            "action": "storage",
+            "label": "Deck 8",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 3.665,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 3.665,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p9",
+            "action": "storage",
+            "label": "Deck 9",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.128,
+              "y": 2.8525,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 2.8525,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p10",
+            "action": "storage",
+            "label": "Deck 10",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 2.624,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 2.624,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p11",
+            "action": "storage",
+            "label": "Deck 11",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.128,
+              "y": 1.6085,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 1.6085,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p12",
+            "action": "storage",
+            "label": "Deck 12",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 1.583,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 1.583,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p13",
+            "action": "storage",
+            "label": "Deck 13",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.128,
+              "y": 0.3645,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": 0.3645,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p14",
+            "action": "storage",
+            "label": "Deck 14",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": 0.542,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": 0.542,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p15",
+            "action": "storage",
+            "label": "Deck 15",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.128,
+              "y": -0.8795,
+              "z": 1.4
+            },
+            "reach": {
+              "x": -0.38,
+              "y": -0.8795,
+              "z": 1.4
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p16",
+            "action": "storage",
+            "label": "Deck 16",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": -0.499,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -0.499,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p17",
+            "action": "storage",
+            "label": "Deck 17",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": -1.54,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -1.54,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_island_landing_craft_p18",
+            "action": "storage",
+            "label": "Deck 18",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.9495,
+              "y": -2.581,
+              "z": 1.4
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -2.581,
+              "z": 1.4
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 1.219,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "well_deck",
+      "length": 18,
+      "beam": 6.2,
+      "storage": {
+        "holdUnits": null,
+        "deckContainer": false,
+        "potStowage": null,
+        "cargo": 11
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -3.15,
+            0.26,
+            8.906
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.7,
+            -6.1,
+            0.1,
+            -5.2
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.55,
+            -5.65,
+            -0.05,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -0.4,
+            -8.4,
+            0.9,
+            -6.4
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": -0.3,
+        "y": -5.65,
+        "z": 3.13
+      },
+      "gear": null,
+      "door": {
+        "id": "wheelhouse_door",
+        "kind": "hinge",
+        "face": "aft",
+        "y": -7.4,
+        "x0": -0.1,
+        "x1": 0.6,
+        "z0": 2.65,
+        "z1": 4.55,
+        "sillZ": 2.6,
+        "hinge": {
+          "x": 0.6,
+          "y": -7.415,
+          "z0": 2.65,
+          "z1": 4.55,
+          "side": "starboard"
+        },
+        "maxDeg": 105,
+        "swings": "aft",
+        "opensTo": "aft",
+        "clearAt": 0.677,
+        "keepClear": [
+          [
+            0.6,
+            -7.415
+          ],
+          [
+            -0.14,
+            -7.415
+          ],
+          [
+            -0.121,
+            -7.583
+          ],
+          [
+            -0.064,
+            -7.742
+          ],
+          [
+            0.028,
+            -7.884
+          ],
+          [
+            0.15,
+            -8.002
+          ],
+          [
+            0.295,
+            -8.089
+          ],
+          [
+            0.456,
+            -8.141
+          ],
+          [
+            0.624,
+            -8.155
+          ],
+          [
+            0.792,
+            -8.13
+          ]
+        ],
+        "leaf": "doorFaces(t)",
+        "lv": "bridge",
+        "ro": "wall",
+        "clear": {
+          "width": 0.7,
+          "height": 1.95
+        },
+        "note": "the wheelhouse door, in its aft wall on the poop: weather-tight steel, hinged on its starboard jamb, swinging aft. Shut until opened; E opens it. A 0.05 m coaming under it. keepClear is the swept arc: the leaf’s collider. The mess below is reached by the stair inside."
+      },
+      "walkAreas": [
+        "poop_deck",
+        "side_deck_star",
+        "side_deck_port",
+        "well_stair",
+        "well_deck",
+        "wheelhouse_doorway",
+        "wheelhouse",
+        "stair_below",
+        "below_sole"
+      ],
+      "eye": {
+        "x": -0.3,
+        "y": -5.65,
+        "z": 4.68
+      },
+      "gameplayPin": "222bd9d95c9e2e7e41ef9c912c2718224c928e7547b1a1d3763b4903cdd33b71",
+      "clearM2": 30.3125,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": 2.878,
+            "z": 1.4
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": -0.3,
+            "y": 2.878,
+            "z": 1.4
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "well_deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 1.4,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 4,
+        "settingDayTiers": 5,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": true,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 128,
+      "settingDayTraps": 160,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_island_landing_craft_c38",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.135,
+          "y": 6.656,
+          "z": 1.4
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_island_landing_craft_c1",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c2",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c3",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c4",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c5",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c6",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c7",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c8",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c9",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c10",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c11",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c12",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c13",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c14",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c15",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c16",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c17",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c18",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c19",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c20",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c21",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c22",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c23",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c24",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c25",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c26",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c27",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c28",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c29",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c30",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c31",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c32",
+              "key": "load.deck_wood_pot",
+              "n": 4,
+              "grossKg": 128
+            }
+          ],
+          "kg": 4096,
+          "centre": {
+            "x": 0.1282,
+            "y": 2.6974,
+            "z": 1.02
+          },
+          "warnings": []
+        },
+        "setting_day": {
+          "items": [
+            {
+              "slot": "slot.deck_island_landing_craft_c1",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c2",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c3",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c4",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c5",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c6",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c7",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c8",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c9",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c10",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c11",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c12",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c13",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c14",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c15",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c16",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c17",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c18",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c19",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c20",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c21",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c22",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c23",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c24",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c25",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c26",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c27",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c28",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c29",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c30",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c31",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c32",
+              "key": "load.deck_wood_pot",
+              "n": 5,
+              "grossKg": 160
+            }
+          ],
+          "kg": 5120,
+          "centre": {
+            "x": 0.1282,
+            "y": 2.6974,
+            "z": 1.275
+          },
+          "warnings": [
+            "Setting day only. Confirm lashings, windage and stability before departure."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_island_landing_craft_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c2",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c4",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c5",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c7",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c8",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c9",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c10",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c11",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c12",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c13",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c14",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c15",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c16",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c17",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c18",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c19",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c20",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c21",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c22",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c23",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c24",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c25",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c26",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c27",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c28",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c29",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c30",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c31",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c32",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c35",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c37",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 2239,
+          "centre": {
+            "x": 0.1625,
+            "y": 2.6216,
+            "z": 0.3604
+          },
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_island_landing_craft_p9",
+              "key": "palletload.groceries",
+              "n": 1,
+              "grossKg": 448
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c4",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c5",
+              "key": "load.deck_bait_box",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c7",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c8",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c9",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c10",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c11",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c12",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c13",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c15",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c16",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c18",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c19",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c20",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c21",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c22",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c23",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c24",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c25",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c26",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c27",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c28",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c29",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c30",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c31",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c32",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c34",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c36",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c37",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c38",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_island_landing_craft_c39",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            }
+          ],
+          "kg": 2410.53,
+          "centre": {
+            "x": 0.1238,
+            "y": 2.5893,
+            "z": 0.3578
+          },
+          "warnings": []
+        }
+      },
+      "sight": "near deck"
+    }
+  }
+}

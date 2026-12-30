@@ -1,0 +1,209 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "hull.sailing_dinghy",
+  "rig": "dinghyIsoRig.js",
+  "sidecar": "gameplay/dinghyIsoRig.sailing_dinghy.walk.json",
+  "pick": "sailing_dinghy",
+  "derivedFromRigSha256": "1014df0690d4db3fb32a413c8ad75a24a33f510fcf6572f51f93af99ee9f139a",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [],
+    "extra": {
+      "area": "cockpit",
+      "length": 4.2,
+      "beam": 1.4,
+      "storage": {
+        "holdUnits": null,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.31,
+            -1.553,
+            0.21,
+            0.818
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            0.172,
+            -1.4,
+            0.972,
+            -0.5
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.322,
+            -0.95,
+            0.822,
+            120
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.842,
+            -1.16,
+            -0.302,
+            -0.74
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.302,
+            -1.16,
+            0.842,
+            -0.74
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.815,
+            -0.11,
+            -0.275,
+            0.31
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.275,
+            -0.11,
+            0.815,
+            0.31
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.48,
+            0.34,
+            0.92,
+            0.76
+          ]
+        }
+      ],
+      "lane": -0.05000000000000002,
+      "helm": {
+        "x": 0.572,
+        "y": -0.95,
+        "z": 0.504
+      },
+      "gear": null,
+      "door": null,
+      "walkAreas": [
+        "cockpit"
+      ],
+      "eye": {
+        "x": 0.572,
+        "y": -0.95,
+        "z": 1.284
+      },
+      "gameplayPin": "1014df0690d4db3fb32a413c8ad75a24a33f510fcf6572f51f93af99ee9f139a",
+      "clearM2": 0,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": -0.005,
+            "y": -0.3675,
+            "z": 0.11
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0.196,
+            "y": -0.95,
+            "z": 0.11
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "seat",
+          "anchor": {
+            "x": 0,
+            "y": 0.55,
+            "z": 0.11
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.11,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "Centreboard trunk and thwart occupy the narrow cockpit under the swinging boom.",
+      "noTrapReason": "Centreboard trunk and thwart occupy the narrow cockpit under the swinging boom.",
+      "fuel": {
+        "mode": "none",
+        "reason": "Centreboard trunk and thwart occupy the narrow cockpit under the swinging boom."
+      },
+      "loads": {
+        "working": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        }
+      },
+      "sight": "none"
+    }
+  }
+}

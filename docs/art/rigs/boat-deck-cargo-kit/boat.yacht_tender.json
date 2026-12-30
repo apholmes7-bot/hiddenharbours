@@ -1,0 +1,158 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.yacht_tender",
+  "rig": "yachtTenderIsoRig.js",
+  "sidecar": "gameplay/yachtTenderIsoRig.yacht_tender.walk.json",
+  "pick": "yacht_tender",
+  "derivedFromRigSha256": "5bb3e86b14bf682d01006f666bb7f90069454984a4d39ec3932f25b67f4cc3c6",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [],
+    "extra": {
+      "area": "cockpit",
+      "length": 5.817,
+      "beam": 2.2,
+      "storage": {
+        "holdUnits": 6,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.2,
+            -2.19,
+            0.32,
+            -1.09
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            -0.99,
+            0.4,
+            -0.09
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            -0.54,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            -0.75,
+            0.27,
+            -0.33
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            1.29,
+            0.27,
+            1.71
+          ]
+        }
+      ],
+      "lane": 0.06,
+      "helm": {
+        "x": 0,
+        "y": -0.54,
+        "z": 1.05
+      },
+      "gear": null,
+      "door": null,
+      "walkAreas": [
+        "cockpit"
+      ],
+      "eye": {
+        "x": 0,
+        "y": -0.54,
+        "z": 1.83
+      },
+      "gameplayPin": "5bb3e86b14bf682d01006f666bb7f90069454984a4d39ec3932f25b67f4cc3c6",
+      "clearM2": 0,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0.06,
+            "y": -1.64,
+            "z": 0.42
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.42,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "The only walkable strip is the 0.66 m boarding route behind the leaning post.",
+      "noTrapReason": "The only walkable strip is the 0.66 m boarding route behind the leaning post.",
+      "fuel": {
+        "mode": "none",
+        "reason": "The only walkable strip is the 0.66 m boarding route behind the leaning post."
+      },
+      "loads": {
+        "working": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        }
+      },
+      "sight": "none"
+    }
+  }
+}

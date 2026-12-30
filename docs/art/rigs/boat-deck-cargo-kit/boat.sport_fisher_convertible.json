@@ -1,0 +1,837 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.sport_fisher_convertible",
+  "rig": "sportFisherIsoRig2.js",
+  "sidecar": "gameplay/sportFisherIsoRig2.convertible.walk.json",
+  "pick": "convertible",
+  "derivedFromRigSha256": "69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6",
+  "cargo": {
+    "payloadKg": 262.53,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_sport_fisher_convertible",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            1.649,
+            -7.75
+          ],
+          [
+            1.668,
+            -7.415
+          ],
+          [
+            1.689,
+            -7.08
+          ],
+          [
+            1.71,
+            -6.745
+          ],
+          [
+            1.73,
+            -6.41
+          ],
+          [
+            1.75,
+            -6.075
+          ],
+          [
+            1.77,
+            -5.74
+          ],
+          [
+            1.788,
+            -5.405
+          ],
+          [
+            1.808,
+            -5.07
+          ],
+          [
+            -1.808,
+            -5.07
+          ],
+          [
+            -1.788,
+            -5.405
+          ],
+          [
+            -1.77,
+            -5.74
+          ],
+          [
+            -1.75,
+            -6.075
+          ],
+          [
+            -1.73,
+            -6.41
+          ],
+          [
+            -1.71,
+            -6.745
+          ],
+          [
+            -1.689,
+            -7.08
+          ],
+          [
+            -1.668,
+            -7.415
+          ],
+          [
+            -1.649,
+            -7.75
+          ]
+        ],
+        "z": 1.3,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -1.34,
+              "y": -6.729,
+              "z": 1.3
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_sport_fisher_convertible_c1",
+            "access": "access.deck_sport_fisher_convertible_c1",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.62,
+              "y": -5.704,
+              "z": 1.3
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_sport_fisher_convertible_c2",
+            "access": "access.deck_sport_fisher_convertible_c2",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_sport_fisher_convertible_c4"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.34,
+              "y": -6.729,
+              "z": 1.3
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_sport_fisher_convertible_c3",
+            "access": "access.deck_sport_fisher_convertible_c3",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.25,
+              "y": -6.084,
+              "z": 1.3
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_sport_fisher_convertible_c4",
+            "access": "access.deck_sport_fisher_convertible_c4",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_sport_fisher_convertible_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.02,
+              "y": -5.924,
+              "z": 1.3
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_sport_fisher_convertible_c5",
+            "access": "access.deck_sport_fisher_convertible_c5",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.53,
+              "y": -5.784,
+              "z": 1.3
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_sport_fisher_convertible_c6",
+            "access": "access.deck_sport_fisher_convertible_c6",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_sport_fisher_convertible_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.34,
+              "y": -6.729,
+              "z": 1.3
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -6.729,
+              "z": 1.3
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_sport_fisher_convertible_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.62,
+              "y": -5.704,
+              "z": 1.3
+            },
+            "reach": {
+              "x": -0.1,
+              "y": -5.704,
+              "z": 1.3
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_sport_fisher_convertible_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.34,
+              "y": -6.729,
+              "z": 1.3
+            },
+            "reach": {
+              "x": 0.82,
+              "y": -6.729,
+              "z": 1.3
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_sport_fisher_convertible_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.25,
+              "y": -6.084,
+              "z": 1.3
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -6.084,
+              "z": 1.3
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_sport_fisher_convertible_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.02,
+              "y": -5.924,
+              "z": 1.3
+            },
+            "reach": {
+              "x": 0.5,
+              "y": -5.924,
+              "z": 1.3
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_sport_fisher_convertible_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.53,
+              "y": -5.784,
+              "z": 1.3
+            },
+            "reach": {
+              "x": 0.1,
+              "y": -5.784,
+              "z": 1.3
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "cockpit",
+      "length": 16.2,
+      "beam": 5.22,
+      "storage": {
+        "holdUnits": 100,
+        "deckContainer": false,
+        "potStowage": null,
+        "tubs": 2
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.62,
+            -7.7,
+            0.62,
+            -6.13
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            1.1,
+            -5.63,
+            2.2,
+            -4.95
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.2,
+            -5.63,
+            -1.1,
+            -4.95
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.05,
+            -8.05,
+            -1.05,
+            -7.15
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            1.05,
+            -8.05,
+            2.05,
+            -7.15
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -7.75,
+            0.26,
+            -5.07
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            -3.31,
+            0.4,
+            -2.41
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            -2.86,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            0.15,
+            -5.36,
+            1.75,
+            -3.36
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0,
+        "y": -2.86,
+        "z": 4.4
+      },
+      "gear": null,
+      "door": {
+        "id": "salon",
+        "kind": "slide",
+        "face": "aft",
+        "y": -4.36,
+        "x0": 0.45,
+        "x1": 1.45,
+        "z0": 1.72,
+        "z1": 3.55,
+        "sillZ": 1.72,
+        "travel": 0.98,
+        "slide": -1,
+        "leaf": "doorFaces(t)",
+        "lv": "house",
+        "ro": "wall",
+        "clear": {
+          "width": 0.92,
+          "height": 1.83
+        },
+        "opensTo": "aft",
+        "clearAt": 0.55,
+        "note": "shut until opened; E opens it; t 0..1 slides the leaf to port over its fixed pane. The opening is 1 m wide; open, 0.92 m stands clear."
+      },
+      "walkAreas": [
+        "cockpit",
+        "sidestairP",
+        "sidestairS",
+        "mezzanine",
+        "door",
+        "salon",
+        "companionway",
+        "flyladder",
+        "flyhatch",
+        "flybridge",
+        "below",
+        "belowstep",
+        "vip"
+      ],
+      "eye": {
+        "x": 0,
+        "y": -2.86,
+        "z": 5.95
+      },
+      "gameplayPin": "69914ed2374b998407954b9170a37b7cf178158f2ff5843353e5cda63c9e83b6",
+      "clearM2": 4.0375,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -6.915,
+            "z": 1.3
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.454,
+            "y": -5.35,
+            "z": 1.3
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.454,
+            "y": -5.35,
+            "z": 1.3
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.429,
+            "y": -7.45,
+            "z": 1.3
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.429,
+            "y": -7.45,
+            "z": 1.3
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -6.41,
+            "z": 1.3
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": 0.95,
+            "y": -5.215,
+            "z": 1.3
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 1.3,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noTrapReason": "No full pot footprint plus handoff fits outside the fixed equipment and access reserves.",
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_sport_fisher_convertible_c5",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": 1.02,
+          "y": -5.924,
+          "z": 1.3
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c1",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c2",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 34,
+          "centre": {
+            "x": -0.7259,
+            "y": -5.8547,
+            "z": 0.1282
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c3",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c4",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 182,
+          "centre": {
+            "x": -0.2365,
+            "y": -6.4324,
+            "z": 0.2664
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c2",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c3",
+              "key": "load.deck_water_drum",
+              "n": 1,
+              "grossKg": 68
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c5",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_sport_fisher_convertible_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 262.53,
+          "centre": {
+            "x": -0.1851,
+            "y": -6.336,
+            "z": 0.3242
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        }
+      },
+      "sight": "none"
+    }
+  }
+}

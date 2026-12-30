@@ -1,0 +1,1159 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "hull.mussel_boat",
+  "rig": "musselBoatIsoRig.js",
+  "sidecar": "gameplay/musselBoatIsoRig.mussel_boat.walk.json",
+  "pick": "mussel_boat",
+  "derivedFromRigSha256": "1f124ab8f112899ce9bc40e911e84495da7565b034a02bd686ce6684a3eb9669",
+  "cargo": {
+    "payloadKg": 272,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_mussel_boat",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            1.739,
+            -4.96
+          ],
+          [
+            1.759,
+            -4.71
+          ],
+          [
+            1.783,
+            -4.46
+          ],
+          [
+            1.805,
+            -4.21
+          ],
+          [
+            1.824,
+            -3.96
+          ],
+          [
+            1.838,
+            -3.71
+          ],
+          [
+            1.85,
+            -3.46
+          ],
+          [
+            1.861,
+            -3.21
+          ],
+          [
+            1.869,
+            -2.96
+          ],
+          [
+            1.875,
+            -2.71
+          ],
+          [
+            1.879,
+            -2.46
+          ],
+          [
+            1.881,
+            -2.21
+          ],
+          [
+            1.88,
+            -1.96
+          ],
+          [
+            1.879,
+            -1.71
+          ],
+          [
+            1.877,
+            -1.46
+          ],
+          [
+            1.875,
+            -1.21
+          ],
+          [
+            1.874,
+            -0.96
+          ],
+          [
+            1.874,
+            -0.71
+          ],
+          [
+            1.872,
+            -0.46
+          ],
+          [
+            1.867,
+            -0.21
+          ],
+          [
+            1.859,
+            0.04
+          ],
+          [
+            1.849,
+            0.29
+          ],
+          [
+            1.837,
+            0.54
+          ],
+          [
+            1.826,
+            0.72
+          ],
+          [
+            1.806,
+            0.97
+          ],
+          [
+            1.779,
+            1.22
+          ],
+          [
+            1.744,
+            1.47
+          ],
+          [
+            1.707,
+            1.72
+          ],
+          [
+            1.661,
+            1.97
+          ],
+          [
+            1.603,
+            2.22
+          ],
+          [
+            1.595,
+            2.25
+          ],
+          [
+            1.33,
+            2.25
+          ],
+          [
+            1.33,
+            0.72
+          ],
+          [
+            -1.33,
+            0.72
+          ],
+          [
+            -1.33,
+            2.25
+          ],
+          [
+            -1.595,
+            2.25
+          ],
+          [
+            -1.603,
+            2.22
+          ],
+          [
+            -1.661,
+            1.97
+          ],
+          [
+            -1.707,
+            1.72
+          ],
+          [
+            -1.744,
+            1.47
+          ],
+          [
+            -1.779,
+            1.22
+          ],
+          [
+            -1.806,
+            0.97
+          ],
+          [
+            -1.826,
+            0.72
+          ],
+          [
+            -1.837,
+            0.54
+          ],
+          [
+            -1.849,
+            0.29
+          ],
+          [
+            -1.859,
+            0.04
+          ],
+          [
+            -1.867,
+            -0.21
+          ],
+          [
+            -1.872,
+            -0.46
+          ],
+          [
+            -1.874,
+            -0.71
+          ],
+          [
+            -1.874,
+            -0.96
+          ],
+          [
+            -1.875,
+            -1.21
+          ],
+          [
+            -1.877,
+            -1.46
+          ],
+          [
+            -1.879,
+            -1.71
+          ],
+          [
+            -1.88,
+            -1.96
+          ],
+          [
+            -1.881,
+            -2.21
+          ],
+          [
+            -1.879,
+            -2.46
+          ],
+          [
+            -1.875,
+            -2.71
+          ],
+          [
+            -1.869,
+            -2.96
+          ],
+          [
+            -1.861,
+            -3.21
+          ],
+          [
+            -1.85,
+            -3.46
+          ],
+          [
+            -1.838,
+            -3.71
+          ],
+          [
+            -1.824,
+            -3.96
+          ],
+          [
+            -1.805,
+            -4.21
+          ],
+          [
+            -1.783,
+            -4.46
+          ],
+          [
+            -1.759,
+            -4.71
+          ],
+          [
+            -1.739,
+            -4.96
+          ]
+        ],
+        "z": 0.8,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": 1.42,
+              "y": -3.464,
+              "z": 0.8
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_mussel_boat_c1",
+            "access": "access.deck_mussel_boat_c1",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_mussel_boat_c7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.42,
+              "y": -2.719,
+              "z": 0.8
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_mussel_boat_c2",
+            "access": "access.deck_mussel_boat_c2",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_mussel_boat_c7"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.42,
+              "y": -1.974,
+              "z": 0.8
+            },
+            "width": 0.72,
+            "depth": 0.56,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_mussel_boat_c3",
+            "access": "access.deck_mussel_boat_c3",
+            "accepts": [
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.42,
+              "y": -3.634,
+              "z": 0.8
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_mussel_boat_c4",
+            "access": "access.deck_mussel_boat_c4",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.42,
+              "y": -1.409,
+              "z": 0.8
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_mussel_boat_c5",
+            "access": "access.deck_mussel_boat_c5",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 0.82,
+              "y": -0.009,
+              "z": 0.8
+            },
+            "width": 0.56,
+            "depth": 0.38,
+            "heading": 0,
+            "side": "left",
+            "id": "slot.deck_mussel_boat_c6",
+            "access": "access.deck_mussel_boat_c6",
+            "accepts": [
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": 1.428,
+              "y": -3.196,
+              "z": 0.8
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "left",
+            "id": "slot.deck_mussel_boat_c7",
+            "access": "access.deck_mussel_boat_c7",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_mussel_boat_c1",
+              "slot.deck_mussel_boat_c2"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_mussel_boat_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.42,
+              "y": -3.464,
+              "z": 0.8
+            },
+            "reach": {
+              "x": 0.9,
+              "y": -3.464,
+              "z": 0.8
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_mussel_boat_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.42,
+              "y": -2.719,
+              "z": 0.8
+            },
+            "reach": {
+              "x": 0.9,
+              "y": -2.719,
+              "z": 0.8
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_mussel_boat_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.42,
+              "y": -1.974,
+              "z": 0.8
+            },
+            "reach": {
+              "x": 0.9,
+              "y": -1.974,
+              "z": 0.8
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.56,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_mussel_boat_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.42,
+              "y": -3.634,
+              "z": 0.8
+            },
+            "reach": {
+              "x": -0.9,
+              "y": -3.634,
+              "z": 0.8
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_mussel_boat_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.42,
+              "y": -1.409,
+              "z": 0.8
+            },
+            "reach": {
+              "x": 0.9,
+              "y": -1.409,
+              "z": 0.8
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_mussel_boat_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 0.82,
+              "y": -0.009,
+              "z": 0.8
+            },
+            "reach": {
+              "x": 0.3,
+              "y": -0.009,
+              "z": 0.8
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.38,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_mussel_boat_c7",
+            "action": "storage",
+            "label": "Deck 7",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": 1.428,
+              "y": -3.196,
+              "z": 0.8
+            },
+            "reach": {
+              "x": 0.9,
+              "y": -3.196,
+              "z": 0.8
+            },
+            "side": "left",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "deck",
+      "length": 10.5,
+      "beam": 4.5,
+      "storage": {
+        "holdUnits": null,
+        "deckContainer": false,
+        "potStowage": null,
+        "tubs": 2
+      },
+      "keep": [
+        {
+          "reason": "walk hole",
+          "box": [
+            -0.68,
+            -5.27,
+            0.68,
+            -0.27
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            1.2,
+            -0.98,
+            2.18,
+            -0.12
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.53,
+            -3.35,
+            -1.27,
+            0.61
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            -2.53,
+            -5.53,
+            -0.8,
+            -3.9
+          ]
+        },
+        {
+          "reason": "walk hole",
+          "box": [
+            0.8,
+            -5.53,
+            2.53,
+            -3.9
+          ]
+        },
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -4.96,
+            0.26,
+            2.25
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            0.15,
+            1.17,
+            0.95,
+            2.07
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.3,
+            1.62,
+            0.8,
+            120
+          ]
+        },
+        {
+          "reason": "working rail",
+          "box": [
+            1.1942,
+            -0.35,
+            12,
+            1.45
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -1.22,
+            -0.05,
+            0.08,
+            1.95
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -1.065,
+            1.915,
+            -0.525,
+            2.335
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.55,
+        "y": 1.62,
+        "z": 1.31
+      },
+      "gear": {
+        "x": 2.1942,
+        "y": 0.55,
+        "z": 1.5926
+      },
+      "door": {
+        "id": "wheelhouse_door",
+        "kind": "hinge",
+        "face": "aft",
+        "y": 0.95,
+        "x0": -0.92,
+        "x1": -0.22,
+        "z0": 0.8,
+        "z1": 2.78,
+        "sillZ": 0.8,
+        "hinge": {
+          "x": -0.92,
+          "y": 0.95,
+          "z0": 0.8,
+          "z1": 2.78,
+          "side": "port"
+        },
+        "maxDeg": 170,
+        "swings": "aft",
+        "opensTo": "aft",
+        "clearAt": 0.411,
+        "keepClear": [
+          [
+            -0.92,
+            0.95
+          ],
+          [
+            -0.22,
+            0.95
+          ],
+          [
+            -0.268,
+            0.696
+          ],
+          [
+            -0.404,
+            0.477
+          ],
+          [
+            -0.61,
+            0.322
+          ],
+          [
+            -0.859,
+            0.253
+          ],
+          [
+            -1.116,
+            0.278
+          ],
+          [
+            -1.346,
+            0.395
+          ],
+          [
+            -1.518,
+            0.587
+          ],
+          [
+            -1.609,
+            0.828
+          ]
+        ],
+        "leaf": "doorFaces(t)",
+        "lv": "house",
+        "ro": "wall",
+        "clear": {
+          "width": 0.7,
+          "height": 1.98
+        },
+        "note": "the wheelhouse door, in its aft wall on the working deck: at the port end of it: hinged on its port jamb, painted the rail’s colour, swinging aft and on round to hook back against the wall, where it stands out past the house’s port side. Shut until opened; E opens it. No coaming: the sill is the deck. keepClear is the swept arc: the leaf’s collider."
+      },
+      "walkAreas": [
+        "deck",
+        "step_star",
+        "step_port",
+        "foredeck",
+        "doorway",
+        "house"
+      ],
+      "eye": {
+        "x": 0.55,
+        "y": 1.62,
+        "z": 2.86
+      },
+      "gameplayPin": "1f124ab8f112899ce9bc40e911e84495da7565b034a02bd686ce6684a3eb9669",
+      "clearM2": 6.8375,
+      "rejected": [
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 0,
+            "y": -2.615,
+            "z": 0.8
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.5405,
+            "y": -0.55,
+            "z": 0.8
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.5755,
+            "y": -1.37,
+            "z": 0.8
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": -1.3405,
+            "y": -4.43,
+            "z": 0.8
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "walk hole",
+          "anchor": {
+            "x": 1.3405,
+            "y": -4.43,
+            "z": 0.8
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -1.355,
+            "z": 0.8
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "working rail",
+          "anchor": {
+            "x": 1.5376,
+            "y": 0.55,
+            "z": 0.8
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "deck",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.8,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 1,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": true,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": false,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 1,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_mussel_boat_c4",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -1.42,
+          "y": -3.634,
+          "z": 0.8
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_mussel_boat_c7",
+              "key": "load.fleet_wire",
+              "n": 1,
+              "grossKg": 32
+            }
+          ],
+          "kg": 32,
+          "centre": {
+            "x": 1.428,
+            "y": -3.196,
+            "z": 0.2315
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_mussel_boat_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c2",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c3",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c4",
+              "key": "load.fleet_coil",
+              "n": 1,
+              "grossKg": 5
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            }
+          ],
+          "kg": 272,
+          "centre": {
+            "x": 1.3038,
+            "y": -2.3072,
+            "z": 0.3106
+          },
+          "warnings": [
+            "Off centre, check list."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_mussel_boat_c3",
+              "key": "load.deck_slatted_crate",
+              "n": 2,
+              "grossKg": 90
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c4",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c5",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c6",
+              "key": "container.clam_tote",
+              "n": 1,
+              "grossKg": 29
+            },
+            {
+              "slot": "slot.deck_mussel_boat_c7",
+              "key": "load.fleet_sacks",
+              "n": 2,
+              "grossKg": 50
+            }
+          ],
+          "kg": 205.53,
+          "centre": {
+            "x": 1.2332,
+            "y": -1.9751,
+            "z": 0.2762
+          },
+          "warnings": [
+            "Off centre, check list."
+          ]
+        }
+      },
+      "sight": "aft quarters"
+    }
+  }
+}
