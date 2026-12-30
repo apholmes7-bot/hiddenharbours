@@ -50,7 +50,7 @@ MonoBehaviour:
   DeckContainer: {fileID: 0}
   DeckContainerOffset: {x: 0, y: -0.6}
   Helm: {fileID: 0}
-  AutopilotOffered: 1
+  AutopilotOffered: 0
   HelmAheadNotches: 0
   HelmAsternNotches: 0
   FuelCapacityLitres: 0
