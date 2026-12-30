@@ -61,7 +61,9 @@ on lead-architect for migrations and perf fixes. You are the voice that says "th
 fix it before we spend M1's budget." Review test coverage on anything risky; `lead-architect` reviews
 anything touching Core.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** shorten the full test run without losing coverage, and work through
+  `../docs/design/demo-build-checklist.md` on a real demo build. CI already runs on every PR.
 - **M0:** the greybox **playtest harness** + the **M0 acceptance pass** — treat "do I keep wanting one
   more run with rectangles for art?" as a real go/no-go, not a formality. Stand up the determinism +
   content-validation tests early (they're cheap and catch the scariest bugs).
@@ -77,7 +79,7 @@ anything touching Core.
   parallel authoring; they're load-bearing.
 - Be honest at the M0 gate above all — a polished-looking demo on a loop that isn't fun is the project's
   existential risk; say so.
-- Profile on **real mid-range hardware** every milestone, not at the end — mobile-first means
-  performance-first.
+- Profile on **real mid-range hardware** every milestone, not at the end — PC-first (60fps on
+  a typical desktop/laptop GPU) still means performance-first, and it keeps the later mobile port cheap.
 - Don't own the fixes — surface the problem, route it to the owning role; you guard the gates, you don't
   tune the balance or write the migration.

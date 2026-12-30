@@ -98,7 +98,7 @@ A few things are touched by more than one role. To stop them drifting, the seam 
 - **Determinism tests are sacred:** tide height / weather / market price for a given
   `(seed, gameTime)` must be reproducible. These guard the save system.
 - Post-M0, CI (Buildalon on GitHub Actions) builds + runs tests on every PR; **red CI means do not
-  merge** — and since branch protection isn't enforceable here, that gate is yours to honour (§5.2).
+  merge** — and since branch protection isn't set up here, that gate is yours to honour (§5.2).
 
 ## 5. Keeping `main` green (integration)
 - `main` is **always shippable**. Work happens on short-lived branches; merge often in small pieces
@@ -127,9 +127,9 @@ pushed yet, your push publishes it too. To keep pushes scoped and history clean:
   unrelated edit isn't swept into someone else's commit.
 
 ### 5.2 Green CI before merge (this discipline **is** the gate)
-CI (Buildalon) builds + runs tests on every PR (~10 min). **This repo has no automated merge block:**
-it is a free private repo on a personal account, and GitHub gates required-status-checks / ruleset
-enforcement behind a paid plan, which the owner has chosen not to adopt. So branch protection will
+CI (Buildalon) builds + runs tests on every PR. Recent full runs take **about 4 to 5 hours**, so batch
+your fixes before you push. **This repo has no automated merge block:** it is a public repo on a personal
+account, and no branch protection or ruleset is set on `main` (checked 2026-12-29). So GitHub will
 **not** stop a bad merge — **you are the gate.** Follow this without exception:
 - **Do not run `gh pr merge` until you have OBSERVED CI green on that PR.** Confirm with
   `gh pr checks <pr>` that **all** checks pass on the PR's **current head**. "GitHub let me merge"
