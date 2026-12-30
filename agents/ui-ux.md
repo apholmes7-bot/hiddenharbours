@@ -64,7 +64,9 @@ dialogue/quest content. You depend on art-pipeline for UI art (placeholder/greyb
 item) — keep the tide/wind widgets in lockstep with their art direction. lead-architect owns the
 `InputService` contract and the UI-Toolkit-vs-uGUI call.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** the screens a demo player meets in the first week: title, HUD, notebook, shop and closing card, on
+  keyboard/mouse and gamepad. Phone controls are on hold.
 - **M0:** HUD v0 — clock + **tide gauge** (rising/falling, height, time-to-turn) + money + hold
   fullness; the fishing interaction UI (tension band + landing gauge + strain bar) with gameplay-systems;
   basic touch movement.
