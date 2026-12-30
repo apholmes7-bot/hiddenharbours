@@ -33,6 +33,7 @@ namespace HiddenHarbours.Boats
         private MooredBoat _neighbour;
         private BoatMooring _mooring;
         private BoatController _boat;
+        private HelmControlRelay _helm;     // on every boat he can own; it knows whether he is aboard her
         private MeshHullDriver _mesh;
         private HullPresence _hull;
         private HullTideRide _ride;
@@ -143,8 +144,9 @@ namespace HiddenHarbours.Boats
                 return true;
             }
 
-            // Asked each time, not remembered: a word missed between two scenes must not hold her still for good.
-            if (GameServices.Helm.IsPlayersBoat(gameObject)) return false;
+            // Asked of her own helm each time, not remembered: a word missed between two scenes must not hold her
+            // still for good.
+            if ((_helm != null || TryGetComponent(out _helm)) && _helm.IsPlayersBoat) return false;
             if (_mooring == null) TryGetComponent(out _mooring);
             if (_boat == null) TryGetComponent(out _boat);
             if (_mooring == null || (_boat != null && _boat.enabled)) return false;

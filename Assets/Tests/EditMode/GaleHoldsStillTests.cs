@@ -88,13 +88,22 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- boats -------------------------------------------------------------------------------------
 
+        /// <summary>A boat of his as she lies with nobody at her wheel: her controller, which is what the game names when
+        /// he goes aboard, and the helm that play puts on every such boat.</summary>
+        private static void HisOwn(GameObject root)
+        {
+            var boat = root.AddComponent<BoatController>();   // brings her line with it
+            boat.enabled = false;
+            root.AddComponent<HelmControlRelay>().Configure(boat);
+        }
+
         private MooredTug Lay(float length, float halfBeam, Vector2 at, float heading, bool neighbours = true)
         {
             GameObject root = Make("boat"), picture = Make("picture");
             root.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, 0f, -heading));
             picture.transform.SetParent(root.transform, false);
             root.AddComponent<HullPresence>().Configure(length, halfBeam);
-            if (neighbours) root.AddComponent<MooredBoat>(); else root.AddComponent<BoatMooring>();
+            if (neighbours) root.AddComponent<MooredBoat>(); else HisOwn(root);
             return MooredTug.Ensure(root, picture.transform);
         }
 
@@ -252,7 +261,7 @@ namespace HiddenHarbours.Tests.EditMode
             _blow.Wind = new Vector2(15f, 0f);
             Blowing(tug, 4f, () => { });
             while (tug.Offset.magnitude < 0.2f) tug.Tick(1f / 60f);
-            GameServices.Helm.SetPlayersBoat(tug.GetComponent<BoatMooring>());
+            GameServices.Helm.SetPlayersBoat(tug.GetComponent<BoatController>());
             Vector2 last = tug.Offset;
             for (int i = 0; i < 60; i++)
             {
@@ -284,11 +293,11 @@ namespace HiddenHarbours.Tests.EditMode
         public void FromHisBoatOntoANeighboursAndBack_OnlyTheOneHeStandsOnLiesStill()
         {
             MooredTug his = OnHerLine(Vector2.zero), hers = Lay(12f, 1.9f, new Vector2(60f, 0f), 90f);
-            var line = his.GetComponent<BoatMooring>();
+            var boat = his.GetComponent<BoatController>();
             var neighbour = hers.GetComponent<MooredBoat>();
             for (int round = 0; round < 2; round++)
             {
-                GameServices.Helm.SetPlayersBoat(line);
+                GameServices.Helm.SetPlayersBoat(boat);
                 EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
                 MostThrown(his, 2f);     // she comes to rest under him
                 Assert.AreEqual(0f, MostThrown(his, 10f), 1e-5f, $"round {round}: he is on his own");
@@ -312,7 +321,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void AGameLoadedWhileHeWasAboard_LeavesTheNewBoatToTheGale()
         {
             MooredTug old = OnHerLine(Vector2.zero);
-            GameServices.Helm.SetPlayersBoat(old.GetComponent<BoatMooring>());
+            GameServices.Helm.SetPlayersBoat(old.GetComponent<BoatController>());
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
             Object.DestroyImmediate(old.gameObject);
             HullPresences.Clear();   // out of play a destroyed hull does not take herself off
@@ -324,7 +333,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void AGameLoadedWithHimAboard_FindsHerStillFromTheFirstStep()
         {
             MooredTug tug = OnHerLine(Vector2.zero);
-            GameServices.Helm.SetPlayersBoat(tug.GetComponent<BoatMooring>());
+            GameServices.Helm.SetPlayersBoat(tug.GetComponent<BoatController>());
             Assert.AreEqual(0f, MostThrown(tug, 10f), 1e-5f, "she jerks under his feet");
         }
 

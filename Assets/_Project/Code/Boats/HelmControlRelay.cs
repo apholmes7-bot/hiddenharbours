@@ -206,8 +206,9 @@ namespace HiddenHarbours.Boats
         /// <summary>Is the hull this relay rides the boat the player is actually on? The WIDER Core
         /// fact (aboard: at the helm or on her deck), asked of the arbiter rather than stored — the
         /// same question <c>AnchorInput</c> asks for the key, so the switch and the key can never
-        /// disagree about whose tackle this is.</summary>
-        private bool IsPlayersBoat
+        /// disagree about whose tackle this is. Public so that the other parts of this hull ask here too, and
+        /// not the global slot each for itself (<see cref="MooredTug"/>: does she lie still under him?).</summary>
+        public bool IsPlayersBoat
         {
             get
             {
