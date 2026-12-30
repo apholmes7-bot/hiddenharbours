@@ -1,0 +1,23 @@
+{
+ "schema": "hidden-harbours/land-starter-paint@1",
+ "bands": [
+  {
+   "below": -1,
+   "channel": 6
+  },
+  {
+   "below": 1.2,
+   "channel": 19
+  },
+  {
+   "below": 2.3,
+   "channel": 3
+  },
+  {
+   "below": 25,
+   "channel": 0
+  }
+ ],
+ "marsh": [],
+ "stillChannel": 6
+}
