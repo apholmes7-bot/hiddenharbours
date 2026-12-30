@@ -78,6 +78,14 @@ needed for this tests-and-documents change, and none are re-baselined.
 
 ## Findings: descriptions only, no implementation fixes
 
+Follow-up status: F1 is fixed on main by PR #1512. F2/F3 and the F4/F5
+documentation contracts are reviewed in
+[passive gear input contracts](../design/passive-gear-input-contract.md), with
+explicit finite/representable domains and tests of the unsafe legacy edges.
+F4's source-comment correction belongs to PR #1520; the resolver's F5 comment
+now reflects context forwarding. Historical reproductions below describe the
+original audit snapshot, not an assertion that every defect remains on main.
+
 Line numbers below refer to the snapshot above. These are source-derived
 reproduction instructions, not claims of executed native failures. Each case
 states an observation or a requested failing test; none changes an existing rule.
