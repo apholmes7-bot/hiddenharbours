@@ -1,135 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
-  m_Name: SailingDinghySailPropMesh
-  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
-  Id: hullprop.sailing_dinghy_sail
-  SourceRigPath: docs/art/rigs/dinghyIsoRig.js
-  SourceFaceBuilder: byId('sailing_dinghy').partFaces('sail',{hoist:0.5,awa:60,aws:10,main:0.7,frame:2,rudder:0.3,crew:1}).concat(DinghyIso.byId('sailing_dinghy').partFaces('rudder',{hoist:0.5,awa:60,aws:10,main:0.7,frame:2,rudder:0.3,crew:1}).filter(function(f){return
-    f.mat==='spar';})).map(function(f){var ids=DinghyIso.geometry().ids,n=null;for(var
-    k in ids)if(ids[k]===f.lv)n=k;return Object.assign({},f,{lv:n});})
-  Mesh: {fileID: 8977197653303275274}
-  FixedMesh: {fileID: 0}
-  Ramps:
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4280629579
-    - serializedVersion: 2
-      rgba: 4281356391
-    - serializedVersion: 2
-      rgba: 4282411396
-    - serializedVersion: 2
-      rgba: 4283663521
-    - serializedVersion: 2
-      rgba: 4284980153
-    - serializedVersion: 2
-      rgba: 4286427596
-    - serializedVersion: 2
-      rgba: 4288005853
-    Offset: 1
-    _hasDitherWeight: 1
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4293258216
-    - serializedVersion: 2
-      rgba: 4293258216
-    Offset: 0
-    _hasDitherWeight: 1
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4279244350
-    - serializedVersion: 2
-      rgba: 4279771738
-    - serializedVersion: 2
-      rgba: 4280430714
-    - serializedVersion: 2
-      rgba: 4281090198
-    - serializedVersion: 2
-      rgba: 4281288104
-    - serializedVersion: 2
-      rgba: 4282736061
-    - serializedVersion: 2
-      rgba: 4284710096
-    Offset: 0
-    _hasDitherWeight: 1
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4291217087
-    - serializedVersion: 2
-      rgba: 4291217087
-    Offset: 0
-    _hasDitherWeight: 1
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4289637026
-    - serializedVersion: 2
-      rgba: 4289637026
-    Offset: 0
-    _hasDitherWeight: 1
-    _ditherWeight: 0
-  - Colors:
-    - serializedVersion: 2
-      rgba: 4282409071
-    - serializedVersion: 2
-      rgba: 4283661197
-    - serializedVersion: 2
-      rgba: 4284978601
-    - serializedVersion: 2
-      rgba: 4286558147
-    - serializedVersion: 2
-      rgba: 4288267991
-    Offset: -1
-    _hasDitherWeight: 1
-    _ditherWeight: 0
-  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
-  Gain: 3
-  Bias: 2.7
-  Bayer16:
-  - 0.03125
-  - 0.53125
-  - 0.15625
-  - 0.65625
-  - 0.78125
-  - 0.28125
-  - 0.90625
-  - 0.40625
-  - 0.21875
-  - 0.71875
-  - 0.09375
-  - 0.59375
-  - 0.96875
-  - 0.46875
-  - 0.84375
-  - 0.34375
-  FlatTones: 0
-  Keyline:
-    serializedVersion: 2
-    rgba: 4279047196
-  PivotPx: {x: 128, y: 214}
-  PxPerMetre: 32
-  CellW: 256
-  CellH: 288
-  ElevationDeg: 40
-  PivotLocalMeters: {x: 0, y: 1.255, z: 1.2}
-  MaxSteerDegrees: 0
-  SteerAxisLocal: {x: 0, y: 0, z: 0}
-  MaxTiltDegrees: 0
-  LateralMountsMeters: []
-  StandsOnDeck: 0
---- !u!43 &8977197653303275274
+--- !u!43 &-327995289691600573
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -307,3 +178,132 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
+  m_Name: SailingDinghySailPropMesh
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
+  Id: hullprop.sailing_dinghy_sail
+  SourceRigPath: docs/art/rigs/dinghyIsoRig.js
+  SourceFaceBuilder: byId('sailing_dinghy').partFaces('sail',{hoist:0.5,awa:60,aws:10,main:0.7,frame:2,rudder:0.3,crew:1}).concat(DinghyIso.byId('sailing_dinghy').partFaces('rudder',{hoist:0.5,awa:60,aws:10,main:0.7,frame:2,rudder:0.3,crew:1}).filter(function(f){return
+    f.mat==='spar';})).map(function(f){var ids=DinghyIso.geometry().ids,n=null;for(var
+    k in ids)if(ids[k]===f.lv)n=k;return Object.assign({},f,{lv:n});})
+  Mesh: {fileID: -327995289691600573}
+  FixedMesh: {fileID: 0}
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280629579
+    - serializedVersion: 2
+      rgba: 4281356391
+    - serializedVersion: 2
+      rgba: 4282411396
+    - serializedVersion: 2
+      rgba: 4283663521
+    - serializedVersion: 2
+      rgba: 4284980153
+    - serializedVersion: 2
+      rgba: 4286427596
+    - serializedVersion: 2
+      rgba: 4288005853
+    Offset: 1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4293258216
+    - serializedVersion: 2
+      rgba: 4293258216
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279244350
+    - serializedVersion: 2
+      rgba: 4279771738
+    - serializedVersion: 2
+      rgba: 4280430714
+    - serializedVersion: 2
+      rgba: 4281090198
+    - serializedVersion: 2
+      rgba: 4281288104
+    - serializedVersion: 2
+      rgba: 4282736061
+    - serializedVersion: 2
+      rgba: 4284710096
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4291217087
+    - serializedVersion: 2
+      rgba: 4291217087
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4289637026
+    - serializedVersion: 2
+      rgba: 4289637026
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282409071
+    - serializedVersion: 2
+      rgba: 4283661197
+    - serializedVersion: 2
+      rgba: 4284978601
+    - serializedVersion: 2
+      rgba: 4286558147
+    - serializedVersion: 2
+      rgba: 4288267991
+    Offset: -1
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
+  Gain: 3
+  Bias: 2.7
+  Bayer16:
+  - 0.03125
+  - 0.53125
+  - 0.15625
+  - 0.65625
+  - 0.78125
+  - 0.28125
+  - 0.90625
+  - 0.40625
+  - 0.21875
+  - 0.71875
+  - 0.09375
+  - 0.59375
+  - 0.96875
+  - 0.46875
+  - 0.84375
+  - 0.34375
+  FlatTones: 0
+  Keyline:
+    serializedVersion: 2
+    rgba: 4279047196
+  PivotPx: {x: 128, y: 214}
+  PxPerMetre: 32
+  CellW: 256
+  CellH: 288
+  ElevationDeg: 40
+  PivotLocalMeters: {x: 0, y: 1.255, z: 1.2}
+  MaxSteerDegrees: 0
+  SteerAxisLocal: {x: 0, y: 0, z: 0}
+  MaxTiltDegrees: 0
+  LateralMountsMeters: []
+  StandsOnDeck: 0

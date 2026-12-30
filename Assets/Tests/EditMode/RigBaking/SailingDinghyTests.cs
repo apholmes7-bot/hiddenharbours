@@ -64,7 +64,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 {
                     float[] want = Numbers("(function(){var p=DinghyIso.sailPose({awa:" + F(s.Awa) + ",aws:" + F(s.Aws) +
                         ",main:" + F(s.Main) + ",hoist:" + F(s.Hoist) + ",crew:" + crew + ",frame:3});" +
-                        "return [p.boom,p.fill,p.luff,p.heel,p.irons?1:0];})()");
+                        "return [p.boomSigned,p.fill,p.luff,p.heel,p.irons?1:0];})()");
                     SailPose got = SailRigMath.Pose(rig, s.Awa, s.Aws, s.Main, s.Hoist, Mathf.Abs(s.Awa) < 25f, crew > 0, 3f);
                     string at = $"awa {s.Awa}, {s.Aws} kn, sheet {s.Main}, hoist {s.Hoist}, crew {crew}";
                     Assert.AreEqual(want[0], got.BoomDegrees, 0.01f, at + ": boom");
@@ -91,7 +91,7 @@ namespace HiddenHarbours.Tests.RigBaking
                                        ").filter(function(f){return f.mat==='spar';})).map(function(f){return f.v.map(" +
                                        "function(c){return c.join(',');}).join(',');})");
                 SailPose pose = SailRigMath.Pose(rig, s.Awa, s.Aws, s.Main, s.Hoist, Mathf.Abs(s.Awa) < 25f, true, 3f);
-                SailRigMath.Lay(rig, pose, 3f, s.Rudder * 35f, s.Awa >= 0f ? 1f : -1f, v, n);
+                SailRigMath.Lay(rig, pose, 3f, s.Rudder * 35f, -pose.Side, v, n);
 
                 int face = 0;
                 for (int q = 0; q < corners; q += 4)

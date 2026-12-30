@@ -39,7 +39,7 @@ MonoBehaviour:
   SeakeepingMassFactor: 1
   SeakeepingLiveliness: 1
   SeakeepingDamping: 0
-  TrimHumpDegrees: 0.6
+  TrimHumpDegrees: 0.55
   TrimPlaningDropDegrees: 0
   TrimAccelDegreesPerMps2: 0
   TrimDecelDegreesPerMps2: 0.6

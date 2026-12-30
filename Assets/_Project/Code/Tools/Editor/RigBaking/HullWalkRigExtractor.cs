@@ -25,6 +25,10 @@ namespace HiddenHarbours.Tools.RigBaking
                 ["sailing_dinghy"] = ".faceList({board:1}).filter(function(f){return f.tag!==7&&f.tag!==9;})",
             };
 
+        /// <summary>The faces her body is baked from, for whoever must read the same set (her paint table).</summary>
+        public static string BodyFaces(string hullId) =>
+            MovingPartsAreFittings.TryGetValue(hullId, out string call) ? call : ".faceList({})";
+
         static string BodyFaceCall(IRigScriptHost host, string scope)
         {
             string id = host.EvaluateString($"String({scope}.id)");

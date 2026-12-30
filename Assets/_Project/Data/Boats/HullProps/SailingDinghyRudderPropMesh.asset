@@ -17,7 +17,7 @@ MonoBehaviour:
   SourceFaceBuilder: byId('sailing_dinghy').partFaces('rudder',{hoist:1}).filter(function(f){return
     f.mat!=='spar';}).map(function(f){var ids=DinghyIso.geometry().ids,n=null;for(var
     k in ids)if(ids[k]===f.lv)n=k;return Object.assign({},f,{lv:n});})
-  Mesh: {fileID: 1453994864108809417}
+  Mesh: {fileID: 3320795157118938946}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:
@@ -91,7 +91,7 @@ MonoBehaviour:
   MaxTiltDegrees: 0
   LateralMountsMeters: []
   StandsOnDeck: 0
---- !u!43 &1453994864108809417
+--- !u!43 &3320795157118938946
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

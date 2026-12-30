@@ -421,7 +421,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 "schemeIds.slice(0,1).reduce(function(t){" +
                           "var H={G}.byId('" + hull + "'),D=H.matsFor().MATS,M=H.matsFor({0}).MATS," +
                           "A=H.schemeIds.map(function(s){return H.matsFor(s).MATS;})," +
-                          "F=H.faceList({}).concat(H.doorFaces(0)),u={},g={},r={};" +
+                          "F=H" + HullWalkRigExtractor.BodyFaces(hull) + ".concat(H.doorFaces(0)),u={},g={},r={};" +
                           "F.forEach(function(f){u[f.mat]=1;});" +
                           "Object.keys(D).forEach(function(n){if(u[n]){" +
                           "var k=JSON.stringify(A.map(function(m){return [m[n].off||0,m[n].ramp];}));" +
