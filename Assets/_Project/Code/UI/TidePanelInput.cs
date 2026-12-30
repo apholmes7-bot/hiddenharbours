@@ -36,8 +36,8 @@ namespace HiddenHarbours.UI
             if (!_keyOpensTable || HiddenHarbours.Core.GameServices.Clock?.IsHeld == true) return;
 
             var kb = Keyboard.current;
-            if (kb == null) return;
-            if (kb[_toggleKey].wasPressedThisFrame) TidePanel.Toggle();
+            if ((kb != null && kb[_toggleKey].wasPressedThisFrame)
+                || HiddenHarbours.Core.PadInput.Pressed(HiddenHarbours.Core.PadAct.TideTable)) TidePanel.Toggle();
         }
     }
 }

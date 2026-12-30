@@ -116,32 +116,34 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         /// <summary>
-        /// The pad's pin (ADR 0043 PR 2). PR 0 declared the Gamepad scheme empty; PR 2 fills it a slice at a
-        /// time, and the first slice is the interaction chooser's: the left stick and the d-pad on
-        /// Chooser/PadNavigate. The autopilot's switch (Helm/Autopilot, Y) joined it with the autopilot's
-        /// slice 1 (2026-11-16), and the TASKS fold (2026-11-16) with the pad's west button on
-        /// Hud/ToggleTasks. Every other pad row (walk, deck, helm, drive, the hide-all, the interact press) is
-        /// still owed and owner-gated on feel, so anything else in the scheme reds this until its slice
-        /// lands and adds its row here.
+        /// The pad's pin (ADR 0043 PR 2): the whole Gamepad scheme, row by row, as it stands in the asset. A
+        /// button added, moved or lost reds this until the row here says so too. What each is for, and that no
+        /// two meet, is <c>GamepadFirstWeekTests</c>'.
         /// </summary>
         [Test]
-        public void TheGamepadScheme_BindsOnlyTheChoosersNavigateTheAutopilotAndTheTasksFold_UntilTheRestOfPr2Lands()
+        public void TheGamepadScheme_IsExactlyTheseRows()
         {
-            InputActionAsset asset = Asset();
-            string[] pad = asset.actionMaps
+            string[] pad = Asset().actionMaps
                 .SelectMany(m => m.bindings.Select(b => (map: m.name, binding: b)))
                 .Where(x => (x.binding.groups ?? "").Split(';').Contains(InputBindings.GamepadScheme))
-                .Select(x => x.map + "/" + x.binding.action + "=" + x.binding.path)
-                .OrderBy(s => s, StringComparer.Ordinal)
-                .ToArray();
-            CollectionAssert.AreEqual(
-                new[] { "Camera/Aim=<Gamepad>/leftStick", "Camera/Raise=<Gamepad>/buttonNorth",
-                        "Camera/Shutter=<Gamepad>/rightTrigger",
-                        "Chooser/PadNavigate=<Gamepad>/dpad", "Chooser/PadNavigate=<Gamepad>/leftStick",
-                        "Helm/Autopilot=<Gamepad>/buttonNorth", "Hud/ToggleTasks=<Gamepad>/buttonWest" }, pad,
-                "the pad's rows so far are the camera's (2026-11-26: Y raises, the right trigger takes, the " +
-                "left stick aims), the chooser's up/down (ADR 0043 PR 2, chooser slice), the autopilot's " +
-                "switch and the TASKS fold. Found: " + string.Join(", ", pad));
+                .Select(x => x.map + "/" + x.binding.action + "=" + x.binding.path.Replace("<Gamepad>/", "")
+                             + (string.IsNullOrEmpty(x.binding.interactions) ? "" : " " + x.binding.interactions))
+                .OrderBy(s => s, StringComparer.Ordinal).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "Camera/Aim=leftStick", "Camera/Raise=buttonNorth", "Camera/Shutter=rightTrigger",
+                "Chooser/PadNavigate=dpad", "Chooser/PadNavigate=leftStick",
+                "Deck/Interact=buttonSouth", "Deck/Move=leftStick",
+                "Drive/PadBrakeAndReverse=leftTrigger", "Drive/PadForksDown=dpad/down", "Drive/PadForksUp=dpad/up",
+                "Drive/PadGo=rightTrigger", "Drive/PadSteer=leftStick",
+                "Helm/Autopilot=buttonNorth",
+                "Hud/HideAll=select Hold(duration=0.4)", "Hud/ToggleTasks=dpad/left Hold(duration=0.4)",
+                "Pad/Aim=rightStick", "Pad/BuyHome=buttonWest", "Pad/HaulPot=dpad/down", "Pad/Interact=buttonSouth",
+                "Pad/Lamp=dpad/right", "Pad/Notebook=select Tap(duration=0.4)", "Pad/Rope=buttonWest",
+                "Pad/Row=leftStick", "Pad/SetPot=dpad/up", "Pad/ThrowOutSpoiled=buttonEast Hold(duration=0.6)",
+                "Pad/TideTable=dpad/left Tap(duration=0.4)", "Pad/Work=rightTrigger",
+                "Walk/Interact=buttonSouth", "Walk/Move=leftStick", "Walk/Sprint=leftTrigger",
+            }, pad, "Found: " + string.Join(", ", pad));
         }
 
         /// <summary>
@@ -172,7 +174,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         /// <summary>
-        /// The TASKS fold's row (owner ask 2026-11-16): J on the keyboard and the pad's west button, in the
+        /// The TASKS fold's row (owner ask 2026-11-16): J on the keyboard and the pad's d-pad left, held, in the
         /// Hud map because the note shows in every control mode. J and the west button are each bound once
         /// in the whole asset (J is polled raw by nothing; it was T until 2026-12-25, which is the pot key:
         /// one press set a pot and folded the note. The west button is read raw only by the character creator,
@@ -181,23 +183,20 @@ namespace HiddenHarbours.Tests.EditMode
         /// two gates.
         /// </summary>
         [Test]
-        public void ToggleTasks_IsJ_AndThePadsWest_InTheBindingsAsset()
+        public void ToggleTasks_IsJ_AndThePadsDpadLeftHeld_InTheBindingsAsset()
         {
             InputAction toggle = ActionOf(InputBindings.HudMap, DeviceHudIntentSource.ToggleTasksAction);
             Assert.AreEqual(InputActionType.Button, toggle.type, "the fold is a press, not a value.");
             CollectionAssert.AreEqual(new[] { "<Keyboard>/j" },
                 PathsOf(toggle, b => (b.groups ?? "").Split(';').Contains(InputBindings.KeyboardMouseScheme)));
-            CollectionAssert.AreEqual(new[] { "<Gamepad>/buttonWest" },
+            CollectionAssert.AreEqual(new[] { "<Gamepad>/dpad/left" },
                 PathsOf(toggle, b => (b.groups ?? "").Split(';').Contains(InputBindings.GamepadScheme)));
 
             Assert.IsFalse(Asset().actionMaps.SelectMany(m => m.bindings).Any(b => b.path == "<Keyboard>/t"),
                            "T is the pot key, read by DevTrapInput: nothing else may answer it.");
-            foreach (string path in new[] { "<Keyboard>/j", "<Gamepad>/buttonWest" })
-            {
-                int n = Asset().actionMaps.SelectMany(m => m.bindings)
-                    .Count(b => string.Equals(b.path, path, StringComparison.OrdinalIgnoreCase));
-                Assert.AreEqual(1, n, path + " is bound once in the whole asset, to the TASKS fold.");
-            }
+            int js = Asset().actionMaps.SelectMany(m => m.bindings)
+                .Count(b => string.Equals(b.path, "<Keyboard>/j", StringComparison.OrdinalIgnoreCase));
+            Assert.AreEqual(1, js, "J is bound once in the whole asset, to the TASKS fold.");
 
             ActionOf(InputBindings.UiMap, DeviceHudIntentSource.PointAction);
             ActionOf(InputBindings.UiMap, DeviceHudIntentSource.ClickAction);
@@ -262,8 +261,10 @@ namespace HiddenHarbours.Tests.EditMode
                     $"{map}/Move '{part.Key}' is not the letter and the arrow it always was.");
             }
 
-            Assert.AreEqual(9, move.bindings.Count,
-                $"{map}/Move carries bindings beyond the composite and its eight parts — a stray key would " +
+            CollectionAssert.AreEqual(new[] { "<Gamepad>/leftStick" }, PathsOf(move, b => b.groups == InputBindings.GamepadScheme),
+                $"{map}/Move on the pad is the left stick.");
+            Assert.AreEqual(10, move.bindings.Count,
+                $"{map}/Move carries bindings beyond the composite, its eight parts and the stick — a stray key would " +
                 "be a walk key nobody documented.");
             foreach (InputBinding b in move.bindings.Where(b => b.isPartOfComposite))
                 Assert.AreEqual(InputBindings.KeyboardMouseScheme, b.groups,
@@ -275,18 +276,18 @@ namespace HiddenHarbours.Tests.EditMode
         {
             InputAction sprint = ActionOf("Walk", "Sprint");
             Assert.AreEqual(InputActionType.Button, sprint.type);
-            CollectionAssert.AreEqual(new[] { "<Keyboard>/leftShift", "<Keyboard>/rightShift" }, PathsOf(sprint),
+            CollectionAssert.AreEqual(new[] { "<Keyboard>/leftShift", "<Keyboard>/rightShift" }, PathsOf(sprint, b => b.groups == InputBindings.KeyboardMouseScheme),
                 "the sprint was `leftShiftKey.isPressed || rightShiftKey.isPressed` — either Shift, held.");
         }
 
         [Test]
         public void TheOnFootPressesAreDeclared_WhereTheirReadersWillFindThemInPr1()
         {
-            CollectionAssert.AreEqual(new[] { "<Keyboard>/e" }, PathsOf(ActionOf("Walk", "Interact")), "E interacts.");
+            CollectionAssert.AreEqual(new[] { "<Keyboard>/e" }, PathsOf(ActionOf("Walk", "Interact"), b => b.groups == InputBindings.KeyboardMouseScheme), "E interacts.");
             CollectionAssert.AreEqual(new[] { "<Keyboard>/escape" }, PathsOf(ActionOf("Walk", "Cancel")), "Esc cancels.");
             CollectionAssert.AreEqual(new[] { "<Keyboard>/q" }, PathsOf(ActionOf("Walk", "Mooring")),
                 "Q works a moored boat's line from the wharf (ControlSwitcher.ToggleMooring).");
-            CollectionAssert.AreEqual(new[] { "<Keyboard>/e" }, PathsOf(ActionOf("Deck", "Interact")), "E interacts on deck.");
+            CollectionAssert.AreEqual(new[] { "<Keyboard>/e" }, PathsOf(ActionOf("Deck", "Interact"), b => b.groups == InputBindings.KeyboardMouseScheme), "E interacts on deck.");
         }
 
         // =============================================================================================

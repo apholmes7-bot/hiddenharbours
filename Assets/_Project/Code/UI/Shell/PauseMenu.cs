@@ -153,8 +153,8 @@ namespace HiddenHarbours.UI
 
             PaperUi.WireVerticalNavigation(items);
 
-            PaperUi.MakeText(_host, ShellStrings.PauseHint, 22, TextAnchor.UpperLeft,
-                             MarginX, HintY, 720f, 32f, PaperUi.ChalkFaint);
+            DeviceNamedText.Bind(PaperUi.MakeText(_host, ShellStrings.PauseHint, 22, TextAnchor.UpperLeft,
+                             MarginX, HintY, 720f, 32f, PaperUi.ChalkFaint), ShellStrings.PauseHint, ShellStrings.PadPauseHint);
         }
 
         // ---- choices ----------------------------------------------------------------------------

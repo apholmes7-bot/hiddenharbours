@@ -614,7 +614,7 @@ namespace HiddenHarbours.UI
                              + WardrobePickerLayout.HintHeight * 0.5f,
                          WardrobePickerLayout.HintHeight);
             _hintText.horizontalOverflow = HorizontalWrapMode.Wrap;   // two lines in the face
-            _hintText.text = WardrobeStrings.Hint;
+            DeviceNamedText.Bind(_hintText, WardrobeStrings.Hint, WardrobeStrings.PadHint);
 
             _root.SetActive(false);
         }

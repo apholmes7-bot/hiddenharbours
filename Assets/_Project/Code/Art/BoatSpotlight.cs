@@ -599,7 +599,8 @@ namespace HiddenHarbours.Art
             if (playersBeam)
             {
                 var kb = Keyboard.current;
-                if (kb != null && kb[_toggleKey].wasPressedThisFrame) ToggleBeam();
+                if ((kb != null && kb[_toggleKey].wasPressedThisFrame)
+                    || HiddenHarbours.Core.PadInput.Pressed(HiddenHarbours.Core.PadAct.Lamp)) ToggleBeam();
             }
             else if (_mintedFromDef && Way() != _lastWay)
             {

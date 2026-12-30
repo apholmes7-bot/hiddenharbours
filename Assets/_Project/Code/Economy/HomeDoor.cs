@@ -113,7 +113,7 @@ namespace HiddenHarbours.Economy
         private void Update()
         {
             var kb = Keyboard.current;   // New Input System only
-            if (kb == null || !kb[_interactKey].wasPressedThisFrame) return;
+            if (!(kb != null && kb[_interactKey].wasPressedThisFrame) && !PadInput.Pressed(PadAct.BuyHome)) return;
             if (!_reach.CanInteract(transform.position)) return;
             Interact();
         }

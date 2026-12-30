@@ -170,8 +170,8 @@ namespace HiddenHarbours.UI
 
             PaperUi.WireVerticalNavigation(rows.ToArray());
 
-            PaperUi.MakeText(host, ShellStrings.SettingsHint, 22, TextAnchor.UpperLeft,
-                             MarginX, HintY, 700f, 32f, PaperUi.ChalkFaint);
+            DeviceNamedText.Bind(PaperUi.MakeText(host, ShellStrings.SettingsHint, 22, TextAnchor.UpperLeft,
+                             MarginX, HintY, 700f, 32f, PaperUi.ChalkFaint), ShellStrings.SettingsHint, ShellStrings.PadSettingsHint);
         }
 
         /// <summary>Fullscreen ⇄ windowed, applied and remembered at once, and the row says which it now

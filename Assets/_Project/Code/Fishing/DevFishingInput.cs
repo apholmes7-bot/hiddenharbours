@@ -81,6 +81,14 @@ namespace HiddenHarbours.Fishing
         public const string NoticeCastNeedsRod =
             "Pick up a rod first with " + KeyNames.Interact + " — then hold " + KeyNames.LeftMouse + " or " + KeyNames.Space + " and flick to cast.";
 
+        /// <summary>The two above with a pad in hand.</summary>
+        public const string PadNoticeCastAtHelm =
+            "No casting from the helm — " + KeyNames.PadConfirm + " to step back on deck, then cast.";
+
+        /// <inheritdoc cref="PadNoticeCastAtHelm"/>
+        public const string PadNoticeCastNeedsRod =
+            "Pick up a rod first with " + KeyNames.PadConfirm + " — then hold " + KeyNames.PadWork + ", pull the " + KeyNames.PadRod + " back and let go to cast.";
+
         /// <inheritdoc cref="NoticeCastAtHelm"/>
         public const string NoticeCastOnAnothersDeck = "No casting from somebody else's boat.";
 
@@ -225,14 +233,29 @@ namespace HiddenHarbours.Fishing
 
         // The camera that maps the mouse into the world (cached; Camera.main is a tag lookup).
         private Camera _cam;
+        private PadRodPointer _padRod;
 
         private void Update()
         {
             bool keyHeld = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;
             bool mouseHeld = Mouse.current != null && Mouse.current.leftButton.isPressed;
             bool pointerValid = TryPointerWorld(out Vector2 pointerWorld);
+            // The pad's hand on the rod: always followed, so a press is never met by a stale draw, and it is
+            // the pointer whenever the pad is the device in use.
+            GameConfig config = GameServices.Config;
+            bool padHeld = PadInput.Held(PadAct.Work);
+            Vector2 rod = _padRod.Tick(Time.deltaTime, PadInput.Aim, Fishing.Phase == FishingPhase.WindBack,
+                Fishing.AnglerPosition,
+                config != null ? config.PadRodReachMetres : GameConfig.DefaultPadRodReachMetres,
+                config != null ? config.PadRodSwingSeconds : GameConfig.DefaultPadRodSwingSeconds,
+                config != null ? config.PadRodLeastDraw : GameConfig.DefaultPadRodLeastDraw, ref padHeld);
+            if (PadInput.Device != null && (padHeld || ActiveControlDevice.Current == ControlDevice.Gamepad))
+            {
+                pointerWorld = rod;
+                pointerValid = true;
+            }
             Fishing.CheckShorePrompt(Time.deltaTime, FishingLive && !ShellFlow.WorldInputBlocked);
-            TickFishing(Time.deltaTime, keyHeld || mouseHeld, pointerWorld, pointerValid);
+            TickFishing(Time.deltaTime, keyHeld || mouseHeld || padHeld, pointerWorld, pointerValid);
         }
 
         /// <summary>The mouse in world space under the main camera, or false when either is missing
@@ -323,12 +346,12 @@ namespace HiddenHarbours.Fishing
             }
             if (_mode == ControlMode.Aboard)
             {
-                if (rodInHand) EventBus.Publish(new DevNotice(NoticeCastAtHelm));
+                if (rodInHand) EventBus.Publish(new DevNotice(KeyNames.Pick(NoticeCastAtHelm, PadNoticeCastAtHelm)));
                 return;
             }
 
             if (_mode != ControlMode.OnFoot && _mode != ControlMode.OnDeck) return;
-            if (_requireRodInHand && !rodInHand) EventBus.Publish(new DevNotice(NoticeCastNeedsRod));
+            if (_requireRodInHand && !rodInHand) EventBus.Publish(new DevNotice(KeyNames.Pick(NoticeCastNeedsRod, PadNoticeCastNeedsRod)));
         }
     }
 }

@@ -159,6 +159,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_cam != null) _cam.targetTexture = null;
             if (_rt != null) { _rt.Release(); Object.Destroy(_rt); _rt = null; }
             _cam = null; _player = null; _switcher = null; _hands = null;
+            PutThePadAway();
             InputSystem.RemoveDevice(_keys);
             InputSystem.RemoveDevice(_mouse);
             InputSystem.settings = _savedSettings;
@@ -560,11 +561,15 @@ namespace HiddenHarbours.Tests.PlayMode
 
         // ---- the hands on the keys --------------------------------------------------------------------
 
-        private void Hold(params Key[] held) =>
+        private void Hold(params Key[] held)
+        {
+            if (_onPad) { PadKeys(held); return; }   // the same journey with a gamepad: see the Pad half
             InputSystem.QueueStateEvent(_keys, held.Length == 0 ? new KeyboardState() : new KeyboardState(held));
+        }
 
         private void Point(Vector2 world, bool pressed)
         {
+            if (_onPad) { PadRod(world, pressed); return; }
             Vector2 screen = Camera.main.WorldToScreenPoint(world);
             InputSystem.QueueStateEvent(_mouse, new MouseState { position = screen }.WithButton(MouseButton.Left, pressed));
         }
@@ -630,6 +635,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Hold();
             yield return null;
             if (!lands) Assert.Ignore("SKIPPED: this editor drops the test keyboard's state, so nothing here would be a key press.");
+            if (_wantsPad) TakeThePad();
         }
 
         private IEnumerator TakeTheCamera()

@@ -119,7 +119,7 @@ namespace HiddenHarbours.Economy
         {
             if (!_working) return;
             Keyboard kb = Keyboard.current;
-            bool held = kb != null && kb[_holdKey].isPressed;
+            bool held = (kb != null && kb[_holdKey].isPressed) || PadInput.Held(PadAct.Interact);
             Transform player = GameServices.PlayerTransform;
             bool inReach = player != null && _station != null &&
                 ((Vector2)player.position - (Vector2)transform.position).sqrMagnitude

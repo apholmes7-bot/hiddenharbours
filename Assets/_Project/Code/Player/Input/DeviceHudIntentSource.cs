@@ -51,10 +51,10 @@ namespace HiddenHarbours.Player
         {
             if (!IsBound) return HudIntents.None;
 
-            bool hideAll = _hideAll.WasPressedThisFrame();
+            bool hideAll = ByKey(_hideAll) || PadInput.Pressed(PadAct.HideReadouts);
             InputBindings.ReportDevice(_hideAll);
 
-            bool toggleTasks = _toggleTasks != null && _toggleTasks.WasPressedThisFrame();
+            bool toggleTasks = ByKey(_toggleTasks) || PadInput.Pressed(PadAct.FoldTasks);
             if (_toggleTasks != null) InputBindings.ReportDevice(_toggleTasks);
 
             // The pointer is the UI map's (the same UI/Point and UI/Click the chooser reads), hit-tested
@@ -74,6 +74,11 @@ namespace HiddenHarbours.Player
                                      bool worldStopped, bool keysCaptured)
             => ControlIntentGates.Apply(new HudIntents(hideAll, toggleTasks, click, point), worldStopped,
                                         keysCaptured);
+
+        // The pad's two are holds, on buttons whose tap does something else, so its press is not the act.
+        private static bool ByKey(InputAction action)
+            => action != null && action.WasPressedThisFrame()
+               && InputBindings.DeviceOf(action.activeControl) == ControlDevice.KeyboardMouse;
 
         private void Resolve()
         {

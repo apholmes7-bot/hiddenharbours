@@ -639,7 +639,7 @@ namespace HiddenHarbours.World
 
             if (!IsOpen)
             {
-                if (kb != null && kb[OpenKey].wasPressedThisFrame
+                if (((kb != null && kb[OpenKey].wasPressedThisFrame) || PadInput.Pressed(PadAct.Notebook))
                     && !HelmKeyCapture.IsCapturing
                     && !InteractionGate.IsBlocked)
                 {
@@ -658,7 +658,8 @@ namespace HiddenHarbours.World
 
             Gamepad pad = Gamepad.current;
 
-            if (CancelPressed(kb, pad) || InteractPressed(kb, pad) || OpenKeyPressed(kb)) { Close(); return; }
+            if (CancelPressed(kb, pad) || InteractPressed(kb, pad) || OpenKeyPressed(kb)
+                || (pad != null && pad.selectButton.wasPressedThisFrame)) { Close(); return; }
 
             DriveAxis(ReadAxis(kb, pad));
             ReadPointer();

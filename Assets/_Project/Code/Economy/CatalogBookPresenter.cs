@@ -166,6 +166,7 @@ namespace HiddenHarbours.Economy
                 if (kb.sKey.isPressed || kb.downArrowKey.isPressed) axis -= 1f;
             }
             if (Mathf.Abs(axis) < AxisLatch.Threshold && pad != null) axis = pad.leftStick.ReadValue().y;
+            if (Mathf.Abs(axis) < AxisLatch.Threshold && pad != null) axis = pad.dpad.ReadValue().y;
             return axis;
         }
 

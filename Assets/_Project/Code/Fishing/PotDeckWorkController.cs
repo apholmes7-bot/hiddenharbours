@@ -514,7 +514,7 @@ namespace HiddenHarbours.Fishing
             var kb = Keyboard.current;
             return (kb != null && kb[_workKey].isPressed)
                    || (Mouse.current != null && Mouse.current.leftButton.isPressed)
-                   || (Gamepad.current != null && Gamepad.current.buttonSouth.isPressed);
+                   || PadInput.Held(PadAct.Work);
         }
 
         /// <summary>

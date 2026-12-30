@@ -175,6 +175,39 @@ the note and Y switches the autopilot, and neither key is bound twice in any map
 The pin became
 `TheGamepadScheme_BindsOnlyTheChoosersNavigateTheAutopilotAndTheTasksFold_UntilTheRestOfPr2Lands`.
 
+**The rest of the pad (2026-12-30: the first week at St Peters must be playable on a gamepad).** The Gamepad
+scheme is filled. Keyboard and mouse rows are unchanged.
+
+| Situation | Row | Pad |
+|---|---|---|
+| On foot, on deck | Walk/Move, Deck/Move | left stick |
+| On foot | Walk/Sprint | LT |
+| On foot, on deck, helm, riding | Pad/Interact (also moves a talk on) | A |
+| Rod, pots, oars | Pad/Work (cast, strike, reel; haul and work a pot; brace the oars) | RT |
+| Rod | Pad/Aim | right stick |
+| At the oars | Pad/Row | left stick |
+| Ashore, aboard, at a home's door | Pad/Rope, Pad/BuyHome (mooring; anchor; buy) | X |
+| Anywhere in the world | Pad/Lamp | d-pad right |
+| Aboard | Pad/SetPot, Pad/HaulPot | d-pad up, d-pad down |
+| On foot, on deck | Pad/ThrowOutSpoiled | B held 0.6 s |
+| Anywhere in the world | Pad/Notebook; Hud/HideAll | View tapped; View held |
+| Anywhere in the world | Pad/TideTable; Hud/ToggleTasks | d-pad left tapped; held (was X) |
+| Riding, driving | Drive/PadGo, PadBrakeAndReverse, PadSteer, PadForksUp and Down | RT, LT, left stick, d-pad up and down |
+
+- **The seam.** `Core/Input/PadInput` (`PadAct`, `IPadInput`) is a static slot like the others, filled by
+  `Player/Input/DevicePadInput`. A verb whose key is still read raw asks it beside that key.
+- **A press belongs to what was open when it began.** Begun under a menu, a talk, a list, a book or the
+  raised camera, it is spent until let go: the B that closes a talk cannot go on to throw out catch.
+- **A tap acts as the button comes up;** a hold on the same button starts where the tap ends (0.4 s, in the asset).
+- **LT is two things in turn.** A light pull eases off, a firm one brakes while she rolls ahead, and once she
+  is all but stopped it backs her up by how far it is pulled. The vehicles' brake is on or off.
+- **The rod.** With RT held the right stick stands in for the mouse (`Core/Gesture/PadRodPointer`): flick it
+  across the fisher, or let go of RT with it drawn back, and the line goes out.
+- **The last device used** (`ActiveControlDevice`) decides what a hint names. A device counts on a press, a
+  stick crossing its dead zone, or a real mouse movement, so nothing flickers. Numbers live in `GameConfig`.
+- **Guards:** `GamepadFirstWeekTests` fails by name for a first-week action with no pad row, and for two
+  meanings on one button in one situation; `TheGamepadScheme_IsExactlyTheseRows` pins the asset.
+
 **Why Digital (`mode=1`) and not the default DigitalNormalized.** The old read summed the keys and left
 a diagonal at (±1, ±1) for `PlayerWalkController.VelocityFor` to clamp. Mode 1 is that sum. (After the
 clamp the two modes coincide for the walk's velocity — but the asset is the transcription of the old

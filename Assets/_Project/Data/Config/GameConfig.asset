@@ -43,6 +43,12 @@ MonoBehaviour:
   InteractChooserPushThreshold: 0.5
   InteractChooserRepeatDelaySeconds: 0.4
   InteractChooserRepeatIntervalSeconds: 0.12
+  PadRodReachMetres: 4
+  PadRodSwingSeconds: 0.14
+  PadRodLeastDraw: 0.3
+  PadFirmBrakePull: 0.5
+  PadReverseBelowSpeed: 0.3
+  MouseWakePixels: 6
   TasksChipSignalSeconds: 2.4
   TasksChipBlinkSeconds: 0.3
   HeavyWorkNeeds:

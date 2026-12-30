@@ -260,14 +260,14 @@ namespace HiddenHarbours.Fishing
 
             if (!IsHauling)
             {
-                if (kb != null && kb[_startKey].wasPressedThisFrame) TryStartHaul();
+                if ((kb != null && kb[_startKey].wasPressedThisFrame) || PadInput.Pressed(PadAct.HaulPot)) TryStartHaul();
                 return;
             }
 
             // --- live haul: HOLD with the swell (take line as she lifts, ease as she falls) ---
             bool holding = (kb != null && kb[_pullKey].isPressed)
                            || (Mouse.current != null && Mouse.current.leftButton.isPressed)
-                           || (Gamepad.current != null && Gamepad.current.buttonSouth.isPressed);
+                           || PadInput.Held(PadAct.Work);
             TickHaul(dt, holding);
         }
 

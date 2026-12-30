@@ -205,6 +205,39 @@
                     "action": "Mooring",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "faaa8292-e437-5253-8c60-55d6e1f10012",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "StickDeadzone(min=0.2,max=0.95)",
+                    "groups": "Gamepad",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "859dc26c-b866-5940-91b1-463f25baf41f",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Sprint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d581665d-fbcf-5815-aba6-ea8bf8aac41a",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -338,6 +371,28 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "KeyboardMouse",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "953abbf3-6fa0-54b9-bf88-d371203e64c2",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "StickDeadzone(min=0.2,max=0.95)",
+                    "groups": "Gamepad",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4f2081c0-5a58-560b-ac73-8fa6035c623e",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
                     "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -657,6 +712,51 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "PadGo",
+                    "type": "Value",
+                    "id": "dc34cf08-4d3e-5c2f-8f3c-9a5f98a1e5b3",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "PadBrakeAndReverse",
+                    "type": "Value",
+                    "id": "253c379a-c814-5975-973c-6d2ab276f720",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "PadSteer",
+                    "type": "Value",
+                    "id": "e96aeab0-c471-57f2-9f43-6c983a19ec58",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "PadForksUp",
+                    "type": "Button",
+                    "id": "35b12413-3af3-51ba-ada5-54a58a249dcd",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PadForksDown",
+                    "type": "Button",
+                    "id": "b0dc4c14-2d06-5192-844a-9c842c58c861",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -778,6 +878,61 @@
                     "processors": "",
                     "groups": "KeyboardMouse",
                     "action": "Brake",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e9c7e964-e77c-5e88-880d-d8a1d1f14002",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "AxisDeadzone(min=0.05,max=0.95)",
+                    "groups": "Gamepad",
+                    "action": "PadGo",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c442397b-3187-5090-ae7e-4ecc0305ddc6",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "AxisDeadzone(min=0.05,max=0.95)",
+                    "groups": "Gamepad",
+                    "action": "PadBrakeAndReverse",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e83db218-e138-577a-a4f2-385480c75f3d",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "StickDeadzone(min=0.2,max=0.95)",
+                    "groups": "Gamepad",
+                    "action": "PadSteer",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1a6adc80-712f-5235-8c79-f8bd5be654cf",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "PadForksUp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e0c1757f-1c68-5e19-8873-09767d4bb527",
+                    "path": "<Gamepad>/dpad/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "PadForksDown",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -1110,11 +1265,22 @@
                 {
                     "name": "",
                     "id": "d82b2407-203b-4c5e-afc9-6e97e64958c0",
-                    "path": "<Gamepad>/buttonWest",
-                    "interactions": "",
+                    "path": "<Gamepad>/dpad/left",
+                    "interactions": "Hold(duration=0.4)",
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "ToggleTasks",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "57aeea71-a37b-54a8-baa0-168f3fd31625",
+                    "path": "<Gamepad>/select",
+                    "interactions": "Hold(duration=0.4)",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "HideAll",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -1521,6 +1687,254 @@
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Aim",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Pad",
+            "id": "ccf3f015-b784-56cf-87fa-0bfcb9b25b47",
+            "actions": [
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "bbc6359a-ba9c-5a34-ab96-8afc16352746",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Work",
+                    "type": "Button",
+                    "id": "b6609457-2db9-5aaf-9bc9-6f5acfc28323",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Rope",
+                    "type": "Button",
+                    "id": "62c569f3-2794-5d6a-9cd0-26407756f73c",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "BuyHome",
+                    "type": "Button",
+                    "id": "7017d0c5-e9bb-55a0-b709-0039a7eef946",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Lamp",
+                    "type": "Button",
+                    "id": "dbfff914-2afb-5aaf-9f74-beae86e568a5",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Notebook",
+                    "type": "Button",
+                    "id": "2faf1f53-e77b-571a-bd47-3aab60283fcf",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TideTable",
+                    "type": "Button",
+                    "id": "35d30b90-6d03-5ad7-a83c-6834034d6497",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SetPot",
+                    "type": "Button",
+                    "id": "109a70f7-4ee7-56b5-8118-6f0db32898bf",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "HaulPot",
+                    "type": "Button",
+                    "id": "a11ed0f5-f4e5-5cc7-959b-6d996d302a82",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ThrowOutSpoiled",
+                    "type": "Button",
+                    "id": "19d9d700-e097-589d-b1d1-f1dd5c228ac3",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Row",
+                    "type": "Value",
+                    "id": "ff46caa8-2bca-5daa-93bc-a140384e44f8",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Aim",
+                    "type": "Value",
+                    "id": "c74c584c-6dd1-5707-8909-f692f7003100",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "96898150-50f9-5d37-b1cf-9c9c07324658",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5a01a6dd-7443-56af-9a84-2a9e3cadd864",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Work",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dbc3fbf7-946b-50e0-889d-b47720de1480",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Rope",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c4f679fc-80ba-530b-b6fc-6c16bccc7d40",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "BuyHome",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b684eeed-3097-58bb-ac3e-f21421c9a856",
+                    "path": "<Gamepad>/dpad/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Lamp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "65ec9bfe-5a5c-5d03-9a02-3a056fb2d3f6",
+                    "path": "<Gamepad>/select",
+                    "interactions": "Tap(duration=0.4)",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Notebook",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a1a0b3d6-c74b-52ba-9e42-20b7c1498afb",
+                    "path": "<Gamepad>/dpad/left",
+                    "interactions": "Tap(duration=0.4)",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "TideTable",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "45b61f37-598f-576f-b555-17a1a2612912",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "SetPot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "83b10872-88c4-58da-a11e-e15256831345",
+                    "path": "<Gamepad>/dpad/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "HaulPot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9b12fed5-1c99-5118-a4b5-31ba3d136d3a",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "Hold(duration=0.6)",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "ThrowOutSpoiled",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "615a3533-bd78-50f6-bdcd-acec67c1449f",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "StickDeadzone(min=0.35,max=0.95)",
+                    "groups": "Gamepad",
+                    "action": "Row",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d8362933-508c-562b-b5f6-2fb7db50e189",
+                    "path": "<Gamepad>/rightStick",
+                    "interactions": "",
+                    "processors": "StickDeadzone(min=0.2,max=0.95)",
                     "groups": "Gamepad",
                     "action": "Aim",
                     "isComposite": false,

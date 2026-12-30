@@ -97,12 +97,12 @@ namespace HiddenHarbours.Player
         public static ControlDevice DeviceOf(InputControl control)
             => control != null && control.device is Gamepad ? ControlDevice.Gamepad : ControlDevice.KeyboardMouse;
 
-        /// <summary>Tell Core which device just actuated <paramref name="action"/>, if any did this
-        /// frame. <c>activeControl</c> is null while the action is idle, so an idle frame reports
-        /// nothing and the last-used device stands.</summary>
+        /// <summary>Tell Core which device just pressed <paramref name="action"/>, if one did this frame. The
+        /// press and not the hold: with a key held and a stick pushed, two actions would name two devices every
+        /// frame and the prompts would flicker between them.</summary>
         public static void ReportDevice(InputAction action)
         {
-            InputControl control = action?.activeControl;
+            InputControl control = action != null && action.WasPressedThisFrame() ? action.activeControl : null;
             if (control != null) ActiveControlDevice.Report(DeviceOf(control));
         }
     }

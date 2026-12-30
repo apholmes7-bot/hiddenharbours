@@ -41,6 +41,22 @@ namespace HiddenHarbours.Core
         public const string PadDpad = "d-pad";
         public const string PadShoulders = "shoulders";
 
+        public const string PadWork = "RT";
+        public const string PadHurry = "LT";
+        public const string PadTideTable = "d-pad left";
+        public const string PadRod = "right stick";
+
+        // ---- the device in use --------------------------------------------------------------------
+        /// <summary>The name to show now: the key's or the button's, by the device last touched. Both are
+        /// fixed strings, so asking every frame costs nothing.</summary>
+        public static string Pick(string keys, string pad)
+            => ActiveControlDevice.Current == ControlDevice.Gamepad ? pad : keys;
+
+        /// <summary>Fill the named controls into an authored line: {act}, {tide} and {cast}.</summary>
+        public static string Fill(string line)
+            => line?.Replace("{act}", Pick(Interact, PadConfirm)).Replace("{tide}", Pick(TideTable, PadTideTable))
+                    .Replace("{cast}", Pick(Space, PadWork));
+
         // ---- both hands -------------------------------------------------------------------------
         public const string BackEither = Back + "/" + PadBack;            // Esc/B
         public const string ConfirmEither = Confirm + "/" + PadConfirm;   // Enter/A

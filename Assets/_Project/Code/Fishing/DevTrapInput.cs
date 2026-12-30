@@ -110,9 +110,8 @@ namespace HiddenHarbours.Fishing
         {
             if (!GearKeysLive) return;               // gear is worked from the DECK; keys are dead elsewhere
             var kb = Keyboard.current;
+            if ((kb != null && kb[_dropKey].wasPressedThisFrame) || PadInput.Pressed(PadAct.SetPot)) DropTrap();
             if (kb == null) return;
-
-            if (kb[_dropKey].wasPressedThisFrame) DropTrap();
             if (kb[_grantKey].wasPressedThisFrame) GrantDevSupply();
         }
 

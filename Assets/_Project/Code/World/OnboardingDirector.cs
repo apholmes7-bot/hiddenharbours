@@ -42,6 +42,7 @@ namespace HiddenHarbours.World
         // note is kept and read again only when something that could change it has happened: a catch,
         // a sale, a licence, a repair, a load, or a new day.
         private string _template;
+        private ControlDevice _templateDevice;
         private string _expanded;
         private int _openingRoom;
         private string _gateNote;
@@ -115,8 +116,18 @@ namespace HiddenHarbours.World
                 return;
             }
 
-            SetHint(OnboardingProgress.LineFor(step));
+            string beat = OnboardingProgress.LineFor(step);
+            if (beat != _beat || _beatDevice != ActiveControlDevice.Current)
+            {
+                _beat = beat;
+                _beatDevice = ActiveControlDevice.Current;
+                _beatSaid = WorldStrings.ForDevice(beat);
+            }
+            SetHint(_beatSaid);
         }
+
+        private string _beat, _beatSaid;
+        private ControlDevice _beatDevice;
 
         /// <summary>
         /// The beat the player is on, decided from state: what the save holds
@@ -160,11 +171,11 @@ namespace HiddenHarbours.World
                 InteractActorProbe.Current.HasShellfish);
             bool openingNote = line != null;
             line ??= GateNote();
-            if (line != _template)
+            if (line != _template || _templateDevice != ActiveControlDevice.Current)
             {
                 _template = line;
-                _expanded = line?.Replace("{act}", KeyNames.Interact).Replace("{tide}", KeyNames.TideTable)
-                                 .Replace("{cast}", KeyNames.Space);
+                _templateDevice = ActiveControlDevice.Current;
+                _expanded = WorldStrings.ForDevice(line);
                 _openingRoom = QuestPanelLayout.MaxLines - QuestPanelLayout.Rows(_expanded).Count;
             }
             return openingNote && _openingRoom > 0

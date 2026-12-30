@@ -1,0 +1,481 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.TestTools;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
+using HiddenHarbours.Economy;
+using HiddenHarbours.Fishing;
+using HiddenHarbours.Player;
+using HiddenHarbours.UI;
+using HiddenHarbours.World;
+using Key = UnityEngine.InputSystem.Key;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    /// <summary>
+    /// The same days with a gamepad and nothing else. The journeys of the other halves are played again as they
+    /// are written, every press through the virtual pad (<see cref="PadKeys"/> is the layout, key for button);
+    /// what only a pad does has cases of its own here. The keyboard and the mouse are never touched after the
+    /// game begins, and a case that finds they were fails.
+    /// </summary>
+    public partial class FishingAsANewPlayerPlayTests
+    {
+        private Gamepad _pad;
+        private bool _wantsPad, _onPad;
+        private GamepadState _padNow;
+
+        private void TakeThePad()
+        {
+            _pad = InputSystem.AddDevice<Gamepad>();
+            _pad.MakeCurrent();
+            _padNow = default;
+            _onPad = true;
+        }
+
+        private void PutThePadAway()
+        {
+            _wantsPad = _onPad = false;
+            if (_pad != null) InputSystem.RemoveDevice(_pad);
+            _pad = null;
+            ActiveControlDevice.Reset();
+        }
+
+        private void Send() => InputSystem.QueueStateEvent(_pad, _padNow);
+
+        private void Button(GamepadButton button, bool down) => _padNow = _padNow.WithButton(button, down);
+
+        /// <summary>The keys a journey asks for, on the buttons the layout gives them.</summary>
+        private void PadKeys(Key[] held)
+        {
+            bool On(Key k) => held.Contains(k);
+            Button(GamepadButton.South, On(Key.E));
+            Button(GamepadButton.East, On(Key.Escape));
+            Button(GamepadButton.West, On(Key.Q));
+            Button(GamepadButton.North, On(Key.P));
+            Button(GamepadButton.DpadUp, On(Key.T));
+            Button(GamepadButton.DpadDown, On(Key.H));
+            Button(GamepadButton.DpadLeft, On(Key.Tab));
+            Button(GamepadButton.DpadRight, On(Key.L));
+            Button(GamepadButton.Select, On(Key.N));
+            _padNow.rightTrigger = On(Key.Space) ? 1f : 0f;
+            _padNow.leftTrigger = On(Key.LeftShift) ? 1f : 0f;
+            _padNow.leftStick = new Vector2((On(Key.D) ? 1f : 0f) - (On(Key.A) ? 1f : 0f),
+                                            (On(Key.W) ? 1f : 0f) - (On(Key.S) ? 1f : 0f)).normalized;
+            Send();
+        }
+
+        /// <summary>The mouse of a journey, as the right stick and the right trigger.</summary>
+        private void PadRod(Vector2 world, bool pressed)
+        {
+            _padNow.rightStick = Vector2.ClampMagnitude((world - (Vector2)_player.position) / GameServices.Config.PadRodReachMetres, 1f);
+            _padNow.rightTrigger = pressed ? 1f : 0f;
+            Send();
+        }
+
+        private IEnumerator Stick(Vector2 left, int frames)
+        {
+            _padNow.leftStick = left;
+            Send();
+            yield return Frames(frames);
+            _padNow.leftStick = Vector2.zero;
+            Send();
+            yield return Frames(2);
+        }
+
+        private IEnumerator Press(GamepadButton button, int frames = 2)
+        {
+            Button(button, true);
+            Send();
+            yield return Frames(frames);
+            Button(button, false);
+            Send();
+            yield return Frames(3);
+        }
+
+        private void OnlyThePadWasTouched()
+        {
+            Assert.IsTrue(_onPad, "this case plays on the pad");
+            Assert.IsFalse(_keys.anyKey.isPressed || _mouse.leftButton.isPressed, "no key and no mouse");
+            Assert.AreEqual(ControlDevice.Gamepad, ActiveControlDevice.Current, "and the game knows it");
+        }
+
+        private IEnumerator OnThePad(IEnumerator day)
+        {
+            _wantsPad = true;
+            yield return day;
+            OnlyThePadWasTouched();
+        }
+
+        // ---- the days already written, on the pad ---------------------------------------------------------
+
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_TheFirstMorning() => OnThePad(TheFirstMorning_ClamsMusselsAndTheRodInHisHand());
+
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_AFishFromTheDory() => OnThePad(FromTheDory_ACastAStrikeAndAFish());
+
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_APotSetHauledAndWorked() => OnThePad(FromTheDory_APotSetHauledAndWorked());
+
+        [UnityTest, Timeout(600_000)]
+        public IEnumerator OnAPad_TheBucketAndTheFreezer() => OnThePad(TheBucketAndTheFish_CarriedSetDownStoredAndTakenBack());
+
+        // ---- what only a pad does ---------------------------------------------------------------------------
+
+        /// <summary>Walking and hurrying, and a cast made by simply letting go with the stick drawn back.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_WalkHurryAndLetGoToCast()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: true);
+            Vector2 from = _player.position;
+            yield return Stick(Vector2.right * 0.15f, 30);
+            Assert.Less(Vector2.Distance(from, _player.position), 0.05f, "a thumb resting on the stick walks nowhere");
+            yield return Stick(Vector2.left, 45);
+            float walked = Vector2.Distance(from, _player.position);
+            _padNow.leftTrigger = 1f;
+            from = _player.position;
+            yield return Stick(Vector2.right, 45);
+            _padNow.leftTrigger = 0f;
+            Say($"walked {walked:0.00} m, hurried {Vector2.Distance(from, _player.position):0.00} m");
+            Assert.Greater(walked, 0.8f);
+            Assert.Greater(Vector2.Distance(from, _player.position), walked * 1.1f, "the left trigger hurries");
+
+            CarriableTool rod = Thing<CarriableTool>(RodId);
+            yield return PickUp(rod.Id, rod.WorldPosition);
+            ShoreSpotDef pier = Resources.Load<ShoreSpotLibrary>("ShoreSpotLibrary").Spots.First(s => s.RegionId == StPetersId);
+            yield return StandAt(pier.StandPosition);
+            _padNow.rightTrigger = 1f;
+            Send();
+            yield return Frames(3);
+            _padNow.rightStick = Vector2.down;
+            Send();
+            yield return Frames(12);
+            Assert.AreEqual(FishingPhase.WindBack, _rod.Phase);
+            _padNow.rightTrigger = 0f;
+            Send();
+            yield return Frames(12);
+            _padNow.rightStick = Vector2.zero;
+            Send();
+            Say($"let go with the stick drawn back: {_rod.Phase}");
+            Assert.That(_rod.Phase, Is.EqualTo(FishingPhase.Cast).Or.EqualTo(FishingPhase.Waiting), "the line is out");
+            OnlyThePadWasTouched();
+        }
+
+        /// <summary>The notebook, the tide table, the tasks note, the camera, the headlamp and the pause, each
+        /// opened and closed; a tap never does what a hold does, and closing never does something more.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_TheBooksTheNoteTheCameraAndTheLamp()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: true);
+            var book = Object.FindFirstObjectByType<NotebookPresenter>();
+            TasksNoteMode note = TasksNoteFold.Mode;
+
+            yield return Press(GamepadButton.Select);
+            Assert.IsTrue(book.IsOpen, "View opens the notebook");
+            yield return Press(GamepadButton.DpadLeft);
+            Assert.IsFalse(TidePanel.IsOpen, "in the book the d-pad turns pages");
+            yield return Press(GamepadButton.East, 40);
+            Assert.IsFalse(book.IsOpen, "B puts it away");
+            Assert.IsFalse(_said.Any(s => s.Contains("spoiled") || s.Contains("gone off")), "and that B, held on, throws nothing out");
+
+            yield return Press(GamepadButton.DpadLeft);
+            Assert.IsTrue(TidePanel.IsOpen, "d-pad left opens the tide table");
+            Assert.AreEqual(note, TasksNoteFold.Mode, "and leaves the note alone");
+            yield return Press(GamepadButton.East);
+            Assert.IsFalse(TidePanel.IsOpen);
+
+            yield return Press(GamepadButton.DpadLeft, 20);
+            Assert.AreNotEqual(note, TasksNoteFold.Mode, "held, it folds the note");
+            Assert.IsFalse(TidePanel.IsOpen, "and opens nothing");
+
+            bool hidden = BoatUiWindows.AllHidden;
+            yield return Press(GamepadButton.Select, 20);
+            Assert.AreNotEqual(hidden, BoatUiWindows.AllHidden, "View held hides the readouts");
+            Assert.IsFalse(book.IsOpen);
+            yield return Press(GamepadButton.Select, 20);
+            Assert.AreEqual(hidden, BoatUiWindows.AllHidden);
+
+            yield return Press(GamepadButton.North);
+            Say($"Y: the camera is up {PhotoViewfinder.IsUp}");
+            if (PhotoViewfinder.IsUp)
+            {
+                yield return Press(GamepadButton.North);
+                Assert.IsFalse(PhotoViewfinder.IsUp, "Y lowers it again");
+            }
+
+            yield return Press(GamepadButton.East, 40);
+            Assert.IsTrue(_said.Any(s => s.Contains("gone off") || s.Contains("spoiled")), "B held with nothing open sorts the catch");
+
+            yield return Press(GamepadButton.Start);
+            Assert.IsTrue(ShellPause.IsPaused, "Start pauses");
+            Vector2 at = _player.position;
+            yield return Press(GamepadButton.South);
+            Assert.IsFalse(ShellPause.IsPaused, "A on the first line carries on");
+            Assert.AreEqual(at, (Vector2)_player.position);
+            OnlyThePadWasTouched();
+        }
+
+        /// <summary>Marguerite's counter: up to her, through her lines, clams sold, her book opened and shut.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_TalkSellAndBuyAtTheStore()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: true);
+            yield return Frames(30);
+            Interactable her = Object.FindObjectsByType<Interactable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                .Single(i => i.gameObject.name == "MargueriteLeBlanc");
+            var bubble = Object.FindFirstObjectByType<DialoguePresenter>();
+            var interactor = Object.FindFirstObjectByType<WorldInteractor>();
+            for (int k = 0; k < 16 && !ReferenceEquals(interactor.Nearest, her); k++)
+            {
+                float a = k * Mathf.PI / 8f;
+                yield return StandAt((Vector2)her.transform.position + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 1.2f);
+                Vector2 toward = ((Vector2)her.transform.position - (Vector2)_player.position).normalized;
+                yield return Stick(toward, 3);
+            }
+            Assert.AreSame(her, interactor.Nearest, "he stands before her");
+            Assert.IsTrue(_hands.TryPutInHand(ACod(1.2f)));
+            GameServices.Licenses.Grant("license.cod");
+            GameServices.Wallet.Add(500);
+
+            int sell = -1, browse = -1;
+            yield return ToHerRows(bubble);
+            for (int i = 0; i < bubble.Options.Count; i++)
+            {
+                if (bubble.Options[i].SellsAtCounter) sell = i;
+                if (bubble.Options[i].OpensCatalog) browse = i;
+            }
+            Say("her rows: " + string.Join(" | ", bubble.Options.Select(o => o.Label)));
+            Assert.GreaterOrEqual(browse, 0, "a row opens her book");
+            int money = GameServices.Wallet.Money;
+            if (sell >= 0)
+            {
+                yield return PickRow(bubble, sell);
+                yield return Frames(10);
+                Say($"sold: money {money} -> {GameServices.Wallet.Money}, hands {Held()}");
+                Assert.Greater(GameServices.Wallet.Money, money, "she takes the fish");
+                yield return ToHerRows(bubble);
+                for (int i = 0; i < bubble.Options.Count; i++) if (bubble.Options[i].OpensCatalog) browse = i;
+            }
+            yield return PickRow(bubble, browse);
+            yield return Frames(5);
+            Assert.IsTrue(CatalogBookPresenter.IsOpen, "her book is open");
+            CatalogBook wares = Object.FindFirstObjectByType<CatalogBookPresenter>().Book;
+            string first = wares.Current.Id;
+            yield return Stick(Vector2.down, 3);
+            if (wares.Shelf.Count > 1) Assert.AreNotEqual(first, wares.Current.Id, "the stick moves down the page");
+            CatalogSection section = wares.Section;
+            yield return Press(GamepadButton.RightShoulder);
+            Say($"RB: {section} -> {wares.Section}");
+            money = GameServices.Wallet.Money;
+            for (int i = 0; i < 12 && GameServices.Wallet.Money == money; i++)
+            {
+                yield return Press(GamepadButton.South);
+                if (GameServices.Wallet.Money == money) yield return Stick(Vector2.down, 3);
+            }
+            Assert.Less(GameServices.Wallet.Money, money, "A buys");
+            yield return Press(GamepadButton.East);
+            Assert.IsFalse(CatalogBookPresenter.IsOpen, "B shuts it");
+            OnlyThePadWasTouched();
+        }
+
+        private IEnumerator ToHerRows(DialoguePresenter bubble)
+        {
+            for (int i = 0; i < 30 && !bubble.IsChoosing; i++) { yield return Press(GamepadButton.South); yield return Frames(6); }
+            Assert.IsTrue(bubble.IsChoosing, "A brings her lines to the rows");
+        }
+
+        private IEnumerator PickRow(DialoguePresenter bubble, int row)
+        {
+            for (int i = 0; i < 16 && bubble.SelectedOption != row; i++) yield return Press(GamepadButton.DpadDown);
+            Assert.AreEqual(row, bubble.SelectedOption, "the d-pad reaches the row");
+            yield return Press(GamepadButton.South);
+        }
+
+        /// <summary>Aboard, to the thwart, out on the oars with the stick, stopped, back in, ashore, and her line.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_RowOutComeBackAndTieUp()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: false);
+            Transform dory = GameObject.Find("Dory").transform;
+            yield return BoardHer();
+            // To the thwart on his own feet: push toward it until the press would sit him down.
+            for (int i = 0; i < 240 && !_switcher.TakesTheHelmOnThisPress(); i++)
+            {
+                _padNow.leftStick = Vector2.ClampMagnitude((Vector2)_switcher.HelmWorldPosition - (Vector2)_player.position, 1f).normalized;
+                Send();
+                yield return null;
+            }
+            yield return Stick(Vector2.zero, 2);
+            Assert.IsTrue(_switcher.TakesTheHelmOnThisPress(), "he walked to the thwart");
+            yield return Press(GamepadButton.South);
+            for (int i = 0; i < 90 && _switcher.Mode != ControlMode.Aboard; i++) yield return null;
+            Assert.AreEqual(ControlMode.Aboard, _switcher.Mode, "A sits him to the oars");
+
+            Vector2 berth = dory.position;
+            var body = dory.GetComponent<Rigidbody2D>();
+            yield return RowToward(dory, berth + SeawardFrom(berth) * 30f, 12f, 60f);
+            float off = Vector2.Distance(berth, dory.position);
+            Say($"rowed out {off:0.0} m");
+            Assert.Greater(off, 8f, "the stick rows her off");
+            float way = body.linearVelocity.magnitude;
+            _padNow.rightTrigger = 1f;
+            Send();
+            yield return Frames(90);
+            _padNow.rightTrigger = 0f;
+            Send();
+            Say($"RT held: {way:0.00} -> {body.linearVelocity.magnitude:0.00} m/s");
+            yield return Press(GamepadButton.West);
+            yield return Frames(20);
+            Say("X aboard: " + (_said.Count > 0 ? _said[_said.Count - 1] : "nothing said"));
+            yield return Press(GamepadButton.West);
+
+            yield return RowToward(dory, berth, 1.5f, 120f);
+            Say($"back within {Vector2.Distance(berth, dory.position):0.0} m of the berth");
+            for (int i = 0; i < 8 && _switcher.Mode != ControlMode.OnFoot; i++)
+            {
+                yield return Press(GamepadButton.South);
+                yield return Frames(60);
+                if (_switcher.Mode != ControlMode.OnDeck) continue;
+                yield return StandToward(StPetersWharf.WholeFootprint().center);
+            }
+            Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode, "A steps him ashore");
+            yield return Frames(30);
+            Assert.IsTrue(_switcher.CanToggleMooring(), "her line is in reach");
+            BoatMooring mooring = Object.FindObjectsByType<BoatMooring>(FindObjectsSortMode.None).First(m => m.gameObject == dory.gameObject);
+            bool held = mooring.IsHeld;
+            yield return Press(GamepadButton.West);
+            Assert.AreNotEqual(held, mooring.IsHeld, "X ties it, or takes it back");
+            OnlyThePadWasTouched();
+        }
+
+        private IEnumerator StandToward(Vector2 to)
+        {
+            yield return Stick(((Vector2)to - (Vector2)_player.position).normalized, 45);
+        }
+
+        private static Vector2 SeawardFrom(Vector2 at)
+        {
+            Vector2 best = Vector2.right;
+            float deepest = float.MaxValue;
+            for (int k = 0; k < 16; k++)
+            {
+                var way = new Vector2(Mathf.Cos(k * Mathf.PI / 8f), Mathf.Sin(k * Mathf.PI / 8f));
+                float worst = float.MinValue;
+                for (float r = 4f; r <= 30f; r += 2f) worst = Mathf.Max(worst, GameServices.TidalTerrain.ElevationAt(at + way * r));
+                if (worst < deepest) { deepest = worst; best = way; }
+            }
+            return best;
+        }
+
+        private IEnumerator RowToward(Transform boat, Vector2 to, float near, float seconds)
+        {
+            float until = Time.time + seconds;
+            while (Time.time < until && Vector2.Distance(boat.position, to) > near)
+            {
+                float off = Vector2.SignedAngle(boat.up, to - (Vector2)boat.position);   // positive: to her left
+                _padNow.leftStick = Mathf.Abs(off) > 50f ? new Vector2(-Mathf.Sign(off), 0f)
+                                  : Mathf.Abs(off) > 12f ? new Vector2(-Mathf.Sign(off), 1f).normalized : Vector2.up;
+                Send();
+                yield return null;
+            }
+            yield return Stick(Vector2.zero, 2);
+        }
+
+        /// <summary>The quad, the trike and the dirt bike by the store: on, away, braked, backed up, turned, off.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_TheThreeMachinesByTheStore()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: true);
+            foreach (string name in new[] { StPetersMachines.QuadName, StPetersMachines.TrikeName, StPetersMachines.EnduroName })
+            {
+                GameObject machine = GameObject.Find(name);
+                Assert.IsNotNull(machine, name);
+                var seat = (IDriveSeat)machine.GetComponentInChildren<IDriveSeat>();
+                var dials = (IDriveReadout)seat;
+                Vector2 parked = machine.transform.position;
+                for (int k = 0; k < 8 && _switcher.Mode != ControlMode.Driving; k++)
+                {
+                    float a = k * Mathf.PI / 4f;
+                    yield return StandAt(parked + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 1.1f);
+                    yield return Press(GamepadButton.South);
+                    for (int i = 0; i < 60 && _switcher.Mode != ControlMode.Driving; i++) yield return null;
+                }
+                Assert.AreEqual(ControlMode.Driving, _switcher.Mode, name + ": A gets him on");
+
+                // Whichever way is clear, he rides it.
+                _padNow.rightTrigger = 0.5f;
+                Send();
+                yield return Frames(45);
+                float half = dials.Reading.Throttle;
+                _padNow.rightTrigger = 1f;
+                _padNow.leftStick = Vector2.left;
+                Send();
+                yield return Frames(15);
+                float full = dials.Reading.Throttle, steer = dials.Reading.Steer;
+                float speed = dials.Reading.SpeedMetersPerSecond;
+                Say($"{name}: throttle {half:0.00} then {full:0.00}, steer {steer:0.00}, {speed:0.0} m/s");
+                Assert.That(half, Is.InRange(0.3f, 0.7f), "half a pull is half the throttle");
+                Assert.AreEqual(1f, full, 0.01f);
+                Assert.Greater(steer, 0.1f, "left is left");
+                _padNow.leftStick = Vector2.zero;
+                _padNow.rightTrigger = 0f;
+                _padNow.leftTrigger = 1f;
+                Send();
+                yield return null;
+                yield return null;
+                if (speed > 1f) Assert.IsTrue(dials.Reading.Brake, "the left trigger brakes while she rolls");
+                yield return Frames(120);
+                Say($"  left trigger held: {dials.Reading.SpeedMetersPerSecond:0.0} m/s");
+                Assert.Less(dials.Reading.Throttle, -0.9f, "and then backs her up");
+                _padNow.leftTrigger = 0f;
+                Send();
+                yield return Frames(90);
+                yield return Press(GamepadButton.South);
+                for (int i = 0; i < 90 && _switcher.Mode == ControlMode.Driving; i++) yield return null;
+                Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode, name + ": A gets him off");
+                yield return Frames(20);
+            }
+            OnlyThePadWasTouched();
+        }
+
+        /// <summary>The night: the bed's question answered with the pad, in the pad's words.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_SleepTheNight()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: true);
+            yield return Stick(Vector2.left, 10);   // the pad is the device in use
+            GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + GameServices.Config.SecondsPerDay * 11.0 / 24.0);
+            yield return Frames(10);
+            InteriorBed bed = Object.FindObjectsByType<InteriorBed>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(b => b.IsPlayerBed);
+            yield return StandAt(bed.WorldPosition);
+            // The room's own door is another test's: he is asked the bed's question where he stands.
+            Assert.IsTrue(bed.Rest(_player.position), "the bed takes him");
+            yield return Frames(5);
+            Say($"the bed asks: {SleepFlow.Phase}; {(_said.Count > 0 ? _said[_said.Count - 1] : "nothing")}");
+            Assert.AreEqual(SleepPhase.Choosing, SleepFlow.Phase);
+            StringAssert.Contains("A: sleep", _said[_said.Count - 1]);
+            string before = _said[_said.Count - 1];
+            yield return Press(GamepadButton.DpadLeft);
+            Assert.AreNotEqual(before, _said[_said.Count - 1], "d-pad left is an hour less");
+            Assert.IsFalse(TidePanel.IsOpen, "and not the tide table");
+            yield return Press(GamepadButton.South);
+            Assert.AreNotEqual(SleepPhase.Choosing, SleepFlow.Phase, "A sleeps");
+            int day = GameServices.Clock.DayIndex;
+            for (int i = 0; i < 1200 && SleepFlow.Phase != SleepPhase.Awake; i++) yield return null;
+            Assert.AreEqual(SleepPhase.Awake, SleepFlow.Phase, "and he wakes");
+            Say($"day {day + 1} -> {GameServices.Clock.DayIndex + 1}, {GameServices.Clock.HourOfDay:0.0} h");
+            OnlyThePadWasTouched();
+        }
+    }
+}
