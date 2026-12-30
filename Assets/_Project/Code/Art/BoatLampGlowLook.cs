@@ -107,10 +107,9 @@ namespace HiddenHarbours.Art
                  "higher lets a face side-on to it (a figure standing under the deck light, a coaming) take some.")]
         [Range(0f, 1f)] [SerializeField] private float _facingWrap = 0.4f;
 
-        [Tooltip("How much of the light passes through a sail to its far side: 0 = the far side takes only what a " +
-                 "face side-on to the lamp takes, 1 = both sides are lit alike. Only a boat whose work light names " +
-                 "a sail above it reads this.")]
-        [Range(0f, 1f)] [SerializeField] private float _throughClothShare = 0.5f;
+        [Tooltip("How much of the light a sail takes, whichever way the cloth faces: 0 = none, 1 = as much as a " +
+                 "face turned straight to the lamp. Only a boat whose work light names a sail above it reads this.")]
+        [Range(0f, 1f)] [SerializeField] private float _clothShare = 0.6f;
 
         [Tooltip("How much of the surface's own hue the lamp's light ignores (0 = lit paint keeps its hue, so warm " +
                  "light on a blue-grey deck goes olive; 1 = only its brightness counts, so the deck takes the lamp's colour).")]
@@ -148,7 +147,7 @@ namespace HiddenHarbours.Art
         public float MaxGain => Mathf.Max(1f, _maxGain);
         public float BandCurve => Mathf.Clamp(_bandCurve, 0.5f, 4f);
         public float FalloffPower => Mathf.Clamp(_falloffPower, 0.2f, 2f);
-        public float ThroughClothShare => Mathf.Clamp01(_throughClothShare);
+        public float ClothShare => Mathf.Clamp01(_clothShare);
         public float FacingWrap => Mathf.Clamp01(_facingWrap);
         public float SurfaceHueTakenOut => Mathf.Clamp01(_surfaceHueTakenOut);
         public float SurfaceFloor => Mathf.Clamp01(_surfaceFloor);

@@ -244,7 +244,7 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVector(IdPlane, plane);
             Shader.SetGlobalFloat(IdScale, scale);
             Shader.SetGlobalVector(IdParams, new Vector4(look.Bands, look.LensRadiusMetres, look.LensGainMultiple, look.BandCurve));
-            Shader.SetGlobalVector(IdFalloff, new Vector4(look.FalloffPower, look.FacingWrap, look.ThroughClothShare, 0f));
+            Shader.SetGlobalVector(IdFalloff, new Vector4(look.FalloffPower, look.FacingWrap, look.ClothShare, 0f));
             Shader.SetGlobalVector(IdSurface, new Vector4(look.SurfaceHueTakenOut, look.SurfaceFloor, look.TintHueCompensation,
                                                           HiddenHarbours.Core.FigurePixelGrid.ArtPixelsPerMetre));
             Shader.SetGlobalFloat(IdCount, s_Count);
