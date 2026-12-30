@@ -11,15 +11,15 @@ namespace HiddenHarbours.Player
     /// the kind, the placed thing's authored id (<see cref="ISavedCarriable.SaveInstanceId"/>) and what is in it
     /// (a pail's catch, a can's litres). A landed catch in the hand has no placed twin, so its row carries the
     /// catch itself and no id. The shopping bag keeps its own rows (<see cref="ShoppingBagContents"/>) and is
-    /// not written here; neither is a thing with no authored id (it could not be found again), nor the tool
-    /// tucked under his arm while both hands are full (it is back at its scene spot after a load).</para>
+    /// not written here; neither is a thing with no authored id (it could not be found again). The tool tucked
+    /// under his arm while both hands are full is written as lying at his feet (<see cref="WriteGround"/>).</para>
     ///
     /// <para><b>Put back</b> on <see cref="GameLoaded"/>: each row goes into the hand it was in. A placed thing
     /// is found by its id among the loaded ones (<see cref="SavedCarriables"/>) and lifted from its scene spot,
     /// so it is never in two places; its contents are put back first. A thing whose region is not loaded yet
     /// waits, and is lifted into his hand the moment its region loads, unless he has filled that hand since
-    /// (then it stays at its scene spot). A waiting row is written again on every save, so nothing is lost by
-    /// saving before its region loads.</para>
+    /// (then it stays at its scene spot, with everything that was in it). A waiting row is written again on every
+    /// save, so nothing is lost by saving before its region loads.</para>
     ///
     /// <para><b>Per player.</b> The rows are keyed by <see cref="SaveKey"/>; with one player that is the local
     /// key. Co-op gives each player's hands his own key.</para>
@@ -80,7 +80,14 @@ namespace HiddenHarbours.Player
             for (int i = 0; i < _waitingHeld.Count; i++)
             {
                 int bits = CarriedItemRows.HandBits(_waitingHeld[i].Hand);
-                if ((bits & (taken | used)) != 0) continue;
+                if (bits == 0 || (bits & (taken | used)) != 0)
+                {
+                    // No hand for it now: it will be at its scene spot, and its catch is filed under its own id,
+                    // where it looks when it wakes.
+                    StoredContainers.WriteCatchRows(save, _waitingHeld[i].InstanceId, _waitingHeld[i].KindId,
+                                                    _waitingHeld[i].Catch);
+                    continue;
+                }
                 taken |= bits;
                 rows.Add(Copy(_waitingHeld[i]));
             }
@@ -124,15 +131,20 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>Try the waiting rows again (a region has loaded since). Called once a frame while any wait;
-        /// a row whose hand he has filled meanwhile is let go. Public so a test settles it without a frame.</summary>
+        /// a thing whose hand he has filled meanwhile stays at its scene spot, and still gets back what was in it.
+        /// Public so a test settles it without a frame.</summary>
         public void KeepWaitingHeld()
         {
             if (_waitingHeld.Count == 0) return;
             for (int i = _waitingHeld.Count - 1; i >= 0; i--)
             {
                 HeldItemDto row = _waitingHeld[i];
-                if ((CarriedItemRows.HandBits(row.Hand) & HandsInUse()) != 0 || TryRestoreRow(row))
-                    _waitingHeld.RemoveAt(i);
+                if (!string.IsNullOrEmpty(row.InstanceId) && (CarriedItemRows.HandBits(row.Hand) & HandsInUse()) != 0)
+                {
+                    if (row.Catch == null || row.Catch.Count == 0) { _waitingHeld.RemoveAt(i); continue; }
+                    row.Hand = (int)CarryHandSide.None;   // his hand is his; only the catch still waits
+                }
+                if (TryRestoreRow(row)) _waitingHeld.RemoveAt(i);
             }
         }
 
@@ -141,14 +153,21 @@ namespace HiddenHarbours.Player
         private bool TryRestoreRow(HeldItemDto row)
         {
             var side = (CarryHandSide)row.Hand;
-            if (CarriedItemRows.HandBits(row.Hand) == 0) return true;
-            if (string.IsNullOrEmpty(row.InstanceId)) { RestoreCatchInHand(row, side); return true; }
+            bool hasCatch = row.Catch != null && row.Catch.Count > 0;
+            if (hasCatch && GameServices.CatchFactory == null) return false;   // nothing could be rebuilt yet
+            if (string.IsNullOrEmpty(row.InstanceId))
+                return CarriedItemRows.HandBits(row.Hand) == 0 || RestoreCatchInHand(row, side);
 
             if (!SavedCarriables.TryGet(row.InstanceId, out ISavedCarriable thing)) return false;
-            if (_slots.SideOf(thing) != CarryHandSide.None || thing.AwayFromItsSpot) return true;
             if (thing.Transform == null) return true;
+            if (_slots.SideOf(thing) != CarryHandSide.None || thing.AwayFromItsSpot)
+            {
+                // Moved before its row was read: it stays where it went, and an empty one gets its catch back.
+                if (hasCatch && thing is IHold hold && hold.UsedUnits == 0) thing.LoadContents(row.Catch, row.Litres);
+                return true;
+            }
             thing.LoadContents(row.Catch, row.Litres);
-            LiftRestored(thing, side);
+            if (side != CarryHandSide.None) LiftRestored(thing, side);
             return true;
         }
 
@@ -170,28 +189,35 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>A landed catch back in the saved hand, rebuilt from its row with its freshness exact.
-        /// Nothing is announced: it was landed before the save, so it is not landed again.</summary>
-        private void RestoreCatchInHand(HeldItemDto row, CarryHandSide side)
+        /// Nothing is announced: it was landed before the save, so it is not landed again. True when it is settled:
+        /// in the hand, or in a bucket when the hand is taken; false keeps the row waiting.</summary>
+        private bool RestoreCatchInHand(HeldItemDto row, CarryHandSide side)
         {
             var items = new List<CatchItem>(1);
-            if (HoldCatchCodec.Restore(row.Catch, GameServices.CatchFactory, items) == 0) return;
+            if (HoldCatchCodec.Restore(row.Catch, GameServices.CatchFactory, items) == 0) return true;
             CatchItem item = items[0];
 
-            bool cradle = side == CarryHandSide.Both ||
-                          HandSlots.NeedsBothHands(CatchSize.LengthMeters(item), GameServices.MaxOneHandFishLengthMeters);
-            if (_slots.CanTake(HandLoad.Catch, cradle) != HandSlotRefusal.None) return;
+            // The hands it was saved in decide, never its length again: a save keeps the species and not the
+            // weight, so a small fish carried beside the rod comes back at its kind's usual size, and measured
+            // afresh it could ask for both hands and be refused.
+            bool cradle = side == CarryHandSide.Both;
+            if (_slots.CanTake(HandLoad.Catch, cradle) != HandSlotRefusal.None)
+                return (_slots.FirstOf(HandLoad.Container) is IHold carried && carried.TryAdd(item)) ||
+                       (TryGetComponent(out ClamBucket belt) && belt.TryAdd(item));
 
             CarriableCatch catchObject = CarriableCatch.Create(item, transform, EffectiveCatchArt);
+            catchObject.OnLifted(this);
             CarryHandSide preferred = side == CarryHandSide.Left ? CarryHandSide.Left : CarryHandSide.Right;
             if (_slots.TryTake(catchObject, cradle, preferred, out CarryHandSide actual) != HandSlotRefusal.None)
             {
                 DestroyCatch(catchObject);
-                return;
+                return false;
             }
             RememberParent(actual, null);
             _lastTaken = catchObject;
             ApplyCarriedPose();
             RegisterFoodChoices();
+            return true;
         }
 
         private int HandsInUse()

@@ -35,7 +35,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para>The save is in memory. Pictures and film frames are written only when <c>HH_FISH_AUDIT</c> names a
     /// folder and there is a graphics device; the checks run without either.</para>
     /// </summary>
-    public class FishingAsANewPlayerPlayTests
+    public partial class FishingAsANewPlayerPlayTests
     {
         private const string StPeters = "StPeters", NineMileCreek = "NineMileCreek";
         private const string NineMileCreekId = "region.nine_mile_creek", StPetersId = "region.st_peters";
@@ -597,6 +597,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (ArrivalOpening o in Object.FindObjectsByType<ArrivalOpening>(FindObjectsInactive.Include, FindObjectsSortMode.None)) o.enabled = false;
             GameServices.OpeningCinematicRunning = false;
             Resources.Load<FishSpeciesLibrary>("FishSpeciesLibrary").RegisterAll();   // an earlier class may have emptied it
+            GameServices.CatchFactory ??= new SpeciesCatchItemFactory();   // and an earlier case's reset clears this: no freezer opens without it
             _save = new MemorySave(SaveMigration.NewGame());
             if (onTheSlip) SlipDoryStory.BeginForNewGame(_save);
             else

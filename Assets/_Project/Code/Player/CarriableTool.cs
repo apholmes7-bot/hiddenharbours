@@ -384,7 +384,7 @@ namespace HiddenHarbours.Player
         public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
 
         /// <inheritdoc/>
-        public bool AwayFromItsSpot => IsCarried || OnDeck;
+        public bool AwayFromItsSpot => IsCarried || OnDeck || (_hands != null && ReferenceEquals(_hands.Slung, this));
 
         /// <summary>A tool holds nothing.</summary>
         public void SaveContents(System.Collections.Generic.List<HeldCatchDto> catchRows, out float litres)

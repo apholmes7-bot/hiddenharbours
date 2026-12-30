@@ -217,7 +217,8 @@ namespace HiddenHarbours.Tests.EditMode
 
             Assert.AreSame(c, Press(hands), "the press sets it down");
             Assert.IsTrue(hands.Slots.IsEmpty, "both hands free again");
-            Assert.AreEqual((Vector2)hands.transform.position, (Vector2)c.transform.position, "at his feet");
+            Vector2 inFront = (Vector2)hands.transform.position + new Vector2(0f, 0.6f);   // he faces north here
+            Assert.Less(Vector2.Distance(inFront, c.transform.position), 0.01f, "on the ground in front of him");
             Assert.AreEqual(c.CapacityUnits, c.UsedUnits, "nothing spilled");
         }
 

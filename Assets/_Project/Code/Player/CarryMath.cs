@@ -46,6 +46,12 @@ namespace HiddenHarbours.Player
         /// <summary>One of his own pots: it goes onto a stack or over the side, never down loose (the stacks'
         /// ledger holds it in his arms until then).</summary>
         GoesOnAStack,
+
+        /// <summary>The only open spots are in a doorway, where it would be in everyone's way.</summary>
+        InTheDoorway,
+
+        /// <summary>There are already as many loose fish lying about as are kept track of.</summary>
+        TooMuchAbout,
     }
 
     /// <summary>
@@ -338,6 +344,8 @@ namespace HiddenHarbours.Player
             CarryRefusal.DeckFull => "No more room on this deck.",
             CarryRefusal.StaysInHandAboard => "Better keep hold of that aboard.",
             CarryRefusal.GoesOnAStack => "Stack it or set it; a pot is not put down loose.",
+            CarryRefusal.InTheDoorway => "Not in the doorway.",
+            CarryRefusal.TooMuchAbout => "There's too much lying about already.",
             _ => null,
         };
 
