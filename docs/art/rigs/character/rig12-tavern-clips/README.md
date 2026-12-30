@@ -1,14 +1,17 @@
 # Tavern life: clips and hand props for character rig 12
 
-Thirty-eight clips for an evening in the tavern: opening a door, drinking, the keeper at work behind the bar, a small band,
-talk and laughter, a waltz, and a few extras. They come with the hand props they need (mugs, glasses, cloth, bottle,
-jug, five instruments, cards). This is an **add-on** to rig 12 in the same form as the stow add-on (`rig12/stow`):
+Fifty clips for an evening in the tavern: opening a door, drinking, the keeper at work behind the bar, a small band,
+talk and laughter, a waltz (solo, side by side, and in closed hold), and a few extras. They come with the hand props they need (mugs, glasses, cloth, bottle,
+jug, five instruments, cards). Thirty-eight of them are the **tavern add-on**. The twelve closed-hold clips are a second add-on
+built on it, the **hold add-on** (`Art/characterIsoRig12.tavernHold.js`). Both are in the same form as the stow add-on (`rig12/stow`):
 
 - rig 12's skeleton, proportions, skins, shading and existing clips are untouched (the `untouched` gate below compares every
-  rig 12 clip export with and without the add-on, byte for byte);
-- the add-on adds clip names to rig 12's tables and poses to its pose library, and nothing else.
+  rig 12 clip export with and without the add-ons, byte for byte);
+- the add-ons add clip names to rig 12's tables and poses to its pose library, and nothing else.
 
-Nothing in the game reads this kit yet: no add-on entry, no held-prop family, no Def, no scene. The save format is untouched.
+The game takes the tavern add-on (version 1.2.0 and its 38 clips) and has baked those clips into the rig 12 villagers' skins. It
+does not take the hold add-on yet. The closed hold is in a file of its own so that what the game took stays exactly as it was
+(see "What the game must add"). The save format is untouched.
 
 **No game-engine build or test was run for this kit.** The checks below are the kit's own and run in Node
 (`tools/check.cjs`). They pass on the ten core bodies (see "Checks").
@@ -17,11 +20,15 @@ Nothing in the game reads this kit yet: no add-on entry, no held-prop family, no
 
 | File | What it is |
 |------|------------|
-| `Art/characterIsoRig12.tavern.js` | The add-on. Load order: `characterIsoRig12.js`, then this file, then `characterIsoRig12.poses.js`. Exports `CharacterIso12.TAVERN`. Every number is in its `TUNABLES`. |
+| `Art/characterIsoRig12.tavern.js` | The tavern add-on. Load order: `characterIsoRig12.js`, then this file, then `characterIsoRig12.poses.js`. Exports `CharacterIso12.TAVERN` (version 1.2.0, the 38 clips the game takes; `TAVERN.lib` is its posing helpers, for the hold add-on). Every number is in its `TUNABLES`. |
+| `Art/characterIsoRig12.tavernHold.js` | The hold add-on: the twelve closed-hold clips. Load it after the tavern add-on and before `characterIsoRig12.poses.js`. Exports `CharacterIso12.TAVERN_HOLD` (version 1.0.0). Its numbers are in its own `TUNABLES`; the tempo and the waltz step are the tavern add-on's. |
 | `Art/tavernProps.js` | The hand props (`globalThis.TavernProps`): 21 pieces in the held-prop contract (`held.variants`, `faces`, `mats`, `grip`, `keyline` false, `pose`, `lines`, `edge`), plus `anchors(v)` for the second hand and the contact points. Not needed to pose or bake a clip. |
-| `gameplay/characterIsoRig12.tavern.clips.json` | The index: every clip (frames, ms, seconds, loop or one-shot, base, props, ends, beats), the tempo and the clock rule, the room heights, the door, the bar, the seat lift, the exclusions, the props' sizes and anchors. |
+| `gameplay/characterIsoRig12.tavern.clips.json` | The tavern add-on's index: every clip (frames, ms, seconds, loop or one-shot, base, props, ends, beats), the tempo and the clock rule, the room heights, the door, the bar, the seat lift, the exclusions, the props' sizes and anchors. |
+| `gameplay/characterIsoRig12.tavernHold.clips.json` | The hold add-on's index: its 12 clips, the tempo, the children left out, and under `hold` the two spots, the facings, the joined hands and the timing. |
+| `gameplay/characterIsoRig12.<body>.tavernHold.gameplay.json` | The hold's sidecar, one per core body, as the tavern's below: per frame, the contacts, the beat, the feet, the turn, the partner and the palms. A child's has no clips (the hold is not made for children). |
 | `gameplay/characterIsoRig12.<body>.tavern.gameplay.json` | One per core body. For every clip made for that body, per frame: the props drawn (piece, hand, grip point, attitude), the hands' contacts, the door leaf, the beat, the bellows, the palms, and how far each targeted palm is from its target. |
 | `previews/characterIsoRig12.tavern.<clip>.1x.png`, `.4x.png` | One proof sheet per clip: rows are the Fisher then Nan, each at NE, SE, SW and NW; one column per frame; props drawn in; mid-grey ground. A row is empty where a clip is not made for that body. |
+| `previews/characterIsoRig12.tavern.pair.<hold>.<lead>-<follow>.<facing>.1x.png`, `.3x.png`, `.gif` | The closed hold as the game draws it: the two dancers as two sprites on their own spots, the follow's whole pixels from the lead's, the southern one over the other. Rows: the step-in, the loop, the step-out. The GIF plays the step-in, the loop twice and the step-out at the waltz's frame time, 3x. One for each couple the game dances (the core bodies under them): `danceHold.fisher-cutter.SW` (Lionel leads Bernadette) and `danceHoldMirrored.nan-packer.SE` (Eileen leads Marguerite). |
 | `previews/characterIsoRig12.tavern.<group>.gif` | One animated preview per group (door, drink, bar, band, talk, dance, extras): the group's clips side by side, the Fisher at SE, 2x, each clip at its own frame time (a one-shot plays once and holds). |
 | `tools/check.cjs` | The gates, the sidecars and the sheets (`--write` rewrites them; `--quick` is the Fisher alone). |
 | `SHA256SUMS.txt` | The kit's files. |
@@ -66,6 +73,10 @@ loops are entered and left through their pick-ups and put-downs. Any other loop 
 | `danceStep` | dance | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | none | all ten |
 | `danceLead` | dance | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | none | all ten |
 | `danceFollow` | dance | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | none | all ten |
+| `danceHoldLead`, `danceHoldFollow` | dance | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | idle f0 by the step-in and step-out | none | not children |
+| `danceHoldInLead`, `danceHoldInFollow` | dance | standing | one-shot | 12 x 227 ms = 2.72 s (one bar) | idle f0 → danceHold* f0 | none | not children |
+| `danceHoldOutLead`, `danceHoldOutFollow` | dance | standing | one-shot | 12 x 227 ms = 2.72 s (one bar) | danceHold* f0 → idle f0 | none | not children |
+| the same six with `Mirrored` on the end | dance | standing | as above | as above | as above | none | not children |
 | `clapAlong` | extras | standing | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | none | all ten |
 | `clapAlongSeated` | extras | seated | loop | 24 x 227 ms = 5.45 s (6 beats) | its own | none | all ten |
 | `leanOnBar` | extras | standing | loop | 16 x 160 ms = 2.56 s | its own | mug_stoneware | not children |
@@ -126,11 +137,76 @@ What each does:
   - `danceLead` and `danceFollow`: a couple's **waltz balance, side by side, facing the same way, inside hands joined**. The
     lead is on the left and the follow 0.56 m to the lead's right, both on the same feet: forward and close, then back and
     close. The joined hands meet at 1.00 m between them on every frame.
+  - `danceHoldLead` and `danceHoldFollow`: a couple's **waltz in closed hold, face to face**. See "The closed hold" below.
+    With a step-in and a step-out each (`danceHoldIn*`, `danceHoldOut*`), and the whole hold mirrored (`*Mirrored`).
 - **Extras.**
   - `clapAlong`, `clapAlongSeated`: the palms meet on every beat.
   - `leanOnBar`: a customer leans on the bar on the left forearm, the right hand round a mug on the counter, looking about.
   - `warmHandsAtStove`: the hands rub together, then hold out to the stove.
   - `cardsSeated`: a fan of cards in the left hand at the chest; the right thumbs a card along, then taps the table.
+
+## The closed hold
+
+`danceHoldLead` and `danceHoldFollow` are one dance in two sprites: each dancer is drawn on a fixed spot, and the two clips
+are played together, frame for frame, from the music's clock.
+
+- **The hold.** Face to face. His right palm is on her left shoulder blade, her left palm on his right upper arm. The joined
+  hands (his left, her right) are held out to his left side at 1.40 m. She leans back a little; both look over the partner's
+  right shoulder. The heights are metres off the floor and do not scale with the body, so a tall and a short partner meet.
+- **The steps.** He steps the waltz box forward (L forward, R side, L close; R back, L side, R close) and she steps the same
+  box backward, foot for foot: his left forward is her right back. The box is 0.22 m forward and 0.20 m to the side, the
+  same for every body (both must travel alike), and centred on the spots: each dancer moves up to 0.11 m forward and back and
+  0.10 m to either side of the spot, about 3 px, and is back on it by the loop's end.
+- **The turn.** The pair turns clockwise (seen from above) by 11° as each of the first two steps lands, holds at 22° on the
+  third, and turns back on the fourth and fifth. It turns about its own middle, half way between the two pelvises, so both
+  dancers swing round it together. Each foot keeps the turn of the beat it landed on while it is down: no planted foot slides.
+- **The mirrored hold** (`danceHold*Mirrored`) is all of it seen in a mirror: the joined hands out to his right, his left
+  hand on her back, the follow to his left, the turn counterclockwise.
+
+### Where to put the two spots
+
+In the lead's own frame (x to his right, y ahead), the follow's spot is **0.11784 m to his right and 0.32411 m ahead**
+(0.345 m apart), and she faces the other way; his spot is at the same offset in her frame. In the mirrored hold she is 0.11784 m
+to his left. These five-place numbers make the screen offset whole pixels at the facings each hold is made for:
+
+| Hold | Lead faces | Follow faces | Her spot from his, on screen | Added to his spot (`OffsetFromStation` units: x east, y north at the ground's depth scale) | On the floor | In front |
+|------|-----------|--------------|------------------------------|--------------------------------------|--------------|----------|
+| `danceHold*` | SW (225°) | NE (45°) | 10 px left, 3 px down | (-0.3125, -0.09375) | 0.3125 m west, 0.1459 m south | the follow, on every frame |
+| `danceHold*Mirrored` | SE (135°) | NW (315°) | 10 px right, 3 px down | (0.3125, -0.09375) | 0.3125 m east, 0.1459 m south | the follow, on every frame |
+
+The follow's spot is the southern one, so a plain sort by spot draws her over him, and that is the right order on every frame
+(the `pair` gate). `CharacterIso12.TAVERN_HOLD.place(facing, mirrored)` gives the offset for any other facing, and the hold's
+index file (`gameplay/characterIsoRig12.tavernHold.clips.json`) carries all of the above under `hold`.
+
+**Why these facings.** Two whole sprites cannot be in front of each other at once: his hand on her back is behind her or in
+front of her, depending on the side seen from. For each of the eight facings, the two sprites (the southern one over) were
+compared with one picture of both in one depth buffer, and the pixels that show the wrong dancer were counted. Lead facing SW
+(or SE, mirrored) shows both dancers, his face and her back, and has the fewest wrong pixels where both are seen: for the two
+couples, 10.5 wrong pixels a frame on average for Fisher and Cutter (worst 15) and 7.2 for Nan and Packer (worst 14). The
+wrong pixels are where his hand on her back is covered by her sprite, and where her forearm meets his hand. Facing NW (or NE
+mirrored) has as few, but he hides most of her. The east-facing ones (lead facing E or SE in the hold, W or SW in the mirrored
+hold) are up to three times worse.
+
+### Timing
+
+- `danceHoldIn*` is one bar: 12 frames at the waltz's frame time. Start it on loop frame 12 (the second bar's downbeat), both
+  partners together. Its frame k plays on loop frame 12 + k, and the loop takes over on its frame 0 at the next downbeat (the
+  step-in's last frame is the loop's frame 0). The hands come up into the hold, his right foot (her left) goes to its place,
+  then his left steps forward (her right back) onto the downbeat.
+- `danceHoldOut*` is the step-in played backward: start it on loop frame 0 in place of the loop. It ends on idle f0.
+
+### What reads badly
+
+- **The overlap.** About 10.5 pixels a frame (Fisher and Cutter) show the wrong dancer, because each sprite is drawn whole:
+  his right hand vanishes under her back, and a pixel or two of the joined hands shows the wrong arm.
+- **At 1x the hold is mostly two figures pressed together with one arm out.** The box step's travel (about 3 px) and the
+  waltz's dip on each downbeat carry the dance; the turn (22° at most, within one facing) is small.
+- **Partners of very different heights.** Lionel's body (the Fisher) is 34 cm taller than Bernadette's (the Cutter). The joined
+  hands are at his shoulder and above hers, and her right arm is almost straight on some frames.
+- **Eileen (the Nan) is short and stooped.** As the lead (in the mirrored hold), her upper arm is lower than the hold allows
+  for: Marguerite's (the Packer's) palm is 5 to 7 cm (about 2 px) off it, and Eileen's palm is 3 to 5 cm off Marguerite's back. For the
+  Fisher and the Cutter both are 1 to 3 cm, touching.
+- **Not for children.** The hold is at grown-up heights (the hold add-on's `TUNABLES.notFor.hold`).
 
 ## Heights and places assumed
 
@@ -148,6 +224,7 @@ These were measured from the tavern kit and the furniture as placed.
 | Door | latch 1.00 m up, 0.06 m in from the free edge, leaf 0.80 m wide. Push: hinge on his left, 0.30 m ahead. Pull: hinge further left, 0.40 m ahead. For shorter arms the place is brought in by the arm's ratio, and each body's sidecar gives its own hinge and plane. |
 | Stove | top 0.82 m; the hands are held about 0.36 m ahead of the chest |
 | Couple | the follow 0.56 m to the lead's right, same facing; joined hands at 1.00 m |
+| Couple in hold | the follow's spot 0.11784 m to the lead's right (mirrored: left) and 0.32411 m ahead, facing him; joined hands at 1.40 m, his palm on her back at 1.10 m, hers on his upper arm at 1.24 m |
 
 ## Tempo: a slow waltz
 
@@ -165,7 +242,11 @@ claps and dance steps land on the beat (frame 0 of each beat).
 None of this is in this pull request. Each item needs a game-side change by its owner.
 
 1. **An add-on entry** (`CharacterClipAddOn`, as for the stow add-on): load `Art/characterIsoRig12.tavern.js` between the rig and
-   the poses; take the 38 clip names.
+   the poses; take the 38 clip names. The game has this one.
+   **For the closed hold, a second entry:** load `Art/characterIsoRig12.tavernHold.js` after the tavern add-on and before the
+   poses (`CharacterIso12.TAVERN_HOLD`, version 1.0.0), take its 12 clip names (`TAVERN_HOLD.clips`), and re-bake the rig 12
+   villagers' skins. Its index is `gameplay/characterIsoRig12.tavernHold.clips.json`. The tavern add-on's entry, its index and
+   the skins baked from it are unchanged without it.
 2. **A held-prop family for the tavern props** (`HeldPropFleet` / the held-prop bake, ADR 0053). Register the `TavernProps.held`
    pieces with ids under a new family, for example `heldprop.tavern_<piece>`. That is C#.
 3. **Draw the props per frame** from the sidecar.
@@ -177,8 +258,11 @@ None of this is in this pull request. Each item needs a game-side change by its 
 5. **Seat lift.** Lift a seated figure 1 px on the tavern's 0.46–0.48 m seats.
 6. **Beat sync.** Drive the band, dance and clap loops from the music's clock (above).
 7. **The couple.** Place `danceFollow` 0.56 m to the right of `danceLead`, same facing, and start both on the same downbeat.
+   **The couple in hold:** put the two spots as in "Where to put the two spots" (the follow's spot (-0.3125, -0.09375) from the
+   lead's, lead facing SW, follow NE; or the mirrored hold, (0.3125, -0.09375), lead SE, follow NW), sort the two by spot, play
+   `danceHoldLead` and `danceHoldFollow` on the same frame, and use the step-in and step-out on the bars given under "Timing".
 8. **Routines.** Hook the clips into the tavern's NPC routines and the player's door. This is world content.
-9. **Bodies.** Do not play the bar clips, `drinkStanding`, `leanOnBar` or `playFiddle` on a child (`fits(clip, build)`).
+9. **Bodies.** Do not play the bar clips, `drinkStanding`, `leanOnBar`, `playFiddle` or the hold clips on a child (`TAVERN.fits(clip, build)`, `TAVERN_HOLD.fits(clip, build)`).
 
 ## What reads weakly at 1x
 
@@ -201,9 +285,9 @@ None of this is in this pull request. Each item needs a game-side change by its 
 
 ## What could not be done, or was left out
 
-- **A couple waltz in hold** (arms round each other, turning) was not made. One figure's arm would pass behind the other's back,
-  and the game draws two figures as two sprites sorted whole. It cannot put part of one behind the other. A couple's turn also
-  needs both to turn together, animated. The side-by-side balance is the couple dance that works with two sprites.
+- **A full turning waltz in hold** (the pair going round and round) was not made. The game keeps each dancer on a fixed spot
+  and facing, so the closed hold turns 22° and back. Two whole sprites also cannot be partly in front of each other, so a few
+  pixels a frame show the wrong dancer (see "The closed hold"). A pair drawn as one sprite would fix both; that is a bake change.
 - **`drinkStanding` with the elbow on the bar** was not made. On a 0.90 m counter a standing adult's elbow only reaches the top
   with a lean of 25° or more, which reads as a slump at 1x. `leanOnBar` puts the forearm on the bar instead.
 - **Children at the bar** (`drinkStanding`, the bar clips, `leanOnBar`): the counter top is at a child's chin. A child's arm
@@ -226,9 +310,9 @@ cutter, packer, nan, ginny, boy, girl). Every gate passes:
 
 | Gate | What it checks |
 |------|----------------|
-| `order` | Loaded after the poses, the add-on refuses to install. |
-| `tables` | The 38 clips are in the tables, mount `free`; rig 12's own entries are its frozen string. |
-| `untouched` | Every rig 12 clip exports byte for byte the same with and without the add-on, on every body; idle renders the same pixels. |
+| `order` | Loaded after the poses, either add-on refuses to install. The hold add-on refuses without the tavern add-on. |
+| `tables` | The 50 clips (38 tavern, 12 hold) are in the tables, mount `free`; rig 12's own entries are its frozen string. |
+| `untouched` | Every rig 12 clip exports byte for byte the same with and without the add-ons, on every body; idle renders the same pixels. Every tavern clip exports, and writes the same pins on every frame, with and without the hold add-on (the game loads the tavern add-on alone). |
 | `props` | The sizes the poses use agree with `tavernProps.js`. No prop has a keyline. Every piece drawn is one its clip names. |
 | `bodies` | Every clip poses on every body it is made for. A clip is left off only by age, for the reasons given. |
 | `loops` | **Loop first and last agree**: frame u = 1 is frame 0 (skinned vertices within rig 12's 1 µm gate, the face, every prop). The beat pins are right on every frame. |
@@ -238,7 +322,8 @@ cutter, packer, nan, ginny, boy, girl). Every gate passes:
 | `travel` | The largest single-frame move is within rig 12's travel gate on every body. |
 | `cell` | The figure stays in the 80 x 104 cell at every direction on every frame (2 px smallest margin). |
 | `materials` | **Material count with a prop in hand**: the body's slots plus the props one frame draws stay within the 32 tone slots. The highest is 26 (Hand and Packer: 23 + 3). |
-| `rigChecks` | Rig 12's own checks pass with the add-on loaded, with two exceptions. `timing` compares the clip table with its frozen list, so it sees the 38 new names. On the two children, `contacts` meets the seated tavern clips: their left foot is about 15 mm short of the floor, as in rig 12's own `sitIdle`, which rig 12 reports there rather than gates ("seat sized for the Fisher"). The checker applies that same rule to the seated tavern clips, and `reach` holds them to `sitIdle` within 2 mm. |
+| `rigChecks` | Rig 12's own checks pass with the add-ons loaded, with two exceptions. `timing` compares the clip table with its frozen list, so it sees the 50 new names. On the two children, `contacts` meets the seated tavern clips: their left foot is about 15 mm short of the floor, as in rig 12's own `sitIdle`, which rig 12 reports there rather than gates ("seat sized for the Fisher"). The checker applies that same rule to the seated tavern clips, and `reach` holds them to `sitIdle` within 2 mm. Rig 12's checks also pose the hold clips on the children, which they are not made for (the follow's leg is 6 to 9 mm short there); a clip left off a body by age does not count against that body. |
+| `pair` | **The closed hold as two sprites.** The lead's and the follow's joined palms are one place, within a pixel, on every frame in hold, for every pair of grown-up bodies (worst 0.8 mm apart). The follow's spot is whole pixels from the lead's at the facing each hold is made for. For the two couples the game dances, the southern sprite over the other is the better order on every frame, against one picture of both in one depth buffer; the wrong pixels are reported. |
 | `sidecar`, `sheet`, `sums` | The files are what the rig makes now. |
 
 ## Owner decisions
@@ -255,6 +340,8 @@ put-downs above. On question 5, a 6/8 jig set is a possible later addition, not 
    - **(a) Chosen:** keep the side-by-side balance.
    - (b) Make a two-figure "couple" sprite (one mesh) for a turning waltz in hold.
    - (c) Drop the couple and keep the solo box step.
+   - Later, a closed hold was asked for as well: the `danceHold*` clips, still two sprites (see "The closed hold"). The
+     side-by-side balance stays as it was.
 3. **Children at the bar and the fiddle.**
    - **(a) Chosen:** leave them off.
    - (b) Make child clips (arms up at the counter) and a half-size fiddle piece.
