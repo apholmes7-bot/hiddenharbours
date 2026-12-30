@@ -46,7 +46,6 @@ namespace HiddenHarbours.World
         private Canvas _canvas;
         private RectTransform _noteRect;
 
-        private Sprite _stock;
         private Sprite _currentMark;
         private Font _face;
         private bool _artResolved;
@@ -122,6 +121,13 @@ namespace HiddenHarbours.World
                         sleep.WakeSeconds, GameServices.SecondsPerDay);
                 }
             }
+            ShowBook(_bookTitle, entry);
+        }
+
+        /// <summary>Open the bedtime page over the note, or give the note back with a null entry.</summary>
+        public void ShowBook(string title, string entry)
+        {
+            _bookTitle = title;
             if (entry == _bedtime) return;
             _bedtime = entry;
             Show(_task);
@@ -326,7 +332,7 @@ namespace HiddenHarbours.World
             Place();
 
             // The leaf itself, then its printed furniture, then his hand on top of it.
-            AddPiece(_noteRect, "Leaf", _stock, 0, 0, fit.WidthPx, fit.HeightPx, NotebookInk.Paper);
+            DrawPaper(fit.WidthPx, fit.HeightPx);
 
             int textX = NotebookKit.PadL + NotebookKit.CursorLane + (_bedtime != null ? NotebookKit.BoxLane : 0);
             int textW = NotebookKit.CellWidth * fit.Cols - 1;
@@ -341,13 +347,13 @@ namespace HiddenHarbours.World
 
             for (int r = 0; r < fit.Lines; r++)
             {
-                int rowY = NotebookKit.HeadHeight + r * NotebookKit.Pitch;
+                int rowY = NotebookKit.HeadHeight + r * HarbourType.LineHeight;
 
                 // Every ruled line is printed whether or not anything sits on it — it is stock, not
                 // decoration that follows the text (the book's own rule).
-                if (_bedtime == null || _stock == null)
-                    AddPiece(_noteRect, "Rule", null, NotebookKit.RuleInset, rowY + NotebookKit.RuleRow,
-                             fit.WidthPx - 2 * NotebookKit.RuleInset, 1, NotebookInk.Rule);
+                // It lies in the first row under the letters' tails, so it can never cross the writing.
+                AddPiece(_noteRect, "Rule", null, NotebookKit.RuleInset, rowY + HarbourType.GlyphHeight,
+                         fit.WidthPx - 2 * NotebookKit.RuleInset, 1, NotebookInk.Rule);
 
                 if (r >= rows.Count) continue;
 
@@ -373,7 +379,7 @@ namespace HiddenHarbours.World
             int h = QuestPanelLayout.ChipHeightPx;
             _noteRect.sizeDelta = new Vector2(w, h);
 
-            AddPiece(_noteRect, "Leaf", _stock, 0, 0, w, h, NotebookInk.Paper);
+            DrawPaper(w, h);
 
             int textX = NotebookKit.PadL + NotebookKit.CursorLane;
             int count = Mathf.Min(TaskCount, MaxChipCount);
@@ -446,7 +452,6 @@ namespace HiddenHarbours.World
             _artResolved = true;
 
             // The book's own loaders, so the note cannot end up on a different bake of the same kit.
-            if (_stock == null) _stock = NotebookPresenter.LoadPiece(NotebookKit.ShippedStock);
             if (_currentMark == null) _currentMark = NotebookPresenter.LoadPiece(NotebookKit.ShippedCurrentMark);
             if (_face == null) _face = NotebookPresenter.LoadFace();
         }
@@ -479,6 +484,18 @@ namespace HiddenHarbours.World
         }
 
         // ---- primitives, the book's (top-left origin, kit pixels) ----------------------------------
+
+        /// <summary>
+        /// The leaf, drawn at the note's own size. The baked sheet is one size only: stretched to another, its
+        /// printed lines moved off the writing and ran through it. The lines are printed with the rows instead.
+        /// </summary>
+        private void DrawPaper(int w, int h)
+        {
+            const int marginGap = 3, marginWidth = 2, marginInset = 2;
+            AddPiece(_noteRect, "Leaf", null, 0, 0, w, h, NotebookPageInk.Page);
+            AddPiece(_noteRect, "MarginRule", null, NotebookKit.PadL + NotebookKit.CursorLane - marginGap, marginInset,
+                     marginWidth, h - 2 * marginInset, NotebookPageInk.Red);
+        }
 
         private static RectTransform AddPiece(RectTransform parent, string name, Sprite sprite,
                                               int x, int y, int w, int h, Color fallbackTint)

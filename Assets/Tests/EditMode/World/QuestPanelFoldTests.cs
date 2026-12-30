@@ -45,6 +45,75 @@ namespace HiddenHarbours.Tests.World.EditMode
             return _go.AddComponent<QuestPanelPresenter>();
         }
 
+        // ---- the ruled lines -------------------------------------------------------------------------
+
+        [Test]
+        public void EveryRuledLine_LiesJustUnderItsOwnRowOfWriting([Values(false, true)] bool book,
+            [Values(1, 2, 3, 4, 5, 6)] int lines)
+        {
+            string text = string.Join("\n", System.Linq.Enumerable.Repeat("gypsum Ty, 10pm", lines));
+            CheckRules(book, text, book ? lines : Mathf.Min(lines, QuestPanelLayout.MaxLines));
+        }
+
+        [Test]
+        public void AWrappedLine_IsRuledUnderEachOfItsRows([Values(false, true)] bool book)
+        {
+            string text = book
+                ? "\u20B254   Pier head. Hold Space, flick. Keep a fish from the dory."
+                : "Pier head. Hold Space, flick. Keep a fish.";
+            CheckRules(book, text, 2);
+        }
+
+        private void CheckRules(bool book, string text, int expected)
+        {
+            var note = Presenter();
+            if (book) note.ShowBook("GINNY'S BOOK", text);
+            else note.Show(text);
+
+            var sheet = System.Linq.Enumerable.Single(_go.GetComponentsInChildren<RectTransform>(), r => r.name == "QuestNote");
+
+            // Measure the letters' own quads, tails included, rather than the numbers that placed them.
+            var rows = new System.Collections.Generic.List<Vector2>();
+            foreach (var t in sheet.GetComponentsInChildren<UnityEngine.UI.Text>())
+            {
+                if (-t.rectTransform.anchoredPosition.y < NotebookKit.HeadHeight) continue;
+                Assert.IsNotNull(t.font);
+                Assert.AreEqual(HarbourType.FontName, t.font.name, "The real face must be measured.");
+                var letters = new TextGenerator();
+                Assert.IsTrue(letters.Populate(t.text, t.GetGenerationSettings(t.rectTransform.rect.size)));
+                float top = float.MinValue, bottom = float.MaxValue;
+                var verts = letters.verts;
+                for (int v = 0; v + 3 < verts.Count; v += 4)
+                {
+                    float a = verts[v].position.y, b = verts[v + 2].position.y;
+                    if (Mathf.Approximately(a, b)) continue; // a space, or the end mark
+                    top = Mathf.Max(top, Mathf.Max(a, b));
+                    bottom = Mathf.Min(bottom, Mathf.Min(a, b));
+                }
+                Assert.Greater(top, bottom, "letters were measured");
+                float y = -t.rectTransform.anchoredPosition.y;
+                rows.Add(new Vector2(y - top, y - bottom));
+            }
+            rows.Sort((a, b) => a.x.CompareTo(b.x));
+            Assert.AreEqual(expected, rows.Count);
+
+            var rules = new System.Collections.Generic.List<Vector2>();
+            foreach (var r in sheet.GetComponentsInChildren<RectTransform>())
+                if (r.name == "Rule")
+                    rules.Add(new Vector2(-r.anchoredPosition.y, -r.anchoredPosition.y + r.sizeDelta.y));
+            rules.Sort((a, b) => a.x.CompareTo(b.x));
+            Assert.AreEqual(rows.Count, rules.Count, "one ruled line to a row of writing");
+            for (int i = 0; i < rows.Count; i++)
+            {
+                Assert.AreEqual(rows[i].y, rules[i].x, 0.01f, $"line {i} lies directly under its letters");
+                if (i + 1 < rows.Count)
+                    Assert.LessOrEqual(rules[i].y, rows[i + 1].x + 0.01f, $"line {i} clears the row below");
+            }
+            foreach (var image in sheet.GetComponentsInChildren<UnityEngine.UI.Image>())
+                if (image.name == "Leaf")
+                    Assert.IsNull(image.sprite, "A stretched sheet brings printed lines that miss the writing.");
+        }
+
         // ---- geometry --------------------------------------------------------------------------------
 
         [Test]
