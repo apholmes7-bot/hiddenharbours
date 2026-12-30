@@ -575,14 +575,29 @@ namespace HiddenHarbours.Tests.EditMode
 
                 var peer = MakeController(new FakeHold(), new[] { MakeFish("fish.parts_peer", null) }, 41);
                 peer.AnglerKey = "player.peer_2";
+                peer.ConfigureActorServices(new RodActorLookup(peer.AnglerKey,
+                    new RodPartsFakeHands { Carried = RodPartsFakeRod.From(tool) }));
                 FlickGestures.Flick(peer);
-                RodPartsTests.AssertBitForBit(tool.RodFishing, peer.RodSnapshot, "a peer with the same rod: its own parts, no skill");
+                RodPartsTests.AssertBitForBit(tool.RodFishing, peer.RodSnapshot,
+                    "a peer holding its own rod of the same type: its own parts, no skill");
             }
             finally
             {
                 GameServices.Hands = handsBefore;
                 GameServices.RodSkills = null;
                 GameServices.RodFittings = null;
+            }
+        }
+
+        private sealed class RodActorLookup : IActorServices
+        {
+            private readonly string _key;
+            private readonly ICarrier _hands;
+            public RodActorLookup(string key, ICarrier hands) { _key = key; _hands = hands; }
+            public bool TryResolve(in InteractActor actor, out ActorServices services)
+            {
+                services = actor.PlayerKey == _key ? new ActorServices(_hands, null, null) : default;
+                return actor.PlayerKey == _key;
             }
         }
 
