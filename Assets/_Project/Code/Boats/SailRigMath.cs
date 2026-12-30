@@ -64,17 +64,27 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>A point of the cloth: s up the luff, t from the luff to the leech.</summary>
-        public static Vector3 ClothPoint(SailRigDef rig, in SailPose p, float frame, float s, float t)
+        public static Vector3 ClothPoint(SailRigDef rig, in SailPose p, float frame, float s, float t) =>
+            ClothPoint(rig, p, frame, s, t, ChordAt(rig, s), BellyAlong(t) * BellyUp(s), Mathf.Sin(Mathf.PI * t));
+
+        /// <summary>The cloth's breadth at height <paramref name="s"/>, full up.</summary>
+        internal static float ChordAt(SailRigDef rig, float s) =>
+            rig.HeadWidth + (rig.FootLength - rig.HeadWidth) * Mathf.Pow(Mathf.Max(0f, 1f - s), 0.9f)
+            + rig.RoachDepth * Mathf.Sin(Mathf.PI * Mathf.Pow(Mathf.Max(0f, s), 0.8f));
+
+        internal static float BellyAlong(float t) => Mathf.Sin(Mathf.PI * Mathf.Pow(Mathf.Max(0f, t), 0.8f));
+        internal static float BellyUp(float s) => Mathf.Min(1f, s * 5f + 0.15f);
+
+        /// <summary>The same point with what only <paramref name="s"/> and <paramref name="t"/> decide
+        /// already worked out, for a sheet that lays the same places every frame.</summary>
+        internal static Vector3 ClothPoint(SailRigDef rig, in SailPose p, float frame, float s, float t,
+                                           float chordAt, float bellyAt, float flogAt)
         {
-            float chord = (rig.HeadWidth + (rig.FootLength - rig.HeadWidth) * Mathf.Pow(Mathf.Max(0f, 1f - s), 0.9f)
-                           + rig.RoachDepth * Mathf.Sin(Mathf.PI * Mathf.Pow(Mathf.Max(0f, s), 0.8f)))
-                          * (0.35f + 0.65f * p.Hoist);
+            float chord = chordAt * (0.35f + 0.65f * p.Hoist);
             float angle = p.BoomDegrees * (1f + 0.22f * s * t) * Deg;
             float sin = Mathf.Sin(angle), cos = Mathf.Cos(angle);
-            float belly = p.Fill * 0.11f * chord * Mathf.Sin(Mathf.PI * Mathf.Pow(Mathf.Max(0f, t), 0.8f))
-                          * Mathf.Min(1f, s * 5f + 0.15f);
-            float flog = p.Luff * 0.045f * chord * Mathf.Sin(Tau * frame / FlutterFrames + 5f * t + 3f * s)
-                         * Mathf.Sin(Mathf.PI * t);
+            float belly = p.Fill * 0.11f * chord * bellyAt;
+            float flog = p.Luff * 0.045f * chord * Mathf.Sin(Tau * frame / FlutterFrames + 5f * t + 3f * s) * flogAt;
             float c = chord * t, o = (belly + flog) * p.Side;
             return new Vector3(sin * c + cos * o, rig.MastY - rig.GooseneckAft - cos * c + sin * o,
                                rig.GooseneckZ + rig.TackAboveBoom + s * rig.LuffLength * p.Hoist - 0.03f * t * (1f - s));
@@ -104,10 +114,28 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>How many four-cornered faces the whole rig is: the baked fitting must hold exactly these.</summary>
-        public static int QuadCount(SailRigDef rig) =>
-            6 + 2 * LuffCells * ChordCells
-            + 2 * StripCells * (rig.SeamHeights.Length + 1 + rig.BattenHeights.Length)
-            + 6 + 3 * 6 + 4 + 4 + 6;
+        public static int QuadCount(SailRigDef rig) => FittingQuads + ClothQuads(rig);
+
+        const int BoomQuads = 6;
+
+        /// <summary>Every face but the cloth's and its strips': the boom, then the roll, its ties, the
+        /// sheet, the kicker and the tiller extension.</summary>
+        internal const int FittingQuads = BoomQuads + 6 + 3 * 6 + 4 + 4 + 6;
+
+        static int ClothQuads(SailRigDef rig) =>
+            2 * LuffCells * ChordCells + 2 * StripCells * (rig.SeamHeights.Length + 1 + rig.BattenHeights.Length);
+
+        // Where the baked fitting keeps each face, in the order Lay lays them.
+        internal static int BakedFittingQuad(SailRigDef rig, int fitting) =>
+            fitting < BoomQuads ? fitting : fitting + ClothQuads(rig);
+
+        internal static int BakedClothQuad(float s, float t) =>
+            BoomQuads + 2 * (Mathf.Min((int)(s * LuffCells), LuffCells - 1) * ChordCells
+                             + Mathf.Min((int)(t * ChordCells), ChordCells - 1));
+
+        /// <summary>Strips in Lay's order: the seams, the reef band, the battens. A strip is one paint throughout.</summary>
+        internal static int BakedStripQuad(int strip) =>
+            BoomQuads + 2 * LuffCells * ChordCells + 2 * StripCells * strip;
 
         /// <summary>
         /// Lay every face, four corners each, in the baked fitting's order: the boom; the cloth and its
@@ -119,10 +147,31 @@ namespace HiddenHarbours.Boats
                                Vector3[] vertices, Vector3[] normals)
         {
             var w = new Writer(vertices, normals);
-            float a = p.BoomDegrees * Deg;
-            Vector3 gooseneck = new Vector3(0f, rig.MastY - rig.GooseneckAft, rig.GooseneckZ);
-            w.Bar(gooseneck, BoomPoint(rig, p.BoomDegrees, 1f), rig.BoomRadius, rig.BoomRadius * 0.85f, true);
+            LayBoom(ref w, rig, p);
+            LayCloth(ref w, rig, p, frame);
+            LayRest(ref w, rig, p, rudderDegrees, helmSide);
+        }
 
+        /// <summary>
+        /// The same sail as the game draws it: the boom and the rest exactly as <see cref="Lay"/>, then the
+        /// cloth as <paramref name="sheet"/>, whose seams are cut into it (see <see cref="SailSheet"/>).
+        /// </summary>
+        public static void LayDrawn(SailRigDef rig, in SailPose p, float frame, float rudderDegrees, float helmSide,
+                                    SailSheet sheet, Vector3[] vertices, Vector3[] normals)
+        {
+            var w = new Writer(vertices, normals);
+            LayBoom(ref w, rig, p);
+            LayRest(ref w, rig, p, rudderDegrees, helmSide);
+            sheet.Lay(p, frame, vertices, normals, FittingQuads * 4);
+        }
+
+        static void LayBoom(ref Writer w, SailRigDef rig, in SailPose p) =>
+            w.Bar(new Vector3(0f, rig.MastY - rig.GooseneckAft, rig.GooseneckZ), BoomPoint(rig, p.BoomDegrees, 1f),
+                  rig.BoomRadius, rig.BoomRadius * 0.85f, true);
+
+        static void LayCloth(ref Writer w, SailRigDef rig, in SailPose p, float frame)
+        {
+            float a = p.BoomDegrees * Deg;
             bool up = p.Hoist > SailUpAt;
             var facing = new Vector3(p.Side * Mathf.Cos(a), p.Side * Mathf.Sin(a), 0.05f);
             for (int i = 0; i < LuffCells; i++)
@@ -134,7 +183,11 @@ namespace HiddenHarbours.Boats
             Strip(ref w, rig, p, frame, up, rig.ReefHeight, rig.ReefHalfHeight, 0f, facing);
             for (int i = 0; i < rig.BattenHeights.Length; i++)
                 Strip(ref w, rig, p, frame, up, rig.BattenHeights[i], rig.BattenHalfHeight, rig.BattenInner, facing);
+        }
 
+        static void LayRest(ref Writer w, SailRigDef rig, in SailPose p, float rudderDegrees, float helmSide)
+        {
+            float a = p.BoomDegrees * Deg;
             if (p.Hoist < RolledUnder)
             {
                 float r = 0.035f + 0.05f * (1f - p.Hoist);
@@ -150,13 +203,13 @@ namespace HiddenHarbours.Boats
                           new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f), new Vector3(Mathf.Sin(a), -Mathf.Cos(a), 0f));
                 }
             }
-            else w.Nothing(6 + 18, gooseneck);
+            else w.Nothing(6 + 18, new Vector3(0f, rig.MastY - rig.GooseneckAft, rig.GooseneckZ));
 
             w.Bar(BoomPoint(rig, p.BoomDegrees, 0.52f), rig.SheetBlock, 0.016f, 0.016f, false);
             Vector3 kicker = BoomPoint(rig, p.BoomDegrees, 0.24f);
             kicker.z -= rig.BoomRadius;
             w.Bar(new Vector3(0f, rig.MastY - 0.05f, rig.MastDeckZ + 0.10f), kicker, 0.016f, 0.016f, false);
-            w.Bar(TillerEnd(rig, rudderDegrees), ExtensionEnd(rig, rudderDegrees, helmSide, up), 0.017f, 0.017f, true);
+            w.Bar(TillerEnd(rig, rudderDegrees), ExtensionEnd(rig, rudderDegrees, helmSide, p.Hoist > SailUpAt), 0.017f, 0.017f, true);
         }
 
         static void Strip(ref Writer w, SailRigDef rig, in SailPose p, float frame, bool up, float s, float half,

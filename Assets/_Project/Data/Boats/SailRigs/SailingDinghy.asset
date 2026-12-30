@@ -49,6 +49,7 @@ MonoBehaviour:
   HeelMaxDegrees: 20
   HeelUnmannedMaxDegrees: 6
   HeelPerKnotSquared: 0.08
+  WakesLikeARowedBoat: 1
   BoomDegreesPerSecond: 150
   FillSeconds: 0.35
   HeelSeconds: 0.8

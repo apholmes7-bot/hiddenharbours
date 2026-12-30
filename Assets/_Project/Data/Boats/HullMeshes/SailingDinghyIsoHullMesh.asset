@@ -246,6 +246,7 @@ MonoBehaviour:
   WatertightHalfBeamMeters: 0.79
   WakeSternOffsetMeters: 2.1
   WakeRequiresGroundMotion: 1
+  WakeTrailHalfWidthMeters: 0.85
   Lamps: []
   Panes: []
 --- !u!43 &189758946989313153

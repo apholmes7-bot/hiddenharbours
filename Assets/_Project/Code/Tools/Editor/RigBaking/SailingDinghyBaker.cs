@@ -107,6 +107,7 @@ namespace HiddenHarbours.Tools.RigBaking
             mesh.WatertightHalfBeamMeters = 0.79f;
             mesh.WakeSternOffsetMeters = loa * 0.5f;
             mesh.WakeRequiresGroundMotion = true;
+            mesh.WakeTrailHalfWidthMeters = 0.85f;   // the dory's: at her own 0.79 most of the trail is too thin to draw
             EditorUtility.SetDirty(mesh);
         }
 
@@ -170,7 +171,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 var row = BoatLampFittingBaker.FirstWorkTable.Single(m => m.HullId == meshId);
                 set.WorkLightChoices = set.WorkLightChoices.Append(new BoatLampFittingSet.WorkLightChoice
                     { HullId = meshId, Kind = row.Kind, Reason = row.Reason, ReachMetres = 3.2f, Strength = 1f,
-                      StationShare = BoatLampFittingBaker.FirstShare(meshId) }).ToArray();
+                      StationShare = BoatLampFittingBaker.FirstShare(meshId),
+                      ClothAboveMetres = 0.2f }).ToArray();
                 EditorUtility.SetDirty(set);
                 AssetDatabase.SaveAssets();
             }

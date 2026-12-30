@@ -69,6 +69,12 @@ namespace HiddenHarbours.Boats
         [Tooltip("Degrees of heel per knot of apparent wind squared.")]
         [Min(0f)] public float HeelPerKnotSquared = 0.08f;
 
+        [Header("Wake")]
+        [Tooltip("On: she leaves the wake a rowed dory or a canoe leaves at her speed (soft broken arcs and a " +
+                 "trail of foam), for a small open boat with no engine. Off: the V every motored hull lays, " +
+                 "whose trail is thinner.")]
+        public bool WakesLikeARowedBoat;
+
         [Header("Motion (the game's, tunable)")]
         [Tooltip("Degrees a second the boom swings: brisk enough to read as a gybe, slow enough to see.")]
         [Min(1f)] public float BoomDegreesPerSecond = 150f;

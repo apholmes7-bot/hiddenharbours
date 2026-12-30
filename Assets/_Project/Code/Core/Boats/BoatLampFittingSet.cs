@@ -220,6 +220,9 @@ namespace HiddenHarbours.Core
                      "the bake steps aft from there to the first clear spot on her deck. 0 = the set's own station. " +
                      "A lantern: the thwart nearest that far along her carries its post. 0 = her forward-most thwart.")]
             [Range(0f, 1f)] public float StationShare;
+            [Tooltip("A boat with a drawn sail only: everything more than this far above the light's lens is cloth, which " +
+                     "the light also shows through from behind. 0 = she carries no sail.")]
+            [Min(0f)] public float ClothAboveMetres;
         }
 
         [Tooltip("Which hulls carry a work light, and why. Written once by the bake when empty; yours after that.")]
@@ -244,6 +247,16 @@ namespace HiddenHarbours.Core
             for (int i = 0; i < WorkLightChoices.Length; i++)
                 if (WorkLightChoices[i].HullId == hullId && WorkLightChoices[i].Kind == kind)
                     return Mathf.Max(0f, WorkLightChoices[i].Strength);
+            return 0f;
+        }
+
+        /// <summary>How far above this hull's work light of this kind her sail begins, metres; 0 when she carries none.</summary>
+        public float WorkClothFor(string hullId, WorkLightKind kind)
+        {
+            if (WorkLightChoices == null || hullId == null) return 0f;
+            for (int i = 0; i < WorkLightChoices.Length; i++)
+                if (WorkLightChoices[i].HullId == hullId && WorkLightChoices[i].Kind == kind)
+                    return Mathf.Max(0f, WorkLightChoices[i].ClothAboveMetres);
             return 0f;
         }
 

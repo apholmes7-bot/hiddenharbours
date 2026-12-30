@@ -49,6 +49,7 @@ namespace HiddenHarbours.Tests.PlayMode
         IEnvironmentService _was;
         BoatController _boat;
         PlayerWalkController _player;
+        DevBoatPicker _picker;
         CameraFollow _follow;
         string _out;
 
@@ -133,7 +134,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 break;
             }
 
-            var picker = Object.FindAnyObjectByType<DevBoatPicker>();
+            DevBoatPicker picker = _picker = Object.FindAnyObjectByType<DevBoatPicker>();
             var sw = Object.FindAnyObjectByType<ControlSwitcher>();
             _player = Object.FindAnyObjectByType<PlayerWalkController>();
             _boat = picker.GetComponent<BoatController>();
@@ -172,15 +173,26 @@ namespace HiddenHarbours.Tests.PlayMode
         float _windFrom;
         int _frame;
 
+        /// <summary>Takes each frame after every boat has moved and laid her foam. A picture taken any earlier
+        /// uses up the camera's one foam step of the frame before there is foam to lay, and films no wake.</summary>
+        [DefaultExecutionOrder(32000)]
+        sealed class FrameTaker : MonoBehaviour
+        {
+            public System.Action Take;
+            void LateUpdate() => Take?.Invoke();
+        }
+
         IEnumerator Leg(float offWind, float seconds, string save)
         {
+            FrameTaker taker = save != null ? new GameObject("FrameTaker").AddComponent<FrameTaker>() : null;
+            if (taker != null) taker.Take = () => _stage.SavePlate($"{save}-{_frame++:0000}.png", _stage.Capture());
             for (int i = 0; i < seconds * Fps; i++)
             {
                 float left = Mathf.DeltaAngle(BoatKinematics.BearingDegrees(_boat.transform.up), _windFrom + offWind);
                 _boat.SetControl(0f, Mathf.Clamp(left / 18f, -1f, 1f));
                 yield return null;
-                if (save != null) _stage.SavePlate($"{save}-{_frame++:0000}.png", _stage.Capture());
             }
+            if (taker != null) Object.DestroyImmediate(taker.gameObject);
         }
 
         [UnityTest, Timeout(1800000)]
@@ -239,6 +251,97 @@ namespace HiddenHarbours.Tests.PlayMode
                               $"{_boat.GetComponentInChildren<SailMeshLayer>().HelmSide:0.0}, hour {GameServices.Clock.HourOfDay:0.0}");
                 }
             }
+        }
+
+        const string BoatFolder = "Assets/_Project/Data/Boats/";
+
+        /// <summary>Her wake beside other small boats', each held at the same speed on the same water.</summary>
+        [UnityTest, Timeout(1800000)]
+        public IEnumerator Wakes()
+        {
+            yield return Aboard();
+            _follow.FramingHeld = true;
+            _follow.SetFraming(8f, false);
+            var rb = _boat.GetComponent<Rigidbody2D>();
+            Vector2 start = _boat.transform.position;
+            float h = _windFrom + 65f;
+            // Each small boat twice, first and last alike, on water left to clear between them: laid one straight
+            // after another on one track, the later boat's trail stands on the earlier one's foam.
+            var course = new[] { "SailingDinghy", "Dory", "DoryOutboard", "DoryOutboard", "Dory", "SailingDinghy" };
+            for (int run = 0; run < course.Length; run++)
+            {
+                string name = course[run];
+                rb.position = start + Vector2.right * 40f;
+                for (int i = 0; i < 40 * Fps; i++) { rb.linearVelocity = Vector2.zero; yield return null; }
+                _picker.Show(AssetDatabase.LoadAssetAtPath<BoatHullDef>(BoatFolder + name + ".asset"));
+                yield return null;
+                rb.position = start;
+                rb.rotation = -h;
+                _boat.transform.SetPositionAndRotation(start, Quaternion.Euler(0f, 0f, -h));
+                for (int i = 0; i < 8 * Fps; i++)
+                {
+                    rb.linearVelocity = Along(h) * SailingMs;
+                    rb.angularVelocity = 0f;
+                    yield return null;
+                }
+                _stage.SavePlate($"w-{run}-{name}.png", _stage.Capture());
+                Debug.Log($"[dinghy film] wake {run} {name}: {SailDrive.ToKnots(rb.linearVelocity.magnitude):0.0} kn");
+            }
+        }
+
+        /// <summary>What she costs a frame beside the outboard dory, the two taken turn about. An editor figure.</summary>
+        [UnityTest, Timeout(1800000)]
+        public IEnumerator Cost()
+        {
+            yield return Aboard();
+            Time.captureDeltaTime = 0f;
+            Application.targetFrameRate = -1;
+            QualitySettings.vSyncCount = 0;
+            var pixel = new Texture2D(1, 1, TextureFormat.RGBAHalf, false, true);
+            var rb = _boat.GetComponent<Rigidbody2D>();
+            Vector2 start = _boat.transform.position;
+            float h = _windFrom + 65f;
+            string[] names = { "SailingDinghy", "DoryOutboard" };
+            var frames = new[] { new System.Collections.Generic.List<double>(), new System.Collections.Generic.List<double>() };
+            var watch = new System.Diagnostics.Stopwatch();
+            for (int turn = 0; turn < 16; turn++)
+            {
+                int who = (turn + turn / 2) % 2;   // A B B A, so a drift over the run falls on both alike
+                _picker.Show(AssetDatabase.LoadAssetAtPath<BoatHullDef>(BoatFolder + names[who] + ".asset"));
+                yield return null;
+                rb.position = start;
+                rb.rotation = -h;
+                _boat.transform.SetPositionAndRotation(start, Quaternion.Euler(0f, 0f, -h));
+                var own = new System.Collections.Generic.List<double>();
+                for (int i = 0; i < 260; i++)
+                {
+                    rb.linearVelocity = Along(h) * SailingMs;
+                    rb.angularVelocity = 0f;
+                    watch.Restart();
+                    yield return null;
+                    _stage.Camera.Render();
+                    RenderTexture was = RenderTexture.active;
+                    RenderTexture.active = _stage.Camera.targetTexture;
+                    pixel.ReadPixels(new Rect(0, 0, 1, 1), 0, 0);   // waits for the graphics card
+                    RenderTexture.active = was;
+                    if (i >= 100) own.Add(watch.Elapsed.TotalMilliseconds);
+                }
+                frames[who].AddRange(own);
+                own.Sort();
+                Debug.Log($"[dinghy cost] turn {turn} {names[who]}: median {own[own.Count / 2]:0.000} ms");
+                var sail = _boat.GetComponentInChildren<SailMeshLayer>();
+                if (sail == null) continue;
+                watch.Restart();
+                for (int i = 0; i < 1000; i++) sail.Step(0.0001f);
+                Debug.Log($"[dinghy cost] turn {turn} laying the sail once: {watch.Elapsed.TotalMilliseconds / 1000.0:0.0000} ms");
+            }
+            for (int who = 0; who < 2; who++)
+            {
+                frames[who].Sort();
+                Debug.Log($"[dinghy cost] {names[who]}: {frames[who].Count} frames, median {frames[who][frames[who].Count / 2]:0.000} ms, " +
+                          $"95th {frames[who][frames[who].Count * 95 / 100]:0.000} ms");
+            }
+            Object.DestroyImmediate(pixel);
         }
     }
 }

@@ -130,6 +130,72 @@ namespace HiddenHarbours.Tests.RigBaking
             }
         }
 
+        /// <summary>The sheet the game draws: on the rig's own cloth, whole, each seam in one unbroken row.</summary>
+        [Test]
+        public void TheDrawnSheet_IsTheRigsClothWithItsSeamsCutIn_AndNothingLaidOverIt()
+        {
+            SailRigDef rig = Visual().SailRig;
+            var sheet = new SailSheet(rig);
+            Mesh baked = rig.SailMesh.Mesh, drawn = sheet.BuildMesh(baked);
+            try
+            {
+                var bakedPaint = new List<Vector4>();
+                var drawnPaint = new List<Vector4>();
+                baked.GetUVs(0, bakedPaint);
+                drawn.GetUVs(0, drawnPaint);
+                int corners = drawn.vertexCount, first = corners - sheet.QuadCount * 4;
+                var v = new Vector3[corners];
+                var n = new Vector3[corners];
+                // Flat and square to the boom, so a face's place on the cloth can be read back off its corners.
+                SailPose flat = new SailPose { Hoist = 1f, BoomDegrees = 0f, Side = 1f };
+                SailRigMath.LayDrawn(rig, flat, 0f, 0f, 1f, sheet, v, n);
+
+                (float Middle, float Half, float From, int Baked)[] strips = rig.SeamHeights
+                    .Select(h => (h, rig.SeamHalfHeight, 0f)).Append((rig.ReefHeight, rig.ReefHalfHeight, 0f))
+                    .Concat(rig.BattenHeights.Select(h => (h, rig.BattenHalfHeight, rig.BattenInner)))
+                    .Select((x, i) => (x.Item1, x.Item2, x.Item3, SailRigMathBaked(rig, i))).ToArray();
+                float seamed = 0f, area = 0f;
+                for (int q = first; q < corners; q += 8)
+                {
+                    for (int c = 0; c < 4; c++)
+                        Assert.AreEqual(v[q + c], v[q + 4 + (4 - c) % 4], "the far side is the same face, turned over");
+                    Assert.Less(Vector3.Dot(n[q], n[q + 4]), -0.99f);
+                    Assert.Greater(Vector3.Dot(Vector3.Cross(v[q + 1] - v[q], v[q + 2] - v[q]), n[q]), 0f, "wound the way it faces");
+                    float up = (v[q].z + v[q + 1].z + v[q + 2].z + v[q + 3].z) / 4f;
+                    float size = 0.5f * Vector3.Cross(v[q + 2] - v[q], v[q + 3] - v[q + 1]).magnitude;
+                    area += size;
+                    float paint = drawnPaint[q].x;
+                    int strip = System.Array.FindIndex(strips, x => Mathf.Approximately(bakedPaint[x.Baked * 4].x, paint) && OnStrip(rig, x.Middle, x.Half, up));
+                    bool seamPaint = strips.Any(x => Mathf.Approximately(bakedPaint[x.Baked * 4].x, paint));
+                    Assert.AreEqual(seamPaint, strip >= 0, $"a face at height {up:F3} in paint {paint}");
+                    if (seamPaint) seamed += size;
+                    Assert.AreEqual(0f, drawnPaint[q].z, "no face is pulled ahead of another");
+                }
+                float want = 0f;
+                foreach (var x in strips)
+                    want += 2f * x.Half * rig.LuffLength * (1f - x.From) * Chord(rig, flat, x.Middle);
+                Assert.AreEqual(want, seamed, want * 0.02f, "every seam, the reef band and every batten is there from end to end");
+                Assert.Greater(area, 5f, "and the cloth between them");
+
+                foreach (var s in States())
+                {
+                    SailPose pose = SailRigMath.Pose(rig, s.Awa, s.Aws, s.Main, s.Hoist, Mathf.Abs(s.Awa) < 25f, true, 3f);
+                    SailRigMath.LayDrawn(rig, pose, 3f, 0f, 1f, sheet, v, n);
+                    if (pose.Hoist <= SailRigMath.SailUpAt) { Assert.AreEqual(v[first], v[corners - 1], "lowered it is gone"); continue; }
+                    Assert.Less(Vector3.Distance(v[first], SailRigMath.ClothPoint(rig, pose, 3f, 0f, 0f)), 1e-4f);
+                    Assert.Less(Vector3.Distance(v[corners - 6], SailRigMath.ClothPoint(rig, pose, 3f, 1f, 1f)), 1e-4f);
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(drawn); }
+        }
+
+        // The boom's 6 faces, the cloth's 64, then 16 to a strip: the order EveryFaceSheLays holds to the rig.
+        static int SailRigMathBaked(SailRigDef rig, int strip) => 6 + 64 + 16 * strip;
+        static bool OnStrip(SailRigDef rig, float middle, float half, float z) =>
+            Mathf.Abs(z - (rig.GooseneckZ + rig.TackAboveBoom + middle * rig.LuffLength)) < half * rig.LuffLength + 0.03f;
+        static float Chord(SailRigDef rig, SailPose p, float s) =>
+            Vector3.Distance(SailRigMath.ClothPoint(rig, p, 0f, s, 0f), SailRigMath.ClothPoint(rig, p, 0f, s, 1f));
+
         [Test]
         public void TheTillerExtension_StartsWhereTheTurnedTillerEnds()
         {
@@ -143,6 +209,24 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.Less(Vector3.Distance(turned, SailRigMath.TillerEnd(visual.SailRig, helm)), 0.03f, $"helm {helm}");
                 if (helm > 0f) Assert.Less(turned.x, 0f, "to go to starboard the tiller is pushed to port");
             }
+        }
+
+        [Test]
+        public void OnlySheNamesASailOverHerLight_AndAWiderTrail()
+        {
+            var set = UnityEngine.Resources.Load<HiddenHarbours.Core.BoatLampFittingSet>("BoatLampFittings");
+            Assert.IsNotNull(set);
+            foreach (var row in set.WorkLightChoices)
+                Assert.AreEqual(row.HullId == "hullmesh.sailing_dinghy_iso", row.ClothAboveMetres > 0f, row.HullId);
+            int hulls = 0;
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:HullMeshDef", new[] { "Assets/_Project/Data/Boats/HullMeshes" }))
+            {
+                var def = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.HullMeshDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                if (def == null) continue;
+                hulls++;
+                Assert.AreEqual(def.Id == "hullmesh.sailing_dinghy_iso", def.WakeTrailHalfWidthMeters > 0f, def.Id);
+            }
+            Assert.Greater(hulls, 10);
         }
 
         [Test]

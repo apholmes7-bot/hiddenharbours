@@ -20,7 +20,7 @@ namespace HiddenHarbours.Boats
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(5)]
-    public sealed class SailMeshLayer : MonoBehaviour
+    public sealed class SailMeshLayer : MonoBehaviour, IRowedHull
     {
         private const float DriveIsLiveSeconds = 0.25f;
 
@@ -33,12 +33,16 @@ namespace HiddenHarbours.Boats
         private HelmBarMeshLayer _helmBar;
         private BoatMooring _mooring;
         private BoatAnchor _anchor;
+        private SailSheet _sheet;
         private Vector3[] _vertices, _normals;
         private float _boom, _camber, _luff, _heel, _hoist, _side = 1f, _sideTarget = 1f, _flutter;
         private bool _snap = true;
 
         public SailRigDef Rig => _rig;
         public bool IsWired => _sail != null && _mesh != null;
+
+        /// <summary>Which of the two wakes the water draws her: her rig's data says (<see cref="SailRigDef.WakesLikeARowedBoat"/>).</summary>
+        public bool IsRowed => isActiveAndEnabled && _rig != null && _rig.WakesLikeARowedBoat;
 
         /// <summary>The pose drawn this frame (tests and plates).</summary>
         public SailPose Drawn { get; private set; }
@@ -53,7 +57,9 @@ namespace HiddenHarbours.Boats
         {
             var own = Instantiate(rig.SailMesh);
             own.hideFlags = HideFlags.HideAndDontSave;
-            own.Mesh = Instantiate(rig.SailMesh.Mesh);
+            // A fitting that is not this rig's keeps its own mesh, and Configure refuses it out loud.
+            own.Mesh = rig.SailMesh.Mesh.vertexCount == SailRigMath.QuadCount(rig) * 4
+                ? new SailSheet(rig).BuildMesh(rig.SailMesh.Mesh) : Instantiate(rig.SailMesh.Mesh);
             own.Mesh.hideFlags = HideFlags.HideAndDontSave;
             own.Mesh.MarkDynamic();
             // Everywhere the boom and the cloth can reach, so no frame needs its bounds measured.
@@ -76,11 +82,12 @@ namespace HiddenHarbours.Boats
             _helmBar = GetComponent<HelmBarMeshLayer>();
             _mooring = GetComponent<BoatMooring>();
             _anchor = GetComponent<BoatAnchor>();
-            int corners = SailRigMath.QuadCount(rig) * 4;
+            _sheet = new SailSheet(rig);
+            int corners = (SailRigMath.FittingQuads + _sheet.QuadCount) * 4;
             if (_mesh != null && _mesh.vertexCount != corners)
             {
-                Debug.LogError($"[SailMeshLayer] '{rig.Id}': the baked sail holds {_mesh.vertexCount} corners and " +
-                               $"the rig lays {corners}. Re-bake the fitting. The sail is drawn as baked.");
+                Debug.LogError($"[SailMeshLayer] '{rig.Id}': the baked sail holds {rig.SailMesh.Mesh.vertexCount} corners and " +
+                               $"the rig lays {SailRigMath.QuadCount(rig) * 4}. Re-bake the fitting. The sail is drawn as baked.");
                 _sail = null;
                 return;
             }
@@ -89,6 +96,8 @@ namespace HiddenHarbours.Boats
                 _vertices = new Vector3[corners];
                 _normals = new Vector3[corners];
             }
+            // The mast throws a shadow with the hull; the sail and boom must throw theirs with it.
+            if (_sail is ISunShadowFitting shade) shade.CastsSunShadow = true;
             _snap = true;
             _hoist = 0f;
             Step(0f);
@@ -151,7 +160,7 @@ namespace HiddenHarbours.Boats
             Drawn = drawn;
             if (_driver != null) _driver.SetSailHeel(_heel);
 
-            SailRigMath.Lay(_rig, drawn, _flutter, RudderDegrees, _side, _vertices, _normals);
+            SailRigMath.LayDrawn(_rig, drawn, _flutter, RudderDegrees, _side, _sheet, _vertices, _normals);
             _mesh.SetVertices(_vertices, 0, _vertices.Length, KeepBounds);
             _mesh.SetNormals(_normals, 0, _normals.Length, KeepBounds);
         }

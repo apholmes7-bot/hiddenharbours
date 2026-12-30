@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using HiddenHarbours.Art;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using NUnit.Framework;
@@ -202,6 +203,41 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.Greater(WayKn, 1.5f, "and gathers way");
                     Object.DestroyImmediate(_boat.gameObject);
                 }
+        }
+
+        [UnityTest]
+        public IEnumerator HerSailThrowsAShadowWithHerMast_AndNoOtherFittingDoes()
+        {
+            Vector4 sun = Shader.GetGlobalVector("_SunDir");
+            float height = Shader.GetGlobalFloat("_SunElevation"), strength = Shader.GetGlobalFloat("_ShadowStrength");
+            try
+            {
+                yield return Launch(90f, 12f);
+                Shader.SetGlobalVector("_SunDir", new Vector4(0.7f, 0.7f, 0f, 0f));
+                Shader.SetGlobalFloat("_SunElevation", 0.5f);
+                Shader.SetGlobalFloat("_ShadowStrength", 1f);
+                yield return Sail(3f);
+                var caster = _boat.GetComponentInChildren<HullSunShadowCaster>();
+                Assert.IsNotNull(caster);
+                caster.Tick();
+                if (!caster.ShadowRenderer.enabled) Assert.Ignore("this machine draws no hull, so it throws no shadow");
+                foreach (var fitting in _boat.GetComponentsInChildren<IsoFacetPropRenderer>())
+                    Assert.AreEqual(fitting.gameObject.name == BoatHullSkinner.SailChildName, fitting.CastsSunShadow, fitting.gameObject.name);
+                MeshRenderer sail = caster.FittingShadowRenderer;
+                Assert.IsNotNull(sail);
+                Assert.IsTrue(sail.enabled);
+                Assert.AreSame(caster.ShadowRenderer.sharedMaterial, sail.sharedMaterial, "in the hull's own shade");
+                Assert.Greater(sail.GetComponent<MeshFilter>().sharedMesh.vertexCount, 0);
+                Shader.SetGlobalFloat("_SunElevation", 0f);
+                caster.Tick();
+                Assert.IsFalse(sail.enabled, "no sun, no shadow");
+            }
+            finally
+            {
+                Shader.SetGlobalVector("_SunDir", sun);
+                Shader.SetGlobalFloat("_SunElevation", height);
+                Shader.SetGlobalFloat("_ShadowStrength", strength);
+            }
         }
 
         [UnityTest]
