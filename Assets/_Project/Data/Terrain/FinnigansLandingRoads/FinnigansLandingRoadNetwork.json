@@ -1,5 +1,13 @@
-{"schema":"hidden-harbours/finnigans-road-network@1","what":"streets, lanes, walks and paths in the region's own metres","source":"tools/finnigans-landing/network.cjs over docs/art/rigs/main-port-city-kit/scene/plan.cjs","frame":{"origin":{"x":-640,"y":360},"grid":{"w":160,"h":90}},"routes":[
-{"id":"road.finnigans_main_street","cls":"town","crosswalk":"a","w":5.2,"bands":[{"role":"gutter","w":0.3,"z":-0.015},{"role":"kerb","w":0.16,"z":0.14},{"role":"walk","w":1.5,"z":0.125,"surf":"slab"}],"ends":"flat","pts":[[327,63.8],[140,63.8],[-20,63.8],[-260,63.8],[-354,63.8],[-364,63.8],[-374,63.4],[-384,60.6],[-393,51],[-398,36],[-400,20],[-401,0],[-401.6,-20],[-402,-42],[-402,-62],[-401,-82],[-399,-100],[-395.5,-114],[-388,-123.4],[-378,-127],[-368,-127.2],[-350,-127.2],[-324,-127.2]]},
+{"schema":"hidden-harbours/finnigans-road-network@1","what":"streets, lanes, walks and paths in the region's own metres","source":"tools/finnigans-landing/network.cjs over docs/art/rigs/main-port-city-kit/scene/plan.cjs","frame":{"origin":{"x":-640,"y":360},"grid":{"w":160,"h":90}},"crossings":[
+{"route":"road.finnigans_main_street","box":[-83.036,61.2,-80.636,66.4]},
+{"route":"road.finnigans_main_street","box":[-115.378,61.2,-112.978,66.4]},
+{"route":"road.finnigans_main_street","box":[-125.95,61.2,-123.55,66.4]},
+{"route":"road.finnigans_water_street","box":[-125.134,41.5,-122.734,47.1]},
+{"route":"road.finnigans_water_street","box":[-91.292,41.5,-88.892,47.1]},
+{"route":"road.finnigans_spindle_hill","box":[-121.85,68.049,-117.05,70.449]},
+{"route":"road.finnigans_spindle_hill","box":[-121.85,48.732,-117.05,51.132]},
+{"route":"road.finnigans_landing_street","box":[-88.05,48.734,-83.25,51.134]}],"routes":[
+{"id":"road.finnigans_main_street","cls":"town","crosswalk":"a","w":5.2,"bands":[{"role":"gutter","w":0.3,"z":-0.015},{"role":"kerb","w":0.16,"z":0.14},{"role":"walk","w":1.5,"z":0.125,"surf":"slab"}],"ends":"flat","pts":[[327,63.8],[140,63.8],[-20,63.8],[-260,63.8],[-354,63.8],[-364,63.8],[-374,63.4],[-384,60.6],[-393,51],[-398,36],[-400,20],[-401,0],[-401.6,-20],[-402,-42],[-402,-62],[-401,-82],[-399,-100],[-395.5,-114],[-388,-123.4],[-378,-127],[-368,-127.2],[-350,-127.2],[-324,-127.2]],"crossings":[450.55]},
 {"id":"lane.finnigans_back_lane","cls":"lane","surf":"setts","w":3.4,"zone":null,"crown":0,"ruts":null,"group":"setts","pts":[[-360,81.7],[355,81.7]]},
 {"id":"road.finnigans_boatyard_hill","cls":"town","crosswalk":"a","w":4.8,"stop":true,"bands":[{"role":"gutter","w":0.3,"z":-0.015},{"role":"kerb","w":0.16,"z":0.14},{"role":"walk","w":1.5,"z":0.125,"surf":"slab"}],"ends":"flat","pts":[[-263.6,285],[-260.6,285],[-258.737,284.755],[-257,284.035],[-255.509,282.891],[-254.365,281.4],[-253.645,279.663],[-253.4,277.8],[-253.4,271],[-253.4,65.6]]},
 {"id":"road.finnigans_water_street","cls":"town","crosswalk":"a","ends":"flat","walkSurf":"brick","bands":[{"role":"gutter","w":0.3,"z":-0.015},{"role":"kerb","w":0.16,"z":0.14},{"role":"walk","w":2.2,"z":0.125,"surf":"brick"}],"pts":[[-157.1,61],[-157.1,58],[-157.1,54],[-157.1,50],[-156.1,46.6],[-152.6,44.6],[-148.6,44.3],[-144,44.3],[-100,44.3],[-41,44.3]]},

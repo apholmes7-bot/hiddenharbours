@@ -148,7 +148,7 @@ function checkCarriageways(RK, net, routes, wx, wy) {
 // Q4, 10-24) follow the routes, so a route's index in the kit, and with it its seed, is the same with or without them
 // The fuel stop's lot (NMC H9, the owner's 11-14) follows them too, its routes overriding their class's group, priority,
 // strength, lift, wear, rag, camber and marks. Public roads and flares may also override priority.
-const KIT_FIELDS = ['id', 'cls', 'w', 'surf', 'bands', 'ends', 'group', 'pri', 'str', 'lift', 'wear', 'rag', 'camber', 'marks', 'crosswalk', 'crown', 'ruts', 'zone', 'stop', 'walkSurf'];
+const KIT_FIELDS = ['id', 'cls', 'w', 'surf', 'bands', 'ends', 'group', 'pri', 'str', 'lift', 'wear', 'rag', 'camber', 'marks', 'crosswalk', 'crossings', 'crown', 'ruts', 'zone', 'stop', 'walkSurf'];
 // the lot's groups the paint lands on: its asphalt and its flush concrete (not the raised islands or the kerbed walk)
 const FORECOURT_PAINTED = new Set(['fc_asphalt', 'fc_slab']);
 const FORECOURT_MARK0 = 57000;      // the paint's mark ids: past the kit's own (edge 1.., centre 20001.., crosswalk 50000.., stop 56000..)
