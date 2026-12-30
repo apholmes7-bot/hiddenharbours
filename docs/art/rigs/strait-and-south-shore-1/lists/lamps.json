@@ -1,0 +1,23 @@
+{
+ "schema": "hidden-harbours/strait-lamps@1",
+ "note": "every light of the night comes from one of these fittings, or from a ship. rhythm is written the way the game's own reader of lights takes it. at: where the lamp hangs on the map; heightM over the water or the ground there; reachM as the pictures use it, for the game side to tune.",
+ "rows": [
+  {"id":"lamp.stw_lane_1","mark":"mark.stw_lane_1","at":[2728.6,149.2],"heightM":3.43,"colour":"white","rhythm":"LFl W 10s","onOffSeconds":[2,8],"says":"one long white flash every 10 seconds","seenFromM":700,"burns":"day and night"},
+  {"id":"lamp.stw_north_road","mark":"mark.stw_north_road","at":[3508,452],"heightM":3.43,"colour":"white","rhythm":"Fl+LFl W 8s","onOffSeconds":[1,1,2,4],"says":"white, a short flash and a long one, every 8 seconds","seenFromM":700,"burns":"day and night"},
+  {"id":"lamp.ste_outside_road","mark":"mark.ste_outside_road","at":[3418,-284],"heightM":3.43,"colour":"white","rhythm":"LFl W 10s","onOffSeconds":[2,8],"says":"one long white flash every 10 seconds","seenFromM":700,"burns":"day and night"},
+  {"id":"lamp.ste_lane_2","mark":"mark.ste_lane_2","at":[3614,-157],"heightM":3.54,"colour":"red","rhythm":"Fl(2) R 6s","onOffSeconds":[1,1,1,3],"says":"two red flashes every 6 seconds","seenFromM":600,"burns":"day and night"},
+  {"id":"lamp.ste_lane_3","mark":"mark.ste_lane_3","at":[3938.3,-686],"heightM":3.43,"colour":"white","rhythm":"Fl+LFl W 8s","onOffSeconds":[1,1,2,4],"says":"white, a short flash and a long one, every 8 seconds","seenFromM":700,"burns":"day and night"},
+  {"id":"lamp.stw_light_vessel","at":[3420,150],"heightM":11,"colour":"white","rhythm":"Fl(3) W 20s","onOffSeconds":[1,1,1,1,1,15],"says":"a slow turning lamp: three white flashes every 20 seconds","seenFromM":1400,"burns":"from sundown to sunrise and in fog","on":"ship.stw_light_vessel"},
+  {"id":"lamp.stw_light_vessel.foredeck","piece":"lightship_w","at":[3411.31,150.01],"heightM":5.5,"type":"deckLight","colour":"#ffe2aa","reachM":8,"burns":"from sundown (21:30) to sunrise (05:30)","what":"a hooded lamp on the foremast over the windlass","on":"ship.stw_light_vessel"},
+  {"id":"lamp.stw_light_vessel.afterdeck","piece":"lightship_w","at":[3427.63,150],"heightM":3.75,"type":"deckLight","colour":"#ffe2aa","reachM":7,"burns":"from sundown (21:30) to sunrise (05:30)","what":"a hooded lamp over the door to the after deck","on":"ship.stw_light_vessel"},
+  {"id":"lamp.stw_light_vessel.anchor","piece":"lightship_w","at":[3411.28,150],"heightM":8.4,"type":"navigation","colour":"#ffffff","reachM":2.4,"burns":"from sundown (21:30) to sunrise (05:30)","what":"her anchor light, white all round","on":"ship.stw_light_vessel"},
+  {"id":"lamp.stw_sleeper.anchor_fore","piece":"ship_asleep_w","at":[3088.44,315.99],"heightM":18.9,"type":"navigation","colour":"#ffffff","reachM":3,"burns":"from sundown (21:30) to sunrise (05:30)","on":"ship.stw_sleeper"},
+  {"id":"lamp.stw_sleeper.anchor_aft","piece":"ship_asleep_w","at":[3162.34,315.99],"heightM":12.29,"type":"navigation","colour":"#ffffff","reachM":3,"burns":"from sundown (21:30) to sunrise (05:30)","on":"ship.stw_sleeper"},
+  {"id":"lamp.stw_sleeper.ladder_lamp","piece":"ship_asleep_w","at":[3118.75,310.79],"heightM":8.8,"type":"deckLight","colour":"#ffe2aa","reachM":8,"burns":"from sundown (21:30) to sunrise (05:30)","on":"ship.stw_sleeper"},
+  {"id":"lamp.stw_sleeper.window_6","piece":"ship_asleep_w","at":[3123.47,313.23],"heightM":15.82,"type":"incandescent","colour":"#ffcd80","reachM":2.6,"burns":"from sundown (21:30) to sunrise (05:30)","on":"ship.stw_sleeper"},
+  {"id":"keeper_house.lamp.bps_window","piece":"keeper_house","at":[1279.53,-1806.33],"heightM":1.45,"type":"incandescent","colour":"#ffcd80","reachM":5,"burns":"from sundown to sunrise, every night of the year, and in fog","what":"the paraffin lamp on the sill, the one light on this shore"},
+  {"id":"slip.lamp.bps_slip","piece":"lantern_post","at":[1299.81,-1812.79],"heightM":1.7,"type":"lamp","colour":"#ffc878","reachM":5,"burns":"only when a boat is expected or the keeper is on the slip, 19:00 to 23:00","what":"the storm lantern at the slip; not lit unless a boat is looked for"},
+  {"id":"keeper_lantern.lamp.bps_hand","piece":"keeper_lantern","at":[1286.15,-1809.87],"heightM":0.6,"type":"fire","colour":"#ffb060","reachM":4.5,"burns":"19:00 to 23:00, in the keeper's hand","what":"the lantern in the hand"},
+  {"id":"ships","what":"the ferries, tankers and cargo ships carry the lamps of their own kits (docs/art/rigs/cargo-fleet-1, harbour-mouth-1). The ferry that goes out leads with her stern and burns her second set (rev_*)."}
+ ]
+}

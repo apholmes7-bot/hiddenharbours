@@ -1,0 +1,33 @@
+{
+ "schema": "hidden-harbours/strait-sounds@1",
+ "note": "sounds you would expect. at: a place in the shared frame, or words; reachM: metres at which it is gone. There is no file for any of them.",
+ "rows": [
+  {"id":"sound.strait_open_water","what":"open water: a long low swell with no shore in it, your own hull, now and then a slap","at":"everywhere more than 200 m from land","when":"always; louder with the sea"},
+  {"id":"sound.lane_bell","what":"a slow bell with four clappers, no two strokes alike","at":[4113.5,-929.5],"reachM":460,"when":"struck by the buoy's own roll: every 4 to 12 s by the sea, silent in a glass calm"},
+  {"id":"sound.lane_whistle","what":"a low moan each time the swell lifts her","at":[3757.2,-434.4],"reachM":460,"when":"with each swell"},
+  {"id":"sound.bank_bell","what":"one deep note, and the sea decides when","at":[2140,-1010],"reachM":460,"when":"every 6 to 20 s"},
+  {"id":"sound.cold_hole_whistle","what":"two notes, low then high","at":[2700,-1030],"reachM":460,"when":"with the swell"},
+  {"id":"sound.fog_edge_whistle","what":"a short high whistle: here the fog begins","at":[3230,-1016],"reachM":460,"when":"with the swell"},
+  {"id":"sound.light_vessel_horn","what":"two deep blasts, felt in the chest close to","at":[3420,150],"reachM":460,"when":"every minute in fog"},
+  {"id":"sound.light_vessel_life","what":"a generator, a pan, a radio turned low, somebody laughing","at":[3420,150],"reachM":60,"when":"by day; at night only the generator"},
+  {"id":"sound.light_vessel_cable","what":"cable working in the hawse: a groan and a clank","at":[3420,150],"reachM":40,"when":"with the sea"},
+  {"id":"sound.bird_rock","what":"five hundred birds at once, a wall of sound that you smell before you hear","at":[3667,-155],"reachM":260,"when":"early spring to the Turn, sunrise to sundown; murmuring by night"},
+  {"id":"sound.seals","what":"moans and one snort","at":[3653,-160],"reachM":80,"when":"by day"},
+  {"id":"sound.rock_wash","what":"surge in the rock's gully: a drag, a boom","at":[3667,-155],"reachM":90,"when":"with the sea"},
+  {"id":"sound.whale_blow","what":"one long breath out, over still water","at":[3800,-560],"reachM":200,"when":"High Summer and the Turn"},
+  {"id":"sound.sleeper","what":"a galley fan, a dripping scupper, one voice singing low at night","at":[3120,316],"reachM":90,"when":"while she lies there"},
+  {"id":"sound.ferry_horn","what":"one long blast each, the two on different notes, as they pass","at":[3080,117],"reachM":460,"when":"12:20 every day"},
+  {"id":"sound.wreck_mast","what":"water sucking round a spar","at":[3352,30],"reachM":30,"when":"below half tide"},
+  {"id":"sound.fog_quiet","what":"near silence: the world outside the boat goes dull, your own engine comes closer","at":"Bell Bank, inside the face","when":"in the fog"},
+  {"id":"sound.wall_echo","what":"your engine, once more, half a second late: the trees send it back","at":"within 120 m of the wall of trees","when":"any engine"},
+  {"id":"sound.wall_wind","what":"wind in spruce tops: a long breath that does not match the sea","at":"the whole shore","reachM":150,"when":"with the wind"},
+  {"id":"sound.wall_wood","what":"one knock far back in the wood, and never a second","at":"the whole shore","reachM":200,"when":"rarely, at dusk; at most once an evening"},
+  {"id":"sound.raven","what":"a raven: two low notes and a click","at":[1318.9,-1799.6],"reachM":160,"when":"by day"},
+  {"id":"sound.loon","what":"a loon","at":[1330,-1836],"reachM":300,"when":"dusk and dawn, not in hard winter"},
+  {"id":"sound.keeper_axe","what":"an axe, a pause, a log falling in two","at":[1289.5,-1808.4],"reachM":150,"when":"08:00 to 11:00"},
+  {"id":"sound.keeper_house","what":"a stove door, a kettle","at":[1280,-1806.5],"reachM":14,"when":"06:00 to 23:00"},
+  {"id":"sound.slip","what":"poles knocking and a pawl on the winch","at":[1296,-1832],"reachM":30,"when":"when a boat comes up"},
+  {"id":"sound.brook","what":"brown water over stones","at":[1320,-1851],"reachM":45,"when":"always; louder in early spring, under ice in hard winter"},
+  {"id":"sound.edge_radio","what":"a crackle, then a quiet voice","at":"each edge of the world, third sign","when":"once each time"}
+ ]
+}

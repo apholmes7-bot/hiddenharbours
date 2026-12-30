@@ -1,0 +1,1088 @@
+{
+ "schema": "hidden-harbours/strait-plan@1",
+ "name": "The strait, Bell Bank and Burnt Point Shore: the plan",
+ "status": "proposed; no game file reads it yet",
+ "units": "metres in the shared world frame, x east, y north; `own` is the same place in the region's own metres, its centre at (0, 0). Heights are metres about mean sea, tide 2.2 up and 2.2 down",
+ "decode": "height = -72 + 96 x code / 65535, sixteen bits, north at the top",
+ "regions": [
+  {
+   "id": "region.strait_west",
+   "name": "Strait West",
+   "rect": [
+    2280,
+    60,
+    3520,
+    1100
+   ],
+   "centre": [2900, 580],
+   "size": [1240, 1040],
+   "chart": "STW",
+   "soundings": {
+    "file": "StraitWest_HeightTex_plan.png",
+    "texels": [620, 520],
+    "metresPerTexel": 2,
+    "range": [-32.616, 0.178],
+    "waterShare": 1,
+    "fileBytes": 546381,
+    "fileSha256": "d5baa2bc051d0a3f3965d518b3f720aa44bdef7c360d7cd713d9f39062f58388"
+   }
+  },
+  {
+   "id": "region.strait_east",
+   "name": "Strait East",
+   "rect": [
+    3320,
+    -1180,
+    4360,
+    60
+   ],
+   "centre": [3840, -560],
+   "size": [1040, 1240],
+   "chart": "STE",
+   "soundings": {
+    "file": "StraitEast_HeightTex_plan.png",
+    "texels": [520, 620],
+    "metresPerTexel": 2,
+    "range": [-55.65, 11],
+    "waterShare": 1,
+    "fileBytes": 577848,
+    "fileSha256": "5a5b0cbc8808bdd9b4c984990ac0189e540b2f253ca5db823f955682f7de5efb"
+   }
+  },
+  {
+   "id": "region.bell_bank",
+   "name": "Bell Bank",
+   "rect": [
+    1900,
+    -1480,
+    3320,
+    -460
+   ],
+   "centre": [2610, -970],
+   "size": [1420, 1020],
+   "chart": "SMO",
+   "once": "region.smother in the East Point papers",
+   "soundings": {
+    "file": "BellBank_HeightTex_plan.png",
+    "texels": [710, 510],
+    "metresPerTexel": 2,
+    "range": [-62.286, -4],
+    "waterShare": 1,
+    "fileBytes": 664662,
+    "fileSha256": "43c2d752336818b1c4ad8b37250a6e86d0131cc47005424dbb4187d8aae72eff"
+   }
+  },
+  {
+   "id": "region.burnt_point_shore",
+   "name": "Burnt Point Shore",
+   "rect": [
+    380,
+    -2000,
+    2280,
+    -1480
+   ],
+   "centre": [1330, -1740],
+   "size": [1900, 520],
+   "chart": "SSH",
+   "soundings": {
+    "file": "BurntPointShore_HeightTex_plan.png",
+    "texels": [950, 260],
+    "metresPerTexel": 2,
+    "range": [-70, 9.641],
+    "waterShare": 0.554,
+    "fileBytes": 321725,
+    "fileSha256": "b2842648ae9b30036c3a3ec79e705b6ecbb85e75b30bc7ac6370c1a06448d167"
+   }
+  }
+ ],
+ "cove": {
+  "file": "BurntPointCove_HeightTex_plan.png",
+  "texels": [560, 480],
+  "metresPerTexel": 0.5,
+  "range": [-7.034, 9.66],
+  "waterShare": 0.336,
+  "fileBytes": 416845,
+  "fileSha256": "83e43e891b13db22c8935898defdea818a37ded15d30d4d09ce6424abb265c1d",
+  "rect": [
+   1180,
+   -1960,
+   1460,
+   -1720
+  ]
+ },
+ "doors": [
+  {
+   "region": "region.strait_west",
+   "side": "w",
+   "from": 60,
+   "to": 498,
+   "neighbour": "region.harbour_mouth",
+   "how": "sea",
+   "neighbourIs": "drawn"
+  },
+  {
+   "region": "region.strait_west",
+   "side": "s",
+   "from": 2280,
+   "to": 2860,
+   "neighbour": "region.east_point",
+   "how": "sea",
+   "neighbourIs": "drawn"
+  },
+  {
+   "region": "region.strait_west",
+   "side": "s",
+   "from": 3320,
+   "to": 3520,
+   "neighbour": "region.strait_east",
+   "how": "sea",
+   "neighbourIs": "ours"
+  },
+  {
+   "region": "region.strait_west",
+   "side": "n",
+   "from": 2280,
+   "to": 3320,
+   "neighbour": "region.martin_islands",
+   "how": "sea",
+   "neighbourIs": "chart only"
+  },
+  {
+   "region": "region.strait_west",
+   "side": "n",
+   "from": 3320,
+   "to": 3520,
+   "neighbour": "region.gannet_head",
+   "how": "sea",
+   "neighbourIs": "chart only"
+  },
+  {
+   "region": "region.strait_west",
+   "side": "e",
+   "from": 60,
+   "to": 1100,
+   "neighbour": "region.the_banks",
+   "how": "sea",
+   "neighbourIs": "chart only"
+  },
+  {
+   "region": "region.strait_east",
+   "side": "n",
+   "from": 3520,
+   "to": 4360,
+   "neighbour": "region.the_banks",
+   "how": "sea",
+   "neighbourIs": "chart only"
+  },
+  {
+   "region": "region.strait_east",
+   "side": "e",
+   "from": -1180,
+   "to": -652,
+   "neighbour": "region.new_scotland",
+   "how": "sea",
+   "neighbourIs": "drawn"
+  },
+  {
+   "region": "region.strait_east",
+   "side": "e",
+   "from": -652,
+   "to": -92,
+   "neighbour": "region.new_scotland",
+   "how": "sea",
+   "neighbourIs": "will meet ours"
+  },
+  {
+   "region": "region.strait_east",
+   "side": "w",
+   "from": -1180,
+   "to": -460,
+   "neighbour": "region.bell_bank",
+   "how": "sea",
+   "neighbourIs": "ours"
+  },
+  {
+   "region": "region.bell_bank",
+   "side": "w",
+   "from": -1480,
+   "to": -460,
+   "neighbour": "region.shag_rocks",
+   "how": "sea",
+   "neighbourIs": "chart only"
+  },
+  {
+   "region": "region.bell_bank",
+   "side": "s",
+   "from": 1900,
+   "to": 2280,
+   "neighbour": "region.burnt_point_shore",
+   "how": "sea",
+   "neighbourIs": "ours"
+  },
+  {
+   "region": "region.bell_bank",
+   "side": "n",
+   "from": 1900,
+   "to": 2860,
+   "neighbour": "region.east_point",
+   "how": "shut: cliffs, no landing",
+   "neighbourIs": "drawn"
+  },
+  {
+   "region": "region.burnt_point_shore",
+   "side": "n",
+   "from": 380,
+   "to": 1900,
+   "neighbour": "region.shag_rocks",
+   "how": "sea",
+   "neighbourIs": "chart only"
+  }
+ ],
+ "keptFree": [
+  {
+   "id": "kept.east_point_pier",
+   "for": "region.east_point",
+   "at": [2711, 72],
+   "box": [
+    2641,
+    60,
+    2781,
+    95
+   ],
+   "pierNorthAtMost": 75,
+   "ship": {
+    "long": 110,
+    "wide": 17.4,
+    "needs": 7.5
+   },
+   "what": "water kept free for a cargo pier that East Point may build, and for one ship along its north side"
+  }
+ ],
+ "lane": {
+  "id": "lane.strait",
+  "pts": [
+   [2280, 179],
+   [2400, 179],
+   [3380, 90],
+   [3401.6, 60],
+   [4180, -1022],
+   [4360, -1022]
+  ],
+  "metres": 2654,
+  "half": 45,
+  "keep": "two ways, one each side of the middle, passing port side to port side. The middle of each way lies 12 m off at both doors, where the neighbours set it, and 26 m off between metre 250 and metre 2450, so that a ferry of 15 m beam clears a buoy that stands in the middle",
+  "measured": 2653.903
+ },
+ "roads": [
+  {
+   "id": "road.harbour_mouth",
+   "to": "the Harbour Mouth and the city",
+   "pts": [
+    [3380, 90],
+    [2400, 179],
+    [2280, 179]
+   ],
+   "mark": "mark.stw_lane_1",
+   "who": "every ship, both ferries"
+  },
+  {
+   "id": "road.new_scotland",
+   "to": "New Scotland",
+   "pts": [
+    [3380, 90],
+    [3401.6, 60],
+    [4180, -1022],
+    [4360, -1022]
+   ],
+   "mark": "mark.ste_lane_2",
+   "who": "tankers, cargo ships, both ferries"
+  },
+  {
+   "id": "road.north",
+   "to": "the Banks, Gannet Head and Hollett's Harbour",
+   "pts": [
+    [3380, 90],
+    [3440, 230],
+    [3520, 420],
+    [3780, 790],
+    [4000, 1100]
+   ],
+   "mark": "mark.stw_north_road",
+   "who": "cargo ships, draggers, longliners"
+  },
+  {
+   "id": "road.outside",
+   "to": "Port Harding and Port St. Aubin, by the deep water south of everything",
+   "pts": [
+    [3401.6, 60],
+    [3440, -200],
+    [3330, -620],
+    [2700, -1200],
+    [2300, -1330],
+    [1900, -1377]
+   ],
+   "mark": "mark.ste_outside_road",
+   "who": "cargo ships too deep for the bay"
+  }
+ ],
+ "smallroads": [
+  {
+   "id": "road.sand_run",
+   "to": "the Martin Islands",
+   "pts": [
+    [2280, 179],
+    [2400, 190],
+    [2720, 640],
+    [2790, 1100]
+   ],
+   "who": "boats under 40 m"
+  },
+  {
+   "id": "road.fog",
+   "to": "home by Bell Bank",
+   "pts": [
+    [4360, -1022],
+    [3320, -1000],
+    [2650, -1000],
+    [2140, -980],
+    [1900, -960]
+   ],
+   "who": "boats that steer by ear"
+  },
+  {
+   "id": "road.burnt_point",
+   "to": "Burnt Point Shore",
+   "pts": [
+    [2140, -980],
+    [2000, -1200],
+    [1900, -1420],
+    [1560, -1545],
+    [1338, -1590],
+    [1336, -1690],
+    [1350, -1762],
+    [1354, -1802],
+    [1343, -1828],
+    [1312, -1834]
+   ],
+   "who": "anything that floats in 1.7 m at the lowest tide"
+  }
+ ],
+ "marks": [
+  {
+   "id": "mark.stw_lane_1",
+   "name": "lane buoy 1",
+   "kind": "fairway",
+   "piece": "lane_lit",
+   "at": [2728.6, 149.2],
+   "light": {
+    "colour": "white",
+    "text": "LFl W 10s",
+    "beat": [2, 8],
+    "say": "one long white flash every 10 seconds",
+    "sees": 700
+   },
+   "region": "region.strait_west",
+   "own": [-171.4, -430.8],
+   "depthAtLowTide": 11.799,
+   "lane": {
+    "along": 450,
+    "off": 0,
+    "side": "middle"
+   }
+  },
+  {
+   "id": "mark.stw_gate_can",
+   "name": "the far-end can",
+   "kind": "can",
+   "piece": "lane_can",
+   "at": [3017, 78],
+   "why": "foul ground off the north side of East Point's far end",
+   "region": "region.strait_west",
+   "own": [117, -502],
+   "depthAtLowTide": 10.017,
+   "lane": {
+    "along": 744,
+    "off": 45,
+    "side": "south or west"
+   }
+  },
+  {
+   "id": "mark.stw_gate_cone",
+   "name": "the far-end cone",
+   "kind": "cone",
+   "piece": "lane_cone",
+   "at": [3021, 169],
+   "why": "the south edge of the waiting ground",
+   "region": "region.strait_west",
+   "own": [121, -411],
+   "depthAtLowTide": 12.147,
+   "lane": {
+    "along": 739,
+    "off": 46,
+    "side": "north or east"
+   }
+  },
+  {
+   "id": "mark.ste_wreck",
+   "name": "the wreck buoy",
+   "kind": "danger",
+   "piece": "wreck_buoy",
+   "at": [3366, 14],
+   "why": "the schooner on the bottom; her mast shows only at low water",
+   "light": null,
+   "region": "region.strait_east",
+   "own": [-474, 574],
+   "depthAtLowTide": 18.995,
+   "lane": {
+    "along": 1158,
+    "off": 56,
+    "side": "south or west"
+   }
+  },
+  {
+   "id": "mark.stw_north_road",
+   "name": "the north road buoy",
+   "kind": "fairway",
+   "piece": "lane_lit",
+   "at": [3508, 452],
+   "light": {
+    "colour": "white",
+    "text": "Fl+LFl W 8s",
+    "beat": [
+     1,
+     1,
+     2,
+     4
+    ],
+    "say": "white, a short flash and a long one, every 8 seconds",
+    "sees": 700
+   },
+   "chart": "bank_w",
+   "region": "region.strait_west",
+   "own": [608, -128],
+   "depthAtLowTide": 26.272,
+   "lane": {
+    "along": 1104,
+    "off": 384,
+    "side": "north or east"
+   }
+  },
+  {
+   "id": "mark.ste_outside_road",
+   "name": "the outside road buoy",
+   "kind": "fairway",
+   "piece": "lane_lit",
+   "at": [3418, -284],
+   "light": {
+    "colour": "white",
+    "text": "LFl W 10s",
+    "beat": [2, 8],
+    "say": "one long white flash every 10 seconds",
+    "sees": 700
+   },
+   "region": "region.strait_east",
+   "own": [-422, 276],
+   "depthAtLowTide": 35.042,
+   "lane": {
+    "along": 1430,
+    "off": 188,
+    "side": "south or west"
+   }
+  },
+  {
+   "id": "mark.ste_lane_2",
+   "name": "lane buoy 2, the rock buoy",
+   "kind": "cone",
+   "piece": "lane_lit_cone",
+   "at": [3614, -157],
+   "why": "the bird rock",
+   "light": {
+    "colour": "red",
+    "text": "Fl(2) R 6s",
+    "beat": [
+     1,
+     1,
+     1,
+     3
+    ],
+    "say": "two red flashes every 6 seconds",
+    "sees": 600
+   },
+   "moved": "the chart has it in the middle of the lane; a red light belongs on a side mark, so it stands 46 m north-east of there, before the rock",
+   "region": "region.strait_east",
+   "own": [-226, 403],
+   "depthAtLowTide": 22.296,
+   "lane": {
+    "along": 1441,
+    "off": 46,
+    "side": "north or east"
+   }
+  },
+  {
+   "id": "mark.ste_rock_can",
+   "name": "the can across from the rock",
+   "kind": "can",
+   "piece": "lane_can",
+   "at": [3539, -210],
+   "why": "the far side of the rock's narrow place",
+   "region": "region.strait_east",
+   "own": [-301, 350],
+   "depthAtLowTide": 31.503,
+   "lane": {
+    "along": 1440,
+    "off": 46,
+    "side": "south or west"
+   }
+  },
+  {
+   "id": "mark.ste_whistle",
+   "name": "the whistle buoy",
+   "kind": "fairway",
+   "piece": "lane_whistle",
+   "at": [3757.2, -434.4],
+   "sound": "a low moan each time the swell lifts her",
+   "region": "region.strait_east",
+   "own": [-82.8, 125.6],
+   "depthAtLowTide": 45.19,
+   "lane": {
+    "along": 1750,
+    "off": 0,
+    "side": "middle"
+   }
+  },
+  {
+   "id": "mark.ste_lane_3",
+   "name": "lane buoy 3",
+   "kind": "fairway",
+   "piece": "lane_lit",
+   "at": [3938.3, -686],
+   "light": {
+    "colour": "white",
+    "text": "Fl+LFl W 8s",
+    "beat": [
+     1,
+     1,
+     2,
+     4
+    ],
+    "say": "white, a short flash and a long one, every 8 seconds",
+    "sees": 700
+   },
+   "region": "region.strait_east",
+   "own": [98.3, -126],
+   "depthAtLowTide": 42.209,
+   "lane": {
+    "along": 2060,
+    "off": 0,
+    "side": "middle"
+   }
+  },
+  {
+   "id": "mark.ste_landfall",
+   "name": "the landfall bell",
+   "kind": "fairway",
+   "piece": "lane_bell",
+   "at": [4113.5, -929.5],
+   "sound": "a slow bell, four clappers, no two strokes alike",
+   "region": "region.strait_east",
+   "own": [273.5, -369.5],
+   "depthAtLowTide": 37.439,
+   "lane": {
+    "along": 2360,
+    "off": 0,
+    "side": "middle"
+   }
+  },
+  {
+   "id": "mark.bbk_edge",
+   "name": "the edge buoy",
+   "kind": "fairway",
+   "piece": "lane_whistle",
+   "at": [3230, -1016],
+   "sound": "a short high whistle: here the fog begins",
+   "region": "region.bell_bank",
+   "own": [620, -46],
+   "depthAtLowTide": 51.894
+  },
+  {
+   "id": "mark.bbk_cold_hole",
+   "name": "the cold-hole whistle",
+   "kind": "fairway",
+   "piece": "lane_whistle",
+   "at": [2700, -1030],
+   "sound": "two notes, low then high",
+   "region": "region.bell_bank",
+   "own": [90, -60],
+   "depthAtLowTide": 58.885
+  },
+  {
+   "id": "mark.bbk_bell",
+   "name": "Bell Bank's bell",
+   "kind": "fairway",
+   "piece": "bank_bell",
+   "at": [2140, -1010],
+   "sound": "one deep note, and the sea decides when",
+   "region": "region.bell_bank",
+   "own": [-470, -40],
+   "depthAtLowTide": 6.8
+  },
+  {
+   "id": "mark.bps_perch",
+   "name": "the perch",
+   "kind": "perch",
+   "piece": "perch",
+   "at": [1344, -1800],
+   "why": "the ledge off Burnt Point's tip",
+   "keep": "a spruce pole with its top left on. Keep it on your right hand going in",
+   "region": "region.burnt_point_shore",
+   "own": [14, -60],
+   "depthAtLowTide": 0.484
+  }
+ ],
+ "lightvessel": {
+  "id": "ship.stw_light_vessel",
+  "at": [3420, 150],
+  "length": 35,
+  "swing": 8,
+  "head": "into the wind; two anchors hold her so that she hardly moves",
+  "lies": 28.7,
+  "light": {
+   "colour": "white",
+   "text": "Fl(3) W 20s",
+   "beat": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    15
+   ],
+   "say": "a slow turning lamp: three white flashes every 20 seconds",
+   "sees": 1400,
+   "heightM": 11
+  },
+  "horn": "two deep blasts every minute in fog",
+  "crew": "six: the master, the mate, the lamp man, the engine man, the cook, and a deckhand who fishes over the stern",
+  "moved": "ten metres from the chart's point, so that she lies clear of both ways at the bend",
+  "region": "region.strait_west",
+  "own": [520, -430],
+  "lane": {
+   "along": 1104,
+   "off": 72,
+   "side": "north or east"
+  }
+ },
+ "birdrock": {
+  "id": "rock.ste_bird",
+  "at": [3667, -155],
+  "size": [38, 14],
+  "top": 13,
+  "sizeSays": "on the map; she is 22 m deep, and depth is drawn at 0.643",
+  "why": "the only dry thing in Strait East; gannets, kittiwakes, murres; white ledges",
+  "own": [-173, 405],
+  "lane": {
+   "along": 1471,
+   "off": 90,
+   "side": "north or east"
+  }
+ },
+ "wreck": {
+  "id": "wreck.ste_schooner",
+  "at": [3352, 30],
+  "lies": "on her side, in 21 m",
+  "mast": {
+   "top": -0.5,
+   "says": "stands 1.7 m out at the lowest tide, is awash at half tide and gone at high water"
+  },
+  "own": [-488, 590],
+  "lane": {
+   "along": 1136,
+   "off": 58,
+   "side": "south or west"
+  }
+ },
+ "anchorage": {
+  "id": "anchorage.stw_waiting",
+  "name": "the waiting ground",
+  "at": [3120, 316],
+  "radius": 150,
+  "bed": -19.6,
+  "bottom": "blue mud, good holding",
+  "for": "ships that wait for their tide: the bar at the Martin Islands, the dry dock at New Scotland, the flats before Port Harding",
+  "ship": {
+   "id": "ship.stw_sleeper",
+   "length": 88,
+   "lights": "a white light forward and one aft, a lamp over the ladder; no bow wave, no smoke but the galley's"
+  },
+  "own": [220, -264],
+  "lane": {
+   "along": 825,
+   "off": 202,
+   "side": "north or east"
+  }
+ },
+ "danbuoys": [
+  {
+   "id": "gear.ste_long_string",
+   "at": [
+    [3700, -640],
+    [3738, -668],
+    [3774, -699],
+    [3808, -732],
+    [3841, -768],
+    [3872, -806]
+   ],
+   "what": "a longline on the shell bottom: six flag buoys, one at each end with two flags"
+  },
+  {
+   "id": "gear.bbk_nets",
+   "at": [
+    [2360, -900],
+    [2392, -906],
+    [2424, -909],
+    [2456, -910]
+   ],
+   "what": "four flag buoys on a string of gill nets at the thin edge of the fog"
+  }
+ ],
+ "driftlines": [
+  {
+   "id": "drift.stw_tide_line",
+   "pts": [
+    [3064, 86],
+    [3078, 118],
+    [3086, 150],
+    [3102, 200],
+    [3110, 262],
+    [3140, 330],
+    [3150, 410]
+   ],
+   "what": "the tide line: green water meets blue; weed, feathers, a log, a lost hatch board"
+  },
+  {
+   "id": "drift.stw_sand_seam",
+   "pts": [
+    [2560, 850],
+    [2660, 866],
+    [2770, 858],
+    [2860, 880]
+   ],
+   "what": "the seam on the sand run"
+  },
+  {
+   "id": "drift.bbk_edge",
+   "pts": [
+    [3190, -700],
+    [3206, -780],
+    [3196, -870],
+    [3214, -950]
+   ],
+   "what": "a line of weed along the foot of the fog"
+  }
+ ],
+ "watched": [
+  {
+   "id": "watch.ste_deep",
+   "at": [3800, -560],
+   "radius": 120,
+   "what": "minke and humpback whales over the deepest water, High Summer and the Turn"
+  },
+  {
+   "id": "watch.stw_porpoise",
+   "at": [3080, 140],
+   "radius": 90,
+   "what": "porpoise at the tide line, all year but for the ice"
+  },
+  {
+   "id": "watch.ste_seals",
+   "at": [3653, -160],
+   "radius": 22,
+   "what": "seals on the rock's low ledge"
+  }
+ ],
+ "fog": {
+  "id": "fog.bell_bank",
+  "face": [
+   [3180, -440],
+   [3232, -560],
+   [3246, -720],
+   [3226, -880],
+   [3244, -1016],
+   [3262, -1180],
+   [3236, -1330],
+   [3190, -1500]
+  ],
+  "back": [
+   [1880, -440],
+   [1864, -700],
+   [1890, -1000],
+   [1850, -1250],
+   [1880, -1500]
+  ],
+  "thickOver": 70,
+  "lid": 18,
+  "hours": [
+   [0, 0.9],
+   [5, 1],
+   [9, 1],
+   [12, 0.72],
+   [14, 0.55],
+   [17, 0.7],
+   [20, 0.9],
+   [24, 0.9]
+  ],
+  "say": "thickest from five to nine in the morning, thinnest about two in the afternoon. A south-west wind feeds it; a north-west wind lifts it to a low grey lid; winter mornings turn it to smoke on the water",
+  "sight": "thick: 18 m. thin: 60 m. in the face: 35 m"
+ },
+ "bottoms": {
+  "sand": "rippled sand",
+  "mud": "blue mud",
+  "shell": "gravel and old shell",
+  "grey": "soft grey mud",
+  "hole": "the cold hole: black ooze",
+  "rock": "rock and kelp",
+  "stones": "stones"
+ },
+ "landing": {
+  "id": "cove.bps",
+  "window": [
+   1180,
+   -1960,
+   1460,
+   -1720
+  ],
+  "sayWidth": "the pool is 33 to 36 m across, the way in 32 m, between the high-water lines",
+  "shore": [
+   [1100, -1798],
+   [1140, -1802],
+   [1172, -1799],
+   [1204, -1804],
+   [1230, -1801],
+   [1254, -1794],
+   [1276, -1790],
+   [1300, -1788],
+   [1322, -1792],
+   [1337, -1799],
+   [1342, -1806],
+   [1336, -1812],
+   [1322, -1815],
+   [1306, -1816],
+   [1290, -1817],
+   [1274, -1820],
+   [1262, -1827],
+   [1257, -1835],
+   [1260, -1843],
+   [1272, -1848],
+   [1290, -1850],
+   [1306, -1849],
+   [1318, -1852],
+   [1330, -1850],
+   [1343, -1847],
+   [1355, -1842],
+   [1363, -1834],
+   [1367, -1824],
+   [1368, -1812],
+   [1375, -1801],
+   [1393, -1793],
+   [1424, -1788],
+   [1450, -1786],
+   [1480, -1782],
+   [1540, -1772],
+   [1590, -1768]
+  ],
+  "tip": [1342, -1806],
+  "pool": [1312, -1833],
+  "way": {
+   "pts": [
+    [1332, -1560],
+    [1336, -1690],
+    [1350, -1762],
+    [1354, -1802],
+    [1343, -1828],
+    [1312, -1834],
+    [1288, -1834]
+   ],
+   "half": 6,
+   "bed": -4.4,
+   "side": 2.2
+  },
+  "brook": {
+   "id": "brook.bps",
+   "pts": [
+    [1320, -1851],
+    [1325, -1870],
+    [1335, -1892],
+    [1327, -1916],
+    [1312, -1940],
+    [1310, -1962]
+   ],
+   "width": 2.6,
+   "z": [
+    2.3,
+    2.9,
+    3.7,
+    4.4,
+    5,
+    5.5
+   ],
+   "says": "brown as tea, and never dry"
+  },
+  "slip": {
+   "id": "slip.bps",
+   "head": [1296, -1812.5],
+   "foot": [1296, -1832],
+   "width": 3.4,
+   "top": 2.9,
+   "low": -2.5,
+   "says": "spruce poles on a rock bed; any boat to 12 m may be winched up it, and a skiff finds water at its foot at the lowest tide"
+  },
+  "mooring": {
+   "id": "mooring.bps",
+   "at": [1322, -1833],
+   "bed": -4.4,
+   "takes": "one boat to 14 m"
+  },
+  "house": {
+   "id": "lot.bps_keeper",
+   "what": "the keeper's house: one and a half rooms, squared logs, one lit window",
+   "at": [1280, -1806.5],
+   "size": [7.2, 5.2],
+   "z": 3.6,
+   "door": [1281.4, -1806.5]
+  },
+  "shed": {
+   "id": "lot.bps_store",
+   "what": "the boat shed: nets, oil, rope, dry wood",
+   "at": [1306.5, -1806],
+   "size": [4.6, 3.8],
+   "z": 3.4,
+   "door": [1306.5, -1806]
+  },
+  "privy": {
+   "id": "lot.bps_privy",
+   "what": "the outhouse",
+   "at": [1269.4, -1803],
+   "size": [1.3, 1.3],
+   "z": 3.9,
+   "door": [1269.4, -1803]
+  },
+  "paths": [
+   {
+    "id": "path.bps_slip",
+    "name": "house to slip",
+    "width": 1.4,
+    "pts": [
+     [1281.4, -1807.4],
+     [1284, -1809.4],
+     [1290, -1811],
+     [1296, -1811.6]
+    ]
+   },
+   {
+    "id": "path.bps_shed",
+    "name": "slip to shed",
+    "width": 1.2,
+    "pts": [
+     [1296, -1811.6],
+     [1301, -1809.4],
+     [1306.5, -1807]
+    ]
+   },
+   {
+    "id": "path.bps_tip",
+    "name": "out among the burnt trunks to the tip",
+    "width": 0.9,
+    "pts": [
+     [1306.5, -1807],
+     [1313, -1805.6],
+     [1322, -1803.4],
+     [1331, -1803.6],
+     [1336.5, -1804.4]
+    ]
+   },
+   {
+    "id": "path.bps_privy",
+    "name": "to the outhouse",
+    "width": 0.8,
+    "pts": [
+     [1281.4, -1807.4],
+     [1275, -1807.6],
+     [1269.4, -1804.2]
+    ]
+   },
+   {
+    "id": "path.bps_water",
+    "name": "round the head of the pool to the brook",
+    "width": 0.8,
+    "pts": [
+     [1266, -1822],
+     [1254.4, -1831],
+     [1254.6, -1844],
+     [1266, -1852.6],
+     [1290, -1854.6],
+     [1308, -1853.8],
+     [1316.5, -1855.6]
+    ]
+   }
+  ],
+  "road": {
+   "id": "road.bps_wood",
+   "name": "the wood road",
+   "width": 2.6,
+   "pts": [
+    [1284, -1811.6],
+    [1274, -1812.2],
+    [1264, -1813.6],
+    [1252, -1816.6],
+    [1238, -1821],
+    [1224, -1827],
+    [1212, -1834.6],
+    [1206, -1842]
+   ],
+   "under": [1258, -1815],
+   "end": [1206, -1842],
+   "says": "it goes in under the trees, bends twice, and stops at a spruce that stands in the middle of the ruts and is older than the road"
+  },
+  "burnt": {
+   "id": "wood.bps_burnt",
+   "poly": [
+    [1300, -1797],
+    [1312, -1794],
+    [1326, -1796],
+    [1335, -1801],
+    [1337, -1807],
+    [1326, -1810],
+    [1312, -1809.6],
+    [1311, -1802]
+   ],
+   "says": "old trunks, silver and black, moss to the knee, fireweed between them, young birch coming"
+  },
+  "clearing": [
+   [1262, -1800],
+   [1276, -1794],
+   [1300, -1792],
+   [1320, -1796],
+   [1336, -1801],
+   [1341, -1806],
+   [1336, -1812],
+   [1300, -1816],
+   [1274, -1820],
+   [1262, -1827],
+   [1258, -1821],
+   [1259, -1810]
+  ]
+ },
+ "forest": {
+  "id": "wood.bps_wall",
+  "from": 380,
+  "to": 2280,
+  "steps": [
+   [3.2, 1.6],
+   [6.5, 3.4],
+   [11, 6.4],
+   [17, 10.5],
+   [26, 14.5]
+  ],
+  "say": "metres behind the high-water line, height of the tallest tree allowed there"
+ }
+}
