@@ -94,7 +94,7 @@ namespace HiddenHarbours.Tests.EditMode
                 else profiles.Add(f);
             }
             Assert.AreEqual(2, curves.Count, "One Def for each candidate hydrodynamic class.");
-            Assert.AreEqual(57, hulls.Count, "56 plus the lobster carrier: deliberately review content coverage.");
+            Assert.AreEqual(58, hulls.Count, "56 plus the lobster carrier and the sailing dinghy: deliberately review content coverage.");
             Assert.AreEqual(hulls.Count, profiles.Count, "Every hull needs exactly one separate binding.");
             CollectionAssert.AreEquivalent(new[] { "fuelcurve.displacement", "fuelcurve.planing" },
                 curves.Values.Select(c => c["Id"]));
@@ -125,8 +125,8 @@ namespace HiddenHarbours.Tests.EditMode
                         Number(c, "PlaningExponent"))
                 });
             }
-            // The mussel boat and lobster carrier both use displacement diesels.
-            Assert.AreEqual(43, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Displacement));
+            // The mussel boat and lobster carrier both use displacement diesels; the sailing dinghy has no engine.
+            Assert.AreEqual(44, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Displacement));
             Assert.AreEqual(14, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Planing));
             return result.OrderBy(h => h.Id, StringComparer.Ordinal).ToArray();
         }
@@ -184,8 +184,9 @@ namespace HiddenHarbours.Tests.EditMode
             }
             if (!hull.HasFuelEngine)
             {
-                Assert.That(hull.Id, Is.EqualTo("boat.dory").Or.EqualTo("boat.sea_kayak").Or.EqualTo("boat.canoe"),
-                    "The only other fuel-free hulls are rowed or paddled.");
+                Assert.That(hull.Id, Is.EqualTo("boat.dory").Or.EqualTo("boat.sea_kayak").Or.EqualTo("boat.canoe")
+                        .Or.EqualTo("boat.sailing_dinghy"),
+                    "The only other fuel-free hulls are rowed, paddled or sailed.");
                 Assert.AreEqual(0f, hull.Capacity);
                 Assert.AreEqual(0f, halfRate);
                 Assert.AreEqual(0f, fullRate);
@@ -300,7 +301,7 @@ namespace HiddenHarbours.Tests.EditMode
             var profiles = UnityEditor.AssetDatabase.FindAssets("t:FuelSpeedProfileDef", new[] { "Assets/_Project/Data" })
                 .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<FuelSpeedProfileDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(g)))
                 .ToArray();
-            Assert.AreEqual(57, hulls.Count); // 56 plus the lobster carrier.
+            Assert.AreEqual(58, hulls.Count); // 56 plus the lobster carrier and the sailing dinghy.
             Assert.AreEqual(hulls.Count, profiles.Length);
             var seen = new HashSet<string>();
             foreach (var p in profiles)

@@ -164,6 +164,10 @@ namespace HiddenHarbours.Boats
         /// picture. Read by the HUD and by a presenter posing the rig; never written by them.</summary>
         public SailWind LastSailWind { get; private set; }
 
+        /// <summary>The physics time of the last sail step, manned or drifting: how a presenter knows she is
+        /// being sailed at all. Negative infinity before the first.</summary>
+        public float LastSailStepTime { get; private set; } = float.NegativeInfinity;
+
         /// <summary>What the polar promised at that wind, knots. 0 in the no-go and 0 becalmed.</summary>
         public float LastSailTargetKn { get; private set; }
 
@@ -1226,6 +1230,7 @@ namespace HiddenHarbours.Boats
             // this reads the sim's WindVector and Core's own apparent maths, and adds neither.
             SailWind wind = SailDrive.ResolveWind(env.WindVector, fwd, vel);
             LastSailWind = wind;
+            LastSailStepTime = Time.fixedTime;
 
             float targetKn = SailDrive.TargetSpeedKn(_hull.SailPolar, wind.TrueAngleDeg, wind.TrueKn,
                                                      _hull.NoGoTrueWindDeg);

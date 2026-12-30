@@ -189,6 +189,15 @@ namespace HiddenHarbours.Art
             return s;
         }
 
+        /// <summary>How far above each of <paramref name="lights"/> her sail begins, from the owner's table (0 = no sail), same order.</summary>
+        public static float[] WorkClothOf(BoatLampFittingSet set, string hullId, BoatLampFittingSet.WorkLight[] lights)
+        {
+            if (lights == null || lights.Length == 0) return System.Array.Empty<float>();
+            var c = new float[lights.Length];
+            for (int i = 0; i < c.Length; i++) c[i] = set != null ? set.WorkClothFor(hullId, lights[i].Kind) : 0f;
+            return c;
+        }
+
         /// <summary>The lens point of a lamp's fitting, in her rig metres: the lamp point itself (the
         /// fitting's origin is its lens). The one statement of the convention the lights read too.</summary>
         public static Vector3 LensRigMetres(HullLamp lamp) => lamp.RigLocalMetres;

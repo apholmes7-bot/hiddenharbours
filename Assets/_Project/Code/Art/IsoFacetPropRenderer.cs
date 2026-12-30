@@ -55,7 +55,7 @@ namespace HiddenHarbours.Art
     /// does not trouble (rule 7).</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class IsoFacetPropRenderer : MonoBehaviour, IHullPropRenderer, IFigureLoadMesh, ISeaCoverExemptFitting
+    public sealed class IsoFacetPropRenderer : MonoBehaviour, IHullPropRenderer, IFigureLoadMesh, ISeaCoverExemptFitting, ISunShadowFitting
     {
         /// <summary>
         /// The queue a fitting's facet material sits at while the sea does not cover it
@@ -92,6 +92,26 @@ namespace HiddenHarbours.Art
                 ApplyQueue();
                 if (value && Visible) s_SeaExemptLiveFrame = Time.frameCount;
             }
+        }
+
+        private bool _castsSunShadow;
+
+        /// <inheritdoc/>
+        public bool CastsSunShadow
+        {
+            get => _castsSunShadow;
+            set { _castsSunShadow = value; OfferSunShadow(); }
+        }
+
+        /// <summary>The mesh the hull's shadow throws with her own, in her frame: a fitting that asks for it
+        /// is laid by its own code and never turned here.</summary>
+        internal Mesh SunShadowMesh => _castsSunShadow && Visible && _setup != null ? _setup.Mesh : null;
+
+        private void OfferSunShadow()
+        {
+            if (!_castsSunShadow || _hull == null) return;
+            var caster = _hull.GetComponent<HullSunShadowCaster>();
+            if (caster != null) caster.Fitting = this;
         }
 
         private void ApplyQueue()
@@ -157,6 +177,7 @@ namespace HiddenHarbours.Art
             _dirty = true;
             Apply();
             EnsureWindow();
+            OfferSunShadow();
         }
 
         private void BuildRampTextures(IsoFacetPropSetup setup)
