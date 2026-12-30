@@ -1,5 +1,6 @@
 using System;
 using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
 using NUnit.Framework;
 using UnityEngine;
 

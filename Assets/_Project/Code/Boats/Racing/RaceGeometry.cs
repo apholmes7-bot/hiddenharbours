@@ -1,4 +1,5 @@
 using System;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Boats
@@ -10,18 +11,7 @@ namespace HiddenHarbours.Boats
         public static Vector2 Bearing(float degrees)
             => new Vector2(Mathf.Sin(degrees * Mathf.Deg2Rad), Mathf.Cos(degrees * Mathf.Deg2Rad));
 
-        // Half-open crossing: landing ON a gate waits for evidence of travel beyond it.
-        // This credits a sampled gate point exactly once, with its interpolated boundary time.
-        public static bool Crosses(RaceLine line, Vector2 from, Vector2 to, out float fraction)
-        {
-            fraction = 0f;
-            float a = Side(line, from), b = Side(line, to);
-            if (a > 0f || b <= 0f) return false;
-            fraction = a / (a - b);
-            Vector2 point = Vector2.LerpUnclamped(from, to, fraction);
-            float along = Vector2.Dot(point - line.A, line.B - line.A) / (line.B - line.A).sqrMagnitude;
-            return along >= 0f && along <= 1f;
-        }
+        public static bool Crosses(RaceLine line, Vector2 from, Vector2 to, out float fraction) => line.Crosses(from, to, out fraction);
 
         public static RaceLine Gate(RaceMark mark, float bearing)
         {

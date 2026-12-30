@@ -1,22 +1,12 @@
 using System;
 using System.Collections.Generic;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Boats
 {
     public enum RaceRoundingSide { Port, Starboard }
     public enum SailRacePhase { BeforeWarning, Warning, Preparatory, Racing }
-
-    /// <summary>Legal travel crosses from the right of A->B to its left, between the endpoints.</summary>
-    [Serializable]
-    public struct RaceLine
-    {
-        public Vector2 A;
-        public Vector2 B;
-        public RaceLine(Vector2 a, Vector2 b) { A = a; B = b; }
-        public Vector2 Midpoint => (A + B) * 0.5f;
-        public Vector2 Forward => new Vector2(-(B - A).y, (B - A).x).normalized;
-    }
 
     /// <summary>Course-local buoy, with radial entry/exit gates in compass degrees.
     /// Port rounds anticlockwise; starboard rounds clockwise. The track must stay in the annulus.</summary>

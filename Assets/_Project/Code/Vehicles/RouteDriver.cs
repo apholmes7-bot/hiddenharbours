@@ -52,6 +52,13 @@ namespace HiddenHarbours.Vehicles
             _tuning = TuningFor(vehicle);
         }
 
+        /// <summary>The same rider with a manner of his own: how hard he rides, not what he rides.</summary>
+        public RouteDriver(Transform machine, RouteFollowMath.RouteFollowTuning manner)
+        {
+            _machine = machine;
+            _tuning = manner.Sane();
+        }
+
         /// <summary>The route-following feel this machine drives on — her own tunables, filled in from
         /// the measured driver wherever a def predates the fields (see
         /// <see cref="RouteFollowMath.RouteFollowTuning.Sane"/>).</summary>
