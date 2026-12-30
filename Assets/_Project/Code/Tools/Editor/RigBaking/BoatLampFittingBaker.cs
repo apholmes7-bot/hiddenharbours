@@ -67,6 +67,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_standard_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_standard_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.canoe_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A canoe carries no wiring: a lantern on a short post on her forward seat."),
+            ("hullmesh.sailing_dinghy_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A dinghy carries no wiring: a lantern on a short post in the cockpit."),
             ("hullmesh.dory_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A dory carries no wiring: a lantern on a short post on her middle thwart, behind the rower's back, near enough to light him."),
             ("hullmesh.purse_seiner_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Sets and pumps her net over the after deck at night."),
             ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Shucks on deck through the night."),

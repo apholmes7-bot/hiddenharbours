@@ -75,6 +75,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Boats.NavBuoyDef", new[] { "buoy" } },
             { "HiddenHarbours.Boats.SailRaceCourseDef", new[] { "racecourse" } },
             { "HiddenHarbours.Boats.SailRaceNpcDef", new[] { "racenpc" } },
+            { "HiddenHarbours.Boats.SailRigDef", new[] { "sailrig" } },
             { "HiddenHarbours.Boats.WorkingHelmFitDef", new[] { "helm_fit" } },
             { "HiddenHarbours.Boats.WreckDef", new[] { "wreck" } },
             { "HiddenHarbours.Core.ActionTimingDef", new[] { "timing" } },

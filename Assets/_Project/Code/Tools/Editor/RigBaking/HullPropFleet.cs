@@ -213,6 +213,57 @@ namespace HiddenHarbours.Tools.RigBaking
             wornBy: new[] { ($"{Visuals}/JetSkiIso.asset", "HelmBar") },
             label: "jetski handlebars (turn about the raked column)");
 
+        // THE SAILING DINGHY'S MOVING PARTS. Her body is baked without them
+        // (HullWalkRigExtractor.MovingPartsAreFittings).
+        const string DinghyLevels =
+            ".map(function(f){var ids=DinghyIso.geometry().ids,n=null;for(var k in ids)if(ids[k]===f.lv)n=k;" +
+            "return Object.assign({},f,{lv:n});})";
+
+        // Stock, blade and tiller turn as one on the pintles. The extension (the rudder's only 'spar') is
+        // held in the helm's hand, not turned with the rudder, so it goes with the sail.
+        static FleetProp DinghyRudder() => new FleetProp(
+            key: "sailingDinghyRudder",
+            scriptPath: $"{Rigs}/dinghyIsoRig.js",
+            globalName: "DinghyIso",
+            assetPath: $"{PropFolder}/SailingDinghyRudderPropMesh.asset",
+            propId: "hullprop.sailing_dinghy_rudder",
+            extraction: new RigPropExtraction
+            {
+                FaceBuilderCall = "byId('sailing_dinghy').partFaces('rudder',{hoist:1})" +
+                                  ".filter(function(f){return f.mat!=='spar';})" + DinghyLevels,
+                PivotCall = "geometry().parts[0].pivot",
+                MaxSteerCall = "geometry().parts[0].maxDeg",
+                // Turned the other way about from a handlebar: to steer to starboard the bar's fore end
+                // goes to PORT and the blade's trailing edge to starboard.
+                SteerAxisCall = "geometry().parts[0].axis.map(function(v){return -v;})",
+                CellPath = "",
+                ExtraSymbols = new[] { "byId" },
+            },
+            wornBy: new[] { ($"{Visuals}/SailingDinghyIso.asset", "HelmBar") },
+            label: "sailing dinghy rudder and tiller");
+
+        /// <summary>The state her sail is baked in: half hoisted, so the cloth AND the roll on the boom are
+        /// both there. SailRigMath lays every one of these faces afresh each frame, in this order.</summary>
+        public const string DinghySailBakeState = "{hoist:0.5,awa:60,aws:10,main:0.7,frame:2,rudder:0.3,crew:1}";
+
+        static FleetProp DinghySail() => new FleetProp(
+            key: "sailingDinghySail",
+            scriptPath: $"{Rigs}/dinghyIsoRig.js",
+            globalName: "DinghyIso",
+            assetPath: $"{PropFolder}/SailingDinghySailPropMesh.asset",
+            propId: "hullprop.sailing_dinghy_sail",
+            extraction: new RigPropExtraction
+            {
+                FaceBuilderCall = $"byId('sailing_dinghy').partFaces('sail',{DinghySailBakeState})" +
+                                  $".concat(DinghyIso.byId('sailing_dinghy').partFaces('rudder',{DinghySailBakeState})" +
+                                  ".filter(function(f){return f.mat==='spar';}))" + DinghyLevels,
+                PivotCall = "geometry().parts[2].gooseneck",
+                CellPath = "",
+                ExtraSymbols = new[] { "byId" },
+            },
+            wornBy: new[] { ($"{Visuals}/SailingDinghyIso.asset", "Sail") },
+            label: "sailing dinghy boom, sail, sheet and tiller extension");
+
         // THE DORY'S MOTOR FIT: what her outboard build adds besides the engine (the rig's part
         // 'motor_fit': the stern bench the skipper sits on at the tiller, and the transom motor board
         // with its doubler, cheeks and bolts). Her hull is baked as the plain rowing build, so this
@@ -245,6 +296,8 @@ namespace HiddenHarbours.Tools.RigBaking
             Oar(+1, "Star", "OarStar"),
             JetSkiHandlebar(),
             DoryMotorFit(),
+            DinghyRudder(),
+            DinghySail(),
 
             // ONE bake, TWO boats — and the second one is a LOAN. The dory's own kicker rig exists
             // (docs/art/rigs/doryMotorRig.js: a little tiller two-stroke, 0.23 m cowl against this

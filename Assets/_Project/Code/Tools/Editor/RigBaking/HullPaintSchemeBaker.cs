@@ -340,6 +340,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 "paint.mussel_boat_", "mussel_boat"),
             DefaultWalkPaint("canoe", "hullmesh.canoe_iso", "CanoeIso",
                 "paint.canoe_", "canoe"),
+            DefaultWalkPaint("sailingDinghy", "hullmesh.sailing_dinghy_iso", "SailingDinghyIso",
+                "paint.sailing_dinghy_", "sailing_dinghy"),
             DefaultWalkPaint("seaKayak", "hullmesh.sea_kayak_iso", "SeaKayakIso",
                 "paint.sea_kayak_", "sea_kayak"),
             // New hulls, bake 3: the fishing and service hulls publish SCHEMES / schemeIds /
