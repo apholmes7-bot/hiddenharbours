@@ -131,10 +131,15 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreNotEqual(before, model.Name, "A writes a letter");
             yield return Press(GamepadButton.Start);
             Assert.IsFalse(model.NameEditing, "Start finishes the name");
+            for (int i = 0; i < model.TraitPicks.Required; i++)
+            {
+                yield return FocusOn(model.TraitRow + i);
+                yield return Press(GamepadButton.South);
+            }
             yield return FocusOn(model.ConfirmRow);
             yield return Press(GamepadButton.South);
             yield return Frames(5);
-            Assert.IsFalse(model.IsOpen, "A on the last row is done");
+            Assert.IsFalse(model.IsOpen, "A on the last row is done: " + model.Refusal);
         }
 
         [UnityTest, Timeout(300_000)]

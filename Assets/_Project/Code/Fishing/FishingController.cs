@@ -277,7 +277,7 @@ namespace HiddenHarbours.Fishing
             }
             if (wet && !_byWater)
             {
-                EventBus.Publish(new DevNotice(FishingStrings.ShoreCast));
+                EventBus.Publish(new DevNotice(KeyNames.Pick(FishingStrings.ShoreCast, FishingStrings.PadShoreCast)));
                 foreach (string id in spot.SpeciesIds)
                     if (UnlicensedCatch.MustRelease(id, _licenses))
                     {
@@ -668,7 +668,7 @@ namespace HiddenHarbours.Fishing
             if (_shoreCast != null)
             {
                 _phaseTimer *= _shoreCast.WaitMultiplier;
-                if (!_taughtTake) EventBus.Publish(new DevNotice(FishingStrings.ShoreTake));
+                if (!_taughtTake) EventBus.Publish(new DevNotice(KeyNames.Pick(FishingStrings.ShoreTake, FishingStrings.PadShoreTake)));
                 _taughtTake = true;
             }
             // A fresh cast starts with a dead rod: the working has to be earned again, so the flick's
@@ -840,7 +840,7 @@ namespace HiddenHarbours.Fishing
         {
             if (_shoreCast != null && !_taughtFight)
             {
-                EventBus.Publish(new DevNotice(FishingStrings.ShoreFight));
+                EventBus.Publish(new DevNotice(KeyNames.Pick(FishingStrings.ShoreFight, FishingStrings.PadShoreFight)));
                 _taughtFight = true;
             }
             bool tend = FishFightTuning.IsHandGathered(_pendingFish.Category);

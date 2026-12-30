@@ -12,7 +12,7 @@ namespace HiddenHarbours.Fishing
     /// sentences name no buyer at all, because nothing buys a boat's hold yet: when a hold buyer exists,
     /// this is the one place to say where it is.</para>
     ///
-    /// <para><b>None of these names a key</b>, and every constant is an interned literal: no composed
+    /// <para><b>Only the shore lesson names a key</b>, and its Pad twin the button; every constant is an interned literal: no composed
     /// string, no garbage. The one composed sentence is <see cref="ProtectedReleased"/>, built once at
     /// the moment a protected fish is let go, never per frame. (The licence line is not here: it is the
     /// player's own voice, an inner-voice line asset, see <c>UnlicensedCatch</c>.)</para>
@@ -25,6 +25,10 @@ namespace HiddenHarbours.Fishing
         public const string ShoreCast = "Hold Space, draw back, flick over water and release.";
         public const string ShoreTake = "Wait for a bite, then tap Space.";
         public const string ShoreFight = "Pull with Space. Rest the line between pulls.";
+        /// <summary>The same three with a gamepad in hand.</summary>
+        public const string PadShoreCast = "Hold RT, pull the right stick back, then let go to cast.";
+        public const string PadShoreTake = "Wait for a bite, then tap RT.";
+        public const string PadShoreFight = "Pull with RT. Rest the line between pulls.";
         public const string ShorePaper = "No licence for this fish yet. It goes back.";
         public const string PailFull = "The bucket's full — Marguerite at LeBlanc's store will buy them.";
 

@@ -57,8 +57,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Button(GamepadButton.East, On(Key.Escape));
             Button(GamepadButton.West, On(Key.Q));
             Button(GamepadButton.North, On(Key.P));
-            Button(GamepadButton.DpadUp, On(Key.T));
-            Button(GamepadButton.DpadDown, On(Key.H));
+            Button(GamepadButton.DpadUp, On(Key.T) || On(Key.UpArrow));
+            Button(GamepadButton.DpadDown, On(Key.H) || On(Key.DownArrow));
             Button(GamepadButton.DpadLeft, On(Key.Tab));
             Button(GamepadButton.DpadRight, On(Key.L));
             Button(GamepadButton.Select, On(Key.N));
@@ -92,6 +92,18 @@ namespace HiddenHarbours.Tests.PlayMode
             Button(button, true);
             Send();
             yield return Frames(frames);
+            Button(button, false);
+            Send();
+            yield return Frames(3);
+        }
+
+        /// <summary>A hold is timed on the real clock, as a thumb is.</summary>
+        private IEnumerator HoldFor(GamepadButton button, float seconds)
+        {
+            Button(button, true);
+            Send();
+            float until = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < until) yield return null;
             Button(button, false);
             Send();
             yield return Frames(3);
@@ -162,6 +174,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Frames(12);
             _padNow.rightStick = Vector2.zero;
             Send();
+            Assert.IsFalse(_said.Any(s => s.Contains("Space")), "and every word named the pad: " + string.Join(" / ", _said));
             Say($"let go with the stick drawn back: {_rod.Phase}");
             Assert.That(_rod.Phase, Is.EqualTo(FishingPhase.Cast).Or.EqualTo(FishingPhase.Waiting), "the line is out");
             OnlyThePadWasTouched();
@@ -181,7 +194,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(book.IsOpen, "View opens the notebook");
             yield return Press(GamepadButton.DpadLeft);
             Assert.IsFalse(TidePanel.IsOpen, "in the book the d-pad turns pages");
-            yield return Press(GamepadButton.East, 40);
+            yield return HoldFor(GamepadButton.East, 0.9f);
             Assert.IsFalse(book.IsOpen, "B puts it away");
             Assert.IsFalse(_said.Any(s => s.Contains("spoiled") || s.Contains("gone off")), "and that B, held on, throws nothing out");
 
@@ -191,15 +204,15 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Press(GamepadButton.East);
             Assert.IsFalse(TidePanel.IsOpen);
 
-            yield return Press(GamepadButton.DpadLeft, 20);
+            yield return HoldFor(GamepadButton.DpadLeft, 0.6f);
             Assert.AreNotEqual(note, TasksNoteFold.Mode, "held, it folds the note");
             Assert.IsFalse(TidePanel.IsOpen, "and opens nothing");
 
             bool hidden = BoatUiWindows.AllHidden;
-            yield return Press(GamepadButton.Select, 20);
+            yield return HoldFor(GamepadButton.Select, 0.6f);
             Assert.AreNotEqual(hidden, BoatUiWindows.AllHidden, "View held hides the readouts");
             Assert.IsFalse(book.IsOpen);
-            yield return Press(GamepadButton.Select, 20);
+            yield return HoldFor(GamepadButton.Select, 0.6f);
             Assert.AreEqual(hidden, BoatUiWindows.AllHidden);
 
             yield return Press(GamepadButton.North);
@@ -210,7 +223,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsFalse(PhotoViewfinder.IsUp, "Y lowers it again");
             }
 
-            yield return Press(GamepadButton.East, 40);
+            yield return HoldFor(GamepadButton.East, 0.9f);
             Assert.IsTrue(_said.Any(s => s.Contains("gone off") || s.Contains("spoiled")), "B held with nothing open sorts the catch");
 
             yield return Press(GamepadButton.Start);
@@ -338,28 +351,34 @@ namespace HiddenHarbours.Tests.PlayMode
             Say("X aboard: " + (_said.Count > 0 ? _said[_said.Count - 1] : "nothing said"));
             yield return Press(GamepadButton.West);
 
-            yield return RowToward(dory, berth, 1.5f, 120f);
+            yield return RowToward(dory, berth, 0.8f, 120f);
             Say($"back within {Vector2.Distance(berth, dory.position):0.0} m of the berth");
+            // Oars held and the anchor down, so she lies there while he gets up; then to the ladder's side, and off.
+            _padNow.rightTrigger = 1f;
+            Send();
+            yield return Frames(30);
+            _padNow.rightTrigger = 0f;
+            Send();
+            yield return Press(GamepadButton.West);
+            Vector2 ladder = StPetersWharf.PlayerLadderPosition();
             for (int i = 0; i < 8 && _switcher.Mode != ControlMode.OnFoot; i++)
             {
+                if (_switcher.Mode == ControlMode.OnDeck) yield return Stick((ladder - (Vector2)_player.position).normalized, 20);
+                Say($"  A: {_switcher.Mode}, he is at {(Vector2)_player.position}, she at {(Vector2)dory.position}, the ladder {ladder}; ashore {_switcher.StepAshoreOnThisPress()}, helm {_switcher.TakesTheHelmOnThisPress()}");
+                Assert.IsTrue(_switcher.Mode != ControlMode.OnDeck || _switcher.StepAshoreOnThisPress(), "the press is the step ashore, not over the side");
                 yield return Press(GamepadButton.South);
-                yield return Frames(60);
-                if (_switcher.Mode != ControlMode.OnDeck) continue;
-                yield return StandToward(StPetersWharf.WholeFootprint().center);
+                for (int k = 0; k < 120 && _switcher.IsBoardingMove; k++) yield return null;
+                yield return Frames(10);
             }
             Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode, "A steps him ashore");
             yield return Frames(30);
-            Assert.IsTrue(_switcher.CanToggleMooring(), "her line is in reach");
             BoatMooring mooring = Object.FindObjectsByType<BoatMooring>(FindObjectsSortMode.None).First(m => m.gameObject == dory.gameObject);
+            Say($"ashore at {(Vector2)_player.position}, she lies at {(Vector2)dory.position}, line {mooring.State}");
+            Assert.IsTrue(_switcher.CanToggleMooring(), "her line is in reach");
             bool held = mooring.IsHeld;
             yield return Press(GamepadButton.West);
             Assert.AreNotEqual(held, mooring.IsHeld, "X ties it, or takes it back");
             OnlyThePadWasTouched();
-        }
-
-        private IEnumerator StandToward(Vector2 to)
-        {
-            yield return Stick(((Vector2)to - (Vector2)_player.position).normalized, 45);
         }
 
         private static Vector2 SeawardFrom(Vector2 at)
@@ -381,9 +400,9 @@ namespace HiddenHarbours.Tests.PlayMode
             float until = Time.time + seconds;
             while (Time.time < until && Vector2.Distance(boat.position, to) > near)
             {
-                float off = Vector2.SignedAngle(boat.up, to - (Vector2)boat.position);   // positive: to her left
-                _padNow.leftStick = Mathf.Abs(off) > 50f ? new Vector2(-Mathf.Sign(off), 0f)
-                                  : Mathf.Abs(off) > 12f ? new Vector2(-Mathf.Sign(off), 1f).normalized : Vector2.up;
+                float off = Vector2.SignedAngle(boat.up, to - (Vector2)boat.position);   // positive: to her left, which the right-hand oar rows her to
+                _padNow.leftStick = Mathf.Abs(off) > 50f ? new Vector2(Mathf.Sign(off), 0f)
+                                  : Mathf.Abs(off) > 12f ? new Vector2(Mathf.Sign(off), 1f).normalized : Vector2.up;
                 Send();
                 yield return null;
             }
@@ -402,41 +421,45 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsNotNull(machine, name);
                 var seat = (IDriveSeat)machine.GetComponentInChildren<IDriveSeat>();
                 var dials = (IDriveReadout)seat;
-                Vector2 parked = machine.transform.position;
-                for (int k = 0; k < 8 && _switcher.Mode != ControlMode.Driving; k++)
-                {
-                    float a = k * Mathf.PI / 4f;
-                    yield return StandAt(parked + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 1.1f);
-                    yield return Press(GamepadButton.South);
-                    for (int i = 0; i < 60 && _switcher.Mode != ControlMode.Driving; i++) yield return null;
-                }
+                yield return StandAt(seat.DoorWorldPosition);
+                string offered = InteractVerb.CurrentCandidateId;
+                yield return Press(GamepadButton.South);
+                for (int i = 0; i < 90 && _switcher.Mode != ControlMode.Driving; i++) yield return null;
+                Say($"{name}: offered {offered}; mode {_switcher.Mode}, {Vector2.Distance(_player.position, machine.transform.position):0.0} m from her middle");
                 Assert.AreEqual(ControlMode.Driving, _switcher.Mode, name + ": A gets him on");
+                Assert.Less(Vector2.Distance(_player.position, machine.transform.position), 0.8f, "on this one, and not her neighbour");
 
-                // Whichever way is clear, he rides it.
+                // Out of the lot and back: half a pull, a full one with the wheel over, a firm brake, then astern.
+                Vector2 stood = machine.transform.position;
                 _padNow.rightTrigger = 0.5f;
                 Send();
-                yield return Frames(45);
+                yield return Frames(15);
                 float half = dials.Reading.Throttle;
                 _padNow.rightTrigger = 1f;
                 _padNow.leftStick = Vector2.left;
                 Send();
-                yield return Frames(15);
-                float full = dials.Reading.Throttle, steer = dials.Reading.Steer;
-                float speed = dials.Reading.SpeedMetersPerSecond;
-                Say($"{name}: throttle {half:0.00} then {full:0.00}, steer {steer:0.00}, {speed:0.0} m/s");
+                yield return Frames(10);
+                float full = dials.Reading.Throttle, steer = dials.Reading.Steer, speed = dials.Reading.SpeedMetersPerSecond;
+                float went = Vector2.Distance(stood, machine.transform.position);
+                Say($"{name}: throttle {half:0.00} then {full:0.00}, steer {steer:0.00}, {speed:0.0} m/s after {went:0.0} m");
                 Assert.That(half, Is.InRange(0.3f, 0.7f), "half a pull is half the throttle");
                 Assert.AreEqual(1f, full, 0.01f);
                 Assert.Greater(steer, 0.1f, "left is left");
+                Assert.Greater(speed, 1.5f, "she rides off");
                 _padNow.leftStick = Vector2.zero;
                 _padNow.rightTrigger = 0f;
                 _padNow.leftTrigger = 1f;
                 Send();
-                yield return null;
-                yield return null;
-                if (speed > 1f) Assert.IsTrue(dials.Reading.Brake, "the left trigger brakes while she rolls");
-                yield return Frames(120);
-                Say($"  left trigger held: {dials.Reading.SpeedMetersPerSecond:0.0} m/s");
-                Assert.Less(dials.Reading.Throttle, -0.9f, "and then backs her up");
+                yield return Frames(3);
+                Assert.IsTrue(dials.Reading.Brake, "the left trigger brakes while she rolls");
+                float astern = 0f;
+                for (int i = 0; i < 60; i++)
+                {
+                    yield return null;
+                    astern = Mathf.Min(astern, dials.Reading.SpeedMetersPerSecond);
+                }
+                Say($"  left trigger held: {astern:0.0} m/s");
+                Assert.Less(astern, -0.5f, "and then backs her up");
                 _padNow.leftTrigger = 0f;
                 Send();
                 yield return Frames(90);
@@ -460,6 +483,7 @@ namespace HiddenHarbours.Tests.PlayMode
             InteriorBed bed = Object.FindObjectsByType<InteriorBed>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(b => b.IsPlayerBed);
             yield return StandAt(bed.WorldPosition);
             // The room's own door is another test's: he is asked the bed's question where he stands.
+            SleepFlow.ChooserPresent = true;   // the shell says so when a game begins; this class begins without it
             Assert.IsTrue(bed.Rest(_player.position), "the bed takes him");
             yield return Frames(5);
             Say($"the bed asks: {SleepFlow.Phase}; {(_said.Count > 0 ? _said[_said.Count - 1] : "nothing")}");
