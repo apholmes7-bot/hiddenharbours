@@ -28,6 +28,10 @@ namespace HiddenHarbours.Tests.PlayMode
         private Gamepad _pad;
         private bool _wantsPad, _onPad;
         private GamepadState _padNow;
+        private int _saidBeforeThePad;
+
+        private static readonly System.Text.RegularExpressions.Regex NamesAKey = new System.Text.RegularExpressions.Regex(
+            @"\b(Space|Esc|Backspace|Tab|[Ll]eft mouse)\b|\b([Pp]ress|[Hh]old|with) [EQTHNLPJ]\b|— [EQTH] (to|sets)\b|\b[EQTHNLPJ]: ");
 
         private void TakeThePad()
         {
@@ -35,6 +39,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _pad.MakeCurrent();
             _padNow = default;
             _onPad = true;
+            _saidBeforeThePad = _said.Count;
         }
 
         private void PutThePadAway()
@@ -114,6 +119,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(_onPad, "this case plays on the pad");
             Assert.IsFalse(_keys.anyKey.isPressed || _mouse.leftButton.isPressed, "no key and no mouse");
             Assert.AreEqual(ControlDevice.Gamepad, ActiveControlDevice.Current, "and the game knows it");
+            string[] keys = _said.Skip(_saidBeforeThePad).Where(s => NamesAKey.IsMatch(s)).ToArray();
+            Assert.IsEmpty(keys, "a line named a key to a hand holding a pad: " + string.Join(" / ", keys));
         }
 
         private IEnumerator OnThePad(IEnumerator day)
@@ -135,7 +142,11 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator OnAPad_APotSetHauledAndWorked() => OnThePad(FromTheDory_APotSetHauledAndWorked());
 
         [UnityTest, Timeout(600_000)]
-        public IEnumerator OnAPad_TheBucketAndTheFreezer() => OnThePad(TheBucketAndTheFish_CarriedSetDownStoredAndTakenBack());
+        public IEnumerator OnAPad_TheBucketAndTheFreezer()
+        {
+            yield return OnThePad(TheBucketAndTheFish_CarriedSetDownStoredAndTakenBack());
+            Assert.IsTrue(_said.Any(s => s == "Hold A for other choices."), "with a fish in hand he is told which button offers more");
+        }
 
         // ---- what only a pad does ---------------------------------------------------------------------------
 
@@ -319,6 +330,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _wantsPad = true;
             yield return Begin(onTheSlip: false);
             Transform dory = GameObject.Find("Dory").transform;
+            Rect pier = StPetersWharf.WholeFootprint();
+            var planks = new Vector2(pier.xMax - StPetersLandingLayout.StandingInset, pier.yMax - StPetersLandingLayout.StandingInset);
             yield return BoardHer();
             // To the thwart on his own feet: push toward it until the press would sit him down.
             for (int i = 0; i < 240 && !_switcher.TakesTheHelmOnThisPress(); i++)
@@ -351,20 +364,22 @@ namespace HiddenHarbours.Tests.PlayMode
             Say("X aboard: " + (_said.Count > 0 ? _said[_said.Count - 1] : "nothing said"));
             yield return Press(GamepadButton.West);
 
-            yield return RowToward(dory, berth, 0.8f, 120f);
-            Say($"back within {Vector2.Distance(berth, dory.position):0.0} m of the berth");
-            // Oars held and the anchor down, so she lies there while he gets up; then to the ladder's side, and off.
+            yield return RowToward(dory, berth, 4f, 120f);
+            // The last few metres until the planks are in reach, then the oars held and the anchor down, so she lies
+            // there while he gets up.
+            float until = Time.time + 60f;
+            while (Time.time < until && !_switcher.CanStepAshore()) yield return RowToward(dory, Vector2.MoveTowards(berth, planks, 0.4f), 0.2f, 0.2f);
+            Say($"back at {(Vector2)dory.position}, berth {berth}, planks {planks}; ashore {_switcher.CanStepAshore()}");
             _padNow.rightTrigger = 1f;
             Send();
             yield return Frames(30);
             _padNow.rightTrigger = 0f;
             Send();
             yield return Press(GamepadButton.West);
-            Vector2 ladder = StPetersWharf.PlayerLadderPosition();
             for (int i = 0; i < 8 && _switcher.Mode != ControlMode.OnFoot; i++)
             {
-                if (_switcher.Mode == ControlMode.OnDeck) yield return Stick((ladder - (Vector2)_player.position).normalized, 20);
-                Say($"  A: {_switcher.Mode}, he is at {(Vector2)_player.position}, she at {(Vector2)dory.position}, the ladder {ladder}; ashore {_switcher.StepAshoreOnThisPress()}, helm {_switcher.TakesTheHelmOnThisPress()}");
+                if (_switcher.Mode == ControlMode.OnDeck) yield return Stick((planks - (Vector2)_player.position).normalized, 12);
+                Say($"  A: {_switcher.Mode}, he is at {(Vector2)_player.position}, she at {(Vector2)dory.position}; ashore {_switcher.StepAshoreOnThisPress()}, helm {_switcher.TakesTheHelmOnThisPress()}");
                 Assert.IsTrue(_switcher.Mode != ControlMode.OnDeck || _switcher.StepAshoreOnThisPress(), "the press is the step ashore, not over the side");
                 yield return Press(GamepadButton.South);
                 for (int k = 0; k < 120 && _switcher.IsBoardingMove; k++) yield return null;

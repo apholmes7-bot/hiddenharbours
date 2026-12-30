@@ -155,7 +155,7 @@ namespace HiddenHarbours.Tests.EditMode
             // PRESENTATION, base line(s) 172: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Art/WadeSplashEmitter.cs", "2cf022c15a1e43b07979958357e1ab10c9d7d41deb70843a183e9ca6cd9fc278", 1),
             // PRESENTATION, base line(s) 190: Press/hold gesture controls lamp appearance; not autonomous world simulation.
-            new SourceAllowance("Art/WalkerLights.cs", "75f45aa5a8a783a2a322221c15f7ac57ceb3b1513ebeb817f4fa61bde7f2a512", 1),
+            new SourceAllowance("Art/WalkerLights.cs", "b22a0e74460e4f7b0d8dcc9d24174e54a716e1d45d6cb51c825eaa82b6c01a60", 1),
             // PRESENTATION, base line(s) 194: Press/hold gesture controls lamp appearance; not autonomous world simulation.
             new SourceAllowance("Art/WalkerLights.cs", "8606f9903726151400b0b8c5bf32661bdd005ba1661ea2fd836c2b365bfb8efe", 1),
             // PRESENTATION, base line(s) 386: Oar sound scheduling and listener discovery only.

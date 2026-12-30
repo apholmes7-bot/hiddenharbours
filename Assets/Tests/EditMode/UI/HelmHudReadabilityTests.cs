@@ -171,7 +171,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
             string source = File.ReadAllText("Assets/_Project/Code/UI/HudController.cs");
             StringAssert.Contains("HelmFishingHint.ShouldShow(_controlMode, GameServices.Hands, _fishingHintRodId)", source);
             StringAssert.Contains("_controlMode = e.Mode", source);
-            StringAssert.Contains("_helmFishingHint.text = HudStrings.FishingAtHelm", source);
+            StringAssert.Contains("DeviceNamedText.Bind(_helmFishingHint, HudStrings.FishingAtHelm, HudStrings.PadFishingAtHelm)", source);
             StringAssert.DoesNotContain("HiddenHarbours.Fishing", source);
         }
 

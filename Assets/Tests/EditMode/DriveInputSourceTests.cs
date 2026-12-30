@@ -98,16 +98,16 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheSwitcherReadsTheKeyboardUntilHandedAnotherSource()
+        public void TheSwitcherReadsTheKeysAndThePadUntilHandedAnotherSource()
         {
             var go = new GameObject("switcher");
             try
             {
                 var switcher = go.AddComponent<ControlSwitcher>();
 
-                Assert.That(switcher.DriveInputSource, Is.InstanceOf<KeyboardDriveInputSource>(),
-                    "with nothing configured the wheel must be the greybox keyboard — the read the " +
-                    "seam replaced, not silence.");
+                Assert.That(switcher.DriveInputSource, Is.InstanceOf<DeviceDriveInputSource>(),
+                    "with nothing configured the wheel must be the driver's own devices, the keyboard's " +
+                    "read among them (GamepadFirstWeekTests holds how the two join), not silence.");
 
                 var held = new HeldDriveInput();
                 switcher.ConfigureDriveInput(held);

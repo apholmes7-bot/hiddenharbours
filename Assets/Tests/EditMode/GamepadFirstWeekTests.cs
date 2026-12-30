@@ -210,8 +210,6 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             Assert.Greater(read, 100, "the game's lines were read");
-            // Said with a fish in hand. Its file is being changed by the work on hands; its twin goes in after it.
-            owed.RemoveAll(o => o.StartsWith("CarriableCatch.HoldForMoreLine", StringComparison.Ordinal));
             Assert.IsEmpty(owed, string.Join("\n", owed));
         }
 
