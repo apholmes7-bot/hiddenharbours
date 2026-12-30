@@ -47,18 +47,27 @@ namespace HiddenHarbours.World
 
         /// <summary>Does <paramref name="save"/>'s album (the local player's) hold a picture that will do?</summary>
         public static bool AlbumHasOne(PhotoRequestDef req, SaveData save)
-            => req != null && PhotoAlbumRows.HasQualifying(save, SavePlayerKeys.Local, req.SubjectId, req.MinCount,
+            => AlbumHasOne(req, save, SavePlayerKeys.Local);
+
+        /// <summary>Read only the named participant's album. Missing identity never means local.</summary>
+        public static bool AlbumHasOne(PhotoRequestDef req, SaveData save, string playerKey)
+            => !string.IsNullOrWhiteSpace(playerKey) && req != null &&
+               PhotoAlbumRows.HasQualifying(save, playerKey, req.SubjectId, req.MinCount,
                                                            req.WorstPose, req.MinScore);
 
         /// <summary>Where <paramref name="req"/> stands.</summary>
         public static PhotoRequestStage StageOf(PhotoRequestDef req, SaveData save, IFlagStore flags)
+            => StageOf(req, save, flags, SavePlayerKeys.Local);
+
+        /// <summary>Read a participant's request with that participant's supplied flag context.</summary>
+        public static PhotoRequestStage StageOf(PhotoRequestDef req, SaveData save, IFlagStore flags, string playerKey)
         {
-            if (req == null || flags == null) return PhotoRequestStage.None;
+            if (string.IsNullOrWhiteSpace(playerKey) || req == null || flags == null) return PhotoRequestStage.None;
             if (flags.Get(req.DoneFlag)) return PhotoRequestStage.Done;
             if (!flags.Get(req.AskedFlag))
                 return string.IsNullOrEmpty(req.RequiresFlag) || flags.Get(req.RequiresFlag)
                     ? PhotoRequestStage.Ask : PhotoRequestStage.None;
-            return flags.Get(req.PicturedFlag) || AlbumHasOne(req, save)
+            return flags.Get(req.PicturedFlag) || AlbumHasOne(req, save, playerKey)
                 ? PhotoRequestStage.Thank : PhotoRequestStage.Waiting;
         }
 
@@ -67,8 +76,15 @@ namespace HiddenHarbours.World
         /// <see cref="PhotoTaken"/> sets off, and a talk re-checks). Returns how many it marked.
         /// </summary>
         public static int MarkPictured(SaveData save, IFlagStore flags)
+            => MarkPictured(save, flags, SavePlayerKeys.Local);
+
+        /// <summary>
+        /// Re-check the named participant's album against its supplied flag context. The caller owns
+        /// the context binding; this method neither creates guest flags nor aliases them to local flags.
+        /// </summary>
+        public static int MarkPictured(SaveData save, IFlagStore flags, string playerKey)
         {
-            if (flags == null) return 0;
+            if (string.IsNullOrWhiteSpace(playerKey) || flags == null) return 0;
             IReadOnlyList<PhotoRequestDef> reqs = Requests();
             if (reqs == null) return 0;
             int marked = 0;
@@ -76,11 +92,25 @@ namespace HiddenHarbours.World
             {
                 PhotoRequestDef r = reqs[i];
                 if (r == null || string.IsNullOrEmpty(r.PicturedFlag) || flags.Get(r.PicturedFlag)) continue;
-                if (!flags.Get(r.AskedFlag) || !AlbumHasOne(r, save)) continue;
+                if (!flags.Get(r.AskedFlag) || !AlbumHasOne(r, save, playerKey)) continue;
                 flags.Set(r.PicturedFlag, true);
                 marked++;
             }
             return marked;
+        }
+
+        /// <summary>
+        /// Handle a kept-photo notification only in its participant's context, and only when that
+        /// participant owns the referenced row. A guest notification cannot re-check the local album.
+        /// The album re-check remains cumulative so missed earlier messages are harmless.
+        /// </summary>
+        public static int MarkPictured(PhotoTaken taken, SaveData save, IFlagStore flags, string playerKey)
+        {
+            if (string.IsNullOrWhiteSpace(playerKey) || taken.Number <= 0 ||
+                !string.Equals(taken.PlayerKey, playerKey, StringComparison.Ordinal)) return 0;
+            PhotoRecordDto row = PhotoAlbumRows.Find(save, taken.Number);
+            if (row == null || !string.Equals(row.PlayerKey, playerKey, StringComparison.Ordinal)) return 0;
+            return MarkPictured(save, flags, playerKey);
         }
 
         /// <summary>
@@ -164,6 +194,7 @@ namespace HiddenHarbours.World
         }
 
         private static void OnTaken(PhotoTaken e)
-            => PhotoRequestTalk.MarkPictured(GameServices.Save?.Current, NotebookContentSource.Flags());
+            => PhotoRequestTalk.MarkPictured(e, GameServices.Save?.Current, NotebookContentSource.Flags(),
+                                             SavePlayerKeys.Local);
     }
 }
