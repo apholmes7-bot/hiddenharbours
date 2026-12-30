@@ -49,6 +49,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// measures instead is the law the yard is sited on — every metre she covers is EXPOSED ground —
     /// and that the journey ends ON the road rather than across its mouth.</para>
     /// </summary>
+    [CheckPlayModeState]
     public class RoadFleetJourneyPlayTests
     {
         // ---- the world -----------------------------------------------------------------------------
@@ -115,10 +116,12 @@ namespace HiddenHarbours.Tests.PlayMode
         private HeldDriveInput _held;
         private int _wetSamples;
         private Vector2 _firstWetSample;
+        private float _captureBefore;   // the clock is stepped for each test; TearDown puts this back
 
         [SetUp]
         public void SetUp()
         {
+            _captureBefore = Time.captureDeltaTime;
             GameServices.Reset();
             InteractionGate.Reset();
             Interactables.Clear();
@@ -148,6 +151,11 @@ namespace HiddenHarbours.Tests.PlayMode
 
             _wetSamples = 0;
             _firstWetSample = Vector2.zero;
+
+            // One physics step per frame, as fast as the machine can draw them. Every wait and deadline below
+            // counts physics steps or game time, so the steps and the limits are the same as on a real clock. The tow's
+            // probe deals its own uneven frames while it is armed, then returns to this one.
+            Time.captureDeltaTime = Time.fixedDeltaTime;
         }
 
         [TearDown]
@@ -162,6 +170,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < _spawned.Count; i++)
                 if (_spawned[i] != null) Object.DestroyImmediate(_spawned[i]);
             _spawned.Clear();
+            Time.captureDeltaTime = _captureBefore;   // after the probe, whose own destruction restores the step
             GameServices.Reset();
         }
 
