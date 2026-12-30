@@ -1,0 +1,194 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "towed_bodies",
+  "label": "hydraulic lease scow",
+  "id": "yard.hydraulic_lease_scow",
+  "kg": 1400,
+  "hulls": [
+    "boat.lease_scow"
+  ],
+  "contacts": [
+    {
+      "x": -0.795,
+      "y": -1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0.795,
+      "y": -1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": -0.795,
+      "y": 1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0.795,
+      "y": 1.92,
+      "z": 0.737,
+      "width": 0.30000000000000004,
+      "length": 0.32,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": -2.4,
+      "z": 0.738759375,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000542
+    },
+    {
+      "x": 0,
+      "y": -0.8,
+      "z": 0.737,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": 0.7999999999999998,
+      "z": 0.737,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000009
+    },
+    {
+      "x": 0,
+      "y": 2.4,
+      "z": 0.7541674575509207,
+      "width": 0.34,
+      "length": 0.26,
+      "m": 0,
+      "angle": 0,
+      "gap": 0.0010000000000000356
+    }
+  ],
+  "points": {
+    "work": [
+      1.96,
+      3.28,
+      0
+    ],
+    "pin": [
+      0,
+      4.68,
+      0.4
+    ]
+  },
+  "axes": {
+    "port": {
+      "delta": [
+        -0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=port"
+    },
+    "starboard": {
+      "delta": [
+        0.24,
+        0,
+        -0.14
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=starboard"
+    }
+  },
+  "origin": [
+    0,
+    0,
+    0.738
+  ],
+  "cg": [
+    0,
+    0
+  ],
+  "margin": 0.645,
+  "coupling": {
+    "type": "drawbar_pin",
+    "pos": [
+      0,
+      4.68,
+      0.4
+    ],
+    "vehicle": "tractor",
+    "enabled": false,
+    "source": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
+    "offset": [
+      0,
+      6.119999999999999,
+      0
+    ]
+  },
+  "size": [
+    3.39,
+    8.059999999999999,
+    0.9293513597800808
+  ],
+  "fresh": [
+    "teal",
+    "galv",
+    "rubber",
+    "iron",
+    "red",
+    "wood"
+  ],
+  "aged": [
+    "rust",
+    "galv",
+    "rubber",
+    "iron",
+    "red",
+    "grey"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 318,
+      "H": 258,
+      "pivot": {
+        "x": 159,
+        "y": 129
+      },
+      "defaultElev": 40
+    }
+  }
+}

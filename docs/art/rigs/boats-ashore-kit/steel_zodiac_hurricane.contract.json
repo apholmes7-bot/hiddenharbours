@@ -1,0 +1,51 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "haulout",
+  "label": "steel zodiac hurricane",
+  "body": "steel_zodiac_hurricane",
+  "sidecar": "steel_zodiac_hurricane.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "steel_zodiac_hurricane": {
+        "W": 180,
+        "H": 190,
+        "pivot": {
+          "x": 90,
+          "y": 95
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {}
+}

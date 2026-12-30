@@ -1,0 +1,89 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "spares",
+  "id": "yard.spares",
+  "kg": 168,
+  "hulls": [],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.95,
+      0,
+      0
+    ]
+  },
+  "axes": {
+    "screw_0": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_0"
+    },
+    "screw_1": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_1"
+    },
+    "screw_2": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_2"
+    }
+  },
+  "size": [
+    2.3937396297073787,
+    3.1346084408146804,
+    0.91
+  ],
+  "fresh": [
+    "teal",
+    "iron",
+    "galv",
+    "wood"
+  ],
+  "aged": [
+    "rust",
+    "iron",
+    "galv",
+    "grey"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 144,
+      "H": 144,
+      "pivot": {
+        "x": 72,
+        "y": 72
+      },
+      "defaultElev": 40
+    }
+  }
+}

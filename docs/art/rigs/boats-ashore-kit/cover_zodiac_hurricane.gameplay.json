@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "cover zodiac hurricane",
+  "id": "yard.cover_zodiac_hurricane",
+  "kg": 35,
+  "hulls": [
+    "boat.zodiac_hurricane"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      2.0859926277785794,
+      0,
+      -0.62
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "size": [
+    3.2219852555571586,
+    7.476213873449019,
+    3.8091018667210537
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 276,
+      "H": 398,
+      "pivot": {
+        "x": 138,
+        "y": 199
+      },
+      "defaultElev": 40
+    }
+  }
+}

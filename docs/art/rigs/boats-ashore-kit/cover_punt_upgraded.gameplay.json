@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "cover punt upgraded",
+  "id": "yard.cover_punt_upgraded",
+  "kg": 14,
+  "hulls": [
+    "boat.punt_upgraded"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.3954,
+      0,
+      -0.62
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "size": [
+    1.8408,
+    5.980725120258407,
+    1.260487000078673
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 228,
+      "H": 228,
+      "pivot": {
+        "x": 114,
+        "y": 114
+      },
+      "defaultElev": 40
+    }
+  }
+}

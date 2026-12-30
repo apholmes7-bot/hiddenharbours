@@ -1,0 +1,260 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "haulout",
+  "label": "stand banks schooner",
+  "body": "stand_banks_schooner",
+  "sidecar": "stand_banks_schooner.gameplay.json",
+  "bake": {
+    "scale_px_per_m": 32,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "camera": {
+      "elev_deg": 40,
+      "step_deg": 45
+    },
+    "keyline": {
+      "default": false
+    },
+    "shading": {
+      "gain": 3.1,
+      "bias": 2.55,
+      "dith": 0
+    },
+    "cells": {
+      "stand_banks_schooner": {
+        "W": 794,
+        "H": 772,
+        "pivot": {
+          "x": 397,
+          "y": 386
+        },
+        "defaultElev": 40
+      }
+    }
+  },
+  "weather": [
+    false,
+    true
+  ],
+  "axes": {
+    "screw_0": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_0"
+    },
+    "screw_1": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_1"
+    },
+    "screw_2": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_2"
+    },
+    "screw_3": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_3"
+    },
+    "screw_4": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_4"
+    },
+    "screw_5": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_5"
+    },
+    "screw_6": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_6"
+    },
+    "screw_7": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_7"
+    },
+    "screw_8": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_8"
+    },
+    "screw_9": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_9"
+    },
+    "screw_10": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_10"
+    },
+    "screw_11": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_11"
+    },
+    "screw_12": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_12"
+    },
+    "screw_13": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_13"
+    },
+    "screw_14": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_14"
+    },
+    "screw_15": {
+      "delta": [
+        0,
+        0,
+        -0.1
+      ],
+      "rest": 0,
+      "range": [
+        0,
+        1
+      ],
+      "faces": "part=screw_15"
+    }
+  }
+}

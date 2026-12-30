@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "cover sea kayak",
+  "id": "yard.cover_sea_kayak",
+  "kg": 5,
+  "hulls": [
+    "boat.sea_kayak"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      0.875,
+      0,
+      -0.7088966652297951
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.7088966652297951
+  ],
+  "size": [
+    0.7989142857142859,
+    5.511017797692045,
+    0.6677711192122422
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 192,
+      "H": 168,
+      "pivot": {
+        "x": 96,
+        "y": 84
+      },
+      "defaultElev": 40
+    }
+  }
+}

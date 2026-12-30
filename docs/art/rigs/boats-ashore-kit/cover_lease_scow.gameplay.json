@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "cover lease scow",
+  "id": "yard.cover_lease_scow",
+  "kg": 39,
+  "hulls": [
+    "boat.lease_scow"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      2.1,
+      0,
+      -0.738
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.738
+  ],
+  "size": [
+    3.2856249999999996,
+    8.737201416303222,
+    2.950299624657948
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 320,
+      "H": 380,
+      "pivot": {
+        "x": 160,
+        "y": 190
+      },
+      "defaultElev": 40
+    }
+  }
+}

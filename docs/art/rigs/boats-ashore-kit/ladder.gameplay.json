@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "ladder",
+  "id": "yard.ladder",
+  "kg": 13,
+  "hulls": [
+    "boat.lobster_boat"
+  ],
+  "contacts": [
+    [
+      2.2,
+      0,
+      2.07
+    ]
+  ],
+  "points": {
+    "work": [
+      3.1946548283324243,
+      0,
+      0
+    ]
+  },
+  "axes": {},
+  "size": [
+    0.8209708952085135,
+    0.596,
+    2.799736240060936
+  ],
+  "fresh": [
+    "galv",
+    "teal",
+    "rubber"
+  ],
+  "aged": [
+    "galv",
+    "rust",
+    "rubber"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 194,
+      "H": 270,
+      "pivot": {
+        "x": 97,
+        "y": 135
+      },
+      "defaultElev": 40
+    }
+  }
+}
