@@ -65,7 +65,9 @@ world-content for habitat zones and the named buyer/processor NPCs (Marguerite, 
 on you for market/dashboard data; lead-architect co-owns `GameConfig` and reviews economy save state.
 Need a new gear type for a fish? File a backlog item for gameplay-systems, don't add it in their folder.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** the first week's money on St Peters: its catches, licences, shop and the dory. Lots, staff and
+  companies are later; the cannery-yard line starts as a grey test only.
 - **M0:** the `FishSpecies` schema + **6 Coddle Cove species** as data; catch resolver v0; **one Fish
   Buyer** at the wharf with the supply/demand price formula and sliced sells (single market).
 - **M1:** market basics at Greywick (Fish Buyer + a simple auction/spot price; per-commodity demand &
