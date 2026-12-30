@@ -35,7 +35,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para>The save is in memory. Pictures and film frames are written only when <c>HH_FISH_AUDIT</c> names a
     /// folder and there is a graphics device; the checks run without either.</para>
     /// </summary>
-    public class FishingAsANewPlayerPlayTests
+    public partial class FishingAsANewPlayerPlayTests
     {
         private const string StPeters = "StPeters", NineMileCreek = "NineMileCreek";
         private const string NineMileCreekId = "region.nine_mile_creek", StPetersId = "region.st_peters";

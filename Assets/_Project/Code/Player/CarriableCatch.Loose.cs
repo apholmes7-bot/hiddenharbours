@@ -40,6 +40,9 @@ namespace HiddenHarbours.Player
 
         private const float HeldReachMeters = 4f;
 
+        // It is drawn hanging from his hand; a quarter turn lays it on its side.
+        private const float LyingDegrees = 90f;
+
         private enum Act { None, Stow, Eat, SetDown, LetGo, OtherHand }
 
         private IFishCarrier _hands;   // told by OnLifted, never looked up
@@ -62,6 +65,7 @@ namespace HiddenHarbours.Player
             if (hands != null) _hands = hands;
             _onGround = false;
             if (_ySort != null) _ySort.enabled = false;
+            transform.localRotation = Quaternion.identity;
             ShowKeylines(true);
         }
 
@@ -70,6 +74,7 @@ namespace HiddenHarbours.Player
         {
             _onGround = true;
             ShowKeylines(false);
+            transform.rotation = Quaternion.Euler(0f, 0f, LyingDegrees);
             if (_ySort == null) _ySort = gameObject.AddComponent<YSortSprite>();
             _ySort.enabled = false;
             _ySort.enabled = true;
