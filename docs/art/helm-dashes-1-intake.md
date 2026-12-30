@@ -3,6 +3,13 @@
 The art is in `docs/art/rigs/ui/helm-dashes-1/`. Its README says how a dash is put together, and
 `page/compose.js` is that order in code. Nothing here has been run in the game.
 
+## Decided (the director, 2026-12-24)
+
+- **The small sloop gets her own card.** Place `small_sloop` bottom centre, as a tiller is; she has no strip.
+- **No second stations yet.** Leave `lifeboat_upper` and `expedition_yacht_fly` out of the import. One helm to a boat.
+- **The sonar comes first** of the proposed deck and fishing gear: it should show fish round the purse seiner. Until it
+  works, its place stays a blank plate. The tow hook waits until towing is a job.
+
 ## 1. Files and import settings
 
 | From | To |
@@ -99,8 +106,8 @@ Add these at the end of `HelmBandPieceKind`; it is append-only.
 | DredgeWinch, TowHook, BowRamp | `dredge_winch`, `tow_hook`, `bow_ramp` | haul, hold or let go | no |
 | CargoLamps, TankPumps, PanelLamps | `cargo_lamps`, `tank_pumps`, `panel_lamps` | which tanks or lights are on | no |
 
-The upper station on the lifeboat, the fly station on the yacht, the water scooter's bars and the small sloop's
-card are proposals too. The last two would be placed bottom centre, as a tiller is.
+The water scooter's bars are still a proposal. They would be placed bottom centre, as a tiller and the small
+sloop's card are.
 
 An instrument a player already owns needs a place on her new dash. These `now` lists have none for it:
 
