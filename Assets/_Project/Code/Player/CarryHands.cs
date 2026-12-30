@@ -519,6 +519,7 @@ namespace HiddenHarbours.Player
                 RememberParent(side, _slungParent);
                 _slungParent = null;
                 _lastTaken = slung;
+                NoteTakenUp(slung);
                 ApplyCarriedPose();
             }
             else

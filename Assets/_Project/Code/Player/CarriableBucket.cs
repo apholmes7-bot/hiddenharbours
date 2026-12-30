@@ -491,11 +491,11 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>Puts the saved catch back exactly (the codec's restore: a species that no longer resolves
-        /// is skipped, a protected one goes back in the water) and redraws the fill.</summary>
+        /// is skipped, a protected one goes back in the water) and redraws the fill. All of it, even past the
+        /// capacity: it was legal when it was saved, and an over-full bucket only refuses more.</summary>
         public void LoadContents(IReadOnlyList<HeldCatchDto> catchRows, float litres)
         {
             HoldCatchCodec.Restore(catchRows, GameServices.CatchFactory, _items);
-            if (_items.Count > CapacityUnits) _items.RemoveRange(CapacityUnits, _items.Count - CapacityUnits);
             HoldCatchFillSource fill = GetComponent<HoldCatchFillSource>();
             if (fill != null) fill.Refresh();
         }
