@@ -19,25 +19,36 @@ word sets `st_peters.weather_turned`, which lifts the four island walls. Rows be
 that still say one scene, or that nothing sets those flags, are superseded by this
 paragraph.
 
-**Status: release plan, not a verified demo.** Source audit: main
-`d46bde303e6aa256d23d47a05ede5d7d6f38e51e`, 2026-11-25. The missing-scene safety
-proposal is #1504; the build option and shortcut gates are #1510. Neither supplies
-the complete island week, a replacement arrival or an ending card. Main now has
-dormant weather on all four island sea edges; its activation and the walking
-bar closure remain release prerequisites.
-No editor, player build or clean-machine playthrough was run for this document.
-The existing arrival still depends on an omitted scene, so release is blocked
-until an island-only arrival is authored and demonstrated.
+**2026-12-29 update.** The St Peters demo is the project's goal ([`NOW.md`](../../NOW.md)). Read against main
+`4fc86f8b06c2e450476de9c1111756215b1e0c0e`, from code, data and merged changes only; no build was
+made and nothing was played for this update.
+
+| On main | Where |
+| --- | --- |
+| Demo build option, its own save slot, and refusal of regions left out of the build | #1510, `DemoBuild`, `RegionBuildAvailability` |
+| New game begins the island week; the four sea edges close with weather | #1628, `IslandWeekStart`, the four `StPetersStorm*` barriers |
+| The islander's word ends the demo, is kept in the demo save, and shows a closing card | #1572, `DemoWeek`, `DemoClosingCard` |
+| The build ships only demo content and fails if anything else gets in | #1913 |
+| Loading card at launch, and quitting without a fault | #1915 |
+
+| Still open | State |
+| --- | --- |
+| The bar on foot | The weather barriers push boats only, and no foot closure was found on main. The demo refuses the omitted region, but the player needs a weather reason he can see |
+| The finished first-week directions and the pieces behind them | Not on main yet; first active job in `NOW.md` |
+| A full demo playthrough of the current main on a clean machine | No record found. #1913 reports a played build of 2026-12-22, partly from a prepared save |
+
+**Status: release plan, not a verified demo.** The sections below come from the source audit of main
+`d46bde303e6aa256d23d47a05ede5d7d6f38e51e`, 2026-11-25. Where they disagree with the update above, the
+update wins. "Pinned main" and "this base" below mean that older commit.
 
 ## Package contents
 
-The following is the target package after the opening prerequisite is met.
-Draft #1510 currently refuses both development and release demo packaging before
-setup. Its separate demo save slot is implemented, but it supplies no import.
+#1510 is merged and demo packaging is no longer refused (#1628). The demo has its
+own save slot; no import into the full game is implemented.
 
 Use the existing [player build entry point](../../Assets/_Project/Code/Tools/Editor/PlayerBuild.cs)
-and [Windows packaging command](../../tools/build/build-windows.ps1). In #1510,
-`-Demo` passes `-buildDemo`, selects the first scene and compiles `DEMO_BUILD`.
+and [Windows packaging command](../../tools/build/build-windows.ps1).
+`-Demo` passes `-buildDemo`, selects the demo scene list and compiles `DEMO_BUILD`.
 The option defaults off. `build-info.txt` records `demo: true`; the build report
 must independently show this exact enabled scene list:
 
@@ -53,9 +64,9 @@ the core produced by
 Persistence at runtime does not imply another scene in the package.
 
 The ordinary build's complete list is StPeters, NineMileCreek, RicePoint,
-Cumberland, EastWater and SouthWater, in that order, all under
-`Assets/_Project/Scenes/` with the `.unity` extension. The last five must be absent
-from the demo report. Greybox, SampleScene and Greywick are also excluded;
+Cumberland, EastWater, SouthWater and FinnigansLanding, in that order, all under
+`Assets/_Project/Scenes/` with the `.unity` extension. All but StPeters and
+EastWater must be absent from the demo report. Greybox, SampleScene and Greywick are also excluded;
 WestWater has a region definition but no committed scene. Do not substitute the
 longer list in `EditorBuildSettings.asset` for the explicit player-build list.
 
@@ -118,6 +129,10 @@ The calm-water mirror from #1477 is now on main. It adds the ninth retained
 project shader; this page changes no rendering assets or accepted appearance.
 
 ## Size: measured baseline and planning allowance
+
+**Newer measurement (#1913, 2026-12-22):** the trimmed demo is 282 MB installed and
+177 MB as a zip. Content has landed since, so measure the release candidate again.
+The figures below are the older, untrimmed baseline.
 
 The available 2026-11-06 Windows x64 / Mono release used uncompressed player data
 and **five** scenes: StPeters, NineMileCreek, RicePoint, Cumberland and EastWater.
@@ -253,9 +268,9 @@ not by itself mean that its input should be disabled.
 
 ## Pre-release checklist
 
-1. Record the exact candidate commit; reconcile #1504, #1510 and the island content/weather/licence/shop work.
-2. Build a release Windows x64 Mono player with demo enabled; verify `demo: true` and the single StPeters scene in the report.
-3. Confirm every ordinary, omitted and prototype scene is absent from that report except StPeters.
+1. Record the exact candidate commit; confirm the finished first-week work in `NOW.md` is in it.
+2. Build a release Windows x64 Mono player with demo enabled; verify `demo: true` and exactly two scenes, StPeters then EastWater, in the report.
+3. Confirm every ordinary, omitted and prototype scene is absent from that report except StPeters and EastWater.
 4. Confirm approved resource, streaming, rendering and baked dependencies are present; make no opportunistic asset changes.
 5. Read CI compilation and test results; confirm the named safety and both-mode fixtures ran with nonzero counts.
 6. Measure the final folder and zip, check the 4 GB zip ceiling, and record checksum and build identity.
@@ -267,7 +282,7 @@ not by itself mean that its input should be disabled.
 12. Check staying aboard and boarding again; confirm no ferry or passenger route can leave the island.
 13. Exercise every listed development shortcut after New game and Continue; verify ordinary fishing, pot work and movement still work.
 14. Test warm-up, absent-region NPC schedules, sleep/wake and synthetic outside-region saves without hangs or unintended loads.
-15. Test save, quit, relaunch, Continue and quit-to-title on a disposable profile; retain version 26 and the separate demo save namespace.
+15. Test save, quit, relaunch, Continue and quit-to-title on a disposable profile; keep the current save version (35 on 2026-12-29) and the separate demo save slot.
 16. Play the island week: licensed catches kept, unlicensed catches released, separate shelf stocks, bag carry and boat repair by hand.
 17. Verify weather stays closed after repair and around day seven; apply the approved ending policy without opening an omitted region.
 18. Record outstanding defects and owner decisions; distribute only after first-step, closure and release-rendering evidence is accepted.
@@ -277,7 +292,7 @@ not by itself mean that its input should be disabled.
 | Decision | Lean and reason |
 | --- | --- |
 | How does the arrival fit entirely inside St Peters? | Decided 2026-11-26: it does not. The demo opens with the existing sea crossing through East Water, and EastWater ships as the second demo scene. |
-| How is the canonical ending presented and remembered? | ADR 0062 places completion at the islander's word and allows continued island fishing. Keep every external scene unavailable. The saved-sleep timing in #1535 is a separate proposal; presentation and persistence still need a decision. |
-| How does weather close the exposed bar and remain closed after repair? | Give the foot route a clear weather reason as well as the four sea edges; keep the demo closure independent of a full-game unlock flag. A generic unavailable-region message alone does not explain an exposed walkable bar. |
-| Should the saved demo week be copied into the full game? | #1510 already separates the demo subfolder from the full-game slot. Prefer an explicit import that preserves both playthroughs; no import is implemented and no version-26 field change is proposed here. |
-| Which minimum machines and download ceiling are promised? | Start with a private Windows x64 release and the existing 4 GB archive ceiling, then set public minimums from measured machines and the actual one-scene package. Do not promise a smaller download from scene count alone. |
+| How is the canonical ending presented and remembered? | Built in #1572: the demo ends at the islander's word, the ending is kept in the demo save, and a closing card is shown. Whether it plays well still needs a check in a real demo build. |
+| How does weather close the exposed bar and remain closed after repair? | The four sea edges are done; the foot route is not. Give it a clear weather reason too; keep the demo closure independent of a full-game unlock flag. A generic unavailable-region message alone does not explain an exposed walkable bar. |
+| Should the saved demo week be copied into the full game? | #1510 already separates the demo subfolder from the full-game slot. Prefer an explicit import that preserves both playthroughs; no import is implemented and no save-format change is proposed here. |
+| Which minimum machines and download ceiling are promised? | Start with a private Windows x64 release and the existing 4 GB archive ceiling, then set public minimums from measured machines and the actual two-scene package. Do not promise a smaller download from scene count alone. |

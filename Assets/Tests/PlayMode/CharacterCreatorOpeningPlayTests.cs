@@ -288,8 +288,41 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual("", save.Current.PlayerName);
         }
 
-        IEnumerator FinishArrival()
+        [UnityTest, Timeout(300000)]
+        public IEnumerator DemoNewGame_LostFishSecondCastAndFirstSale()
         {
+            bool? previous = DemoBuild.Override;
+            try
+            {
+                DemoBuild.Override = true;
+                Assert.IsTrue(DemoBuild.IncludesScene("EastWater"));
+                Assert.IsTrue(DemoBuild.IncludesScene("StPeters"));
+                _saveService.Open(SaveStore.ActivePath);
+                yield return Boot(true);
+                Assert.AreEqual("EastWater", SceneManager.GetActiveScene().name);
+                CharacterCreatorOpener.Model.Cancel();
+                yield return FinishArrival(practice: true);
+                Assert.AreEqual("StPeters", SceneManager.GetActiveScene().name);
+                Assert.AreEqual(0, GameServices.Clock.DayIndex);
+                Assert.AreEqual(1, SaveStore.Read(SaveStore.ActivePath).BucketCatch.Count);
+                Assert.AreEqual(1, GameServices.PlayerHold.UsedUnits);
+                Assert.AreEqual(StorageMode.Ambient, GameServices.PlayerHold.Items[0].Freshness.Mode);
+                Assert.IsFalse(GameServices.Save.GetFlag(IslandWeekFactRecorder.FishFromDoryKey));
+                var store = Object.FindAnyObjectByType<HiddenHarbours.Economy.WharfSellPoint>();
+                Assert.IsNotNull(store);
+                int before = GameServices.Wallet.Money;
+                int paid = store.SellOverTheCounter();
+                Assert.Greater(paid, 0);
+                Assert.AreEqual(before + paid, GameServices.Wallet.Money);
+                Assert.Zero(GameServices.PlayerHold.UsedUnits);
+                Assert.Zero(GameServices.Save.Current.BucketCatch.Count);
+            }
+            finally { DemoBuild.Override = previous; }
+        }
+
+        IEnumerator FinishArrival(bool practice = false)
+        {
+            yield return ArrivalAtSeaPlayTests.FishBeforePassage(practice);
             double end = Time.realtimeSinceStartupAsDouble + 240d;
             while (ArrivalOpening.SeaJourney == null || !ArrivalOpening.SeaJourney.CanStepAshore)
             {

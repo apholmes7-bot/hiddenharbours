@@ -251,6 +251,7 @@ namespace HiddenHarbours.UI
         public void Focus(int row)
         {
             if (!IsOpen || NameEditing || row < 0 || row >= RowCount || FocusRow == row) return;
+            if (Refusal == CharacterCreatorStrings.ConfirmReset) Refusal = null;
             FocusRow = row;
             Notify();
         }
@@ -286,7 +287,16 @@ namespace HiddenHarbours.UI
             if (FocusRow <= OutfitRow) Adjust(1);
             else if (FocusRow == NameRow) { NameEditing = true; Notify(); }
             else if (IsTraitRow(FocusRow)) ToggleTrait(TraitAt(FocusRow).Id);
-            else if (FocusRow == ResetRow) Reset();
+            else if (FocusRow == ResetRow)
+            {
+                if (TraitPicks.Picked.Count > 0 && Refusal != CharacterCreatorStrings.ConfirmReset)
+                    Refuse(CharacterCreatorStrings.ConfirmReset);
+                else
+                {
+                    Refusal = null;
+                    Reset();
+                }
+            }
             else if (FocusRow == CancelRow) Cancel();
             else if (FocusRow == ConfirmRow) Commit();
         }
@@ -417,6 +427,7 @@ namespace HiddenHarbours.UI
         public const string Name = "Name: ";
         public const string Optional = "optional";
         public const string AsBaked = "What I came in";
+        public const string ConfirmReset = "Reset clears your traits too. Select Reset again to start over.";
         public const string Reset = "Reset to opening choices";
         public const string Cancel = "Leave my choices as they were";
         public const string Confirm = "Keep these choices";

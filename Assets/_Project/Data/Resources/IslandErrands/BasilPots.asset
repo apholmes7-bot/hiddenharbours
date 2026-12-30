@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6d95cc773b4eb680dbc4430e000002, type: 3}
+  m_Name: BasilPots
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandErrandDef
+  Id: island_errand.basil_pots
+  FirstDay: 5
+  NeedsLanding: 1
+  OfferNote: "Basil's pots, wharf 8-11:30am"
+  Offer:
+    NpcId: npc.basil_samson
+    StationId: station.st_peters.wharf_head
+    FromHour: 8
+    UntilHour: 11.5
+  Invitation: "First fish over the rail, was it? I've two lobster pots here for you. Ask me for work and we'll put that dory to it."
+  Arrangement: {fileID: 11400000, guid: e98150f344cf4ad2ad52194572258338, type: 2}

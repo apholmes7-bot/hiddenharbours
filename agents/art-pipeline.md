@@ -64,7 +64,9 @@ sea-state values your water reacts to. You consume placeholder requests (size, s
 role via backlog items and return final art on the swap workflow. Art grows **region-by-region with the
 milestones — never front-loaded**.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** finish and fit the approved art a demo player sees at St Peters, the new shoreline first. New places,
+  boats and art are paused.
 - **M0:** lock the placeholder-art convention and the Unity import settings (PPU=32, Point, no
   compression) — greybox is fine; the *pipeline* is the deliverable.
 - **M1:** Coddle Cove **art pass** — tile-aware shoreline, water shader/anim, day-night grade, cottage,

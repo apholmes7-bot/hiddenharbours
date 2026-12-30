@@ -1,8 +1,61 @@
 using System;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.World
 {
+    /// <summary>The opening reads the same gifts and spent-job flags as the supply conversation.
+    /// Jobs are listed in work order, independent of the order in which gifts are collected.</summary>
+    [Serializable]
+    public sealed class IslandOpening
+    {
+        [Serializable]
+        public struct Job
+        {
+            public SupplyGiftDef Gift;
+            [TextArea] public string AskLine;
+            [TextArea] public string WorkLine;
+        }
+
+        public string ShellfishLicenceId;
+        [TextArea] public string ShellfishLine, DigLine, SellLine, CodLine, RodLine, BuyLine;
+        public SupplyRunDef Run;
+        [TextArea] public string AskLine, LaunchLine;
+        public Job[] Jobs = Array.Empty<Job>();
+        public string PotsGivenFlag;
+        [TextArea] public string BandLine;
+
+        // Null hands the note back to the gate for the first fish, spare days and evening visit.
+        public string Next(in OnboardingFacts facts, SaveData save, IFlagStore flags, bool carryingShellfish)
+        {
+            // A finished opening can predate the individual meeting flag.
+            if (!facts.MetGinny && !facts.Onboarded && !facts.DoryRepaired) return WorldStrings.OnboardTalkGinny;
+            if (facts.BoughtDory && !facts.DoryRepaired) return Mend(save, flags);
+            // The last coat of paint records the repair. Launch is a separate press.
+            if (facts.DoryRepaired && flags.Get(SlipDoryStory.OnTheSlipFlag)) return LaunchLine;
+            if (!flags.Get(IslandWeekFactRecorder.ShellfishSoldKey))
+            {
+                if (save?.OwnedLicenses?.Contains(ShellfishLicenceId) != true) return ShellfishLine;
+                return carryingShellfish ? SellLine : DigLine;
+            }
+            if (!facts.HasCodLicence) return CodLine;
+            if (facts.DoryRepaired) return null;
+            return facts.HasRod ? BuyLine : RodLine;
+        }
+
+        private string Mend(SaveData save, IFlagStore flags)
+        {
+            if (!SupplyRunTalk.IsNamed(Run, flags)) return AskLine;
+            foreach (Job job in Jobs)
+            {
+                if (job.Gift == null) continue;
+                if (!job.Gift.Received(save, flags)) return job.AskLine;
+                if (!job.Gift.Used(flags)) return job.WorkLine;
+            }
+            return LaunchLine;
+        }
+    }
+
     /// <summary>
     /// What one missing fact of a story gate reads as: the line on the Tasks note, and what the
     /// gate's islander says when asked before it holds. Keyed by the progress rules' own text key.
@@ -86,6 +139,9 @@ namespace HiddenHarbours.World
         [Tooltip("First lines added to the ordinary bubble after the word, until PendingUntilFlag is " +
                  "set. The demo always uses DemoAfterLine instead.")]
         public DialogueDef PendingDialogue;
+
+        [Header("Optional island opening before the gate checklist")]
+        public IslandOpening Opening;
 
         [Header("Before the facts hold")]
         [Tooltip("One row per fact of the progress rules, by its text key.")]

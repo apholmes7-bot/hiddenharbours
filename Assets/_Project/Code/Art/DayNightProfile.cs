@@ -66,6 +66,9 @@ namespace HiddenHarbours.Art
                  "sunset it falls away again by NightHour while the night blend takes the light to blue.")]
         [SerializeField, Min(0f)] private float _sunsetGlowLeadHours = DefaultSunsetGlowLeadHours;
 
+        [Tooltip("Lift the held dawn on the arrival deck so the rod and pail read at game zoom.")]
+        [Range(0f, 1f)] public float ArrivalFill;
+
         [Header("Day tint (the whole-screen multiply colour over 24h)")]
         [Tooltip("The global MULTIPLY colour across the solar phase (0 = midnight, 0.5 = solar noon, 1 = " +
                  "midnight). Warm + low at dawn, bright neutral/cool at noon, orange-red at dusk, dark " +

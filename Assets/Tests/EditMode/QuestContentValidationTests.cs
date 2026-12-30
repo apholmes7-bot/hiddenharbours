@@ -52,9 +52,9 @@ namespace HiddenHarbours.Tests.EditMode
             var quest = AssetDatabase.LoadAssetAtPath<QuestDef>(DataRoot + "/Resources/Quests/TheLetter.asset");
             Assert.NotNull(quest);
             Assert.AreEqual("quest.the_letter", quest.Id);
-            Assert.AreEqual("The dory he left you", quest.Title);
-            Assert.AreEqual("Aunt Ginny, at the house", quest.Context);
-            CollectionAssert.AreEqual(new[] { "read the logbook he left", "find Ginny up at the house", "get your bearings" },
+            Assert.AreEqual("Ned’s letter", quest.Title);
+            Assert.AreEqual("St Peters Island", quest.Context);
+            CollectionAssert.AreEqual(new[] { "read the letter at the mailbox", "find Aunt Ginny", "mend the dory at the slip" },
                 quest.Steps.Select(s => s.Label));
             string[] keys = { "read_logbook", "met_ginny", "onboarded" };
             CollectionAssert.AreEqual(keys, quest.Steps.Select(s => s.Flag));
@@ -160,6 +160,15 @@ namespace HiddenHarbours.Tests.EditMode
                 if (!string.IsNullOrEmpty(req.DoneFlag)) flags.Add(req.DoneFlag);
             }
 
+            foreach (var job in LoadAll<IslandErrandDef>())
+            {
+                if (job.Arrangement != null) flags.Add(job.Arrangement.PotsGivenFlag);
+                else
+                {
+                    flags.Add(job.AcceptedFlag);
+                    flags.Add(job.DoneFlag);
+                }
+            }
             return flags;
         }
 

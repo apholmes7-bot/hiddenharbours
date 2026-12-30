@@ -16,10 +16,9 @@ MonoBehaviour:
   FirstLines:
   - 'You''ll be the one stopping up at Ginny''s. Word gets round this island faster
     than the tide does.'
-  - 'LeBlanc''s, such as it is. Shovel, line, bait, and whatever the boat brings me.
+  - 'LeBlanc''s, such as it is. Rods, licences, bait, and whatever the boat brings me.
     If I haven''t got it, you don''t need it yet.'
-  - 'And I''ll not price my neighbours the way they do over at Nine Mile Creek. A store
-    that squeezes a small place kills it — and then where''s the store?'
+  - 'And I''ll not price my neighbours the way they do in a big town. A store that squeezes a small place kills it — and then where''s the store?'
   RepeatLines:
   - 'Back again. If you''re for the flats, go on the falling tide — I''ll still be here
     after.'
@@ -34,11 +33,9 @@ MonoBehaviour:
   - Id: option.sell_catch
     Label: 'Sell my catch ({units}) for ₲{payout}'
     ReplyLines:
-    - 'I''ve counted {units}. Here''s your ₲{payout}, my dear.'
-    - 'I''ll be straight with you — Wendell would give you more for that over at the
-      creek, and he''d be right to. I sell to the same island I buy from, so I can''t.'
-    - 'But you''re standing here and he isn''t, and it''s off your hands. Some days
-      that is the whole of it.'
+    - '₲{payout} for the lot, and it''s on the scale there where you can see it.'
+    - 'I''ll be straight with you — a buyer in a bigger place would give you more for that, and he''d be right to. I sell to the same island I buy from, so I can''t.'
+    - 'But you''re standing here and he isn''t, and it''s off your hands. Some days that is the whole of it.'
     CatalogSellerId:
     CatalogSection:
     SellAtSellerId: seller.leblancs
@@ -49,9 +46,8 @@ MonoBehaviour:
     ReplyLines:
     - 'Badly, and on purpose. I stock what five families and a schoolteacher actually
       use, and I''d sooner be out of a thing than sat on it all winter.'
-    - 'The boat comes Thursdays. If you want something particular, tell me Wednesday
-      and I''ll put it on the list. That is the entire ordering system, and it has never
-      once failed me.'
+    - 'The boat comes Thursdays. If you want something particular, tell me Wednesday and I''ll put it on the list. That is the entire ordering system, and it has never once failed me.'
+    - 'If it''s bait you''re after, I can put in an order.'
     CatalogSellerId:
     CatalogSection:
     SellAtSellerId:

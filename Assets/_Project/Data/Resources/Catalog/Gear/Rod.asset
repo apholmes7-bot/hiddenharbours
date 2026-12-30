@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Rod
   m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.GearOffer
   Id: gear.rod
-  DisplayName: Fishing Rod
-  Flavor: 'A proper rod and reel - the step up from a hand-line. Fishes cod once you hold the cod licence.'
+  DisplayName: Coast Rod
+  Flavor: 'Replaces the worn rod. Cast a third farther with a stronger line. Pick it up where you left it.'
   Price: 60
   Catalog:
     Listed: 1

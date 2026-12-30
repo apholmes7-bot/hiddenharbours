@@ -42,12 +42,18 @@ namespace HiddenHarbours.Core
         /// one bit — it is derived from <see cref="ControlMode"/>, and you can only be in one of them.</summary>
         public readonly InteractContext Context;
 
+        /// <summary>Loose, carried or belted shellfish this actor could sell at the counter.</summary>
+        public readonly bool HasShellfish;
+
         public InteractActor(Vector2 position, Vector2 facing, InteractContext context)
             : this(position, facing, context, LocalPlayerKey)
         {
         }
 
         public InteractActor(Vector2 position, Vector2 facing, InteractContext context, string playerKey)
+            : this(position, facing, context, playerKey, false) { }
+
+        private InteractActor(Vector2 position, Vector2 facing, InteractContext context, string playerKey, bool hasShellfish)
         {
             if (string.IsNullOrWhiteSpace(playerKey))
                 throw new System.ArgumentException("A player key must be supplied.", nameof(playerKey));
@@ -55,7 +61,28 @@ namespace HiddenHarbours.Core
             Position = position;
             Facing = facing;
             Context = context;
+            HasShellfish = hasShellfish;
             _playerKey = playerKey == LocalPlayerKey ? null : playerKey;
+        }
+
+        // A lesson or shore fish can set LandedCatch long before the first dig.
+        // Check the same three places the island counter can buy from.
+        public InteractActor WithCarriedCatch(ICarrier hands, IHold belt)
+        {
+            bool shellfish = (hands is ICatchHands loose && loose.TryPeekHand(out var item)
+                    && item.Category == FishCategory.Shellfish)
+                || ContainsShellfish(CarriedItem.Held(hands, HandLoad.Container) as IHold)
+                || ContainsShellfish(belt);
+            return new InteractActor(Position, Facing, Context, PlayerKey, shellfish);
+        }
+
+        private static bool ContainsShellfish(IHold hold)
+        {
+            var items = hold?.Items;
+            if (items == null) return false;
+            for (int i = 0; i < items.Count; i++)
+                if (items[i].Category == FishCategory.Shellfish) return true;
+            return false;
         }
 
         /// <summary>The actor for a control mode — the one place the mode→context mapping is written, so
