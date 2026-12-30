@@ -170,6 +170,24 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- 1. THE LANDING MOVED --------------------------------------------------------------------
 
         [Test]
+        public void CounterReminder_OnlyUsesTheActingFishersCatch()
+        {
+            var host = InteractActor.For(Vector2.zero, Vector2.up, ControlMode.OnFoot, "host");
+            var guest = InteractActor.For(Vector2.one, Vector2.left, ControlMode.OnFoot, "guest");
+            var pail = new FakeHold();
+            pail.TryAdd(new CatchItem("fish.cod", "Cod", FishCategory.InshoreGroundfish, 2f, 12, 0.2f));
+            GameServices.PlayerHold = pail;
+            Assert.IsFalse(host.WithCarriedCatch(null, pail).HasShellfish);
+            pail.TryAdd(new CatchItem("fish.soft_shell_clam", "Clam", FishCategory.Shellfish, 0.1f, 2, 0.45f));
+            var seller = host.WithCarriedCatch(null, pail);
+            Assert.AreEqual("host", seller.PlayerKey);
+            Assert.IsTrue(seller.HasShellfish);
+            Assert.IsFalse(guest.WithCarriedCatch(null, null).HasShellfish);
+            pail.Clear();
+            Assert.IsFalse(seller.WithCarriedCatch(null, pail).HasShellfish);
+        }
+
+        [Test]
         public void PailOwnership_ControlsCapacityAndNeverDeletesItsExistingCatch()
         {
             var pail = Pail();

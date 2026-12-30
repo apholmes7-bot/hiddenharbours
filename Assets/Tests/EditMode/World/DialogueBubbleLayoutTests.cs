@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using HiddenHarbours.Core;
 using UnityEngine;
 using HiddenHarbours.World;
 
@@ -20,6 +21,58 @@ namespace HiddenHarbours.Tests.World.EditMode
 
         static DialogueBubblePlacement Solve(float x, float y)
             => DialogueBubbleLayout.Solve(new Vector2(x, y), Bubble, ScreenSize, Margin, Tail, Inset);
+
+        [TestCase(960, 540, false)]
+        [TestCase(960, 540, true)]
+        [TestCase(1920, 1080, false)]
+        [TestCase(1920, 1080, true)]
+        public void ChoicesKeepTheNameAndWordsClearAtEveryEdge(int width, int height, bool corner)
+        {
+            const int kit = DialogueBubbleKit.ArtScale;
+            float scale = PixelCanvasScale.Snap(PixelCanvasScale.MatchWidthOrHeight(
+                width, height, ScreenSize.x, ScreenSize.y, 0.5f), kit);
+            var screen = new Vector2(width, height) / scale;
+            float tail = DialogueBubbleKit.TailHeights[0] * kit;
+            float inset = DialogueBubbleKit.TailInsetFromEdge * kit;
+            float mount = DialogueBubbleKit.ChipMountX * kit;
+            float gap = DialogueBubbleKit.TailGap * kit;
+            float panel = DialogueBubbleKit.PanelWidthFor(DialogueBubbleKit.MaxCols) * kit;
+            bool above = false, below = false, beside = false;
+            float[] positions = { 0f, 0.02f, 0.25f, 0.5f, 0.75f, 0.98f, 1f };
+            foreach (float speakerHeight in new[] { 0f, 96f })
+            foreach (float x in positions)
+            foreach (float y in positions)
+            foreach (int letters in new[] { 5, 15, 19, 32 })
+            // Sweep past the art kit's four rows to cover generated counter and errand lists.
+            for (int count = 1; count <= 16; count++)
+            {
+                var anchor = new Vector2(Mathf.Round(x * width), Mathf.Round(y * height)) / scale;
+                var chip = new Vector2(DialogueBubbleKit.ChipWidthFor(letters), DialogueBubbleKit.ChipHeight) * kit;
+                var body = new Vector2(letters == 5 ? chip.x + mount * 2f : panel, 60f + letters * 6f);
+                var options = new Vector2(letters == 32 ? panel * 1.5f : panel,
+                    (count * DialogueBubbleKit.OptionRowHeight + 2 * DialogueBubbleKit.OptionInsetT) * kit);
+                var result = DialogueBubbleLayout.SolveStack(anchor, body, chip, options,
+                    screen, Margin, tail, inset, mount, gap, corner, speakerHeight);
+                var b = result.Body;
+                var n = result.Name;
+                var o = result.Options;
+                var p = result.Speech;
+                bool down = p.TailPointsDown;
+                above |= down;
+                below |= !down;
+                beside |= o.xMin >= b.xMax || o.xMax <= b.xMin;
+                bool Inside(Rect r) => r.width > 0f && r.height > 0f &&
+                    r.xMin >= Margin - 0.01f && r.xMax <= screen.x - Margin + 0.01f &&
+                    r.yMin >= Margin - 0.01f && r.yMax <= screen.y - Margin + 0.01f;
+                if (!Inside(b) || !Inside(n) || !Inside(o) ||
+                    b.Overlaps(n) || b.Overlaps(o) || n.Overlaps(o) ||
+                    Mathf.Abs(p.TailRoot.x - Mathf.Clamp(anchor.x, b.xMin + inset, b.xMax - inset)) > 0.01f ||
+                    Mathf.Abs(p.TailRoot.y - (down ? b.yMin : b.yMax)) > 0.01f ||
+                    Mathf.Abs(p.TailRoot.y - anchor.y - (down ? tail : -tail - speakerHeight)) > 0.01f)
+                    Assert.Fail($"At {anchor} with {count} rows: body {b}, name {n}, list {o}, tail {p.TailRoot}");
+            }
+            Assert.IsTrue(above && below && beside, "Exercise both tail directions and side placement.");
+        }
 
         [Test]
         public void OverASpeakerInTheOpen_TheBubbleIsCentredOnThemAndTheTailPointsStraightDown()

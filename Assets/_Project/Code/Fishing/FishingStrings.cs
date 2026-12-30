@@ -22,6 +22,10 @@ namespace HiddenHarbours.Fishing
         /// <summary>The dig is refused because the pail has no room. Points at the store counter that
         /// buys a pail. <c>BucketStrings.Full</c> in the Player module says the same sentence at the pail
         /// itself; a test holds the two equal, because the modules cannot see each other.</summary>
+        public const string ShoreCast = "Hold Space, draw back, flick over water and release.";
+        public const string ShoreTake = "Wait for a bite, then tap Space.";
+        public const string ShoreFight = "Pull with Space. Rest the line between pulls.";
+        public const string ShorePaper = "No licence for this fish yet. It goes back.";
         public const string PailFull = "The bucket's full — Marguerite at LeBlanc's store will buy them.";
 
         /// <summary>The cast is refused because the hold has no room. Said BEFORE a fish is hooked, so

@@ -17,7 +17,7 @@ MonoBehaviour:
   - Heading: Rods and tackle
     Entries:
     - Id: gear.rod
-      Name: Fishing Rod
+      Name: Coast Rod
     - Id: gear.rod_rack
       Name: Rod Rack
     - Id: tackle.cod_jig

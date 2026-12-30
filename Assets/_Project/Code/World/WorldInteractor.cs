@@ -458,7 +458,7 @@ namespace HiddenHarbours.World
             if (_presenter == null) return;
 
             bool metBefore = _flags.Get(it.CompletionFlag);
-            if (BeginStoryGate(it, metBefore))
+            if (BeginStoryGate(it, metBefore, out StoryGateTalk gate))
             {
                 RecordTalk(it);
                 return;
@@ -482,6 +482,7 @@ namespace HiddenHarbours.World
             // A supply run under way adds the teller's lines and the givers' and ask-around rows (data in
             // Resources/NpcSupplies). Outside that window both calls hand back exactly what went in.
             string runFlag = null;
+            bool errand = false;
             if (it.HasNpcData)
             {
                 ISaveService save = GameServices.Save;
@@ -493,6 +494,7 @@ namespace HiddenHarbours.World
                 rows = UnderLicenceTalk.WithRows(npc.Id, rows, save,
                                                  () => CarriedItem.Held(GameServices.Hands, HandLoad.Container) as IHold,
                                                  () => SlipDoryStory.HostHere);
+                errand = IslandErrands.AddTo(it, ref text, ref rows);
             }
 
             // A photo request she carries (data in Resources/PhotoRequests) adds her asking, a reminder
@@ -502,11 +504,20 @@ namespace HiddenHarbours.World
                 text = PhotoRequestTalk.WithLines(npc.Id, text, GameServices.Save, _flagStore, out photoHeard);
             if (text == null || text.Length == 0) return;
 
+            // The gate's one line after their ordinary talk.
+            string[] hint = gate.Lines;
+            if (hint != null && hint.Length > 0)
+            {
+                int count = text.Length;
+                System.Array.Resize(ref text, count + hint.Length);
+                System.Array.Copy(hint, 0, text, count, hint.Length);
+            }
+
             // What this neighbour has to say about the day (data in Resources/NeighbourTalk), in the greeting's
             // place. Never at a first meeting, nor in a talk that gives or closes a task; a task's reminder
-            // comes before it.
+            // comes before it. The night before the weather turns belongs to the story alone.
             System.Action neighbourHeard = null;
-            if (it.HasNpcData && string.IsNullOrEmpty(runFlag) && photoHeard == null)
+            if (it.HasNpcData && string.IsNullOrEmpty(runFlag) && !errand && photoHeard == null && !gate.IsPendingMorning)
                 text = NeighbourTalk.WithLine(it, metBefore, greeting, text, CurrentActor().PlayerKey,
                                               GameServices.Save, _flagStore, out neighbourHeard);
 
@@ -566,14 +577,15 @@ namespace HiddenHarbours.World
         /// (<see cref="StoryGateDef"/>); the facts come through Core. True when the gate took the
         /// conversation; with no gate on this speaker nothing changes what they say.
         /// </summary>
-        private bool BeginStoryGate(Interactable it, bool metBefore)
+        private bool BeginStoryGate(Interactable it, bool metBefore, out StoryGateTalk gate)
         {
+            gate = StoryGateTalk.Normal;
             if (!it.HasNpcData) return false;
             NpcDef npc = it.Npc;
             string flag = it.CompletionFlag;
             if (!metBefore && !string.IsNullOrEmpty(flag)) return false;
 
-            StoryGateTalk gate = StoryGates.TalkWith(npc.Id, _flagStore);
+            gate = StoryGates.TalkWith(npc.Id, _flagStore);
             if (gate.Kind == StoryGateTalkKind.Normal) return false;
 
             if (gate.Kind == StoryGateTalkKind.Word)
@@ -586,26 +598,8 @@ namespace HiddenHarbours.World
                 return true;
             }
 
-            // Their ordinary talk, with the gate's one line after it.
-            string[] own = it.DialogueLines(metBefore, _flagStore);
-            if (own == null || own.Length == 0) return false;
-            var all = new string[own.Length + gate.Lines.Length];
-            System.Array.Copy(own, all, own.Length);
-            System.Array.Copy(gate.Lines, 0, all, own.Length, gate.Lines.Length);
-
-            // What they have to say about the day comes after the gate's line, as after any task's words. The
-            // night before the weather turns belongs to the story alone.
-            System.Action neighbourHeard = null;
-            if (!gate.IsPendingMorning)
-                all = NeighbourTalk.WithLine(it, metBefore, own, all, CurrentActor().PlayerKey,
-                                             GameServices.Save, _flagStore, out neighbourHeard);
-            Speak(it, all, DialogueOptionPicker.RowsFor(npc.Dialogue.Options), npc.Dialogue.Id,
-                  () =>
-                  {
-                      if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true);
-                      if (neighbourHeard != null && !_presenter.WasCancelled) neighbourHeard();
-                  });
-            return true;
+            // Keep the ordinary conversation path, including the supply questions.
+            return false;
         }
 
         /// <summary>

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: RodCoast
   m_EditorClassIdentifier: HiddenHarbours.Player::HiddenHarbours.Player.ToolDef
   Id: tool.rod_coast
-  DisplayName: Rod
+  DisplayName: coast rod
   GearId: gear.rod
-  Flavor: A cane rod. You cannot cast one you are not holding.
+  Flavor: Longer reach and a stronger line for fishing off the rocks.
   Stowage: 1
   HandPropKey: rodTrail
   HeldMeshes:
@@ -24,7 +24,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a0a1b43000d697949b8f279ab6262823, type: 2}
   DrawHeldMeshOnFigure: 1
   DrawCarriedMeshOnFigure: 1
-  HeldMeshVariant: cane
+  HeldMeshVariant: coast
   HeldMeshMountBone: tool_R
   CarriedPitchDeg: 65
   CarriedYawDeg: 35

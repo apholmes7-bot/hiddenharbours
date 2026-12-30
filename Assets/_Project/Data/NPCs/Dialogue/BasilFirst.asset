@@ -19,6 +19,7 @@ MonoBehaviour:
   - 'They''ll tell you the sea is fair. She isn''t. She''s honest — that''s a different
     animal. She''ll feed you and drown you the same week and think nothing of either.'
   - 'So read her yourself. Don''t take my word for it, and don''t take the boat''s. Yours.'
+  - 'Take that old rod in the grass out to the wharf head. Cast off the north side. When she pulls, give her a little line.'
   RepeatLines:
   - 'Tide''s doing what it said it would. That''s the only promise you''ll get out here.'
   WeatherRead: {fileID: 11400000, guid: 1f970ddc100543ea813009e8987e04a0, type: 2}
