@@ -33,8 +33,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             _stage = new WharfNightStage("StPeters", "DirtLoop");
             yield return _stage.Load();
-            ShellFlow.ContinueGame();
             foreach (var intro in Object.FindObjectsByType<ArrivalOpening>()) intro.enabled = false;
+            ShellFlow.ContinueGame();
             ShellFlow.Reset(); InteractionGate.Reset(); GameServices.OpeningCinematicRunning = false;
             GameServices.Clock.IsHeld = GameServices.Clock.IsPaused = false;
 

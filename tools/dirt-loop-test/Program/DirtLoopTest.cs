@@ -200,11 +200,11 @@ public sealed class DirtLoopTest : MonoBehaviour
         Tidy();
     }
 
-    /// <summary>Past the title and the opening, on a dry morning.</summary>
+    /// <summary>Past the title, on the island itself: the opening is put away first or it would sail off with the region.</summary>
     private static void Clear()
     {
-        ShellFlow.ContinueGame();
         foreach (var intro in Object.FindObjectsByType<ArrivalOpening>()) intro.enabled = false;
+        ShellFlow.ContinueGame();
         ShellFlow.Reset();
         InteractionGate.Reset();
         GameServices.OpeningCinematicRunning = false;
