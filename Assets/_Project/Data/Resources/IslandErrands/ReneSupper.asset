@@ -25,7 +25,7 @@ MonoBehaviour:
     OptionId: option.rene_supper_accept
     Label: "I'll tell him."
     Reply: "Six, mind. I near forgot myself."
-  Invitation: "I've both hands full here. Would you tell Hubert at the tavern there'll be six of us in for supper?"
+  Invitation: "I've both hands full here. Would you tell Hubert at the tavern there'll be six in for supper?"
   AcceptedFlag: st_peters.rene_supper.accepted
   DoneFlag: st_peters.rene_supper.done
   DeliveryNote: "Six for Hubert, tavern 12-6pm"
