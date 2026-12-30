@@ -597,6 +597,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (ArrivalOpening o in Object.FindObjectsByType<ArrivalOpening>(FindObjectsInactive.Include, FindObjectsSortMode.None)) o.enabled = false;
             GameServices.OpeningCinematicRunning = false;
             Resources.Load<FishSpeciesLibrary>("FishSpeciesLibrary").RegisterAll();   // an earlier class may have emptied it
+            GameServices.CatchFactory ??= new SpeciesCatchItemFactory();   // and an earlier case's reset clears this: no freezer opens without it
             _save = new MemorySave(SaveMigration.NewGame());
             if (onTheSlip) SlipDoryStory.BeginForNewGame(_save);
             else
