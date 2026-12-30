@@ -239,7 +239,24 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(save.GetFlag(supper.AcceptedFlag));
             var hubert = villagers.First(v => v.Npc != null && v.Npc.Id == supper.Delivery.NpcId);
             Assert.IsFalse(supper.Delivery.Matches(hubert, 18));
-            yield return Talk(2, 16, supper.Delivery.NpcId, supper.Delivery.OptionId, null, "hubert");
+            // Any time in his opening hours: at the bar, at the stove, and on the way between them.
+            var keeper = hubert.GetComponent<VillagerRoutine>();
+            var where = new System.Collections.Generic.HashSet<string>();
+            bool walked = false;
+            foreach (double at in Enumerable.Range(0, 180).Select(i => 12 + i / 60d)
+                         .Concat(Enumerable.Range(0, 18).Select(i => 15 + i / 6d)))
+            {
+                clock.SeekTo((1 + at / 24) * clock.Config.SecondsPerDay);
+                yield return null;
+                yield return null;
+                Assert.IsTrue(supper.Delivery.Matches(hubert, clock.HourOfDay),
+                    $"Hubert at {clock.HourOfDay:0.00}: {keeper.Pose.Position}, walking={keeper.Pose.Walking}");
+                walked |= keeper.Pose.Walking;
+                if (!string.IsNullOrEmpty(keeper.StationNow)) where.Add(keeper.StationNow);
+            }
+            Assert.IsTrue(walked);
+            Assert.Contains("station.st_peters.tavern_stove", where.ToList());
+            yield return Talk(2, 13.2, supper.Delivery.NpcId, supper.Delivery.OptionId, null, "hubert");
             Assert.IsTrue(save.GetFlag(supper.DoneFlag));
             Assert.Zero(GameServices.Wallet.Money);
             Assert.AreEqual(1, ShoppingBagContents.InBag(save.Current, supper.RewardFood.ItemId));
@@ -254,6 +271,18 @@ namespace HiddenHarbours.Tests.PlayMode
                 FishCategory.InshoreGroundfish, 0.6f, 10, 0.1f)));
             yield return Settle();
             Grab("catch");
+            if (dir != null)
+            {
+                // The game's own arrangement: the HUD is laid over the finished picture, so the camera,
+                // and the mirror in the water, must not see it.
+                var laid = Object.FindObjectsByType<Canvas>()
+                    .Where(c => c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceCamera).ToList();
+                foreach (var c in laid) c.renderMode = RenderMode.ScreenSpaceOverlay;
+                yield return Settle();
+                Grab("catch-hud-as-in-game");
+                foreach (var c in laid) c.renderMode = RenderMode.ScreenSpaceCamera;
+                yield return Settle();
+            }
             if (dir != null) yield return new WaitForSecondsRealtime(4);
             var panel = Object.FindAnyObjectByType<QuestPanelPresenter>();
             var bed = Object.FindObjectsByType<InteriorBed>(FindObjectsInactive.Include).First(b => b.IsPlayerBed);
@@ -339,6 +368,17 @@ namespace HiddenHarbours.Tests.PlayMode
             StringAssert.Contains("Check now", panel.Text);
             StringAssert.Contains("Sat 09:00", panel.Text);
             StringAssert.Contains("54", panel.Text);
+            if (dir != null)
+            {
+                string page = panel.Text;
+                panel.ShowBook(island.BookTitle, "\u20B254   " + island.Launch);
+                yield return Settle();
+                Grab("book-one-line");
+                panel.ShowBook(island.BookTitle, "\u20B254   Pier head. Hold Space, flick. Keep a fish from the dory.\n"
+                    + string.Format(island.InOut, "\u20B280", "\u20B260") + "\n" + page.Substring(page.IndexOf('\n') + 1));
+                yield return Settle();
+                Grab("book-wrapped");
+            }
             SleepFlow.Decline();
         }
 

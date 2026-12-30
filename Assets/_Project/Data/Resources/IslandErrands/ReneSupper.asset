@@ -32,6 +32,9 @@ MonoBehaviour:
   Delivery:
     NpcId: npc.hubert_gaudet
     StationId: station.st_peters.tavern_keeper
+    AlsoAt:
+    - station.st_peters.tavern_stove
+    - station.st_peters.tavern_flat_kitchen
     FromHour: 12
     UntilHour: 18
     OptionId: option.rene_supper_deliver

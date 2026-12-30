@@ -154,6 +154,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(voice.RegionId, pots.Arrangement.RegionId);
             Assert.That(job.Offer.StationId, Does.StartWith("station.st_peters."));
             Assert.That(job.Delivery.StationId, Does.StartWith("station.st_peters."));
+            Assert.That(job.Delivery.AlsoAt, Has.All.StartsWith("station.st_peters.tavern_"));
             var fields = new[] { job.Invitation, job.Offer.Label, job.Offer.Reply, job.Delivery.Label,
                 job.Delivery.Reply, job.OfferNote, job.DeliveryNote, job.NeedRoom, job.NeedBag, voice.Line,
                 voice.Elsewhere, pots.ToSet, pots.LastToSet, pots.CheckAt, pots.CheckNow, gate.BookTitle,
