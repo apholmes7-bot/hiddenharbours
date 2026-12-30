@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6d95cc773b4eb680dbc4430e000002, type: 3}
+  m_Name: EileenWaltz
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandErrandDef
+  Id: island_errand.eileen_waltz
+  FirstDay: 5
+  NeedsLanding: 0
+  OfferNote: "Eileen, school 10am-noon"
+  Offer:
+    NpcId: npc.eileen_doiron
+    StationId: station.st_peters.school_desk
+    FromHour: 10
+    UntilHour: 12
+    OptionId: option.eileen_waltz_accept
+    Label: "Save me a place."
+    Reply: "The round table by the door. Come between eight and nine, any evening. Bring both left feet."
+  Invitation: "Can you keep time? Come sit with me by the tavern door at eight tonight. I've a waltz to teach you before we play."
+  AcceptedFlag: st_peters.eileen_waltz.accepted
+  DoneFlag: st_peters.eileen_waltz.done
+  DeliveryNote: "Eileen, tavern table 8-9pm"
+  Delivery:
+    NpcId: npc.eileen_doiron
+    StationId: station.st_peters.tavern_table_b
+    FromHour: 20
+    UntilHour: 21
+    OptionId: option.eileen_waltz_deliver
+    Label: "How does that waltz go?"
+    Reply: "ONE two three, ONE two three. Your uncle used to count it out loud. I could hear him over my own whistle."
+  RewardMoney: 0

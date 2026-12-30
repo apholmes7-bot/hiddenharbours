@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: FinnigansPasserBy9Routine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.finnigans_passer_by_9
+  RegionId: region.finnigans_landing
+  Npc: {fileID: 11400000, guid: c7e9c0afa007fba79b8f886aa4ab6494, type: 2}
+  Entries:
+  - StartHour: 7.5
+    StationId: station.finnigans.chapel_walk
+    Activity: 3
+    Why: at the foot of the chapel steps
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 9.5
+    StationId: station.finnigans.exchange_walk
+    Activity: 2
+    Why: outside the exchange
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 11.5
+    StationId: station.finnigans.hotel_kerb
+    Activity: 3
+    Why: at the kerb by the hotel, waiting
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 13.5
+    StationId: station.finnigans.chart_walk
+    Activity: 3
+    Why: standing by the chart shop
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 16
+    StationId: station.finnigans.flower_stall
+    Activity: 2
+    Why: at the flower stall
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 18.5
+    StationId: station.finnigans.bus_stop
+    Activity: 3
+    Why: by the bus shelter
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 21
+    StationId: station.finnigans.exchange_door
+    Activity: 0
+    Why: in at the exchange
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.25
+  ScheduleJitterMinutes: 12
+  CatchUpSpeedMultiplier: 1.6

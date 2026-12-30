@@ -62,7 +62,8 @@ world-content/art-pipeline for region identity to recolour beds against. ui-ux m
 visually (a hard dependency for accessibility — coordinate). Need a sound for a system you don't own?
 You *are* the owner — file/accept backlog items describing the moment (region, state, mood, tension).
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** the sound of the first week on St Peters. No beds for regions the demo does not reach.
 - **M0:** a minimal ambient bed (calm sea + gulls) so the greybox cove feels alive — just enough that
   the loop isn't silent.
 - **M1:** reactive ambient + **adaptive music v1** — region beds, the rising-wind tell, a catch sting,

@@ -84,8 +84,10 @@ namespace HiddenHarbours.World
         static readonly float BubblePadX = DialogueBubbleKit.PanelInsetL * Scale;
         static readonly float BubblePadBottom = DialogueBubbleKit.PanelInsetB * Scale;
 
-        /// <summary>Top inset plus the name line that rides inside the panel's shoulder.</summary>
-        static readonly float BubblePadTop = (DialogueBubbleKit.PanelInsetT + DialogueBubbleKit.ChipHeight) * Scale;
+        // The name has its own space outside the panel on either side of a flip.
+        static readonly float BubblePadTop = DialogueBubbleKit.PanelInsetT * Scale;
+        static readonly float ChipMount = DialogueBubbleKit.ChipMountX * Scale;
+        static readonly float OptionGap = DialogueBubbleKit.TailGap * Scale;
 
         /// <summary>Tail geometry, in canvas units. The HEIGHT is per-tail (the centre pair are a row
         /// shorter), so this is only the fallback rect's size.</summary>
@@ -728,6 +730,7 @@ namespace HiddenHarbours.World
 
             float wanted = _bodyText.preferredWidth + BubblePadX * 2f;
             float width = Mathf.Clamp(wanted, MinBubbleWidth, MaxBubbleWidth);
+            width = Mathf.Max(width, ChipSize().x + 2f * ChipMount);
             _bubbleRect.sizeDelta = new Vector2(width, MinBubbleHeight);
 
             // preferredHeight wraps against the rect width we just set, so it must be read after it.
@@ -752,6 +755,7 @@ namespace HiddenHarbours.World
             if (canvasSize.x <= 0f || canvasSize.y <= 0f) return;
 
             Vector2 anchorPoint;
+            float speakerHeight = 0f;
             bool visible = true;
 
             Camera cam = ResolveCamera();
@@ -764,6 +768,8 @@ namespace HiddenHarbours.World
                 // ⭐ Rounded in SCREEN pixels before the canvas conversion, so the bubble lands on the
                 // pixel grid instead of shimmering between two of them as the speaker walks.
                 anchorPoint = new Vector2(Mathf.Round(screen.x), Mathf.Round(screen.y)) / scale;
+                if (_anchorOffset.y > 0f)
+                    speakerHeight = Mathf.Max(0f, anchorPoint.y - Mathf.Round(cam.WorldToScreenPoint(_anchor.position).y) / scale);
                 if (visible) visible = DialogueBubbleLayout.AnchorIsOnScreen(anchorPoint, canvasSize,
                                                                             ScreenMargin);
             }
@@ -788,16 +794,26 @@ namespace HiddenHarbours.World
 
             bool hasAnchor = _anchor != null && cam != null;
             if (_root.activeSelf != visible) _root.SetActive(visible);
+            bool choosing = _picker != null && _optionRect != null;
+            if (_optionRoot != null && _optionRoot.activeSelf != (visible && choosing))
+                _optionRoot.SetActive(visible && choosing);
             if (!visible) return;
 
-            DialogueBubblePlacement place = DialogueBubbleLayout.Solve(
-                anchorPoint, _bubbleRect.sizeDelta, canvasSize, ScreenMargin, TailHeight, TailInset);
-
-            _bubbleRect.anchoredPosition = place.BubbleCentre;
-
-            PlaceTail(place, anchorPoint, hasAnchor);
-            PlaceChip(place);
-            PlaceOptions(place, canvasSize);
+            Vector2 chip = ChipSize();
+            DialogueStack layout = DialogueBubbleLayout.SolveStack(
+                anchorPoint, _bubbleRect.sizeDelta, chip, choosing ? _optionRect.sizeDelta : Vector2.zero,
+                canvasSize, ScreenMargin, TailHeight, TailInset, ChipMount, OptionGap,
+                _optionPlacement == OptionBubblePlacement.ScreenBottomRight, speakerHeight);
+            _bubbleRect.localScale = Vector3.one * layout.SpeechScale;
+            _bubbleRect.anchoredPosition = layout.Body.center;
+            if (!layout.Speech.TailPointsDown) anchorPoint.y -= speakerHeight;
+            PlaceTail(layout.Speech, anchorPoint, hasAnchor);
+            PlaceChip(layout, chip);
+            if (choosing)
+            {
+                _optionRect.localScale = Vector3.one * layout.OptionScale;
+                _optionRect.anchoredPosition = layout.Options.center;
+            }
         }
 
         /// <summary>
@@ -840,9 +856,10 @@ namespace HiddenHarbours.World
                 return;
             }
 
-            float bubbleLeft = place.BubbleCentre.x - _bubbleRect.sizeDelta.x * 0.5f;
+            float width = _bubbleRect.sizeDelta.x * _bubbleRect.localScale.x;
+            float bubbleLeft = place.BubbleCentre.x - width * 0.5f;
             int index = DialogueBubbleKit.TailIndexFor(place.TailPointsDown, place.TailRoot.x,
-                                                       bubbleLeft, _bubbleRect.sizeDelta.x, Scale);
+                                                       bubbleLeft, width, Scale);
             TailIndex = index;
 
             _tail.sprite = _tailSprites[index];
@@ -870,46 +887,24 @@ namespace HiddenHarbours.World
             tailRt.anchoredPosition = new Vector2(place.TailRoot.x, anchorPoint.y);
         }
 
-        /// <summary>
-        /// Put the name chip on the panel edge AWAY from the tail — top-left for a down tail,
-        /// bottom-left for an up one — "so a name and a tail never fight for a corner".
-        /// </summary>
-        private void PlaceChip(in DialogueBubblePlacement place)
+        private Vector2 ChipSize()
+        {
+            string name = _nameText != null ? _nameText.text : _speakerName;
+            return string.IsNullOrEmpty(name) ? Vector2.zero :
+                new Vector2(DialogueBubbleKit.ChipWidthFor(name.Length) * Scale, DialogueBubbleKit.ChipHeight * Scale);
+        }
+
+        private void PlaceChip(in DialogueStack layout, Vector2 size)
         {
             if (_chipImage == null) return;
-
-            // ⚠ Gated on the NAME, not on the art. The greybox showed the speaker's name on the
-            // bubble's shoulder with no background at all, and hiding it whenever the gold tile is
-            // missing would make dressing the bubble REMOVE information — the one thing an art pass
-            // must not do. With no sprite the chip draws as a tinted rect like every other piece.
-            // The CURRENT line's speaker, not the conversation's — a two-hander swaps names line by
-            // line, and a chip sized for the wrong one is visibly too long or too short.
-            string name = _nameText != null ? _nameText.text : _speakerName;
-
-            bool show = !string.IsNullOrEmpty(name);
+            bool show = size.y > 0f;
             if (_chipImage.enabled != show) _chipImage.enabled = show;
             if (_nameText != null && _nameText.enabled != show) _nameText.enabled = show;
             if (!show) return;
 
             var rt = _chipImage.rectTransform;
-            rt.sizeDelta = new Vector2(DialogueBubbleKit.ChipWidthFor(name.Length) * Scale,
-                                       DialogueBubbleKit.ChipHeight * Scale);
-
-            // The chip overlaps the panel edge by `overlap`, so it reads as pinned to the paper
-            // rather than floating beside it.
-            float overlap = DialogueBubbleKit.ChipOverlap * Scale;
-            float x = DialogueBubbleKit.ChipMountX * Scale;
-
-            if (place.TailPointsDown)
-            {
-                rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-                rt.anchoredPosition = new Vector2(x, overlap);
-            }
-            else
-            {
-                rt.anchorMin = rt.anchorMax = new Vector2(0f, 0f);
-                rt.anchoredPosition = new Vector2(x, -overlap);
-            }
+            rt.sizeDelta = size;
+            rt.anchoredPosition = (layout.Name.center - layout.Body.min) / layout.SpeechScale;
         }
 
         /// <summary>
@@ -1099,6 +1094,7 @@ namespace HiddenHarbours.World
         private void DrawOptions()
         {
             EnsureOptionRows(_options.Count);
+            float width = MaxBubbleWidth;
 
             // ⚑ The gold pill and the cursor sprite carry selection when the kit is wired; the
             // text cursor and the dimmed-label treatment carry it when it is not. Never both — a
@@ -1118,6 +1114,7 @@ namespace HiddenHarbours.World
 
                 // On gold, the selected label is dark ink at full strength; the unselected rows keep
                 // the greybox's soft treatment either way.
+                width = Mathf.Max(width, _optionRows[i].preferredWidth + OptionTextX + OptionPadding);
                 _optionRows[i].color = selected
                     ? new Color(0.13f, 0.12f, 0.10f, 1f)
                     : new Color(0.13f, 0.12f, 0.10f, hasPillArt ? 0.75f : 0.55f);
@@ -1125,7 +1122,6 @@ namespace HiddenHarbours.World
 
             if (_optionRect != null)
             {
-                float width = MaxBubbleWidth;
                 float height = _options.Count * OptionRowHeight + OptionPadding * 2f;
                 _optionRect.sizeDelta = new Vector2(width, height);
             }
@@ -1178,38 +1174,6 @@ namespace HiddenHarbours.World
             }
         }
 
-        private void PlaceOptions(in DialogueBubblePlacement place, Vector2 canvasSize)
-        {
-            if (_optionRect == null || _picker == null) return;
-
-            Vector2 size = _optionRect.sizeDelta;
-            Vector2 pos;
-
-            if (_optionPlacement == OptionBubblePlacement.ScreenBottomRight)
-            {
-                pos = new Vector2(canvasSize.x - ScreenMargin - size.x * 0.5f,
-                                  ScreenMargin + size.y * 0.5f);
-            }
-            else
-            {
-                // Riding the bubble: stacked on the far side of it from the speaker, so the rows never
-                // cover the person you are talking to.
-                float bubbleHalf = _bubbleRect.sizeDelta.y * 0.5f;
-                float gap = 8f + size.y * 0.5f + bubbleHalf;
-                float y = place.TailPointsDown ? place.BubbleCentre.y + gap : place.BubbleCentre.y - gap;
-                float x = Mathf.Clamp(place.BubbleCentre.x,
-                                      ScreenMargin + size.x * 0.5f,
-                                      Mathf.Max(ScreenMargin + size.x * 0.5f,
-                                                canvasSize.x - ScreenMargin - size.x * 0.5f));
-                y = Mathf.Clamp(y, ScreenMargin + size.y * 0.5f,
-                                Mathf.Max(ScreenMargin + size.y * 0.5f,
-                                          canvasSize.y - ScreenMargin - size.y * 0.5f));
-                pos = new Vector2(x, y);
-            }
-
-            _optionRect.anchoredPosition = pos;
-        }
-
         private void EnsureOptionRows(int count)
         {
             while (_optionRows.Count < count)
@@ -1226,7 +1190,9 @@ namespace HiddenHarbours.World
                 rt.offsetMin = new Vector2(OptionTextX, 0f);
                 rt.offsetMax = new Vector2(-OptionPadding, 0f);
                 rt.sizeDelta = new Vector2(rt.sizeDelta.x, OptionRowHeight);
-                rt.anchoredPosition = new Vector2(0f, -OptionPadding - OptionRowHeight * _optionRows.Count);
+                // Preserve the asymmetric insets when positioning this horizontally stretched row.
+                rt.anchoredPosition = new Vector2((OptionTextX - OptionPadding) * 0.5f,
+                                                  -OptionPadding - OptionRowHeight * _optionRows.Count);
                 _optionRows.Add(row);
             }
         }
@@ -1294,9 +1260,7 @@ namespace HiddenHarbours.World
             // in PlaceChip, because which edge is "away" depends on the placement.
             _chipImage = MakeImage(_bubbleRect, "NameChip", _goldSprite,
                                    new Color(0.88f, 0.69f, 0.23f, 0.98f));
-            _chipImage.rectTransform.anchorMin = new Vector2(0f, 1f);
-            _chipImage.rectTransform.anchorMax = new Vector2(0f, 1f);
-            _chipImage.rectTransform.pivot = new Vector2(0f, 0.5f);
+            Corner(_chipImage.rectTransform, new Vector2(0.5f, 0.5f));
             _chipImage.enabled = false;
 
             _nameText = MakeText(_chipImage.rectTransform, "Name", TextAnchor.MiddleLeft, NameFontSize);

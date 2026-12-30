@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Rod
   m_EditorClassIdentifier: HiddenHarbours.Player::HiddenHarbours.Player.ToolDef
   Id: tool.rod
-  DisplayName: Rod
+  DisplayName: worn rod
   GearId: gear.rod
-  Flavor: A cane rod. You cannot cast one you are not holding.
+  Flavor: A worn cane rod with a short cast. Try it off the wharf.
+  PurchasedSetup: {fileID: 11400000, guid: a59a18fdff124c4682338880ffa780bf, type: 2}
   Stowage: 1
   HandPropKey: rodTrail
   HeldMeshes:

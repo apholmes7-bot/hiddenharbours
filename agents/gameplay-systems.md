@@ -64,7 +64,9 @@ art/audio for boat/water/SFX placeholders (greybox now, file a backlog item). ec
 your `catchContext`; ui-ux depends on your exposed tide/wind/heading state and consumes intents.
 Anything you need from another module is a **Core contract**, tagged to lead-architect.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** what the player does in the first week: shore fishing, clams, pots, mending and handling the dory.
+  Finish the approved boat pieces (steering from the wheel, creek ladders, pot stacks).
 - **M0:** `EnvironmentService` v0 (clock + deterministic semidiurnal tide + `OnDayRollover` + sleep/skip);
   dory controller v0 (kinematic top-down move + follow-cam, *not* the force model); fishing v0
   (spot → bite → tension band + landing gauge); catch resolver v0 with economy-sim.

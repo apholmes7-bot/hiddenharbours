@@ -63,7 +63,9 @@ routines and tide-geography react to, and on art/audio for region tiles/sprites/
 file a backlog item). economy-sim depends on your habitat zones; ui-ux renders your dialogue/quests.
 Greybox scenes are expected in M0/M1.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** the first week on St Peters: its directions, daily events, neighbours and approved places. New
+  regions are paused; Finnigan's Landing by lamplight still goes in.
 - **M0:** the greybox Coddle Cove scene — wharf, cottage (sleep + save point), dory mooring, a stretch
   of water, a few fishing spots. No town, no NPCs-on-routines.
 - **M1:** a Coddle Cove art-passed slice + a *small* first Port Greywick (wharf, buyer, shipwright, a

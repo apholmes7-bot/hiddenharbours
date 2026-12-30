@@ -320,6 +320,25 @@ namespace HiddenHarbours.Tests.UI.EditMode
         }
 
         [Test]
+        public void ResetOnReady_RequiresASecondPressToDiscardPicks()
+        {
+            UseTraits("trait.a", "trait.b", "trait.c", "trait.d");
+            _model.ToggleTrait("trait.a");
+            _model.ToggleTrait("trait.b");
+            _model.Focus(_model.ResetRow);
+            _model.Activate();
+            Assert.AreEqual(2, _model.TraitPicks.Picked.Count);
+            Assert.IsNotEmpty(_model.Refusal);
+            _model.Focus(_model.ConfirmRow);
+            _model.Focus(_model.ResetRow);
+            _model.Activate();
+            Assert.AreEqual(2, _model.TraitPicks.Picked.Count);
+            _model.Activate();
+            Assert.Zero(_model.TraitPicks.Picked.Count);
+            Assert.Zero(_writes);
+        }
+
+        [Test]
         public void TraitRowsFollowTheName_OnePerOfferedTrait_AndActivateToggles()
         {
             UseTraits("trait.a", "trait.b", "trait.c", "trait.d");

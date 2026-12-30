@@ -68,7 +68,8 @@ and on qa-test to keep validators and the test gate in sync. lead-architect/econ
 shape/values — you build the owner's tuning UI over it. lead-architect owns the build architecture — you
 script the deploy.
 
-**Per-phase focus.**
+**Per-phase focus.** The phases below are the original order. M0 and M1 are passed (M1: GO, 2026-09-09); M2+ waits for the demo.
+- **Now ([`NOW.md`](../NOW.md)), the St Peters demo:** the demo build path and anything that shortens the test run. No tools for later regions.
 - **M0:** a light **in-editor tide/clock inspector** so designers can scrub time and watch the tide —
   just enough tooling to support the loop.
 - **M1:** tide-table / environment editor tooling and the **placeholder → real art swap workflow** (with

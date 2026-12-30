@@ -98,7 +98,7 @@ namespace HiddenHarbours.UI
         internal static int PageFor(int row, int outfitRow, int resetRow) => row == 0 ? 0 : row < outfitRow ? 1
             : row == outfitRow ? 2 : row == outfitRow + 1 ? 3 : row < resetRow ? TraitPage : ReadyPage;
         private int FirstRow(int page) => page == 0 ? 0 : page == 1 ? 1 : page == 2 ? _model.OutfitRow
-            : page == 3 ? _model.NameRow : page == TraitPage && _model.TraitRowCount > 0 ? _model.TraitRow : _model.ResetRow;
+            : page == 3 ? _model.NameRow : page == TraitPage && _model.TraitRowCount > 0 ? _model.TraitRow : _model.ConfirmRow;
 
         public bool Open(CharacterCreatorModel model)
         {

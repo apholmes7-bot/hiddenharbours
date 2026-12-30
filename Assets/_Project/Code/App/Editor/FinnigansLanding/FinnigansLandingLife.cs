@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using HiddenHarbours.Art;
@@ -56,6 +57,15 @@ namespace HiddenHarbours.App.Editor
         /// <summary>Every place the passers-by go to, as the record has them.</summary>
         public static string[] StationIds() => Json.Parse(File.ReadAllText(RecordPath), RecordPath).Get("stations").Items.Select(s => s.Get("id").Text).ToArray();
 
+        /// <summary>Every walk the passers-by take, by id: from each named place to the one before it, over the crossings.</summary>
+        public static IEnumerable<(string id, Vector2[] points)> Walks()
+        {
+            var nodes = Json.Parse(File.ReadAllText(RecordPath), RecordPath).Get("nodes").Items.ToDictionary(n => n.Get("name").Text);
+            foreach (var n in nodes.Values.Where(n => nodes.ContainsKey(n.Get("parent").Text)))
+                yield return ("walk.finnigans_" + n.Get("name").Text,
+                    n.Get("via").Items.Select(Point).Prepend(Point(n.Get("at"))).Append(Point(nodes[n.Get("parent").Text].Get("at"))).ToArray());
+        }
+
         static float Number(Json v) => v.Float("the city's life");
         static Vector2 Point(Json v) => new(Number(v.Items[0]), Number(v.Items[1]));
 
@@ -100,6 +110,7 @@ namespace HiddenHarbours.App.Editor
                 LaneNodeName = s.Get("node").Text, Why = s.Get("why").Text, OutOfSight = s.Has("hidden")
             }).ToArray());
 
+            root.AddComponent<PassersByDays>();   // the market's day, and home in a gale
             foreach (var person in record.Get("people").Items)
             {
                 var day = FinnigansLandingWays.Load<RoutineDef>(Days + person.Text + "Routine.asset");
