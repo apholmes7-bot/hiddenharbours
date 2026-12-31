@@ -136,12 +136,14 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Assert.That(DirtTrackPaint.Ground(false), Is.Zero, "run the Dirt Loop Ground step again");
             Assert.That(DirtTrackPaint.ClearTurf(false), Is.Zero, "turf grows through the dirt: run the same step again");
+            Assert.That(_track.TryGetZone(_loop.StartPlace + _track.At(0f).Left * 6f, out _), Is.False, "off the track it has no answer");
             var data = AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.PlantFieldGroundData>(StPetersBuildingClearance.GroundPath);
             byte[] cells = data.Decode();
             for (float s = 0f; s < _track.LengthMetres; s += 0.5f)
             {
                 Vector2 at = (_track.At(s).Middle - data.Origin) / data.CellSize;
-                Assert.That(cells[(int)at.y * data.Width + (int)at.x], Is.EqualTo((byte)HiddenHarbours.World.TerrainPlanZones.Path), "at " + s + " m");
+                Assert.That(cells[(int)at.y * data.Width + (int)at.x], Is.EqualTo((byte)HiddenHarbours.World.TerrainPlanZones.Unpainted), "at " + s + " m");
+                Assert.That(_track.TryGetZone(_track.At(s).Middle, out string zone) && zone == "path", "at " + s + " m");
             }
         }
 

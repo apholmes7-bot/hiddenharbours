@@ -11,6 +11,7 @@ namespace HiddenHarbours.Vehicles
         private SpriteRenderer _shade;
         private DirtMounds _mounds;
         private DirtLoopDef _loop;
+        private DirtTrack _track;
 
         public static TrackMoundView PutUp(DirtLoopDef loop, DirtTrack track, Transform under)
         {
@@ -28,6 +29,8 @@ namespace HiddenHarbours.Vehicles
             view._shade = view.Draw("JumpShade", view._round, SortingBands.ContactShade);
             view._shade.enabled = false;
             MoundGround.Set(view._mounds);
+            view._track = track;
+            GroundZoneSources.Register(track);
             return view;
         }
 
@@ -59,6 +62,7 @@ namespace HiddenHarbours.Vehicles
         private void OnDestroy()
         {
             MoundGround.Clear(_mounds);
+            if (_track != null) GroundZoneSources.Unregister(_track);
             if (_made != null) foreach (Sprite made in _made) TrackPictures.Drop(made);
             TrackPictures.Drop(_round);
         }

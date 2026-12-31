@@ -1,11 +1,12 @@
 using System;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Vehicles
 {
     /// <summary>The worn track along a loop's riding line, once round and closed: how far along and across it a place is, and
     /// how wide it is there (wider at the bends). The paint, the edges and the mounds all read this one line.</summary>
-    public sealed class DirtTrack
+    public sealed class DirtTrack : IGroundZoneSource
     {
         public struct Place
         {
@@ -20,7 +21,7 @@ namespace HiddenHarbours.Vehicles
             public Vector2 Left => new Vector2(-Way.y, Way.x);
         }
 
-        private const float StepMetres = 0.5f;
+        private const float StepMetres = 0.5f, SoftEdgeMetres = 0.5f;
         private const int BendReach = 3;         // steps either side a bend is measured over
         private const int WidenReach = 6;        // steps either side the width is evened out over
 
@@ -101,6 +102,15 @@ namespace HiddenHarbours.Vehicles
             Place place = At((best * _step) + Mathf.Clamp(ahead, -_step, _step));
             place.Across = Vector2.Dot(point - place.Middle, place.Left);
             return place;
+        }
+
+        /// <summary>Dirt under the wheels, soft edge included. Nothing is planted there, so the plants' own ground has no answer.</summary>
+        public bool TryGetZone(Vector2 worldPos, out string zone)
+        {
+            Place place = Near(worldPos);
+            bool on = Mathf.Abs(place.Across) <= place.HalfWidth + SoftEdgeMetres && (worldPos - place.Middle).sqrMagnitude <= Mathf.Pow(place.HalfWidth + SoftEdgeMetres, 2f);
+            zone = on ? "path" : null;
+            return on;
         }
 
         /// <summary>How far on <paramref name="along"/> is from <paramref name="from"/>, the short way round; negative behind it.</summary>

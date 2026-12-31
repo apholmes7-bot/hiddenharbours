@@ -71,7 +71,7 @@ namespace HiddenHarbours.App.Editor
             Debug.Log("[DirtTrackPaint] ground cells changed=" + changed + ", turf cells cleared=" + turf);
         }
 
-        /// <summary>Where the track is worn through, the ground says so: no plant grows and wheels are on dirt.</summary>
+        /// <summary>Where the track is worn through the plants' ground is closed, as on every footpath. The track itself says it is dirt.</summary>
         public static int Ground(bool write)
         {
             var data = AssetDatabase.LoadAssetAtPath<PlantFieldGroundData>(StPetersBuildingClearance.GroundPath);
@@ -82,8 +82,8 @@ namespace HiddenHarbours.App.Editor
             {
                 if (worn < 0.5f) continue;
                 int at = (data.Height - 1 - cell / data.Width) * data.Width + cell % data.Width;
-                if (cells[at] == TerrainPlanZones.Path) continue;
-                cells[at] = (byte)TerrainPlanZones.Path;
+                if (cells[at] == TerrainPlanZones.Unpainted) continue;
+                cells[at] = (byte)TerrainPlanZones.Unpainted;
                 changed++;
             }
             if (write && changed > 0)
