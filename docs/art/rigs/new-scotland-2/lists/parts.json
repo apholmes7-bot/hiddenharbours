@@ -1,0 +1,142 @@
+{
+ "schema": "new-scotland-2/parts@1",
+ "note": "in the order in which they can be built; givesWay: how many things of today go with it; a piece is counted in the first part that needs it, the brook's five with the hill; the hull on the slip is not counted, memory.json has her by stages; memory as whole RGBA pictures, day only",
+ "ground": {
+  "hill": "both height files, both files of still water and all the paint, but for the yard's piece",
+  "yard": "the harbour's files south of y 61 and east of x 230. Along that line nothing of today's ground is changed, so either piece can lie beside today's"
+ },
+ "parts": [
+  {
+   "id": "harbour",
+   "name": "today's harbour, as it is",
+   "what": "the finished region; nothing of this kit in it",
+   "buildings": 0,
+   "frontDoors": 0,
+   "things": 0,
+   "newPieces": 0,
+   "givesWay": 0,
+   "paving": 0,
+   "newPicturesMB": 0
+  },
+  {
+   "id": "hill",
+   "name": "the hill and its tram",
+   "what": "the ground of both regions, but for the yard's, with all terrace walls, streets, stairs and the brook; the tram with its two stations and both cars, the tea room at Halfway, the look-out. Today's houses stand among the new walls; today's spruce grows on the plots until their houses come",
+   "buildings": 3,
+   "frontDoors": 3,
+   "things": 445,
+   "newPieces": 171,
+   "givesWay": 428,
+   "paving": 134,
+   "newPicturesMB": 30.13
+  },
+  {
+   "id": "warehouses",
+   "name": "the warehouse row",
+   "what": "seven warehouses, the lane behind, the iron bridges; the oil store on the quay",
+   "buildings": 7,
+   "frontDoors": 15,
+   "things": 146,
+   "newPieces": 22,
+   "givesWay": 42,
+   "paving": 10,
+   "newPicturesMB": 11.87
+  },
+  {
+   "id": "offices",
+   "name": "Office Street and the garden",
+   "what": "seven houses, the time ball, the garden over them",
+   "buildings": 8,
+   "frontDoors": 10,
+   "things": 109,
+   "newPieces": 25,
+   "givesWay": 52,
+   "paving": 12,
+   "newPicturesMB": 6.57
+  },
+  {
+   "id": "rows",
+   "name": "the rows east of the tram, and the gaps in today's streets",
+   "what": "Rope Row, Middle Row, Long Row, Back Row, with their lamps, gardens and washing",
+   "buildings": 19,
+   "frontDoors": 47,
+   "things": 253,
+   "newPieces": 50,
+   "givesWay": 335,
+   "paving": 0,
+   "newPicturesMB": 24.13
+  },
+  {
+   "id": "works",
+   "name": "the works by the brook",
+   "what": "five small sheds and their yards",
+   "buildings": 5,
+   "frontDoors": 5,
+   "things": 42,
+   "newPieces": 25,
+   "givesWay": 11,
+   "paving": 1,
+   "newPicturesMB": 3.83
+  },
+  {
+   "id": "yard",
+   "name": "the great yard",
+   "what": "the yard's own piece of ground with its wall moved out; the slip and its ship, four shops, the big crane",
+   "buildings": 5,
+   "frontDoors": 5,
+   "things": 81,
+   "newPieces": 41,
+   "givesWay": 22,
+   "paving": 3,
+   "newPicturesMB": 32.88
+  },
+  {
+   "id": "high_street",
+   "name": "High Street and the crescent",
+   "what": "shops, library, concert hall, hospital, the park; the lamps of Quarry Road, which makes it a street for lorries",
+   "buildings": 12,
+   "frontDoors": 35,
+   "things": 166,
+   "newPieces": 37,
+   "givesWay": 0,
+   "paving": 8,
+   "newPicturesMB": 26.73
+  },
+  {
+   "id": "church_street",
+   "name": "Church Street",
+   "what": "the school, two churches, five rows",
+   "buildings": 8,
+   "frontDoors": 17,
+   "things": 75,
+   "newPieces": 25,
+   "givesWay": 0,
+   "paving": 2,
+   "newPicturesMB": 14.27
+  },
+  {
+   "id": "top",
+   "name": "Upper Row, Top Row and the allotments",
+   "what": "the last rows under the wood",
+   "buildings": 8,
+   "frontDoors": 23,
+   "things": 192,
+   "newPieces": 13,
+   "givesWay": 0,
+   "paving": 0,
+   "newPicturesMB": 12.99
+  },
+  {
+   "id": "quarry",
+   "name": "the quarry",
+   "what": "office, saw shed, derrick; the road is there already",
+   "buildings": 2,
+   "frontDoors": 2,
+   "things": 34,
+   "newPieces": 17,
+   "givesWay": 0,
+   "paving": 6,
+   "newPicturesMB": 3.39
+  }
+ ]
+}

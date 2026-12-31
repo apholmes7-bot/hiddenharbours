@@ -1,0 +1,161 @@
+{
+ "schema": "new-scotland-2/memory@2",
+ "unit": "MiB, RGBA32, no mips; whole = every piece as its own picture; tiles = each different 8 px tile once; light = one channel",
+ "parts": {
+  "hill": {
+   "pieces": 171,
+   "whole": 30.13,
+   "tiles": 7.57,
+   "light": 0.29
+  },
+  "warehouses": {
+   "pieces": 22,
+   "whole": 11.87,
+   "tiles": 4.43,
+   "light": 0.3
+  },
+  "offices": {
+   "pieces": 25,
+   "whole": 6.57,
+   "tiles": 2.91,
+   "light": 0.24
+  },
+  "rows": {
+   "pieces": 50,
+   "whole": 24.13,
+   "tiles": 8.09,
+   "light": 0.88
+  },
+  "works": {
+   "pieces": 25,
+   "whole": 3.83,
+   "tiles": 1.54,
+   "light": 0.21
+  },
+  "yard": {
+   "pieces": 41,
+   "whole": 32.88,
+   "tiles": 6.41,
+   "light": 0.74
+  },
+  "high_street": {
+   "pieces": 37,
+   "whole": 26.73,
+   "tiles": 10.44,
+   "light": 1.12
+  },
+  "church_street": {
+   "pieces": 25,
+   "whole": 14.27,
+   "tiles": 5.17,
+   "light": 0.42
+  },
+  "top": {
+   "pieces": 13,
+   "whole": 12.99,
+   "tiles": 3.64,
+   "light": 0.31
+  },
+  "quarry": {
+   "pieces": 17,
+   "whole": 3.39,
+   "tiles": 1.1,
+   "light": 0.01
+  },
+  "only for a season or a scene": {
+   "pieces": 34,
+   "whole": 1.77,
+   "tiles": 0.41,
+   "light": 0.02
+  },
+  "spare: drawn, set down nowhere yet": {
+   "pieces": 41,
+   "whole": 11.05,
+   "tiles": 2.11,
+   "light": 0.08
+  }
+ },
+ "allNewArt": {
+  "pieces": 501,
+  "whole": 179.61,
+  "tiles": 53.84,
+  "light": 4.63
+ },
+ "eachRegionAlone": {
+  "harbour": {
+   "new": {
+    "pieces": 261,
+    "whole": 92.34,
+    "tiles": 27.59,
+    "light": 2.58
+   },
+   "from the kits other towns use, and today's harbour": {
+    "pieces": 412,
+    "whole": 90.14,
+    "tiles": 16.79,
+    "light": 1.46
+   }
+  },
+  "upper": {
+   "new": {
+    "pieces": 221,
+    "whole": 75.74,
+    "tiles": 26.84,
+    "light": 1.97
+   },
+   "from the kits other towns use, and today's harbour": {
+    "pieces": 76,
+    "whole": 2.38,
+    "tiles": 1.12,
+    "light": 0.03
+   }
+  }
+ },
+ "theHullOneStageAtATime": {
+  "spring": {
+   "pieces": 1,
+   "whole": 12.7,
+   "tiles": 3.35,
+   "light": 0.01
+  },
+  "summer": {
+   "pieces": 1,
+   "whole": 13.64,
+   "tiles": 3.61,
+   "light": 0.01
+  },
+  "autumn": {
+   "pieces": 1,
+   "whole": 13.39,
+   "tiles": 2.71,
+   "light": 0.01
+  },
+  "launch day": {
+   "pieces": 1,
+   "whole": 13.51,
+   "tiles": 2.73,
+   "light": 0.01
+  },
+  "afloat": {
+   "pieces": 1,
+   "whole": 8.44,
+   "tiles": 1.23,
+   "light": 0.02
+  },
+  "winter, the keel": {
+   "pieces": 1,
+   "whole": 7.31,
+   "tiles": 0.79,
+   "light": 0.0
+  }
+ },
+ "colours": {
+  "piecesWhoseDayAndDuskTogetherHave255ColoursOrFewer": 501,
+  "of": 507
+ },
+ "finnigansLanding": {
+  "ownNewArt": 34.1,
+  "allowed": 38,
+  "fromOtherKits": 10.68
+ }
+}
