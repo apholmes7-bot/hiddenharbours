@@ -54,29 +54,9 @@ namespace HiddenHarbours.Vehicles
             Vector2 nose = transform.up, at = _rb != null ? _rb.position : (Vector2)transform.position;
             Vector2 lead = at + nose * (_speed < 0f ? mesh.RearAxleY : mesh.FrontAxleY);
             float room = Mathf.Max(feel.RoomMetres, mesh.TrackWidthMeters * 0.5f);
-            Vector2 going = travel * _speed;
-            if (TrackEdges.Touches(lead, lead + (going + _edgeBack * Nudge(feel)) * deltaTime, room, out Vector2 back, out Vector2 way))
-            {
-                float into = -Vector2.Dot(going, back);
-                if (into > 0f)
-                {
-                    float share = into / Mathf.Max(Mathf.Abs(_speed), 1e-4f);
-                    if (_edgeFor <= 0f)
-                    {
-                        _edgeNudge = Mathf.Min(feel.MostBounceMetresPerSecond, into * feel.Bounce);
-                        _speed *= 1f - feel.Cost * share;
-                        EdgeTouches++;
-                    }
-                    _edgeFor = feel.Seconds;
-                    _edgeBack = back;
-                    _edgeWay = way;
-                    Vector2 flat = travel - back * Vector2.Dot(travel, back);
-                    if (flat.sqrMagnitude > HeadOn * HeadOn) travel = flat.normalized;
-                    else _speed = 0f;
-                    _slideDegrees = 0f;
-                    if (InAir) _flightWay = travel;
-                }
-            }
+            // Her leading axle first; then her middle, which cuts the corner where an edge bends round towards her.
+            MeetEdge(lead, room, feel, deltaTime, ref travel);
+            MeetEdge(at, room, feel, deltaTime, ref travel);
             if (_edgeFor <= 0f) return Vector2.zero;
             Vector2 nudge = _edgeBack * Nudge(feel);
             _edgeFor -= deltaTime;
@@ -89,6 +69,29 @@ namespace HiddenHarbours.Vehicles
                 yaw = Mathf.Clamp(off / deltaTime, -feel.TurnDegreesPerSecond, feel.TurnDegreesPerSecond);
             }
             return nudge;
+        }
+
+        private void MeetEdge(Vector2 from, float room, in TrackEdgeFeel feel, float deltaTime, ref Vector2 travel)
+        {
+            Vector2 going = travel * _speed;
+            if (!TrackEdges.Touches(from, from + (going + _edgeBack * Nudge(feel)) * deltaTime, room, out Vector2 back, out Vector2 way)) return;
+            float into = -Vector2.Dot(going, back);
+            if (into <= 0f) return;
+            float share = into / Mathf.Max(Mathf.Abs(_speed), 1e-4f);
+            if (_edgeFor <= 0f)
+            {
+                _edgeNudge = Mathf.Min(feel.MostBounceMetresPerSecond, into * feel.Bounce);
+                _speed *= 1f - feel.Cost * share;
+                EdgeTouches++;
+            }
+            _edgeFor = feel.Seconds;
+            _edgeBack = back;
+            _edgeWay = way;
+            Vector2 flat = travel - back * Vector2.Dot(travel, back);
+            if (flat.sqrMagnitude > HeadOn * HeadOn) travel = flat.normalized;
+            else _speed = 0f;
+            _slideDegrees = 0f;
+            if (InAir) _flightWay = travel;
         }
 
         private float Nudge(in TrackEdgeFeel feel) => _edgeFor > 0f ? _edgeNudge * Mathf.Clamp01(_edgeFor / feel.Seconds) : 0f;
