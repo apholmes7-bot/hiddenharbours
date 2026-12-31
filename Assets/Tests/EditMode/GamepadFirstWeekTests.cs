@@ -350,6 +350,27 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- the words -------------------------------------------------------------------------------------
 
+        /// <summary>The first dig's hint, as the note shows it: the keys' words as they were, and the pad's own.</summary>
+        [Test]
+        public void TheDigHint_KeepsItsWordsOnTheKeys_AndHasItsOwnOnThePad()
+        {
+            StoryGateDef gate = Resources.LoadAll<StoryGateDef>("StoryGates").First(g => !string.IsNullOrEmpty(g.Opening?.DigLine));
+            var save = SaveMigration.NewGame();
+            save.OwnedLicenses.Add(gate.Opening.ShellfishLicenceId);
+            var facts = new OnboardingFacts(metGinny: true, landedCatch: false, hasCodLicence: false, hasRod: false,
+                                            boughtDory: false, doryRepaired: false, onboarded: false);
+            string Hint() => WorldStrings.ForDevice(gate.Opening.Next(in facts, save, new InMemoryFlagStore(), carryingShellfish: false));
+            try
+            {
+                ActiveControlDevice.Reset();
+                Assert.AreEqual("Check Tab for low tide. Dig at two squirts on the flats with the shovel from the mailbox.", Hint());
+                ActiveControlDevice.Report(ControlDevice.Gamepad);
+                Assert.AreEqual("D-pad left: tide table. Look for low tide. Dig at two squirts on the flats with the shovel from the mailbox.", Hint());
+                Assert.AreEqual(Hint(), string.Join(" ", QuestPanelLayout.Rows(Hint())), "all of it fits the note");
+            }
+            finally { ActiveControlDevice.Reset(); }
+        }
+
         [Test]
         public void ThePromptsNameTheDeviceInUse()
         {
