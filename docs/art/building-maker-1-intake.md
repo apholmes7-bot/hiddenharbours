@@ -62,7 +62,7 @@ No building used more than 95 colours over all its layers, so one byte a pixel a
 | Faces, as a mesh | 16 KB each: a thousand in 16 MB, plus one shared way of laying the surfaces |
 | Drawing them when a village loads | about 65 ms each here, so 40 take under three seconds, or one every few frames out of sight |
 
-**Suggestion:** save the list, draw the pictures on loading, keep the floors only for a building someone is in. Faces are the better way if a building must turn while one looks.
+**Settled by the director:** save only the short list and draw the pictures when a village loads. **Suggestion:** keep the floors only for a building someone is in. Faces are the better way if a building must turn while one looks.
 
 **What the save must hold:** the short list (`shorten`), 196 to 435 bytes for the twelve, 714 in the middle and 1185 at most for random ones full of thin walls and finishes; and per building its square, heading and the day
 the work began, a dozen bytes more. The script's list version (`v`) is in it. Pictures, squares, stairs and lamps are worked out again.
@@ -93,7 +93,7 @@ A hand touches a door at `doors[i].hand` (x, y, height); at a hatch, the middle 
 
 ## Not there yet
 
-Door leaves indoors, and an open state for outside doors.
+Door leaves indoors, and an open state for outside doors: the next piece, once this has been tried in the game.
 
 ## Wanted outside these folders
 

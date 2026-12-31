@@ -133,7 +133,7 @@ every square walked to from the doors; a thin wall on the lines, clear of stairs
 - No cast shadows, where the three houses of today have theirs painted in.
 - Dormers are one size, stand on a slope with room for them, and make no headroom upstairs. Under low roofs they are left out.
 - Thin walls are always cut at 0.9 m, and their doorways are gaps: no door leaves indoors yet.
-- A stair that would hide floor is cut at 0.9 m; its cut top is plain white.
+- A stair that would hide floor is cut at 0.9 m; its treads still show on the cut top.
 - The frame leaves dormers out; they come with the roof. No ladders, timber piles or tools: others draw those.
 - After ten years a wall that was grey from the start changes little.
 - A wing's upper floor meets the main one by a doorway; stairs stand in the main part only.

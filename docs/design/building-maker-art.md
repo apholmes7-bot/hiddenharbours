@@ -43,7 +43,9 @@ The numbers stand together in `NUM` and `SIZE` at the head of `buildingMaker.js`
 - Dormers are a choice.
 - Roof pitch (low, normal, steep) stays a choice.
 - No warning for a big wall without windows: the picture shows it.
-- A stair that would hide the floor is cut low.
+- A stair that would hide the floor is cut low, with its wooden treads showing on top.
+- The game saves only the short list and draws the pictures when a village loads.
+- Doors that open, inside and out, are the next small piece, once the game side has tried this.
 
 ## What the 40 strangest showed
 
