@@ -43,7 +43,7 @@ namespace HiddenHarbours.Player
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Stowage Rack")]
-    public sealed class StowageRack : MonoBehaviour, IInteractable, IStorageContainer, IRoomFixtureReach
+    public sealed class StowageRack : MonoBehaviour, IInteractable, IStorageContainer, IRoomFixtureReach, IHandAct
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("What this rack takes and how many. Null makes the rack inert rather than universal.")]
@@ -393,6 +393,18 @@ namespace HiddenHarbours.Player
 
         /// <summary>The press: stow the held tool if the rack takes it, else take one out.</summary>
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            CarryHands hands = ResolveHands();
+            if (hands == null || !CanReach(actor) || !IsOpen) return false;
+            CarriableTool held = HeldStowable(hands);
+            if (held != null ? CanStow(held) != StowRefusal.None
+                             : Count == 0 || hands.Slots.CanTake(HandLoad.Tool, false) != HandSlotRefusal.None) return false;
+            reach = new HandReach(held != null ? HandMove.Put : HandMove.Take, HandPlace.Waist, WorldPosition, held);
+            return true;
+        }
 
         public void Interact(in InteractActor actor)
         {

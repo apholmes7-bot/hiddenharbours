@@ -8,6 +8,7 @@ using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.Player;
+using HiddenHarbours.World;
 using Key = UnityEngine.InputSystem.Key;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -266,6 +267,69 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.AreEqual(0f, _handOver, name);
                 NoJump(name);
             }
+        }
+
+        /// <summary>A fish into Ginny's freezer and out again, and the rod onto her rack and off, close to.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_AtGinnysFreezerAndRack()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            GinnyFreezer freezer = Object.FindFirstObjectByType<GinnyFreezer>();
+            yield return StandAt((Vector2)freezer.transform.position + Vector2.down);
+            Assert.IsTrue(_hands.TryPutInHand(ACod(1.6f)));
+            yield return Frames(20);
+            Assert.AreEqual(freezer.Id, InteractVerb.CurrentCandidateId);
+            FilmClose("hands-freezer");
+            var fish = (ICarriable)_hands.Slots.FirstOf(HandLoad.Catch);
+            Watch(fish);
+            yield return TapAndSee();
+            NoJump("the fish into the freezer");
+            Assert.AreEqual(1, freezer.UsedUnits);
+            yield return Frames(10);
+            yield return TapAndSee();
+            Assert.AreEqual(0, freezer.UsedUnits, "and out again: " + Held());
+            yield return Frames(15);
+            StopFilm();
+
+            // His rack stands in his room upstairs, which is switched on only while he is on that floor.
+            StowageRack rack = Object.FindObjectsByType<StowageRack>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .FirstOrDefault(r => r.Id.Contains("rack"));
+            Assert.IsNotNull(rack, "Ginny's rod rack");
+            BuildingInterior house = rack.GetComponentInParent<BuildingInterior>(true);
+            Assert.IsNotNull(house, "the house the rack is in");
+            yield return StandAt(OpenLawn + Vector2.left * 8f);
+            yield return LetGoOfTheFish();
+            CarriableTool rod = Thing<CarriableTool>(RodId);
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(rod));
+            yield return StandAt(house.Footprint.Centre);
+            yield return Frames(30);
+            Assert.IsTrue(house.TryGoToLevel(InteriorLevelLayout.UpperLevel), "up the stairs");
+            for (float until = Time.time + 20f; house.IsClimbing && Time.time < until;) yield return null;
+            Assert.AreEqual(InteriorLevelLayout.UpperLevel, house.Level);
+            Assert.IsTrue(rack.isActiveAndEnabled, "the room is on");
+            yield return StandAt(rack.WorldPosition + Vector2.down * 0.7f);
+            Say($"at {rack.Id}: offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}, hands {Held()}");
+            FilmClose("hands-rack");
+            Watch(rod);
+            yield return TapAndSee();
+            yield return Frames(10);
+            Say($"after one press: hands {Held()}, offered {InteractVerb.CurrentCandidateId}");
+            yield return TapAndSee();
+            yield return Frames(15);
+            // The rack stands against the wall, a step beyond his hand: the hand and the palm are what is checked.
+            _runner.Watch = null;
+            Assert.IsNull(_wrong, "the rod, to the rack and back");
+            Assert.LessOrEqual(_farthest, FromThePalm, _farthestAt);
+            Say($"after two: hands {Held()}, never more than {_farthest * 32f:0.00} px from his palm, changing hands {_handOver:0.00} m");
+            StopFilm();
+        }
+
+        private IEnumerator LetGoOfTheFish()
+        {
+            if (!_hands.TryPeekHand(out _)) yield break;
+            yield return Pick("down");
+            yield return Frames(10);
         }
 
         /// <summary>A real cast from the pier, watched from the water to his hand and on into the bucket.</summary>

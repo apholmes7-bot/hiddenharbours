@@ -472,6 +472,48 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Greater(loads, 8, "the walk really saved and loaded");
         }
 
+        /// <summary>The same walk with his hands taking their time: every press bends him down, and the walk goes on
+        /// in the middle of it, by landing, crossing, putting down, saving and loading, or walking off.</summary>
+        [UnityTest]
+        public IEnumerator TheSameWalk_BrokenOffInTheMiddleOfEveryReach_LosesNothingAndDoublesNothing(
+            [Values(21, 22, 23, 24)] int seed)
+        {
+            var dice = new System.Random(seed);
+            _handsTakeTime = true;
+            Time.captureDeltaTime = 0.05f;
+            Build(Here);
+            EventBus.Publish(new GameLoaded());
+            yield return null;
+            int begun = 0, brokenOff = 0, finished = 0, lists = 0;
+            for (int i = 0; i < 400; i++)
+            {
+                bool was = _reach.IsReaching;
+                yield return Step(dice);
+                if (InteractChooser.IsOpen)   // a press kept for after found several things: he picks one, or none
+                {
+                    bool picks = dice.Next(3) > 0;
+                    _story.Add(picks ? "picks the first in the list" : "puts the list down");
+                    if (!picks || !InteractChooser.Confirm()) InteractChooser.Cancel();
+                    lists++;
+                }
+                if (was && !_reach.IsReaching) brokenOff++;
+                string after = $"seed {seed}, step {i} ({(_story.Count > 0 ? _story[_story.Count - 1] : "")})";
+                int frames = _reach.IsReaching ? dice.Next(16) : 0;   // the whole of it is about eleven
+                if (_reach.IsReaching) begun++;
+                for (int f = 0; f <= frames; f++)
+                {
+                    CountFish(after + ", frame " + f);
+                    foreach (string id in Things) WhereIs(id, after + ", frame " + f);
+                    if (f < frames) yield return null;
+                }
+                if (frames > 0 && !_reach.IsReaching) finished++;
+            }
+            Debug.Log($"[hands] seed {seed}: {begun} reaches, {finished} seen through, {brokenOff} broken off, {lists} lists answered, {_ledger.Count} fish\n{string.Join("\n", _story)}");
+            Assert.Greater(finished, 20, "some were seen through");
+            Assert.Greater(begun - finished, 10, "some were broken into");
+            Assert.Greater(_ledger.Count, 8, "the walk really landed fish");
+        }
+
         // ---- the cases the walk rarely meets ---------------------------------------------------------
 
         T Get<T>(string id) where T : class, ISavedCarriable

@@ -38,6 +38,21 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>A fish in his hand is put in by a tap, and a hold offers the other choices.</summary>
+        // The hand goes to the chest whenever a press on it would move anything.
+        internal static bool TryReach(IHold freezer, IInteractable chest, in InteractActor actor, out HandReach reach)
+        {
+            reach = default;
+            Offer asked = Asked(freezer);
+            CarriableCatch fish = ClamBucket.HeldCatch();
+            if (asked == Offer.Put && fish != null && fish.WouldTakePress(actor)) return false;
+            if (asked == Offer.None && (fish != null || (freezer.UsedUnits == 0 && !BeltHasCatch()))) return false;
+            reach = new HandReach(asked == Offer.Put ? HandMove.Put : HandMove.Take, HandPlace.Waist, chest.WorldPosition, fish);
+            return true;
+        }
+
+        private static bool BeltHasCatch()
+            => GameServices.Hands is Component c && c != null && c.TryGetComponent(out ClamBucket belt) && belt.UsedUnits > 0;
+
         internal static bool LeftToTheFish(IHold freezer, in InteractActor actor)
             => Asked(freezer) == Offer.Put && ClamBucket.HeldCatch() is CarriableCatch fish
                && fish.TakesPress(freezer as IInteractable, actor);
