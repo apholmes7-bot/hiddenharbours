@@ -60,6 +60,8 @@ namespace HiddenHarbours.Tests.PlayMode
         GameObject _hereRoot, _thereRoot;
         int _nextMark;
         int _bucketRoom = 6;
+        bool _handsTakeTime;
+        PlayerHandActs _reach;
         bool _bucketLoaded = true;
         readonly SortedDictionary<int, string> _ledger = new();
         readonly List<string> _story = new();
@@ -101,6 +103,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _oldFactory = GameServices.CatchFactory;
             _oldRegion = GameServices.CurrentRegionId;
             Interactables.Clear();
+            InteractChooser.Reset();
             InteractionGate.Reset();
             InteractActionClaim.Reset();
             SavedCarriables.Reset();
@@ -126,6 +129,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _nextMark = 0;
             _bucketRoom = 6;
             _bucketLoaded = true;
+            _handsTakeTime = false;
             _ledger.Clear();
             _story.Clear();
         }
@@ -134,6 +138,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public void TearDown()
         {
             ThrowAway();
+            HandActs.Reset();
+            Time.captureDeltaTime = 0f;
             foreach (Object a in _assets) if (a != null) Object.DestroyImmediate(a);
             _assets.Clear();
             GameServices.Save = _oldSave;
@@ -141,6 +147,7 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.CurrentRegionId = _oldRegion;
             SavedCarriables.Reset();
             Interactables.Clear();
+            InteractChooser.Reset();
             InteractionGate.Reset();
             InteractActionClaim.Reset();
             ShellFlow.Reset();
@@ -178,6 +185,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _belt = player.AddComponent<ClamBucket>();
             _belt.Configure(4, false);
             player.SetActive(true);
+            if (!_handsTakeTime) HandActs.Reset();   // every press acts at once
+            _reach = _handsTakeTime ? player.GetComponent<PlayerHandActs>() : null;
 
             Tool(RodId, _rodDef, _hereRoot.transform, new Vector2(2f, 0f));
             Tool(ShovelId, _shovelDef, _hereRoot.transform, new Vector2(6f, 0f));
@@ -349,9 +358,16 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             var actor = new InteractActor(_hands.transform.position, Vector2.up, InteractContext.OnFoot);
             string what = InteractResolver.TryResolveNow(actor, 360f, out IInteractable best) ? best.Id + " " + best.VerbLabel : "nothing";
-            InteractVerb.TryPerform(actor, 360f);
-            _story.Add($"E near {near}: {what}");
+            bool was = _reach != null && _reach.IsReaching;
+            string before = _reach != null ? Held() : null;
+            bool did = InteractVerb.TryPerform(actor, 360f);
+            string how = _reach == null ? "" : was ? " (kept for after)" : _reach.IsReaching ? " (bends)" : did ? " (at once)" : InteractionGate.IsBlocked ? " (blocked)" : " (refused)";
+            _story.Add($"E near {near}: {what}{how}, hands {before}");
+            if (_reach != null && !was && !_reach.IsReaching)
+                Assert.AreEqual(before, Held(), $"it changed hands and he never moved\n{Story()}");
         }
+
+        string Held() => $"{_hands.Slots.Left?.DefId ?? "-"}/{_hands.Slots.Right?.DefId ?? "-"}";
 
         IEnumerator Step(System.Random dice)
         {

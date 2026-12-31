@@ -581,8 +581,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return StandAt(at + Vector2.down * 0.4f);
             string offered = InteractVerb.CurrentCandidateId;
-            yield return Tap(Key.E);
-            yield return Frames(40);
+            yield return TapAndSee();
+            yield return Frames(30);
             Say($"E at {id}: the key offered {offered}; hands {Held()}");
         }
 
@@ -780,7 +780,20 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private byte[] Grab(bool jpg)
         {
+            float tall = _cam.orthographicSize;
+            Vector3 eye = _cam.transform.position;
+            var snap = _close > 0f ? _cam.GetComponent("PixelPerfectCamera") as Behaviour : null;   // it sets its own size
+            bool snaps = snap != null && snap.enabled;
+            if (_close > 0f)
+            {
+                if (snaps) snap.enabled = false;
+                _cam.orthographicSize = _close * 0.5f;
+                _cam.transform.position = new Vector3(_player.position.x, _player.position.y + _close * 0.2f, eye.z);
+            }
             _cam.Render();   // an unattended editor draws no frames of its own
+            if (snaps) snap.enabled = true;
+            _cam.orthographicSize = tall;
+            _cam.transform.position = eye;
             RenderTexture before = RenderTexture.active;
             RenderTexture.active = _rt;
             var tex = new Texture2D(ShotW, ShotH, TextureFormat.RGB24, false);
@@ -795,11 +808,13 @@ namespace HiddenHarbours.Tests.PlayMode
         [DefaultExecutionOrder(32000)]
         private sealed class FilmRunner : MonoBehaviour
         {
-            public System.Action EachFrame;
-            private void LateUpdate() => EachFrame?.Invoke();
+            public System.Action EachFrame, Watch;
+            private void LateUpdate() { Watch?.Invoke(); EachFrame?.Invoke(); }
         }
 
         private FilmRunner _runner;
+        private int _filmEvery = 2;
+        private float _close;   // metres of world from top to bottom of the picture; 0 = as the game frames it
 
         /// <summary>Every second frame of a thirty-frame second, for as long as the film runs.</summary>
         private void Film(string name)
@@ -808,10 +823,11 @@ namespace HiddenHarbours.Tests.PlayMode
             _film = Path.Combine(_out, "film-" + name);
             Directory.CreateDirectory(_film);
             _filmFrame = _filmTick = 0;
+            _filmEvery = 2;
             if (_runner == null) _runner = new GameObject("FilmRunner").AddComponent<FilmRunner>();
             _runner.EachFrame = () =>
             {
-                if (_film == null || _filmTick++ % 2 != 0 || _filmFrame > 900) return;
+                if (_film == null || _filmTick++ % _filmEvery != 0 || _filmFrame > 900) return;
                 File.WriteAllBytes(Path.Combine(_film, $"{_filmFrame++:0000}.jpg"), Grab(true));
             };
         }

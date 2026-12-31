@@ -15,7 +15,7 @@ namespace HiddenHarbours.Player
     public sealed partial class CarryHands
     {
         [Header("Setting down ashore (rule 6)")]
-        [Tooltip("How far in front of his feet (m) a thing is set down.")]
+        [Tooltip("How far in front of his feet (m) a thing is set down. He shifts the last of it as he bends (HandActs, PalmMeters).")]
         [SerializeField, Min(0f)] private float _setDownAheadMeters = 0.6f;
 
         [Tooltip("How much room (m, radius) a thing needs clear of walls, posts and anything else solid.")]
@@ -51,9 +51,10 @@ namespace HiddenHarbours.Player
         public CarryRefusal TryFindSetDownSpot(out Vector2 spot)
         {
             Vector2 feet = transform.position;
-            float heading = DrawnHeadingDegrees;
             float standing = StandingAt(feet);
             CarryRefusal why = CarryRefusal.NoGround;
+            if (!PalmIsDown(out float heading, out spot)) heading = DrawnHeadingDegrees;
+            else if (SpotRefusal(feet, spot, standing, false) == CarryRefusal.None) return CarryRefusal.None;
             foreach (float turn in _setDownTurns)
             {
                 bool underfoot = float.IsNaN(turn);

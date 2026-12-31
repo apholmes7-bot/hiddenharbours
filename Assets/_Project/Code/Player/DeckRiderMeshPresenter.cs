@@ -195,6 +195,7 @@ namespace HiddenHarbours.Player
         private readonly AshoreArrivals _arrivals = new AshoreArrivals();
         private CharacterClipPlayer _clipPlayer;
         private PlayerFishingAnimator _fishingAnimator;
+        private PlayerHandActs _handActs;
         private readonly System.Collections.Generic.HashSet<(CharacterSkinDef, string)> _missingMoves = new();
         private const string ClipCannotDrawReason = "the running clip cannot draw as mesh; the sprite owns this move";
         private PlayerWalkController _walk;
@@ -998,6 +999,8 @@ namespace HiddenHarbours.Player
                                         out string key, out int frame, out float heading)
         {
             if (ClipPlaying()) return TryClipPose(skin, stand, out key, out frame, out heading);
+            if (_handActs == null) TryGetComponent(out _handActs);
+            if (_handActs != null && _handActs.TryMeshPose(skin, out key, out frame, out heading)) return true;
             key = null; frame = 0; heading = 0f;
             if (_fishingAnimator == null) TryGetComponent(out _fishingAnimator);
             return _fishingAnimator != null && stand.FigureCharacter != null &&

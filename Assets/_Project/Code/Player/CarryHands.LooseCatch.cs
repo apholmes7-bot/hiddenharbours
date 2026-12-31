@@ -24,6 +24,9 @@ namespace HiddenHarbours.Player
         private bool _toldOfFishActs;
         private Func<bool> _actKeyDown;
 
+        bool IFishCarrier.TryReachForFish(CarriableCatch fish, bool onDeck, out HandReach reach)
+            => TryReachFor(fish, onDeck, out reach);
+
         InteractChoiceList IFishCarrier.FishActs => _fishActs ??= new InteractChoiceList();
 
         bool IFishCarrier.ActKeyDown => (_actKeyDown ??= DeviceActKey())();

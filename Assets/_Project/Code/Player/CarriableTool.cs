@@ -48,7 +48,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Tool")]
     public sealed class CarriableTool : MonoBehaviour, IInteractable, ICarriable, ICarryAnchored, IRodFishingEquipment,
-                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IDeckSetDownItem,
+                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IHandAct, IDeckSetDownItem,
                                         ILaidFlatItem, ISavedCarriable
     {
         [Header("What it is (content is data — rule 2)")]
@@ -144,6 +144,7 @@ namespace HiddenHarbours.Player
         /// not fight over the renderer.</summary>
         public void OnLifted(ICarrier carrier)
         {
+            LayBearing = IsLaidFlat ? _layBearing : float.NaN;
             // Narrowed for the press path's TryPickUp/TryPlace, which are the carrier's own verbs and not
             // on the read-only Core contract — the same arrangement, for the same reason, as the fuel can.
             _hands = carrier as CarryHands;
@@ -220,6 +221,11 @@ namespace HiddenHarbours.Player
 
         // ---- lying flat when set down (ILaidFlatItem) -------------------------------------------------
 
+        private float _layBearing;
+
+        /// <summary>The way it lay before he took it up (compass), NaN when it stood.</summary>
+        internal float LayBearing { get; private set; } = float.NaN;
+
         private readonly LaidFlatSprite _laid = new LaidFlatSprite();
 
         /// <summary>True while the tool is drawn lying flat (set down on the ground or a deck).</summary>
@@ -235,6 +241,7 @@ namespace HiddenHarbours.Player
         {
             ResolveRenderer();
             if (!_laid.Show(_renderer, LaidToolDef.Find(DefId, LaidToolContents.Any), compassDegrees)) return;
+            _layBearing = compassDegrees;
             if (_shadow == null && _renderer != null) _shadow = _renderer.GetComponent<SpriteShadow>();
             if (_shadow != null) _shadow.Quiet = true;
         }
@@ -362,6 +369,14 @@ namespace HiddenHarbours.Player
         public bool ActionAvailable(int index) => true;
 
         /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            ResolveHands();
+            reach = default;
+            ICarriable what = action == 1 ? HeldPair.OtherSetDown(_hands, this) as ICarriable : this;
+            return _hands != null && _hands.TryReachFor(what, actor.Context == InteractContext.OnDeck, out reach);
+        }
+
         public void Interact(in InteractActor actor, int index)
         {
             ResolveHands();

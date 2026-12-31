@@ -104,6 +104,12 @@ namespace HiddenHarbours.Player
         /// </summary>
         public bool TryDraw(GameConfig config, HeldPropMeshDef def, float scale, string socket, float turnDegrees,
                             IsoCharacterFigureRenderer figure)
+            => TryDraw(config, def, scale, socket, turnDegrees, figure, 0f);
+
+        /// <summary>As above, and tilted <paramref name="tiltDegrees"/> in the picture about the grip (counter-clockwise):
+        /// a fish that comes up off the ground still lying, and hangs as the hand rises.</summary>
+        public bool TryDraw(GameConfig config, HeldPropMeshDef def, float scale, string socket, float turnDegrees,
+                            IsoCharacterFigureRenderer figure, float tiltDegrees)
         {
             Refusal r = Resolve(config, def, socket, figure, out Vector3 grip);
             if (r == Refusal.None && !EnsureRenderer(config, def, scale, figure)) r = Refusal.BuildFailed;
@@ -112,6 +118,7 @@ namespace HiddenHarbours.Player
                 Quaternion turn = Mathf.Abs(turnDegrees) < 1e-3f
                     ? Quaternion.identity
                     : Quaternion.AngleAxis(turnDegrees, Vector3.forward);
+                turn = InPicture(figure.FacetTransform, tiltDegrees) * turn;
                 if (!_renderer.Mount(figure, grip, turn)) r = Refusal.NoMeshFigure;
             }
             LastRefusal = r;
@@ -182,12 +189,7 @@ namespace HiddenHarbours.Player
                                                        mouthWorld - (Vector2)facet.TransformPoint(hand));
                 rot = HeadUpFlip(def, _renderer.TipLocal);
                 if (onLine && facet != null && Mathf.Abs(swingDegrees) > 1e-4f)
-                {
-                    Matrix4x4 m = facet.localToWorldMatrix;
-                    Vector3 axis = facet.worldToLocalMatrix.MultiplyVector(Vector3.forward);
-                    if (axis.sqrMagnitude > 1e-12f)
-                        rot = Quaternion.AngleAxis((m.determinant < 0f ? -1f : 1f) * swingDegrees, axis.normalized) * rot;
-                }
+                    rot = InPicture(facet, swingDegrees) * rot;
                 FlankToViewDegrees = float.NaN;
                 if (facet != null)
                 {
@@ -219,6 +221,15 @@ namespace HiddenHarbours.Player
             if (Drawing) KeepReach(figure, (mouthLocal - hand).magnitude);
             else Hide();
             return Drawing;
+        }
+
+        // A turn in the plane of the picture, as the figure's own frame has it.
+        private static Quaternion InPicture(Transform facet, float degrees)
+        {
+            if (facet == null || Mathf.Abs(degrees) <= 1e-4f) return Quaternion.identity;
+            Vector3 axis = facet.worldToLocalMatrix.MultiplyVector(Vector3.forward);
+            if (axis.sqrMagnitude <= 1e-12f) return Quaternion.identity;
+            return Quaternion.AngleAxis((facet.localToWorldMatrix.determinant < 0f ? -1f : 1f) * degrees, axis.normalized);
         }
 
         /// <summary>

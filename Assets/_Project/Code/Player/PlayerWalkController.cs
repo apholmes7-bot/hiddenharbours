@@ -35,7 +35,7 @@ namespace HiddenHarbours.Player
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(SpriteRenderer))]
-    public class PlayerWalkController : MonoBehaviour, IConstrainedWalker
+    public class PlayerWalkController : MonoBehaviour, IConstrainedWalker, IReachingFeet
     {
         [Tooltip("Walk speed on foot (m/s).")]
         [SerializeField] private float _moveSpeed = 3f;
@@ -143,6 +143,33 @@ namespace HiddenHarbours.Player
         public Facing CurrentFacing => _facing;
 
         public IWalkMovementConstraint MovementConstraint { get; set; }
+
+        /// <summary>What the player asks of his feet this frame, whoever is moving them.</summary>
+        public Vector2 AskedMove { get; private set; }
+
+        bool IReachingFeet.OnItsFeet => isActiveAndEnabled;
+        bool IReachingFeet.Swimming => WaterState == OnFootWaterState.Swim;
+        Vector2 IReachingFeet.FacingUnit => FacingUnitVector(CurrentFacing);
+
+        private bool _guided;
+        private Vector2 _guideMove;
+        private Vector2? _guideShift;
+
+        /// <summary>His hands are at something, and his feet go with them: he walks the way of
+        /// <paramref name="move"/>, or shifts at <paramref name="shift"/> (m/s) without a stride. The shore,
+        /// the walls and every other rule of his walking hold as ever.</summary>
+        public void Guide(Vector2 move, Vector2? shift)
+        {
+            _guided = true;
+            _guideMove = move;
+            _guideShift = shift;
+        }
+
+        public void EndGuide()
+        {
+            _guided = false;
+            _guideShift = null;
+        }
 
         /// <summary>The source the walk is read from — the bindings asset until something else is
         /// configured. Made lazily, so a controller that never runs a frame never touches the input
@@ -491,6 +518,8 @@ namespace HiddenHarbours.Player
             WalkIntents intents = WalkInputSource.Read();
             _moveInput = intents.Move;
             _sprintHeld = intents.Sprint;
+            AskedMove = _moveInput;
+            if (_guided) { _moveInput = _guideMove; _sprintHeld = false; }
             _facing = FacingFor(_moveInput, _facing);
 
             int column;
@@ -571,7 +600,8 @@ namespace HiddenHarbours.Player
 
             float speed = SpeedFor(_sprintHeld, WithWalkTrait(_moveSpeed), WithWalkTrait(_sprintSpeed),
                                    depthAtFeet, _wadeDepth);
-            Vector2 desired = VelocityFor(_moveInput, speed);
+            Vector2 desired = _guided && _guideShift.HasValue ? Vector2.ClampMagnitude(_guideShift.Value, speed)
+                                                              : VelocityFor(_moveInput, speed);
 
             // The owner's three-band wade model (St Peters, P1/P5): full speed on dry ground, slowed as you
             // wade, a crawl in the slow-swim escape band, and a soft wall at boat-only depth — but NEVER a
