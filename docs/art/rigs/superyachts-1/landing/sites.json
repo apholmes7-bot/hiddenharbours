@@ -1,0 +1,245 @@
+{
+ "schema": "hidden-harbours/landing-sites@1",
+ "status": "proposals: one spot each for seven regions; the owner may move any of them",
+ "note": "atM is the middle of the circle in the region's own metres, x east, y north, (0, 0) the middle of the region. kind is a place in landing-places.json. Every distance is from the middle to the nearest edge of the thing, or to its own point where it has no drawn outline. readFrom says which files the numbers came from.",
+ "rule": "A spot is safe when 16 x 16 m lies level and open: not on a road, a house, a crop or a nest, with nothing tall within 12.2 m of the middle.",
+ "sites": [
+  {
+   "region": "region.cumberland",
+   "name": "Cumberland",
+   "sizeM": [760, 560],
+   "kind": "landing.field",
+   "atM": [160, -20],
+   "where": "In the resort's grounds, on the open grass between Rocky Point Road to the north and the lodge's west lawn to the south.",
+   "why": [
+    "Open grass: the plan calls these grounds lawns and paths between the road and the shore.",
+    "The road's edge is 16.1 m from the middle, the nearest lawn in use 20 m, the marina drive 33 m.",
+    "Nothing the scene has set down stands within 19 m."
+   ],
+   "height": "Not read at this spot: the height sheet in the repository is only a pointer to a file that is not here. The west lawn, 20 m to the south, is given as 5.20 to 6.00 m above mean sea level.",
+   "readFrom": [
+    "Assets/_Project/Data/Terrain/CumberlandGround/plan.json",
+    "Assets/_Project/Scenes/Cumberland.unity",
+    "Assets/_Project/Data/Regions/Cumberland.asset"
+   ],
+   "stillToCheck": [
+    "That the ground is level to 0.3 m over the 16 m square."
+   ]
+  },
+  {
+   "region": "region.finnigans_landing",
+   "name": "Finnigan's Landing",
+   "sizeM": [1280, 720],
+   "kind": "landing.gravel",
+   "atM": [210, 186],
+   "where": "In the rough pasture north of the freight yards and south of the racecourse. Gravel, because a town will use it in every weather.",
+   "why": [
+    "Level: 3.20 m above mean sea level at every point of the 16 m square.",
+    "The nearer of the two railway sidings is 27 m to the south, the nearest paving, the freight yard's, 41 m; no house or crop is nearer than that.",
+    "Nearest thing of any kind: wild lupins and long grass at 12 m, the field's wire fence at 16 m. The yard's tall lamp masts are 48 m off."
+   ],
+   "height": "3.20 to 3.20 m above mean sea level over the square, from the height sheet drawn afresh by the ground's own script; its sum is the one the plan file names.",
+   "readFrom": [
+    "tools/finnigans-landing/ground.cjs",
+    "Assets/_Project/Data/Terrain/FinnigansLandingGround/plan.json",
+    "docs/art/rigs/main-port-city-kit/scene/plan-region.cjs",
+    "docs/art/rigs/main-port-city-kit/scene/plan.cjs",
+    "Assets/_Project/Scenes/FinnigansLanding.unity",
+    "Assets/_Project/Data/Regions/FinnigansLanding.asset"
+   ],
+   "stillToCheck": [
+    "A way on foot from the yard lane, 60 m to the east: none is drawn yet. Not from the freight yard, which would lead people over the rails.",
+    "That horses are not let into this pasture."
+   ]
+  },
+  {
+   "region": "region.nine_mile_creek",
+   "name": "Nine Mile Creek",
+   "sizeM": [760, 560],
+   "kind": "landing.field",
+   "atM": [-154, 24],
+   "where": "In the field below the parish hall, between Route 91 and the campground.",
+   "why": [
+    "Not in any lot, wood lot, camp or crop the ground plan names.",
+    "Route 91's edge is 23 m from the middle; the nearest tree 23.9 m; the raspberry hedge to the south about 24 m.",
+    "The nearest place birds are drawn to, the fuel stop, is 100 m off."
+   ],
+   "height": "The fields here stand at 6 m above mean sea level by the design and by the code that shapes the land. Not measured at this spot.",
+   "readFrom": [
+    "Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json",
+    "Assets/_Project/Code/App/Editor/NineMileCreekGroundMasks.cs",
+    "Assets/_Project/Code/App/Editor/NineMileCreekMainland.cs",
+    "docs/design/nine-mile-creek-mainland.md",
+    "Assets/_Project/Scenes/NineMileCreek.unity",
+    "Assets/_Project/Data/Birds/Haunts/NineMileCreek",
+    "Assets/_Project/Data/Regions/NineMileCreek.asset"
+   ],
+   "stillToCheck": [
+    "Sundays and wakes at the hall: the noise carries."
+   ]
+  },
+  {
+   "region": "region.rice_point",
+   "name": "Rice Point",
+   "sizeM": [760, 360],
+   "kind": "landing.field",
+   "atM": [126, 50],
+   "where": "In the back field, north of Route 91 and east of the brook house.",
+   "why": [
+    "The plan calls it rough pasture, not a crop.",
+    "31 m inside the field's edge; Route 91 is 37 m from the middle.",
+    "Nothing the scene has set down stands within 28 m."
+   ],
+   "height": "Not read at this spot. The two nearest house lots, at (78, 42) and (230, -6), are both given as 6 m above mean sea level.",
+   "readFrom": [
+    "Assets/_Project/Data/Terrain/RicePointGround/plan.json",
+    "Assets/_Project/Scenes/RicePoint.unity",
+    "Assets/_Project/Data/Regions/RicePoint.asset"
+   ],
+   "stillToCheck": [
+    "Animals may graze here: they must be kept off the circle before a landing.",
+    "That the ground is level to 0.3 m over the 16 m square."
+   ]
+  },
+  {
+   "region": "region.st_peters",
+   "name": "St Peters Island",
+   "sizeM": [760, 520],
+   "kind": "landing.field",
+   "atM": [-12, -24],
+   "where": "In the meadow on the south-west side of the island, between the Storm Pond and the Heath Path. A circle cut in the field and nothing more: the rest stays long grass.",
+   "why": [
+    "The clearest spot found by measuring over the whole island.",
+    "The Cliff Walk is 16.7 m from the middle, the Heath Path 18.3 m, the Storm Pond 18.4 m, the smokehouse 21 m, the head of the cliff 21 m.",
+    "The nearest hare run is 30 m off, the sea birds' stacks, the Sisters, 43 m."
+   ],
+   "height": "Not read at this spot. The island's plateau is given as 3.8 m above mean sea level.",
+   "readFrom": [
+    "Assets/_Project/Data/Terrain/StPetersPlan",
+    "Assets/_Project/Data/Regions/StPetersVillage",
+    "Assets/_Project/Scenes/StPeters.unity",
+    "Assets/_Project/Data/Wildlife/LandDen_stp_south_wood_hare.asset",
+    "docs/design/st-peters-terrain-pass-9-part-2.md",
+    "Assets/_Project/Data/Regions/StPeters.asset"
+   ],
+   "stillToCheck": [
+    "That the ground is level to 0.3 m over the 16 m square.",
+    "In a south-west gale the cliff is upwind: no landings then."
+   ]
+  },
+  {
+   "region": "region.east_water",
+   "name": "The East Water (working name)",
+   "sizeM": [760, 520],
+   "kind": null,
+   "atM": null,
+   "where": "Open water: no landing place ashore. Land on a yacht's own pad, or to be placed by hand if an islet is ever drawn.",
+   "placed": "to be placed by hand",
+   "why": [
+    "The region is described as open water. No level ground above high tide is named in its file."
+   ],
+   "readFrom": [
+    "Assets/_Project/Data/Regions/EastWater.asset"
+   ]
+  },
+  {
+   "region": "region.south_water",
+   "name": "The South Water (working name)",
+   "sizeM": [2400, 1200],
+   "kind": null,
+   "atM": null,
+   "where": "Open water: no landing place ashore. Land on a yacht's own pad, or to be placed by hand if an islet is ever drawn.",
+   "placed": "to be placed by hand",
+   "why": [
+    "The region is described as open water. No level ground above high tide is named in its file."
+   ],
+   "readFrom": [
+    "Assets/_Project/Data/Regions/SouthWater.asset"
+   ]
+  },
+  {
+   "region": "region.west_water",
+   "name": "The West Water (working name)",
+   "sizeM": [760, 520],
+   "kind": null,
+   "atM": null,
+   "where": "Sheltered water, not built yet: no landing place ashore. To be placed by hand if land is ever drawn.",
+   "placed": "to be placed by hand",
+   "why": [
+    "The region is described as water, and it is not on the world map."
+   ],
+   "readFrom": [
+    "Assets/_Project/Data/Regions/WestWater.asset",
+    "docs/architecture/world-frame.md"
+   ]
+  }
+ ],
+ "drawnButNotInTheGameYet": [
+  {
+   "region": "region.new_scotland",
+   "name": "New Scotland",
+   "sizeM": [960, 560],
+   "kind": "landing.gravel",
+   "atM": [-153, 147],
+   "where": "On the west heath, the open shelf above the shore road, west of the terraces. Gravel, because a town will use it in every weather.",
+   "why": [
+    "Near level: 8.04 to 8.39 m over the clear circle, 7.98 to 8.46 m over the whole square.",
+    "The shore road is 44 m from the middle, below the rise; the nearest house 66 m, the nearest thing the key scenes have set down, a fern, 35 m.",
+    "Free in the city's proposed plan too: no house, street, lamp or changed ground of it comes nearer than 47 m, and that is the plot it keeps empty on this same heath."
+   ],
+   "height": "7.98 to 8.46 m, worked out by the drawing's own height function every half metre. The rake has half a metre to take off.",
+   "readFrom": [
+    "docs/art/rigs/new-scotland-1/ground/plan.json",
+    "docs/art/rigs/new-scotland-1/ground/field.cjs",
+    "docs/art/rigs/new-scotland-1/ground/places.cjs",
+    "docs/art/rigs/new-scotland-1/scenes/nsc-key-scenes.json"
+   ],
+   "stillToCheck": [
+    "A way on foot: 46 m from the bend of the shore road at (-207, 141), rising 3.4 m. None is drawn yet.",
+    "The spot given before, (405, 50), lies inside the shipyard of the city's plan and is given up."
+   ],
+   "alsoReadFrom": [
+    {
+     "file": "docs/art/rigs/new-scotland-2/ground/plan.json",
+     "where": "the plan of the city, an open proposal (pull request 2021): not in this repository until it is taken in"
+    }
+   ]
+  },
+  {
+   "region": "region.west_river",
+   "name": "West River",
+   "sizeM": [760, 560],
+   "kind": "landing.field",
+   "atM": [4, 8],
+   "where": "In the mill field, a pasture between Route 91 and the old mill.",
+   "why": [
+    "Near level: 3.18 to 3.23 m over the 16 m square.",
+    "Route 91 and the mill pond are 30 m from the middle, the mill 41 m."
+   ],
+   "height": "3.18 to 3.23 m, worked out by the drawing's own height function every 2 m.",
+   "readFrom": [
+    "docs/art/rigs/west-river-1/lib/land.cjs",
+    "docs/design/west-river.md"
+   ],
+   "stillToCheck": [
+    "Animals may graze here.",
+    "Small plants and fences set by the key scenes were not measured."
+   ]
+  },
+  {
+   "region": "region.harbour_mouth",
+   "name": "Harbour Mouth",
+   "sizeM": [1900, 438],
+   "kind": null,
+   "atM": null,
+   "where": "To be placed by hand.",
+   "placed": "to be placed by hand",
+   "why": [
+    "The two open fields are hay, a crop, and the terminal's yard is for cars. The height sheet in the repository is only a pointer, so no other ground could be measured."
+   ],
+   "readFrom": [
+    "docs/art/rigs/harbour-mouth-1/ground/plan.json"
+   ]
+  }
+ ]
+}

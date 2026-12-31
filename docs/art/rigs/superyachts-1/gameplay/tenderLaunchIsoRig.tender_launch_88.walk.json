@@ -1,0 +1,992 @@
+{
+ "schema": "hidden-harbours/hull-walk@1",
+ "rig": "tenderLaunchIsoRig.js",
+ "exportSymbol": "TenderLaunchIso",
+ "hull": "tender_launch_88",
+ "label": "Covered launch, 8.9 m",
+ "kind": "open",
+ "derivedFromRigSha256": "e623965a37ea84fe306a54d21640c7cb01486eebc4b947ed309535990a2ccd69",
+ "authoring": "Written by the rig: TenderLaunchIso.byId('tender_launch_88').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/superyachts-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/superyachts-1/checks/hull-walk.mjs --write; never edit by hand.",
+ "units": "metres",
+ "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
+ "loa_m": 8.8,
+ "beam_m": 2.76,
+ "DWL": 0.5,
+ "cockpitZ": 0.62,
+ "cell": {
+  "W": 400,
+  "H": 360,
+  "pivot": {
+   "x": 200,
+   "y": 206
+  },
+  "pxPerM": 32,
+  "defaultElev": 40,
+  "order": [
+   "N",
+   "NE",
+   "E",
+   "SE",
+   "S",
+   "SW",
+   "W",
+   "NW"
+  ]
+ },
+ "tags": {
+  "lv": {
+   "hull": 0,
+   "main_deck": 1,
+   "house": 2,
+   "bridge": 3,
+   "below": 4,
+   "rigging": 5,
+   "foredeck": 6,
+   "top": 7,
+   "upper": 8,
+   "sun": 9,
+   "crown": 10
+  },
+  "ro": {
+   "shell": 0,
+   "wall": 1,
+   "roof": 2,
+   "lining": 3,
+   "part": 4,
+   "floor": 5,
+   "fit": 6,
+   "tall": 7,
+   "trim": 8,
+   "rig": 9
+  },
+  "ghostRoles": [
+   "shell",
+   "wall",
+   "roof",
+   "lining",
+   "part",
+   "tall",
+   "trim"
+  ]
+ },
+ "walk": {
+  "radius": 0.23,
+  "stepTol": 0.34,
+  "rule": "A step is legal when the target point is inside an area polygon and outside its holes, and |area z - player z| < stepTol. Ramps interpolate z along their axis between a0 and a1. Polygons are player-centre: already inset by radius. An area with `when` exists only while that part is at its open end.",
+  "spawn": {
+   "x": 0,
+   "y": -3,
+   "area": "cockpit"
+  },
+  "areas": [
+   {
+    "holes": [],
+    "id": "cockpit",
+    "cut": "cockpit",
+    "z": 0.62,
+    "poly": [
+     [
+      -0.26,
+      -3.47
+     ],
+     [
+      0.42,
+      -3.47
+     ],
+     [
+      0.42,
+      -3.08
+     ],
+     [
+      0.17,
+      -3.08
+     ],
+     [
+      0.17,
+      -2.95
+     ],
+     [
+      -0.17,
+      -2.95
+     ],
+     [
+      -0.17,
+      -3.08
+     ],
+     [
+      -0.26,
+      -3.08
+     ]
+    ],
+    "note": "the open well aft"
+   },
+   {
+    "holes": [],
+    "id": "aisle",
+    "cut": "cabin",
+    "z": 0.62,
+    "headroom": 1.9,
+    "poly": [
+     [
+      -0.17,
+      -3.02
+     ],
+     [
+      0.17,
+      -3.02
+     ],
+     [
+      0.17,
+      -2.14
+     ],
+     [
+      0.27,
+      -2.14
+     ],
+     [
+      0.27,
+      0.16
+     ],
+     [
+      0.05,
+      0.16
+     ],
+     [
+      0.05,
+      0.8
+     ],
+     [
+      -0.05,
+      0.8
+     ],
+     [
+      -0.05,
+      0.16
+     ],
+     [
+      -0.27,
+      0.16
+     ],
+     [
+      -0.27,
+      -2.14
+     ],
+     [
+      -0.17,
+      -2.14
+     ]
+    ],
+    "note": "between the seats, up to the wheel"
+   },
+   {
+    "holes": [],
+    "id": "platform",
+    "cut": "cockpit",
+    "z": 0.8,
+    "poly": [
+     [
+      -0.2,
+      -4.14
+     ],
+     [
+      0.82,
+      -4.14
+     ],
+     [
+      0.82,
+      -3.76
+     ],
+     [
+      -0.2,
+      -3.76
+     ]
+    ],
+    "note": "the stern platform"
+   },
+   {
+    "holes": [],
+    "id": "stern_step",
+    "cut": "cockpit",
+    "kind": "stair",
+    "ramp": {
+     "axis": "y",
+     "a0": -3.6,
+     "a1": -3.8,
+     "z0": 0.62,
+     "z1": 0.8
+    },
+    "zMid": 0.71,
+    "cutLo": "cockpit",
+    "cutHi": "cockpit",
+    "poly": [
+     [
+      -0.2,
+      -3.88
+     ],
+     [
+      0.4,
+      -3.88
+     ],
+     [
+      0.4,
+      -3.4
+     ],
+     [
+      -0.2,
+      -3.4
+     ]
+    ],
+    "note": "one step up to the platform"
+   },
+   {
+    "holes": [],
+    "id": "foredeck",
+    "cut": "deck",
+    "z": 1.345,
+    "poly": [
+     [
+      -0.55,
+      2.28
+     ],
+     [
+      0.55,
+      2.28
+     ],
+     [
+      0.46,
+      3.2
+     ],
+     [
+      0.2,
+      3.6
+     ],
+     [
+      -0.2,
+      3.6
+     ],
+     [
+      -0.46,
+      3.2
+     ]
+    ],
+    "note": "the foredeck: reached from a wharf or a yacht’s deck, not from the cabin"
+   }
+  ]
+ },
+ "anchors": {
+  "helm": {
+   "x": 0.52,
+   "y": 0.62,
+   "z": 1.13
+  },
+  "wheel": {
+   "x": 0.52,
+   "y": 1.04,
+   "z": 1.42
+  },
+  "pilot": {
+   "x": 0.52,
+   "y": 0.98,
+   "z": 0.62
+  },
+  "seats": [
+   {
+    "id": "port_1",
+    "x": -0.66,
+    "y": -2.53,
+    "z": 1.04,
+    "face": 0
+   },
+   {
+    "id": "port_2",
+    "x": -0.71,
+    "y": -2.049,
+    "z": 1.04,
+    "face": 90
+   },
+   {
+    "id": "port_3",
+    "x": -0.71,
+    "y": -1.446,
+    "z": 1.04,
+    "face": 90
+   },
+   {
+    "id": "port_4",
+    "x": -0.71,
+    "y": -0.844,
+    "z": 1.04,
+    "face": 90
+   },
+   {
+    "id": "port_5",
+    "x": -0.71,
+    "y": -0.241,
+    "z": 1.04,
+    "face": 90
+   },
+   {
+    "id": "star_1",
+    "x": 0.66,
+    "y": -2.53,
+    "z": 1.04,
+    "face": 0
+   },
+   {
+    "id": "star_2",
+    "x": 0.71,
+    "y": -2.049,
+    "z": 1.04,
+    "face": 270
+   },
+   {
+    "id": "star_3",
+    "x": 0.71,
+    "y": -1.446,
+    "z": 1.04,
+    "face": 270
+   },
+   {
+    "id": "star_4",
+    "x": 0.71,
+    "y": -0.844,
+    "z": 1.04,
+    "face": 270
+   },
+   {
+    "id": "star_5",
+    "x": 0.71,
+    "y": -0.241,
+    "z": 1.04,
+    "face": 270
+   },
+   {
+    "id": "helm",
+    "x": 0.52,
+    "y": 0.62,
+    "z": 1.1,
+    "face": 0
+   },
+   {
+    "id": "mate",
+    "x": -0.52,
+    "y": 0.62,
+    "z": 1.1,
+    "face": 0
+   }
+  ],
+  "lamps": [
+   {
+    "id": "nav_port",
+    "kind": "port",
+    "lv": "top",
+    "x": -0.88,
+    "y": 0.45,
+    "z": 2.625,
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "colour": "red",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "nav_star",
+    "kind": "star",
+    "lv": "top",
+    "x": 0.88,
+    "y": 0.45,
+    "z": 2.625,
+    "dir": [
+     1,
+     0,
+     0
+    ],
+    "colour": "green",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "nav_mast",
+    "kind": "mast",
+    "lv": "top",
+    "x": 0,
+    "y": -1.5,
+    "z": 2.945,
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "colour": "white",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "nav_stern",
+    "kind": "stern",
+    "lv": "hull",
+    "x": 0,
+    "y": -4.41,
+    "z": 0.705,
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "colour": "white",
+    "reach": 0.8,
+    "pool": false
+   },
+   {
+    "id": "foot_port1",
+    "kind": "step",
+    "lv": "hull",
+    "x": -0.555,
+    "y": -1.75,
+    "z": 0.78,
+    "dir": [
+     1,
+     0,
+     -0.4
+    ],
+    "colour": "warm",
+    "reach": 1,
+    "pool": true
+   },
+   {
+    "id": "foot_port2",
+    "kind": "step",
+    "lv": "hull",
+    "x": -0.555,
+    "y": -0.5,
+    "z": 0.78,
+    "dir": [
+     1,
+     0,
+     -0.4
+    ],
+    "colour": "warm",
+    "reach": 1,
+    "pool": true
+   },
+   {
+    "id": "foot_star1",
+    "kind": "step",
+    "lv": "hull",
+    "x": 0.555,
+    "y": -1.75,
+    "z": 0.78,
+    "dir": [
+     -1,
+     0,
+     -0.4
+    ],
+    "colour": "warm",
+    "reach": 1,
+    "pool": true
+   },
+   {
+    "id": "foot_star2",
+    "kind": "step",
+    "lv": "hull",
+    "x": 0.555,
+    "y": -0.5,
+    "z": 0.78,
+    "dir": [
+     -1,
+     0,
+     -0.4
+    ],
+    "colour": "warm",
+    "reach": 1,
+    "pool": true
+   }
+  ],
+  "nav": {
+   "nav_port": {
+    "x": -0.88,
+    "y": 0.45,
+    "z": 2.625
+   },
+   "nav_star": {
+    "x": 0.88,
+    "y": 0.45,
+    "z": 2.625
+   },
+   "nav_mast": {
+    "x": 0,
+    "y": -1.5,
+    "z": 2.945
+   },
+   "nav_stern": {
+    "x": 0,
+    "y": -4.41,
+    "z": 0.705
+   }
+  }
+ },
+ "interact": [
+  {
+   "id": "helm",
+   "action": "enter_helm",
+   "label": "Helm",
+   "prompt": "Take the wheel",
+   "at": {
+    "x": 0.52,
+    "y": 1.04,
+    "z": 1.42
+   },
+   "reach": {
+    "x": 0.049,
+    "y": 0.763,
+    "z": 0.62
+   },
+   "area": "aisle",
+   "seat": {
+    "x": 0.52,
+    "y": 0.62,
+    "z": 1.13
+   }
+  },
+  {
+   "id": "seat_port_1",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.66,
+    "y": -2.53,
+    "z": 1.04
+   },
+   "reach": {
+    "x": -0.127,
+    "y": -2.522,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_port_2",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.71,
+    "y": -2.049,
+    "z": 1.04
+   },
+   "reach": {
+    "x": -0.27,
+    "y": -2.14,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_port_3",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.71,
+    "y": -1.446,
+    "z": 1.04
+   },
+   "reach": {
+    "x": -0.135,
+    "y": -1.585,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_port_4",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.71,
+    "y": -0.844,
+    "z": 1.04
+   },
+   "reach": {
+    "x": -0.177,
+    "y": -0.983,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_port_5",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.71,
+    "y": -0.241,
+    "z": 1.04
+   },
+   "reach": {
+    "x": -0.202,
+    "y": -0.138,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_star_1",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0.66,
+    "y": -2.53,
+    "z": 1.04
+   },
+   "reach": {
+    "x": 0.128,
+    "y": -2.522,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_star_2",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0.71,
+    "y": -2.049,
+    "z": 1.04
+   },
+   "reach": {
+    "x": 0.265,
+    "y": -2.118,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_star_3",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0.71,
+    "y": -1.446,
+    "z": 1.04
+   },
+   "reach": {
+    "x": 0.135,
+    "y": -1.585,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_star_4",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0.71,
+    "y": -0.844,
+    "z": 1.04
+   },
+   "reach": {
+    "x": 0.178,
+    "y": -0.983,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_star_5",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": 0.71,
+    "y": -0.241,
+    "z": 1.04
+   },
+   "reach": {
+    "x": 0.203,
+    "y": -0.138,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "seat_mate",
+   "action": "enter_ride",
+   "label": "Seat",
+   "prompt": "Ride",
+   "at": {
+    "x": -0.52,
+    "y": 0.62,
+    "z": 1.1
+   },
+   "reach": {
+    "x": -0.045,
+    "y": 0.617,
+    "z": 0.62
+   },
+   "area": "aisle"
+  },
+  {
+   "id": "board_platform",
+   "action": "board",
+   "label": "Stern platform",
+   "prompt": "Step across",
+   "at": {
+    "x": 0,
+    "y": -4.4,
+    "z": 0.8
+   },
+   "reach": {
+    "x": -0.149,
+    "y": -4.121,
+    "z": 0.8
+   },
+   "area": "platform"
+  },
+  {
+   "id": "board_bow",
+   "action": "board",
+   "label": "Bow",
+   "prompt": "Step ashore",
+   "at": {
+    "x": 0,
+    "y": 4,
+    "z": 1.35
+   },
+   "reach": {
+    "x": 0.196,
+    "y": 3.589,
+    "z": 1.345
+   },
+   "area": "foredeck"
+  }
+ ],
+ "cleats": [
+  {
+   "id": "bow",
+   "type": "cleat",
+   "pos": [
+    0,
+    3.94,
+    1.485
+   ]
+  },
+  {
+   "id": "spring_port",
+   "type": "cleat",
+   "pos": [
+    -1.306,
+    -0.9,
+    1.306
+   ]
+  },
+  {
+   "id": "quarter_port",
+   "type": "cleat",
+   "pos": [
+    -1.164,
+    -3.98,
+    1.169
+   ]
+  },
+  {
+   "id": "spring_star",
+   "type": "cleat",
+   "pos": [
+    1.306,
+    -0.9,
+    1.306
+   ]
+  },
+  {
+   "id": "quarter_star",
+   "type": "cleat",
+   "pos": [
+    1.164,
+    -3.98,
+    1.169
+   ]
+  }
+ ],
+ "washboards": [],
+ "_excluded": [
+  {
+   "id": "washboards",
+   "of": "washboards",
+   "reason": "none: her side deck is narrower than the walker; one boards over it, or by the ways named in interact"
+  }
+ ],
+ "rock": {
+  "frames": 8,
+  "rollA": 2.2,
+  "pitchA": 1.1,
+  "heaveA": 1.4,
+  "period": 2.8
+ },
+ "qa": {
+  "fitCheck": {
+   "tol": 0.01,
+   "faces": 0,
+   "vertices": 0,
+   "outside": 0,
+   "worst": 0,
+   "worstAt": null,
+   "note": "an open craft: no room faces to check"
+  },
+  "unreached": [],
+  "character": {
+   "rig": "characterIsoRig10.js",
+   "exportSymbol": "CharacterIso10",
+   "revision": "10.3",
+   "derivedFromRigSha256": "b6538bdc01a05dcf66a5ed3d3e507e586e4cf34f35a7b4cfdc1f3c3c3575f447",
+   "posesDerivedFromRigSha256": "dee542e0af7a36d3e76df763b5bc84797dabe62e37db56e27db79159f1bebc12",
+   "builds": 30,
+   "crown_m": [
+    1.257,
+    1.8641
+   ],
+   "collision_radius_m": [
+    0.142,
+    0.23
+   ],
+   "board_range_m": [
+    0.06,
+    1
+   ],
+   "boardDown_range_m": [
+    0.06,
+    1.3
+   ],
+   "method": "every frame of each clip for all thirty builds (evalClip + pinsOf), world opts from the walk; hands vs the wheel rim, the lying body vs the berth outline and deckhead, crowns vs headroom, shoulders (2 x collision radius) vs clear widths",
+   "fixtures": [
+    {
+     "id": "helm_seated",
+     "what": "seated at the wheel",
+     "clip": "drive",
+     "world_opts": {
+      "seatZ": 0.51,
+      "wheelZ": 0.8,
+      "wheelY": 0.4
+     },
+     "range": {
+      "seatZ": [
+       0.25,
+       0.7
+      ],
+      "wheelZ": [
+       0.45,
+       0.95
+      ],
+      "wheelY": [
+       0.2,
+       0.45
+      ]
+     },
+     "clamped": false,
+     "wheel": {
+      "hub": [
+       0.52,
+       1.04,
+       1.42
+      ],
+      "rim_m": 0.19,
+      "rake_deg": -20,
+      "clip_tilt_deg": 28
+     },
+     "worst_grip_miss_m": 0.026,
+     "worst_hub_offset_m": 0,
+     "worst_ikShort_m": 0.047,
+     "note": "every build’s hands land on the rim (within 0.04 m) on every frame, the clip’s wheel on the hub",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "helm_standing",
+     "what": "standing at the wheel",
+     "clip": "helm_idle",
+     "pivot": [
+      0.52,
+      0.98,
+      0.62
+     ],
+     "worst_grip_miss_m": 0.557,
+     "worst_hands_to_hub_m": 0.603,
+     "hub_over_floor_m": 0.8,
+     "hub_ahead_of_pilot_m": 0.06,
+     "grip_by_build": {
+      "over_floor_m": [
+       0.784,
+       1.231
+      ],
+      "ahead_m": [
+       0.312,
+       0.482
+      ]
+     },
+     "waitsOn": [
+      "helm_idle.wheelOpts"
+     ],
+     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.8 m), and its seat is 0.42 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.06 m behind the hub) the hands’ midpoint misses the hub by up to 0.603 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
+     "builds_ok": 0,
+     "of": 30
+    },
+    {
+     "id": "walk_areas",
+     "what": "walk every area (5 of them) at the walker’s radius 0.23 m",
+     "clip": "walk",
+     "note": "each outline is inset by the walker’s radius, the widest 10.3 build’s collision radius or more: every build’s shoulders fit wherever the walker goes. Headroom is the stand fixtures’; steps are the step fixtures’.",
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "stand_aisle",
+     "what": "stand up on aisle",
+     "clip": "idle",
+     "headroom_m": 1.9,
+     "headroomMax_m": 1.9,
+     "stands_somewhere": 30,
+     "builds_ok": 30,
+     "of": 30
+    },
+    {
+     "id": "climb_stern_step",
+     "what": "stern_step (a stair), walked as its ramp 0.62 → 0.8 m, upright",
+     "clip": "walk",
+     "clear_width_m": 1.06,
+     "headroom_m": null,
+     "ramp": {
+      "axis": "y",
+      "a0": -3.6,
+      "a1": -3.8,
+      "z0": 0.62,
+      "z1": 0.8
+     },
+     "waitsOn": [
+      "stairDown",
+      "stairUp"
+     ],
+     "note": "the ramp carries the root; the feet on the treads wait on stairDown / stairUp",
+     "builds_ok": 30,
+     "of": 30
+    }
+   ],
+   "waitsOn": [
+    "helm_idle.wheelOpts",
+    "stairDown",
+    "stairUp"
+   ]
+  }
+ }
+}
