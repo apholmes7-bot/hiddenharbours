@@ -67,6 +67,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator BikeAndQuad_AreRiddenByTheRealRider()
         {
             yield return SetUpTheTrack();
+            _shot = 0;
             yield return Ride("bike", StPetersMachines.EnduroName, "Enduro250", 62f, 9.5f);
             yield return Ride("quad", StPetersMachines.QuadName, "UtilityQuad", 114f, 9.8f);
             WriteNotes("notes.txt");
@@ -85,6 +86,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             WharfNightStage.RequireAGraphicsDevice();
             _stage = new WharfNightStage("StPeters", "RiderFilm");
+            _notes.Clear();
+            _leftBehind.Clear();
             foreach (var old in Object.FindObjectsByType<ControlSwitcher>()) _leftBehind.Add(old);
             foreach (var old in Object.FindObjectsByType<PlayerDrivePresenter>()) _leftBehind.Add(old);
             yield return _stage.Load();
@@ -161,7 +164,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var held = new HeldDriveInput();
             hands.ConfigureDriveInput(held);
             var keys = new HashSet<string>();
-            _posed ??= _stage.Track(new GameObject("Posed")).AddComponent<Posed>();
+            if (_posed == null) _posed = _stage.Track(new GameObject("Posed")).AddComponent<Posed>();   // the last test's is gone
             _posed.Take = string.IsNullOrEmpty(folder) ? null : _stage;
             int steppedOff = 0, wrong = 0, frames = (int)(seconds * FramesPerSecond), stopAt = frames - (int)(2.6f * FramesPerSecond);
             float leanMost = 0f, slideMost = 0f;
