@@ -9,24 +9,31 @@ shop of their own. It serves "Dory to Dynasty", "Living Working Coast" and "Earn
 2. **Whether it is open.** Three signs that agree: the card, the blinds, the light. Mondays it is shut.
 3. **Where to go in.** The door is the one strong colour patch beside the window, with a lamp near it.
 
-## The open choice: the front
+## The front: B, one storey
 
-- **A, two storeys.** Reads as a cafe from far off and looks like a business. It fills nearly the
-  whole height of the player's window, and more than a third of the picture is plain roof.
-- **B, one storey.** Reads as Ginny's home that began to feed people. It leaves room for the maples,
-  the road and a queue. It looks less like a shop; the sign on its post has to say so.
+Chosen by the director: it looks different from the other island shops. It reads as Ginny's home that
+began to feed people, and it leaves room for the maples, the road and a queue. It looks less like a
+shop, so the sign on its post has to say so. Front A, two storeys, stays in the kit for a later town.
 
-Recommendation: **B**. It suits a small island, it leaves space on the screen, and it makes the
-first shop the player owns feel like a step up. A's front can still serve in a town.
+## The room
 
-Both have the same ground and nearly the same door place (3 cm apart), so one room can serve either.
+One room made of three: the old kitchen, the porch and the scullery, knocked through. The floor is
+painted in squares of 1 m, so the player can count without a grid laid over the picture.
+
+- **Serving:** counter and till are straight ahead from the door. The way from pot to guest is short.
+- **Choosing a price:** three cards with red, blue and yellow edges stand on the glass counter, empty.
+  Three breakfasts differ in outline, height and colour: blue bowl, flat plate, tall brown stack.
+- **Moving a table:** in the right place two people pass each other; in the wrong place only one gets
+  through, and the queue stands still.
+- **What ties inside to outside:** the blue pot, the red checked curtains, the white lamps; and both
+  stoves stand under the chimney and the pipe one sees on the roof.
 
 ## Steps
 
 | Step | What | State |
 |---|---|---|
-| 1 | Two fronts for The Big Pot | drawn, waiting for the choice |
-| 2 | Its room: empty, busy, by lamplight | not begun |
+| 1 | Two fronts for The Big Pot | done: B |
+| 2 | Its room: empty, busy, by lamplight | drawn, waiting for a look |
 | 3 | Movements the people still need | not begun |
 | 4 | The empty shop in three sizes | not begun, after the demo |
 | 5 | Fittings on squares, eight headings | not begun, after the demo |
