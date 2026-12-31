@@ -1132,7 +1132,10 @@ namespace HiddenHarbours.Player
             Matrix4x4 facetToWorld = figure.FacetTransform.localToWorldMatrix;
             Vector3 grip = facetToWorld.MultiplyPoint3x4(socketFacet);
             Transform t = carried.Transform;
-            float drop = row.GripAbovePivotMeters * t.lossyScale.y;
+            float above = row.GripAbovePivotMeters;
+            if (row.GripBelowTopMeters > 0f && t.TryGetComponent(out SpriteRenderer worn) && worn.sprite != null)
+                above = worn.sprite.bounds.max.y - row.GripBelowTopMeters;
+            float drop = above * t.lossyScale.y;
             t.position = new Vector3(grip.x, grip.y - drop, transform.position.z);
 
             float heading = DrawnHeadingDegrees;
