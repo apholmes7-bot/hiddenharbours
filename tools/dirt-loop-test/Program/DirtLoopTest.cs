@@ -139,7 +139,7 @@ public sealed class DirtLoopTest : MonoBehaviour
         if (on.Slide != slide) on.Slide = slide;
         on.SlideStrength = SlideSetting == 2 ? _all.Stronger : 1f;
         on.GroundWetForced = Wet ? 1f : 0f;
-        LocalWeather.SetSquall(new LocalSquall(0f, Vector2.zero, 0f, 0f, Color.clear, Wet ? _all.WetRain : 0f, Vector2.one));
+        LocalWeather.SetSquall(new LocalSquall(0f, Vector2.zero, 0f, 0f, Color.clear, Wet ? _all.WetRain : 0f, _all.WetStreaks));
     }
 
     private void Settings()

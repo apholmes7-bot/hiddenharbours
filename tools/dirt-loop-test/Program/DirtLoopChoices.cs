@@ -11,4 +11,6 @@ public sealed class DirtLoopChoices : ScriptableObject
     public float Stronger = 1.5f;
     /// <summary>How hard the shown rain falls when the ground is set wet.</summary>
     public float WetRain = 0.6f;
+    /// <summary>How much wider and longer its streaks are than ordinary rain, which is under a pixel wide.</summary>
+    public Vector2 WetStreaks = new Vector2(10f, 1.8f);
 }

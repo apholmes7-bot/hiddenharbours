@@ -22,8 +22,8 @@ namespace HiddenHarbours.Art
 
             public static Look Default => new Look
             {
-                Pool = 64, PuffsAThrow = 2, DustSeconds = 0.9f, SpatterSeconds = 0.45f, DustPixels = new Vector2(6f, 18f),
-                SpatterPixels = new Vector2(4f, 4f), DustRise = 0.35f, SpatterThrow = 1.6f, SpatterFall = 7f, Scatter = 0.25f,
+                Pool = 96, PuffsAThrow = 3, DustSeconds = 0.9f, SpatterSeconds = 0.6f, DustPixels = new Vector2(6f, 18f),
+                SpatterPixels = new Vector2(8f, 5f), DustRise = 0.35f, SpatterThrow = 2.2f, SpatterFall = 7f, Scatter = 0.25f,
             };
         }
 
