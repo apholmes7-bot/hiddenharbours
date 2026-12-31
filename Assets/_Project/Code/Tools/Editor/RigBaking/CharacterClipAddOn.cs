@@ -89,7 +89,7 @@ namespace HiddenHarbours.Tools.RigBaking
             Module13("dance", "DANCE!=null"),
             Module13("work", "WORK!=null"),
             // The rider's clips go to the player's figures alone (CharacterSkinAssetBaker.Ride13).
-            Module13("ride", "RIDE!=null", "CharacterIso13.RIDE.names()"),
+            Module13("ride", "RIDE!=null"),
         };
 
         /// <summary>A short name, for messages.</summary>

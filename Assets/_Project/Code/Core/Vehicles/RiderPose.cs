@@ -110,6 +110,12 @@ namespace HiddenHarbours.Core
                 Move(side + way * Mathf.Clamp(steps, 0f, SlideSteps - 1), right ? SlideHalf : 0, right ? SlideFrames - 1 : SlideHalf - 1);
                 return;
             }
+            // Up out of the slide the way he went down into it.
+            if (Now == Axis.Slide && Frame != SlideHalf && Frame != SlideHalf - 1)
+            {
+                if (Due()) Frame += Frame > SlideHalf ? -1 : 1;
+                return;
+            }
             // The bars come first: his hands are on them.
             if (Mathf.Abs(m.Bars) > (Now == Axis.Bend ? BendsFrom * 0.7f : BendsFrom) || (Now == Axis.Bend && Frame != BendMiddle))
             {
