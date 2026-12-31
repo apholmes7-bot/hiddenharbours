@@ -251,6 +251,24 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.timeScale = 1f;
         }
 
+        /// <summary>One of the scene's own bushes, as the scene drew it and as the field draws it, him beside and in it.</summary>
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator SceneBushesPicture()
+        {
+            yield return Open();
+            PlantGiveDef give = _field.Give; Vector2 at = _field.SceneBushes[0].transform.position;
+            try
+            {
+                foreach (bool old in new[] { true, false })
+                {
+                    give.DrawsSceneBushes = !old; _field.Rebuild();
+                    Put(GameServices.PlayerTransform, at + new Vector2(-3f, -1f), 0); yield return Frames(200); Still(old ? "bush-old" : "bush-new");
+                    Put(GameServices.PlayerTransform, at + Vector2.up * .1f, 0); yield return Frames(200); Still(old ? "bush-old-in" : "bush-new-in");
+                }
+            }
+            finally { give.DrawsSceneBushes = true; }
+        }
+
         void Still(string name)
         {
             Camera camera = Camera.main; var target = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
