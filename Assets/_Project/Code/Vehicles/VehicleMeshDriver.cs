@@ -114,6 +114,7 @@ namespace HiddenHarbours.Vehicles
             _waterlineClampRaised = false;
             // A fresh renderer sorts at whatever its SortingGroup was born with, so the next pose writes.
             _sortOrder = int.MinValue;
+            FindContacts();
         }
 
         private void LateUpdate() => Drive();
@@ -221,27 +222,73 @@ namespace HiddenHarbours.Vehicles
             _sortOrder = order;
         }
 
-        /// <summary>Her tyre marks (GroundPrintMade): one pair per segment, laid from the REAR axle, its
-        /// gauge and tyre width read off her mesh def. The print layer decides whether the ground takes
-        /// them; a parked machine lays nothing because she has not moved.</summary>
-        private readonly TirePrintTrail _tirePrints = new TirePrintTrail();
+        /// <summary>Her tyre marks (GroundPrintMade): every wheel lays its own, from the place its tyre is DRAWN touching the
+        /// ground this frame (the rig's camera looks down at an angle, so that is not her plan offset). The print layer
+        /// decides whether the ground takes them; a parked machine lays nothing because she has not moved.</summary>
+        private WheelPrintTrail[] _wheelPrints = System.Array.Empty<WheelPrintTrail>();
+        private Vector2[] _contacts = System.Array.Empty<Vector2>();   // rig metres: x curb side, y nose
+
+        public int MarkingWheels => _wheelPrints.Length;
+        public WheelPrintTrail WheelPrint(int wheel) => _wheelPrints[wheel];
+
+        /// <summary>The wheels as fitted; a machine without fitted wheels marks with the four corners of her axles.</summary>
+        private void FindContacts()
+        {
+            for (int i = 0; i < _wheelPrints.Length; i++) _wheelPrints[i].Reset();
+            int count = 0;
+            for (int i = 0; i < _fitments.Length; i++) if (Rolls(_fitments[i])) count++;
+            bool corners = count == 0 && _def != null && _def.TrackWidthMeters > 0f;
+            _contacts = new Vector2[corners ? 4 : count];
+            for (int i = 0, at = 0; !corners && i < _fitments.Length; i++)
+                if (Rolls(_fitments[i])) _contacts[at++] = _fitments[i].Prop.PivotLocalMeters;
+            for (int i = 0; corners && i < 4; i++)
+                _contacts[i] = new Vector2(_def.TrackWidthMeters * (i % 2 == 0 ? -0.5f : 0.5f), i < 2 ? _def.FrontAxleY : _def.RearAxleY);
+            if (_wheelPrints.Length == _contacts.Length) return;
+            _wheelPrints = new WheelPrintTrail[_contacts.Length];
+            for (int i = 0; i < _wheelPrints.Length; i++) _wheelPrints[i] = new WheelPrintTrail();
+        }
+
+        private static bool Rolls(in VehicleFitment f) => f.Prop != null && (f.Motion == VehicleFitmentMotion.SteerAndRoll ||
+            f.Motion == VehicleFitmentMotion.RollOnly || f.Motion == VehicleFitmentMotion.AxisSteerAndRoll);
+
+        /// <summary>Where a wheel's tyre is drawn touching the ground, and how far up the picture a mound under it lifts that.</summary>
+        public Vector2 ContactPoint(int wheel, out float riseMetres)
+        {
+            Vector2 local = _contacts[wheel];
+            float high = 0f;
+            if (_controller != null && _controller.HeightMetres > 0f)
+            {
+                float nose = _controller.NoseUpDegrees * Mathf.Deg2Rad;
+                high = Mathf.Max(0f, _controller.HeightMetres + local.y * Mathf.Sin(nose));
+                local.y *= Mathf.Cos(nose);
+            }
+            riseMetres = high * Mathf.Cos(_def.ElevationDeg * Mathf.Deg2Rad);
+            Vector2 up = transform.up, right = transform.right;
+            return (Vector2)(transform.position + TrailerProjectionOffset) +
+                ForkMath.ProjectRigOffset(right * local.x + up * local.y, 0f, _def.ElevationDeg);
+        }
 
         private void TrackTirePrints()
         {
-            if (_controller != null && _controller.InAir) { _tirePrints.Reset(); return; }   // nothing touches the ground
-            Vector2 up = transform.up;
-            Vector2 axle = (Vector2)transform.position + up * _def.RearAxleY;
-            if (_controller == null && TrailerProjectionOffset != Vector3.zero)
-                axle = (Vector2)(transform.position + TrailerProjectionOffset) +
-                    ForkMath.ProjectRigOffset(up * _def.RearAxleY, 0, _def.ElevationDeg);
-            float tire = _def.TireWidthMeters > 0f
-                ? _def.TireWidthMeters
-                : GroundPrintSettings.Current.DefaultTireWidthMetres;
-            if (_controller != null && _controller.Slide != null) tire *= Mathf.Lerp(1f, _controller.Slide.MarkWidening, _controller.Slide01);
-            _tirePrints.Track(axle, _def.TrackWidthMeters, tire);
+            if (_controller != null && _controller.InAir) { LiftWheels(); return; }   // nothing touches the ground
+            GroundPrintSettings settings = GroundPrintSettings.Current;
+            float tire = _def.TireWidthMeters > 0f ? _def.TireWidthMeters : settings.DefaultTireWidthMetres;
+            bool torn = false;
+            if (_controller != null && _controller.Slide != null)
+            {
+                tire *= Mathf.Lerp(1f, _controller.Slide.MarkWidening, _controller.Slide01);
+                torn = _controller.Slide01 >= settings.TornFromSlide;
+            }
+            for (int i = 0; i < _wheelPrints.Length; i++)
+            {
+                Vector2 contact = ContactPoint(i, out float rise);
+                _wheelPrints[i].Track(contact, rise, tire, _def.TrackWidthMeters, torn);
+            }
         }
 
-        private void OnDisable() => _tirePrints.Reset();
+        private void LiftWheels() { for (int i = 0; i < _wheelPrints.Length; i++) _wheelPrints[i].Reset(); }
+
+        private void OnDisable() => LiftWheels();
 
         /// <summary>
         /// ⭐ <b>Put the machine's PICTURE back on the pixel grid</b> (owner playtest 2026-08-23 —

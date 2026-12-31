@@ -77,7 +77,7 @@ namespace HiddenHarbours.Vehicles
             if (dust.a <= 0f) return;
             Vector2 side = new Vector2(-_flightWay.y, _flightWay.x);
             float amount = Mathf.Clamp01(cameDown / _jump.FullDustAtMetresPerSecond);
-            Vector2 wheel = at + (Vector2)transform.up * _vehicle.Mesh.RearAxleY;
+            Vector2 wheel = at + ForkMath.ProjectRigOffset((Vector2)transform.up * _vehicle.Mesh.RearAxleY, 0f, _vehicle.Mesh.ElevationDeg);
             EventBus.Publish(new WheelThrew(wheel, side + _flightWay * 0.5f, amount, wet, dust));
             EventBus.Publish(new WheelThrew(wheel, -side + _flightWay * 0.5f, amount, wet, dust));
         }

@@ -23,7 +23,8 @@ namespace HiddenHarbours.Vehicles
             for (int i = 0; i < loop.Mounds.Length; i++)
             {
                 view._made[i] = TrackPictures.Mound(track, view._mounds, in loop.Mounds[i], loop.MoundTones, out Vector2 place);
-                view.Draw("Mound", view._made[i], SortingBands.DecorFloor).transform.position = place;
+                // Ground like the rest of it: what rolls over leaves its marks on top.
+                view.Draw("Mound", view._made[i], GroundPrintSettings.Current.SortingOrder - 1).transform.position = place;
             }
             view._round = TrackPictures.Shade(loop.ShadeMetres);
             view._shade = view.Draw("JumpShade", view._round, SortingBands.ContactShade);

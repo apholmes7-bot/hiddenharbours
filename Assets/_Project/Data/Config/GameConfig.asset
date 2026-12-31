@@ -1224,12 +1224,17 @@ MonoBehaviour:
     TireSegmentMetres: 0.5
     DefaultTireWidthMetres: 0.22
     TreadRepeatMetres: 0.25
+    TireStepMetres: 0.02
+    TireBendDegrees: 8
+    KnobbyTireMetres: 0.16
+    TornFromSlide: 0.35
     TeleportMetres: 3
     MaxPrintsPerUpdate: 8
-    Capacity: 2048
+    Capacity: 8192
     HeadingSteps: 16
     SlowTickRealSeconds: 0.5
-    TideChecksPerTick: 256
+    RedrawnPerFrame: 512
+    TideChecksPerTick: 1024
     SortingOrder: -9
     ShapeTexturePixels: 8
     Surfaces:

@@ -86,7 +86,7 @@ namespace HiddenHarbours.Vehicles
             if (tint.a <= 0f) return;
             Vector2 nose = transform.up, side = new Vector2(-nose.y, nose.x) * Mathf.Sign(_slideDegrees);
             // Off the back wheels, out over the outside of the turn.
-            EventBus.Publish(new WheelThrew(at + nose * _vehicle.Mesh.RearAxleY, -side * (_speed * Mathf.Abs(Mathf.Sin(_slideDegrees * Mathf.Deg2Rad))), share, spatter, tint));
+            EventBus.Publish(new WheelThrew(at + ForkMath.ProjectRigOffset(nose * _vehicle.Mesh.RearAxleY, 0f, _vehicle.Mesh.ElevationDeg), -side * (_speed * Mathf.Abs(Mathf.Sin(_slideDegrees * Mathf.Deg2Rad))), share, spatter, tint));
         }
     }
 }
