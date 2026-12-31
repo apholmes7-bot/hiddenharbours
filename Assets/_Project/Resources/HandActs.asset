@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5792ee2e296942ccb8bead7a1429c8a8, type: 3}
   m_Name: HandActs
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HandActDef
+  Id: hand_acts.default
   Rows:
   - Place: 0
     BothHands: 0
