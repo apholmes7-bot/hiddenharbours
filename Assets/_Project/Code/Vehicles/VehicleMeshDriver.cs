@@ -235,6 +235,7 @@ namespace HiddenHarbours.Vehicles
             float tire = _def.TireWidthMeters > 0f
                 ? _def.TireWidthMeters
                 : GroundPrintSettings.Current.DefaultTireWidthMetres;
+            if (_controller != null && _controller.Slide != null) tire *= Mathf.Lerp(1f, _controller.Slide.MarkWidening, _controller.Slide01);
             _tirePrints.Track(axle, _def.TrackWidthMeters, tire);
         }
 

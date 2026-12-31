@@ -10,6 +10,8 @@ A and D      steer           (pad: left stick)
 Space        brake           (pad: X)
 E            start, when you stand between the first two stakes (pad: A)
 Backspace    start again at once                                (pad: Select)
+1            the slide: off, as proposed, stronger              (pad: Y)
+2            the ground: dry or wet                             (pad: RB)
 Esc          back to the choice, then quit                      (pad: B)
 
 Ride between each pair of stakes; the bright pair is the next one. A missed

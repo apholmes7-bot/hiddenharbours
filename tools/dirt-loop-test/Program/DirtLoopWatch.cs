@@ -54,6 +54,7 @@ public sealed class DirtLoopWatch : MonoBehaviour
         if (_pad) yield return Pad();
     }
 
+    private Vector2 Place => _test.Machine != null ? (Vector2)_test.Machine.Controller.transform.position : Vector2.zero;
     private void Log(string words) => File.AppendAllText(Path.Combine(_folder, "log.txt"), words + "\n");
     private static string Say(double n) => n.ToString("0.00", CultureInfo.InvariantCulture);
 
@@ -83,7 +84,8 @@ public sealed class DirtLoopWatch : MonoBehaviour
         float top = _test.Machine != null ? _test.Machine.Vehicle.MaxSpeedMetersPerSecond : 1f;
         string say = string.Join(" ", stage, _test.Row, _test.Chosen(0), speed < _want.Throttle * top ? 1 : 0, speed > _want.Throttle * top + 1f ? 1 : 0,
             Say(_want.Steer), v.Ready ? 1 : 0, v.NextGate, v.MissedGates, Say(v.TotalSeconds), Say(speed),
-            Say(GameServices.Clock != null ? GameServices.Clock.HourOfDay : 0f), _errors, Time.frameCount);
+            Say(GameServices.Clock != null ? GameServices.Clock.HourOfDay : 0f), _errors, Time.frameCount,
+            _test.SlideSetting, _test.Wet ? 1 : 0, Say(_test.Machine != null ? _test.Machine.Controller.SlideDegrees : 0f), Say(Place.x), Say(Place.y));
         try { File.WriteAllText(Path.Combine(_folder, "state.txt"), say); } catch (IOException) { }
         string key = stage + v.NextGate + _test.Row + _test.Chosen(0) + v.Ready;
         if (key != _stage || Time.unscaledTime >= _pictureAt)

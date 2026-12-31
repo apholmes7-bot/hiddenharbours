@@ -17,7 +17,7 @@ namespace HiddenHarbours.Vehicles
                 _rb.linearVelocity = Vector2.zero;
                 _rb.angularVelocity = 0f;
             }
-            _speed = _steer = 0f;
+            _speed = _steer = _slideDegrees = 0f;
         }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using HiddenHarbours.App;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
 using HiddenHarbours.UI;
@@ -38,6 +39,13 @@ public sealed class DirtLoopTest : MonoBehaviour
     private Vector3 _home;
     private Quaternion _homeTurn;
 
+    private static readonly string[] SlideNames = { "off", "as proposed", "stronger" };
+    private Canvas _labelCanvas;
+    private Text _label;
+
+    /// <summary>0 off, 1 as proposed, 2 stronger.</summary>
+    public int SlideSetting { get; private set; } = 1;
+    public bool Wet { get; private set; }
     public DirtLoopTrial Trial { get; private set; }
     public ParkedVehicle Machine { get; private set; }
     public bool Choosing => _ready && Trial == null;
@@ -68,6 +76,8 @@ public sealed class DirtLoopTest : MonoBehaviour
     {
         _all = Resources.Load<DirtLoopChoices>(DirtLoopChoices.Name);
         BuildPage();
+        BuildLabel();
+        new GameObject("WheelPuffs").AddComponent<WheelPuffs>().transform.SetParent(transform, false);
         while (GameServices.Clock == null || GameServices.Environment == null || GameServices.Save == null) { Tidy(); yield return null; }
         for (int i = 0; i < 30; i++) { Tidy(); yield return null; }
         _ready = true;
@@ -100,7 +110,46 @@ public sealed class DirtLoopTest : MonoBehaviour
         }
         Label("Arrows and Enter, the mouse, or stick and A.   Esc or B: quit", 24, 570f, 0f, PaperUi.ReferenceResolution.x, TextAnchor.MiddleCenter, PaperUi.ChalkFaint);
         Label("W and S go and slow, A and D steer, Space brakes.   Backspace: again.   Esc: back", 24, 610f, 0f, PaperUi.ReferenceResolution.x, TextAnchor.MiddleCenter, PaperUi.ChalkFaint);
+        Label("While riding   1 or Y: slide off, as proposed, stronger.   2 or RB: dry or wet ground", 24, 530f, 0f, PaperUi.ReferenceResolution.x, TextAnchor.MiddleCenter, PaperUi.Chalk);
         Paint();
+    }
+
+    // Plain words along the foot of the ride: what is being felt, and the key that changes it.
+    private void BuildLabel()
+    {
+        RectTransform page = PaperUi.MakeScreen(transform, "Settings", ScreenOrder - 1, pixelFace: true);
+        _labelCanvas = page.parent.GetComponent<Canvas>();
+        var plate = new GameObject("Plate", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+        plate.SetParent(page, false);
+        plate.anchorMin = plate.anchorMax = plate.pivot = new Vector2(0.5f, 0f);
+        plate.anchoredPosition = new Vector2(0f, 12f);
+        plate.sizeDelta = new Vector2(620f, 36f);
+        plate.GetComponent<Image>().color = new Color(0.05f, 0.07f, 0.1f, 0.6f);
+        _label = PaperUi.MakeText(plate, "", 24, TextAnchor.MiddleCenter, 0f, 0f, 620f, 36f, PaperUi.Chalk);
+        _labelCanvas.enabled = false;
+    }
+
+    /// <summary>The setting put on the machine being ridden, the ground and the sky.</summary>
+    private void Apply()
+    {
+        _label.text = "1  slide: " + SlideNames[SlideSetting] + "      2  ground: " + (Wet ? "wet" : "dry");
+        VehicleController on = Machine != null ? Machine.Controller : null;
+        if (on == null) return;
+        VehicleSlideDef slide = SlideSetting == 0 ? null : Array.Find(_all.Slides, one => one.Vehicle == on.Vehicle);
+        if (on.Slide != slide) on.Slide = slide;
+        on.SlideStrength = SlideSetting == 2 ? _all.Stronger : 1f;
+        on.GroundWetForced = Wet ? 1f : 0f;
+        LocalWeather.SetSquall(new LocalSquall(0f, Vector2.zero, 0f, 0f, Color.clear, Wet ? _all.WetRain : 0f, Vector2.one));
+    }
+
+    private void Settings()
+    {
+        Keyboard keys = Keyboard.current; Gamepad pad = Gamepad.current;
+        bool slide = (keys != null && keys.digit1Key.wasPressedThisFrame) || (pad != null && pad.buttonNorth.wasPressedThisFrame);
+        bool ground = (keys != null && keys.digit2Key.wasPressedThisFrame) || (pad != null && pad.rightShoulder.wasPressedThisFrame);
+        if (slide) SlideSetting = (SlideSetting + 1) % SlideNames.Length;
+        if (ground) Wet = !Wet;
+        if (slide || ground) Apply();
     }
 
     private void Label(string words, int size, float y, float x, float width, TextAnchor side, Color ink) =>
@@ -197,6 +246,8 @@ public sealed class DirtLoopTest : MonoBehaviour
         Trial = DirtLoopTrial.PutUp(_all.Loop, Machine.Door);
         LoopRunCard.Show(Trial, Camera.main).transform.SetParent(Trial.transform, false);
         _pageCanvas.enabled = false;
+        _labelCanvas.enabled = true;
+        Apply();
         Tidy();
     }
 
@@ -245,7 +296,11 @@ public sealed class DirtLoopTest : MonoBehaviour
         Trial = null;
         if (_hands.Mode == ControlMode.Driving) _hands.LeaveDriving();
         Put(Machine.Controller.transform, _home, _homeTurn);
+        Machine.Controller.Slide = null;
+        Machine.Controller.GroundWetForced = null;
+        LocalWeather.SetSquall(default);
         Machine = null;
+        _labelCanvas.enabled = false;
         _pageCanvas.enabled = true;
         Paint();
     }
@@ -273,6 +328,7 @@ public sealed class DirtLoopTest : MonoBehaviour
             if (Trial != null) LeaveTheRide(); else if (Machine == null) Application.Quit();
             return;
         }
+        if (Trial != null) Settings();
         if (Choosing) Choose();
     }
 

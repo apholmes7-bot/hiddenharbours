@@ -9,7 +9,7 @@ using UnityEngine;
 /// <summary>Builds the program out of the game's own St Peters. Lives in the project only while make.ps1 runs.</summary>
 public static class BuildDirtLoopTest
 {
-    private const string Scene = "Assets/_Project/Scenes/StPeters.unity", Racing = "Assets/_Project/Data/Racing/";
+    private const string Scene = "Assets/_Project/Scenes/StPeters.unity", Racing = "Assets/_Project/Data/Racing/", Sliding = "Assets/_Project/Data/Vehicles/Sliding/";
     private const string Here = "Assets/DirtLoopTestProgram/Resources";
 
     public static void Build()
@@ -20,6 +20,7 @@ public static class BuildDirtLoopTest
         AssetDatabase.Refresh();
         var choices = ScriptableObject.CreateInstance<DirtLoopChoices>();
         choices.Loop = Load<DirtLoopDef>("StPetersHeath");
+        choices.Slides = System.Array.ConvertAll(new[] { "UtilityQuadSlide", "Trike200Slide", "Enduro250Slide" }, one => Load<VehicleSlideDef>(one, Sliding));
         AssetDatabase.CreateAsset(choices, Here + "/" + DirtLoopChoices.Name + ".asset");
         AssetDatabase.SaveAssetIfDirty(choices);
 
@@ -43,9 +44,9 @@ public static class BuildDirtLoopTest
         if (report.summary.result != BuildResult.Succeeded) throw new BuildFailedException("The program was not built.");
     }
 
-    private static T Load<T>(string name) where T : UnityEngine.Object
+    private static T Load<T>(string name, string folder = Racing) where T : UnityEngine.Object
     {
-        var one = AssetDatabase.LoadAssetAtPath<T>(Racing + name + ".asset");
+        var one = AssetDatabase.LoadAssetAtPath<T>(folder + name + ".asset");
         if (one == null) throw new BuildFailedException("Missing " + name);
         return one;
     }

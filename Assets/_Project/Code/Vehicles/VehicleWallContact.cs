@@ -79,6 +79,11 @@ namespace HiddenHarbours.Vehicles
         /// <param name="ceiling">Her top speed this way round, which a slide takes a share of.</param>
         public static bool TryStep(VehicleDef vehicle, Transform root, Vector2 at, Vector2 nose, float speed,
                                    float yawDegreesPerSecond, float ceiling, float deltaTime, out Step step)
+            => TryStep(vehicle, root, at, nose, nose, speed, yawDegreesPerSecond, ceiling, deltaTime, out step);
+
+        /// <summary>The same for a machine whose nose stands off the way she goes (<paramref name="travel"/>).</summary>
+        public static bool TryStep(VehicleDef vehicle, Transform root, Vector2 at, Vector2 nose, Vector2 travel, float speed,
+                                   float yawDegreesPerSecond, float ceiling, float deltaTime, out Step step)
         {
             step = default;
             VehicleMeshDef mesh = vehicle != null ? vehicle.Mesh : null;
@@ -88,7 +93,7 @@ namespace HiddenHarbours.Vehicles
             float turn = yawDegreesPerSecond * deltaTime;
             if (asked < 1e-7f && Mathf.Abs(turn) < 1e-5f) return false;
 
-            Vector2 along = speed < 0f ? -nose : nose;
+            Vector2 along = speed < 0f ? -travel : travel;
             VehicleFootprint.Write(mesh.ColliderMinMeters, mesh.ColliderMaxMeters, vehicle.SolidCornerMeters,
                                    nose, s_straight);
             VehicleFootprint.Write(mesh.ColliderMinMeters, mesh.ColliderMaxMeters, vehicle.SolidCornerMeters,

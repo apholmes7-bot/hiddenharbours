@@ -305,6 +305,7 @@ namespace HiddenHarbours.Vehicles
             ClearImplementHandling();   // nor her forks' load
             _steer = 0f;
             _speed = 0f;
+            Slide = null;               // another machine, another slide
             _leftTrackOdometerMeters = 0f;
             _rightTrackOdometerMeters = 0f;
             LeftTrackSpeedMetersPerSecond = 0f;
@@ -359,8 +360,11 @@ namespace HiddenHarbours.Vehicles
 
             // THE WALLS LAST, once everything else has had its say about how fast she goes: her speed after
             // this is the ground she really covers, so the odometer, the wheels and the needle all agree.
-            bool atWall = MeetsWall(in envelope, deltaTime, out VehicleWallContact.Step contact);
-            if (atWall) _speed = contact.Speed;
+            float yaw = YawRateDegreesPerSecond;
+            Vector2 travel = transform.up;
+            StepSlide(in envelope, deltaTime, ref yaw, ref travel);
+            bool atWall = MeetsWall(in envelope, deltaTime, yaw, travel, out VehicleWallContact.Step contact);
+            if (atWall) { _speed = contact.Speed; _slideDegrees = 0f; }
 
             _odometerMeters += _speed * deltaTime;
             StepTrackOdometers(deltaTime);
@@ -375,10 +379,9 @@ namespace HiddenHarbours.Vehicles
                 return;
             }
 
-            float yaw = YawRateDegreesPerSecond;
             _rb.linearVelocity = _vehicle.Mesh != null && _vehicle.Mesh.SteersAtTheRear
                 ? RearSteerBodyVelocity(_vehicle.Mesh, yaw)
-                : (Vector2)transform.up * _speed;
+                : travel * _speed;
             _rb.angularVelocity = yaw;
             HoldInside(deltaTime);
         }
@@ -390,14 +393,14 @@ namespace HiddenHarbours.Vehicles
         /// <para>A slide carries her sideways, which the land gate never looks at (it reads along her nose), so
         /// one that would take an axle off dry ground is refused here: the water's edge keeps its rule.</para>
         /// </summary>
-        private bool MeetsWall(in DriveEnvelope envelope, float deltaTime, out VehicleWallContact.Step contact)
+        private bool MeetsWall(in DriveEnvelope envelope, float deltaTime, float yaw, Vector2 travel, out VehicleWallContact.Step contact)
         {
             contact = default;
             if (!_vehicle.StopsAtWalls) return false;
 
             Vector2 at = _rb != null ? _rb.position : (Vector2)transform.position;
             Vector2 nose = transform.up;
-            if (!VehicleWallContact.TryStep(_vehicle, transform, at, nose, _speed, YawRateDegreesPerSecond,
+            if (!VehicleWallContact.TryStep(_vehicle, transform, at, nose, travel, _speed, yaw,
                                             envelope.CeilingFor(_speed), deltaTime, out contact)) return false;
 
             if (Kind != VehicleKind.AmphibiousVehicle && !StaysDry(at, nose, contact.Shift)) contact = default;
