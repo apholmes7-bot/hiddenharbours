@@ -70,7 +70,7 @@ public sealed class DirtLoopWatch : MonoBehaviour
             _rider.Follow(trial.Loop.RidingLine);
         }
         _stageWas = trial.Stage;
-        _want = trial.Stage == LoopRunStage.Riding ? _rider.Read() : DriveDemand.None;
+        _want = trial.Stage != LoopRunStage.Countdown ? _rider.Read() : DriveDemand.None;
     }
 
     private void Update()
