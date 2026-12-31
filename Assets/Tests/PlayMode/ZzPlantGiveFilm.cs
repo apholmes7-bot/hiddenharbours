@@ -83,7 +83,7 @@ namespace HiddenHarbours.Tests.PlayMode
             .Select(p => p.root).ToList();
 
         /// <summary>The place where a run east goes through most of these and meets nothing solid.</summary>
-        static Vector2 Run(List<Vector2> roots, float before, float after, float rise, List<Vector2> dull, List<Vector2> bushes, float clear)
+        static Vector2 Run(List<Vector2> roots, float before, float after, float rise, List<Vector2> dull, List<Vector2> bushes, float clear, bool open = false)
         {
             Vector2 best = Vector2.zero; float bestScore = float.MinValue;
             var filter = new ContactFilter2D { useTriggers = false };
@@ -97,6 +97,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (bushes.Any(b => b.x > from.x - 1.5f && b.x < line.x + after + 1.5f && Mathf.Abs(b.y + .3f - line.y) < clear)) continue;
                 float score = roots.Count(r => Mathf.Abs(r.y + rise - line.y) < 0.5f && r.x > from.x && r.x < line.x + after * 0.6f);
                 score -= 0.4f * dull.Count(r => r.x > from.x - 1 && r.x < line.x + after && r.y < line.y && r.y > line.y - 3f);
+                if (open) score -= 1.5f * Trees().Count(t => t.x > from.x - 3f && t.x < line.x + after + 3f && t.y < line.y && t.y > line.y - 9f);
                 if (score > bestScore) { bestScore = score; best = line; }
             }
             Assert.That(bestScore, Is.GreaterThan(float.MinValue), "no open run");
@@ -113,7 +114,8 @@ namespace HiddenHarbours.Tests.PlayMode
             return Trees().Where(t => Physics2D.CircleCast(t + Vector2.left * 8f, 1.1f, Vector2.right, filter, hits, 6.3f) == 0 &&
                     Physics2D.CircleCast(t + new Vector2(-8f, .7f), 1.1f, Vector2.right, filter, hits, 6.3f) == 0 && t.y > 5f &&
                     !Trees().Any(o => o != t && o.x > t.x - 9f && o.x < t.x + 4f && o.y > t.y - 5f && o.y < t.y + 2f))
-                .OrderBy(t => bushes.Count(b => b.x > t.x - 9f && b.x < t.x + 1f && Mathf.Abs(b.y - t.y) < 2f)).First();
+                .OrderBy(t => 10 * Physics2D.OverlapAreaAll(t + new Vector2(-13f, -11f), t + new Vector2(8f, 5f)).Count(c => !c.isTrigger && c.bounds.size.x > 2.5f)
+                    + 3 * Trees().Count(o => o != t && Mathf.Abs(o.x - t.x + 3f) < 7f && o.y < t.y && o.y > t.y - 10f) + bushes.Count(b => b.x > t.x - 9f && b.x < t.x + 1f && Mathf.Abs(b.y - t.y) < 2f)).First();
         }
 
         void Put(Transform who, Vector2 at, float compass)
@@ -187,7 +189,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.captureFramerate = 50;
             s_trees = null;
             var bushes = new[] { "WildRose", "Raspberry", "Bayberry", "BeakedHazelnut", "PussyWillow", "RedElderberry", "RedOsierDogwood", "Serviceberry", "SpeckledAlder", "StaghornSumac", "WildRaisin", "WinterberryHolly" }.SelectMany(k => Of(k, true).Concat(Of(k, false))).ToList();
-            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, bushes, bushes, .9f), ferns = Run(Of("OstrichFern", true).Concat(Of("Bracken", true)).ToList(), 6f, 8f, .3f, bushes, bushes, .9f);
+            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, bushes, bushes, .9f), ferns = Run(Of("OstrichFern", true).Concat(Of("Bracken", true)).ToList(), 6f, 8f, .3f, bushes, bushes, .9f, true);
             // Straight through the middle of a rose bush.
             Vector2 rose = Run(Of("WildRose", true), 6f, 5f, .35f, new List<Vector2>(), new List<Vector2>(), 0f);
             Vector2 tree = LoneTree(bushes);

@@ -84,7 +84,9 @@ namespace HiddenHarbours.Art
         void IndexSites()
         {
             foreach (var list in _index.Values) list.Clear();
-            _drawn++; _nearCells.Clear(); _nearAsked.Clear();
+            _drawn++;
+            foreach (var s in _nearSites) Mark(s, false);
+            _nearSites.Clear(); _nearAsked.Clear();
             foreach (var s in _sites) s.Kind = null;
             if (Give == null) { IndexThick(); PlantTrunks(); return; }
             var kinds = new Dictionary<PlantSpeciesDef, PlantGiveKind>();

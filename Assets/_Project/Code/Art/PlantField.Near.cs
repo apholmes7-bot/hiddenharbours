@@ -7,12 +7,12 @@ namespace HiddenHarbours.Art
 {
     // The plants somebody is in, or has just left, are drawn by the shader that knows how to give, on a mesh fine
     // enough to stir at one end only. All others keep their plain mesh and the plain shader, so a field nobody walks
-    // in costs what it did before. The change happens a good metre before anything moves, and with nothing moving
+    // in costs what it did before. The change happens well before anything moves, and with nothing moving
     // both draw the same picture.
     public sealed partial class PlantField
     {
         const string GiveKeyword = "_PLANT_GIVE";
-        const float NearMargin = 1f, NearStep = 0.5f, NearSeconds = 0.25f;
+        const float NearMargin = 0.75f, NearStep = 0.5f, NearSeconds = 0.25f;
         const int PlainVertices = 18, PlainIndices = 48; // one column of eight strips: a plant nobody is near
 
         sealed class Chunk
@@ -27,8 +27,8 @@ namespace HiddenHarbours.Art
         }
         sealed class NearDraw { public Mesh Mesh; public MeshRenderer Renderer; }
 
-        readonly HashSet<(int, int)> _nearCells = new HashSet<(int, int)>(), _nearNow = new HashSet<(int, int)>();
-        readonly List<(int, int)> _changedCells = new List<(int, int)>();
+        readonly HashSet<Site> _nearSites = new HashSet<Site>(), _nearNow = new HashSet<Site>();
+        readonly List<Site> _settled = new List<Site>();
         readonly HashSet<Chunk> _touched = new HashSet<Chunk>();
         readonly HashSet<ShadowChunk> _touchedShadows = new HashSet<ShadowChunk>();
         readonly Stack<NearDraw> _spareNear = new Stack<NearDraw>();
@@ -74,12 +74,17 @@ namespace HiddenHarbours.Art
                     _boxes.Clear(); m.Stirred(_boxes, now, Give, NearMargin);
                     foreach (var box in _boxes)
                         for (int y = Cell(box.yMin); y <= Cell(box.yMax); y++)
-                            for (int x = Cell(box.xMin); x <= Cell(box.xMax); x++) _nearNow.Add((x, y));
+                            for (int x = Cell(box.xMin); x <= Cell(box.xMax); x++)
+                            {
+                                if (!_index.TryGetValue((x, y), out var sites)) continue;
+                                foreach (var s in sites)
+                                    if (s.X >= box.xMin && s.X <= box.xMax && s.Y >= box.yMin && s.Y <= box.yMax) _nearNow.Add(s);
+                            }
                 }
-            _changedCells.Clear();
-            foreach (var c in _nearCells) if (!_nearNow.Contains(c)) _changedCells.Add(c);
-            foreach (var c in _changedCells) { _nearCells.Remove(c); Mark(c, false); }
-            foreach (var c in _nearNow) if (_nearCells.Add(c)) Mark(c, true);
+            _settled.Clear();
+            foreach (var s in _nearSites) if (!_nearNow.Contains(s)) _settled.Add(s);
+            foreach (var s in _settled) { _nearSites.Remove(s); Mark(s, false); }
+            foreach (var s in _nearNow) if (_nearSites.Add(s)) Mark(s, true);
             Redraw();
         }
 
@@ -93,15 +98,11 @@ namespace HiddenHarbours.Art
             return true;
         }
 
-        void Mark((int, int) cell, bool near)
+        void Mark(Site s, bool near)
         {
-            if (!_index.TryGetValue(cell, out var sites)) return;
-            foreach (var s in sites)
-            {
-                s.Near = near;
-                if (s.Chunk != null) _touched.Add(s.Chunk);
-                if (s.CastsSun && _shadowChunks.TryGetValue(ShadowKey(s), out var shadow)) _touchedShadows.Add(shadow);
-            }
+            s.Near = near;
+            if (s.Chunk != null) _touched.Add(s.Chunk);
+            if (s.CastsSun && _shadowChunks.TryGetValue(ShadowKey(s), out var shadow)) _touchedShadows.Add(shadow);
         }
 
         void Redraw()
@@ -223,7 +224,7 @@ namespace HiddenHarbours.Art
         {
             while (_spareNear.Count > 0) { var near = _spareNear.Pop(); Scrap(near.Mesh); if (near.Renderer != null) Scrap(near.Renderer.gameObject); }
             Scrap(_nearMaterial); _nearMaterial = null;
-            _touched.Clear(); _touchedShadows.Clear(); _nearCells.Clear(); _nearAsked.Clear();
+            _touched.Clear(); _touchedShadows.Clear(); _nearSites.Clear(); _nearAsked.Clear();
         }
     }
 }
