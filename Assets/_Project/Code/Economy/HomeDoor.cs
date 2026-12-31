@@ -6,7 +6,7 @@ namespace HiddenHarbours.Economy
 {
     /// <summary>
     /// <b>THE DOOR OF A HOME YOU MIGHT OWN</b> — walk up, press the key, and one of four honest things
-    /// happens: you buy it, you are told what it costs, you are told the inside is not built yet, or you
+    /// happens: you are asked whether to buy it, you are told what it costs, you are told the inside is not built yet, or you
     /// go in. Today the fourth never happens and the third always does, and that is a stated fact about
     /// the art, not a bug (see <see cref="InteriorStood"/>).
     ///
@@ -93,6 +93,9 @@ namespace HiddenHarbours.Economy
             OwnedButNotEnterable,
             /// <summary>Yours, and you went in.</summary>
             Entered,
+
+            /// <summary>The question is up: nothing is bought until he picks yes.</summary>
+            Asked,
         }
 
         /// <summary>
@@ -114,12 +117,63 @@ namespace HiddenHarbours.Economy
         {
             var kb = Keyboard.current;   // New Input System only
             if (!(kb != null && kb[_interactKey].wasPressedThisFrame) && !PadInput.Pressed(PadAct.BuyHome)) return;
-            if (!_reach.CanInteract(transform.position)) return;
-            Interact();
+            if (ShellFlow.WorldInputBlocked || !_reach.CanInteract(transform.position)) return;
+            Press();
         }
 
         /// <summary>
-        /// Try the door. Public so tests drive it without input.
+        /// The key at the door. A home he could pay for is asked about first, with "no" the row he starts on
+        /// (owner 2026-12-31); anything else answers at once, as <see cref="Interact"/> does.
+        /// </summary>
+        public Outcome Press()
+        {
+            IWallet wallet = _wallet ?? GameServices.Wallet;
+            bool forSale = _home != null && !string.IsNullOrEmpty(_home.Id) && !IsOwned
+                           && _home.Acquisition == HomeDef.Mode.Purchasable
+                           && wallet != null && wallet.Money >= _home.Price;
+            if (!forSale) return Interact();
+
+            _question ??= new HomeQuestion(this);
+            _rows.BuildActionsOf(_question, _question.ActionCount);
+            _reach.CanInteract(transform.position, out Vector2 at);
+            InteractActor actor = InteractActorProbe.Has ? InteractActorProbe.Current
+                                                         : new InteractActor(at, Vector2.zero, InteractContext.OnFoot);
+            if (!InteractChooser.OpenUnregistered(_rows, actor, FullCircle)) return LastOutcome = Outcome.None;
+            EventBus.Publish(new DevNotice($"{_home.DisplayName}: buy it for {MoneyFormat.Balance(_home.Price)}?"));
+            return LastOutcome = Outcome.Asked;
+        }
+
+        private const float FullCircle = 360f;
+        private readonly InteractChoiceList _rows = new InteractChoiceList();
+        private HomeQuestion _question;
+
+        /// <summary>The door's question as the small list asks it. "No" and closing the list do nothing; "yes" is
+        /// <see cref="Interact"/>, which looks at the deed and the purse again.</summary>
+        private sealed class HomeQuestion : IInteractable, IMultiActionInteractable
+        {
+            private const int No = 0, Yes = 1;
+            private readonly HomeDoor _door;
+
+            public HomeQuestion(HomeDoor door) => _door = door;
+
+            public string Id => _door._home.Id;
+            public string VerbLabel => ActionLabel(No);
+            public Vector2 WorldPosition => _door.transform.position;
+            public float ReachMeters => _door._reach.Range;
+            public int Priority => InteractPriority.Fixture;
+            public InteractContext Contexts => InteractContext.OnFoot;
+            public bool RequiresFacing => false;
+            public bool IsAvailable => _door != null && _door.isActiveAndEnabled && !_door.IsOwned;
+            public int ActionCount => 2;
+            public string ActionLabel(int index)
+                => index == Yes ? $"Yes, buy it for {MoneyFormat.Balance(_door._home.Price)}" : "No";
+            public bool ActionAvailable(int index) => index == No || index == Yes;
+            public void Interact(in InteractActor actor) => Interact(actor, No);
+            public void Interact(in InteractActor actor, int index) { if (index == Yes) _door.Interact(); }
+        }
+
+        /// <summary>
+        /// Try the door, the question answered or not needed. Public so tests drive it without input.
         ///
         /// <para>Order matters and is the vendor's: ownership is checked BEFORE money, so a door you
         /// already own can never charge you twice — the <see cref="LicenseVendor"/> double-charge guard,
