@@ -18,7 +18,7 @@ float4 _PlantMover[MOVERS_N];       // foot xy; z how far back the way reaches (
 float4 _PlantMoverBody[MOVERS_N];   // nose xy, half width, half length (0 on foot)
 float4 _PlantMoverSplit[MOVERS_N];  // half picture, near edge below the foot, highest covered above it, press seconds
 float4 _PlantWay[MOVERS_N * WAY_N]; // newest first: place xy, when passed, how hard
-float4 _PlantTrod[MOVERS_N * WAY_N];// heading, when last trodden
+float4 _PlantTrod[MOVERS_N * WAY_N];// heading, when last trodden, how far down
 float4 _PlantGiveClock;             // now, reach, reach at full swing, parting
 float4 _PlantGiveLook;              // x: the ragged upper edge, world units
 float4 _GiveSwing;                  // tip metres, radians a second, 1 / settle seconds, nod
@@ -118,7 +118,7 @@ float2 PlantGive(float2 corner, float2 root, float z, float heightM)
             }
             float trod = 1 - smoothstep(0, 1, saturate((dist - halfWidth) / 0.3));
             float gone = max(0, now - lerp(_PlantTrod[i].y, _PlantTrod[i + 1].y, t)) / seconds;
-            trod *= 1 - smoothstep(0, 1, saturate((gone - 0.25) / 0.75));
+            trod *= _PlantTrod[i].z * (1 - smoothstep(0, 1, saturate((gone - 0.25) / 0.75)));
             if (trod > press) { press = trod; trodAside = side; }
         }
     }

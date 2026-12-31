@@ -25,6 +25,7 @@ MonoBehaviour:
   CoversPersonTo: 0.9
   CoversMachineTo: 0.6
   RaggedEdge: 0.15
+  PersonPressShare: 0.4
   PersonPressSeconds: 1.6
   MachinePressSeconds: 6
   PatchColumns: 4
@@ -41,7 +42,7 @@ MonoBehaviour:
     - OxeyeDaisy
     - Buttercup
     - LadySlipper
-    Swing: 0.45
+    Swing: 0.55
     Period: 1.15
     Settle: 1
     Nod: 0.15

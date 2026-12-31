@@ -100,6 +100,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             float last = 1;
             for (float t = 0; t <= 2; t += .05f) { float now = PlantGiveMath.Pressed(t, 2); Assert.That(now, Is.LessThanOrEqualTo(last)); last = now; }
             Assert.That(give.MachinePressSeconds, Is.GreaterThan(give.PersonPressSeconds * 2));
+            Assert.That(give.PersonPressShare, Is.InRange(.1f, .6f), "feet part growth, wheels flatten it");
         }
 
         [Test] public void EveryLandPlantHasOneKind_AndOnlyTheTallBushesAreSolid()

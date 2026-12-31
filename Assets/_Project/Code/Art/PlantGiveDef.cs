@@ -40,6 +40,8 @@ namespace HiddenHarbours.Art
         [Min(0)] public float RaggedEdge = 0.15f;
 
         [Header("Pressed down")]
+        [Tooltip("How far feet press growth down, against a machine's wheels.")]
+        [Range(0, 1)] public float PersonPressShare = 0.4f;
         [Tooltip("Seconds until trodden growth stands again.")]
         [Min(0.1f)] public float PersonPressSeconds = 1.6f;
         [Tooltip("The same behind a machine: her pressed line.")]

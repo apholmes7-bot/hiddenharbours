@@ -22,7 +22,7 @@ namespace HiddenHarbours.Art
         SpriteRenderer _sprite;
         SortingGroup _group;
         VehicleMeshDef _machine;
-        float _size = 1f, _speed;
+        float _size = 1f, _speed, _share = 1f;
         bool _begun;
         Vector2 _last;
 
@@ -39,7 +39,18 @@ namespace HiddenHarbours.Art
         public float Speed => _speed;
         public float WayRadius { get; private set; }
         internal int Order => _group != null ? _group.sortingOrder : _sprite != null ? _sprite.sortingOrder : 0;
-        internal bool Shown => _group != null || (_sprite != null && _sprite.enabled && _sprite.sprite != null);
+        internal bool Shown
+        {
+            get
+            {
+                if (_sprite == null && _group == null)
+                {
+                    if (_machine != null) _group = GetComponent<SortingGroup>();
+                    else _sprite = GetComponent<SpriteRenderer>();
+                }
+                return _group != null || (_sprite != null && _sprite.enabled && _sprite.sprite != null);
+            }
+        }
         /// <summary>Sitting on a machine: the machine is what the plants meet.</summary>
         internal bool Riding { get; set; }
         internal float Rank { get; set; }
@@ -72,11 +83,6 @@ namespace HiddenHarbours.Art
 
         internal void Track(float now, float dt, PlantGiveDef give)
         {
-            if (_sprite == null && _group == null)
-            {
-                if (_machine != null) _group = GetComponent<SortingGroup>();
-                else _sprite = GetComponent<SpriteRenderer>();
-            }
             Place(give);
             Vector2 at = Body.Foot;
             if (_begun && (at - _last).sqrMagnitude > Jumped * Jumped) Forget();
@@ -105,6 +111,7 @@ namespace HiddenHarbours.Art
             _at[_head] = at; _trod[_head] = now; _heading[_head] = heading;
             if (_speed > StoodStill) { _passed[_head] = now; _throw[_head] = force; }
 
+            _share = _machine != null ? 1f : give.PersonPressShare;
             float radius = 0f;
             for (int i = 0; i < _count; i++) radius = Mathf.Max(radius, Vector2.Distance(at, _at[Back(i)]));
             WayRadius = radius;
@@ -120,7 +127,7 @@ namespace HiddenHarbours.Art
             {
                 int k = Back(Mathf.Min(i, Mathf.Max(0, _count - 1)));
                 way[first + i] = new Vector4(_at[k].x, _at[k].y, _passed[k], _throw[k]);
-                trod[first + i] = new Vector4(_heading[k], _trod[k], 0f, 0f);
+                trod[first + i] = new Vector4(_heading[k], _trod[k], _share, 0f);
             }
         }
 

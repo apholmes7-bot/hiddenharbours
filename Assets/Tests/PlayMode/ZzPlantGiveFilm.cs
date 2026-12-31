@@ -83,7 +83,7 @@ namespace HiddenHarbours.Tests.PlayMode
             .Select(p => p.root).ToList();
 
         /// <summary>The place where a run east goes through most of these and meets nothing solid.</summary>
-        static Vector2 Run(List<Vector2> roots, float before, float after, float rise, List<Vector2> dull)
+        static Vector2 Run(List<Vector2> roots, float before, float after, float rise, List<Vector2> dull, List<Vector2> bushes, float clear)
         {
             Vector2 best = Vector2.zero; float bestScore = float.MinValue;
             var filter = new ContactFilter2D { useTriggers = false };
@@ -93,6 +93,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Vector2 line = root + Vector2.up * rise, from = line + Vector2.left * before;
                 if (Physics2D.CircleCast(from, 0.9f, Vector2.right, filter, hits, before + after) > 0) continue;
                 if (Physics2D.OverlapCircle(line + Vector2.down * 2.5f, 2f, filter, new List<Collider2D>()) > 0) continue;
+                if (bushes.Any(b => b.x > from.x - 1.5f && b.x < line.x + after + 1.5f && Mathf.Abs(b.y + .3f - line.y) < clear)) continue;
                 float score = roots.Count(r => Mathf.Abs(r.y + rise - line.y) < 0.5f && r.x > from.x && r.x < line.x + after * 0.6f);
                 score -= 0.4f * dull.Count(r => r.x > from.x - 1 && r.x < line.x + after && r.y < line.y && r.y > line.y - 3f);
                 if (score > bestScore) { bestScore = score; best = line; }
@@ -168,10 +169,11 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Open();
             Time.captureFramerate = 50;
             var roses = Of("WildRose", false).Concat(Of("WildRose", true)).ToList();
-            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, roses), ferns = Run(Of("OstrichFern", true).Concat(Of("Bracken", true)).ToList(), 6f, 8f, .3f, roses);
-            Vector2 daisies = Run(Of("OxeyeDaisy", true), 6f, 8f, .3f, roses);
+            var bushes = new[] { "WildRose", "Raspberry", "Bayberry", "BeakedHazelnut", "PussyWillow", "RedElderberry", "RedOsierDogwood", "Serviceberry", "SpeckledAlder", "StaghornSumac", "WildRaisin", "WinterberryHolly" }.SelectMany(k => Of(k, true).Concat(Of(k, false))).ToList();
+            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, roses, bushes, .9f), ferns = Run(Of("OstrichFern", true).Concat(Of("Bracken", true)).ToList(), 6f, 8f, .3f, roses, bushes, .9f);
+            Vector2 daisies = Run(Of("OxeyeDaisy", true), 6f, 8f, .3f, roses, bushes, .9f);
             // Behind a rose bush, close along its upper edge.
-            Vector2 rose = Run(Of("WildRose", true), 5f, 5f, 1.0f, new List<Vector2>());
+            Vector2 rose = Run(Of("WildRose", true), 5f, 5f, 1.0f, new List<Vector2>(), bushes, .65f);
             yield return Shoot("1-walk-lupins", lupins, 4f, 100, Key.D);
             yield return Shoot("2-run-lupins", lupins, 5f, 70, Key.D, Key.LeftShift);
             yield return Shoot("3-walk-behind-rose", rose, 3f, 80, Key.D);
@@ -192,7 +194,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Log($"count {row.Key.SpeciesKey} {row.Key.Item2} {row.Count()}");
             Log($"plants {_field.PlantCount} chunks {_field.ChunkCount}");
             var off = typeof(PlantField).Assembly.GetType("HiddenHarbours.Art.PlantGiveRunner")?.GetProperty("Off");
-            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, new List<Vector2>());
+            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, new List<Vector2>(), new List<Vector2>(), 0f);
             foreach (var (name, at) in new[] { ("heath", lupins), ("village", new Vector2(6f, 24f)) })
             {
                 Put(GameServices.PlayerTransform, at, 0);
