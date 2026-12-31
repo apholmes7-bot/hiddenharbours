@@ -312,11 +312,11 @@ namespace HiddenHarbours.Player
         private bool StandsBesideHer()
         {
             if (_leaving == null || _ridden == null || Mathf.Abs(_ridden.Riding.Speed) > StillSpeed) return false;
-            Vector2 here = transform.position;
+            Vector2 here = transform.position, beside = _leaving.InverseTransformPoint(here);
+            // Asked once before he is put down beside her: he is still over the saddle then, and that is no place to measure from.
+            if (beside.x > -FromLeftMetres || beside.sqrMagnitude > BesideMetres * BesideMetres) return false;
             if (!_leftKnown) { _leftKnown = true; _leftAt = here; }
-            Vector2 beside = _leaving.InverseTransformPoint(here);
-            return (here - _leftAt).sqrMagnitude < StillMetres * StillMetres && beside.x < -FromLeftMetres
-                && beside.sqrMagnitude < BesideMetres * BesideMetres;
+            return (here - _leftAt).sqrMagnitude < StillMetres * StillMetres;
         }
 
         private bool Alive() => _seat != null && _seat.IsAlive && _seat.Root != null;
