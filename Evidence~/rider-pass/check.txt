@@ -1,0 +1,14 @@
+ok   the machine numbers are atvIsoRig.js's: worst 0.7 mm
+today bike: hands 546 mm (17.5 px) bars straight, 645 mm (20.6 px) at full lock; feet 253 mm (8.1 px); seat 0
+ok   new bike: every grown body, every frame: hands 0 mm (0.0 px) , feet 7 mm (0.2 px)
+     children: boy hands 0 mm feet 128 mm; girl hands 0 mm feet 131 mm; paperboy hands 0 mm feet 128 mm
+today trike: hands 498 mm (15.9 px) bars straight, 587 mm (18.8 px) at full lock; feet 240 mm (7.7 px); seat 0
+ok   new trike: every grown body, every frame: hands 0 mm (0.0 px) , feet 8 mm (0.2 px)
+     children: boy hands 0 mm feet 152 mm; girl hands 0 mm feet 154 mm; paperboy hands 0 mm feet 152 mm
+today quad: hands 471 mm (15.1 px) bars straight, 597 mm (19.1 px) at full lock; feet 298 mm (9.5 px); seat 0
+ok   new quad: every grown body, every frame: hands 0 mm (0.0 px) , feet 21 mm (0.7 px)
+     children: boy hands 0 mm feet 248 mm; girl hands 0 mm feet 250 mm; paperboy hands 0 mm feet 248 mm
+steps bike (m, furthest a joint goes in one frame): sit 0.01, bend 0.06, slide 0.30, pace 0.06, back 0.08, air 0.11, on 0.58; on ends on sit f0: 0.0000
+steps trike (m, furthest a joint goes in one frame): sit 0.01, bend 0.10, slide 0.13, pace 0.03, back 0.08, air 0.14, on 0.42; on ends on sit f0: 0.0000
+steps quad (m, furthest a joint goes in one frame): sit 0.00, bend 0.11, slide 0.06, pace 0.03, back 0.08, air 0.16, on 0.52; on ends on sit f0: 0.0000
+150 frames, 21 clips; 0.112 MB a skin (28 bones of 28 bytes)
