@@ -1,6 +1,6 @@
 # Intake: a place of your own, 1
 
-**Ready to take in:** the camper outside (10 states) and inside (4 states), and every piece that is set down on the lot. What is cleared away (stump, stones, rotten fence, old net, rusted barrel) is in `pieces.json` as models only; the sheets follow.
+**Ready to take in:** the camper outside (10 states) and inside (4 states), every piece that is set down on the lot, and everything that is cleared off it.
 
 ## The sheets (`docs/art/rigs/a-place-of-your-own-1/sheets/`, described in `manifest.json`)
 Eight cells, four across: cell k faces 45 k degrees clockwise from north, so cell 4 faces the player. All states of a piece share one cell and one pivot.
@@ -35,14 +35,38 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `boatTrestle` | 4 x 2 | 118 x 89 | empty, boat | 0.40 MB | 0.80 MB |
 | `flowerTub` | 1 x 1 | 24 x 30 | only | 0.03 MB | 0.03 MB |
 | `shedSmall` | 5 x 4 | 194 x 182 | shut, open | 1.62 MB | 2.96 MB |
+| `stump` | 1 x 1 | 48 x 38 | whole, half, loose, gone | 0.07 MB | 0.26 MB |
+| `stoneBig` | 1 x 1 | 48 x 38 | whole, half, loose, gone | 0.07 MB | 0.26 MB |
+| `stoneSmall` | 1 x 1 | 34 x 27 | whole, half, loose, gone | 0.04 MB | 0.13 MB |
+| `rottenFence` | 3 x 1 | 100 x 83 | whole, half, loose, gone | 0.32 MB | 1.20 MB |
+| `oldNet` | 2 x 1 | 62 x 45 | whole, half, loose, gone | 0.11 MB | 0.40 MB |
+| `rustBarrel` | 1 x 1 | 42 x 42 | whole, half, loose, gone | 0.07 MB | 0.26 MB |
+| `stoneHeap` | 1 x 1 | 34 x 25 | only | 0.03 MB | 0.03 MB |
+| `grassTall` | 1 x 1 | 46 x 40 | whole | 0.01 MB | 0.01 MB |
+| `grassMid` | 1 x 1 | 47 x 27 | whole | 0.00 MB | 0.00 MB |
+| `grassLow` | 1 x 1 | 48 x 19 | whole | 0.00 MB | 0.00 MB |
+| `grassCut` | 1 x 1 | 37 x 23 | loose, gone, gone_b, gone_c | 0.00 MB | 0.01 MB |
+| `alder` | 3 x 2 | 137 x 148 | whole, half, loose, gone | 0.08 MB | 0.31 MB |
+| `bramble` | 3 x 2 | 96 x 65 | whole, half, loose, gone | 0.02 MB | 0.10 MB |
+| `brush` | 3 x 1 | 102 x 62 | loose | 0.02 MB | 0.02 MB |
 
-Memory is uncompressed, night and snow pictures included; all of it together is 30.2 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
+Memory is uncompressed, night and snow pictures included; all of it together is 33.2 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
 `camperRoom` uses the camper's own pivot.
 
 Only the camper's present state need be loaded: about 1.6 MB with its night and snow pictures.
 
 `pieces.json` gives, for every piece, what blocks walking, where a person stands and faces, where goods go in and out, where a hand touches it, lamps and smoke.
 Empty (`null`) means not set.
+
+## What is cleared away
+- **Nothing turns into goods by itself.** The steps are `whole`, `half`, `loose`, `gone`. In `loose` the thing is out of the ground or cut, and lies there as itself until somebody carries it off.
+  Only then does the game show `gone`: a bare patch, a hole, yellowed grass or stubble.
+- `stoneHeap` and `brush` are the same stones and alders after they were carried to a corner. They are pictures of a heap, not a store of goods.
+- **One picture for every heading:** grass, alder, bramble and the brush heap, as with all the land plants. The stump, stones, fence, net and barrel have eight.
+- A cut alder lies toward the west of its own squares, however the lot is turned. It reaches 0.7 m past them.
+- `pieces.json` says what blocks walking. For the plants, `blocksIn` names the steps in which it does; `gone` never blocks.
+- **Grass:** cut goes to `grassCut` `loose` (hay lying), then to one of three stubbles, `gone`, `gone_b`, `gone_c`, so the ground does not repeat.
+- Grass, alder, bramble and the brush heap have no snow picture. The land plant kit draws its own winter.
 
 ## Notes on single pieces
 - **Hens:** not drawn again. The game already has them: `Assets/_Project/Art/Sprites/Yard/Hen_*.png`. The hen house is the island yard kit's own, put on 2 x 2 squares.

@@ -1048,6 +1048,541 @@
    },
    "bytesAllStates": 3107104,
    "bytesOneState": 1694784
+  },
+  "stump": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    48,
+    38
+   ],
+   "pivot": [
+    24,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.421053
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    192,
+    76
+   ],
+   "states": {
+    "whole": {
+     "colour": "Stump_whole.png",
+     "snow": "Stump_whole_snow.png"
+    },
+    "half": {
+     "colour": "Stump_half.png",
+     "snow": "Stump_half_snow.png"
+    },
+    "loose": {
+     "colour": "Stump_loose.png",
+     "snow": "Stump_loose_snow.png"
+    },
+    "gone": {
+     "colour": "Stump_gone.png"
+    }
+   },
+   "bytesAllStates": 277248,
+   "bytesOneState": 72960
+  },
+  "stoneBig": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    48,
+    38
+   ],
+   "pivot": [
+    24,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.421053
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    192,
+    76
+   ],
+   "states": {
+    "whole": {
+     "colour": "StoneLarge_whole.png",
+     "snow": "StoneLarge_whole_snow.png"
+    },
+    "half": {
+     "colour": "StoneLarge_half.png",
+     "snow": "StoneLarge_half_snow.png"
+    },
+    "loose": {
+     "colour": "StoneLarge_loose.png",
+     "snow": "StoneLarge_loose_snow.png"
+    },
+    "gone": {
+     "colour": "StoneLarge_gone.png"
+    }
+   },
+   "bytesAllStates": 277248,
+   "bytesOneState": 72960
+  },
+  "stoneSmall": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    34,
+    27
+   ],
+   "pivot": [
+    17,
+    15
+   ],
+   "pivotUnity": [
+    0.5,
+    0.444444
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    136,
+    54
+   ],
+   "states": {
+    "whole": {
+     "colour": "StonesSmall_whole.png",
+     "snow": "StonesSmall_whole_snow.png"
+    },
+    "half": {
+     "colour": "StonesSmall_half.png",
+     "snow": "StonesSmall_half_snow.png"
+    },
+    "loose": {
+     "colour": "StonesSmall_loose.png",
+     "snow": "StonesSmall_loose_snow.png"
+    },
+    "gone": {
+     "colour": "StonesSmall_gone.png"
+    }
+   },
+   "bytesAllStates": 139536,
+   "bytesOneState": 36720
+  },
+  "rottenFence": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    100,
+    83
+   ],
+   "pivot": [
+    50,
+    51
+   ],
+   "pivotUnity": [
+    0.5,
+    0.385542
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    400,
+    166
+   ],
+   "states": {
+    "whole": {
+     "colour": "RottenFence_whole.png",
+     "snow": "RottenFence_whole_snow.png"
+    },
+    "half": {
+     "colour": "RottenFence_half.png",
+     "snow": "RottenFence_half_snow.png"
+    },
+    "loose": {
+     "colour": "RottenFence_loose.png",
+     "snow": "RottenFence_loose_snow.png"
+    },
+    "gone": {
+     "colour": "RottenFence_gone.png"
+    }
+   },
+   "bytesAllStates": 1261600,
+   "bytesOneState": 332000
+  },
+  "oldNet": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    62,
+    45
+   ],
+   "pivot": [
+    31,
+    25
+   ],
+   "pivotUnity": [
+    0.5,
+    0.444444
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    248,
+    90
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldNet_whole.png",
+     "snow": "OldNet_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldNet_half.png",
+     "snow": "OldNet_half_snow.png"
+    },
+    "loose": {
+     "colour": "OldNet_loose.png",
+     "snow": "OldNet_loose_snow.png"
+    },
+    "gone": {
+     "colour": "OldNet_gone.png"
+    }
+   },
+   "bytesAllStates": 424080,
+   "bytesOneState": 111600
+  },
+  "rustBarrel": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    42,
+    42
+   ],
+   "pivot": [
+    21,
+    30
+   ],
+   "pivotUnity": [
+    0.5,
+    0.285714
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    168,
+    84
+   ],
+   "states": {
+    "whole": {
+     "colour": "RustedBarrel_whole.png",
+     "snow": "RustedBarrel_whole_snow.png"
+    },
+    "half": {
+     "colour": "RustedBarrel_half.png",
+     "snow": "RustedBarrel_half_snow.png"
+    },
+    "loose": {
+     "colour": "RustedBarrel_loose.png",
+     "snow": "RustedBarrel_loose_snow.png"
+    },
+    "gone": {
+     "colour": "RustedBarrel_gone.png"
+    }
+   },
+   "bytesAllStates": 268128,
+   "bytesOneState": 70560
+  },
+  "stoneHeap": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    34,
+    25
+   ],
+   "pivot": [
+    17,
+    14
+   ],
+   "pivotUnity": [
+    0.5,
+    0.44
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    136,
+    50
+   ],
+   "states": {
+    "only": {
+     "colour": "StoneHeap.png",
+     "snow": "StoneHeap_snow.png"
+    }
+   },
+   "bytesAllStates": 34000,
+   "bytesOneState": 34000
+  },
+  "grassTall": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    46,
+    40
+   ],
+   "pivot": [
+    22,
+    30
+   ],
+   "pivotUnity": [
+    0.478261,
+    0.25
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    46,
+    40
+   ],
+   "states": {
+    "whole": {
+     "colour": "GrassTall_whole.png"
+    }
+   },
+   "bytesAllStates": 7360,
+   "bytesOneState": 7360
+  },
+  "grassMid": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    47,
+    27
+   ],
+   "pivot": [
+    19,
+    20
+   ],
+   "pivotUnity": [
+    0.404255,
+    0.259259
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    47,
+    27
+   ],
+   "states": {
+    "whole": {
+     "colour": "GrassMiddle_whole.png"
+    }
+   },
+   "bytesAllStates": 5076,
+   "bytesOneState": 5076
+  },
+  "grassLow": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    48,
+    19
+   ],
+   "pivot": [
+    29,
+    13
+   ],
+   "pivotUnity": [
+    0.604167,
+    0.315789
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    48,
+    19
+   ],
+   "states": {
+    "whole": {
+     "colour": "GrassLow_whole.png"
+    }
+   },
+   "bytesAllStates": 3648,
+   "bytesOneState": 3648
+  },
+  "grassCut": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    37,
+    23
+   ],
+   "pivot": [
+    18,
+    13
+   ],
+   "pivotUnity": [
+    0.486486,
+    0.434783
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    37,
+    23
+   ],
+   "states": {
+    "loose": {
+     "colour": "GrassCut_loose.png"
+    },
+    "gone": {
+     "colour": "GrassCut_gone.png"
+    },
+    "gone_b": {
+     "colour": "GrassCut_gone_b.png"
+    },
+    "gone_c": {
+     "colour": "GrassCut_gone_c.png"
+    }
+   },
+   "bytesAllStates": 13616,
+   "bytesOneState": 3404
+  },
+  "alder": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    137,
+    148
+   ],
+   "pivot": [
+    76,
+    111
+   ],
+   "pivotUnity": [
+    0.554745,
+    0.25
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    137,
+    148
+   ],
+   "states": {
+    "whole": {
+     "colour": "Alder_whole.png"
+    },
+    "half": {
+     "colour": "Alder_half.png"
+    },
+    "loose": {
+     "colour": "Alder_loose.png"
+    },
+    "gone": {
+     "colour": "Alder_gone.png"
+    }
+   },
+   "bytesAllStates": 324416,
+   "bytesOneState": 81104
+  },
+  "bramble": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    96,
+    65
+   ],
+   "pivot": [
+    57,
+    51
+   ],
+   "pivotUnity": [
+    0.59375,
+    0.215385
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    96,
+    65
+   ],
+   "states": {
+    "whole": {
+     "colour": "Bramble_whole.png"
+    },
+    "half": {
+     "colour": "Bramble_half.png"
+    },
+    "loose": {
+     "colour": "Bramble_loose.png",
+     "snow": "Bramble_loose_snow.png"
+    },
+    "gone": {
+     "colour": "Bramble_gone.png"
+    }
+   },
+   "bytesAllStates": 106080,
+   "bytesOneState": 24960
+  },
+  "brush": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    102,
+    62
+   ],
+   "pivot": [
+    61,
+    31
+   ],
+   "pivotUnity": [
+    0.598039,
+    0.5
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    102,
+    62
+   ],
+   "states": {
+    "loose": {
+     "colour": "BrushHeap_loose.png"
+    }
+   },
+   "bytesAllStates": 25296,
+   "bytesOneState": 25296
   }
  }
 }

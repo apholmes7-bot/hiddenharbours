@@ -1,12 +1,13 @@
 'use strict';
 /* lot.cjs: the first lot, 12 x 10 squares, at four moments. Columns run west to east 0 to 11, rows south to north 0 to 9. Everything a player set down
    is given by its south-west square; put() finds the middle of its squares, so nothing can stand between squares. */
-const K = require('./kit.cjs'); require('./camper.cjs'); require('./yard.cjs'); const P = require('./plants.cjs'), S = require('./scene.cjs'), { hsh, D, PIECES } = K;
+const K = require('./kit.cjs'); require('./camper.cjs'); require('./yard.cjs'); const P = require('./plants.cjs'), CL = require('./clear.cjs'), S = require('./scene.cjs'), { hsh, D, PIECES } = K;
 const COLS = 12, ROWS = 10, VIEW = { c: [0, 0.75], w: 18, h: 12.5 };
 /* the squares a piece covers at a quarter turn (cell 4 or 0: as drawn; 2 or 6: turned) */
 const squares = (key, c, r, cell) => { const [w, d] = PIECES[key].sq, t = cell % 4 === 2, a = t ? d : w, b = t ? w : d, o = []; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) o.push([c + i, r + j]); return { list: o, a, b, e: c + a / 2 - COLS / 2, n: r + b / 2 - ROWS / 2 }; };
 function stage() { const items = [], taken = [], lamps = []; const T = { items, taken, lamps,
     put(key, c, r, o, cell, x) { cell = cell == null ? 4 : cell; const q = squares(key, c, r, cell); taken.push({ key, c, r, cell, list: q.list, flat: PIECES[key].flat }); items.push(Object.assign({ spr: K.sprite(key, o, cell), e: q.e, n: q.n, key }, x)); return q; },
+    grown(key, state, c, r) { const [a, b] = CL.GROWN[key].sq, list = []; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) list.push([c + i, r + j]); taken.push({ key, c, r, cell: 4, list }); items.push({ spr: CL.grown(key, state), e: c + a / 2 - COLS / 2, n: r + b / 2 - ROWS / 2, key, plant: true }); },
     who(build, clip, cell, e, n, f) { items.push({ spr: D.person(build, clip, cell, f || 0), e, n, shade: [0.3, 0.13], person: true }); },
     plant(key, v, e, n, x) { items.push(Object.assign({ spr: P.plant(key, v), e, n, plant: true }, x)); }, lamp(e, n, r, k) { lamps.push([e, n, r, k]); } }; return T; }
 /* rough grass over the lot: clump by clump on a fixed grid, the same clump at the same place in every picture; keep(e, n) says where it still stands */
@@ -27,8 +28,8 @@ const MOMENTS = [
   { key: 'days', title: 'AFTER A FEW DAYS', hour: 'day', build(T) { T.put('camper', 1, 8, { look: 'clean' }); T.paths = [{ pts: [[-1.4, -8], [-1.5, -4], [-1.9, 0], [-2.3, 2.6]], width: 0.95, surface: 'trod' }, { pts: [[-1.6, -3.4], [1.6, -3.5]], width: 0.7, surface: 'trod' }];
       const cut = (e, n) => n > -5.2 && e < 3.0 + Math.sin(n * 1.3) * 0.5 && e > -6.2; grass(T, [-6.6, 6.6, -6.3, 6.2], (e, n) => (cut(e, n) || (Math.abs(e + 1.4) < 0.9 && n < -5) || n > 5.0 && e > -5.4 && e < 1) ? 0 : 0.93);
       for (let c = 0; c < 9; c++) for (let r = 0; r < 8; r++) { const e = c - 5.5, n = r - 4.5; if (cut(e + 0.4, n) && hsh(c, r, 91) < 0.62 && Math.abs(e + 1.5) > 0.9) T.items.push({ spr: K.sprite('stubble', { look: hsh(c, r, 93) * 3 | 0 }), e, n, ground: true }); }
-      T.plant('SpeckledAlder.thicket', 1, 4.9, 3.9); T.plant('SpeckledAlder', 0, 5.6, 1.9); T.plant('Raspberry.thicket', 1, 4.8, 0.2); T.put('stump', 6, 4);
-      T.put('washing', 0, 6); T.put('fishRack', 5, 2, { fill: 'fresh' }); T.put('chopBlock', 2, 3); T.put('woodPile', 7, 5, { fill: 1 }); T.put('stoneHeap', 0, 1); T.put('poleHeap', 1, 1); T.put('rustBarrel', 8, 6); T.put('crateBarrel', 5, 4);
+      T.plant('SpeckledAlder.thicket', 1, 4.9, 3.9); T.plant('SpeckledAlder', 0, 5.6, 1.9); T.plant('Raspberry.thicket', 1, 4.8, 0.2); T.put('stump', 6, 4, { state: 'half' });
+      T.put('washing', 0, 6); T.put('fishRack', 5, 2, { fill: 'fresh' }); T.put('chopBlock', 2, 3); T.put('woodPile', 7, 5, { fill: 1 }); T.put('stoneHeap', 0, 1); T.grown('brush', 'loose', 1, 1); T.put('rustBarrel', 8, 6); T.put('crateBarrel', 5, 4);
       T.who('skipper', 'reach', 0, 1.75, -3.35); } },
   { key: 'weeks', title: 'AFTER SOME WEEKS', hour: 'evening', build(T) { const c = T.put('camper', 1, 8, { look: 'painted', paint: 'sea' }); base(T); T.items.push({ spr: S.smoke(1), e: c.e - 1.5, n: c.n + 0.42, up: 3.15 * 0.766, sort: 3.5 }); T.put('shedSmall', 7, 6, {}); T.put('washing', 0, 6, { wash: 0 }); T.put('bed', 0, 4, { crop: 'cabbage', stage: 's2' }); T.put('bed', 0, 2, { crop: 'potato', stage: 's3' });
       T.put('fishRack', 5, 2, { fill: 'half' }); T.put('woodPile', 7, 5, { fill: 2 }); T.put('chopBlock', 11, 5); T.put('fireRing', 6, 4, { fire: 1 }, 4, { flame: true }); T.put('crateBarrel', 5, 5); T.put('rainBarrel', 6, 7); T.put('workBench', 9, 3); T.plant('Raspberry', 1, 5.2, -3.6); T.put('stump', 8, 0);

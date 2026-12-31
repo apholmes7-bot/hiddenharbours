@@ -1,6 +1,6 @@
 # A place of your own: the picture side
 
-**Status:** the look is approved. The camper, outside and in, and all the pieces that are set down are drawn. Nothing is in the game.
+**Status:** the look is approved. The camper, outside and in, all the pieces that are set down, and all that is cleared away are drawn. Nothing is in the game.
 
 ## The idea
 The player wakes on a small piece of ground on St Peters: rough grass and an old camper that will not move again. It is always in sight, and it changes
@@ -26,6 +26,7 @@ The ground, the camera and the camper's place are the same in all four, so the e
 - The small shed keeps its size, 4 x 3 squares inside, as the first big thing the player saves up for.
 - The paint colour is the player's choice from the start: all four colours.
 - The pieces that are set down come before the pieces that are cleared away.
+- What is cleared does not turn into items by magic. A stump dug out is a stump lying there; an alder cut down is an alder lying there. Somebody has to carry it away.
 
 ## The camper
 - **Outside:** run down, cleaned, painted, at home. Painted and at home come in sea green, red, blue and yellow.
