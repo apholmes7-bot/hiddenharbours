@@ -160,6 +160,14 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(pot);
             Assert.IsTrue(pot.HasMesh, "drawn with the trap mesh, not the flat sprite");
             Assert.AreEqual(2, ((IHandsNeeded)pot).HandsNeeded);
+            // It lies as it lay until both hands have it; the turning is for a pot in his arms.
+            var arms = hands.GetComponent<CarryHands>();
+            yield return null;
+            yield return null;
+            GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + 5.0);   // the stage holds the clock he lifts by
+            yield return null;
+            yield return null;
+            Assert.IsFalse(arms.TwoHandLoadResting, "he has lifted it");
             hands.transform.position = wharf.WorldPosition + new Vector2(1.2f, -2.2f);
             Vector2 me = hands.transform.position;
             foreach (Facing f in new[] { Facing.Down, Facing.Right, Facing.Up, Facing.Left })

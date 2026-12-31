@@ -483,6 +483,22 @@ namespace HiddenHarbours.Art
         }
         private bool _flatSeaCutKeywordOn;
 
+        /// <inheritdoc cref="HiddenHarbours.Core.IHullMeshRenderer.StandsOn"/>
+        public Vector2? StandsOn { get; set; }
+
+        /// <inheritdoc cref="HiddenHarbours.Core.IHullMeshRenderer.HeldDepth"/>
+        public float? HeldDepth { get; set; }
+
+        // The figure's own rule (GameConfig.FigureDryStandsAtDeckHeight), asked of the spot she stands on.
+        private float StandingHeight()
+        {
+            HiddenHarbours.Core.GameConfig config = HiddenHarbours.Core.GameServices.Config;
+            if (StandsOn is not Vector2 spot || config == null || !config.FigureDryStandsAtDeckHeight) return 0f;
+            return HiddenHarbours.Core.CharacterFigureWaterline.DeckStandingHeight(
+                HiddenHarbours.Core.FigureWater.Dry, HiddenHarbours.Core.StandableSurfaces.OnFootDepthNow(spot), true,
+                config.FigureDeckClearanceMetres, config.FigureDeckStandingMaxMetres);
+        }
+
         /// <summary>True while her instance material runs the flat-sea-cut variant (tests).</summary>
         internal bool FlatSeaCutVariantOn => _facetMaterial != null &&
                                              _facetMaterial.IsKeywordEnabled(IsoFacetShaderIds.FlatSeaCutKeyword);
@@ -1281,11 +1297,12 @@ namespace HiddenHarbours.Art
                 // the compensation here adds back what it will take at THIS hull's drawn root, so
                 // the calibration above survives untouched and only the gradient changes.
                 ReflectionDepthHeave = zHeaveMeters;
-                offset.z = DisplacedWaterMath.HullDepthBias(root.y, zHeaveMeters, in isoFrame)
+                offset.z = DisplacedWaterMath.HullDepthBias(root.y, zHeaveMeters + StandingHeight(), in isoFrame)
                            + DisplacedWaterMath.HullShearCompensation(
                                  root.y, heaveMeters, depthShear.x, in isoFrame)
                            - root.z;
             }
+            if (HeldDepth is float held) offset.z = held - transform.position.z;
             if (_meshChild.localPosition != offset)
                 _meshChild.localPosition = offset;
 

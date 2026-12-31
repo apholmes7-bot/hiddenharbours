@@ -43,7 +43,7 @@ namespace HiddenHarbours.Player
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Stowage Rack")]
-    public sealed class StowageRack : MonoBehaviour, IInteractable, IStorageContainer, IRoomFixtureReach
+    public sealed class StowageRack : MonoBehaviour, IInteractable, IStorageContainer, IRoomFixtureReach, IHandAct
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("What this rack takes and how many. Null makes the rack inert rather than universal.")]
@@ -212,6 +212,11 @@ namespace HiddenHarbours.Player
             return null;
         }
 
+        // In his hand, or on his back with a hand free for it.
+        private CarriableTool Stowable(CarryHands hands)
+            => HeldStowable(hands) ?? (hands != null && _def != null && hands.CanTakeDown && hands.Slung is CarriableTool t && t.Tool != null
+                                       && StowageRule.Accepts(Accepts, t.Tool.Stowage) ? t : null);
+
         // ---- memory (save v25) --------------------------------------------------------------------------
 
         /// <summary>
@@ -331,7 +336,7 @@ namespace HiddenHarbours.Player
             return null;
         }
 
-        private static bool InAnyRack(CarriableTool tool)
+        internal static bool InAnyRack(CarriableTool tool)
         {
             for (int i = 0; i < PlayerStorage.Count; i++)
                 if (PlayerStorage.GetContainer(i) is StowageRack rack && rack.Holds(tool)) return true;
@@ -360,7 +365,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>ToolTarget while a tool it takes is in hand (so E stows it rather than dropping it
         /// beside the rack); a plain fixture otherwise.</summary>
-        public int Priority => HeldStowable(PublishedHands()) != null
+        public int Priority => Stowable(PublishedHands()) != null
                                ? InteractPriority.ToolTarget
                                : InteractPriority.Fixture;
 
@@ -387,12 +392,27 @@ namespace HiddenHarbours.Player
                     _stowLabel = "Stow it in the " + what;
                     _takeLabel = "Take one from the " + what;
                 }
-                return HeldStowable(PublishedHands()) != null ? _stowLabel : _takeLabel;
+                return Stowable(PublishedHands()) != null ? _stowLabel : _takeLabel;
             }
         }
 
         /// <summary>The press: stow the held tool if the rack takes it, else take one out.</summary>
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            CarryHands hands = ResolveHands();
+            if (hands == null || !CanReach(actor) || !IsOpen) return false;
+            CarriableTool held = Stowable(hands);
+            if (hands.Slung != null) return false;   // it comes off his back first, or it is refused in words
+            if (held != null ? CanStow(held) != StowRefusal.None
+                             : Count == 0 || hands.Slots.CanTake(HandLoad.Tool, false) != HandSlotRefusal.None) return false;
+            // The side of it that is nearest him: that is where his hand meets it, not the middle of its foot.
+            Vector2 at = TryGetComponent(out Collider2D box) ? box.ClosestPoint(actor.Position) : WorldPosition;
+            reach = new HandReach(held != null ? HandMove.Put : HandMove.Take, HandPlace.Waist, at, held, comesUp: true);
+            return true;
+        }
 
         public void Interact(in InteractActor actor)
         {
@@ -411,9 +431,10 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            CarriableTool held = HeldStowable(hands);
+            CarriableTool held = Stowable(hands);
             if (held != null)
             {
+                if (CanStow(held) == StowRefusal.None && ToolsOnBack.TakeDownFirst(actor, hands, held.DefId)) return;
                 StowRefusal refusal = TryStow(hands, held);
                 EventBus.Publish(new DevNotice(refusal switch
                 {

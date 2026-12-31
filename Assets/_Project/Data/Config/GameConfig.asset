@@ -507,6 +507,7 @@ MonoBehaviour:
   BoatLegacyCabinGlow: 0
   WalkerAutoLantern: 0
   WalkerHeadlampHoldSeconds: 0.4
+  InteractHoldSeconds: 0.4
   WalkerHeadlampLensForwardMetres: 0.01
   WalkerHeadlampLensUpMetres: 0.1
   WalkerHeadlampStrapBackMetres: 0.18

@@ -124,7 +124,6 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `lookup|Player/GinnyFreezer.cs|GinnyFreezer.Exchange|FindAnyObjectByType<ClamBucket>` (1) -- PER PLAYER -- Pass the interacting player's hands or carried bucket; resolve loose equipment by item identity and custody.
 - `lookup|Player/StowageRack.cs|StowageRack.FindSceneTool|FindObjectsByType<CarriableTool>` (1) -- PER PLAYER -- Pass the interacting player's hands or carried bucket; resolve loose equipment by item identity and custody.
 - `lookup|Player/StowageRack.cs|StowageRack.ResolveHands|FindAnyObjectByType<CarryHands>` (1) -- PER PLAYER -- Pass the interacting player's hands or carried bucket; resolve loose equipment by item identity and custody.
-- `lookup|Player/WetBucketPoint.cs|WetBucketPoint.Toggle|FindAnyObjectByType<ClamBucket>` (1) -- PER PLAYER -- Pass the interacting player's hands or carried bucket; resolve loose equipment by item identity and custody.
 - `personal-save|Player/PlayerGear.cs|PlayerGear.CanDig` (1) -- PER PLAYER -- Resolve the acting player's equipment and custody; a shared purchase record must not grant a second physical rod.
 - `personal-save|Player/PlayerGear.cs|PlayerGear.CanRodFish` (1) -- PER PLAYER -- Resolve the acting player's equipment and custody; a shared purchase record must not grant a second physical rod.
 - `personal-save|Player/PlayerGear.cs|PlayerGear.HasBucket` (1) -- PER PLAYER -- Resolve the acting player's equipment and custody; a shared purchase record must not grant a second physical rod.

@@ -48,7 +48,7 @@ namespace HiddenHarbours.Economy
     /// <para><b>No allocation per frame.</b> The verb is composed when the state changes. The update reads
     /// one key and one distance while a job is being worked, and nothing otherwise.</para>
     /// </summary>
-    public sealed class DoryMendingStation : MonoBehaviour, IInteractable
+    public sealed class DoryMendingStation : MonoBehaviour, IInteractable, IHandAct
     {
         [Tooltip("The station: its mending sequence, tuning, words and launch berth.")]
         [SerializeField] private DoryMendingStationDef _station;
@@ -338,6 +338,20 @@ namespace HiddenHarbours.Economy
         public InteractContext Contexts => InteractContext.OnFoot;
         public bool RequiresFacing => false;
         public bool IsAvailable => _available;
+
+        /// <summary>He goes to her with what the job takes. Launching her, or a job he cannot start, moves nothing by hand.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            ISaveService save = GameServices.Save;
+            if (!_available || _working || _station == null || save?.Current == null || IsMended(save.Current, _station.Mending.BoatId)
+                || !EnsureSession(save, HandActs.HandsOf(actor) as IShoppingBagHands)) return false;
+            DoryMendingJobDef job = _session.NextJob;
+            if (job == null || _session.CheckStart(job.Id, _station.Mending.PlaceId) != DoryMendReason.None) return false;   // he is at her
+            reach = new HandReach(HandMove.Put, HandPlace.Handle, WorldPosition);
+            return true;
+        }
+
         public void Interact(in InteractActor actor) => Press(GameServices.PlayerTransform, GameServices.BagHands);
     }
 }

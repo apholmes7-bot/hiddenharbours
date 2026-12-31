@@ -63,6 +63,10 @@ namespace HiddenHarbours.Core
                      "0.375.")]
             public float GripAbovePivotMeters;
 
+            [Tooltip("The grip is this far below the TOP of the picture the thing wears instead of a height of its " +
+                     "own: one row for a family whose sizes differ (every petrol can). 0 = GripAbovePivotMeters.")]
+            [Min(0f)] public float GripBelowTopMeters;
+
             [Tooltip("Within this many metres of the body bone's depth the socket counts as BESIDE " +
                      "the body (facing straight toward or away from the camera), and the facing " +
                      "decides: in front facing the camera, behind facing away. Keeps the order " +
@@ -148,13 +152,12 @@ namespace HiddenHarbours.Core
 
         /// <summary>The carry stance for a carriable kind, or null. Ordinal; allocation-free.</summary>
         public string CarryFor(string carriableDefId)
-        {
-            if (Rows == null || string.IsNullOrEmpty(carriableDefId)) return null;
-            foreach (Row r in Rows)
-                if (string.Equals(r.CarriableDefId, carriableDefId, StringComparison.Ordinal))
-                    return string.IsNullOrEmpty(r.Carry) ? null : r.Carry;
-            return null;
-        }
+            => TryRow(carriableDefId, out Row r) && !string.IsNullOrEmpty(r.Carry) ? r.Carry : null;
+
+        // 'fuelstore.*' is the row of every kind whose id begins with 'fuelstore.'; a kind's own row comes first.
+        private static bool IsFamilyOf(string row, string id)
+            => !string.IsNullOrEmpty(row) && row[row.Length - 1] == '*'
+               && string.CompareOrdinal(row, 0, id, 0, row.Length - 1) == 0;
 
         /// <summary>The whole row for a carriable kind. False when the kind has no row. Ordinal;
         /// allocation-free.</summary>
@@ -165,6 +168,12 @@ namespace HiddenHarbours.Core
             foreach (Row r in Rows)
             {
                 if (!string.Equals(r.CarriableDefId, carriableDefId, StringComparison.Ordinal)) continue;
+                row = r;
+                return true;
+            }
+            foreach (Row r in Rows)
+            {
+                if (!IsFamilyOf(r.CarriableDefId, carriableDefId)) continue;
                 row = r;
                 return true;
             }

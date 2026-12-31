@@ -20,7 +20,7 @@ namespace HiddenHarbours.Player
     /// size, the gameplay-systems mechanic the GearOffer flavour defers to us), editable in the inspector,
     /// not a literal buried in logic.</para>
     /// </summary>
-    public class ClamBucket : MonoBehaviour, IHold, IHoldRemove, IInteractable
+    public class ClamBucket : MonoBehaviour, IHold, IHoldRemove, IInteractable, IHandAct
     {
         [Tooltip("How many clams the pail holds (the design's 20-clam bucket). The gameplay-systems hold " +
                  "mechanic the gear.bucket GearOffer defers to — a tunable, not a hard-coded number.")]
@@ -192,8 +192,10 @@ namespace HiddenHarbours.Player
         /// "a <c>CarriableBucket</c> is", so any future carried hold gets the same courtesy with no edit
         /// here.</para>
         /// </summary>
-        private static bool CarryingAPail()
-            => CarriedItem.Held(GameServices.Hands, HandLoad.Container) != null;
+        private static bool CarryingAPail() => CarryingAPail(out _);
+
+        internal static bool CarryingAPail(out ICarriable pail)
+            => (pail = CarriedItem.Held(GameServices.Hands, HandLoad.Container)) != null;
 
         /// <summary>Only offered with something in your hands to put in (see <see cref="IsAvailable"/>),
         /// so the words can assume it.</summary>
@@ -206,8 +208,16 @@ namespace HiddenHarbours.Player
         /// <c>GameServices.Hands?.Carried as CarriableCatch</c>, which was right while there was one slot
         /// and now reads only the hand she filled LAST. That helper also answers the fake-null question
         /// for us: every read on the way out is laundered, so a destroyed catch is a REAL null here.</para></summary>
-        private static CarriableCatch HeldCatch()
+        internal static CarriableCatch HeldCatch()
             => CarriedItem.Held(GameServices.Hands, HandLoad.Catch) as CarriableCatch;
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            CarriableCatch held = HeldCatch();
+            bool goesIn = held != null && UsedUnits < CapacityUnits;
+            reach = goesIn ? CarryHands.FishInto(actor, held, this) : default;
+            return goesIn;
+        }
 
         /// <summary>The press: stack what is in her hands, or say why it did not go in.</summary>
         public void Interact(in InteractActor actor)

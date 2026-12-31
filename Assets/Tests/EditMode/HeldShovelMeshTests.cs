@@ -85,7 +85,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(ToolDef.ShovelId, shovel.Id);
             Assert.IsTrue(shovel.DrawHeldMeshOnFigure, "the shovel must ask to be drawn as its mesh on the figure");
             Assert.IsTrue(shovel.DrawCarriedMeshOnFigure, "the shovel must ask for its carried mesh on a free gait");
-            Assert.IsFalse(shovel.StowOnBack, "the shovel has no back mount: it stays in his hand");
+            Assert.IsTrue(shovel.StowOnBack, "with both hands full it goes on his back, as the rod does");
             Assert.AreEqual(HeldPropSockets.RightHandTool, shovel.HeldMeshMountBone);
             HeldPropMeshDef mesh = shovel.HeldMeshFor(shovel.HeldMeshVariant);
             Assert.IsNotNull(mesh, $"the shovel names variant '{shovel.HeldMeshVariant}' and holds no such mesh");

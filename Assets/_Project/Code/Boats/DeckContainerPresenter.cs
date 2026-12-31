@@ -145,12 +145,12 @@ namespace HiddenHarbours.Boats
         /// <summary>
         /// Where the tray is drawn RIGHT NOW, in world space — the anchor anything riding the container
         /// must use, because the tray jumps with the pictured deck each LateUpdate rather than sitting at
-        /// a fixed local offset. Falls back to the physics root before the tray exists (no hull Def, or
-        /// an empty hold), so a caller never reads a stale or zero position. Read-only; the tray owns its
-        /// own placement.
+        /// a fixed local offset. With no picture of it yet, the place on her deck where it stands; without a
+        /// container at all, the physics root. Read-only; the tray owns its own placement.
         /// </summary>
         public Vector3 ContainerWorldPosition =>
-            _renderer != null ? _renderer.transform.position : transform.position;
+            _renderer != null && _renderer.enabled ? _renderer.transform.position
+            : _lastHull != null && _lastHull.DeckContainer != null ? OnHerDeck() : transform.position;
 
         private void LateUpdate()
         {
@@ -164,11 +164,7 @@ namespace HiddenHarbours.Boats
             // drawn heading (snapped for a sprite compass, continuous for a mesh hull), the sprite
             // held screen-upright — the deck-walk convention. Read through the live host so a hull
             // swapped under us (the dev picker) is never read through a stale presenter.
-            var host = GetComponent<BoatHullPresenterHost>();
-            var presenter = (host != null && host.Presenter != null) ? host.Presenter : _hull;
-            float heading = DrawnHull.HeadingOf(presenter, DirectionalBoatSprite.HeadingDegreesFromBow(transform.up));
-            _renderer.transform.position =
-                DrawnHull.RootOf(transform) + DeckOffsetToWorld(_lastHull.DeckContainerOffset, heading);
+            _renderer.transform.position = OnHerDeck();
             if (_renderer.transform.rotation != Quaternion.identity)
                 _renderer.transform.rotation = Quaternion.identity;
 
@@ -177,6 +173,15 @@ namespace HiddenHarbours.Boats
                 _nextSpoilTick = Time.unscaledTime + SpoilTickSeconds;
                 UpdateSpoilTint();
             }
+        }
+
+        // Her pictured deck, turned as she is drawn.
+        private Vector3 OnHerDeck()
+        {
+            var host = GetComponent<BoatHullPresenterHost>();
+            var presenter = (host != null && host.Presenter != null) ? host.Presenter : _hull;
+            float heading = DrawnHull.HeadingOf(presenter, DirectionalBoatSprite.HeadingDegreesFromBow(transform.up));
+            return DrawnHull.RootOf(transform) + DeckOffsetToWorld(_lastHull.DeckContainerOffset, heading);
         }
 
         // ---- the fill read (event-time only) ----------------------------------------------------

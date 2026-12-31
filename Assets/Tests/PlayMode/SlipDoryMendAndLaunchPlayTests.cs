@@ -552,6 +552,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 _keyboard.MakeCurrent();
                 Hold(UnityEngine.InputSystem.Key.E);
                 yield return Frames(3);
+                for (int i = 0; i < 600 && Object.FindAnyObjectByType<HiddenHarbours.Player.PlayerHandActs>() is { IsReaching: true } && !station.IsWorking; i++) yield return null;   // he bends to her first
                 Assert.IsTrue(station.IsWorking, $"a press of E starts '{job.DisplayName}' ({station.LastReason}; {KeyState("E")})");
                 float until = Time.time + heldFor * 3f + 5f;
                 bool shot = false;

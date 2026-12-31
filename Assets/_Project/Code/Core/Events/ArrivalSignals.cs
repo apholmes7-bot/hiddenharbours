@@ -2,6 +2,20 @@ using UnityEngine;
 
 namespace HiddenHarbours.Core
 {
+    /// <summary>A passenger borrows the task note. Empty suppresses it during speech,
+    /// and null returns it to the live task on departure.</summary>
+    public readonly struct ArrivalLessonHint
+    {
+        public readonly Transform Passenger;
+        public readonly string Text;
+
+        public ArrivalLessonHint(Transform passenger, string text)
+        {
+            Passenger = passenger;
+            Text = text;
+        }
+    }
+
     /// <summary>
     /// <b>The opening has put the player ashore.</b> Published the instant control comes back on the
     /// dock, carrying the one thing the skipper leaves them with.

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: TheLetter
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.QuestDef
   Id: quest.the_letter
-  Title: 'The dory he left you'
-  Context: 'Aunt Ginny, at the house'
+  Title: 'Ned’s letter'
+  Context: 'St Peters Island'
   Steps:
-  - Label: 'read the logbook he left'
+  - Label: 'read the letter at the mailbox'
     Flag: read_logbook
-  - Label: 'find Ginny up at the house'
+  - Label: 'find Aunt Ginny'
     Flag: met_ginny
-  - Label: 'get your bearings'
+  - Label: 'mend the dory at the slip'
     Flag: onboarded

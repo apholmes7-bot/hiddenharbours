@@ -38,6 +38,19 @@ MonoBehaviour:
     MeshSwingMaxDeg: 0
     BetweenHands: 0
     RestGripMetres: {x: 0, y: 0, z: 0}
+  - CarriableDefId: fuelstore.*
+    Carry: buckets
+    SocketLeft: carry_L
+    SocketRight: carry_R
+    BodyBone: pelvis
+    GripAbovePivotMeters: 0
+    GripBelowTopMeters: 0.05
+    DepthDeadbandMeters: 0.03
+    MeshTier: 
+    MeshSwingDegPerMetrePerSecond: 0
+    MeshSwingMaxDeg: 0
+    BetweenHands: 0
+    RestGripMetres: {x: 0, y: 0, z: 0}
   TwoHandIdleState: twoHandIdle
   TwoHandWalkState: twoHandWalk
   TwoHandLiftState: twoHandLift

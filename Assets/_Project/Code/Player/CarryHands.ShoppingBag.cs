@@ -57,6 +57,7 @@ namespace HiddenHarbours.Player
             if (ShoppingBagContents.HoldsAny(save)) return ShoppingBagRefusal.BagElsewhere;
             if (bag == null) return ShoppingBagRefusal.HandsFull;
             return _slots.CanTake(HandLoad.Container, needsBothHands: false) == HandSlotRefusal.None
+                   || GivesWayTo(HandLoad.Container, bothHands: false) != null
                 ? ShoppingBagRefusal.None
                 : ShoppingBagRefusal.HandsFull;
         }
@@ -72,6 +73,7 @@ namespace HiddenHarbours.Player
             bool made = false;
             if (held == null)
             {
+                MakeRoomFor(HandLoad.Container, bothHands: false);
                 held = CarriableShoppingBag.Create(bag, transform, this);
                 if (_slots.TryTake(held, false, PreferredHand(held), out CarryHandSide side) != HandSlotRefusal.None)
                 {
@@ -109,7 +111,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>
         /// Stands the bag in his hand on the ground at his feet with its goods inside. The ground rule is
-        /// the one every carried thing uses (<see cref="TryPlace(ICarriable)"/>); on a refusal nothing
+        /// the one every carried thing uses (<see cref="TryPlace(ICarriable)"/>), under his palm when he bends to it; on a refusal nothing
         /// changes and the bag stays in his hand.
         /// </summary>
         public CarryRefusal TrySetBagDown() => SetBagDown(byTheBed: false);
@@ -149,7 +151,7 @@ namespace HiddenHarbours.Player
             SaveData save = GameServices.Save?.Current;
             if (held == null || !ShoppingBagContents.HoldsAny(save)) return CarryRefusal.NothingCarried;
 
-            CarryRefusal refusal = TryPlace(held);
+            CarryRefusal refusal = ReachesNow && !byTheBed ? TryPlaceAhead(held) : TryPlace(held);
             if (refusal != CarryRefusal.None) return refusal;
 
             Vector2 at = held.transform.position;
@@ -248,7 +250,7 @@ namespace HiddenHarbours.Player
             if (_slots.SideOf(bag) != CarryHandSide.None) Forget(bag);
             if (ReferenceEquals(_bag, bag)) _bag = null;
             DestroyBag(bag);
-            TakeBackSlung();
+            TakeBackTucked();
         }
 
         private static void DestroyBag(CarriableShoppingBag bag)

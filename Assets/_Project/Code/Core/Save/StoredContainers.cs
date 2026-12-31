@@ -177,6 +177,17 @@ namespace HiddenHarbours.Core
             HoldCatchCodec.Capture(items, c.Catch);
         }
 
+        /// <summary>As <see cref="WriteCatch"/>, from rows already in the save's own form (a container whose
+        /// region is not loaded, so there are no live items to capture). Nothing is written for an empty list:
+        /// a container that is only absent must not have its row cleared.</summary>
+        public static void WriteCatchRows(SaveData save, string key, string containerDefId, IReadOnlyList<HeldCatchDto> rows)
+        {
+            if (save == null || string.IsNullOrEmpty(key) || rows == null || rows.Count == 0) return;
+            StoredContainerDto c = Open(save, key, containerDefId);
+            c.Catch.Clear();
+            for (int i = 0; i < rows.Count; i++) c.Catch.Add(rows[i]);
+        }
+
         // ---- helpers --------------------------------------------------------------------------------------
 
         /// <summary>True when a container row holds nothing at all: no item rows and no catch.</summary>

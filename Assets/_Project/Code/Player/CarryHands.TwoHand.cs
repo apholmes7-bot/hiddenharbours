@@ -44,8 +44,10 @@ namespace HiddenHarbours.Player
             IsoCharacterFigureRenderer figure = DrawnMeshFigure();
             if (figure == null) return false;
             TwoHandBeat beat = _meshPresenter != null ? _meshPresenter.TwoHandBeatNow : TwoHandBeat.None;
-            bool resting = TwoHandCarryClips.RestsOnGround(table, beat, figure.DrawnStateKey, figure.DrawnFrame);
+            bool resting = TwoHandCarryClips.RestsOnGround(table, beat, figure.DrawnStateKey, figure.DrawnFrame)
+                           || (_acts != null && _acts.OnlyNowTookIt);
             if (!PlaceBetweenHands(carried, row, figure, resting)) return false;
+            ByItsPlace(carried, resting);
             TwoHandLoadResting = resting;
             return true;
         }
@@ -77,7 +79,10 @@ namespace HiddenHarbours.Player
             t.position = new Vector3(pivot.x, pivot.y, transform.position.z);
 
             float heading = DrawnHeadingDegrees;
-            carried.ShowFacing(CarryMath.BakedFacingIndex(heading, carried.BakedFacings));
+            // It lies the way it lay until his hands have it.
+            if (!resting) carried.ShowFacing(CarryMath.BakedFacingIndex(heading, carried.BakedFacings));
+            _twoHandDepth = pivot.z;
+            (carried as CarriableTrap)?.StandOnItsFoot(_twoHandDepth);   // last: showing a facing lifts it to his chest
             Vector3 grip = TwoHandCarryClips.GripInFigure(left, right, in row, resting);
             float towardCamera = CarryMath.TowardCameraMetres(facetToWorld, grip, body);
             RideBodyBand(carried, CarryMath.SideOrdersFor(towardCamera, row.DepthDeadbandMeters, heading,
@@ -102,6 +107,55 @@ namespace HiddenHarbours.Player
 
         /// <summary>Called by <see cref="TryPlace(ICarriable)"/> after a two-hand load is down: its picture
         /// follows his hands until the set-down lets it go.</summary>
+        // A load that stands on a stack or a truck: on its place until his arms have it, then over into them; put
+        // there, over to it before they let go. It never leaves the one for the other in a single frame.
+        private IStandingPlace _cameFrom;
+        private float _cameSeconds, _cameLeft;
+
+        void IReachingHands.ComesFrom(IStandingPlace place, float seconds)
+        {
+            _cameFrom = place;
+            _cameSeconds = _cameLeft = Mathf.Max(0.0001f, seconds);
+        }
+
+        bool IReachingHands.TrySetDownRelease(out float lets, out float ends)
+        {
+            lets = ends = 0f;
+            Resolve();
+            CharacterCarryPoseDef table = CarryPoses();
+            CharacterSkinDef skin = DrawnMeshFigure()?.SkinDef;
+            if (table == null || skin == null || !skin.TryGetClip(table.TwoHandSetState, out CharacterSkinDef.SkinClip clip)
+                || clip.FramesPerSecond <= 0f) return false;
+            lets = table.TwoHandSetReleaseFrame / clip.FramesPerSecond;
+            ends = clip.FrameCount / clip.FramesPerSecond;
+            return true;
+        }
+
+        private void ByItsPlace(ICarriable carried, bool resting)
+        {
+            float there = 0f;
+            IStandingPlace place = _cameFrom;
+            if (place != null)
+            {
+                if (!resting) _cameLeft -= Time.deltaTime;
+                there = Mathf.SmoothStep(0f, 1f, _cameLeft / _cameSeconds);
+                if (there <= 0f) _cameFrom = null;
+            }
+            else if (_acts != null && _acts.Run.Active && _acts.Run.Reach.Move == HandMove.Put)
+            {
+                place = _acts.Run.Reach.Stands;
+                there = _acts.Run.Lying01;
+            }
+            if (place == null || there <= 0f || !place.TryStand(out Vector2 at, out float heading)) return;
+            Transform t = carried.Transform;
+            Vector2 between = Vector2.Lerp(t.position, at, there);
+            t.position = new Vector3(between.x, between.y, t.position.z);
+            if (there > 0.5f) carried.ShowFacing(CarryMath.BakedFacingIndex(heading, carried.BakedFacings));
+            (carried as CarriableTrap)?.StandOnItsFoot(_twoHandDepth);
+        }
+
+        private float _twoHandDepth;
+
         private void BeginSettle(ICarriable thing, Vector3 landing)
         {
             _settling = thing;

@@ -34,7 +34,7 @@ namespace HiddenHarbours.Economy
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Fuel Pump")]
-    public sealed class FuelPump : MonoBehaviour, IInteractable
+    public sealed class FuelPump : MonoBehaviour, IInteractable, IHandAct
     {
         [Header("What this hose sells")]
         [Tooltip("The SITE whose prices this hose posts. Every pump at one place points at one asset, so " +
@@ -203,6 +203,17 @@ namespace HiddenHarbours.Economy
 
         /// <inheritdoc/>
         public void Interact(in InteractActor actor) => TryFill();
+
+        /// <summary>The can held up to it, or his empty hand to its hose for the boat alongside.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (_wallet == null || !Quote(TargetVessel(), _wallet.Money).CanBuy) return false;
+            reach = FuelInHand.TryFind(HandActs.HandsOf(actor), out ICarriable can, out _)
+                ? new HandReach(HandMove.Put, HandPlace.Waist, WorldPosition, can, comesUp: true)
+                : new HandReach(HandMove.Take, HandPlace.Waist, WorldPosition, comesUp: true);
+            return true;
+        }
 
         // ---- the purchase ---------------------------------------------------------------------------
 

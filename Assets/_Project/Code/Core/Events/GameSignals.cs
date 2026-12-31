@@ -39,11 +39,21 @@ namespace HiddenHarbours.Core
         public BoatGrounded(object boat, float severity) { Boat = boat; Severity = severity; }
     }
 
-    /// <summary>Raised when a fish is landed into the hold.</summary>
+    /// <summary>A catch entered a hold. <see cref="Fresh"/> = straight from the sea; false = he only moved it there
+    /// from his hand, so nobody may say or sound that it was caught.</summary>
     public readonly struct FishCaught
     {
         public readonly CatchItem Item;
-        public FishCaught(CatchItem item) { Item = item; }
+        public readonly bool Fresh;
+        public FishCaught(CatchItem item, bool fresh = true) { Item = item; Fresh = fresh; }
+    }
+
+    /// <summary>A fresh catch is seen in his hand, on the beat his hand comes up with it (after
+    /// <see cref="CatchLanded"/>, which is the rule's moment). For what is said and heard.</summary>
+    public readonly struct CatchShownInHand
+    {
+        public readonly CatchItem Item;
+        public CatchShownInHand(CatchItem item) { Item = item; }
     }
 
     /// <summary>A fresh, licensed, non-protected catch successfully kept at the landing.
