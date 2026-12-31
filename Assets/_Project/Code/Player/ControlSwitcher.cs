@@ -672,7 +672,16 @@ namespace HiddenHarbours.Player
         /// it is <see cref="TakesTheHelmOnThisPress"/>, which also hears the cabin door.</summary>
         public bool WithinHelmReach()
             => Player != null && Boat != null
-               && Vector2.Distance(Player.position, HelmWorldPosition) <= _helmRadius;
+               && (Vector2.Distance(Player.position, HelmWorldPosition) <= _helmRadius || AbreastOfHerSideDeckSeat());
+
+        /// <summary>A sailing dinghy's helm sits out on the side deck, up off her floor and outside it, so at some
+        /// headings nobody standing in the cockpit is within the radius of it as drawn. There the seat is in reach
+        /// from the floor abreast of it.</summary>
+        private bool AbreastOfHerSideDeckSeat()
+            => Mode == ControlMode.OnDeck && DeckWalk != null && _boatController != null && _boatController.Hull != null
+               && _boatController.Hull.Visual != null && _boatController.Hull.Visual.SailRig != null
+               && TryHullHelmStation(out Vector3 seat)
+               && Mathf.Abs(DeckWalk.DeckLocalPosition.y - seat.y) <= _helmRadius;
 
         /// <summary>
         /// ⭐ <b>Does E take the helm on this press?</b> Inside <see cref="_helmRadius"/>, and not standing
@@ -1677,7 +1686,7 @@ namespace HiddenHarbours.Player
         {
             get
             {
-                if (_driveInput == null) _driveInput = new KeyboardDriveInputSource();
+                if (_driveInput == null) _driveInput = new DeviceDriveInputSource(SeatSpeed);
                 return _driveInput;
             }
         }
@@ -1990,6 +1999,10 @@ namespace HiddenHarbours.Player
             if (Mode == ControlMode.Driving && SeatAlive && _seat is IImplementSeat implement)
                 implement.SetImplementInput(demand.Lift);
         }
+
+        /// <summary>How fast the machine under him rolls, ahead positive: what tells the pad's left trigger
+        /// whether it is stopping her or backing her up.</summary>
+        private float SeatSpeed() => SeatAlive && _seat is IDriveReadout seat ? seat.Reading.SpeedMetersPerSecond : 0f;
 
         /// <summary>The door was worked (Core handoff — see <see cref="DriveSeatRequested"/>). A request,
         /// not a permission: every gate is re-read in <see cref="TryEnterDriving"/>.</summary>
@@ -3573,9 +3586,9 @@ namespace HiddenHarbours.Player
             if (Mode == ControlMode.Driving) ReadDriveInput();
 
             var kb = Keyboard.current;
-            if (kb != null && kb.eKey.wasPressedThisFrame) BeginInteract();
+            if ((kb != null && kb.eKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Interact)) BeginInteract();
             // Q holds/roots the rope of a moored boat you're standing by (the mooring interaction).
-            if (kb != null && kb.qKey.wasPressedThisFrame) ToggleMooring();
+            if ((kb != null && kb.qKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Rope)) ToggleMooring();
 
             // ⭐ WHO IS REACHING, published for anyone outside this lane who needs it. WorldInteractor's
             // facing filter is the first customer: it lives in HiddenHarbours.World, which may not name a

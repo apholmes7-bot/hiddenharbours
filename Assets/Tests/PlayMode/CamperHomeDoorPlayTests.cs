@@ -110,6 +110,8 @@ namespace HiddenHarbours.Tests.PlayMode
             // written, so an Unsubscribe with the same method group would not match the subscription.
             EventBus.Clear<HomePurchased>();
             EventBus.Clear<ControlModeChanged>();
+            InteractChooser.Reset();
+            InteractionGate.Reset();
             GameServices.Reset();
 
             foreach (var o in _spawned) if (o != null) Object.Destroy(o);
@@ -150,7 +152,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>
-        /// The beat as the player gets it: walk up, press the key, the camper is yours — and press it
+        /// The beat as the player gets it: walk up, press the key, say yes, the camper is yours — and press it
         /// again and it tells you the truth about the inside rather than doing nothing.
         /// </summary>
         [UnityTest]
@@ -168,6 +170,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.Ignore("virtual key press not deliverable here (unfocused headless input)");
 
             yield return null;
+            Assert.AreEqual(HomeDoor.Outcome.Asked, _door.LastOutcome, "the key asks before it buys");
+            Assert.IsTrue(InteractChooser.IsOpen);
+            Assert.AreEqual(1000, _wallet.Money, "the press that asks cannot also answer");
+            InteractChooser.Step(1);
+            Assert.IsTrue(InteractChooser.Confirm(), "yes");
             Assert.AreEqual(600, _wallet.Money, "the price did not come out of the purse");
             Assert.IsTrue(_door.IsOwned, "standing at the door and pressing the key did not buy it");
             Assert.AreEqual(1, _events.Count);

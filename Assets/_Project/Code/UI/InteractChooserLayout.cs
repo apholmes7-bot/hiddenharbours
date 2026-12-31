@@ -108,6 +108,21 @@ namespace HiddenHarbours.UI
         /// <summary>The panel's height for <paramref name="count"/> rows.</summary>
         public static float PanelHeight(int count) => InsetTop + Mathf.Max(0, count) * RowHeight + InsetBottom;
 
+        /// <summary>
+        /// A list's question as it is drawn: wrapped at the kit's widest line, every word kept (a row past it is
+        /// cut, a question never is). No lines when the list asks nothing.
+        /// </summary>
+        public static string[] HeadingLines(string heading)
+            => string.IsNullOrEmpty(heading) ? System.Array.Empty<string>()
+                                             : NotebookLayout.Wrap(heading, MaxRowCharacters).ToArray();
+
+        /// <summary>One line of the question: the face's own line.</summary>
+        public const float HeadingLineHeight = HarbourType.LineHeight * Kit;
+
+        /// <summary>What the question adds to the panel's height, over the rows: its lines with a row's own
+        /// space above and below. 0 with no question, so such a list is the panel it always was.</summary>
+        public static float HeadingHeight(int lines) => lines <= 0 ? 0f : TextDrop + lines * HeadingLineHeight + TextDrop;
+
         /// <summary>The words' box inside a panel of <paramref name="panelWidth"/>: from
         /// <see cref="TextDrop"/> to the row's foot.</summary>
         public static Vector2 TextSize(float panelWidth)
@@ -123,9 +138,9 @@ namespace HiddenHarbours.UI
         /// The panel's anchored position (top-left pivot), given where the popup would stand: its bottom-right
         /// corner on the popup's, never left of the screen's <see cref="InteractPopupLayout.MarginX"/>.
         /// </summary>
-        public static Vector2 PanelAnchoredPosition(Vector2 popup, int count, float panelWidth)
+        public static Vector2 PanelAnchoredPosition(Vector2 popup, int count, float panelWidth, float headingHeight = 0f)
             => new Vector2(LeftEdge(popup.x, panelWidth),
-                           popup.y - InteractPopupLayout.PanelHeight + PanelHeight(count));
+                           popup.y - InteractPopupLayout.PanelHeight + PanelHeight(count) + headingHeight);
 
         private static float LeftEdge(float popupLeft, float width)
             => Mathf.Max(InteractPopupLayout.MarginX, popupLeft + InteractPopupLayout.PanelWidth - width);

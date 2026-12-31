@@ -16,10 +16,25 @@ namespace HiddenHarbours.Tools.RigBaking
         /// carries her wheel as before.</summary>
         public static readonly HashSet<string> HelmBarIsAFitting = new HashSet<string> { "jet_ski" };
 
-        static string BodyFaceCall(IRigScriptHost host, string scope) =>
-            HelmBarIsAFitting.Contains(host.EvaluateString($"String({scope}.id)"))
-                ? ".faceList({wheel:false})"
-                : ".faceList({})";
+        /// <summary>Hulls whose rig draws moving parts by tag, baked as fittings (HullPropFleet) and so left
+        /// out of the body. The dinghy: the rudder and tiller (tag 7) turn with the helm and the sail (tag 9)
+        /// is laid every frame; her centreboard stays, drawn down, its head flush in the trunk.</summary>
+        public static readonly IReadOnlyDictionary<string, string> MovingPartsAreFittings =
+            new Dictionary<string, string>
+            {
+                ["sailing_dinghy"] = ".faceList({board:1}).filter(function(f){return f.tag!==7&&f.tag!==9;})",
+            };
+
+        /// <summary>The faces her body is baked from, for whoever must read the same set (her paint table).</summary>
+        public static string BodyFaces(string hullId) =>
+            MovingPartsAreFittings.TryGetValue(hullId, out string call) ? call : ".faceList({})";
+
+        static string BodyFaceCall(IRigScriptHost host, string scope)
+        {
+            string id = host.EvaluateString($"String({scope}.id)");
+            if (MovingPartsAreFittings.TryGetValue(id, out string call)) return call;
+            return HelmBarIsAFitting.Contains(id) ? ".faceList({wheel:false})" : ".faceList({})";
+        }
 
         public const string GeometrySchema = "hidden-harbours/hull-geometry@1";
 

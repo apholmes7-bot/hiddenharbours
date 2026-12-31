@@ -34,5 +34,9 @@ namespace HiddenHarbours.App
         [TextArea] public string Tradition, Encouragement, Question;
         public DialogueOption HeadIn, KeepFishing;
         [TextArea] public string TakeRod, Cast, WindBack, Wait, Strike, Pull, Rest, Stow, Iced;
+
+        [Header("The same lines with a gamepad in hand (empty: the line above)")]
+        [TextArea] public string PadTakeRod;
+        [TextArea] public string PadCast, PadWindBack, PadStrike, PadPull, PadRest, PadStow;
     }
 }

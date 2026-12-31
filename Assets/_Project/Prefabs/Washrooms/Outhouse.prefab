@@ -52,7 +52,7 @@ MonoBehaviour:
   _reachMeters: 0.7
   _walkAwaySlackMeters: 0.5
   _sitLabel: Sit down
-  _sitLine: He sits a moment.
+  _sitLine: You sit a moment.
   _offerOffset: {x: 0, y: -0.6106482}
 --- !u!60 &5186730857853953405
 PolygonCollider2D:

@@ -635,7 +635,11 @@ namespace HiddenHarbours.World
                              _markerSprites.Length > 0 && _markerSprites[0] != null;
 
             bool showText = show && !hasMarker;
-            if (_hintText != null && _hintText.enabled != showText) _hintText.enabled = showText;
+            if (_hintText != null)
+            {
+                if (_hintText.enabled != showText) _hintText.enabled = showText;
+                if (showText) _hintText.text = KeyNames.Pick(WorldStrings.ContinueHint, WorldStrings.PadContinueHint);
+            }
 
             bool showMarker = show && hasMarker;
             if (_marker != null && _marker.enabled != showMarker) _marker.enabled = showMarker;

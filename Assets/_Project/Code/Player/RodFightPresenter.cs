@@ -713,6 +713,7 @@ namespace HiddenHarbours.Player
                 bool landing = _animator != null && _animator.LandingRunning && RodLook != null;
                 use = _s.IsActive || landing ? HeldRodMesh.Use.Fishing
                     : _hands.FightRodHandsBusy || _hands.ToolsStowed ? HeldRodMesh.Use.HandsBusy
+                    : _hands.ReachesWithOneHand ? HeldRodMesh.Use.Reaching
                     : HeldRodMesh.Use.Free;
             }
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
@@ -723,6 +724,9 @@ namespace HiddenHarbours.Player
             // keeps the Def's nearer-hand rule (null socket). Only a carried pose reads it: a clip that aims
             // the rod (the cast, the fight) grips it in the rig's own rod hand.
             string socket = _hands != null ? _hands.HeldFightRodSocket : null;
+            float aside = 0f;
+            _meshRod.Lay(_hands != null && _hands.HeldFightRod != null ? _hands.FightRodLying(out aside) : 0f, aside);
+            _meshRod.KeepInHand(_hands != null ? _hands.FightRodKeptInOffHand : null);
             return _meshRod.TryDraw(on, rod, figure, width, use, Time.deltaTime, socket);
         }
 

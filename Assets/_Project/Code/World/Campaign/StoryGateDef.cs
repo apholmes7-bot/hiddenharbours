@@ -13,12 +13,18 @@ namespace HiddenHarbours.World
         public struct Job
         {
             public SupplyGiftDef Gift;
+            public string NextJob;
             [TextArea] public string AskLine;
             [TextArea] public string WorkLine;
         }
 
+        public SlipBoatSaleDef Sale;
+        public string Saving, Enough, Launch, InOut, BookTitle;
+        public string Stove, Breakfast, LowWater;
         public string ShellfishLicenceId;
         [TextArea] public string ShellfishLine, DigLine, SellLine, CodLine, RodLine, BuyLine;
+        [Tooltip("The dig line for a player on a gamepad. Empty: the dig line, with the pad's names in it.")]
+        [TextArea] public string PadDigLine;
         public SupplyRunDef Run;
         [TextArea] public string AskLine, LaunchLine;
         public Job[] Jobs = Array.Empty<Job>();
@@ -36,7 +42,8 @@ namespace HiddenHarbours.World
             if (!flags.Get(IslandWeekFactRecorder.ShellfishSoldKey))
             {
                 if (save?.OwnedLicenses?.Contains(ShellfishLicenceId) != true) return ShellfishLine;
-                return carryingShellfish ? SellLine : DigLine;
+                return carryingShellfish ? SellLine
+                     : KeyNames.Pick(DigLine, string.IsNullOrEmpty(PadDigLine) ? DigLine : PadDigLine);
             }
             if (!facts.HasCodLicence) return CodLine;
             if (facts.DoryRepaired) return null;

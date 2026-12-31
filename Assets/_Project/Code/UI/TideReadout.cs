@@ -69,47 +69,9 @@ namespace HiddenHarbours.UI
 
             // Find the next turn: the first place the derivative flips sign relative to now.
             // We sample the signed slope across small steps and stop when its sign changes.
-            double secondsToTurn = ScanForTurn(heightAt, nowSeconds, rising, scanStepSeconds, horizonSeconds, risingDt);
+            double secondsToTurn = HiddenHarbours.Core.TideTurningPoints.ScanForTurn(heightAt, nowSeconds, rising, scanStepSeconds, horizonSeconds, risingDt);
 
             return new TideState(rising, hereHeight, secondsToTurn);
         }
-
-        private static double ScanForTurn(Func<double, float> heightAt, double nowSeconds, bool risingNow,
-                                          double scanStepSeconds, double horizonSeconds, double slopeDt)
-        {
-            // Walk forward; at each sample test the local slope sign. The first sample whose slope
-            // sign disagrees with "now" brackets the turn. We then bisect for a tighter estimate.
-            double prevT = nowSeconds;
-            for (double t = nowSeconds + scanStepSeconds; t <= nowSeconds + horizonSeconds; t += scanStepSeconds)
-            {
-                bool slopeRising = LocalRising(heightAt, t, slopeDt);
-                if (slopeRising != risingNow)
-                {
-                    // Turn lies in (prevT, t]. Bisect to refine.
-                    double turnT = BisectTurn(heightAt, prevT, t, risingNow, slopeDt);
-                    return turnT - nowSeconds;
-                }
-                prevT = t;
-            }
-            return -1.0; // no turn within the horizon
-        }
-
-        private static double BisectTurn(Func<double, float> heightAt, double lo, double hi,
-                                         bool risingNow, double slopeDt)
-        {
-            // lo keeps the "now" slope sign; hi has flipped. Narrow the bracket.
-            for (int i = 0; i < 24; i++) // ~24 halvings is far below float precision limits
-            {
-                double mid = 0.5 * (lo + hi);
-                bool midRising = LocalRising(heightAt, mid, slopeDt);
-                if (midRising == risingNow) lo = mid;
-                else hi = mid;
-            }
-            return 0.5 * (lo + hi);
-        }
-
-        /// <summary>Local forward-difference slope sign at <paramref name="t"/>.</summary>
-        private static bool LocalRising(Func<double, float> heightAt, double t, double slopeDt)
-            => heightAt(t + slopeDt) > heightAt(t);
     }
 }

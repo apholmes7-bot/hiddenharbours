@@ -92,7 +92,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         private static Rect PopupPlaced(in HelmFootprintArea covered, Vector2Int s)
         {
-            Vector2 home = InteractPopupLayout.PanelAnchoredPosition();
+            Vector2 home = InteractPopupLayout.PanelAnchoredPosition(s.x, s.y);
             Vector2 placed = InteractPopupLayout.PanelAnchoredPosition(in covered, s.x, s.y);
             Assert.AreEqual(home.x, placed.x, $"{Name(s)}: the popup keeps its column");
             return Raised(InteractPopupLayout.PanelScreenRect(s.x, s.y),
@@ -195,9 +195,8 @@ namespace HiddenHarbours.Tests.EditMode
                 HelmFootprintArea band = Band(s);
                 Rect home = InteractPopupLayout.PanelScreenRect(s.x, s.y), placed = PopupPlaced(in band, s);
                 if (Meets(in band, placed)) failures.Add($"{Name(s)}: on the band ({placed})");
-                // Its margin above the edge is kept; at 3440×1440 its home hangs off the screen (the
-                // reference host is pinned top-left — main's, reported), so there it lands ON the band.
-                float want = Mathf.Max(home.yMin, 0f) + band.TopPx;
+                // Its margin above the edge is kept, on every shape of screen.
+                float want = home.yMin + band.TopPx;
                 if (Mathf.Abs(placed.yMin - want) > Eps)
                     failures.Add($"{Name(s)}: foot {placed.yMin}, want {want}");
             }
@@ -214,7 +213,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsFalse(Meets(in card, InteractPopupLayout.PanelScreenRect(s.x, s.y)),
                                $"{Name(s)}: the popup's corner is clear of the centred card");
                 Vector2 placed = InteractPopupLayout.PanelAnchoredPosition(in card, s.x, s.y);
-                Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition(), placed, $"{Name(s)}: unmoved");
+                Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition(s.x, s.y), placed, $"{Name(s)}: unmoved");
             }
         }
 
@@ -349,8 +348,11 @@ namespace HiddenHarbours.Tests.EditMode
                 // 720 - 16 - 54 down: the one-line speech bubble's height (18 kit px x 3) since the action
                 // UI took the bubble's dress.
                 Vector2 popup = InteractPopupLayout.PanelAnchoredPosition(in none, s.x, s.y);
-                Assert.AreEqual(964f, popup.x, Name(s));
-                Assert.AreEqual(-650f, popup.y, Name(s));
+                // On a screen of another shape it is the same 16 in from the edges that screen has.
+                float across = s.x / HudBandLayout.ScaleFactor(s.x, s.y), down = s.y / HudBandLayout.ScaleFactor(s.x, s.y);
+                bool sixteenByNine = s.x * 9 == s.y * 16;
+                Assert.AreEqual(sixteenByNine ? 964f : Mathf.Min(1280f, across) - 316f, popup.x, sixteenByNine ? 0f : 0.01f, Name(s));
+                Assert.AreEqual(sixteenByNine ? -650f : 70f - Mathf.Min(720f, down), popup.y, sixteenByNine ? 0f : 0.01f, Name(s));
 
                 // The note: main's corner, 8 of its own pixels in.
                 for (int rows = 1; rows <= QuestPanelLayout.MaxLines; rows++)

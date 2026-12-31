@@ -182,6 +182,91 @@ namespace HiddenHarbours.Tests.Economy
             Assert.AreEqual(900, _events[0].PricePaid);
         }
 
+        // ---- the question at the door ----------------------------------------------------------------
+
+        private HomeDoor DoorWithHimAtIt(int money, int price, out FakeWallet wallet, HomeDef.Mode mode = HomeDef.Mode.Purchasable)
+        {
+            InteractChooser.Reset();
+            InteractionGate.Reset();
+            InteractActorProbe.Clear();
+            GameServices.Wallet = wallet = new FakeWallet(money);
+            var player = new GameObject("Player");
+            _spawned.Add(player);
+            return MakeDoor(MakeHome(price, mode));
+        }
+
+        [Test]
+        public void TheKeyAtTheDoor_AsksWithThePrice_AndNoIsTheRowHeStartsOn()
+        {
+            HomeDoor door = DoorWithHimAtIt(1000, 900, out FakeWallet wallet);
+            string said = null;
+            void Hear(DevNotice e) => said = e.Text;
+            EventBus.Subscribe<DevNotice>(Hear);
+            try
+            {
+                Assert.AreEqual(HomeDoor.Outcome.Asked, door.Press());
+                Assert.IsTrue(InteractChooser.IsOpen);
+                Assert.AreEqual("Test camper: buy it for \u20B2900?", InteractChooser.Heading, "asked in the list itself");
+                Assert.IsNull(said, "and by no note: notes are put away while a list is open, so it would only show once he had answered");
+                Assert.AreEqual(2, InteractChooser.Rows.Count);
+                Assert.AreEqual("No", InteractChooser.Rows[0].Label);
+                Assert.AreEqual("Yes, buy it for \u20B2900", InteractChooser.Rows[1].Label);
+                Assert.AreEqual(0, InteractChooser.Rows.Selected, "no is chosen first");
+                Assert.IsTrue(InteractChooser.OpenedThisFrame, "so the press that asked cannot also answer");
+                Assert.AreEqual(1000, wallet.Money, "asking costs nothing");
+                Assert.IsFalse(door.IsOwned);
+
+                door.Press();
+                Assert.AreEqual(1000, wallet.Money, "nor does pressing the key again");
+                Assert.IsFalse(door.IsOwned);
+            }
+            finally { EventBus.Unsubscribe<DevNotice>(Hear); InteractChooser.Reset(); InteractionGate.Reset(); }
+        }
+
+        [Test]
+        public void No_AndClosing_CostNothing_AndYesBuysItOnce()
+        {
+            HomeDoor door = DoorWithHimAtIt(1000, 900, out FakeWallet wallet);
+            try
+            {
+                door.Press();
+                InteractChooser.Confirm();   // on the row he starts on
+                Assert.IsFalse(InteractChooser.IsOpen, "no closes it");
+                Assert.AreEqual("", InteractChooser.Heading, "and the question goes with it");
+                door.Press();
+                InteractChooser.Cancel();
+                Assert.AreEqual(1000, wallet.Money);
+                Assert.IsFalse(door.IsOwned);
+                Assert.IsEmpty(_events);
+
+                door.Press();
+                InteractChooser.Step(1);
+                InteractChooser.Confirm();
+                Assert.AreEqual(100, wallet.Money, "yes pays the price");
+                Assert.IsTrue(door.IsOwned);
+                Assert.AreEqual(1, _events.Count);
+
+                Assert.AreEqual(HomeDoor.Outcome.OwnedButNotEnterable, door.Press(), "his own door asks nothing");
+                Assert.IsFalse(InteractChooser.IsOpen);
+                Assert.AreEqual(100, wallet.Money);
+            }
+            finally { InteractChooser.Reset(); InteractionGate.Reset(); }
+        }
+
+        [Test]
+        public void AHomeHeCannotPayFor_OrThatIsFree_IsNotAskedAbout()
+        {
+            HomeDoor dear = DoorWithHimAtIt(899, 900, out FakeWallet wallet);
+            Assert.AreEqual(HomeDoor.Outcome.CannotAfford, dear.Press(), "he is told the price, as before");
+            Assert.IsFalse(InteractChooser.IsOpen);
+            Assert.AreEqual(899, wallet.Money);
+
+            HomeDoor free = DoorWithHimAtIt(10, 900, out wallet, HomeDef.Mode.StarterHome);
+            Assert.AreEqual(HomeDoor.Outcome.Bought, free.Press());
+            Assert.IsFalse(InteractChooser.IsOpen);
+            Assert.AreEqual(10, wallet.Money);
+        }
+
         [Test]
         public void BuyingAHomeYouCannotAfford_ChargesNothingAndGrantsNothing()
         {

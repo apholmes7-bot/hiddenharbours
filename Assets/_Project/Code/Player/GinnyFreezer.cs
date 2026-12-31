@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using HiddenHarbours.Core;
-using HiddenHarbours.Economy;
 
 namespace HiddenHarbours.Player
 {
@@ -18,12 +16,12 @@ namespace HiddenHarbours.Player
     /// don't grow this into it. Implements <see cref="IHold"/> so persistence and the fill visuals
     /// read it through the same Core contract as every other hold.</para>
     ///
-    /// <para>Proximity + on-foot gating is the stall pattern (<see cref="StallReach"/> — no builder
-    /// wiring for the player ref); the exchange partner is the player's hand-carried
-    /// <see cref="ClamBucket"/>. New Input System only; feedback rides <see cref="DevNotice"/>.</para>
+    /// <para>Worked with the common key like every other fixture (it once had a key of its own). What goes in
+    /// and comes out, and from which bucket, is <see cref="FreezerExchange"/>, shared with the camper's
+    /// freezer. Feedback rides <see cref="DevNotice"/>.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class GinnyFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer
+    public sealed class GinnyFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, IInteractable, IRoomFixtureReach, IHandAct
     {
         /// <summary>The freezer's fixed id (<see cref="StorageIds.GinnyFreezer"/>).</summary>
         public string StorageId => StorageIds.GinnyFreezer;
@@ -41,12 +39,8 @@ namespace HiddenHarbours.Player
                  "the capacity above and the plain marker.")]
         [SerializeField] private FreezerDef _def;
 
-        [Tooltip("Interact key (shared with other proximity interactables — ranges don't overlap, the " +
-                 "WorldInteractor precedent). ui-ux owns the real Interact mapping later (§7.6).")]
-        [SerializeField] private Key _interactKey = Key.F;
-
-        [Tooltip("On-foot + in-range gate (the shared StallReach pattern).")]
-        [SerializeField] private StallReach _reach = new StallReach();
+        [Tooltip("How close (m) he must stand to use it with the common key.")]
+        [SerializeField, Min(0f)] private float _reachMeters = 1.6f;
 
         private readonly List<CatchItem> _items = new();
         private ClamBucket _bucket;
@@ -112,7 +106,7 @@ namespace HiddenHarbours.Player
 
         private void OnEnable()
         {
-            _reach.Enable();
+            Interactables.Register(this);
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
             // One of the player's storage containers (what the gift rows list): listed on enable, taken
             // off on destroy, never on disable, so a region hop does not drop it (PlayerStorage).
@@ -127,7 +121,7 @@ namespace HiddenHarbours.Player
 
         private void OnDisable()
         {
-            _reach.Disable();
+            Interactables.Unregister(this);
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
         }
 
@@ -174,15 +168,26 @@ namespace HiddenHarbours.Player
             HoldCatchCodec.Capture(_items, save.Current.FreezerCatch ??= new List<HeldCatchDto>());
         }
 
-        private void Update()
+        // ---- the press: the common key, as every other fixture ----------------------------------------
+
+        public string Id => StorageId;
+        public Vector2 WorldPosition => transform.position;
+        public float ReachMeters => _reachMeters;
+        public int Priority => FreezerExchange.Priority(this);
+        public InteractContext Contexts => InteractContext.OnFoot;
+        public bool RequiresFacing => false;
+        public bool IsAvailable => true;
+        public string VerbLabel => FreezerExchange.Label(this);
+
+        public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
         {
-            var kb = Keyboard.current;   // New Input System only
-            if (kb == null || !kb[_interactKey].wasPressedThisFrame) return;
-            if (!_reach.CanInteract(transform.position, out Vector2 position)) return;
-            var actor = new InteractActor(position, Vector2.zero, InteractContext.OnFoot);
-            if (!RoomFixtureReach.Allows(this, actor, transform.position)) return;
-            Exchange();
+            reach = default;
+            return CanReach(actor) && FreezerExchange.TryReach(this, this, actor, out reach);
         }
+
+        public void Interact(in InteractActor actor) { if (CanReach(actor) && !FreezerExchange.LeftToTheFish(this, actor)) Exchange(); }
 
         /// <summary>Carrying catch → it all goes in (what fits). Empty-handed → the lot comes out
         /// (what fits), ambient again. Public so tests drive it without input.</summary>
@@ -191,44 +196,17 @@ namespace HiddenHarbours.Player
             _bucket ??= FindAnyObjectByType<ClamBucket>();
             if (_bucket == null) { EventBus.Publish(new DevNotice("You've no bucket to carry with.")); return; }
 
-            if (_bucket.UsedUnits > 0) Deposit();
-            else Withdraw();
-        }
-
-        private void Deposit()
-        {
-            var carried = new List<CatchItem>(_bucket.Items);
-            var keptBack = new List<CatchItem>();
-            int stowed = 0;
-            for (int i = 0; i < carried.Count; i++)
+            int stowed = FreezerExchange.Deposit(_bucket, this, out bool had);
+            if (had)
             {
-                if (TryAdd(carried[i])) stowed++;   // TryAdd freezes (settle-then-arrest)
-                else keptBack.Add(carried[i]);
+                EventBus.Publish(new DevNotice(stowed > 0
+                    ? $"Ginny's freezer takes {stowed} — they'll keep. ({UsedUnits}/{CapacityUnits} frozen.)"
+                    : "The freezer is full."));
+                return;
             }
-            _bucket.Clear();
-            for (int i = 0; i < keptBack.Count; i++) _bucket.TryAdd(keptBack[i]);
 
-            EventBus.Publish(new DevNotice(stowed > 0
-                ? $"Ginny's freezer takes {stowed} — they'll keep. ({UsedUnits}/{CapacityUnits} frozen.)"
-                : "The freezer is full."));
-        }
-
-        private void Withdraw()
-        {
             if (_items.Count == 0) { EventBus.Publish(new DevNotice("The freezer is empty.")); return; }
-
-            SpoilContext spoil = SpoilContext.Capture();
-            int taken = 0;
-            for (int i = 0; i < _items.Count;)
-            {
-                CatchItem it = _items[i];
-                CatchItem thawed = it.WithFreshness(Freshness.WithMode(it.Freshness, spoil.NowGameSeconds,
-                                                                       it.SpoilPerDay, spoil.SecondsPerDay,
-                                                                       spoil.Policy, StorageMode.Ambient));
-                if (_bucket.TryAdd(thawed)) { _items.RemoveAt(i); taken++; }
-                else break;   // bucket full — the rest stays frozen
-            }
-            if (taken > 0) SyncToSave();   // the withdraw mutates _items directly — snapshot it too
+            int taken = FreezerExchange.Withdraw(_bucket, this);
             EventBus.Publish(new DevNotice(taken > 0
                 ? $"You take {taken} from the freezer — back on the clock now."
                 : "Your bucket has no room."));

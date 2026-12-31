@@ -129,14 +129,28 @@ namespace HiddenHarbours.Art
             _dirty = false;
             Resolve();
 
-            Band = CatchFillMath.BandFor(_fill01, _kinds.Count);
-            Group = Band == CatchFillBand.Empty ? null : CatchFillMath.BucketGroupOf(_kinds);
+            if (!_pictureHeld)
+            {
+                Band = CatchFillMath.BandFor(_fill01, _kinds.Count);
+                Group = Band == CatchFillBand.Empty ? null : CatchFillMath.BucketGroupOf(_kinds);
+            }
 
             if (_renderer == null) return;
             Sprite laid = LaidSprite();
             LaidShown = laid != null;
             _renderer.sprite = laid != null ? laid : SpriteFor(Band, Group, _direction);
             _renderer.color = CatchSpoilMath.RendererTint(_spoil);
+        }
+
+        private bool _pictureHeld;
+
+        /// <summary>Keep drawing the fill it draws now, whatever it holds: what went in is still in his hand to look at.
+        /// It catches up when let go.</summary>
+        public void HoldPicture(bool on)
+        {
+            if (on && _dirty && !_pictureHeld) RebuildNow();
+            _pictureHeld = on;
+            _dirty = true;
         }
 
         // ---- lying flat when set down (the tools art draft) ---------------------------------------------

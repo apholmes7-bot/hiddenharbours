@@ -204,7 +204,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Where the angler stands (world m): the wired pawn, else this component's own
         /// transform (the pre-seam behaviour — tests and legacy rigs unchanged).</summary>
-        private Vector2 AnglerPosition => _angler != null ? (Vector2)_angler.position : (Vector2)transform.position;
+        public Vector2 AnglerPosition => _angler != null ? (Vector2)_angler.position : (Vector2)transform.position;
 
         /// <summary>The region catches resolve against: the TRAVEL-AWARE current region
         /// (<see cref="GameServices.CurrentRegionId"/> — written by the active region's anchor) when one
@@ -277,7 +277,7 @@ namespace HiddenHarbours.Fishing
             }
             if (wet && !_byWater)
             {
-                EventBus.Publish(new DevNotice(FishingStrings.ShoreCast));
+                EventBus.Publish(new DevNotice(KeyNames.Pick(FishingStrings.ShoreCast, FishingStrings.PadShoreCast)));
                 foreach (string id in spot.SpeciesIds)
                     if (UnlicensedCatch.MustRelease(id, _licenses))
                     {
@@ -668,7 +668,7 @@ namespace HiddenHarbours.Fishing
             if (_shoreCast != null)
             {
                 _phaseTimer *= _shoreCast.WaitMultiplier;
-                if (!_taughtTake) EventBus.Publish(new DevNotice(FishingStrings.ShoreTake));
+                if (!_taughtTake) EventBus.Publish(new DevNotice(KeyNames.Pick(FishingStrings.ShoreTake, FishingStrings.PadShoreTake)));
                 _taughtTake = true;
             }
             // A fresh cast starts with a dead rod: the working has to be earned again, so the flick's
@@ -840,7 +840,7 @@ namespace HiddenHarbours.Fishing
         {
             if (_shoreCast != null && !_taughtFight)
             {
-                EventBus.Publish(new DevNotice(FishingStrings.ShoreFight));
+                EventBus.Publish(new DevNotice(KeyNames.Pick(FishingStrings.ShoreFight, FishingStrings.PadShoreFight)));
                 _taughtFight = true;
             }
             bool tend = FishFightTuning.IsHandGathered(_pendingFish.Category);

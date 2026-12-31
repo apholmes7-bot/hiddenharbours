@@ -304,7 +304,8 @@ namespace HiddenHarbours.Art
             var injector = host.GetComponent<FoamInjector>();
             if (injector == null) injector = host.AddComponent<FoamInjector>();
             if (def != null && def.WatertightHalfBeamMeters > 0f)
-                injector.ConfigureRadius(def.WatertightHalfBeamMeters);
+                injector.ConfigureRadius(def.WakeTrailHalfWidthMeters > 0f
+                    ? def.WakeTrailHalfWidthMeters : def.WatertightHalfBeamMeters);
             // …and WHERE she sheds it. The trail is laid at the transom, projected the way this hull's
             // art was baked, so it does not spring from her middle through a turn. A def that never had
             // a stern measured passes 0 and keeps the shipped anchor.
@@ -562,6 +563,8 @@ namespace HiddenHarbours.Art
                                                               HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
                 WorkLightStrength = HullLampFittings.WorkStrengthOf(BoatLampFittingSet.Current, def.Id,
                                                                     HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
+                WorkLightCloth = HullLampFittings.WorkClothOf(BoatLampFittingSet.Current, def.Id,
+                                                              HullLampFittings.WorkLightsOf(BoatLampFittingSet.Current, def.Id)),
                 Panes = def.Panes,
             };
         }

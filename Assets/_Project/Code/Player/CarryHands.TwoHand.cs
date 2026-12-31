@@ -44,7 +44,8 @@ namespace HiddenHarbours.Player
             IsoCharacterFigureRenderer figure = DrawnMeshFigure();
             if (figure == null) return false;
             TwoHandBeat beat = _meshPresenter != null ? _meshPresenter.TwoHandBeatNow : TwoHandBeat.None;
-            bool resting = TwoHandCarryClips.RestsOnGround(table, beat, figure.DrawnStateKey, figure.DrawnFrame);
+            bool resting = TwoHandCarryClips.RestsOnGround(table, beat, figure.DrawnStateKey, figure.DrawnFrame)
+                           || (_acts != null && _acts.OnlyNowTookIt);
             if (!PlaceBetweenHands(carried, row, figure, resting)) return false;
             TwoHandLoadResting = resting;
             return true;
@@ -77,7 +78,8 @@ namespace HiddenHarbours.Player
             t.position = new Vector3(pivot.x, pivot.y, transform.position.z);
 
             float heading = DrawnHeadingDegrees;
-            carried.ShowFacing(CarryMath.BakedFacingIndex(heading, carried.BakedFacings));
+            // It lies the way it lay until his hands have it.
+            if (!resting) carried.ShowFacing(CarryMath.BakedFacingIndex(heading, carried.BakedFacings));
             Vector3 grip = TwoHandCarryClips.GripInFigure(left, right, in row, resting);
             float towardCamera = CarryMath.TowardCameraMetres(facetToWorld, grip, body);
             RideBodyBand(carried, CarryMath.SideOrdersFor(towardCamera, row.DepthDeadbandMeters, heading,

@@ -87,6 +87,9 @@ namespace HiddenHarbours.World
 
         [Tooltip("Proximity only: the point she has to come near, in world metres.")]
         public Vector2 WorldPosition;
+        [Tooltip("An approach to a covered dig. Use the second thought if the giver is away or the work is taken.")]
+        public IslandErrandDef FloodedErrand;
+        public string Elsewhere;
 
         [Tooltip("Proximity only: how near, in metres. She re-arms at ReArmFactor times this, so " +
                  "standing on the line does not stutter the bubble.")]

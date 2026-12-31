@@ -967,7 +967,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Assert.IsNotNull(_gate.PendingDialogue);
             Assert.AreEqual("dialogue.ginny_pending_morning", _gate.PendingDialogue.Id);
-            CollectionAssert.AreEqual(new[] { "Get some sleep, child. Mind the tide when you go." },
+            CollectionAssert.AreEqual(new[] { "Get some sleep. Mind the tide when you go." },
                 _gate.PendingDialogue.FirstLines);
             Assert.IsEmpty(_gate.PendingDialogue.RepeatLines);
             Assert.IsEmpty(_gate.PendingDialogue.ConditionalFlag);

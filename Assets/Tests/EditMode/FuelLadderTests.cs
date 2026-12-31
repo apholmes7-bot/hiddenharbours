@@ -83,8 +83,9 @@ namespace HiddenHarbours.Tests.EditMode
                 else if (h.FuelCapacityLitres <= 0f) tankless.Add(h.Id);
             }
 
-            // New hulls: the sea kayak (bake 1) and the canoe (bake 2) are paddled, so they carry no tank either.
-            CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.sea_kayak", "boat.canoe" }, tankless,
+            // New hulls: the sea kayak (bake 1) and the canoe (bake 2) are paddled, so they carry no tank either;
+            // the sailing dinghy has a sail and no auxiliary.
+            CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.sea_kayak", "boat.canoe", "boat.sailing_dinghy" }, tankless,
                 "§9.6.2 lists the hulls that row or paddle as '(none)'. Every other independently driven boat drinks something.");
         }
 

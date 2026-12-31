@@ -81,6 +81,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // wired: it draws nothing and reports a heading, which is exactly the half under test.
             _skin = playerGo.AddComponent<IsoCharacterSprite>();
             _hands = playerGo.AddComponent<CarryHands>();
+            HandActs.Reset();   // every press acts at once: what it does is under test here, not the reach
             StandAt(AshorePos);
 
             var boatGo = Spawn("Dory");
@@ -198,8 +199,10 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(HiddenHarbours.Tests.Support.TimedBoarding.BeginInteract(_switcher), "the same key puts it down");
             Assert.IsFalse(can.IsCarried);
             Assert.IsNull(can.transform.parent, "back on the ground");
-            Assert.AreEqual(feet.x, can.transform.position.x, 1e-3f, "at her feet");
-            Assert.AreEqual(feet.y, can.transform.position.y, 1e-3f);
+            float faced = _hands.DrawnHeadingDegrees * Mathf.Deg2Rad;
+            Vector2 inFront = feet + 0.6f * new Vector2(Mathf.Sin(faced), Mathf.Cos(faced));
+            Assert.AreEqual(inFront.x, can.transform.position.x, 1e-3f, "in front of her, the way she faces");
+            Assert.AreEqual(inFront.y, can.transform.position.y, 1e-3f);
             Assert.AreEqual(2, _performed.Count, "two presses, two actions");
         }
 

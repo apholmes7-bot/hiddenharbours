@@ -43,6 +43,12 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>How far along her the first table looks for the dory's lantern (0 = her transom, 1 = her stem):
         /// her middle thwart. Right forward it lit nobody; here it is behind the rower's back.</summary>
         public const float DoryLanternShare = 0.6f;
+        /// <summary>The sailing dinghy's: on the thwart over her centreboard trunk, in the cockpit with her crew. Her
+        /// forward-most run is the foredeck, ahead of the mast.</summary>
+        public const float DinghyLanternShare = 0.6f;
+
+        public static float FirstShare(string hullId) => hullId == "hullmesh.dory_iso" ? DoryLanternShare
+            : hullId == "hullmesh.sailing_dinghy_iso" ? DinghyLanternShare : 0f;
 
         /// <summary>
         /// The first table of work lights, written into the set only when its own table is EMPTY (then the
@@ -67,6 +73,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_standard_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_standard_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.canoe_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A canoe carries no wiring: a lantern on a short post on her forward seat."),
+            ("hullmesh.sailing_dinghy_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A dinghy carries no wiring: a lantern on a short post on the thwart over her centreboard trunk."),
             ("hullmesh.dory_iso", BoatLampFittingSet.WorkLightKind.Lantern, "A dory carries no wiring: a lantern on a short post on her middle thwart, behind the rower's back, near enough to light him."),
             ("hullmesh.purse_seiner_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Sets and pumps her net over the after deck at night."),
             ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Shucks on deck through the night."),
@@ -219,7 +226,7 @@ namespace HiddenHarbours.Tools.RigBaking
             if (set.WorkLightChoices == null || set.WorkLightChoices.Length == 0)
                 set.WorkLightChoices = Array.ConvertAll(FirstWorkTable, c => new BoatLampFittingSet.WorkLightChoice
                     { HullId = c.HullId, Kind = c.Kind, Reason = c.Reason,
-                      StationShare = c.HullId == "hullmesh.dory_iso" ? DoryLanternShare : 0f });
+                      StationShare = FirstShare(c.HullId) });
             set.Mounts = MeasureMounts(set);
             set.WorkLights = MeasureWorkLights(set);
             set.Drops = MeasureDrops(set);

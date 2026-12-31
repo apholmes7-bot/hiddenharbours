@@ -305,7 +305,8 @@ Shader "HiddenHarbours/IsoFacetOverlay"
             float4 _HHBoatGlowLamp[HH_BOAT_GLOW_MAX];    // xyz the lens in the pool frame (x, ground y, height), w reach (m)
             float4 _HHBoatGlowColor[HH_BOAT_GLOW_MAX];   // rgb colour, a gain (night-gated, over the ambient)
             float4 _HHBoatGlowAim[HH_BOAT_GLOW_MAX];     // xyz axis x stretch (0 = round), w cone cosine (< -1 = no cone)
-            float4 _HHBoatGlowFalloff;                   // x: the share is (1 - distance/reach)^x before the bands; y facing wrap
+            float4 _HHBoatGlowFalloff;                   // x: the share is (1 - distance/reach)^x before the bands; y facing wrap; z what cloth takes
+            float  _HHBoatGlowCloth[HH_BOAT_GLOW_MAX];   // everything more than this far above the lens is her sail (m; 0 = she has none)
             #define HH_DECK_FIGURE_MAX 32
             float  _HHDeckFigureCount;                   // figures standing on a boat with a lamp lit (0 = none)
             float4 _HHDeckFigure[HH_DECK_FIGURE_MAX];    // xy its feet (world), z the id of the hull it stands on / 255
@@ -467,9 +468,14 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                         // Only a face the lamp stands in front of (none through a roof from below), wrapped a little,
                         // so a face side-on to the lamp (a figure under it, a coaming) still takes some.
                         float nl = dot(n, -fromL / dTrue);
-                        if (nl <= 0.0) continue;
+                        // A SAIL is cloth: it glows whichever side the lamp is. A lantern under the boom stands almost
+                        // in the sail's own plane, so each fold that turned past it drew a ragged edge; here the bands
+                        // follow the distance from the lamp alone.
+                        bool cloth = _HHBoatGlowCloth[k] > 0.0 && pt.z - L.z > _HHBoatGlowCloth[k];
+                        if (nl <= 0.0 && !cloth) continue;
                         float wrap = saturate(_HHBoatGlowFalloff.y);
                         float facing = saturate((dot(n, -shaped / max(d, 1e-5)) + wrap) / (1.0 + wrap));
+                        if (cloth) facing = saturate(_HHBoatGlowFalloff.z);
                         float t = pow(saturate(1.0 - d / reach), max(_HHBoatGlowFalloff.x, 0.05)) * facing;
                         if (t <= 0.0) continue;
                         // FLAT BANDS: whole steps, the faintest at (1/bands)^curve, then dark.

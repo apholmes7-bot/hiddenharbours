@@ -36,6 +36,13 @@ namespace HiddenHarbours.World
         /// "E: …" surface in favour of the interaction popup, which names the ACTION.</summary>
         public const string InteractKey  = KeyNames.Interact;
         public const string ContinueHint = KeyNames.Interact + " ▸";   // "press E to continue", shown on the bubble
+        public const string PadContinueHint = KeyNames.PadConfirm + " ▸";
+
+        /// <summary>An opening line with the controls of the device in use.</summary>
+        public static string ForDevice(string line)
+            => line == OnboardTalkGinny ? KeyNames.Pick(line, PadOnboardTalkGinny)
+             : line == OnboardDigClams ? KeyNames.Pick(line, PadOnboardDigClams)
+             : KeyNames.Fill(line);
 
         /// <summary>
         /// The always-last row of every option bubble — the Animal Crossing convention, made a guarantee
@@ -113,7 +120,7 @@ namespace HiddenHarbours.World
 
         private static readonly string[] GinnyFirst =
         {
-            "Oh, child — you came. I'm so glad. Your uncle Ned thought the world of you, you know.",
+            "Oh — you came. I'm so glad. Your uncle Ned thought the world of you, you know.",
             "He's gone to the deep now, rest him. But he left you his dory — she's moored at the dock's end.",
             "She's small, and she's stubborn, but she's honest. Ned hand-lined a living from her for forty years.",
             "Go on — take her out past the dock and drop a line. See what bites. The sea will teach you the rest.",
@@ -130,7 +137,7 @@ namespace HiddenHarbours.World
         {
             "Ned's logbook lies open on the sill — the last pages, in a careful, weathered hand.",
             "\"Squally out of the sou'west. Came home light. Some days the sea keeps her own.\"",
-            "\"The young one's coming to the island this spring. I've kept the dory sound for them.\"",
+            "\"Family's coming to the island this spring. I've kept the dory sound for them.\"",
             "\"If you're reading this — she's yours now. Mind the tide, watch the sky, and don't fish angry.\"",
             "\"There's a whole coast out there waiting. Go and meet it. — Ned\""
         };
@@ -153,6 +160,8 @@ namespace HiddenHarbours.World
         // St Peters. The dory is EARNED, never inherited. Each line points at the next beat; the director
         // (OnboardingDirector) picks which one to show from the opening flags + Core signals.
         public const string OnboardTalkGinny = "Find Aunt Ginny on the island and press " + KeyNames.Interact + " — she'll set you straight.";
+        public const string PadOnboardTalkGinny = "Find Aunt Ginny on the island and press " + KeyNames.PadConfirm + " — she'll set you straight.";
+        public const string PadOnboardDigClams = "D-pad left" + " shows the tide table. First buy the Shellfish Licence at LeBlanc's (Ginny fronted the fee), then dig clams on the bared flats at low water (" + KeyNames.PadConfirm + " by a hole).";
         // The tide table's key is named where the player first needs it. World may not see the UI
         // module that owns the binding (rule 4), so the letter is written here and a test holds it to
         // TidePanelInput's shipped key: rebind the table and that test says this line is stale.
@@ -170,28 +179,28 @@ namespace HiddenHarbours.World
         // ---- wash stations (washrooms plan: the first placed basins and showers) --------------------
         // The popup offers (present tense, never the key) and the short lines a wash starts and ends with.
         public const string WashAtBasin     = "Wash up at the basin";
-        public const string WashBeginBasin  = "He splashes his face and scrubs his hands.";
-        public const string WashDoneBasin   = "As clean as a basin gets him.";
+        public const string WashBeginBasin  = "You splash your face and scrub your hands.";
+        public const string WashDoneBasin   = "As clean as a basin gets you.";
         public const string WashAtShower    = "Rinse off under the shower";
         public const string WashBeginShower = "Cold water off the wharf hose. Bracing.";
         public const string WashDoneShower  = "Rinsed clean.";
         public const string WashStop        = "Stop washing";
-        public const string WashStopped     = "He leaves off washing.";
-        public const string WashWalkedOff   = "He walks off, still dripping.";
+        public const string WashStopped     = "You leave off washing.";
+        public const string WashWalkedOff   = "You walk off, still dripping.";
         // A shower or bath that stopped short because he had no soap (owner ask 2026-11-17).
-        public const string WashDoneNoSoap  = "As clean as he gets without soap.";
+        public const string WashDoneNoSoap  = "As clean as you get without soap.";
 
         // ---- bathrooms (kitchens and bathrooms placement plan, R1) ---------------------------------
         // The indoor shower and the bath, and the seat that only seats (a toilet, an outhouse).
         public const string WashAtIndoorShower    = "Take a shower";
-        public const string WashBeginIndoorShower = "He turns the tap and steps under the water.";
+        public const string WashBeginIndoorShower = "You turn the tap and step under the water.";
         public const string WashAtBath            = "Have a bath";
-        public const string WashBeginBath         = "He runs the bath and sinks into it.";
+        public const string WashBeginBath         = "You run the bath and sink into it.";
         public const string WashDoneBath          = "Clean and pink from the bath.";
         public const string SitDown               = "Sit down";
         public const string SitGetUp              = "Get up";
-        public const string SitBegin              = "He sits a moment.";
-        public const string SitStood              = "He gets up.";
+        public const string SitBegin              = "You sit a moment.";
+        public const string SitStood              = "You get up.";
 
         // ---- the TASKS note's fold (owner ask 2026-11-16) ----
         // The marks on the note's head (fold it down) and on its folded chip (open it again). One

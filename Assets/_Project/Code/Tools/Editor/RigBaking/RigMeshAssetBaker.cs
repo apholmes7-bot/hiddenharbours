@@ -701,6 +701,12 @@ namespace HiddenHarbours.Tools.RigBaking
                 margin = $"stern-eye→painter screen dx {dx:F1} px at a quarter turn; pixel taper " +
                          $"ratio {taper:F3}";
             }
+            else if (extraction?.DeclaredAzimuth != null)
+            {
+                Debug.Log($"[rig-mesh] {globalName}: azimuth {extraction.DeclaredAzimuth} as declared from the rig's " +
+                          $"own projection (pixels say {pixel.Convention}, taper ratio {taper:F3}).");
+                return extraction.DeclaredAzimuth.Value;
+            }
             else
             {
                 Debug.Log($"[rig-mesh] {globalName}: no admissible analytic pair — neither abeam nav " +

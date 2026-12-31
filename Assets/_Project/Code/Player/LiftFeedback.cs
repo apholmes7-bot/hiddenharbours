@@ -29,6 +29,7 @@ namespace HiddenHarbours.Player
         private bool _timingResolved;
         private ActionTiming _timing;
         private string _line;
+        private CatchItem _item;
         private float _wait;
         private float _elapsed;
         private bool _armed;
@@ -73,6 +74,7 @@ namespace HiddenHarbours.Player
         /// <summary>Public so tests drive the same path the bus does.</summary>
         public void OnLanded(CatchLanded e)
         {
+            _item = e.Item;
             _line = LiftLine.For(e.Item);   // built ONCE per catch, never per frame
             ActionTiming t = Timing;
             _wait = t.PreHoldSeconds + t.StrikeSeconds;
@@ -98,6 +100,7 @@ namespace HiddenHarbours.Player
         private void Fire()
         {
             _armed = false;
+            EventBus.Publish(new CatchShownInHand(_item));
             EventBus.Publish(new DevNotice(_line));
         }
     }

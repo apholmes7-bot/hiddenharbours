@@ -222,8 +222,8 @@ namespace HiddenHarbours.Boats
                  "P or the pad's Y) then holds the heading she is on, on her own rudder, until a steer " +
                  "input, leaving the helm, going aground, a knock, or losing way hands it back. The owner's " +
                  "ruling (2026-11-16): offered on every helm hull WITHOUT AN OUTBOARD (inboards, " +
-                 "sterndrives, the jet ski, the sailing hulls), never on an outboard hull or the rowed " +
-                 "dory; an expensive upgrade. HeadingHoldAutopilotTests holds the fleet to that rule. " +
+                 "sterndrives, the jet ski, the sloops), never on an outboard hull, the rowed dory or (2026-12-30) " +
+                 "the sailing dinghy; an expensive upgrade. HeadingHoldAutopilotTests holds the fleet to that rule. " +
                  "OFF by default: a hull asset whose YAML omits this key reads false.")]
         // OFFERED, not FITTED. Today an offered hull's helm has the autopilot outright
         // (BoatController.AutopilotFitted). Once the purchase step exists, "fitted" becomes offered by

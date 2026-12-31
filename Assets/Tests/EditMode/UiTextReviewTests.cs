@@ -155,7 +155,8 @@ namespace HiddenHarbours.Tests.EditMode
                          + HudStrings.TideDirection(true) + HudStrings.TideDirection(false);
             yield return HudStrings.FishingAtHelm;
             yield return HudStrings.TrailerCaptured;
-            yield return HudFormat.CatchCard("Atlantic cod", 2.4f, 12);
+            // Validate every printed glyph on each row. A line break positions the second row.
+            foreach (string row in HudFormat.CatchCard("Atlantic cod", 2.4f, 12).Split('\n')) yield return row;
             yield return HudFormat.HeightMeters(-1.2f) + HudFormat.ClockHHMM(13.5f);
             yield return "\u25BE\u00D7";   // the compass needle and the watch's hide mark, set in HudController
 

@@ -363,8 +363,9 @@ namespace HiddenHarbours.UI
         {
             MakeRule(page, 40f, -(PanelH - 92f), PanelW - 80f);
 
-            MakeText(page, HudStrings.TideTableCloseHint, 22, TextAnchor.UpperLeft,
-                     40f, -(PanelH - 78f), PanelW - 300f, 32f, InkFaint);
+            DeviceNamedText.Bind(MakeText(page, HudStrings.TideTableCloseHint, 22, TextAnchor.UpperLeft,
+                     40f, -(PanelH - 78f), PanelW - 300f, 32f, InkFaint),
+                     HudStrings.TideTableCloseHint, HudStrings.PadTideTableCloseHint);
 
             GameObject close = MakeButton(page, "Close", HudStrings.TideTableClose,
                                           PanelW - 220f, -(PanelH - 72f), 180f, 48f, Close);

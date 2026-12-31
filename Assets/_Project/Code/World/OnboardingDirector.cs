@@ -42,9 +42,11 @@ namespace HiddenHarbours.World
         // note is kept and read again only when something that could change it has happened: a catch,
         // a sale, a licence, a repair, a load, or a new day.
         private string _template;
+        private ControlDevice _templateDevice;
         private string _expanded;
+        private int _openingRoom;
         private string _gateNote;
-        private bool _potsGiven;
+        private bool _potsGiven, _onlyCurrent;
         private int _errandRows;
         private readonly IslandErrands.TaskList _errands = new IslandErrands.TaskList();
         private bool _gateNoteStale = true;
@@ -114,8 +116,18 @@ namespace HiddenHarbours.World
                 return;
             }
 
-            SetHint(OnboardingProgress.LineFor(step));
+            string beat = OnboardingProgress.LineFor(step);
+            if (beat != _beat || _beatDevice != ActiveControlDevice.Current)
+            {
+                _beat = beat;
+                _beatDevice = ActiveControlDevice.Current;
+                _beatSaid = WorldStrings.ForDevice(beat);
+            }
+            SetHint(_beatSaid);
         }
+
+        private string _beat, _beatSaid;
+        private ControlDevice _beatDevice;
 
         /// <summary>
         /// The beat the player is on, decided from state: what the save holds
@@ -156,14 +168,20 @@ namespace HiddenHarbours.World
             if (opening?.Run == null) return GateNote();
             OnboardingFacts facts = Facts();
             string line = opening.Next(in facts, GameServices.Save?.Current, FlagStore,
-                InteractActorProbe.Current.HasShellfish) ?? GateNote();
-            if (line != _template)
+                InteractActorProbe.Current.HasShellfish);
+            bool openingNote = line != null;
+            line ??= GateNote();
+            if (line != _template || _templateDevice != ActiveControlDevice.Current)
             {
                 _template = line;
-                _expanded = line?.Replace("{act}", KeyNames.Interact).Replace("{tide}", KeyNames.TideTable)
-                                 .Replace("{cast}", KeyNames.Space);
+                _templateDevice = ActiveControlDevice.Current;
+                _expanded = WorldStrings.ForDevice(line);
+                _openingRoom = QuestPanelLayout.MaxLines - QuestPanelLayout.Rows(_expanded).Count;
             }
-            return _expanded;
+            return openingNote && _openingRoom > 0
+                ? _errands.Read(GameServices.Save, (GameServices.Clock?.DayIndex ?? 0) + 1,
+                    _expanded, _openingRoom, opening: true)
+                : _expanded;
         }
 
         // ---- signals ------------------------------------------------------------------------
@@ -244,13 +262,14 @@ namespace HiddenHarbours.World
             {
                 _potsGiven = potsGiven;
                 _gateNote = StoryGates.TaskNote(FlagStore, out bool beforeWordDay);
+                _onlyCurrent = !beforeWordDay;
                 // Leave room for the required task, even if the first landing comes late.
-                _errandRows = beforeWordDay && _gateNote != null
+                _errandRows = (beforeWordDay || potsGiven) && _gateNote != null
                     ? QuestPanelLayout.MaxLines - QuestPanelLayout.Rows(_gateNote).Count : 0;
                 _gateNoteStale = false;
                 _gateNoteDay = day;
             }
-            return _errandRows > 0 ? _errands.Read(GameServices.Save, day + 1, _gateNote, _errandRows) : _gateNote;
+            return _errandRows > 0 ? _errands.Read(GameServices.Save, day + 1, _gateNote, _errandRows, opening: _onlyCurrent) : _gateNote;
         }
 
         // ---- the nudge ----------------------------------------------------------------------

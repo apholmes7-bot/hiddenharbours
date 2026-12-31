@@ -56,6 +56,7 @@ MonoBehaviour:
   _bandCurve: 3
   _falloffPower: 0.5
   _facingWrap: 0.4
+  _clothShare: 0.6
   _surfaceHueTakenOut: 1
   _surfaceFloor: 0.06
   _figureMostLight: 1

@@ -61,6 +61,12 @@ namespace HiddenHarbours.Tests.PlayMode
             var directors = Resources.FindObjectsOfTypeAll<ChatterDirector>();
             Assert.AreEqual(1, directors.Length);
             _director = directors[0];
+            if (_output != null)
+            {
+                Canvas words = _director.GetComponentInChildren<Canvas>(true);   // into the plate's camera, for the plate only
+                words.renderMode = RenderMode.ScreenSpaceCamera;
+                words.worldCamera = _stage.Camera;
+            }
             EventBus.Subscribe<DialogueTypewriterTick>(Tick);
             var keeper = Find("marguerite_leblanc");
             yield return Take("tavern", 20.95, keeper, Find("eileen_doiron"), "band_tonight",

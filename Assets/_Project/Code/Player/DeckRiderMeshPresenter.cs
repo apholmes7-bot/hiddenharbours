@@ -195,6 +195,7 @@ namespace HiddenHarbours.Player
         private readonly AshoreArrivals _arrivals = new AshoreArrivals();
         private CharacterClipPlayer _clipPlayer;
         private PlayerFishingAnimator _fishingAnimator;
+        private PlayerHandActs _handActs;
         private readonly System.Collections.Generic.HashSet<(CharacterSkinDef, string)> _missingMoves = new();
         private const string ClipCannotDrawReason = "the running clip cannot draw as mesh; the sprite owns this move";
         private PlayerWalkController _walk;
@@ -998,6 +999,8 @@ namespace HiddenHarbours.Player
                                         out string key, out int frame, out float heading)
         {
             if (ClipPlaying()) return TryClipPose(skin, stand, out key, out frame, out heading);
+            if (_handActs == null) TryGetComponent(out _handActs);
+            if (_handActs != null && _handActs.TryMeshPose(skin, out key, out frame, out heading)) return true;
             key = null; frame = 0; heading = 0f;
             if (_fishingAnimator == null) TryGetComponent(out _fishingAnimator);
             return _fishingAnimator != null && stand.FigureCharacter != null &&
@@ -1088,7 +1091,8 @@ namespace HiddenHarbours.Player
             CarryNow(out ICarrier hands);   // loads the table once; the same hands the carry stance reads
             bool held = TwoHandCarryClips.OneThingInBothHands(hands);
             IsoCharacterSprite character = stand.FigureCharacter;
-            bool moving = character != null && character.Gait != CharacterGait.Idle;
+            // The last of the step that brought him to it is not a step away from it.
+            bool moving = character != null && character.Gait != CharacterGait.Idle && !(_handActs != null && _handActs.HasBothHandsOnIt);
             CharacterSkinDef skin = ResolveSkin(stand);
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d;
             string lift = _carryPoses != null ? _carryPoses.TwoHandLiftState : null;

@@ -142,7 +142,10 @@ namespace HiddenHarbours.World
             var kb = Keyboard.current;
             // The press that just confirmed the talk/give chooser (whose view runs earlier in the frame) is
             // still "pressed this frame": it must not also advance the conversation that confirm opened.
-            bool interact = kb != null && kb.eKey.wasPressedThisFrame && !InteractChooser.ClosedThisFrame;
+            bool talking = _presenter != null && _presenter.IsShowing;
+            bool interact = ((kb != null && kb.eKey.wasPressedThisFrame)
+                             || PadInput.Pressed(talking ? PadAct.Advance : PadAct.Interact))
+                            && !InteractChooser.ClosedThisFrame;
 
             // While a conversation is up, the key advances it (and nothing is offered — the bubble IS the
             // surface, and a popup beside it would be naming the press the bubble has already taken).
@@ -494,7 +497,7 @@ namespace HiddenHarbours.World
                 rows = UnderLicenceTalk.WithRows(npc.Id, rows, save,
                                                  () => CarriedItem.Held(GameServices.Hands, HandLoad.Container) as IHold,
                                                  () => SlipDoryStory.HostHere);
-                errand = IslandErrands.AddTo(it, ref text, ref rows);
+                errand = IslandErrands.AddTo(it, CurrentActor(), ref text, ref rows);
             }
 
             // A photo request she carries (data in Resources/PhotoRequests) adds her asking, a reminder
@@ -731,11 +734,11 @@ namespace HiddenHarbours.World
         /// </summary>
         private static float ReadMoveAxis(Keyboard kb)
         {
-            if (kb == null) return 0f;
-            float axis = 0f;
+            float axis = PadInput.MenuStep;
+            if (kb == null) return axis;
             if (kb.wKey.isPressed || kb.upArrowKey.isPressed) axis += 1f;
             if (kb.sKey.isPressed || kb.downArrowKey.isPressed) axis -= 1f;
-            return axis;
+            return Mathf.Clamp(axis, -1f, 1f);
         }
 
         /// <summary>Wire the interactor in one call (editor / tests). The arc keeps its shipped default

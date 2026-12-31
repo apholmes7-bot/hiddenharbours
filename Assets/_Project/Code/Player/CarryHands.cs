@@ -316,6 +316,7 @@ namespace HiddenHarbours.Player
         {
             GameServices.Hands = this;
             GameServices.CatchHands = this;
+            if (Application.isPlaying && !TryGetComponent(out _acts)) _acts = gameObject.AddComponent<PlayerHandActs>();
             GameServices.BagHands = this;
             SubscribeBagSignals();
             SubscribeSaveSignals();
@@ -409,6 +410,8 @@ namespace HiddenHarbours.Player
                 refusal = _slots.CanTake(HandLoad.Catch, cradle);
             }
 
+            if (landed && refusal == HandSlotRefusal.None && _fight != null && _fight.DrawsRod) FreeTheLandingHand();
+
             if (refusal != HandSlotRefusal.None)
             {
                 if (tucked != null) TakeBackSlung();          // put it back exactly as it was
@@ -416,6 +419,7 @@ namespace HiddenHarbours.Player
             }
 
             CarriableCatch catchObject = CarriableCatch.Create(item, transform, EffectiveCatchArt);
+            catchObject.OnLifted(this);
             CarryHandSide preferred = PreferredHand(catchObject);
             if (_slots.TryTake(catchObject, cradle, preferred, out CarryHandSide side) != HandSlotRefusal.None)
             {
@@ -462,7 +466,8 @@ namespace HiddenHarbours.Player
             // re-read the container on it, the onboarding director counts clams with it, the deck
             // presenters re-stack. Without it a clam dug the new way would be in the pail and invisible to
             // every one of them.
-            EventBus.Publish(new FishCaught(item));
+            // Moved, not caught: the catch was announced when it came into his hand.
+            EventBus.Publish(new FishCaught(item, fresh: false));
 
             return true;
         }
@@ -519,6 +524,7 @@ namespace HiddenHarbours.Player
                 RememberParent(side, _slungParent);
                 _slungParent = null;
                 _lastTaken = slung;
+                NoteTakenUp(slung);
                 ApplyCarriedPose();
             }
             else
@@ -588,6 +594,7 @@ namespace HiddenHarbours.Player
             _lastTaken = container;
             container.OnLifted(this);
             NoteTakenUp(container);
+            if (container is CarriableCatch fish) NoteCatchTakenUp(fish);
 
             container.Transform.SetParent(transform, worldPositionStays: false);
             ApplyCarriedPose();
@@ -607,10 +614,12 @@ namespace HiddenHarbours.Player
         /// </summary>
         public CarryRefusal TryPlace(ICarriable thing, bool aboard)
         {
-            if (!aboard) return TryPlace(thing);
-            if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
-                return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
-            return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
+            if (!aboard) return TryPlaceAhead(thing);
+            if (!TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
+                return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
+            // Under his palm when he bends to it; a refusal is still told for where he stands.
+            if (ReachesNow && TryFindDeckSpot(underfoot, feetRigLocal, out Vector3 spot) == DeckSetDownRefusal.None) feetRigLocal = spot;
+            return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
         }
 
         /// <summary>
@@ -633,8 +642,15 @@ namespace HiddenHarbours.Player
             CarryHandSide side = _slots.SideOf(thing);
             CarryRefusal refusal = CarryMath.CanPlace(side != CarryHandSide.None,
                                                       TidalWalkability.IsWalkableNow(feet));
-            if (refusal != CarryRefusal.None) return refusal;
+            return refusal != CarryRefusal.None ? refusal : PlaceAshore(thing, feet);
+        }
 
+        // Out of his hands and onto the ground at a spot already found good.
+        private CarryRefusal PlaceAshore(ICarriable thing, Vector2 spot)
+        {
+            var fish = thing as CarriableCatch;
+            if (fish != null && !RoomForLooseCatch()) return CarryRefusal.TooMuchAbout;
+            CarryHandSide side = _slots.SideOf(thing);
             Transform remembered = ParentFor(side);
             bool settles = side == CarryHandSide.Both && HandSlots.NeedsBothHands(thing);
             Forget(thing);
@@ -655,14 +671,15 @@ namespace HiddenHarbours.Player
                                : null;
             thing.Transform.SetParent(parent, worldPositionStays: false);
             if (parent == null) LeaveInThisRegion(thing.Transform.gameObject);
-            thing.Transform.position = feet;
+            thing.Transform.position = spot;
 
             thing.OnPlaced();
             if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
-            NoteSetDownAshore(thing, feet, DrawnHeadingDegrees);
+            NoteSetDownAshore(thing, spot, DrawnHeadingDegrees);
+            if (fish != null) NoteCatchSetDown(fish, spot);
             TakeBackSlung();
             // Where it lands is decided above; its picture follows his hands until the set-down lets go.
-            if (settles) BeginSettle(thing, feet);
+            if (settles) BeginSettle(thing, spot);
             return CarryRefusal.None;
         }
 
@@ -771,7 +788,7 @@ namespace HiddenHarbours.Player
             KeepGround();
             KeepBag();
             PoseSettling();
-            if (IsCarrying) ApplyCarriedPose();
+            if (IsCarrying || SeenAcross) ApplyCarriedPose();
             else
             {
                 if (_catchMesh != null && _catchMesh.Drawing) _catchMesh.Hide();
@@ -821,7 +838,8 @@ namespace HiddenHarbours.Player
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
             // In a hand is in a hand: a tool sharing the pair with a bucket is drawn in ITS hand (the
             // socket above), never slung on his back as though both hands were taken (owner 2026-12-05).
-            HeldRodMesh.Use use = HeldRodMesh.Use.Free;
+            HeldRodMesh.Use use = ReachesWithOneHand ? HeldRodMesh.Use.Reaching : HeldRodMesh.Use.Free;
+            _toolMesh.Lay(LyingInHand(tool, out float aside), aside);
             if (!_toolMesh.TryDraw(on, tool.Tool, LiveFigure(), width, use, Time.deltaTime, carriedSocket)) return;
             tool.SetDrawnElsewhere(true);
             _toolMeshPosed = true;
@@ -907,6 +925,9 @@ namespace HiddenHarbours.Player
             // show-catch to the stow, RodFightPresenter at order 101): one fish, never two. Hands hold only one
             // catch, so the one carried is the one landed. Stated every frame, never latched.
             if (_fight != null && _fight.DrawsLandedCatch) { fish.SetSpriteVisible(false); return; }
+            if (CatchStillComing) { fish.SetSpriteVisible(false); return; }   // still under the shovel
+            float tilt = _acts != null ? CarriableCatch.LyingDegrees * _acts.Lying01(fish) : 0f;
+            fish.transform.localRotation = Quaternion.Euler(0f, 0f, tilt);
             GameConfig config = GameServices.Config;
             bool wanted = fish.HeldMesh != null && config != null && config.MeshCatchInHand;
             if (!wanted && _catchMesh == null) { fish.SetSpriteVisible(true); return; }
@@ -914,7 +935,7 @@ namespace HiddenHarbours.Player
             string socket = hand == CarryHandSide.Left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
             float turn = HeldCatchMesh.TurnToFacingDegrees(fish.HeldMesh, fish.FacingMap, fish.Facing, DrawnHeadingDegrees);
             float scale = HeldCatchMesh.ReadableScale(fish.HeldMesh, fish.HeldMeshScale, config.HeldFishMinLengthPx);
-            bool drawn = _catchMesh.TryDraw(config, fish.HeldMesh, scale, socket, turn, LiveFigure());
+            bool drawn = _catchMesh.TryDraw(config, fish.HeldMesh, scale, socket, turn, LiveFigure(), tilt);
             fish.SetSpriteVisible(!drawn);
             _catchMeshPosed |= drawn;
         }
@@ -946,6 +967,7 @@ namespace HiddenHarbours.Player
             _catchMeshPosed = _toolMeshPosed = _pailMeshPosed = false;
             _loadsStowed = LoadsStowed;
             PoseEveryCarried();
+            PoseAcross();
             if (!_catchMeshPosed && _catchMesh != null && _catchMesh.Drawing) _catchMesh.Hide();
             if (!_toolMeshPosed && _toolMesh != null && _toolMesh.Drawing) _toolMesh.Hide();
             if (!_pailMeshPosed)
@@ -1043,7 +1065,7 @@ namespace HiddenHarbours.Player
             {
                 carried.Transform.localPosition =
                     _carryAnchors.PinMeters(row, _character.Gait, facingRow, _character.Frame)
-                    + DrawnBodyOffsetLocal();
+                    + DrawnBodyOffsetLocal() + HandTravelLocal(MeshHand(row.Hand, hand, carried));
                 carried.ShowFacing(row.ItemFacing);
                 RideBodyBand(carried, row.Behind ? -OrdersFor(hand) : OrdersFor(hand));
                 StateCatchMesh(carried, MeshHand(row.Hand, hand, carried));
@@ -1052,7 +1074,8 @@ namespace HiddenHarbours.Player
 
             if (TryMeshFigurePose(carried, hand)) return;
 
-            carried.Transform.localPosition = FallbackOffset(hand) + DrawnBodyOffsetLocal();
+            carried.Transform.localPosition = FallbackOffset(hand) + DrawnBodyOffsetLocal()
+                                                + HandTravelLocal(MeshHand(CarryHandSide.None, hand, carried));
 
             float heading = DrawnHeadingDegrees;
             carried.ShowFacing(CarryMath.BakedFacingIndex(heading, carried.BakedFacings));
@@ -1065,6 +1088,9 @@ namespace HiddenHarbours.Player
         /// inside his body, and a prop must never clip through him.</summary>
         private CarryHandSide MeshHand(CarryHandSide rowHand, CarryHandSide hand, ICarriable carried)
         {
+            // What he is taking up or putting down is in the hand that does it.
+            if (hand == CarryHandSide.None && ReachesWithOneHand && ReferenceEquals(_acts.Run.Reach.Thing, carried)
+                && _acts.Run.Hand != CarryHandSide.Both) return _acts.Run.Hand;
             CarryHandSide side = hand != CarryHandSide.None ? hand
                 : rowHand != CarryHandSide.None ? rowHand
                 : _slots.SideOf(carried);
@@ -1107,7 +1133,10 @@ namespace HiddenHarbours.Player
             Matrix4x4 facetToWorld = figure.FacetTransform.localToWorldMatrix;
             Vector3 grip = facetToWorld.MultiplyPoint3x4(socketFacet);
             Transform t = carried.Transform;
-            float drop = row.GripAbovePivotMeters * t.lossyScale.y;
+            float above = row.GripAbovePivotMeters;
+            if (row.GripBelowTopMeters > 0f && t.TryGetComponent(out SpriteRenderer worn) && worn.sprite != null)
+                above = worn.sprite.bounds.max.y - row.GripBelowTopMeters;
+            float drop = above * t.lossyScale.y;
             t.position = new Vector3(grip.x, grip.y - drop, transform.position.z);
 
             float heading = DrawnHeadingDegrees;
@@ -1356,6 +1385,18 @@ namespace HiddenHarbours.Player
             _slots.Release(tool);
             _slung = tool;
             if (tool.Transform != null) tool.Transform.gameObject.SetActive(false);
+        }
+
+        // The rod's landing brings the fish to his left fist (LandedCatchHold). What he has there goes over to his
+        // free right hand, so the fish stays in the hand it came to.
+        private void FreeTheLandingHand()
+        {
+            ICarriable inTheWay = _slots.Left;
+            if (inTheWay == null || _slots.Right != null || _slots.SpansBoth) return;
+            Transform parent = ParentFor(CarryHandSide.Left);
+            _slots.Release(inTheWay);
+            if (_slots.TryTake(inTheWay, false, CarryHandSide.Right, out CarryHandSide side) == HandSlotRefusal.None)
+                RememberParent(side, parent);
         }
 
         // Where the slung tool hung before it was ever lifted — see Sling.

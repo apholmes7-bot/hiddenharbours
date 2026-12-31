@@ -225,7 +225,7 @@ namespace HiddenHarbours.Boats
                 ReadSail(kb, gp);
             else if (hull == null || BoatController.UsesEngineHelm(hull.Propulsion))
                 ReadEngine(kb, gp);
-            else if (kb != null)
+            else
                 ReadOars(kb);
         }
 
@@ -265,6 +265,17 @@ namespace HiddenHarbours.Boats
             return (drive, drive);                                        // both oars together (or A+D cancel) → straight
         }
 
+        /// <summary>The same strokes from a stick, but the stick says where she should go and not which oar to
+        /// pull: pushed left she goes left, which is the starboard oar's work (owner 2026-12-31, pad only; the
+        /// keys stay one key to one oar). Zero (the stick's dead zone, in the bindings asset) is no stroke.</summary>
+        public static (float left, float right) OarStateFor(Vector2 stick)
+        {
+            if (stick == Vector2.zero) return (0f, 0f);
+            Vector2 way = stick.normalized;
+            const float eighth = 0.38268343f;   // sin 22.5: the edge between straight and a diagonal
+            return OarStateFor(way.y > eighth, way.y < -eighth, portKey: way.x > eighth, stbdKey: way.x < -eighth);
+        }
+
         // Differential hand-rowing (the dory): each oar's state comes from the combo table, then goes
         // through DriveOars, which is where the seat rule lives (owner 2026-09-09: rows only from
         // the thwart). Space braces both oars (a strong braking drag). The keys are read WHETHER OR
@@ -272,12 +283,14 @@ namespace HiddenHarbours.Boats
         // get through, and it is the same place for every future input surface.
         private void ReadOars(Keyboard kb)
         {
-            bool ahead  = kb.wKey.isPressed || kb.upArrowKey.isPressed;
-            bool astern = kb.sKey.isPressed || kb.downArrowKey.isPressed;
-            bool portKey = kb.aKey.isPressed || kb.leftArrowKey.isPressed;
-            bool stbdKey = kb.dKey.isPressed || kb.rightArrowKey.isPressed;
-            var (left, right) = OarStateFor(ahead, astern, portKey, stbdKey);
-            DriveOars(left, right, kb.spaceKey.isPressed);          // Space = brace = brake/stop
+            bool ahead  = kb != null && (kb.wKey.isPressed || kb.upArrowKey.isPressed);
+            bool astern = kb != null && (kb.sKey.isPressed || kb.downArrowKey.isPressed);
+            bool portKey = kb != null && (kb.aKey.isPressed || kb.leftArrowKey.isPressed);
+            bool stbdKey = kb != null && (kb.dKey.isPressed || kb.rightArrowKey.isPressed);
+            bool keys = ahead || astern || portKey || stbdKey;
+            var (left, right) = keys ? OarStateFor(ahead, astern, portKey, stbdKey) : OarStateFor(PadInput.Row);
+            // Space (RT on a pad) = brace = brake/stop
+            DriveOars(left, right, (kb != null && kb.spaceKey.isPressed) || PadInput.Held(PadAct.Work));
         }
 
         // Engine helm — the STEPPED-AND-HELD notched throttle (owner directive 2026-08-03). Presses

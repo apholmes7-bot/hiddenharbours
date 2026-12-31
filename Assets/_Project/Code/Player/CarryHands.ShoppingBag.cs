@@ -109,7 +109,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>
         /// Stands the bag in his hand on the ground at his feet with its goods inside. The ground rule is
-        /// the one every carried thing uses (<see cref="TryPlace(ICarriable)"/>); on a refusal nothing
+        /// the one every carried thing uses (<see cref="TryPlace(ICarriable)"/>), under his palm when he bends to it; on a refusal nothing
         /// changes and the bag stays in his hand.
         /// </summary>
         public CarryRefusal TrySetBagDown() => SetBagDown(byTheBed: false);
@@ -149,7 +149,7 @@ namespace HiddenHarbours.Player
             SaveData save = GameServices.Save?.Current;
             if (held == null || !ShoppingBagContents.HoldsAny(save)) return CarryRefusal.NothingCarried;
 
-            CarryRefusal refusal = TryPlace(held);
+            CarryRefusal refusal = ReachesNow && !byTheBed ? TryPlaceAhead(held) : TryPlace(held);
             if (refusal != CarryRefusal.None) return refusal;
 
             Vector2 at = held.transform.position;

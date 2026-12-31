@@ -23,17 +23,17 @@ namespace HiddenHarbours.Fishing
         public string Reason => Status switch
         {
             PickingBedStatus.Ready => "The bed is uncovered and there are shellfish to pick.",
-            PickingBedStatus.Picked => "The shellfish is in his hand.",
-            PickingBedStatus.ReleasedUnlicensed => "He has no licence for this shellfish, so it goes back.",
+            PickingBedStatus.Picked => "The shellfish is in your hand.",
+            PickingBedStatus.ReleasedUnlicensed => "You have no licence for this shellfish, so it goes back.",
             PickingBedStatus.Covered => "The tide is covering this bed.",
             PickingBedStatus.Empty => "This bed needs time to grow back.",
             PickingBedStatus.WrongRegion => "This bed is on another shore.",
-            PickingBedStatus.OutOfReach => "He needs to stand closer to the bed.",
+            PickingBedStatus.OutOfReach => "You need to stand closer to the bed.",
             PickingBedStatus.InvalidTime => "The game time is invalid or earlier than the last pick.",
             PickingBedStatus.TideUnavailable => "The tide for this shore is unavailable.",
-            PickingBedStatus.LicenceServiceUnavailable => "His licences are unavailable.",
-            PickingBedStatus.HandsUnavailable => "His hands are unavailable.",
-            PickingBedStatus.HandsFull => "He needs a free hand for the shellfish.",
+            PickingBedStatus.LicenceServiceUnavailable => "Your licences are unavailable.",
+            PickingBedStatus.HandsUnavailable => "Your hands are unavailable.",
+            PickingBedStatus.HandsFull => "You need a free hand for the shellfish.",
             _ => "A pick is already in progress.",
         };
 

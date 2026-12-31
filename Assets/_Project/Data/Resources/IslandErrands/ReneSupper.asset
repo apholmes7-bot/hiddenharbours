@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6d95cc773b4eb680dbc4430e000002, type: 3}
+  m_Name: ReneSupper
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandErrandDef
+  Id: island_errand.rene_supper
+  FirstDay: 2
+  HighWaterOnly: 1
+  CoveredMetres: 0.5
+  OfferNote: "Rene at the slip, 1-6pm"
+  Offer:
+    NpcId: npc.rene_chiasson
+    StationId: station.st_peters.slip_head
+    FromHour: 13
+    UntilHour: 18
+    OptionId: option.rene_supper_accept
+    Label: "I'll tell him."
+    Reply: "Six, mind. I near forgot myself."
+  Invitation: "I've both hands full here. Would you tell Hubert at the tavern there'll be six in for supper?"
+  AcceptedFlag: st_peters.rene_supper.accepted
+  DoneFlag: st_peters.rene_supper.done
+  DeliveryNote: "Six for Hubert, tavern 12-6pm"
+  Delivery:
+    NpcId: npc.hubert_gaudet
+    StationId: station.st_peters.tavern_keeper
+    AlsoAt:
+    - station.st_peters.tavern_stove
+    - station.st_peters.tavern_flat_kitchen
+    FromHour: 12
+    UntilHour: 18
+    OptionId: option.rene_supper_deliver
+    Label: "Six for supper from the slip."
+    Reply: "Six, is it? I'll put another potato in. Here, a warm loaf for your walk home."
+  RewardFood: {fileID: 11400000, guid: 1abb4346ddf746cc9a929b6b1bb0dce3, type: 2}
+  Bag: {fileID: 11400000, guid: b12288d2dcfc4811941e251a7d8969ca, type: 2}
+  NeedRoom: "There's a loaf in it for you. Free a hand or make room in your bag first."
+  NeedBag: "Fetch your bag, will you? I've a loaf for you."

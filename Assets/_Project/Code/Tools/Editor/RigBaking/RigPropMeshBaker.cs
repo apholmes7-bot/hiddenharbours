@@ -257,6 +257,17 @@ namespace HiddenHarbours.Tools.RigBaking
                     case "Motor": visual.MotorMesh = def; break;
                     case "HelmBar": visual.HelmBarMesh = def; break;
                     case "MotorFit": visual.MotorFitMesh = def; break;
+                    // The sail hangs on the visual's rig def, which says how it moves.
+                    case "Sail":
+                        if (visual.SailRig == null)
+                        {
+                            Debug.LogError($"[rig-prop] {p.Label}: {assetPath} has no SailRig to hang the sail on. " +
+                                           "Run SailingDinghyBaker, which makes it.");
+                            continue;
+                        }
+                        visual.SailRig.SailMesh = def;
+                        EditorUtility.SetDirty(visual.SailRig);
+                        break;
                     default:
                         Debug.LogError(
                             $"[rig-prop] {p.Label}: unknown fitting slot '{slot}' on {assetPath}. The " +
