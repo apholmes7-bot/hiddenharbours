@@ -54,6 +54,24 @@ namespace HiddenHarbours.Vehicles
         [Tooltip("How many gates further on may be taken when the next one was not; past that, go back for it.")]
         [Min(0)] public int SkipAhead = 2;
 
+        [Header("The worn dirt along the riding line")]
+        [Min(0.5f)] public float StraightHalfWidth = 1.9f;
+        [Min(0.5f)] public float BendHalfWidth = 2.8f;
+        [Tooltip("A bend this tight or tighter is as wide as bends get.")]
+        [Min(1f)] public float BendRadiusMetres = 9f;
+        [Tooltip("The earth heaped on it, in order round the track.")]
+        public DirtMound[] Mounds = Array.Empty<DirtMound>();
+        [Tooltip("Earth from its dark side to its lit one.")]
+        public Color[] MoundTones = Array.Empty<Color>();
+        [Header("The shade under a machine in the air")]
+        [Min(0.1f)] public float ShadeMetres = 1.7f;
+        public Color ShadeTint = new Color(0.05f, 0.05f, 0.08f, 0.5f);
+        [Tooltip("Higher: it shrinks sooner as she rises.")]
+        [Min(0f)] public float ShadeShrinkPerMetre = 0.45f;
+
+        [Header("The edges, only while it is raced on")]
+        public TrackWallLook Walls;
+
         [Header("What stands on the ground")]
         public Sprite Stake;
         public Material StakeMaterial;

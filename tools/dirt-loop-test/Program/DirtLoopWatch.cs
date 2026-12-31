@@ -85,7 +85,9 @@ public sealed class DirtLoopWatch : MonoBehaviour
         string say = string.Join(" ", stage, _test.Row, _test.Chosen(0), speed < _want.Throttle * top ? 1 : 0, speed > _want.Throttle * top + 1f ? 1 : 0,
             Say(_want.Steer), v.Ready ? 1 : 0, v.NextGate, v.MissedGates, Say(v.TotalSeconds), Say(speed),
             Say(GameServices.Clock != null ? GameServices.Clock.HourOfDay : 0f), _errors, Time.frameCount,
-            _test.SlideSetting, _test.Wet ? 1 : 0, Say(_test.Machine != null ? _test.Machine.Controller.SlideDegrees : 0f), Say(Place.x), Say(Place.y));
+            _test.SlideSetting, _test.Wet ? 1 : 0, Say(_test.Machine != null ? _test.Machine.Controller.SlideDegrees : 0f), Say(Place.x), Say(Place.y),
+            Say(_test.Machine != null ? _test.Machine.Controller.HeightMetres : 0f), _test.Machine != null && _test.Machine.Controller.InAir ? 1 : 0,
+            _test.Machine != null ? _test.Machine.Controller.EdgeTouches : 0, _test.Trial != null && _test.Trial.WallsUp ? 1 : 0);
         try { File.WriteAllText(Path.Combine(_folder, "state.txt"), say); } catch (IOException) { }
         string key = stage + v.NextGate + _test.Row + _test.Chosen(0) + v.Ready;
         if (key != _stage || Time.unscaledTime >= _pictureAt)

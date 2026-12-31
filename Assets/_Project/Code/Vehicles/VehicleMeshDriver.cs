@@ -130,6 +130,7 @@ namespace HiddenHarbours.Vehicles
             PosePixelGrid();
             PoseSorting();
             PoseFlotation();
+            PoseJump();
             PoseWheels();
             TrackTirePrints();
         }
@@ -227,6 +228,7 @@ namespace HiddenHarbours.Vehicles
 
         private void TrackTirePrints()
         {
+            if (_controller != null && _controller.InAir) { _tirePrints.Reset(); return; }   // nothing touches the ground
             Vector2 up = transform.up;
             Vector2 axle = (Vector2)transform.position + up * _def.RearAxleY;
             if (_controller == null && TrailerProjectionOffset != Vector3.zero)
@@ -338,6 +340,23 @@ namespace HiddenHarbours.Vehicles
             SetWaterlineClamp(afloat);
         }
 
+        private bool _lifted;
+
+        /// <summary>Over a mound, and through the air off it: her picture rises, her shadow stays on the ground under her.
+        /// Nothing is written for a machine that never leaves the level.</summary>
+        private void PoseJump()
+        {
+            bool lifted = _controller != null && (_controller.HeightMetres > 0f || _controller.NoseUpDegrees != 0f);
+            if (!lifted && !_lifted) return;
+            _lifted = lifted;
+            float pixels = Mathf.Cos(_def.ElevationDeg * Mathf.Deg2Rad) * Mathf.Max(1, _def.PxPerMetre);
+            float height = lifted ? _controller.HeightMetres : 0f, mound = lifted ? Mathf.Min(height, _controller.MoundMetres) : 0f;
+            _renderer.HeavePixels = height * pixels;
+            _renderer.RidePixels = mound * pixels;
+            _renderer.AirPixels = (height - mound) * pixels;
+            _renderer.PitchDegrees = lifted ? _controller.NoseUpDegrees : 0f;
+        }
+
         /// <summary>Raise or drop the renderer's watertight clamp — her own numbers afloat, 0/0
         /// ashore. Dirty-checked, so this is two writes at each water's edge rather than two every
         /// frame, and it goes through the Core presentation seam because Vehicles may not name an Art
@@ -373,7 +392,7 @@ namespace HiddenHarbours.Vehicles
         {
             if (_wheels.Length == 0) return;
 
-            float steer = _controller != null ? _controller.EffectiveSteer : 0f;
+            float steer = _controller != null ? _controller.ShownSteer : 0f;
             if (_posedCurvature != 0f && _def.MaxInnerSteerDegrees > 0f)
             {
                 // Invert the rig's Ackermann solve: the inner tyre runs half a track inside the centre.

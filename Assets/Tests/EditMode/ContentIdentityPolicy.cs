@@ -211,6 +211,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Vehicles.PalletLoadLookDef", new[] { "palletload" } },
             { "HiddenHarbours.Vehicles.SlideGroundDef", new[] { "slideground" } },
             { "HiddenHarbours.Vehicles.VehicleDef", new[] { "vehicle" } },
+            { "HiddenHarbours.Vehicles.VehicleJumpDef", new[] { "vehiclejump" } },
             { "HiddenHarbours.Vehicles.VehicleSlideDef", new[] { "vehicleslide" } },
             { "HiddenHarbours.Vehicles.VehicleTripDef", new[] { "trip" } },
             { "HiddenHarbours.World.BayDef", new[] { "bay" } },

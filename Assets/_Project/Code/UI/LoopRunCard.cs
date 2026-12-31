@@ -33,7 +33,7 @@ namespace HiddenHarbours.UI
             bool going = view.Stage != LoopRunStage.Finished;
             places = new Places
             {
-                Shown = true, KeepsNextClear = going, PointsAtNext = going,
+                Shown = true, KeepsNextClear = going, PointsAtNext = going && !view.EdgesShowTheWay,
                 Player = _run.RiderPosition, Next = view.NextPosition,
             };
             return true;
@@ -62,8 +62,8 @@ namespace HiddenHarbours.UI
                     break;
                 case LoopRunStage.Countdown:
                     Big.text = $"{Mathf.CeilToInt(v.SecondsToGo)}";
-                    Turn.text = "Follow the arrow";
-                    Small.text = "Ride between the stakes";
+                    Turn.text = v.EdgesShowTheWay ? "Follow the track" : "Follow the arrow";
+                    Small.text = v.EdgesShowTheWay ? "" : "Ride between the stakes";
                     break;
                 case LoopRunStage.Finished:
                     int beaten = Beaten(posted, v.TotalSeconds);

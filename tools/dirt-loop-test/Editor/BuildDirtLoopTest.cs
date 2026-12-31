@@ -21,6 +21,7 @@ public static class BuildDirtLoopTest
         var choices = ScriptableObject.CreateInstance<DirtLoopChoices>();
         choices.Loop = Load<DirtLoopDef>("StPetersHeath");
         choices.Slides = System.Array.ConvertAll(new[] { "UtilityQuadSlide", "Trike200Slide", "Enduro250Slide" }, one => Load<VehicleSlideDef>(one, Sliding));
+        choices.Jumps = System.Array.ConvertAll(new[] { "UtilityQuadJump", "Trike200Jump", "Enduro250Jump" }, one => Load<VehicleJumpDef>(one, "Assets/_Project/Data/Vehicles/Jumping/"));
         AssetDatabase.CreateAsset(choices, Here + "/" + DirtLoopChoices.Name + ".asset");
         AssetDatabase.SaveAssetIfDirty(choices);
 

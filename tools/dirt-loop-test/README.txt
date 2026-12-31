@@ -1,4 +1,4 @@
-DIRT LOOP TEST
+DIRT LOOP TEST 2
 
 Double-click "Dirt Loop Test.exe". The first start can take half a minute.
 
@@ -14,7 +14,8 @@ Backspace    start again at once                                (pad: Select)
 2            the ground: dry or wet                             (pad: RB)
 Esc          back to the choice, then quit                      (pad: B)
 
-Ride between each pair of stakes; the bright pair is the next one. A missed
-pair adds 8 seconds. Away from the start, E gets you off, as in the game.
+Once round the dirt track. The walls go up while the start counts down and come
+down after the finish; touching one costs speed. The ramps throw you further the
+faster you go. A missed pair of stakes adds 8 seconds. Away from the start, E gets you off, as in the game.
 
 It keeps its own folder and never opens your game's save.

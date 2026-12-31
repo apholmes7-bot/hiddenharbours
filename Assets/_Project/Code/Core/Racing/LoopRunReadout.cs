@@ -30,6 +30,8 @@ namespace HiddenHarbours.Core
         public bool WrongWay;
         /// <summary>This rider's best on this machine since the loop was put up; 0 when there is none.</summary>
         public float BestSeconds;
+        /// <summary>Edges stand all along the track, so nobody needs pointing on.</summary>
+        public bool EdgesShowTheWay;
         public float TotalSeconds => ElapsedSeconds + MissedSeconds;
     }
 

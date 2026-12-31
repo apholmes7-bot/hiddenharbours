@@ -7,6 +7,7 @@ public sealed class DirtLoopChoices : ScriptableObject
     public const string Name = "DirtLoopChoices";
     public DirtLoopDef Loop;
     public VehicleSlideDef[] Slides;
+    public VehicleJumpDef[] Jumps;
     /// <summary>What the third slide setting asks for, against the first.</summary>
     public float Stronger = 1.5f;
     /// <summary>How hard the shown rain falls when the ground is set wet.</summary>

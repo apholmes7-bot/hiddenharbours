@@ -51,6 +51,10 @@ namespace HiddenHarbours.Core
         /// </summary>
         float RidePixels { get; set; }
 
+        /// <summary>How much of <see cref="HeavePixels"/> is clear air under her (a machine off a jump). The window goes up with
+        /// it as with the ride, but her shadow stays on the ground. 0 for everything that floats or stands.</summary>
+        float AirPixels { get => 0f; set { } }
+
         /// <summary>
         /// <b>The flat sea's cut</b>, metres up from the keel (rig z): the drawer hides her below it.
         /// The flat face draws no water against any hull, so a load that sinks her has nothing to

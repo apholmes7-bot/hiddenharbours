@@ -92,8 +92,8 @@ public sealed class DirtLoopTest : MonoBehaviour
         _pageCanvas = _page.parent.GetComponent<Canvas>();
         Color ink = PaperUi.Scrim; ink.a = 1f;
         PaperUi.MakeScrim(_page, ink);
-        Label("DIRT LOOP TEST", 48, 60f, 0f, PaperUi.ReferenceResolution.x, TextAnchor.MiddleCenter, PaperUi.Chalk);
-        Label("Ride to the start, press E, and go between each pair of stakes. A missed pair adds 8 seconds.", 24, 140f, 0f, PaperUi.ReferenceResolution.x, TextAnchor.MiddleCenter, PaperUi.Chalk);
+        Label("DIRT LOOP TEST 2", 48, 60f, 0f, PaperUi.ReferenceResolution.x, TextAnchor.MiddleCenter, PaperUi.Chalk);
+        Label("Ride to the start, press E, and go once round the track. The walls go up when you start.", 24, 140f, 0f, PaperUi.ReferenceResolution.x, TextAnchor.MiddleCenter, PaperUi.Chalk);
         for (int row = 0; row < Rows; row++)
         {
             float y = RowTop + row * RowStep;
@@ -137,6 +137,8 @@ public sealed class DirtLoopTest : MonoBehaviour
         if (on == null) return;
         VehicleSlideDef slide = SlideSetting == 0 ? null : Array.Find(_all.Slides, one => one.Vehicle == on.Vehicle);
         if (on.Slide != slide) on.Slide = slide;
+        VehicleJumpDef jump = Array.Find(_all.Jumps, one => one.Vehicle == on.Vehicle);
+        if (on.Jump != jump) on.Jump = jump;
         on.SlideStrength = SlideSetting == 2 ? _all.Stronger : 1f;
         on.GroundWetForced = Wet ? 1f : 0f;
         LocalWeather.SetSquall(new LocalSquall(0f, Vector2.zero, 0f, 0f, Color.clear, Wet ? _all.WetRain : 0f, _all.WetStreaks));
@@ -297,6 +299,7 @@ public sealed class DirtLoopTest : MonoBehaviour
         if (_hands.Mode == ControlMode.Driving) _hands.LeaveDriving();
         Put(Machine.Controller.transform, _home, _homeTurn);
         Machine.Controller.Slide = null;
+        Machine.Controller.Jump = null;
         Machine.Controller.GroundWetForced = null;
         LocalWeather.SetSquall(default);
         Machine = null;

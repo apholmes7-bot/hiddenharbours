@@ -24,11 +24,19 @@ namespace HiddenHarbours.Vehicles
         private float _toGo;
         private bool _holding;
         private int _lit = -1;
+        private DirtTrack _track;
+        private TrackMoundView _mounds;
+        private TrackWalls _walls;
+        private float _sinceFinish;
 
         public DirtLoopDef Loop => _loop;
         public LoopRunStage Stage { get; private set; }
         public GateRun Run => _run;
         public LoopPostedTime[] Posted => _posted;
+        public DirtTrack Track => _track;
+        /// <summary>The edges; null when this loop never puts any up.</summary>
+        public TrackWalls Walls => _walls;
+        public bool WallsUp => _walls != null && _walls.Up;
         public Vector2 RiderPosition => _machine != null ? (Vector2)_machine.transform.position : Vector2.zero;
 
         /// <summary>Put the loop up. <paramref name="riding"/> is the seat already taken, if any.</summary>
@@ -37,6 +45,9 @@ namespace HiddenHarbours.Vehicles
             var trial = new GameObject("DirtLoop_" + loop.name).AddComponent<DirtLoopTrial>();
             trial._loop = loop;
             trial._run = new GateRun(loop);
+            trial._track = new DirtTrack(loop);
+            trial._mounds = TrackMoundView.PutUp(loop, trial._track, trial.transform);
+            if (loop.Walls.Stand) trial._walls = TrackWalls.PutUp(loop, trial._track, trial.transform);
             trial.PlantStakes();
             if (riding != null) trial.Mount(riding);
             return trial;
@@ -53,6 +64,7 @@ namespace HiddenHarbours.Vehicles
             EventBus.Unsubscribe<ActiveVehicleChanged>(OnVehicle);
             EventBus.Unsubscribe<ControlModeChanged>(OnMode);
             LetGo();
+            Clear();
         }
 
         private void OnDestroy() { if (_patch != null) Destroy(_patch); }
@@ -64,6 +76,7 @@ namespace HiddenHarbours.Vehicles
         {
             if (seat != null && seat == _seat) return;
             LetGo();
+            Clear();
             Stage = LoopRunStage.Waiting;
             _seat = seat;
             _machine = seat != null && seat.IsAlive ? seat.Root.GetComponentInParent<VehicleController>() : null;
@@ -98,6 +111,7 @@ namespace HiddenHarbours.Vehicles
             _toGo = _loop.CountdownSeconds;
             Stage = LoopRunStage.Countdown;
             InteractionGate.IsBlocked = _holding = true;
+            if (_walls != null) { _walls.Raise(); _machine.TrackEdges = _walls; }
             Light();
             return true;
         }
@@ -118,6 +132,16 @@ namespace HiddenHarbours.Vehicles
             InteractionGate.IsBlocked = false;
         }
 
+        /// <summary>The edges come down and let the machine go wherever it likes.</summary>
+        private void Clear()
+        {
+            if (_walls == null) return;
+            _walls.Lower();
+            if (_machine != null) _machine.TrackEdges = null;
+        }
+
+        private void LateUpdate() { if (_mounds != null) _mounds.Follow(_machine); }
+
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
         internal void Step(float seconds)
@@ -135,12 +159,18 @@ namespace HiddenHarbours.Vehicles
                 if (_run.Finished) Finish();
                 Light();
             }
+            else if (Stage == LoopRunStage.Finished && WallsUp)
+            {
+                _sinceFinish += seconds;
+                if (_sinceFinish >= _loop.Walls.StayAfterSeconds) Clear();
+            }
             _was = at;
         }
 
         private void Finish()
         {
             Stage = LoopRunStage.Finished;
+            _sinceFinish = 0f;
             string on = _seat.VehicleId;
             if (!_best.TryGetValue(on, out float best) || _run.TotalSeconds < best) _best[on] = _run.TotalSeconds;
         }
@@ -164,6 +194,7 @@ namespace HiddenHarbours.Vehicles
             view.NextPosition = waiting ? _loop.StartPlace : _loop.Gates[next].Middle;
             view.NextMetres = waiting ? toStart : (view.NextPosition - RiderPosition).magnitude;
             view.Ready = waiting && Ready;
+            view.EdgesShowTheWay = WallsUp;
             view.WrongWay = waiting && Here && FacingAway;
             _best.TryGetValue(_seat.VehicleId, out view.BestSeconds);
             return true;
