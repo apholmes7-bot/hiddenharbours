@@ -85,6 +85,16 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!string.IsNullOrEmpty(folder)) File.WriteAllLines(Path.Combine(folder, "notes.txt"), _notes);
         }
 
+        private CarriableTool Tool(string asset, Vector2 at)
+        {
+            var def = AssetDatabase.LoadAssetAtPath<ToolDef>(Data + $"Tools/{asset}.asset");
+            GameObject go = _stage.Track(new GameObject("FilmTool" + asset));
+            go.transform.position = at;
+            var tool = go.AddComponent<CarriableTool>();
+            tool.Configure(def, go.AddComponent<SpriteRenderer>(), def.Id + "#rider-film");
+            return tool;
+        }
+
         private IEnumerator Ride(string name, string placed, string def, float from, float seconds)
         {
             string folder = System.Environment.GetEnvironmentVariable("HH_RIDER_FILM");
@@ -114,6 +124,17 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (CameraFollow f in Object.FindObjectsByType<CameraFollow>(FindObjectsSortMode.None))
                 if (f.GetComponent<Camera>() == _stage.Camera) { f.Target = machine.transform; f.Smooth = 12f; }
             drive.transform.position = new Vector3(beside.x, beside.y, drive.transform.position.z);
+
+            // A tool in one hand and a pail in the other: on the bike the rod, on the quad the shovel.
+            var carry = drive.GetComponent<CarryHands>();
+            Assert.That(carry.Slots.IsEmpty, Is.True, name + ": both hands must be empty before");
+            CarriableTool tool = Tool(name == "bike" ? "Rod" : "Shovel", beside);
+            CarriableBucket pail = _stage.Track(DevBucketBuilder.Place(null, beside, "container.bucket#rider-film-" + name)).GetComponent<CarriableBucket>();
+            yield return null;
+            Assert.That(carry.TryPickUp(tool), Is.EqualTo(CarryRefusal.None));
+            Assert.That(carry.TryPickUp(pail), Is.EqualTo(CarryRefusal.None));
+            int toolWrong = 0, pailWrong = 0;
+            string firstWrong = "";
 
             var rider = new RouteDriver(machine.transform, new RouteFollowMath.RouteFollowTuning(3f, 7f, 0.8f, 0.5f, 16f, 18f));
             var route = new List<Vector2>();
@@ -147,6 +168,18 @@ namespace HiddenHarbours.Tests.PlayMode
                     bool right = drive.RidesAstride && figure.DrawsInsteadOfSprite && drawn != null && drawn.Visible && RiderPose.IsRide(drawn.DrawnStateKey);
                     if (!right) wrong++;
                     else keys.Add(drawn.DrawnStateKey);
+                    int tools = 0;
+                    bool stowed = false;
+                    foreach (HeldRodMesh one in new[] { carry.ToolMesh, drive.GetComponent<RodFightPresenter>().MeshRod })
+                        if (one != null && one.Drawing) { tools++; stowed = one.Stowed; }
+                    if (i > 11 && (tools != 1 || !stowed || !ReferenceEquals(carry.Slung, tool)))
+                    {
+                        if (toolWrong++ == 0) firstWrong += $" tool at {i}: drawn {tools}, stowed {stowed}, slung {carry.Slung != null}";
+                    }
+                    if (i > 11 && (carry.PailMesh == null || !carry.PailMesh.Drawing || !ReferenceEquals(carry.Slots.FirstOf(HandLoad.Container), pail)))
+                    {
+                        if (pailWrong++ == 0) firstWrong += $" pail at {i}";
+                    }
                     float lean = machine.GetComponentInChildren<IsoFacetHullRenderer>().RollDegrees;
                     leanMost = Mathf.Max(leanMost, Mathf.Abs(lean));
                     _notes.Add($"{_shot} {name} {drawn?.DrawnStateKey} {drawn?.DrawnFrame} v {machine.SpeedMetersPerSecond:0.0} steer {machine.ShownSteer:0.00} slide {machine.SlideDegrees:0.0} up {machine.HeightMetres:0.00} air {machine.InAir} lean {lean:0.0}");
@@ -167,7 +200,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.captureDeltaTime = 0f;
             if (hands.Mode == ControlMode.Driving) hands.LeaveDriving();
             yield return null;
+            Assert.That(carry.TryPlace(pail), Is.EqualTo(CarryRefusal.None), name + ": the pail is set down again");
+            carry.TakeBackSlung();
+            Assert.That(carry.TryPlace(tool), Is.EqualTo(CarryRefusal.None), name + ": and the tool, from the back by way of the hand");
+            tool.gameObject.SetActive(false); pail.gameObject.SetActive(false);
             Debug.Log($"[RiderFilm] {name}: {string.Join(" ", keys)}; wrong {wrong}; lean {leanMost:0.0}");
+            Assert.That((toolWrong, pailWrong), Is.EqualTo((0, 0)), name + ": the tool once and on the back, the pail on the handlebar;" + firstWrong);
             Assert.That(wrong, Is.Zero, name + ": frames where the rider was not on the machine's picture");
             Assert.That(keys, Has.Count.GreaterThanOrEqualTo(4), string.Join(" ", keys));
             if (name == "quad") Assert.That(steppedOff, Is.GreaterThan(8), "stepping down is drawn");

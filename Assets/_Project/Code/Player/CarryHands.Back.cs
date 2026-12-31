@@ -124,7 +124,7 @@ namespace HiddenHarbours.Player
                 || string.Equals(tool.DefId, _fightRodToolId, System.StringComparison.Ordinal)) return;
             Resolve();
             GameConfig config = GameServices.Config;
-            bool on = config != null && config.MeshHandToolInHand && (!ToolsStowed || tool.Tool.StowWhileSwimming);
+            bool on = config != null && config.MeshHandToolInHand && (!ToolsStowed || RidesAstride || tool.Tool.StowWhileSwimming);
             if (!on && _toolMesh == null) return;
             _toolMesh ??= new HeldRodMesh(transform, "HeldToolMesh", IsoCharacterFigureRenderer.HeldReachHandTool);
             _toolMesh.Lay(0f, 0f);
