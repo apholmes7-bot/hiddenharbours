@@ -331,7 +331,7 @@ namespace HiddenHarbours.Player
             return null;
         }
 
-        private static bool InAnyRack(CarriableTool tool)
+        internal static bool InAnyRack(CarriableTool tool)
         {
             for (int i = 0; i < PlayerStorage.Count; i++)
                 if (PlayerStorage.GetContainer(i) is StowageRack rack && rack.Holds(tool)) return true;

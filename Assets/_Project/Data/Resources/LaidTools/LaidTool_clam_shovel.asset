@@ -24,4 +24,5 @@ MonoBehaviour:
   - {fileID: -1788715272, guid: 88ae1afec0e040f6a29927925d32cada, type: 3}
   - {fileID: 429054641, guid: 88ae1afec0e040f6a29927925d32cada, type: 3}
   - {fileID: -353823832, guid: 88ae1afec0e040f6a29927925d32cada, type: 3}
+  StartBearing: 315
   Why: The clam shovel lying blade face up; cell d = the blade at bearing 45 x d.

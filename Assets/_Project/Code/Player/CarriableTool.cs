@@ -413,7 +413,19 @@ namespace HiddenHarbours.Player
 
         // A remembered tool whose scene loads after its rack bound walks back into that rack (save v25):
         // on Start, not OnEnable, so it is never switched off in the middle of its own activation.
-        private void Start() => StowageRack.ReturnIfStored(this);
+        private void Start()
+        {
+            if (!StowageRack.ReturnIfStored(this)) LieWhereItStarts();
+        }
+
+        // One that has stood in the world since the start lies there as it does once set down, so its first pick-up
+        // looks like every other. Not one in a hand, in a rack, on a deck, or already laid back by the save.
+        private void LieWhereItStarts()
+        {
+            if (!HasAuthoredId || IsLaidFlat || AwayFromItsSpot || StowageRack.InAnyRack(this)) return;
+            LaidToolDef def = LaidToolDef.Find(DefId, LaidToolContents.Any);
+            if (def != null && def.StartBearing >= 0f) LayFlat(def.StartBearing);
+        }
 
         /// <summary>True when the id is authored (the builder's stable <c>tool.st_peters.rod</c>), not the
         /// per-instance fallback: only such a tool can be remembered in a rack on the save.</summary>
