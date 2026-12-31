@@ -53,6 +53,10 @@ namespace HiddenHarbours.Art
                  "north. Pivot at the middle of the tool. A missing cell keeps today's look for that bearing.")]
         public Sprite[] Facings = new Sprite[LaidFlatMath.Facings];
 
+        [Tooltip("The bearing it lies at in the world before anyone has moved it (compass degrees, 0 = up the screen, " +
+                 "clockwise). Below 0 = it starts in its standing picture. What he sets down lies the way he faced.")]
+        public float StartBearing = -1f;
+
         [TextArea] public string Why = "";
 
         /// <summary>The sprite for one cell, or null when it is missing or out of range.</summary>

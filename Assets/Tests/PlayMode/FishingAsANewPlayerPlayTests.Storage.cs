@@ -69,7 +69,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Frames(30);
             Say($"set down {Vector2.Distance(_player.position, bucket.transform.position):0.00} m from his feet, heading {_hands.DrawnHeadingDegrees:0}");
             Assert.IsFalse(bucket.IsCarried);
-            Assert.Greater(Vector2.Distance(_player.position, bucket.transform.position), 0.3f, "not under his feet");
+            Assert.Greater(IsoGround.ToGround(bucket.transform.position - _player.position).magnitude, 0.3f, "not under his feet");
             yield return Shoot("s1-bucket-set-down-in-front", _player.position);
 
             // A fish in hand beside the bucket on the ground goes in it with one press.
@@ -166,8 +166,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Frames(10);
             Assert.IsFalse(InteractChooser.IsOpen);
             Assert.IsTrue(_hands.TryPeekHand(out _), "and he still has it");
-            yield return Tap(Key.E);
-            Assert.AreEqual(1, bucket.UsedUnits, "in at once");
+            yield return TapAndSee();
+            Assert.AreEqual(1, bucket.UsedUnits, "in with one tap");
+            Assert.AreEqual((0, 1), (_freshIntoAHold, _shownInHand), "heard as caught once, when it came into his hand");
             Assert.IsFalse(InteractChooser.IsOpen);
             Assert.AreEqual(fish.SpeciesId, bucket.Items[0].SpeciesId);
             yield return Frames(30);

@@ -65,6 +65,10 @@ namespace HiddenHarbours.Core
             _playerKey = playerKey == LocalPlayerKey ? null : playerKey;
         }
 
+        /// <summary>The same actor, standing somewhere else.</summary>
+        public InteractActor At(Vector2 position)
+            => new InteractActor(position, Facing, Context, PlayerKey, HasShellfish);
+
         // A lesson or shore fish can set LandedCatch long before the first dig.
         // Check the same three places the island counter can buy from.
         public InteractActor WithCarriedCatch(ICarrier hands, IHold belt)

@@ -21,7 +21,7 @@ namespace HiddenHarbours.Player
     /// freezer. Feedback rides <see cref="DevNotice"/>.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class GinnyFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, IInteractable, IRoomFixtureReach
+    public sealed class GinnyFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, IInteractable, IRoomFixtureReach, IHandAct
     {
         /// <summary>The freezer's fixed id (<see cref="StorageIds.GinnyFreezer"/>).</summary>
         public string StorageId => StorageIds.GinnyFreezer;
@@ -180,6 +180,12 @@ namespace HiddenHarbours.Player
         public string VerbLabel => FreezerExchange.Label(this);
 
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            return CanReach(actor) && FreezerExchange.TryReach(this, this, actor, out reach);
+        }
 
         public void Interact(in InteractActor actor) { if (CanReach(actor) && !FreezerExchange.LeftToTheFish(this, actor)) Exchange(); }
 

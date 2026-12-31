@@ -359,6 +359,7 @@ namespace HiddenHarbours.Audio
         {
             if (_subscribed) return;
             EventBus.Subscribe<FishCaught>(OnFishCaught);
+            EventBus.Subscribe<CatchShownInHand>(OnCatchShown);
             EventBus.Subscribe<CatchSold>(OnCatchSold);
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<ActiveBoatChanged>(OnActiveBoatChanged);
@@ -388,6 +389,7 @@ namespace HiddenHarbours.Audio
         {
             if (!_subscribed) return;
             EventBus.Unsubscribe<FishCaught>(OnFishCaught);
+            EventBus.Unsubscribe<CatchShownInHand>(OnCatchShown);
             EventBus.Unsubscribe<CatchSold>(OnCatchSold);
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Unsubscribe<ActiveBoatChanged>(OnActiveBoatChanged);
@@ -1309,15 +1311,18 @@ namespace HiddenHarbours.Audio
 
         // ---- events -------------------------------------------------------------------------
 
-        private void OnFishCaught(FishCaught e)
+        private void OnFishCaught(FishCaught e) { if (AudioDirectorLogic.CueFor(in e) != AudioCue.None) SoundTheCatch(e.Item); }
+        private void OnCatchShown(CatchShownInHand e) => SoundTheCatch(e.Item);
+
+        private void SoundTheCatch(in CatchItem item)
         {
             // A big fish (near the top of its species' weight range) gets the score's stinger INSTEAD of the
             // ordinary catch sting, and that haul's other animals stay quiet for the sting's own gap.
             if (_stingers != null && _stingers.BigCatch != null && !ShellFlow.AtTitle)
             {
                 IFishSizeFacts sizes = GameServices.FishSizes;
-                if (sizes != null && sizes.TryWeightRangeKg(e.Item.SpeciesId, out float minKg, out float maxKg)
-                    && ScoreThemeLogic.BigCatch(e.Item.WeightKg, minKg, maxKg, _stingers.BigCatchFromWeightFraction))
+                if (sizes != null && sizes.TryWeightRangeKg(item.SpeciesId, out float minKg, out float maxKg)
+                    && ScoreThemeLogic.BigCatch(item.WeightKg, minKg, maxKg, _stingers.BigCatchFromWeightFraction))
                 {
                     PlayStinger(StingerMoment.BigCatch);
                     _lastCatchSting = Time.unscaledTimeAsDouble;

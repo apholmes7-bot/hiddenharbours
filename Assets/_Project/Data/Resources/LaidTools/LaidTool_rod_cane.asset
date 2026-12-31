@@ -24,4 +24,5 @@ MonoBehaviour:
   - {fileID: 1787857700, guid: 5143fdbd03514f1b908aea05ea6e4d82, type: 3}
   - {fileID: 651848409, guid: 5143fdbd03514f1b908aea05ea6e4d82, type: 3}
   - {fileID: 837022612, guid: 5143fdbd03514f1b908aea05ea6e4d82, type: 3}
+  StartBearing: 45
   Why: The cane rod on its side; cell d = the tip at bearing 45 x d.

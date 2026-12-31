@@ -47,6 +47,13 @@ namespace HiddenHarbours.Player
 
         /// <summary>After the Landed result: does the beat still play? Only the mesh figure plays it (the sprite
         /// sheets have no show-catch), only until it is done, and never once he walks.</summary>
+        // The clam is his from the press; it is seen in his hand when the hand comes up with it.
+        private float _digShows, _pickShows;
+
+        /// <summary>What he is digging or picking has not come up in his hand yet.</summary>
+        public bool CatchStillComing => isActiveAndEnabled && MeshPerformanceOn &&
+            ((_digElapsed >= 0f && _digElapsed < _digShows) || (_pickElapsed >= 0f && _pickElapsed < _pickShows));
+
         private bool LandingDrawnOn()
         {
             PlayerLandingPose pose = PlayerLandingBeat.Evaluate(RodLook, _landingSeconds);
@@ -113,6 +120,7 @@ namespace HiddenHarbours.Player
             if (timing == null || timing.Timing.TotalSeconds <= 0f) return;
             _digTimingValue = timing.Timing;
             _digElapsed = 0f;
+            _digShows = timing.CatchShownSeconds;
             _pickElapsed = -1f;   // the newer action owns the body
             Vector2 offset = cue.At - (Vector2)transform.position;
             _digHeading = offset.sqrMagnitude >= MinFacingOffsetM * MinFacingOffsetM
@@ -128,7 +136,19 @@ namespace HiddenHarbours.Player
             if (_digElapsed < 0f) return;
             _digElapsed += Mathf.Max(0f, dt);
             if (!MeshPerformanceOn || ActionTimingMath.IsDone(_digElapsed, in _digTimingValue))
+            {
                 _digElapsed = -1f;
+                KeepFacing(_digHeading);
+            }
+        }
+
+        // His work done, he stands the way he worked, with what he got in the same hand; he does not spin back to
+        // the way he last walked. Whoever holds his heading keeps it.
+        private void KeepFacing(float heading)
+        {
+            if (_isoSkin == null || _isoSkin.IsHeadingHeld) return;
+            _isoSkin.HoldHeading(Mathf.Repeat(heading, 360f));
+            _isoSkin.ReleaseHeading();
         }
 
         /// <summary>A kept pick at a shellfish bed (Core <see cref="JuiceMoment.ShellPick"/>): the pick clip
@@ -143,6 +163,7 @@ namespace HiddenHarbours.Player
             if (timing == null || timing.Timing.TotalSeconds <= 0f) return;
             _pickTimingValue = timing.Timing;
             _pickElapsed = 0f;
+            _pickShows = timing.CatchShownSeconds;
             _digElapsed = -1f;   // the newer action owns the body
             _pickLastPos = transform.localPosition;
             _pickLastParent = transform.parent;
@@ -165,7 +186,10 @@ namespace HiddenHarbours.Player
             else if (moveDt > 1e-5f) walked = (pos - _pickLastPos).magnitude / moveDt > Mathf.Max(0f, _holdYieldSpeed);
             _pickLastPos = pos;
             if (walked || !MeshPerformanceOn || ActionTimingMath.IsDone(_pickElapsed, in _pickTimingValue))
+            {
                 _pickElapsed = -1f;
+                KeepFacing(_pickHeading);
+            }
         }
 
         /// <summary>Use the sprite animator's exact pose, clock, cast charge and facing. The skin's

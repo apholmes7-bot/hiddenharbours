@@ -20,7 +20,7 @@ namespace HiddenHarbours.World
     /// <para>One instance per interactor, rebound per press (<see cref="Bind"/>, <see cref="AddGive"/>) into
     /// fixed buffers: nothing allocates while the player simply stands in front of somebody (rule 7).</para>
     /// </summary>
-    public sealed class ConversationChoice : IInteractable, IMultiActionInteractable
+    public sealed class ConversationChoice : IInteractable, IMultiActionInteractable, IHandAct
     {
         /// <summary>The talk row: always present, always first, the default.</summary>
         public const int TalkAction = 0;
@@ -116,6 +116,13 @@ namespace HiddenHarbours.World
         public bool IsAvailable => _target != null && _target.isActiveAndEnabled;
 
         public void Interact(in InteractActor actor) => Interact(actor, TalkAction);
+
+        // A gift is held out to them; talk is only talk.
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = new HandReach(HandMove.Put, HandPlace.Waist, WorldPosition);
+            return _target != null && GiveItemId(action) != null;
+        }
 
         // ---- IMultiActionInteractable: the rows --------------------------------------------------
 

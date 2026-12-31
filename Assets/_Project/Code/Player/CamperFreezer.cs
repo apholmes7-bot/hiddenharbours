@@ -25,7 +25,7 @@ namespace HiddenHarbours.Player
     /// with an empty pail, what fits comes out.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class CamperFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, IInteractable, IRoomFixtureReach
+    public sealed class CamperFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, IInteractable, IRoomFixtureReach, IHandAct
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The freezer's Def: capacity and the deed that opens it. Null makes it inert.")]
@@ -154,6 +154,12 @@ namespace HiddenHarbours.Player
         public string VerbLabel => IsOpen ? FreezerExchange.Label(this) : FreezerExchange.UseLabel;
 
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            return CanReach(actor) && IsOpen && FreezerExchange.TryReach(this, this, actor, out reach);
+        }
 
         public void Interact(in InteractActor actor) { if (CanReach(actor) && !(IsOpen && FreezerExchange.LeftToTheFish(this, actor))) Exchange(); }
 

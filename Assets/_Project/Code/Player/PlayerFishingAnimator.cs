@@ -496,6 +496,7 @@ namespace HiddenHarbours.Player
             _frame = 0;
             if (!_active) return;
             _active = false;
+            KeepFacing((_rowsAreCounterClockwise ? -1f : 1f) * _row * (360f / Directions));
             if (_isoSkin != null) _isoSkin.Release();
             if (_renderer == null) return;
             _renderer.sprite = _restoreSprite;

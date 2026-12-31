@@ -56,6 +56,7 @@ namespace HiddenHarbours.Core
         {
             if (InteractionGate.IsBlocked) return false;
             if (InteractActionClaim.IsClaimed) return false;
+            if (HandActs.Remembers(actor, facingArcDegrees)) return true;
             if (!InteractResolver.TryResolveNow(actor, facingArcDegrees, out IInteractable best)) return false;
 
             return Perform(best, -1, actor);
@@ -79,6 +80,7 @@ namespace HiddenHarbours.Core
             if (InteractActionClaim.IsClaimed) return false;
             // The press that just picked from (or put down) the list is still "pressed this frame".
             if (InteractChooser.ClosedThisFrame) return false;
+            if (HandActs.Remembers(actor, facingArcDegrees)) return true;   // his hands are busy: next, not lost
 
             BuildFor(PressList, actor, facingArcDegrees);
             IInteractable target = PressList.Default;
@@ -102,7 +104,12 @@ namespace HiddenHarbours.Core
         {
             if (target == null || !RoomFixtureReach.Allows(target, actor)) return false;
             if (target is INeedsGated gated && NeedsGate.TryRefuse(gated.NeedsRequirement)) return true;
+            // A press that moves a thing by hand does its work when the hand gets there (HandActs).
+            return HandActs.Begin(target, action, actor) || PerformNow(target, action, actor);
+        }
 
+        internal static bool PerformNow(IInteractable target, int action, in InteractActor actor)
+        {
             if (action >= 0 && target is IMultiActionInteractable multi) multi.Interact(actor, action);
             else target.Interact(actor);
             EventBus.Publish(new InteractPerformed(target.Id));

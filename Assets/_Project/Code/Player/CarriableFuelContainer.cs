@@ -35,7 +35,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [RequireComponent(typeof(FuelLevelPresenter))]
     [AddComponentMenu("Hidden Harbours/Carriable Fuel Container")]
-    public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable, IMultiActionInteractable,
+    public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable, IMultiActionInteractable, IHandAct,
                                                  IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Tooltip("Stable id — the art highlight matches on it, and it is the resolver's LAST tie-break. " +
@@ -226,6 +226,14 @@ namespace HiddenHarbours.Player
         public bool ActionAvailable(int index) => true;
 
         /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            ResolveHands();
+            reach = default;
+            ICarriable what = action == 1 ? HeldPair.OtherSetDown(_hands, this) as ICarriable : this;
+            return _hands != null && _hands.TryReachFor(what, actor.Context == InteractContext.OnDeck, out reach);
+        }
+
         public void Interact(in InteractActor actor, int index)
         {
             ResolveHands();

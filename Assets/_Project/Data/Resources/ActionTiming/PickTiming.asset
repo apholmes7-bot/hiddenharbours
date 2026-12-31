@@ -18,3 +18,4 @@ MonoBehaviour:
   FollowThroughSeconds: 0.09
   SettleSeconds: 0
   ImpactDelaySeconds: 0
+  CatchShownSeconds: 0.87
