@@ -2,8 +2,8 @@
 
 **Serves P4 (earn it, then automate it) and P2 (from dory to dynasty).** The player does each job by hand, then lays out a line that does part of it.
 
-`NOW.md` (2026-12-29) asks for a plain grey test of this line before any art. The director then asked for the art of step 1. The pictures wait in their
-kit folder until the test has shown that the line is fun; nothing here puts them into the game.
+`NOW.md` (2026-12-29) asks for a plain grey test of this line before any art. The director then asked for the art of step 1, and on
+2026-12-31 approved going on without the test. Nothing here puts the pictures into the game; that is the game side's work.
 
 ## What it should feel like
 
@@ -34,6 +34,14 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 - Two chalk boots on each side show where to stand and which way to push.
 - A straight arrow on the square after the piece shows the way goods will leave it. A bent arrow at its corner turns it.
 
+## By hand, and Mark 1
+
+- Both do the same job on the same squares, so a player can swap one for the other without moving the rest.
+- By hand: a board to push trays along, and a tool a person holds. Mark 1: the belt runs through, and one thing moves by itself. It still needs somebody.
+- What moves tells what the machine does: a needle on the big dial, a round knife under its green guard, a red paddle that drops ice, plungers over the cans, a flywheel, a fire.
+- The cans go through the cooker under a long copper cover; by hand they are lowered into an open kettle.
+- The whole fish line, scale to packing table, is 12 squares long: exactly the shelter.
+
 ## Steps
 
 | Step | What | State |
@@ -41,7 +49,7 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 | 1 | The first line | drawn, approved by the director on 2026-12-31 |
 | 2 | The open shelter it stands in, 12 x 5 m | drawn |
 | 3 | While moving things: chalk squares, fits and does not fit, pushing, the turning arrow | drawn; the pushing pose is a stand-in, the real one is asked for in the intake list |
-| 4 | The first fish line, then the can line | waits until the plain grey test of `NOW.md` has been played; it may change the sizes of the pieces (settled by the director, 2026-12-31) |
+| 4 | The first fish line, then the can line | drawn; the director went ahead without the grey test (2026-12-31) |
 | 5 | Marks 2 and 3, worn, stopped, being mended | not begun |
 | 6 | Power | not begun |
 | 7 | Plant and Works, the two larger buildings | not begun |

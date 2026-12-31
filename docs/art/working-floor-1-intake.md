@@ -1,7 +1,7 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 37 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
-**No game test, no editor and no import has been run.** `NOW.md` puts the plain grey test of this line first; import after that.
+The kit is `docs/art/rigs/working-floor-1/`: 75 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
+**No game test, no editor and no import has been run.** `NOW.md` puts a plain grey test first; the director approved going on without it on 2026-12-31.
 
 ## The pictures
 
@@ -109,15 +109,86 @@ Hands, goods in and goods out are in the data too, under `hands` and `goods`. No
 | `turnLarge` | 114 x 74 | 57, 37 | left, right | one picture for each way; lies under the piece |
 | `answerSign` | 14 x 13 | 7, 12 | fits, blocked | the same in every column; its foot goes 0.35 m above the piece |
 
-- **Ghosts:** `ghost_<piece>` for the nine pieces that stand on squares; rows `fits` and `blocked`, same cell and pivot as the piece. 0.3 MB packed for all. Draw a ghost in front of what stands on the same squares, with `chalkSquare` `fits` or `blocked` under each square and `answerSign` above.
+- **Ghosts:** `ghost_<piece>` for every piece that stands on squares; rows `fits` and `blocked`, same cell and pivot as the piece. 2.5 MB packed for all 23. Draw a ghost in front of what stands on the same squares, with `chalkSquare` `fits` or `blocked` under each square and `answerSign` above.
 - **Pushing:** `push` in each piece's data gives four places: where the feet go, the way to look, and where both hands touch. The piece moves one square the way the person looks. `pushPlace` marks them; leave out a mark whose place is blocked.
 - **Turning:** `turnSmall` for 1 x 1 pieces, `turnLarge` for 2 x 1. Pieces turn by quarters on their floor, so a 2 x 1 piece turned once needs its pivot half a square over in both directions to stay on whole squares. Which half is the game side's rule to set.
 - **Flat marks** lie on the floor under everything. Marks may show for eight headings; the sign is the same in all.
-- Marks 0.24 MB packed. The whole kit is 7.0 MB packed, 28 MB unpacked, of which the eight shelters are 5.0 and 20.
+- Marks 0.24 MB packed. The whole kit, steps 1 to 4, is 17.2 MB packed, 69 MB unpacked, of which the eight shelters are 5.0 and 20.
+
+## The fish line and the can line
+
+Every machine twice, on the same squares: `...Hand` and `...Mark1`.
+
+| Sheet | Squares | Cell | Pivot | Rows | Packed |
+|---|---|---|---|---|---|
+| `scaleHand` | 3 x 3 | 134 x 117 | 67, 76 | empty, fish, level | 367 KB |
+| `scaleMark1` | 3 x 3 | 134 x 121 | 67, 80 | run0 to run7 | 1013 KB |
+| `filletHand` | 3 x 2 | 112 x 92 | 56, 58 | empty, work, done | 242 KB |
+| `filletMark1` | 3 x 2 | 112 x 92 | 56, 58 | bare, run0 to run7 | 725 KB |
+| `packHand` | 4 x 2 | 134 x 104 | 67, 63 | empty, work, packed | 327 KB |
+| `packMark1` | 4 x 2 | 134 x 112 | 67, 71 | bare, run0 to run7 | 1055 KB |
+| `iceHand` | 2 x 1 | 68 x 81 | 34, 60 | empty, low, half, full, shut | 215 KB |
+| `iceMark1` | 2 x 1 | 66 x 74 | 33, 53 | empty, run0 to run7 | 343 KB |
+| `fillerHand` | 2 x 2 | 90 x 76 | 45, 49 | empty, work, filled | 160 KB |
+| `fillerMark1` | 2 x 2 | 90 x 92 | 45, 65 | bare, run0 to run7 | 582 KB |
+| `closerHand` | 2 x 1 | 66 x 72 | 33, 52 | bare, turn0, turn1, turn2, turn3 | 186 KB |
+| `closerMark1` | 2 x 1 | 68 x 72 | 34, 52 | bare, run0 to run7 | 344 KB |
+| `cookerHand` | 3 x 2 | 110 x 121 | 55, 87 | cold, open, shut | 312 KB |
+| `cookerMark1` | 3 x 2 | 110 x 110 | 55, 76 | cold, run0 to run7 | 851 KB |
+| `fishTray` | - | 26 x 19 | 13, 11 | cod, fillets, open, full, shut | 19 KB |
+| `fishBox` | - | 28 x 26 | 14, 17 | empty, iced, fillets, shut | 23 KB |
+| `canCase` | - | 32 x 26 | 16, 16 | empty, half, full, shut | 26 KB |
+
+Goods run on one row of squares, `row` in the data: the middle row of a piece 1 or 3 deep, the back row of a piece 2 deep. Belts join there.
+
+| Machine | To do | Place | Looks |
+|---|---|---|---|
+| Scale, by hand | weigh | +0.00, -0.85 | N |
+| Scale, Mark 1 | read the dial | +0.00, -0.85 | N |
+| Fillet table, by hand | cut | -0.92, -1.30 | N |
+| Fillet table, by hand | cut | +0.92, -1.30 | N |
+| Fillet table, Mark 1 | feed the round knife | -0.92, -1.30 | N |
+| Fillet table, Mark 1 | lay fillets on the belt | +0.92, -1.30 | N |
+| Packing table, by hand | pack and ice | +0.00, -1.30 | N |
+| Packing table, by hand | nail the lid | +1.15, -1.30 | N |
+| Packing table, Mark 1 | pack and ice | +0.00, -1.30 | N |
+| Packing table, Mark 1 | nail the lid | +1.15, -1.30 | N |
+| Ice bin, by hand | shovel ice | +0.00, -0.80 | N |
+| Ice bin, Mark 1 | fill the bin | -0.30, -0.80 | N |
+| Can filler, by hand | fill | +0.00, -1.30 | N |
+| Can filler, Mark 1 | set cans on the round table | +0.00, -1.30 | N |
+| Can closer, by hand | turn the crank | +0.10, -0.80 | N |
+| Can closer, Mark 1 | top up the lids | +0.00, -0.80 | N |
+| Cooker, by hand | feed the fire, lift the lid | -0.42, -1.30 | N |
+| Cooker, Mark 1 | feed the fire | -0.30, -1.30 | N |
+
+- **Blocks:** the whole footprint, but the scale has a gap: its front middle square is free, that is where one stands. Its `blocks` is a list of three boxes.
+- **Mark 1 runs** on run0 to run7, 125 ms, in step with all belts. `bare`, `cold` or `empty` is the machine with nothing on it. To show it stopped, hold a row.
+- **Power:** `power` is where its axle meets the crank or the next axle. How the push passes from piece to piece is the game side's rule.
+- **Goods:** `fishTray` rides the belts. A machine changes its row: cod to fillets at the fillet table, open to full at the filler, full to shut at the closer. `fishBox` leaves the packing table, `canCase` holds twelve cans.
+- **Can closer by hand:** turn0 to turn3, 140 ms; three rounds close one can. The hand's place is given for each.
+- **Mirrors:** none of these may be mirrored.
+
+**Goods that go under something.** `over_...` is the part of a Mark 1 that stands before the goods. Draw the machine, then its goods, then this picture with its own pivot on the same point. The fillet table needs none.
+A tray within 0.30 m of a machine's end sorts as on a belt, but never behind a machine or belt it touches. Trays inside the cooker need no picture.
+
+**The fire** is a lamp, `lamps`, colour #ff9a4a, reaching 2.5 m. `glow_...` is the fire alone, for the night.
+
+| Sheet | Cell | Pivot | Rows | Packed |
+|---|---|---|---|---|
+| `over_scaleMark1` | 78 x 35 | 39, 47 | run0 to run7 | 171 KB |
+| `over_packMark1` | 90 x 72 | 45, 64 | bare, run0 to run7 | 456 KB |
+| `over_fillerMark1` | 66 x 51 | 33, 51 | bare, run0 to run7 | 237 KB |
+| `over_closerMark1` | 60 x 40 | 30, 44 | bare, run0 to run7 | 169 KB |
+| `over_cookerMark1` | 82 x 63 | 41, 57 | cold, run0 to run7 | 363 KB |
+| `glow_cookerHand` | 49 x 26 | 34, 8 | open, shut | 20 KB |
+| `glow_cookerMark1` | 40 x 23 | 27, 10 | run0 to run7 | 58 KB |
+
+**A layout that works,** on the shelter's 12 x 5 squares: `FISH` and `CANS` in `lib/scene.cjs`. Checked: nothing overlaps and every working place is free.
 
 ## Outside this folder, not touched
 
-- The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet.
+- The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet. Cutting, weighing, filling cans, turning the closer and feeding the fire borrow the same two.
 - A pushing pose, asked for below.
 - Rows for these pieces in the set-piece catalogue, and ids. None are proposed here.
 

@@ -1,8 +1,9 @@
-# Working floor 1: the first line, its shelter, and moving things
+# Working floor 1: the first line, its shelter, moving things, the fish line and the can line
 
 Six pieces of a small clam line that the player lays out square by square: wash trough, belt, packing table, crate stand, crank with its weight, and a
 nail for the clipboard. With them the trays, the packed layer and the clam crate. Drawn at all eight headings. Then the open shelter
-the line stands in, and what shows while the player moves a piece. These are steps 1 to 3 of the working floor; the
+the line stands in, and what shows while the player moves a piece. Then the first fish line and the can line, every
+machine by hand and as Mark 1. These are steps 1 to 4 of the working floor; the
 plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art/working-floor-1-intake.md`. Nothing here has been run in the game.
 
 ![The first line, working](review/01-the-first-line.png)
@@ -17,6 +18,7 @@ plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art
 | `06-the-clipboard` | on its nail and in the hand |
 | `07-running.gif` | the line running |
 | `08-the-shelter` | the shelter in the cannery's yard, roof on, roof lifted, at night, and turned |
+| `10-fish-and-cans` | both lines in the shelter, straight and turned, and each machine by hand beside its Mark 1 |
 | `09-moving-things` | the piece fits, does not fit, both without colour, where to push, the turning arrow |
 
 ## Run it
@@ -24,9 +26,9 @@ plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art
 Node 18 or newer, nothing to install. Pull the ground picture the sheets use first: `git lfs pull --include="Assets/_Project/Art/Terrain/Grass.png,Assets/_Project/Art/Sprites/Buildings/Village/Village_stPetersCannery.png"`.
 
 ```
-node bake.cjs            # sprites/, data/pieces.json and data/shelter.json, a few seconds
+node bake.cjs            # sprites/, data/pieces.json and data/shelter.json, about 20 seconds; before sheets and checks
 node sheets.cjs          # review/, all of them; node sheets.cjs 03 for one, 07 for the moving picture
-node checks.cjs          # thirteen checks
+node checks.cjs          # fourteen checks, about a minute; or side by side: 1/4, 2/4, 3/4, 4/4
 node checks.cjs spoil    # spoils the work once for each check and shows that it notices
 ```
 
@@ -38,6 +40,7 @@ node checks.cjs spoil    # spoils the work once for each check and shows that it
 | `carry-shellfish-kit` | the lobster crate's length, width, weathered wood and rope handles; the clam tote's clam colours; the rule that no patch is under a few pixels |
 | the first shed of pull request 2033 | its floor of 1 m squares, drawn again here for the sheets only; its lettering for the sheets, copied as `lib/letters.cjs` |
 | `wharf-building-kit-v2` | the ruined cannery on sheet 08, its baked picture as the game has it; the shelter takes its colours from it |
+| `catch-storage-1` | the cod and the fillets, the game's own, laid on tables and in trays by the way they point |
 | `character/rig13` with its people and clips | the people on the sheets. It is rig 12's own body and clips, taken further, and what the newest rooms use |
 
 Those kits are loaded, never changed. New: turning by 45 degrees (the shop fittings turn by quarters only), and the pieces.
@@ -48,5 +51,6 @@ Those kits are loaded, never changed. New: turning by 45 degrees (the shop fitti
 - One sheet a piece: a column is the way the show face looks (N NE E SE S SW W NW), a row is a state. Every cell of a sheet has the same size and the same pivot.
 - Every working top is 0.72 m high, so a tray slides from trough to belt to table.
 - The belt has no raised sides. Goods can be drawn on top of it at any heading.
+- `lib/lines.cjs` holds the machines of step 4 and their goods. `lib/scene.cjs` has the two lines laid out (`FISH`, `CANS`) and reads the finished sheets.
 - `lib/shelter.cjs` is the shelter: one sheet a heading, six layers in a column. `lib/moving.cjs` has the chalk marks, the ghosts and the push places; a ghost is made from the piece's own picture, so it always has its shape.
 - Nothing is random: a repeat run gives the same bytes.

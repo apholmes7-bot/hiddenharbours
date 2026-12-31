@@ -1,13 +1,14 @@
 'use strict';
 /* scene.cjs: a floor at any heading with pieces, goods and people on it, put together the way the game would: every picture is drawn whole,
    back to front by its sort point. Nothing is cut to fit. People: character/rig13 as it is (rig 12's bodies and clips and more). */
-const D = require('./draw.cjs'), B = require('../bake.cjs'), P = require('./pieces.cjs'), I = require('../../catch-storage-1/lib/img.cjs'), F = require('../../nmc-rooms-1/lib/people.cjs'), RAMP = require('./ramps.cjs');
-let A = null; const art = () => A || (A = B.all());
+const { LINES } = require('./lines.cjs'), D = require('./draw.cjs'), B = require('../bake.cjs'), P = require('./pieces.cjs'), I = require('../../catch-storage-1/lib/img.cjs'), F = require('../../nmc-rooms-1/lib/people.cjs'), RAMP = require('./ramps.cjs');
+/* the finished sheets, as they lie in sprites/: bake first */
+let A = null; const art = () => { if (!A) { const J = JSON.parse(require('fs').readFileSync(__dirname + '/../data/pieces.json', 'utf8')).pieces; A = {}; for (const k of Object.keys(J)) { let sheet = null; A[k] = { data: J[k], get sheet() { return sheet || (sheet = I.read(__dirname + '/../sprites/' + k + '.png')); } }; } } return A; };
 function pic(key, state, h) { const a = art()[key], c = a.data.cell, j = a.data.rows.indexOf(state); if (j < 0) throw new Error(key + ' has no state ' + state); const im = I.sub(a.sheet, h * c.w, j * c.h, c.w, c.h); im.px = a.data.pivot.x; im.py = a.data.pivot.y; return im; }
 /* goods lie on a belt or a table, so they sort in front of the piece under them and of the next square, and behind whoever stands before it */
 const LIFT = [0.72, 0.55];
 /* the floor's own turn: `face` is the way its near side looks. at(e, n) is a point of the floor in metres from the floor's middle */
-function scene(w, h, cx, cy, face, o) { o = o || {}; const im = I.make(w, h, o.bg || '#6f7a4c'), list = [], h0 = face, at = (e, n) => D.turn(e, n, h0), px = (e, n, z) => { const [a, b] = at(e, n); return [Math.round(cx + a * 32), Math.round(cy - (b * D.SE + (z || 0) * D.CE) * 32), b]; };
+function scene(w, h, cx, cy, face, o) { o = o || {}; const im = I.make(w, h, o.bg || '#6f7a4c'), list = [], MACH = [], h0 = face, at = (e, n) => D.turn(e, n, h0), px = (e, n, z) => { const [a, b] = at(e, n); return [Math.round(cx + a * 32), Math.round(cy - (b * D.SE + (z || 0) * D.CE) * 32), b]; };
   const put = (p, e, n, z, bias) => { const q = px(e, n, z); list.push({ y: -(q[2] - (bias || 0)), i: list.length, im: p, x: q[0], sy: q[1] }); };
   const slab = (im2, y) => { const q = px(0, 0, 0); list.push({ y, i: list.length, im: im2, x: q[0], sy: q[1] }); };
   const api = { im, at, px, own: (f) => (f + face + 4) % 8,
@@ -17,8 +18,8 @@ function scene(w, h, cx, cy, face, o) { o = o || {}; const im = I.make(w, h, o.b
     shelter(inside, glow) { const s = B.shelter(face), l = s.layers; I.over(im, l.floor, cx - l.floor.px, cy - l.floor.py); slab(l.far, -90); slab(l.front, 90); if (!inside) { slab(l.near, 91); slab(l.roof, 92); } if (glow) api.glow = [l.glow, cx - l.glow.px, cy - l.glow.py]; return api; },
     mark(key, state, e, n, own, z) { const p = pic(key, state, (face + (own || 0)) % 8), q = px(e, n, z || 0); if (z) put(p, e, n, z, 3); else I.over(im, p, q[0] - p.px, q[1] - p.py); return api; },
     /* a piece stands with its show face `own` eighths clockwise from the floor's own near side (0, 2, 4, 6) */
-    piece(key, state, e, n, own) { put(pic(key, state, (face + (own || 0)) % 8), e, n, 0); return api; },
-    goods(key, state, e, n, z, own) { put(pic(key, state, (face + (own || 0)) % 8), e, n, z, LIFT[face & 1]); return api; },
+    piece(key, state, e, n, own) { put(pic(key, state, (face + (own || 0)) % 8), e, n, 0); const L = LINES[key], y = list[list.length - 1].y; if (L && L.job) { const q = (own || 0) & 2 ? [L.squares[1], L.squares[0]] : L.squares; MACH.push({ e, n, w: q[0] / 2, d: q[1] / 2, y }); if (art()['over_' + key]) { put(pic('over_' + key, state, (face + (own || 0)) % 8), e, n, 0); list[list.length - 1].y = y + 2e-6; } } return api; },
+    goods(key, state, e, n, z, own) { put(pic(key, state, (face + (own || 0)) % 8), e, n, z, LIFT[face & 1]); const g = list[list.length - 1]; for (const m of MACH) { const a = Math.abs(e - m.e), b = Math.abs(n - m.n); if (a < m.w + 0.3 && b < m.d) g.y = a < m.w - 0.3 ? m.y + 1e-6 : Math.max(g.y, m.y + 1e-6); } return api; },
     /* a person looking `looks` (N is away from the near side), on the floor's own compass */
     person(who, clip, frame, e, n, looks, held) { const d = (looks + face + 4) % 8, f = F.figure(who, D.DIRS[d], clip, frame), g = held && pic(held, 'held', d); const back = d === 0 || d === 1 || d === 7;
       if (g) { const [x, y] = D.turn(0, -0.30, d); const m = { w: 100, h: 110, rgba: I.make(100, 110).rgba, px: 50, py: 95 }, s = () => I.over(m, g, 50 - g.px + Math.round(x * 32), 95 - g.py - Math.round((y * D.SE + 0.98 * D.CE) * 32)); if (back) s(); I.over(m, f, 50 - f.px, 95 - f.py); if (!back) s(); put(m, e, n, 0); } else put(f, e, n, 0); return api; },
@@ -28,4 +29,9 @@ function scene(w, h, cx, cy, face, o) { o = o || {}; const im = I.make(w, h, o.b
 function line(s, f, de, dn) { const S0 = s; de = de || 0; dn = dn || 0; s = { piece: (k, t, e, n, o) => (S0.piece(k, t, e + de, n + dn, o), s), goods: (k, t, e, n, z, o) => (S0.goods(k, t, e + de, n + dn, z, o), s) }; const g = f / 8 * 0.5, z = P.TOP; f %= 8; const k = 'run' + f;
   s.piece('washTrough', 'muddy', -3, 0.5).piece('beltStraight', k, -1.5, 0.5).piece('beltStraight', k, -0.5, 0.5).piece('beltStraight', k, 0.5, 0.5).piece('packingTable', 'work', 2, 0.5).piece('crateStand', 'fill2', 3.5, 0.5).piece('crank', 'half' + f, -0.5, -0.5); if (!de) s.piece('nailPost', 'hung', -1.5, -1.5);
   s.goods('trayGoods', 'rinsed', -1.65 + g, 0.5, z).goods('trayGoods', 'rinsed', -0.15 + g, 0.5, z); return S0; }
-module.exports = { scene, line, pic, art, I, D, P, F };
+/* the two lines of step 4, all Mark 1, on the shelter's 12 x 5 squares: [piece, its state, e, n, own turn, who works there] */
+const FISH = [['scaleMark1', 'run', -4.5, 1, 0], ['beltStraight', 'run', -2.5, 1, 0], ['filletMark1', 'run', -0.5, 0.5, 0], ['beltStraight', 'run', 1.5, 1, 0], ['packMark1', 'run', 4, 0.5, 0], ['crank', 'half', -2.5, 0, 0], ['iceHand', 'full', 2.5, -1.5, 2]];
+const CANS = [['fillerMark1', 'run', -4, 0.5, 0], ['beltStraight', 'run', -2.5, 1, 0], ['closerMark1', 'run', -1, 1, 0], ['beltStraight', 'run', 0.5, 1, 0], ['cookerMark1', 'run', 2.5, 0.5, 0], ['beltEnd', 'run', 4.5, 1, 0], ['crank', 'half', 0.5, 0, 0]];
+const setUp = (s, L, f) => { for (const [k, st, e, n, o] of L) s.piece(k, st === 'run' ? 'run' + f % 8 : st === 'half' ? 'half' + (7 - f % 8) : st, e, n, o); return s; };
+const onBelt = (s, list, f) => { for (const [k, e, n] of list) s.goods('fishTray', k, e + f / 16, n, P.TOP); return s; };
+module.exports = { FISH, CANS, setUp, onBelt, scene, line, pic, art, I, D, P, F };

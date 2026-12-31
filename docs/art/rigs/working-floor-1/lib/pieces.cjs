@@ -136,4 +136,4 @@ const PIECES = {
   packedLayer: { name: 'Packed layer', group: 'goods', size: [0.68, 0.48, 0.04], states: [{ key: 'half', make: () => solo((C) => layer(C, 0, 0, 0, 0.34, 0.24, 0.5)) }, { key: 'whole', make: () => solo((C) => layer(C, 0, 0, 0, 0.34, 0.24)) }], solid: 'none' },
   clamCrate: { name: 'Clam crate, on the floor or carried', group: 'goods', size: [0.90, 0.60, 0.46], states: ['0', '1', '2', '3', '4', 'shut'].map((k) => ({ key: k === 'shut' ? k : 'fill' + k, make: () => solo((C) => crate(C, 0, 0, 0, k === 'shut' ? 4 : +k, k === 'shut')) })), hands: [{ e: -0.45, n: 0, z: 0.3, what: 'rope handle' }, { e: 0.45, n: 0, z: 0.3, what: 'rope handle' }], solid: 'whole' },
 };
-module.exports = { PIECES, TOP, STAND, CR, FR, tray };
+module.exports = { PIECES, TOP, STAND, CR, FR, tray, canvas, bolts, planks, hsh, mod, S1, seq };

@@ -31,6 +31,7 @@ function bar(C, a, b, t, mat, o) { const d = [0, 1, 2].map((i) => b[i] - a[i]), 
   for (let i = 0; i < 4; i++) { const p = ring[i], q = ring[(i + 1) % 4]; face(C, [at(a, ...p), at(b, ...p), at(b, ...q), at(a, ...q)], mat, o); } face(C, ring.map((r) => at(a, ...r)), mat, o); face(C, ring.map((r) => at(b, ...r)), mat, o); }
 /* an upright drum of k sides */
 function drum(C, e, n, r, z0, z1, k, mat, o) { o = o || {}; const P = (i, z) => { const a = (i + 0.5) / k * 2 * Math.PI; return [e + Math.cos(a) * r, n + Math.sin(a) * r, z]; }, top = []; for (let i = 0; i < k; i++) { face(C, [P(i, z0), P(i + 1, z0), P(i + 1, z1), P(i, z1)], mat, o); top.push(P(i, z1)); } if (o.open !== true) face(C, top, o.top || mat, o); }
+/* a stamp may also be a finished picture, pic(heading), laid flat with its middle on the point: the game's own fish */
 /* a stamp: whole pixels that stand on a point and always face the camera, as the shop fittings' goods do. rows: digits are steps of `mat` */
 function stamp(C, e, n, z, rows, mat) { C.stamps.push({ e, n, z, rows, mat }); }
 
@@ -47,11 +48,13 @@ function render(C, h, cell, o) { o = o || {}; const W = cell.w, H = cell.h, zb =
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const X = x + 0.5 + EPS - A[0], Y = y + 0.5 + EPS - A[1], u = (X * (D[1] - A[1]) - (D[0] - A[0]) * Y) / det, v = ((B[0] - A[0]) * Y - X * (B[1] - A[1])) / det; if (u < -1e-9 || v < -1e-9 || u + v > 1 + 1e-9) continue;
         let m = f.mat, t = st; if (f.paint) { const a = f.v[0], b = f.v[k], c = f.v[k + 1], r = f.paint(...[0, 1, 2].map((j) => a[j] + u * (b[j] - a[j]) + v * (c[j] - a[j])), x - cell.px, y - cell.py); if (r === null) continue; if (typeof r === 'number') t += r; else if (r) { m = r[0]; t = r[1]; } }
         put(x, y, A[2] + u * (B[2] - A[2]) + v * (D[2] - A[2]), colour(m, t)); } } }
-  for (const q of C.stamps) { const [e, n] = turn(q.e, q.n, h), k = q.rows.length, w = q.rows[0].length, x = Math.round(cell.px + e * S - w / 2), y = Math.round(cell.py - (n * SE + q.z * CE) * S), d = depth(n, q.z);
+  for (const q of C.stamps) if (q.pic) { const [e, n] = turn(q.e, q.n, h), p = q.pic(h), x = Math.round(cell.px + e * S - p.w / 2), y = Math.round(cell.py - (n * SE + q.z * CE) * S - p.h / 2), d = depth(n, q.z); for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) { const k = (j * p.w + i) * 4; if (p.rgba[k + 3] > 127) put(x + i, y + j, d + 0.06 + (p.h - j) / S * 0.5, 0x1000000 + (p.rgba[k] << 16 | p.rgba[k + 1] << 8 | p.rgba[k + 2])); } } else { const [e, n] = turn(q.e, q.n, h), k = q.rows.length, w = q.rows[0].length, x = Math.round(cell.px + e * S - w / 2), y = Math.round(cell.py - (n * SE + q.z * CE) * S), d = depth(n, q.z);
     q.rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.') put(x + i, y - k + j, d + (k - j - 0.5) / S / CE * SE + 0.02, colour(q.mat, +ch)); })); }
+  /* only what stands before the goods on a lane: lane = [e0, e1, middle, height] over the working top z */
+  if (o.lane) { const [e0, e1, c, z0, hh] = o.lane, V = bag(); box(V, e0, e1, c - 0.24, c + 0.24, z0 + 0.004, z0 + hh, 'wfFit'); const v = render(V, h, cell, { clean: false, zb: true }).zb; for (let i = 0; i < W * H; i++) if (v[i] < -1e8 || zb[i] <= v[i] + 0.004) ink[i] = 0; }
   if (o.clean !== false) tidy(ink, W, H, o.min || 3);
   const rgba = new Uint8Array(W * H * 4); ink.forEach((c, i) => { if (c) rgba.set([c >> 16 & 255, c >> 8 & 255, c & 255, 255], i * 4); });
-  return { w: W, h: H, px: cell.px, py: cell.py, rgba }; }
+  return { w: W, h: H, px: cell.px, py: cell.py, rgba, zb: o.zb && zb }; }
 
 /* no dots: a patch of one colour smaller than `min` pixels takes the colour it shares most edge with (the carry kit's rule) */
 function tidy(ink, W, H, min) { for (let round = 0; round < 24; round++) { const id = new Int32Array(W * H).fill(-1); let changed = false;
