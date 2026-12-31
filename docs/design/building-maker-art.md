@@ -1,7 +1,7 @@
 # The building maker: the art
 
 The player buys an empty lot and designs the building that goes on it. This page is about the drawing side only.
-Pictures: `docs/art/rigs/building-maker-1/review/`. Status: **step 1 of 7, waiting for the director's judgement.** Nothing is in the game.
+Pictures: `docs/art/rigs/building-maker-1/review/`. Status: **steps 1 to 4 of 7 are done.** Nothing is in the game.
 
 It serves P2 (Dory to Dynasty: a place of your own that grows) and P3 (Living Working Coast: it must look as if it always stood there).
 
@@ -11,7 +11,7 @@ The player's choices become a short list, at most about 500 letters for the twel
 rectangles on the 1 m squares, a roof on each, windows laid out by a rhythm. Then it draws that model from any of eight sides. A roof always
 closes, because each roof is a few tilted planes and the lowest one wins; two roofs that meet simply cut each other.
 
-## The proposal, as built. None of this is ruled yet
+## The proposal, as built
 
 | Choice | As built | Easy to change |
 |---|---|---|
@@ -21,23 +21,29 @@ closes, because each roof is a few tilted planes and the lowest one wins; two ro
 | Roof | gable, hip, gambrel, saltbox, single slope, flat, lean-to | slopes, overhang |
 | Windows | a rhythm for each wall, a shape, then one window moved a square or taken out | spacing, sizes |
 | Doors | front, back, goods (swing, or roll-up), serving hatch, a loft door upstairs | sizes |
-| Extras | chimney, stove pipe, porch, awning, sign board, lamp, flower boxes, outside stair | sizes |
+| Stairs | straight (1 x 4) or turned (2 x 3 corner), against a wall; the best place, or one of three offered, or the player's own | where it prefers to stand |
+| Extras | chimney, stove pipe, porch, awning, sign board, lamp, flower boxes, outside stair, dormers | sizes |
 
 Upstairs windows stand over those below. A window that would hit a corner, a roof line, a door, a porch or an outside stair is left out.
 The numbers stand together in `NUM` and `SIZE` at the head of `buildingMaker.js`.
 
 ## Order of the work
 
-1. **Twelve buildings from twelve lists: done, to be judged.**
-2. Eight pictures of one building growing choice by choice.
-3. The whole output: night light, roof and near walls as layers, each floor by itself, footprint, door, stair and lamp places.
-4. A rule and a check for everything that could go wrong, then 300 random buildings.
+1. **Twelve buildings from twelve lists: done, and accepted.**
+2. **One building growing choice by choice: done** (`review/03`, and `05` for windows and stairs).
+3. **The whole output: done** (`review/04`): day, night light, roof, near walls, each floor by itself, and the description for the game.
+4. **A rule and a check for everything, on 300 random buildings: done.** All fifteen rules hold; the 40 strangest are in `review/06` and `07`.
 5. Building stages, and weathered after ten years.
 6. Bare rooms.
 7. Time, memory and what the save must hold.
 
-## Open questions
+## Settled by the director
 
-1. **Does the hand match?** Recommended: go on if the twelve can stand in the same street as the three marked TODAY.
-2. **Dormers?** They are the clearest thing today's houses have and these do not. Recommended: yes, as one extra, before step 4.
-3. **Roof pitch as a choice?** Recommended: keep low, normal and steep; it is what tells the net loft from the cottage.
+- The hand matches well enough to go on.
+- Dormers are a choice.
+- Roof pitch (low, normal, steep) stays a choice.
+
+## What the 40 strangest showed
+
+Mended: porches that half covered a window; tin seams and wall shingles that broke into dots on a slant; doors that did not fit under a low eave; stairs with no place.
+Left alone, because a player chose it: tall narrow buildings, and big walls with no windows. They look bare, not broken.
