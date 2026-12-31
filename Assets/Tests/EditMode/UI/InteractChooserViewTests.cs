@@ -449,6 +449,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
         public void WithNoQuestion_TheListIsThePanelItAlwaysWas_EvenAfterOneThatAsked()
         {
             InteractChooserView view = NewView(ControlDevice.KeyboardMouse, out GameObject go);
+            GameObject freshGo = null;
             try
             {
                 OpenAndAdvance();           // the same list, before any question: as wide as its own longest row
@@ -470,6 +471,23 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 Assert.AreEqual("", InteractChooser.Heading);
                 Assert.IsFalse(view.ShownHeading.gameObject.activeInHierarchy, "no empty line either");
                 Assert.AreEqual(always, view.ShownWidth, 0.001f, "nor the question's width");
+
+                string longest = "";
+                for (int i = 0; i < 3; i++)
+                {
+                    string row = view.ShownRow(i);
+                    TestContext.WriteLine($"row {i + 1}: '{row}', {row.Length} characters");
+                    if (row.Length > longest.Length) longest = row;
+                }
+                TestContext.WriteLine($"panel {view.ShownWidth}, never under {InteractChooserLayout.MinPanelWidth}");
+                Assert.AreEqual(InteractChooserLayout.PanelWidth(InteractChooserLayout.EstimateTextUnits(longest)),
+                    view.ShownWidth, 0.001f, "as wide as its own longest row asks");
+
+                InteractChooserView fresh = NewView(ControlDevice.KeyboardMouse, out freshGo);
+                fresh.Tick();
+                Assert.IsTrue(fresh.IsShowing, "a list on a panel that never asked anything");
+                Assert.AreEqual(fresh.ShownPanel.sizeDelta, view.ShownPanel.sizeDelta, "the same width and height");
+                Assert.AreEqual(fresh.ShownPanel.anchoredPosition, view.ShownPanel.anchoredPosition, "in the same place");
                 Assert.AreEqual(InteractChooserLayout.PanelHeight(3), view.ShownPanel.sizeDelta.y, 0.001f);
                 Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition().y - InteractPopupLayout.PanelHeight,
                     Within(view.ShownPanel).yMin, 1f, "on the popup's foot");
@@ -477,7 +495,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
                     Assert.AreEqual(InteractChooserLayout.TextAnchoredPosition(i),
                         view.ShownPanel.Find("Row" + (i + 1)).GetComponent<RectTransform>().anchoredPosition);
             }
-            finally { ActiveControlDevice.Reset(); Object.DestroyImmediate(go); }
+            finally { ActiveControlDevice.Reset(); Object.DestroyImmediate(go); Object.DestroyImmediate(freshGo); }
         }
 
         // =====================================================================================
