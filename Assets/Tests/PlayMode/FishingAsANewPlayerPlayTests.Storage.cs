@@ -168,6 +168,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(_hands.TryPeekHand(out _), "and he still has it");
             yield return TapAndSee();
             Assert.AreEqual(1, bucket.UsedUnits, "in with one tap");
+            Assert.AreEqual((0, 1), (_freshIntoAHold, _shownInHand), "heard as caught once, when it came into his hand");
             Assert.IsFalse(InteractChooser.IsOpen);
             Assert.AreEqual(fish.SpeciesId, bucket.Items[0].SpeciesId);
             yield return Frames(30);

@@ -232,6 +232,7 @@ namespace HiddenHarbours.UI
             EventBus.Subscribe<MoneyChanged>(OnMoneyChanged);
             EventBus.Subscribe<CatchSold>(OnCatchSold);
             EventBus.Subscribe<FishCaught>(OnFishCaught);
+            EventBus.Subscribe<CatchShownInHand>(OnCatchShown);
             EventBus.Subscribe<ShellPhaseChanged>(OnShellPhaseChanged);
             EventBus.Subscribe<TrailerCaptureChanged>(OnTrailerCaptureChanged);
             EventBus.Subscribe<ActiveVehicleChanged>(OnActiveVehicleChanged);
@@ -245,6 +246,7 @@ namespace HiddenHarbours.UI
             EventBus.Unsubscribe<MoneyChanged>(OnMoneyChanged);
             EventBus.Unsubscribe<CatchSold>(OnCatchSold);
             EventBus.Unsubscribe<FishCaught>(OnFishCaught);
+            EventBus.Unsubscribe<CatchShownInHand>(OnCatchShown);
             EventBus.Unsubscribe<ShellPhaseChanged>(OnShellPhaseChanged);
             EventBus.Unsubscribe<TrailerCaptureChanged>(OnTrailerCaptureChanged);
             EventBus.Unsubscribe<ActiveVehicleChanged>(OnActiveVehicleChanged);
@@ -728,7 +730,8 @@ namespace HiddenHarbours.UI
         // ---- catch card (VS-14: a brief celebration on landing a fish) ----------------------
         // ADDITIVE: this is a separate label and timer; it never touches the money/payout path.
 
-        private void OnFishCaught(FishCaught e) => ShowCatchCard(e.Item);
+        private void OnFishCaught(FishCaught e) { if (e.Fresh) ShowCatchCard(e.Item); }
+        private void OnCatchShown(CatchShownInHand e) => ShowCatchCard(e.Item);
 
         private void ShowCatchCard(in CatchItem item)
         {

@@ -466,7 +466,8 @@ namespace HiddenHarbours.Player
             // re-read the container on it, the onboarding director counts clams with it, the deck
             // presenters re-stack. Without it a clam dug the new way would be in the pail and invisible to
             // every one of them.
-            EventBus.Publish(new FishCaught(item));
+            // Moved, not caught: the catch was announced when it came into his hand.
+            EventBus.Publish(new FishCaught(item, fresh: false));
 
             return true;
         }
