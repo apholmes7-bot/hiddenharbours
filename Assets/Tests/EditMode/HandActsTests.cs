@@ -21,6 +21,7 @@ namespace HiddenHarbours.Tests.EditMode
             public bool Close = true, Leaving;
             public InteractActor Actor;
             public bool IsReaching => Run.Active;
+            public ICarrier Hands { get; set; }
 
             public bool TryReach(in HandReach reach, HandDeed deed)
             {
@@ -61,6 +62,7 @@ namespace HiddenHarbours.Tests.EditMode
             GameServices.Hands = _hands;
             GameServices.CatchHands = _hands;
             _him = new Somebody { Actor = Actor };
+            _him.Hands = _hands;
             HandActs.Register(InteractActor.LocalPlayerKey, _him);
         }
 
@@ -112,6 +114,14 @@ namespace HiddenHarbours.Tests.EditMode
         private bool Press(IInteractable on, int action = -1) => InteractVerb.Perform(on, action, Actor);
 
         // ---- the table -------------------------------------------------------------------------------
+
+        [Test]
+        public void TheHandsAreThoseOfWhoeverActs()
+        {
+            var other = new InteractActor(Vector2.zero, Vector2.up, InteractContext.OnFoot, "player.other");
+            Assert.AreSame(_hands, HandActs.HandsOf(Actor));
+            Assert.IsNull(HandActs.HandsOf(other), "nobody else's hands stand in for his");
+        }
 
         [Test]
         public void Every_place_a_hand_can_go_has_its_movement_and_its_moment()

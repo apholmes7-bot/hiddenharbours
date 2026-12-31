@@ -215,7 +215,7 @@ namespace HiddenHarbours.Player
         {
             CarriableCatch held = HeldCatch();
             bool goesIn = held != null && UsedUnits < CapacityUnits;
-            reach = goesIn ? CarryHands.FishInto(held, this) : default;
+            reach = goesIn ? CarryHands.FishInto(actor, held, this) : default;
             return goesIn;
         }
 

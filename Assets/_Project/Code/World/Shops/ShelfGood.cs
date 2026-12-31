@@ -137,15 +137,15 @@ namespace HiddenHarbours.World
         public string VerbLabel => _label;
 
         /// <inheritdoc/>
-        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach) => TryReachIt(WorldPosition, out reach);
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach) => TryReachIt(actor, WorldPosition, out reach);
 
         // His hand goes to it whenever the press would buy it; a refusal is said at once.
-        internal bool TryReachIt(Vector2 shelf, out HandReach reach)
+        internal bool TryReachIt(in InteractActor actor, Vector2 shelf, out HandReach reach)
         {
             reach = new HandReach(HandMove.Take, HandPlace.Waist, shelf);
             if (!_quoted || _soldOut || (GameServices.Wallet != null && GameServices.Wallet.Money < _price)) return false;
             if (_needsFreeHand && !HasFreeHand()) return false;
-            IShoppingBagHands bag = _bag != null ? GameServices.BagHands : null;
+            IShoppingBagHands bag = _bag != null ? HandActs.HandsOf(actor) as IShoppingBagHands : null;
             ShoppingBagRefusal room = bag != null ? bag.CanBag(_bag) : ShoppingBagRefusal.None;
             return room != ShoppingBagRefusal.BagFull && room != ShoppingBagRefusal.BagElsewhere && room != ShoppingBagRefusal.HandsFull;
         }

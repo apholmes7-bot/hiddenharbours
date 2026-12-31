@@ -43,21 +43,22 @@ namespace HiddenHarbours.Player
         {
             reach = default;
             Offer asked = Asked(freezer);
+            var hands = HandActs.HandsOf(actor) as CarryHands;
             CarriableCatch fish = ClamBucket.HeldCatch();
             if (asked == Offer.Put && fish != null && fish.WouldTakePress(actor)) return false;
-            if (asked == Offer.None && (fish != null || (freezer.UsedUnits == 0 && !BeltHasCatch()))) return false;
-            HandMove move = asked == Offer.Put || (asked == Offer.None && fish == null && BeltHasCatch()) ? HandMove.Put : HandMove.Take;
-            reach = fish == null && TryAcross(freezer, move, out CatchItem across)
+            if (asked == Offer.None && (fish != null || (freezer.UsedUnits == 0 && !BeltHasCatch(hands)))) return false;
+            HandMove move = asked == Offer.Put || (asked == Offer.None && fish == null && BeltHasCatch(hands)) ? HandMove.Put : HandMove.Take;
+            reach = fish == null && TryAcross(hands, freezer, move, out CatchItem across)
                 ? new HandReach(move, HandPlace.Waist, chest.WorldPosition, in across)
                 : new HandReach(move, HandPlace.Waist, chest.WorldPosition, fish);
             return true;
         }
 
         // The first of what the press will move, and only when it will move one.
-        private static bool TryAcross(IHold freezer, HandMove move, out CatchItem item)
+        private static bool TryAcross(CarryHands hands, IHold freezer, HandMove move, out CatchItem item)
         {
             item = default;
-            if (!(GameServices.Hands is CarryHands hands) || hands == null || !hands.TryGetComponent(out ClamBucket belt)) return false;
+            if (hands == null || !hands.TryGetComponent(out ClamBucket belt)) return false;
             IHold pail = PailIn(hands);
             IHold from = move == HandMove.Take ? freezer : pail != null && pail.UsedUnits > 0 ? pail : belt;
             IHold into = move == HandMove.Put ? freezer : pail ?? belt;
@@ -66,8 +67,8 @@ namespace HiddenHarbours.Player
             return true;
         }
 
-        private static bool BeltHasCatch()
-            => GameServices.Hands is Component c && c != null && c.TryGetComponent(out ClamBucket belt) && belt.UsedUnits > 0;
+        private static bool BeltHasCatch(CarryHands hands)
+            => hands != null && hands.TryGetComponent(out ClamBucket belt) && belt.UsedUnits > 0;
 
         internal static bool LeftToTheFish(IHold freezer, in InteractActor actor)
             => Asked(freezer) == Offer.Put && ClamBucket.HeldCatch() is CarriableCatch fish

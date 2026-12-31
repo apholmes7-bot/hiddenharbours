@@ -187,7 +187,7 @@ namespace HiddenHarbours.Player
             {
                 case Act.Stow:
                     if (Into == null || (action < 0 && WouldTakePress(actor))) return false;
-                    reach = CarryHands.FishInto(this, Into);
+                    reach = CarryHands.FishInto(actor, this, Into);
                     return true;
                 case Act.SetDown: return _hands.TryReachForFish(this, onDeck, out reach);
                 case Act.OtherHand:
@@ -239,7 +239,7 @@ namespace HiddenHarbours.Player
                 _pressed = false;
                 IInteractable into = Into;
                 if (into == null) return;
-                HandActs.Do(_presser, CarryHands.FishInto(this, into),
+                HandActs.Do(_presser, CarryHands.FishInto(_presser, this, into),
                             (in InteractActor now) =>
                             {
                                 if (this == null || !_hasItem || _onGround || !HasCarrier || !StillBy(into, now)) return;

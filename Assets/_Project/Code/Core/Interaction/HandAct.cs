@@ -94,6 +94,9 @@ namespace HiddenHarbours.Core
     {
         bool IsReaching { get; }
 
+        /// <summary>What this body carries with: the hands that act, never whoever else is about.</summary>
+        ICarrier Hands { get; }
+
         /// <summary>Begin. False = this body cannot show it now, and the caller acts at once.</summary>
         bool TryReach(in HandReach reach, HandDeed atContact);
 
@@ -126,6 +129,9 @@ namespace HiddenHarbours.Core
             if (!Figures.TryGetValue(actor.PlayerKey, out IHandFigure f)) return null;
             return f is UnityEngine.Object o && o == null ? null : f;
         }
+
+        /// <summary>The hands of whoever is acting. Null = he has no body that reaches.</summary>
+        public static ICarrier HandsOf(in InteractActor actor) => FigureOf(actor)?.Hands;
 
         public static void Reset() => Figures.Clear();
 
