@@ -16,7 +16,7 @@ function state(t) { const bend = -0.9 * hump(3.1, 3.6, 4.4, 4.9, t) + 0.9 * hump
 const near = (list, v) => list.reduce((b, x, i) => Math.abs(x - v) < Math.abs(list[b] - v) ? i : b, 0);
 function pick(m, s) { const n = (a) => 'ride_' + m + '_' + a, N = C.ANIMS[n('on')].frames, q = R.AXES, f = (a, k) => ({ clip: n(a), frame: k });
   if (s.t < ON) return f('on', Math.min(N - 1, Math.floor(s.t / 0.04))); if (s.t >= OFF) return f('on', Math.max(0, N - 1 - Math.floor((s.t - OFF) / 0.04)));
-  const a = [[9.72, 0], [9.86, 1], [10.1, 2], [10.35, 3], [10.62, 4], [10.70, 5], [10.86, 6], [10.96, 7], [11.06, -1]]; for (let i = a.length - 2; i >= 0; i--) if (s.t >= a[i][0] && s.t < a[i + 1][0]) return f('air', a[i][1]);
+  const a = [[9.68, 0], [9.72, 1], [9.76, 2], [9.80, 3], [9.84, 4], [10.12, 5], [10.36, 6], [10.60, 7], [10.68, 8], [10.72, 9], [10.76, 10], [10.88, 11], [10.96, 12], [11.04, 13], [11.12, -1]]; for (let i = a.length - 2; i >= 0; i--) if (s.t >= a[i][0] && s.t < a[i + 1][0]) return f('air', a[i][1]);
   if (s.slide > 0.1) return f('slide', 5 + near([0.2, 0.4, 0.6, 0.8, 1], s.slide)); if (Math.abs(s.bend) > 0.125) return f('bend', 4 + Math.round(s.bend * 4));
   if (Math.abs(s.pace) > 0.25) return f('pace', near([-1, -0.5, 0.5, 1], s.pace)); return f('sit', Math.floor(s.t / 0.19) % 6); }
 const SAY = [[0, 'on'], [ON, 'rest'], [1.95, 'off we go'], [3.1, 'bend left'], [4.9, 'bend right'], [6.7, 'brake'], [7.6, 'slide'], [9.1, 'ramp'], [9.95, 'air'], [10.65, 'landing'], [11.2, 'stop'], [12.25, 'rest'], [OFF, 'off']];

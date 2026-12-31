@@ -62,13 +62,13 @@
     /* the machine leans and the rider with her; in a hard slide the bike is laid down and the trunk stays nearer upright over the pegs */
     const roll = bike ? 3 * sd - 11 * sd * q.slide : (15 + 3 * q.slide) * lean;
     I.pelvis.roll = roll * 0.35; I.pelvis.yaw = 5 * sd; I.pelvis.pitch = 2 + 10 * up + 8 * go - 8 * stop + 10 * q.sink;
-    I.spine.roll = roll * 0.40; I.chest.roll = roll * 0.25; I.spine.yaw = (-q.steer * M.bars.deg * 0.30) + 14 * q.back + (bike ? 0 : (7 + 9 * small) * sd * (1 + 0.6 * q.slide)); I.chest.yaw = (-q.steer * M.bars.deg * 0.34) + 16 * q.back;
+    I.spine.roll = roll * 0.40; I.chest.roll = roll * 0.25; I.spine.yaw = (-q.steer * M.bars.deg * 0.30) + 14 * q.back + (bike ? 0 : (7 + 9 * small) * sd * (1 + 0.6 * q.slide)); I.chest.yaw = (-q.steer * M.bars.deg * 0.50) + 16 * q.back;
     const grips = { L: gripAt(M, 'L', q.steer), R: gripAt(M, 'R', q.steer) };
     /* the trunk comes forward until both elbows have their bend: more bend speeding up and on a landing, straight arms on the brakes and in the air */
     const bend = lerp(M.bend, 0.99, Math.max(stop, up * (1 - q.sink) * 0.8)) - 0.16 * go - 0.26 * q.sink, want = M.pitch + 20 * go - 24 * stop + 6 * up + 30 * q.sink + 1.7 * br;
     const set = (deg) => { I.spine.pitch = deg * 0.58; I.chest.pitch = deg * 0.42; }, far = () => Math.max(...SIDES.map((s) => { const h = X.shoulder(I, K, s), g = grips[s]; return Math.hypot(h[0] - g[0], h[1] - g[1], h[2] - g[2]); }));
     /* on the brakes the trunk stays up and back behind straight arms, and the hips are what slide forward */
-    const most = stop > 0 ? lerp(36, 17, stop) : Math.max(want, bike ? 38 + 14 * go + 14 * q.sink : 36 + 14 * go + 14 * q.sink - 8 * Math.abs(sd)); let deg = want; set(deg); for (let i = 0; i < 60 && far() > arm * bend && deg < most; i++) set(deg += 1);
+    const most = stop > 0 ? lerp(36, 17, stop) : Math.max(want, bike ? 38 + 14 * go + 14 * q.sink : 36 + 14 * go + 14 * q.sink + 4 * Math.abs(sd)); let deg = want; set(deg); for (let i = 0; i < 60 && far() > arm * bend && deg < most; i++) set(deg += 1);
     /* past that the outer arm straightens, then the hips come forward on the saddle: the trunk never folds over the tank */
     for (let i = 0; i < (stop > 0 ? 26 : bike ? 8 : 24) && far() > arm * 0.985; i++) I.pelvis.p[1] += 0.012;
     for (let i = 0; i < 24 && far() > arm * 0.985 && deg < 52 + 10 * small; i++) set(deg += 1);
@@ -108,7 +108,7 @@
     slide: { frames: 10, ms: 60, q: (M, k) => slide(M, [-1, -0.8, -0.6, -0.4, -0.2, 0.2, 0.4, 0.6, 0.8, 1][k]), of: 'the slip: fifths of the most she slides, left then right; the foot goes out and comes in through them' },
     pace: { frames: 4, ms: 80, q: (M, k) => ({ pace: [-1, -0.5, 0.5, 1][k] }), of: 'the change of speed: hard on the brakes, half, half throttle, full' },
     back: { frames: 3, ms: 90, q: (M, k) => ({ back: [0.4, 0.8, 1][k], pace: -0.15 }), of: 'going backwards: the turn to look over the shoulder' },
-    air: { frames: 8, ms: 60, q: (M, k) => [{ up: 0.45, pace: 0.2 }, { up: 0.9 }, { up: 0.72 }, { up: 0.56 }, { up: 0.40, sink: 0.35 }, { up: 0.10, sink: 1 }, { up: 0.12, sink: 0.5 }, { up: 0.04, sink: 0.15 }][k], of: 'a bump or ramp: 0 rising, 1 stood at the lip, 2-3 in the air, 4 touching, 5 the sink, 6-7 coming up. Rough ground uses 0, 4 and 7' } };
+    air: { frames: 14, ms: 40, q: (M, k) => [{ up: 0.18 }, { up: 0.38 }, { up: 0.55 }, { up: 0.72 }, { up: 0.88 }, { up: 0.74 }, { up: 0.58 }, { up: 0.46, sink: 0.15 }, { up: 0.34, sink: 0.45 }, { up: 0.22, sink: 0.75 }, { up: 0.12, sink: 0.95 }, { up: 0.12, sink: 0.65 }, { up: 0.08, sink: 0.35 }, { up: 0.04, sink: 0.12 }][k], of: 'a bump or ramp: 0-3 rising, 4 stood at the lip, 5-6 in the air, 7 touching, 8-10 the sink, 11-13 coming up. Rough ground uses 0, 1 and 13' } };
 
   /* ================= getting on, and off (read backwards) ================= */
   /* rig 13's own mount, held to this machine, with its end carried over into the sit above so the ride begins on the same picture */
