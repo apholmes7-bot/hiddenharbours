@@ -110,7 +110,12 @@ written once per landed fish.
 rig names its angler's key (`AnglerKey`, default the local player). There is no single "the
 player" skill.
 
-## Saving (not done: needs the owner's yes)
+## Saving
+
+**Done 2026-12-31.** The skill is kept in the save's `PlayerSkills` list (there since v27, so no new save
+version): `RodSkillBook` starts from the player's row and writes it at every gain, and the next save on
+disk carries it. A new game starts at zero; a load goes on where it was. The text below is the state
+before that, kept for the reasoning.
 
 The skill is **session-only** in this change. It is held per game (bound to the live save
 object, so a load or a new game starts at zero) and never written to the save. With no game at

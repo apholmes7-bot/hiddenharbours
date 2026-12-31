@@ -141,6 +141,7 @@ namespace HiddenHarbours.Core
     {
         private readonly RodSkillDef _def;
         private readonly string _playerKey;
+        private readonly SaveData _save;   // null: a rig with no save file behind it
 
         public RodSkillProgress(RodSkillDef def, string playerKey = "", int experience = 0)
         {
@@ -150,6 +151,11 @@ namespace HiddenHarbours.Core
             Level = RodSkillMath.LevelFor(Experience, _def);
             Bonus = RodSkillMath.BonusAt(Level, _def);
         }
+
+        /// <summary>The skill as <paramref name="save"/> holds it. Every gain is written to its row, so the next
+        /// save on disk carries it.</summary>
+        public RodSkillProgress(RodSkillDef def, string playerKey, SaveData save)
+            : this(def, playerKey, def != null ? PlayerSkillRows.Experience(save, playerKey, def.Id) : 0) => _save = save;
 
         public int Experience { get; private set; }
         public int Level { get; private set; }
@@ -163,6 +169,7 @@ namespace HiddenHarbours.Core
             int gained = RodSkillMath.ExperienceFor(difficulty01, _def);
             if (gained <= 0) return 0;
             Experience = Experience > int.MaxValue - gained ? int.MaxValue : Experience + gained;
+            PlayerSkillRows.SetExperience(_save, _playerKey, _def.Id, Experience);
             int level = RodSkillMath.LevelFor(Experience, _def);
             if (level != Level)
             {
@@ -177,10 +184,10 @@ namespace HiddenHarbours.Core
     /// <summary>
     /// <b>The rod skills of the game being played</b>, one <see cref="RodSkillProgress"/> per player key.
     ///
-    /// <para><b>Session-only, on purpose.</b> Nothing here is written to the save: adding to the save
-    /// needs the owner's yes, which this change does not have. The book is bound to the live save object
-    /// (a load or a new game replaces it), so every game starts at skill zero and one game's skill never
-    /// leaks into another's. With NO game (no save object), nothing is earned and every skill reads
+    /// <para><b>Kept in the save.</b> The experience is read from and written to the player's row in
+    /// <see cref="SaveData.PlayerSkills"/> (<see cref="PlayerSkillRows"/>); the level and bonus are worked
+    /// out from it. The book is bound to the live save object (a load or a new game replaces it), so a new
+    /// game starts at zero, a load at what it had, and one game's skill never leaks into another's. With NO game (no save object), nothing is earned and every skill reads
     /// zero, so a rig without a game behaves exactly as the rod alone.</para>
     /// FLAG lead-architect: new Core contract (rod skill).
     /// </summary>
@@ -222,7 +229,7 @@ namespace HiddenHarbours.Core
             string key = string.IsNullOrEmpty(playerKey) ? LocalPlayerKey : playerKey;
             if (!_players.TryGetValue(key, out RodSkillProgress skill))
             {
-                skill = new RodSkillProgress(Def, key);
+                skill = session is SaveData save ? new RodSkillProgress(Def, key, save) : new RodSkillProgress(Def, key);
                 _players.Add(key, skill);
             }
             return skill;

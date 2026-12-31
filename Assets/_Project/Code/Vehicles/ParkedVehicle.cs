@@ -39,6 +39,7 @@ namespace HiddenHarbours.Vehicles
         private Vector3 _home;
         private Quaternion _homeRotation;
         private bool _hasHome;
+        private SaveData _posedFrom;   // the game she was last put in place from
 
         internal static System.Collections.Generic.IReadOnlyList<ParkedVehicle> Placements => s_enrolled;
         internal RoadBed Bed { get; private set; }
@@ -149,6 +150,21 @@ namespace HiddenHarbours.Vehicles
         }
 
         /// <summary>
+        /// Give her a place in the save: <paramref name="instanceId"/> is her stable world key (append-only, one
+        /// per placement) and <paramref name="region"/> the region she stands in. Never for a machine that runs a
+        /// <see cref="ScheduledTrip"/>, whose place is worked out from the clock.
+        /// </summary>
+        public void ConfigureKeeping(string instanceId, string region)
+        {
+            bool live = Application.isPlaying && isActiveAndEnabled;
+            if (live) StopKeeping();
+            _instanceId = instanceId;
+            _region = region;
+            _hasHome = false;
+            if (live) StartKeeping();
+        }
+
+        /// <summary>
         /// The paint a placement wears: the named one, else a pick from the model's schemes by
         /// (<paramref name="worldSeed"/>, key). Pure, so tests and tools can ask without a scene.
         /// </summary>
@@ -164,6 +180,11 @@ namespace HiddenHarbours.Vehicles
         {
             Skin();
             EventBus.Subscribe<GameLoaded>(RepaintForTheGame);
+            StartKeeping();
+        }
+
+        private void StartKeeping()
+        {
             if (!_drivable || string.IsNullOrEmpty(_instanceId) || string.IsNullOrEmpty(_region)) return;
             if (!_hasHome)
             {
@@ -176,6 +197,17 @@ namespace HiddenHarbours.Vehicles
             if (GameServices.Save?.Current != null) RestorePose(default);
         }
 
+        private void StopKeeping()
+        {
+            if (!_hasHome) return;
+            // Leaving a region switches its scene off, and she is put back from her row when it is switched on
+            // again: so the row has to hold where she stands now. Only for the game she was placed from: a game
+            // begun or loaded since must not be given another game's parking.
+            if (_posedFrom != null && ReferenceEquals(_posedFrom, GameServices.Save?.Current)) WritePose(default);
+            EventBus.Unsubscribe<GameLoaded>(RestorePose);
+            EventBus.Unsubscribe<SaveSnapshotting>(WritePose);
+        }
+
         /// <summary>The world she was painted in at the title may not be the game's: a New Game draws its own
         /// seed, and her pick is made again from that.</summary>
         private void RepaintForTheGame(GameLoaded _)
@@ -186,7 +218,8 @@ namespace HiddenHarbours.Vehicles
 
         private void RestorePose(GameLoaded _)
         {
-            var row = RoadVehicleRows.Find(GameServices.Save?.Current, _instanceId);
+            _posedFrom = GameServices.Save?.Current;
+            var row = RoadVehicleRows.Find(_posedFrom, _instanceId);
             bool here = row != null && row.Region == _region;
             Vector3 at = here ? new Vector3(row.X, row.Y, _home.z) : _home;
             Quaternion angle = here ? Quaternion.Euler(0, 0, row.Bearing) : _homeRotation;
@@ -204,8 +237,17 @@ namespace HiddenHarbours.Vehicles
         {
             if (!_hasHome) return;
             Vector2 at = transform.position;
-            RoadVehicleRows.Write(GameServices.Save?.Current, _instanceId, _region, at.x, at.y, transform.eulerAngles.z);
+            SaveData save = GameServices.Save?.Current;
+            // Never moved: no row, so a placement moved by a later version of the world is still followed.
+            if (AtHome() && RoadVehicleRows.Find(save, _instanceId) == null) return;
+            RoadVehicleRows.Write(save, _instanceId, _region, at.x, at.y, transform.eulerAngles.z);
         }
+
+        private bool AtHome() =>
+            ((Vector2)(transform.position - _home)).sqrMagnitude < HomeToleranceMetres * HomeToleranceMetres
+            && Quaternion.Angle(transform.rotation, _homeRotation) < HomeToleranceDegrees;
+
+        private const float HomeToleranceMetres = 0.01f, HomeToleranceDegrees = 0.1f;
 
         /// <summary>
         /// Install her picture (and her controller, if she is drivable). Idempotent, and safe to
@@ -378,11 +420,7 @@ namespace HiddenHarbours.Vehicles
         private void OnDisable()
         {
             EventBus.Unsubscribe<GameLoaded>(RepaintForTheGame);
-            if (_hasHome)
-            {
-                EventBus.Unsubscribe<GameLoaded>(RestorePose);
-                EventBus.Unsubscribe<SaveSnapshotting>(WritePose);
-            }
+            StopKeeping();
             _seedWait = null;   // Unity stops a disabled behaviour's coroutines; OnEnable starts a fresh wait
             VehicleSkinner.Remove(gameObject);
             _rig = default;

@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Pell Wickett
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 6a76bdd7e4524f94f9a5903b136925d1, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_pell
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: f8abb8c53db6f8d4ca175d593cf7d839, type: 2}
   Gifts:

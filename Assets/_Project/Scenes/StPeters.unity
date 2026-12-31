@@ -124054,6 +124054,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: 02038ca3968a0db498ab4b9a8120f433, type: 2}
   _drivable: 1
+  _instanceId: vehicle.st_peters_quad
+  _region: region.st_peters
 --- !u!50 &700000029
 Rigidbody2D:
   serializedVersion: 5
@@ -124157,6 +124159,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: 0455e0e66384423488639b3cac63e9ef, type: 2}
   _drivable: 1
+  _instanceId: vehicle.st_peters_trike
+  _region: region.st_peters
 --- !u!50 &700000071
 Rigidbody2D:
   serializedVersion: 5
@@ -124260,6 +124264,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: b24f10cc5ae419640ac5aaf28a3401da, type: 2}
   _drivable: 1
+  _instanceId: vehicle.st_peters_enduro
+  _region: region.st_peters
 --- !u!50 &700000113
 Rigidbody2D:
   serializedVersion: 5
