@@ -128,6 +128,7 @@ namespace HiddenHarbours.Player
             if (!on && _toolMesh == null) return;
             _toolMesh ??= new HeldRodMesh(transform, "HeldToolMesh", IsoCharacterFigureRenderer.HeldReachHandTool);
             _toolMesh.Lay(0f, 0f);
+            _toolMesh.Turn(TurningToBack(tool));
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
             _toolMeshPosed = _toolMesh.TryDraw(on, tool.Tool, LiveFigure(), width, HeldRodMesh.Use.HandsBusy, Time.deltaTime);
         }

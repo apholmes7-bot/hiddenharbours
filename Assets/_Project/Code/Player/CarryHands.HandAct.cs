@@ -216,6 +216,16 @@ namespace HiddenHarbours.Player
             }
         }
 
+        /// <summary>How far this tool is over from the way he carries it to the way it hangs on his back, while his hand
+        /// takes it there or brings it; null otherwise.</summary>
+        private float? TurningToBack(ICarriable tool)
+            => _acts != null && _acts.Run.Bending && _acts.Run.Reach.Place == HandPlace.Back && ReferenceEquals(_acts.Run.Reach.Thing, tool)
+               ? _acts.Run.OnBack01 : null;
+
+        internal float? FightRodTurningToBack
+            => _acts != null && _acts.Run.Reach.Thing is CarriableTool t
+               && string.Equals(t.DefId, _fightRodToolId, System.StringComparison.Ordinal) ? TurningToBack(t) : null;
+
         /// <summary>The same for the rod its own presenter draws.</summary>
         internal float FightRodLying(out float asideDegrees)
         {

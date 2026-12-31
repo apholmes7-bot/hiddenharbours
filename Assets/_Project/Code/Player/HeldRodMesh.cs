@@ -171,7 +171,8 @@ namespace HiddenHarbours.Player
             if (r == Refusal.None && !EnsureRenderer(figure, lineWidthPx)) r = Refusal.BuildFailed;
             if (r == Refusal.None)
             {
-                Blend(tool, figure, deltaSeconds, ref grip, ref aim);
+                bool turned = Turned(tool, figure, ref aim);
+                Blend(tool, figure, deltaSeconds, turned, ref grip, ref aim);
                 aim = Laid(figure, aim);
                 if (!_renderer.Mount(figure, grip, aim)) r = Refusal.NoMeshFigure;
             }
@@ -205,6 +206,53 @@ namespace HiddenHarbours.Player
             return Quaternion.Slerp(Quaternion.identity, over, _lay01) * aim;
         }
 
+        private float? _onBack01;
+        private bool _wasTurned;
+
+        /// <summary>
+        /// For the next draw: his hand is taking it to his back or from it, and it has turned this far over from the way
+        /// he carries it (0) to the way it hangs there (1). Null = no hand is doing that.
+        /// </summary>
+        public void Turn(float? onBack01) => _onBack01 = onBack01;
+
+        // By way of straight out behind him, so that a blade that points at the ground does not go through his body.
+        private bool Turned(ToolDef tool, IsoCharacterFigureRenderer figure, ref Quaternion aim)
+        {
+            if (_onBack01 is not { } k || Stowed || !tool.StowOnBack) return _onBack01 != null;
+            if (!TryStowedPose(tool, figure, out _, out Quaternion there, out Vector3 behind)) return false;
+            aim = Between(aim, there, _tipLocal, behind, k);
+            return true;
+        }
+
+        /// <summary>From one aim to the other at an even pace: the tip goes by way of <paramref name="by"/> when that is
+        /// nearer than going across, and the tool rolls about itself as it goes. Pure and allocation-free.</summary>
+        public static Quaternion Between(Quaternion from, Quaternion to, Vector3 tip, Vector3 by, float k)
+        {
+            Vector3 a = from * tip, b = to * tip;
+            if (a.sqrMagnitude < 1e-8f) return Quaternion.Slerp(from, to, k);
+            float whole = Vector3.Angle(a, b), first = 0f, second = whole;
+            bool round = whole > StraightAcrossDeg && by.sqrMagnitude > 1e-8f;
+            Quaternion one = Quaternion.identity;
+            Vector3 middle = a;
+            if (round)
+            {
+                first = Vector3.Angle(a, by);
+                second = Vector3.Angle(by, b);
+                one = Quaternion.FromToRotation(a, by);
+                middle = by;
+            }
+            Quaternion two = Quaternion.FromToRotation(middle, b);
+            float at = k * (first + second);
+            Quaternion swing = at < first ? Quaternion.Slerp(Quaternion.identity, one, at / first)
+                                          : Quaternion.Slerp(Quaternion.identity, two, second > 0f ? (at - first) / second : 1f) * one;
+            (to * Quaternion.Inverse(two * one * from)).ToAngleAxis(out float roll, out Vector3 axis);
+            if (roll > 180f) roll -= 360f;
+            if (Vector3.Dot(axis, b) < 0f) roll = -roll;
+            return Quaternion.AngleAxis(roll * k, swing * a) * swing * from;
+        }
+
+        private const float StraightAcrossDeg = 110f;   // more than this and the short way is through him
+
         // The move between hand and back: the pose last drawn, and the blend under way. Presentation only:
         // it starts from what was drawn, so it never feeds the simulation.
         private bool _hasLast, _lastStowed, _lastOffHand, _lastFlipped, _blending;
@@ -212,7 +260,7 @@ namespace HiddenHarbours.Player
         private Quaternion _lastAim = Quaternion.identity, _fromAim = Quaternion.identity;
         private float _blendClock;
         private int _gripBone = CharacterSkinDef.NoBone, _lastBone = CharacterSkinDef.NoBone, _fromBone = CharacterSkinDef.NoBone;
-        private bool _gripMoves;
+        private bool _gripMoves, _handOver;
 
         /// <summary>It is on its way from one of his hands to the other.</summary>
         public bool PassingHands => _blending && _gripMoves && _fromBone != CharacterSkinDef.NoBone && !Stowed;
@@ -223,12 +271,23 @@ namespace HiddenHarbours.Player
 
         private bool? _keptOffHand;
 
-        private void Blend(ToolDef tool, IsoCharacterFigureRenderer figure, float dt, ref Vector3 grip, ref Quaternion aim)
+        private void Blend(ToolDef tool, IsoCharacterFigureRenderer figure, float dt, bool turned, ref Vector3 grip, ref Quaternion aim)
         {
             float seconds = tool != null ? tool.StowBlendSeconds : 0f;
             // A move between his back and his hand, or from one hand to the other, is blended the same short
             // way, so the tool never jumps.
-            if (_hasLast && (Stowed != _lastStowed || CarriedInOffHand != _lastOffHand || PairYawFlipped != _lastFlipped)
+            bool brokenOff = _wasTurned && !turned;
+            _wasTurned = turned;
+            if (_hasLast && turned && Stowed != _lastStowed)
+            {
+                // The hand turned it, so only the little between his palm and its place on his back is left.
+                _fromGrip = _lastGrip - grip;
+                _handOver = true;
+                _blendClock = 0f;
+                _blending = true;
+            }
+            else if (_handOver && _blending && _blendClock < seconds) { }
+            else if (_hasLast && (brokenOff || Stowed != _lastStowed || CarriedInOffHand != _lastOffHand || PairYawFlipped != _lastFlipped)
                 && seconds > 0f)
             {
                 // Only its lean changes: the grip stays in the palm.
@@ -238,15 +297,24 @@ namespace HiddenHarbours.Player
                 _fromAim = _lastAim;
                 _blendClock = 0f;
                 _blending = true;
+                _handOver = false;
             }
             if (_blending)
             {
                 _blendClock += Mathf.Max(0f, dt);
                 float k = seconds > 0f ? Mathf.SmoothStep(0f, 1f, _blendClock / seconds) : 1f;
+                if (_handOver)
+                {
+                    grip += _fromGrip * (1f - k);
+                    if (k >= 1f) _handOver = _blending = false;
+                }
                 // From the hand it was in, where that hand is now.
-                if (_gripMoves && _fromBone != CharacterSkinDef.NoBone && figure.TryBonePoint(_fromBone, out Vector3 other)) _fromGrip = other;
-                if (_gripMoves) grip = Vector3.Lerp(_fromGrip, grip, k);
-                aim = Quaternion.Slerp(_fromAim, aim, k);
+                else if (_gripMoves && _fromBone != CharacterSkinDef.NoBone && figure.TryBonePoint(_fromBone, out Vector3 other)) _fromGrip = other;
+                if (!_handOver && _blending)
+                {
+                    if (_gripMoves) grip = Vector3.Lerp(_fromGrip, grip, k);
+                    aim = Quaternion.Slerp(_fromAim, aim, k);
+                }
                 if (k >= 1f) _blending = false;
             }
             Blending = _blending;
@@ -269,7 +337,7 @@ namespace HiddenHarbours.Player
         public void Hide()
         {
             Drawing = false;
-            _hasLast = _blending = false;
+            _hasLast = _blending = _handOver = _wasTurned = false;
             _carriedInOffHand = false;
             Blending = false;
             if (_renderer != null) _renderer.Hide();
@@ -593,21 +661,31 @@ namespace HiddenHarbours.Player
         private Refusal ResolveStowed(ToolDef tool, IsoCharacterFigureRenderer figure,
                                       out Vector3 gripLocal, out Quaternion aimLocal)
         {
-            gripLocal = Vector3.zero;
+            bool there = TryStowedPose(tool, figure, out gripLocal, out aimLocal, out _);
+            if (_stowBone == CharacterSkinDef.NoBone) return Refusal.NoMountBone;
+            if (!there) return Refusal.NoMeshFigure;
+            Stowed = true;
+            return Refusal.None;
+        }
+
+        private bool TryStowedPose(ToolDef tool, IsoCharacterFigureRenderer figure,
+                                   out Vector3 gripLocal, out Quaternion aimLocal, out Vector3 behind)
+        {
+            gripLocal = behind = Vector3.zero;
             aimLocal = Quaternion.identity;
             ResolveStowBone(figure.SkinDef, tool.StowMountBone);
-            if (_stowBone == CharacterSkinDef.NoBone) return Refusal.NoMountBone;
-            if (!figure.TryBoneFrame(_stowBone, out Vector3 mount, out Quaternion frame)) return Refusal.NoMeshFigure;
+            if (_stowBone == CharacterSkinDef.NoBone
+                || !figure.TryBoneFrame(_stowBone, out Vector3 mount, out Quaternion frame)) return false;
             Vector3 axis = frame * Vector3.up;
             // Off his back: the chest's own backward (the rig's +y is forward); without a chest, the mount's.
             Vector3 outward = _chestBone != CharacterSkinDef.NoBone
                               && figure.TryBoneFrame(_chestBone, out _, out Quaternion chest)
                 ? chest * Vector3.down
                 : frame * Vector3.back;
-            gripLocal = mount + axis * tool.StowGripAlongMetres + outward.normalized * tool.StowStandOffMetres;
+            behind = outward.normalized;
+            gripLocal = mount + axis * tool.StowGripAlongMetres + behind * tool.StowStandOffMetres;
             aimLocal = frame * Quaternion.Inverse(HeldPropPose.ToolRotation(_bakedPitch, _bakedYaw));
-            Stowed = true;
-            return Refusal.None;
+            return true;
         }
 
         private void ResolveCarriedBone(CharacterSkinDef skin, string boneId)

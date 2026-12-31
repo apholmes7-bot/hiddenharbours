@@ -726,6 +726,7 @@ namespace HiddenHarbours.Player
             string socket = _hands != null ? _hands.HeldFightRodSocket : null;
             float aside = 0f;
             _meshRod.Lay(_hands != null && _hands.HeldFightRod != null ? _hands.FightRodLying(out aside) : 0f, aside);
+            _meshRod.Turn(_hands != null ? _hands.FightRodTurningToBack : null);
             _meshRod.KeepInHand(_hands != null ? _hands.FightRodKeptInOffHand : null);
             return _meshRod.TryDraw(on, rod, figure, width, use, Time.deltaTime, socket);
         }

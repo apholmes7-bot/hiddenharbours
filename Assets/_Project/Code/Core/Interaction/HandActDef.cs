@@ -42,6 +42,9 @@ namespace HiddenHarbours.Core
             [Tooltip("How long (s) a thing that lies on the ground takes to come round and hang from his hand, from the " +
                      "contact on; put down, to go over, up to it. 0 = at once.")]
             [Min(0f)] public float LieSeconds;
+            [Tooltip("How much longer (s) his hand stays on a tool that turns over between his hand and his back: on its way " +
+                     "there before the contact, coming from there after it. The clip waits for it.")]
+            [Min(0f)] public float TurnSeconds;
             [Tooltip("He comes to the thing until his palm would meet it. Off = he only turns to it (a shelf, a rack).")]
             public bool ComesToIt;
         }
