@@ -1,6 +1,10 @@
+using System.Linq;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using HiddenHarbours.Core;
+using HiddenHarbours.Economy;
 using HiddenHarbours.UI;
 
 namespace HiddenHarbours.Tests.UI.EditMode
@@ -334,6 +338,137 @@ namespace HiddenHarbours.Tests.UI.EditMode
             Assert.IsFalse(InteractChooser.IsOpen);
             Assert.AreEqual(0, _door.Calls + _lid.Calls + _bench.Calls);
             Assert.IsFalse(InteractionGate.IsBlocked);
+        }
+
+        // =====================================================================================
+        //  THE QUESTION OVER THE ROWS
+        // =====================================================================================
+
+        private sealed class Asker : IInteractable, IMultiActionInteractable
+        {
+            public string Id => "d.asker";
+            public Vector2 WorldPosition => Vector2.zero;
+            public float ReachMeters => 2f;
+            public int Priority => InteractPriority.Fixture;
+            public InteractContext Contexts => InteractContext.OnFoot;
+            public bool RequiresFacing => false;
+            public bool IsAvailable => true;
+            public string VerbLabel => ActionLabel(0);
+            public int ActionCount => 2;
+            public string ActionLabel(int index) => index == 0 ? "No" : "Yes";
+            public bool ActionAvailable(int index) => true;
+            public void Interact(in InteractActor actor) { }
+            public void Interact(in InteractActor actor, int index) { }
+        }
+
+        private void Ask(string question)
+        {
+            var rows = new InteractChoiceList();
+            var asker = new Asker();
+            rows.BuildActionsOf(asker, asker.ActionCount);
+            Assert.IsTrue(InteractChooser.OpenUnregistered(rows, Actor(), 360f, question));
+            _frame++;
+        }
+
+        private static InteractChooserView NewView(ControlDevice device, out GameObject go)
+        {
+            ActiveControlDevice.Report(device);
+            go = new GameObject("view");
+            var view = go.AddComponent<InteractChooserView>();
+            view.ConfigureChooserInput(new HeldChooserIntents());
+            return view;
+        }
+
+        private static string OneLine(Text drawn) => drawn.text.Replace("\n", " ");
+
+        /// <summary>The question as it stands on the screen: shown, whole, over the rows, inside the frame, and the
+        /// frame inside the screen.</summary>
+        private static void IsSeen(InteractChooserView view, string question, Vector2Int screen)
+        {
+            string where = $"\"{question}\" at {screen.x}x{screen.y}";
+            Text drawn = view.ShownHeading;
+            Assert.IsTrue(view.IsShowing && drawn.gameObject.activeInHierarchy && drawn.enabled, "shown: " + where);
+            Assert.AreEqual(question, OneLine(drawn), "every word of it: " + where);
+            Assert.AreEqual(1f, drawn.color.a, where);
+            foreach (char c in question)
+                Assert.IsTrue(c == ' ' || drawn.font.HasCharacter(c), $"the face draws '{c}': {where}");
+
+            Rect panel = Within(view.ShownPanel), words = Within(drawn.rectTransform);
+            Assert.LessOrEqual(drawn.preferredWidth, words.width, "its longest line fits its box: " + where);
+            Assert.LessOrEqual(drawn.preferredHeight, words.height + 0.01f, "and so do its lines: " + where);
+            Assert.GreaterOrEqual(words.xMin, InteractChooserLayout.PillInset, "inside the frame: " + where);
+            Assert.LessOrEqual(words.xMax, panel.width - InteractChooserLayout.PillInset, "inside the frame: " + where);
+            Assert.LessOrEqual(words.yMax, -InteractChooserLayout.InsetTop, "under the frame's top: " + where);
+            float firstRow = InteractChooserLayout.RowTop(0) - InteractChooserLayout.HeadingHeight(drawn.text.Split('\n').Length);
+            Assert.GreaterOrEqual(words.yMin, firstRow, "and clear of the first answer: " + where);
+
+            float s = HudBandLayout.ScaleFactor(screen.x, screen.y);
+            Assert.GreaterOrEqual(panel.xMin * s, 0f, where);
+            Assert.LessOrEqual(panel.xMax * s, screen.x, where);
+            Assert.LessOrEqual(panel.yMax, 0f, "the frame's top is on the screen: " + where);
+            Assert.GreaterOrEqual(panel.yMin * s, -screen.y, "and its foot: " + where);
+        }
+
+        // From the parent's top-left corner, y up, reference units (every part here is pinned to that corner).
+        private static Rect Within(RectTransform rt)
+            => new Rect(rt.anchoredPosition.x, rt.anchoredPosition.y - rt.sizeDelta.y, rt.sizeDelta.x, rt.sizeDelta.y);
+
+        [Test]
+        public void EveryHomesQuestion_IsSeenWhole_WhileItsListIsUp_AndGoesWithTheAnswer(
+            [Values(ControlDevice.KeyboardMouse, ControlDevice.Gamepad)] ControlDevice device,
+            [Values(720, 1080)] int height)
+        {
+            var screen = new Vector2Int(height * 16 / 9, height);
+            HomeDef[] homes = AssetDatabase.FindAssets("t:HomeDef")
+                .Select(g => AssetDatabase.LoadAssetAtPath<HomeDef>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            Assert.IsTrue(homes.Any(h => h.Id == "home.ginny_lot_camper"), "the camper is among them");
+            HudScreen.Override(screen);
+            InteractChooserView view = NewView(device, out GameObject go);
+            try
+            {
+                foreach (HomeDef home in homes)
+                {
+                    string question = HomeDoor.QuestionFor(home);
+                    Ask(question);
+                    view.Tick();
+                    IsSeen(view, question, screen);
+                    Assert.AreEqual("1  No", view.ShownRow(0));
+                    view.ShownSelection(out int pill, out int hand);
+                    Assert.AreEqual(0, pill, "the gold is on the first answer, not on the question");
+                    Assert.AreEqual(0, hand);
+
+                    Assert.IsTrue(InteractChooser.Confirm());
+                    view.Tick();
+                    Assert.IsFalse(view.IsShowing || view.ShownHeading.gameObject.activeInHierarchy, "gone with the answer");
+                }
+            }
+            finally { HudScreen.Reset(); ActiveControlDevice.Reset(); Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void WithNoQuestion_TheListIsThePanelItAlwaysWas_EvenAfterOneThatAsked()
+        {
+            InteractChooserView view = NewView(ControlDevice.KeyboardMouse, out GameObject go);
+            try
+            {
+                Ask("Is this a question with two lines of words in it, or more?");
+                view.Tick();
+                InteractChooser.Cancel();
+                view.Tick();
+
+                OpenAndAdvance();
+                view.Tick();
+                Assert.AreEqual("", InteractChooser.Heading);
+                Assert.IsFalse(view.ShownHeading.gameObject.activeInHierarchy, "no empty line either");
+                Assert.AreEqual(InteractChooserLayout.MinPanelWidth, view.ShownWidth, 0.001f, "nor the question's width");
+                Assert.AreEqual(InteractChooserLayout.PanelHeight(3), view.ShownPanel.sizeDelta.y, 0.001f);
+                Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition().y - InteractPopupLayout.PanelHeight,
+                    Within(view.ShownPanel).yMin, 1f, "on the popup's foot");
+                for (int i = 0; i < 3; i++)
+                    Assert.AreEqual(InteractChooserLayout.TextAnchoredPosition(i),
+                        view.ShownPanel.Find("Row" + (i + 1)).GetComponent<RectTransform>().anchoredPosition);
+            }
+            finally { ActiveControlDevice.Reset(); Object.DestroyImmediate(go); }
         }
 
         // =====================================================================================

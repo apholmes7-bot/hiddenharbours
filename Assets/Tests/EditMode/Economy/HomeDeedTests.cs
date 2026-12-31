@@ -206,7 +206,8 @@ namespace HiddenHarbours.Tests.Economy
             {
                 Assert.AreEqual(HomeDoor.Outcome.Asked, door.Press());
                 Assert.IsTrue(InteractChooser.IsOpen);
-                Assert.AreEqual("Test camper: buy it for \u20B2900?", said);
+                Assert.AreEqual("Test camper: buy it for \u20B2900?", InteractChooser.Heading, "asked in the list itself");
+                Assert.IsNull(said, "and by no note: notes are put away while a list is open, so it would only show once he had answered");
                 Assert.AreEqual(2, InteractChooser.Rows.Count);
                 Assert.AreEqual("No", InteractChooser.Rows[0].Label);
                 Assert.AreEqual("Yes, buy it for \u20B2900", InteractChooser.Rows[1].Label);
@@ -231,6 +232,7 @@ namespace HiddenHarbours.Tests.Economy
                 door.Press();
                 InteractChooser.Confirm();   // on the row he starts on
                 Assert.IsFalse(InteractChooser.IsOpen, "no closes it");
+                Assert.AreEqual("", InteractChooser.Heading, "and the question goes with it");
                 door.Press();
                 InteractChooser.Cancel();
                 Assert.AreEqual(1000, wallet.Money);

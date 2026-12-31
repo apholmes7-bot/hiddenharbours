@@ -54,6 +54,9 @@ namespace HiddenHarbours.Core
         /// <summary>Rises on every open, close and selection change.</summary>
         public static int Revision { get; private set; }
 
+        /// <summary>The question over the open rows, or "" (most lists ask none, and none while closed).</summary>
+        public static string Heading { get; private set; } = "";
+
         private static int _openedFrame = -1;
         private static int _closedFrame = -1;
 
@@ -92,17 +95,21 @@ namespace HiddenHarbours.Core
         /// refusals and holds as <see cref="Open"/>; a confirm re-checks the thing's context, availability,
         /// reach and facing live, but not its registration, which it never had.
         /// </summary>
-        public static bool OpenUnregistered(InteractChoiceList built, in InteractActor actor, float facingArcDegrees)
-            => OpenRowsFrom(built, actor, facingArcDegrees, unregistered: true);
+        /// <param name="heading">The question the rows answer, drawn at the top of the list. A note on screen cannot
+        /// ask it: notes are put away while a list is open.</param>
+        public static bool OpenUnregistered(InteractChoiceList built, in InteractActor actor, float facingArcDegrees,
+                                            string heading = null)
+            => OpenRowsFrom(built, actor, facingArcDegrees, unregistered: true, heading);
 
         private static bool OpenRowsFrom(InteractChoiceList built, in InteractActor actor, float facingArcDegrees,
-                                         bool unregistered)
+                                         bool unregistered, string heading = null)
         {
             if (IsOpen || built == null || !built.IsChoice || InteractionGate.IsBlocked) return false;
             _unregistered = unregistered;
             OpenRows.CopyFrom(built);
             _actor = actor;
             _arc = facingArcDegrees;
+            Heading = heading ?? "";
             IsOpen = true;
             _openedFrame = _frameClock();
 
@@ -209,6 +216,7 @@ namespace HiddenHarbours.Core
             _heldMove = false;
             _heldCancel = false;
             _unregistered = false;
+            Heading = "";
             OpenRows.Clear();
             Announce();
         }
