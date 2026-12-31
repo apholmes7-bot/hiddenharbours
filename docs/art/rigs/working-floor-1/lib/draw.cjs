@@ -51,14 +51,14 @@ function render(C, h, cell, o) { o = o || {}; const W = cell.w, H = cell.h, zb =
   for (const q of C.stamps) if (q.pic) { const [e, n] = turn(q.e, q.n, h), p = q.pic(h), x = Math.round(cell.px + e * S - p.w / 2), y = Math.round(cell.py - (n * SE + q.z * CE) * S - p.h / 2), d = depth(n, q.z); for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) { const k = (j * p.w + i) * 4; if (p.rgba[k + 3] > 127) put(x + i, y + j, d + 0.06 + (p.h - j) / S * 0.5, 0x1000000 + (p.rgba[k] << 16 | p.rgba[k + 1] << 8 | p.rgba[k + 2])); } } else { const [e, n] = turn(q.e, q.n, h), k = q.rows.length, w = q.rows[0].length, x = Math.round(cell.px + e * S - w / 2), y = Math.round(cell.py - (n * SE + q.z * CE) * S), d = depth(n, q.z);
     q.rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch !== '.') put(x + i, y - k + j, d + (k - j - 0.5) / S / CE * SE + 0.02, colour(q.mat, +ch)); })); }
   /* only what stands before the goods on a lane: lane = [e0, e1, middle, height] over the working top z */
-  if (o.lane) { const [e0, e1, c, z0, hh] = o.lane, V = bag(); box(V, e0, e1, c - 0.24, c + 0.24, z0 + 0.004, z0 + hh, 'wfFit'); const v = render(V, h, cell, { clean: false, zb: true }).zb; for (let i = 0; i < W * H; i++) if (v[i] < -1e8 || zb[i] <= v[i] + 0.004) ink[i] = 0; }
+  if (o.lane) { const [e0, e1, c, z0, hh, half] = o.lane, V = bag(); box(V, e0, e1, c - (half || 0.24), c + (half || 0.24), z0 + 0.004, z0 + hh, 'wfFit'); const v = render(V, h, cell, { clean: false, zb: true }).zb; for (let i = 0; i < W * H; i++) if (v[i] < -1e8 || zb[i] <= v[i] + 0.004) ink[i] = 0; }
   if (o.clean !== false) tidy(ink, W, H, o.min || 3);
   const rgba = new Uint8Array(W * H * 4); ink.forEach((c, i) => { if (c) rgba.set([c >> 16 & 255, c >> 8 & 255, c & 255, 255], i * 4); });
   return { w: W, h: H, px: cell.px, py: cell.py, rgba, zb: o.zb && zb }; }
 
 /* no dots: a patch of one colour smaller than `min` pixels takes the colour it shares most edge with (the carry kit's rule) */
-function tidy(ink, W, H, min) { for (let round = 0; round < 24; round++) { const id = new Int32Array(W * H).fill(-1); let changed = false;
-  for (let s = 0; s < W * H; s++) { if (!ink[s] || id[s] >= 0) continue; const px = [s], c = ink[s]; id[s] = s; for (let q = 0; q < px.length; q++) { const i = px[q]; for (const j of [i - 1, i + 1, i - W, i + W, i - W - 1, i - W + 1, i + W - 1, i + W + 1]) if (ink[j] === c && id[j] < 0) { id[j] = s; px.push(j); } }
+function tidy(ink, W, H, min) { const at = []; for (let s = 0; s < W * H; s++) if (ink[s]) at.push(s); const id = new Int32Array(W * H).fill(-1); for (let round = 0; round < 24; round++) { for (const s of at) id[s] = -1; let changed = false;
+  for (const s of at) { if (!ink[s] || id[s] >= 0) continue; const px = [s], c = ink[s]; id[s] = s; for (let q = 0; q < px.length; q++) { const i = px[q]; for (const j of [i - 1, i + 1, i - W, i + W, i - W - 1, i - W + 1, i + W - 1, i + W + 1]) if (ink[j] === c && id[j] < 0) { id[j] = s; px.push(j); } }
     if (px.length >= min) continue; const v = new Map(); for (const i of px) [i - 1, i + 1, i - W, i + W].forEach((j) => { if (ink[j] && ink[j] !== c) v.set(ink[j], (v.get(ink[j]) || 0) + 1); });
     if (!v.size) { for (const i of px) ink[i] = 0; changed = true; continue; } const to = [...v].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0]; for (const i of px) ink[i] = to; changed = true; }
   if (!changed) return; } }

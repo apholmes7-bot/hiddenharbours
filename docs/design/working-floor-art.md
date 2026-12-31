@@ -42,6 +42,19 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 - The cans go through the cooker under a long copper cover; by hand they are lowered into an open kettle.
 - The whole fish line, scale to packing table, is 12 squares long: exactly the shelter.
 
+## Marks 2 and 3
+
+- **Mark 2** is what a tinsmith adds: riveted grey tin, iron legs, a black belt with double arrowheads that runs twice as fast. The machine does the closing and icing; a person feeds it.
+- **Mark 3** is the proud one: blue cast iron, brass edges, two lanes with a brass line between. It still wants somebody at its red levers. Old foundry work, never sleek.
+- A filled can wears a band of blue paper, so it is told from an open one at a glance.
+
+## Wear
+
+- **Worn:** rust, oil on the floor, a loose brace that swings, a strip of rail that lifts and drops. The machine rattles and still works.
+- **Stopped:** a small red flag above everything else on the line, the belt torn.
+- **Being mended:** a canvas patch, new pale wood, a red tool box. The flag stays up until it is done.
+- Wear tells of care, not of ruin. A mended machine looks well kept again.
+
 ## Steps
 
 | Step | What | State |
@@ -49,8 +62,8 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 | 1 | The first line | drawn, approved by the director on 2026-12-31 |
 | 2 | The open shelter it stands in, 12 x 5 m | drawn |
 | 3 | While moving things: chalk squares, fits and does not fit, pushing, the turning arrow | drawn; the pushing pose is a stand-in, the real one is asked for in the intake list |
-| 4 | The first fish line, then the can line | drawn; the director went ahead without the grey test (2026-12-31) |
-| 5 | Marks 2 and 3, worn, stopped, being mended | not begun |
+| 4 | The first fish line, then the can line | drawn, approved by the director on 2026-12-31 |
+| 5 | Marks 2 and 3, worn, stopped, being mended | drawn |
 | 6 | Power | not begun |
 | 7 | Plant and Works, the two larger buildings | not begun |
 | 8 | Four key scenes | not begun |

@@ -4,11 +4,12 @@
    back one of a piece 2 deep, so belts always meet it in the middle of a square. The fish are the game's own cod, the fillets the game's own. */
 const D = require('./draw.cjs'), { bag, face, box, bar, drum, stamp } = D, P0 = require('./pieces.cjs'), { TOP, FR, tray, canvas, bolts, planks, hsh, mod, S1, seq } = P0, PI = Math.PI, T = 'wfTimber', G = 'tvSage', IR = 'hfStove', ZN = 'hfSteel';
 const CS = require('../../catch-storage-1/lib/load.cjs'), COLD = require('../../catch-storage-1/lib/cold.cjs'); let A = null; const fishPic = (sp, z, r) => (A || (A = CS.load().A)).fish(sp, z, 'deck', r), cut = { cod: COLD.fillet('cod', 'raw'), white: COLD.fillet(Object.keys(COLD.CUT)[1], 'raw') };
+/* a filled can wears a band of blue paper */
 const solo = (f) => { const C = bag(); f(C); return C; };
 // ---- goods ---------------------------------------------------------------------------------------------------------------------------------
 /* own: the way the head points in the piece's own compass, eighths (2 = right) */
 const cod = (C, e, n, z, own, big) => C.stamps.push({ e, n, z, pic: (h) => fishPic('cod', big ? 1 : 0, (own + h + 4) % 8) }), fil = (C, e, n, z, big) => C.stamps.push({ e, n, z, pic: () => cut[big ? 'cod' : 'white'] });
-const CAN = { open: ['.444.', '46664', '34443', '23321', '23321'], full: ['.444.', '45554', '34443', '23321', '23321'], shut: ['.444.', '43334', '34443', '23321', '23321'] }, can = (C, e, n, z, k) => stamp(C, e, n, z, CAN[k], 'wfCan');
+const CAN = { open: ['.444.', '46664', '34443', '23321', '23321'], full: ['.444.', '45554', '34443', '98887', '88877'], shut: ['.444.', '43334', '34443', '98887', '88877'] }, can = (C, e, n, z, k) => stamp(C, e, n, z, CAN[k], 'wfCan');
 const cans = (C, e, n, z, k, a, b, m) => { for (let j = b - 1; j >= 0; j--) for (let i = 0; i < a; i++) if (m == null || (b - 1 - j) * a + i < m) can(C, e + (i - (a - 1) / 2) * 0.175, n + (j - (b - 1) / 2) * 0.19 - 0.04, z, k); };
 function trayOf(C, e, n, z, k) { tray(C, e, n, z, null); if (k === 'cod') { cod(C, e, n + 0.08, z + 0.08, 2); cod(C, e, n - 0.07, z + 0.10, 6); } else if (k === 'fillets') for (const [a, b, q] of [[-0.12, 0.10, 0], [0.12, 0.10, 0], [-0.12, -0.04, 0.02], [0.12, -0.04, 0.02], [0, -0.11, 0.05]]) fil(C, e + a * 0.75, n + b, z + 0.06 + q); else if (k) cans(C, e, n, z + 0.04, k, 3, 2); }
 /* ice: broken lumps in three steps of one cold ramp */
@@ -129,4 +130,4 @@ LINES.cookerHand.goods.in = [{ e: -0.42, n: -0.66, z: 1.02, from: 'S', what: 'cl
 const one = (ks, fn, name, size, hands) => ({ name, group: 'goods', size, states: ks.map((k) => ({ key: k, make: () => solo((C) => fn(C, 0, 0, 0, k)) })), hands, solid: 'none' });
 LINES.fishTray = one(['cod', 'fillets', 'open', 'full', 'shut'], trayOf, 'Tray with fish or cans', [0.60, 0.44, 0.2]); LINES.fishBox = one(['empty', 'iced', 'fillets', 'shut'], fishBox, 'Fish box', [0.70, 0.46, 0.32], [H(-0.35, 0, 0.17, 'hand hole'), H(0.35, 0, 0.17, 'hand hole')]); LINES.canCase = one(['empty', 'half', 'full', 'shut'], canCase, 'Case of cans', [0.76, 0.56, 0.26], [H(-0.38, 0, 0.1, 'left hand'), H(0.38, 0, 0.1, 'right hand')]);
 const GHOSTS = { scaleHand: 'empty', scaleMark1: 'run0', filletHand: 'empty', filletMark1: 'bare', packHand: 'empty', packMark1: 'bare', iceHand: 'shut', iceMark1: 'empty', fillerHand: 'empty', fillerMark1: 'bare', closerHand: 'bare', closerMark1: 'bare', cookerHand: 'cold', cookerMark1: 'cold' };
-module.exports = { LINES, GHOSTS };
+module.exports = { LINES, GHOSTS, KIT: { lane, legs, wheel, dial, funnel, lumps, trayOf, fishBox, can } };

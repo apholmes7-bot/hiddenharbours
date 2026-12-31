@@ -1,9 +1,9 @@
-# Working floor 1: the first line, its shelter, moving things, the fish line and the can line
+# Working floor 1: the first line, its shelter, moving things, the fish line, the can line, Marks 2 and 3
 
 Six pieces of a small clam line that the player lays out square by square: wash trough, belt, packing table, crate stand, crank with its weight, and a
 nail for the clipboard. With them the trays, the packed layer and the clam crate. Drawn at all eight headings. Then the open shelter
 the line stands in, and what shows while the player moves a piece. Then the first fish line and the can line, every
-machine by hand and as Mark 1. These are steps 1 to 4 of the working floor; the
+machine by hand and as Mark 1. Last, Marks 2 and 3 of three machines, and what wear does. These are steps 1 to 5 of the working floor; the
 plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art/working-floor-1-intake.md`. Nothing here has been run in the game.
 
 ![The first line, working](review/01-the-first-line.png)
@@ -12,10 +12,10 @@ plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art
 |---|---|
 | `01-the-first-line` | the line beside two people, straight and at 45 degrees, and at true size |
 | `02-the-pieces` | the six pieces, large |
-| `03-every-state` | trough, crate, crank, and what rides on the belt |
+| `03-every-state` | trough, crate, crank, what rides on the belt, and the clipboard on its nail and in the hand |
 | `04-belts-join` | straight, both corners and the end, joined, straight and at 45 degrees |
 | `05-eight-headings` | every piece at every heading |
-| `06-the-clipboard` | on its nail and in the hand |
+| `06-marks-and-wear` | Marks 2 and 3 at work, all three Marks side by side, worn, stopped, being mended |
 | `07-running.gif` | the line running |
 | `08-the-shelter` | the shelter in the cannery's yard, roof on, roof lifted, at night, and turned |
 | `10-fish-and-cans` | both lines in the shelter, straight and turned, and each machine by hand beside its Mark 1 |
@@ -28,7 +28,7 @@ Node 18 or newer, nothing to install. Pull the ground picture the sheets use fir
 ```
 node bake.cjs            # sprites/, data/pieces.json and data/shelter.json, about 20 seconds; before sheets and checks
 node sheets.cjs          # review/, all of them; node sheets.cjs 03 for one, 07 for the moving picture
-node checks.cjs          # fourteen checks, about a minute; or side by side: 1/4, 2/4, 3/4, 4/4
+node checks.cjs          # fifteen checks, about a minute; or side by side: 1/4, 2/4, 3/4, 4/4
 node checks.cjs spoil    # spoils the work once for each check and shows that it notices
 ```
 
@@ -51,6 +51,7 @@ Those kits are loaded, never changed. New: turning by 45 degrees (the shop fitti
 - One sheet a piece: a column is the way the show face looks (N NE E SE S SW W NW), a row is a state. Every cell of a sheet has the same size and the same pivot.
 - Every working top is 0.72 m high, so a tray slides from trough to belt to table.
 - The belt has no raised sides. Goods can be drawn on top of it at any heading.
-- `lib/lines.cjs` holds the machines of step 4 and their goods. `lib/scene.cjs` has the two lines laid out (`FISH`, `CANS`) and reads the finished sheets.
+- `lib/lines.cjs` holds the machines of step 4 and their goods. `lib/scene.cjs` has the two lines laid out (`FISH`, `CANS`) and one each of Marks 2 and 3 (`TWO`, `THREE`) and reads the finished sheets.
+- `lib/marks.cjs` holds Marks 2 and 3 and wear. Wear is drawn on the machine, then only the pixels it changed are kept.
 - `lib/shelter.cjs` is the shelter: one sheet a heading, six layers in a column. `lib/moving.cjs` has the chalk marks, the ghosts and the push places; a ghost is made from the piece's own picture, so it always has its shape.
 - Nothing is random: a repeat run gives the same bytes.

@@ -1,6 +1,6 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 75 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
+The kit is `docs/art/rigs/working-floor-1/`: 121 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
 **No game test, no editor and no import has been run.** `NOW.md` puts a plain grey test first; the director approved going on without it on 2026-12-31.
 
 ## The pictures
@@ -109,11 +109,11 @@ Hands, goods in and goods out are in the data too, under `hands` and `goods`. No
 | `turnLarge` | 114 x 74 | 57, 37 | left, right | one picture for each way; lies under the piece |
 | `answerSign` | 14 x 13 | 7, 12 | fits, blocked | the same in every column; its foot goes 0.35 m above the piece |
 
-- **Ghosts:** `ghost_<piece>` for every piece that stands on squares; rows `fits` and `blocked`, same cell and pivot as the piece. 2.5 MB packed for all 23. Draw a ghost in front of what stands on the same squares, with `chalkSquare` `fits` or `blocked` under each square and `answerSign` above.
+- **Ghosts:** `ghost_<piece>` for every piece that stands on squares; rows `fits` and `blocked`, same cell and pivot as the piece. 3.4 MB packed for all 35. Draw a ghost in front of what stands on the same squares, with `chalkSquare` `fits` or `blocked` under each square and `answerSign` above.
 - **Pushing:** `push` in each piece's data gives four places: where the feet go, the way to look, and where both hands touch. The piece moves one square the way the person looks. `pushPlace` marks them; leave out a mark whose place is blocked.
 - **Turning:** `turnSmall` for 1 x 1 pieces, `turnLarge` for 2 x 1. Pieces turn by quarters on their floor, so a 2 x 1 piece turned once needs its pivot half a square over in both directions to stay on whole squares. Which half is the game side's rule to set.
 - **Flat marks** lie on the floor under everything. Marks may show for eight headings; the sign is the same in all.
-- Marks 0.24 MB packed. The whole kit, steps 1 to 4, is 17.2 MB packed, 69 MB unpacked, of which the eight shelters are 5.0 and 20.
+- Marks 0.24 MB packed.
 
 ## The fish line and the can line
 
@@ -165,7 +165,7 @@ Goods run on one row of squares, `row` in the data: the middle row of a piece 1 
 - **Blocks:** the whole footprint, but the scale has a gap: its front middle square is free, that is where one stands. Its `blocks` is a list of three boxes.
 - **Mark 1 runs** on run0 to run7, 125 ms, in step with all belts. `bare`, `cold` or `empty` is the machine with nothing on it. To show it stopped, hold a row.
 - **Power:** `power` is where its axle meets the crank or the next axle. How the push passes from piece to piece is the game side's rule.
-- **Goods:** `fishTray` rides the belts. A machine changes its row: cod to fillets at the fillet table, open to full at the filler, full to shut at the closer. `fishBox` leaves the packing table, `canCase` holds twelve cans.
+- **Goods:** `fishTray` rides the belts. A machine changes its row: cod to fillets at the fillet table, open to full at the filler, full to shut at the closer. `fishBox` leaves the packing table, `canCase` holds twelve cans. A filled can wears a band of blue paper, an open one is bare tin (settled by the director, 2026-12-31).
 - **Can closer by hand:** turn0 to turn3, 140 ms; three rounds close one can. The hand's place is given for each.
 - **Mirrors:** none of these may be mirrored.
 
@@ -186,9 +186,90 @@ A tray within 0.30 m of a machine's end sorts as on a belt, but never behind a m
 
 **A layout that works,** on the shelter's 12 x 5 squares: `FISH` and `CANS` in `lib/scene.cjs`. Checked: nothing overlaps and every working place is free.
 
+## Marks 2 and 3
+
+The belt, the packing machine and the can closer, on the same squares as Mark 1, so one can be swapped for the other.
+
+| Sheet | Cell | Pivot | Packed |
+|---|---|---|---|
+| `beltStraightMark2` | 42 x 41 | 21, 32 | 54 KB |
+| `beltLeftMark2` | 44 x 46 | 22, 32 | 63 KB |
+| `beltRightMark2` | 44 x 46 | 22, 32 | 63 KB |
+| `beltEndMark2` | 42 x 43 | 21, 34 | 56 KB |
+| `beltStraightMark3` | 48 x 43 | 24, 33 | 65 KB |
+| `beltLeftMark3` | 48 x 47 | 24, 33 | 71 KB |
+| `beltRightMark3` | 48 x 47 | 24, 33 | 71 KB |
+| `beltEndMark3` | 48 x 45 | 24, 35 | 68 KB |
+| `packMark2` | 134 x 118 | 67, 76 | 618 KB |
+| `packMark3` | 138 x 120 | 69, 77 | 647 KB |
+| `closerMark2` | 68 x 76 | 34, 56 | 202 KB |
+| `closerMark3` | 70 x 79 | 35, 57 | 216 KB |
+| `over_packMark2` | 104 x 77 | 52, 67 | 313 KB |
+| `over_packMark3` | 126 x 83 | 63, 67 | 409 KB |
+| `over_closerMark2` | 66 x 44 | 33, 47 | 113 KB |
+| `over_closerMark3` | 66 x 50 | 33, 47 | 129 KB |
+
+| Machine | To do | Place | Looks |
+|---|---|---|---|
+| Packing machine, Mark 2 | feed boxes and lids | -1.00, -1.30 | N |
+| Packing machine, Mark 3 | work the levers | +0.00, -0.46 | N |
+| Can closer, Mark 2 | top up the lids | +0.00, -0.80 | N |
+| Can closer, Mark 3 | work the lever | +0.62, -0.85 | N |
+
+- **Rows:** belts run0 to run3; machines `bare`, then run0 to run3. 125 ms a row, then again.
+- **Speed:** goods move 0.125 m a row, 1 m a second, twice a Mark 1. Start all belts together: run0 falls on run0 and run4 of a Mark 1. Belts of two Marks do join; whether goods then queue is the game side's rule.
+- **Two lanes:** `lanes` gives them, 0.24 m either side of the middle of the row, for Mark 3. Two trays fit side by side.
+- **Mark 3 corners:** the inner lane is the shorter way round. Turn both lanes in the same time, so that they keep step with the arrows.
+- **Mark 3 packing machine** has a gap for its operator, a square wide in the middle of the front. `blocks` is a list of boxes, as for the scale.
+- **Operator:** `stands` is where. A Mark 3 without anybody there should hold its row; when it may run is the game side's rule.
+- **Goods before and behind:** as for Mark 1. Ghosts are there too. None may be mirrored.
+
+## Worn, stopped, being mended
+
+`wear_<piece>` is laid over the piece: same point, its own pivot, straight after the piece and before its goods. It holds only what wear adds. For the belts and for the packing machine and can closer of Marks 1 to 3.
+
+| Sheet | Cell | Pivot | Packed |
+|---|---|---|---|
+| `wear_beltStraight` | 56 x 64 | 28, 56 | 112 KB |
+| `wear_beltEnd` | 56 x 64 | 28, 56 | 112 KB |
+| `wear_beltLeft` | 36 x 57 | 18, 48 | 64 KB |
+| `wear_beltRight` | 44 x 61 | 22, 48 | 84 KB |
+| `wear_beltStraightMark2` | 58 x 64 | 29, 56 | 116 KB |
+| `wear_beltEndMark2` | 58 x 64 | 29, 56 | 116 KB |
+| `wear_beltLeftMark2` | 34 x 57 | 17, 48 | 61 KB |
+| `wear_beltRightMark2` | 44 x 61 | 22, 48 | 84 KB |
+| `wear_beltStraightMark3` | 62 x 68 | 31, 58 | 132 KB |
+| `wear_beltEndMark3` | 62 x 68 | 31, 58 | 132 KB |
+| `wear_beltLeftMark3` | 40 x 57 | 20, 48 | 71 KB |
+| `wear_beltRightMark3` | 42 x 62 | 21, 48 | 81 KB |
+| `wear_packMark1` | 148 x 113 | 74, 86 | 523 KB |
+| `wear_packMark2` | 146 x 111 | 73, 85 | 506 KB |
+| `wear_packMark3` | 152 x 124 | 76, 86 | 589 KB |
+| `wear_closerMark1` | 82 x 77 | 41, 64 | 197 KB |
+| `wear_closerMark2` | 82 x 89 | 41, 75 | 228 KB |
+| `wear_closerMark3` | 86 x 83 | 43, 69 | 223 KB |
+
+| Row | When | The piece under it |
+|---|---|---|
+| `worn0`, `worn1` | it needs care and still runs; take turns, 250 ms each | runs as usual |
+| `stopped` | it has broken down; the flag is up | holds the row named in `over` |
+| `mending` | somebody is at it: patch, new wood, tool box; the flag is still up | the same row |
+
+- **Rattle:** `rattle` gives four small steps in whole pixels, 125 ms each. Move the piece, its wear and its goods by them together while it is worn.
+- **Under `stopped` and `mending`** always show the row in `over`. Under another row the patches do not fit the arrows.
+- The person mending stands where the machine's worker stands.
+- The scale, fillet table, ice bin, filler and cooker have no wear pictures; they were not asked for.
+
+## Load only what is built
+
+Settled by the director on 2026-12-31: the game loads only the sheets of pieces the player has built, not the whole kit.
+
+- A piece needs its own sheet, `over_` where there is one, and the goods that ride on it. `wear_` only once it is worn, `ghost_` only while the clipboard is in the hand, `glow_` only at night, one shelter.
+- The whole kit is 24.5 MB packed, 98 MB unpacked. The first line with one shelter is about 2 MB and 9 MB.
+
 ## Outside this folder, not touched
 
-- The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet. Cutting, weighing, filling cans, turning the closer and feeding the fire borrow the same two.
+- The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet. Cutting, weighing, filling cans, turning the closer and feeding the fire, working levers and mending borrow the same two.
 - A pushing pose, asked for below.
 - Rows for these pieces in the set-piece catalogue, and ids. None are proposed here.
 

@@ -12,7 +12,7 @@ Object.assign(R, {
   wfRust: ['#47271d', '#5d3628', '#774836', '#8c5a45', '#a07058', '#b48a74'], wfTin: ['#56595a', '#6b6e6e', '#838684', '#9a9d98', '#b0b2ab', '#c4c5bd'], wfTar: ['#20242a', '#2a2f35', '#363b41', '#43484d', '#50555a', '#5f6468'],      // the cannery's roof, its patches
   wfBoard: ['#3f3b34', '#544f46', '#6c665b', '#847d70', '#9c9586', '#b3ac9c'], wfRedBoard: ['#451f18', '#5c2a20', '#77382a', '#8f4836', '#a35d48', '#b6765f'],      // its grey boards, and those with paint left
   wfWorn: ['#54463a', '#6a5a48', '#7c6a55', '#8a7862', '#97856d', '#a5937a', '#b8a78c'],      // an old plank floor, scrubbed by boots
-  wfCan: ['#565a5c', '#74797a', '#929795', '#b0b3ae', '#cfd0c8', '#d9b19b', '#3a3e40'], wfFire: ['#8a2f12', '#c4501a', '#ee8a2c', '#ffd071'],      // a tin can: five tones, what is in it, its dark inside; a fire behind its door
+  wfCan: ['#565a5c', '#74797a', '#929795', '#b0b3ae', '#cfd0c8', '#d9b19b', '#3a3e40', '#34566e', '#477492', '#6d9ab5'], wfFire: ['#8a2f12', '#c4501a', '#ee8a2c', '#ffd071'],      // a tin can: five tones, what is in it, its dark inside; a fire behind its door
   wfFit: ['#1d4a66', '#2f6d8f', '#5a9cbc', '#a4d0e2', '#e0f1f6'], wfNo: ['#6e2408', '#9c3a10', '#cc5a1c', '#ee8b45', '#ffc793'],      // fits, does not fit
   wfFloor: ['#6d5a40', '#80694a', '#957c58', '#a98f68', '#bba37c', '#ccb692'],     // the first shed's floor (pull request 2033)
 });
