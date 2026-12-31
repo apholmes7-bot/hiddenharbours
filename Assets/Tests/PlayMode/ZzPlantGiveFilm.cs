@@ -229,14 +229,47 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        /// <summary>The heath alone, many pictures; and the same still moment with and without the plants near drawn apart.</summary>
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator Heath()
+        {
+            yield return Open();
+            var off = typeof(PlantField).Assembly.GetType("HiddenHarbours.Art.PlantGiveRunner")?.GetProperty("Off");
+            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, new List<Vector2>(), new List<Vector2>(), 0f);
+            Put(GameServices.PlayerTransform, lupins, 0);
+            yield return Frames(120);
+            yield return Pictures("heath", off, 200);
+            if (off == null) yield break;
+            Put(GameServices.PlayerTransform, lupins + Vector2.left * 5f, 0);
+            yield return Frames(300);
+            Time.timeScale = 0f;
+            foreach (bool without in new[] { false, true, false })
+            {
+                off.SetValue(null, without); yield return Frames(4);
+                Still(without ? "still-off" : "still-on");
+            }
+            Time.timeScale = 1f;
+        }
+
+        void Still(string name)
+        {
+            Camera camera = Camera.main; var target = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+            var image = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+            camera.targetTexture = target; camera.Render(); RenderTexture.active = target;
+            image.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); RenderTexture.active = null; camera.targetTexture = null;
+            string path = Path.Combine(Output, name + ".png"); if (File.Exists(path)) path = Path.Combine(Output, name + "-again.png");
+            File.WriteAllBytes(path, image.EncodeToPNG());
+            Object.Destroy(target); Object.Destroy(image);
+        }
+
         // The whole cost of a picture, drawing card included: render and read one pixel back, over and over.
-        IEnumerator Pictures(string name, System.Reflection.PropertyInfo off)
+        IEnumerator Pictures(string name, System.Reflection.PropertyInfo off, int rounds = 40)
         {
             Camera camera = Camera.main; var target = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32);
             var pixel = new Texture2D(1, 1, TextureFormat.RGB24, false);
             camera.targetTexture = target;
             var took = new[] { new List<double>(), new List<double>() };
-            for (int i = 0; i < 40; i++)
+            for (int i = 0; i < rounds; i++)
             {
                 int without = off != null && i % 2 == 1 ? 1 : 0; off?.SetValue(null, without == 1);
                 for (int k = 0; k < 6; k++) { Hold(k < 3 ? Key.D : Key.A); yield return null; }
