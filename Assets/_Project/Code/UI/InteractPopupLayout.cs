@@ -143,21 +143,35 @@ namespace HiddenHarbours.UI
 
         /// <summary>
         /// The panel's anchored position in the top-left-pivoted reference host — lower right, inset by
-        /// <see cref="MarginX"/> / <see cref="MarginY"/> from the two edges it hugs.
+        /// <see cref="MarginX"/> / <see cref="MarginY"/> from the two edges it hugs, on a 16:9 screen.
         /// </summary>
         public static Vector2 PanelAnchoredPosition()
             => new Vector2(RefW - MarginX - PanelWidth, -(RefH - MarginY - PanelHeight));
 
         /// <summary>
+        /// The same corner of the screen there is. The canvas is scaled by both sides at once, so a screen narrower
+        /// than 16:9 shows less than <see cref="RefW"/> across, and a wider one less than <see cref="RefH"/> down:
+        /// the panel comes in by just that. At 16:9 it is <see cref="PanelAnchoredPosition()"/> to the bit.
+        /// </summary>
+        public static Vector2 PanelAnchoredPosition(float screenW, float screenH)
+        {
+            Vector2 home = PanelAnchoredPosition();
+            float s = HudBandLayout.ScaleFactor(screenW, screenH);
+            if (screenW * RefH < screenH * RefW) home.x -= RefW - screenW / s;
+            else if (screenW * RefH > screenH * RefW) home.y += RefH - screenH / s;
+            return home;
+        }
+
+        /// <summary>
         /// The panel's anchored position kept out of what the helm's UI covers (ADR 0050,
         /// <see cref="HelmFootprint"/>): straight up, its column kept, until it clears the covered
         /// area's top by its own <see cref="MarginY"/> — above a full-width band, and above a card that
-        /// reaches it. Exactly <see cref="PanelAnchoredPosition()"/> with nothing covered, and whenever
+        /// reaches it. Exactly <see cref="PanelAnchoredPosition(float, float)"/> with nothing covered, and whenever
         /// the covered area does not reach it.
         /// </summary>
         public static Vector2 PanelAnchoredPosition(in HelmFootprintArea covered, float screenW, float screenH)
         {
-            Vector2 home = PanelAnchoredPosition();
+            Vector2 home = PanelAnchoredPosition(screenW, screenH);
             if (covered.IsNone) return home;
             float s = HudBandLayout.ScaleFactor(screenW, screenH);
             float lift = covered.LiftToClear(PanelScreenRect(screenW, screenH), MarginY * s);
@@ -167,13 +181,13 @@ namespace HiddenHarbours.UI
         /// <summary>
         /// Where the panel lands at home, in SCREEN pixels (bottom-left origin, y up), on a
         /// <paramref name="screenW"/>×<paramref name="screenH"/> screen: the reference host is pinned
-        /// to the screen's TOP-LEFT and scaled by the canvas's own factor, so on a screen that is not
-        /// 16:9 the panel is where the host puts it, not in the screen's corner.
+        /// to the screen's TOP-LEFT and scaled by the canvas's own factor, and the panel stands in the
+        /// screen's own corner on every shape of screen.
         /// </summary>
         public static Rect PanelScreenRect(float screenW, float screenH)
         {
             float s = HudBandLayout.ScaleFactor(screenW, screenH);
-            Vector2 a = PanelAnchoredPosition();
+            Vector2 a = PanelAnchoredPosition(screenW, screenH);
             float top = screenH + a.y * s;
             return new Rect(a.x * s, top - PanelHeight * s, PanelWidth * s, PanelHeight * s);
         }
@@ -190,7 +204,7 @@ namespace HiddenHarbours.UI
                                                     float screenW, float screenH)
         {
             if (QuestNoteFootprint.IsEmpty(tasksPx)) return PanelAnchoredPosition(in covered, screenW, screenH);
-            Vector2 home = PanelAnchoredPosition();
+            Vector2 home = PanelAnchoredPosition(screenW, screenH);
             float s = HudBandLayout.ScaleFactor(screenW, screenH);
             Vector2 movePx = PlacementOffsetPx(in covered, tasksPx, screenW, screenH);
             return new Vector2(home.x + movePx.x / s, home.y + movePx.y / s);
