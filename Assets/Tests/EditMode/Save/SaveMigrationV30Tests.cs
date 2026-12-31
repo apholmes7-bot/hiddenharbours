@@ -209,7 +209,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "null," +
                 "{\"PlayerKey\":\"\",\"Hand\":1,\"KindId\":\"tool.shovel\",\"InstanceId\":\"a\"}," +       // kept (key filled)
                 "{\"PlayerKey\":\"player.local\",\"Hand\":1,\"KindId\":\"tool.rod\",\"InstanceId\":\"b\"}," + // right taken
-                "{\"PlayerKey\":\"player.local\",\"Hand\":0,\"KindId\":\"tool.rod\",\"InstanceId\":\"c\"}," + // no hand
+                "{\"PlayerKey\":\"player.local\",\"Hand\":0,\"KindId\":\"container.hod\",\"InstanceId\":\"c\"}," + // no hand, no tool
                 "{\"PlayerKey\":\"player.local\",\"Hand\":2,\"KindId\":\"\",\"InstanceId\":\"d\"}," +        // no kind
                 "{\"PlayerKey\":\"player.local\",\"Hand\":2,\"KindId\":\"container.bucket\",\"InstanceId\":\"e\"," +
                     "\"Catch\":[{\"SpeciesId\":\"\",\"Quantity\":1},{\"SpeciesId\":\"fish.soft_shell_clam\",\"Quantity\":0}," +
