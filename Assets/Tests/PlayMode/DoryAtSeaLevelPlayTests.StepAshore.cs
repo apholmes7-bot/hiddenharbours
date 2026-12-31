@@ -340,7 +340,7 @@ namespace HiddenHarbours.Tests.PlayMode
             ride.ConfigureActingPlayer(null);
         }
 
-        private static IEnumerator Until(System.Func<bool> done, float seconds)
+        private IEnumerator Until(System.Func<bool> done, float seconds)
         {
             float until = Time.time + seconds;
             yield return Stepped(() => !done() && Time.time < until);

@@ -73,6 +73,8 @@ namespace HiddenHarbours.Tests.PlayMode
         private GameObject _dory;
         private Transform _player;
         private float _captureBefore;
+        /// <summary>This case waits on the real clock (see <see cref="Stepped"/>).</summary>
+        private bool _realClock;
 
         /// <summary>The region's own weather with the water held at one level, flat and without a stream.</summary>
         private sealed class HeldWater : IEnvironmentService
@@ -95,6 +97,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator SetUp()
         {
             _captureBefore = Time.captureDeltaTime;
+            _realClock = false;
             _resident.Clear();
             _resident.AddRange(PersistentRoots());
             _plates = System.Environment.GetEnvironmentVariable("HH_DORY_LEVEL_PLATES");
@@ -213,6 +216,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(2_400_000)]
         public IEnumerator AtThreePlaces_InTwoHulls_HullFoamWakeAndRiderStandAtOneHeight()
         {
+            _realClock = true;   // stepped, one reading of the rider fell 0.07 m outside what the real clock gives
             yield return Begin();
             var failures = new List<string>();
             yield return BoardAtThePier();
@@ -500,10 +504,10 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>Waits out a boarding move or a ride with the clock stepped, one physics step a frame, as fast as
         /// the machine can run them. Only the wait is stepped: the frames that settle and the frames that are
         /// measured (<see cref="WatchHer"/>, the gale, the wake) keep the real clock and its uneven frames.</summary>
-        private static IEnumerator Stepped(System.Func<bool> waiting)
+        private IEnumerator Stepped(System.Func<bool> waiting)
         {
             float before = Time.captureDeltaTime;
-            Time.captureDeltaTime = Time.fixedDeltaTime;
+            if (!_realClock) Time.captureDeltaTime = Time.fixedDeltaTime;
             try { while (waiting()) yield return null; }
             finally { Time.captureDeltaTime = before; }
         }
