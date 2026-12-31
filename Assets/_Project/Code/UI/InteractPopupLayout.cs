@@ -149,9 +149,9 @@ namespace HiddenHarbours.UI
             => new Vector2(RefW - MarginX - PanelWidth, -(RefH - MarginY - PanelHeight));
 
         /// <summary>
-        /// The same corner of the screen there is. The canvas is scaled by both sides at once, so a screen narrower
+        /// The same place, kept on the screen there is. The canvas is scaled by both sides at once, so a screen narrower
         /// than 16:9 shows less than <see cref="RefW"/> across, and a wider one less than <see cref="RefH"/> down:
-        /// the panel comes in by just that. At 16:9 it is <see cref="PanelAnchoredPosition()"/> to the bit.
+        /// the panel comes in by just that, and on a wide screen it keeps its distance from the left. At 16:9 it is <see cref="PanelAnchoredPosition()"/> to the bit.
         /// </summary>
         public static Vector2 PanelAnchoredPosition(float screenW, float screenH)
         {
@@ -181,8 +181,8 @@ namespace HiddenHarbours.UI
         /// <summary>
         /// Where the panel lands at home, in SCREEN pixels (bottom-left origin, y up), on a
         /// <paramref name="screenW"/>×<paramref name="screenH"/> screen: the reference host is pinned
-        /// to the screen's TOP-LEFT and scaled by the canvas's own factor, and the panel stands in the
-        /// screen's own corner on every shape of screen.
+        /// to the screen's TOP-LEFT and scaled by the canvas's own factor, and the panel stands
+        /// wholly on the screen, whatever its shape.
         /// </summary>
         public static Rect PanelScreenRect(float screenW, float screenH)
         {

@@ -161,15 +161,18 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void AtSixteenByNine_TheCornerIsWhereItAlwaysWas_ToTheBit()
+        public void AtSixteenByNine_TheCornerIsWhereItAlwaysWas()
         {
             foreach (Vector2Int s in new[] { new Vector2Int(1280, 720), new Vector2Int(1600, 900), new Vector2Int(1920, 1080),
                                              new Vector2Int(2560, 1440), new Vector2Int(3840, 2160) })
             {
-                Assert.AreEqual(new Vector2(964f, -650f), InteractPopupLayout.PanelAnchoredPosition(s.x, s.y), Name(s));
+                Assert.AreEqual(new Vector2(964f, -650f), InteractPopupLayout.PanelAnchoredPosition(s.x, s.y), Name(s) + ": to the bit");
                 float scale = HudBandLayout.ScaleFactor(s.x, s.y);
-                Assert.AreEqual(new Rect(964f * scale, s.y - 650f * scale - 54f * scale, 300f * scale, 54f * scale),
-                                InteractPopupLayout.PanelScreenRect(s.x, s.y), Name(s));
+                Rect px = InteractPopupLayout.PanelScreenRect(s.x, s.y);     // a thousandth of a pixel: float rounding
+                Assert.AreEqual(964f * scale, px.x, 0.001f, Name(s));
+                Assert.AreEqual(s.y - 704f * scale, px.y, 0.001f, Name(s));
+                Assert.AreEqual(300f * scale, px.width, 0.001f, Name(s));
+                Assert.AreEqual(54f * scale, px.height, 0.001f, Name(s));
             }
         }
 
