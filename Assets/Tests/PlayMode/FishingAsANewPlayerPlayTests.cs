@@ -802,6 +802,17 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private byte[] Grab(bool jpg)
         {
+            var tex = new Texture2D(ShotW, ShotH, TextureFormat.RGB24, false);
+            tex.SetPixels32(Shot());
+            tex.Apply();
+            byte[] bytes = jpg ? tex.EncodeToJPG(88) : tex.EncodeToPNG();
+            Object.Destroy(tex);
+            return bytes;
+        }
+
+        // The picture as it stands now.
+        private Color32[] Shot()
+        {
             float tall = _cam.orthographicSize;
             Vector3 eye = _cam.transform.position;
             var snap = _close > 0f ? _cam.GetComponent("PixelPerfectCamera") as Behaviour : null;   // it sets its own size
@@ -812,6 +823,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 _cam.orthographicSize = _close * 0.5f;
                 _cam.transform.position = new Vector3(_player.position.x, _player.position.y + _close * 0.2f, eye.z);
             }
+            SortingGroup.UpdateAllSortingGroups();   // the engine does this after LateUpdate, just before the game draws
             _cam.Render();   // an unattended editor draws no frames of its own
             _words.Render();
             if (snaps) snap.enabled = true;
@@ -833,13 +845,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 world[i] = new Color32((byte)Mathf.Min(255f, w.r + world[i].r * left), (byte)Mathf.Min(255f, w.g + world[i].g * left),
                                        (byte)Mathf.Min(255f, w.b + world[i].b * left), 255);
             }
-            tex.SetPixels32(world);
             Object.Destroy(over);
-            tex.Apply();
-            RenderTexture.active = before;
-            byte[] bytes = jpg ? tex.EncodeToJPG(88) : tex.EncodeToPNG();
             Object.Destroy(tex);
-            return bytes;
+            RenderTexture.active = before;
+            return world;
         }
 
         [DefaultExecutionOrder(32000)]
