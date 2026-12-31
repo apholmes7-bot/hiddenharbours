@@ -1,7 +1,7 @@
 # Building maker 1: a building from a short list of choices
 
 One script takes a short list (footprint, floors, walls, roof, windows, doors, extras) and returns the finished building at
-eight headings. **Steps 1 to 4 of 7 are here:** the twelve, the choosing strip, the whole output, and the rules tried on 300 random buildings.
+eight headings. **All seven steps are here:** the twelve, the choosing strip, the whole output, the rules tried on 300 random buildings, the building going up and growing old, bare rooms, and the numbers for a village.
 
 | File | What it is |
 |---|---|
@@ -9,7 +9,8 @@ eight headings. **Steps 1 to 4 of 7 are here:** the twelve, the choosing strip, 
 | `data/twelve.json` | the twelve lists |
 | `sheets.cjs` | draws the review sheets |
 | `checks.cjs` | eleven checks on the twelve, each also run on work spoiled on purpose |
-| `rules.cjs` | fifteen rules on 300 random buildings at all eight headings, about a minute; each also run on spoiled work |
+| `numbers.cjs` | time, memory and save size |
+| `rules.cjs` | twenty rules on 300 random buildings at all eight headings, about a minute; each also run on spoiled work |
 | `lib/random.cjs` | a random list from a seed |
 | `data/strangest.json` | the seeds of the 40 strangest of the 300 |
 | `lib/png.cjs` | reads and writes PNG; refuses a half-clear pixel |
@@ -19,6 +20,8 @@ eight headings. **Steps 1 to 4 of 7 are here:** the twelve, the choosing strip, 
 | `review/04-taken-apart.png` | day, night, night light, roof, near walls, each floor |
 | `review/05-what-the-tool-offers.png` | five window rhythms for one wall, three places for a stair |
 | `review/06`, `07` | the 40 strangest of 300 |
+| `review/08-going-up-growing-old.png` | two buildings, from stakes to ten years on |
+| `review/09-bare-rooms.png` | thin walls, floors, wall finishes, a near stair cut low |
 
     node docs/art/rigs/building-maker-1/checks.cjs
     node docs/art/rigs/building-maker-1/rules.cjs
@@ -29,6 +32,9 @@ eight headings. **Steps 1 to 4 of 7 are here:** the twelve, the choosing strip, 
 - `make(list)`: **the whole description, plain enough for JSON**; see below.
 - `pictures(list, dir)`: `{ w, h, px, py, whole, night, near, roof, inside: [floor 0, floor 1 ...] }`, all RGBA on one canvas with one pivot.
   `near` with `roof` laid over it is exactly `whole`. `inside[f]` is one floor with everything above it and the near walls lifted away.
+- **Stages:** `make`, `pictures` and `draw` take `{ stage }` as their last argument: `stakes footing frame roof finished weathered`. Every stage has one canvas and one pivot.
+  Floors by themselves are given for `finished` and `weathered` only. A stage is not in the list: the game knows it from the day the work began.
+- `shorten(list)`: the list without its defaults, for the save. It gives the same building.
 - `plan(list)`: parts, roof planes, walls, openings, `problems` (must be empty) and `notes` (what it changed or left out).
 - `faces(plan)`: plain flat faces, corners in metres, an outward normal, a material and a `layer` tag.
 - `draw(list, dir, { hide })`: `{ w, h, px, py, rgba, glow, lights, plan }`. `px, py` is the pivot. `glow` is the night light, a picture of
@@ -65,6 +71,16 @@ Everything may be left out; `{}` gives a one-storey white clapboard house, 7 x 5
 | `doors` | `{ kind, part, side, floor, at, wide, leaf, colour }`; kind `front back goods hatch loft`; `leaf: "roll"` for a roll-up goods door | one front door, south |
 | `stairs` | `"best"`, or `{ kind: "straight" or "turned", turn: "left" or "right", x, y, dir }`: the square one starts from, and the way one walks up (`N E S W`). A place that will not do gives the best one and a note | `"best"` |
 | `extras` | `dormer` `{ part, side, at }`; `chimney` and `pipe` `{ x, y }`; `porch`, `awning`, `sign` `{ part, side, from, to }`; `lamp` `{ part, side, at }`; `stair` (outside) `{ part, side, from, up }` | none |
+| `rooms` | see below | boards and cream walls; concrete and grey where there is a goods door or tin walls |
+
+`rooms`: `{ floorKind, floorColour, wallKind, wallColour, skirting, dividers, finish }`
+
+- `floorKind` and its colours: `boards` `honey dark pale grey`; `painted` `grey green red blue`; `tiles` `white blue mint greenCheck blueCheck redCheck`; `concrete`.
+- `wallKind`: `board`, `plaster`, `panel` (boards below, paint above), `tiles` (to 1.25 m). Colours `cream white rose butter mint sky teal grey`, boards also `pine red`; tiles `white blue mint`.
+- `skirting`: true or false.
+- `dividers`: thin walls on the lines between squares, `{ floor, line: "x" or "y", at, from, to, door }`. Line `x` runs west to east at y = `at`, from x = `from` to `to`; `door` is the square the
+  doorway is in, or left out for the middle. Where two cross, each stretch gets its own doorway.
+- `finish`: `{ floor, x, y, ... }` with any of the five fields above: for the room that square is in. `floor` is the storey, 0 the ground.
 
 A part: `{ x, y, w, d, floors, roof, ridge, pitch }` in whole squares. `floors` 1, 1.5, 2, 3 (1). `roof` `gable hip gambrel saltbox
 single flat lean` (`gable`). `ridge` `x` or `y` (along the longer side; a wing's always runs away from the joint). `pitch`
@@ -79,22 +95,24 @@ single flat lean` (`gable`). `ridge` `x` or `y` (along the longer side; a wing's
 | `rect`, `centre`, `parts` | the outer rectangle, where the pivot stands, each rectangle with floors, roof and eave height |
 | `walls` | each wall with its strips: from, to, low and high at both ends |
 | `openings`, `dormers` | kind, shape, wall, floor, place along the wall, width, low, high |
-| `doors` | squares inside and outside, which way they face, whether goods pass |
+| `stage` | which stage the faces are of |
+| `doors` | squares inside and outside, which way they face, whether goods pass, where a hand touches |
 | `floors` | height; every square as `free`, `stair`, `well` or `low` (under 1.9 m); doorways between parts |
+| `rooms`, `dividers` | each room's squares and finish; each thin wall and its doorways |
 | `stairs`, `stairPlaces`, `outsideStairs` | squares of each flight, where one stands at foot and head and which way one faces; up to three places to offer |
 | `blocks` | porches and outside stairs: squares outside the walls |
 | `lamps`, `smoke` | points |
-| `faces`, `materials` | flat faces with an outward normal, a material, a surface name and a layer; windows, doors and lamps as flat panels; each material's colours, dark to light |
+| `faces`, `materials` | flat faces with an outward normal, a material, a surface name and a layer; windows, doors and lamps as flat panels; each material's colours, dark to light. `tone` moves a face up or down them; `tex`, `seed`, `wear` and `uv` say how its surface is laid, as in `TEX` in the script |
 
 ## What cannot go wrong
 
 The maker mends what it can and says so in `notes`: a door moves to the nearest square it fits; a goods door that is too high becomes an ordinary one;
 windows give way to a stair; a half storey under a flat roof becomes a whole one; a loft too low for a stair is no room; a building too small for any stair gets one floor;
-a dormer with no room is left out. `rules.cjs` then works each thing out again for itself:
+a dormer with no room is left out; a thin wall that would cut a stair, end on a window or shut a room off moves up to two squares, or is left out. `rules.cjs` then works each thing out again for itself:
 
 roof over every square and joint; no hole at eight headings; near walls and roof make the whole; nothing half clear; openings off corners, ground, roof line,
 other parts and each other; a stair clear of doors, windows and doorways, along a wall, a free square at each end, 1.9 m over the head, the same squares on both floors;
-every square walked to from the doors; a door on the road side that is not hidden; free squares before the doors; the same list, the same building.
+every square walked to from the doors; a thin wall on the lines, clear of stairs, windows and doors; every square in one room; every stage on one canvas, with no hole once it has a roof; the short list as good as the long one; a door on the road side that is not hidden; free squares before the doors; the same list, the same building.
 
 ## What is reused
 
@@ -107,15 +125,17 @@ every square walked to from the doors; a door on the road side that is not hidde
   and draws with dither and an outline, both now ruled out.
 - **`shop-building-kit`, `wharf-building-kit-v2`: nothing in code.** The first dithers and outlines; the second is built around fixed presets. Only their
   READMEs were read.
-- **`building-lifecycle-kit`:** not opened yet; it belongs to step 5.
+- **`building-lifecycle-kit`:** its order of stages and the siding that climbs from the sill; no code, as it dithers and outlines. The stages of the shed in the open lots work were looked at so that both read as the same trade.
 
 ## Known limits
 
 - Wall shingles are drawn by a rule of this kit's own: the houses' rule read as fieldstone on a whole grey wall.
 - No cast shadows, where the three houses of today have theirs painted in.
 - Dormers are one size, stand on a slope with room for them, and make no headroom upstairs. Under low roofs they are left out.
-- Rooms are plain for now: one floor and one wall finish for all, no rooms within a part. That is step 6.
-- A stair on a wall near the camera hides part of the floor behind it at some headings.
+- Thin walls are always cut at 0.9 m, and their doorways are gaps: no door leaves indoors yet.
+- A stair that would hide floor is cut at 0.9 m; its cut top is plain white.
+- The frame leaves dormers out; they come with the roof. No ladders, timber piles or tools: others draw those.
+- After ten years a wall that was grey from the start changes little.
 - A wing's upper floor meets the main one by a doorway; stairs stand in the main part only.
 - A wing cannot be taller than the main part, and wings join the main part, not each other.
 - On slanted walls some thin window bars show small nicks.

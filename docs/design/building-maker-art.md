@@ -1,7 +1,7 @@
 # The building maker: the art
 
 The player buys an empty lot and designs the building that goes on it. This page is about the drawing side only.
-Pictures: `docs/art/rigs/building-maker-1/review/`. Status: **steps 1 to 4 of 7 are done.** Nothing is in the game.
+Pictures: `docs/art/rigs/building-maker-1/review/`. Status: **all seven steps are done.** Nothing is in the game.
 
 It serves P2 (Dory to Dynasty: a place of your own that grows) and P3 (Living Working Coast: it must look as if it always stood there).
 
@@ -32,16 +32,18 @@ The numbers stand together in `NUM` and `SIZE` at the head of `buildingMaker.js`
 1. **Twelve buildings from twelve lists: done, and accepted.**
 2. **One building growing choice by choice: done** (`review/03`, and `05` for windows and stairs).
 3. **The whole output: done** (`review/04`): day, night light, roof, near walls, each floor by itself, and the description for the game.
-4. **A rule and a check for everything, on 300 random buildings: done.** All fifteen rules hold; the 40 strangest are in `review/06` and `07`.
-5. Building stages, and weathered after ten years.
-6. Bare rooms.
-7. Time, memory and what the save must hold.
+4. **A rule and a check for everything, on 300 random buildings: done.** All the rules hold, twenty of them by now; the 40 strangest are in `review/06` and `07`.
+5. **Going up and growing old: done** (`review/08`): stakes, footing, frame, roof on, finished, and ten years on.
+6. **Bare rooms: done** (`review/09`): four kinds of floor, four of wall, skirting, thin walls with doorways.
+7. **Numbers: done.** They stand in the intake page.
 
 ## Settled by the director
 
 - The hand matches well enough to go on.
 - Dormers are a choice.
 - Roof pitch (low, normal, steep) stays a choice.
+- No warning for a big wall without windows: the picture shows it.
+- A stair that would hide the floor is cut low.
 
 ## What the 40 strangest showed
 

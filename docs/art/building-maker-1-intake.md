@@ -1,7 +1,6 @@
 # Intake: building maker 1
 
-**The description (`make`) and the pictures (`pictures`) can be tried by the game side now**, for the outside, the floors and the stairs. Steps 1 to 4 of 7 are done;
-building stages, room finishes and the numbers for a whole village are not. Nothing has been tried in the game.
+**The description (`make`) and the pictures (`pictures`) can be tried by the game side now**: outside, floors, stairs, rooms and all stages. Nothing has been tried in the game.
 
 | | |
 |---|---|
@@ -19,23 +18,59 @@ Memory is plain uncompressed pixels, each picture cut to its own size, day only;
 
 | Building | Squares (outer) | Front picture | All eight |
 |---|---|---|---|
-| Shed | 4 x 3 | 154 x 155 | 1.0 MB |
-| Cottage | 7 x 5 | 250 x 286 | 2.5 MB |
-| Corner cafe | 10 x 10 | 346 x 347 | 4.4 MB |
-| Shop, flat above | 8 x 8 | 295 x 341 | 3.7 MB |
-| Plant, goods door | 16 x 11 | 538 x 349 | 6.6 MB |
-| Net loft | 7 x 10 | 250 x 437 | 4.3 MB |
-| Saltbox | 9 x 7 | 314 x 308 | 4.0 MB |
-| Boat shop | 11 x 10 | 378 x 434 | 5.3 MB |
-| Tall house | 9 x 8 | 316 x 361 | 4.4 MB |
-| Market, U shape | 14 x 10 | 476 x 298 | 6.0 MB |
-| Fish stand | 6 x 4 | 218 x 186 | 1.6 MB |
-| Boarding house | 13 x 9 | 442 x 535 | 7.1 MB |
+| Shed | 4 x 3 | 160 x 155 | 1.0 MB |
+| Cottage | 7 x 5 | 256 x 286 | 2.6 MB |
+| Corner cafe | 10 x 10 | 352 x 347 | 5.0 MB |
+| Shop, flat above | 8 x 8 | 307 x 341 | 4.1 MB |
+| Plant, goods door | 16 x 11 | 544 x 349 | 7.8 MB |
+| Net loft | 7 x 10 | 256 x 437 | 4.5 MB |
+| Saltbox | 9 x 7 | 320 x 308 | 4.2 MB |
+| Boat shop | 11 x 10 | 384 x 434 | 5.8 MB |
+| Tall house | 9 x 8 | 320 x 361 | 4.6 MB |
+| Market, U shape | 14 x 10 | 480 x 308 | 6.3 MB |
+| Fish stand | 6 x 4 | 224 x 186 | 1.8 MB |
+| Boarding house | 13 x 9 | 448 x 535 | 7.8 MB |
 
-Night light, roof and near walls are each a further picture of the same size, and so is each floor. Kept whole at all eight headings, a building needs the figure above
-once for each layer: about 5 times for one floor, 6 for two. Keeping only the heading in use divides everything by eight. All of it is drawn again from the list, so nothing needs saving but the list.
+## Numbers for a village
 
-Time in Node, on the machine that drew these: about 10 ms for the description, about 450 ms for all layers at all eight headings. Not measured in the game.
+From `numbers.cjs`, in Node on the machine that drew these; **not measured in the game**. One heading, since a building stands one way; each layer cut to its own size.
+"All layers" is near walls, roof, night light and every floor.
+
+| Building | Description | Pictures, one heading | Outside only, RGBA | All layers, RGBA | All layers, one byte a pixel | Faces outside | As a mesh | Bytes to save |
+|---|---|---|---|---|---|---|---|---|
+| Shed | 1 ms | 16 ms | 0.11 MB | 0.22 MB | 0.06 MB | 55 | 6 KB | 253 |
+| Cottage | 6 ms | 77 ms | 0.31 MB | 0.84 MB | 0.21 MB | 111 | 12 KB | 284 |
+| Corner cafe | 2 ms | 38 ms | 0.53 MB | 1.32 MB | 0.33 MB | 151 | 16 KB | 419 |
+| Shop, flat above | 2 ms | 44 ms | 0.47 MB | 1.34 MB | 0.34 MB | 199 | 21 KB | 435 |
+| Plant, goods door | 2 ms | 49 ms | 0.81 MB | 2.10 MB | 0.52 MB | 159 | 17 KB | 424 |
+| Net loft | 15 ms | 62 ms | 0.53 MB | 1.59 MB | 0.40 MB | 86 | 9 KB | 344 |
+| Saltbox | 7 ms | 45 ms | 0.47 MB | 1.32 MB | 0.33 MB | 102 | 11 KB | 196 |
+| Boat shop | 13 ms | 83 ms | 0.68 MB | 1.95 MB | 0.49 MB | 139 | 15 KB | 357 |
+| Tall house | 11 ms | 70 ms | 0.54 MB | 1.54 MB | 0.38 MB | 238 | 25 KB | 265 |
+| Market, U shape | 3 ms | 55 ms | 0.75 MB | 1.99 MB | 0.50 MB | 283 | 29 KB | 277 |
+| Fish stand | 1 ms | 14 ms | 0.19 MB | 0.40 MB | 0.10 MB | 51 | 5 KB | 298 |
+| Boarding house | 19 ms | 113 ms | 0.92 MB | 2.96 MB | 0.74 MB | 227 | 24 KB | 329 |
+| 100 random, middle | 10 ms | 65 ms | 0.59 MB | 1.63 MB | 0.41 MB | 149 | 16 KB | 714 |
+| 100 random, most | 47 ms | 156 ms | 1.33 MB | 4.28 MB | 1.07 MB | 285 | 30 KB | 1185 |
+
+No building used more than 95 colours over all its layers, so one byte a pixel and a small colour table lose nothing.
+
+| How many different buildings | |
+|---|---|
+| Pictures, four bytes a pixel, in 64 MB | about 39 of middle size, 15 of the largest |
+| Pictures, one byte a pixel, in 64 MB | about 157 of middle size, 60 of the largest |
+| Faces, as a mesh | 16 KB each: a thousand in 16 MB, plus one shared way of laying the surfaces |
+| Drawing them when a village loads | about 65 ms each here, so 40 take under three seconds, or one every few frames out of sight |
+
+**Suggestion:** save the list, draw the pictures on loading, keep the floors only for a building someone is in. Faces are the better way if a building must turn while one looks.
+
+**What the save must hold:** the short list (`shorten`), 196 to 435 bytes for the twelve, 714 in the middle and 1185 at most for random ones full of thin walls and finishes; and per building its square, heading and the day
+the work began, a dozen bytes more. The script's list version (`v`) is in it. Pictures, squares, stairs and lamps are worked out again.
+
+## Stages
+
+`stakes footing frame roof finished weathered`, on one canvas and pivot, so going on is a change of picture. At `stakes` one can walk through; from `footing` on, the rectangles in `parts` block.
+Doors, lamps and smoke count from `finished`; at `roof` the openings are dark holes. `weathered` is meant for ten years on; the list's own `age` is the wear a building starts with.
 
 ## What walks and what blocks
 
@@ -46,10 +81,11 @@ Time in Node, on the machine that drew these: about 10 ms for the description, a
 | Goods | at doors with `goods: true`: goods doors, and a loft door upstairs |
 | Hatch | the person serving stands on `inside`, the customer on `outside` |
 | Stairs | `stairs[i].foot` and `.head` give the square and the way one faces; `path` the squares of the flight; `rise` its height |
+| Thin walls | `dividers`: blocked between the two squares on either side, open at the squares in `doors`. `rooms` lists each room's squares |
 | Steps | a door step reaches 1 m out on a stone or brick base, 0.45 m on a slab |
 | Porch, outside stair | squares in `blocks`; the porch floor is as high as the base, so one walks on it |
 
-A hand touches a door at the edge of its panel, 1.05 m over the door's foot. **Hand points are not given one by one.**
+A hand touches a door at `doors[i].hand` (x, y, height); at a hatch, the middle of its shelf.
 
 ## Lamps and smoke
 
@@ -57,7 +93,7 @@ A hand touches a door at the edge of its panel, 1.05 m over the door's foot. **H
 
 ## Not there yet
 
-Building stages, wear after ten years, room finishes and rooms within a part, numbers for a whole village.
+Door leaves indoors, and an open state for outside doors.
 
 ## Wanted outside these folders
 
