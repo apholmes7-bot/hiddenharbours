@@ -67,7 +67,7 @@ namespace HiddenHarbours.Player
             HandActDef def = _def != null ? _def : HandActDef.Shipped;
             if (def == null || _run.Active || !isActiveAndEnabled || atContact == null) return false;
             // A long fish needs both hands free, and hangs from one of them by the jaw: that one takes it.
-            bool both = reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing) && reach.Thing is not CarriableCatch;
+            bool both = reach.BothArms || reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing) && reach.Thing is not CarriableCatch;
             if (!def.TryRow(reach.Place, both, out HandActDef.Row row)) return false;
             if (!both && _hands != null && _hands.ArmsFull) return false;
 
@@ -76,6 +76,13 @@ namespace HiddenHarbours.Player
             Vector2 to = reach.At - (Vector2)transform.position;
             float toward = to.sqrMagnitude > 0.0025f ? IsoGround.BearingDegrees(to) : Heading;
             CarryHandSide hand = both ? CarryHandSide.Both : _hands != null ? _hands.HandFor(in reach, toward) : CarryHandSide.Right;
+            // Set down low, a load for both arms leaves them when the set-down clip lets go of it.
+            if (both && reach.Stands != null && reach.Place == HandPlace.Ground && reach.Move == HandMove.Put
+                && _hands != null && _hands.TrySetDownRelease(out float lets, out float ends))
+            {
+                row.ContactSeconds = lets;
+                row.FreeSeconds = row.LengthSeconds = ends;
+            }
             _whole = reach;
             _wholeHand = hand;
             _twoLegs = reach.GoesAcross && _hands != null && def.TryRow(HandPlace.OtherHand, false, out _);
@@ -172,6 +179,7 @@ namespace HiddenHarbours.Player
             Walk(left);
             if (deed == null) return;
             _metOn = Time.frameCount;
+            if (_run.Reach.Stands != null && _run.Reach.Move == HandMove.Take) _hands?.ComesFrom(_run.Reach.Stands, _run.Row.LieSeconds);
             deed(ActorNow());
         }
 
@@ -298,10 +306,20 @@ namespace HiddenHarbours.Player
 
         // ---- the picture ---------------------------------------------------------------------------
 
-        public bool HasBodyPerformance => _run.Bending && !string.IsNullOrEmpty(_run.ClipKey);
+        public bool HasBodyPerformance => _run.Bending && !string.IsNullOrEmpty(_run.ClipKey)
+            // Of both arms one goes to it, and then it is in both.
+            && (_run.Hand != CarryHandSide.Both || (_run.Reach.Move == HandMove.Take && _run.Now == HandActRun.Stage.Reaching));
 
         /// <summary>He stands at a load for both his arms and is lifting it or setting it down.</summary>
         internal bool HasBothHandsOnIt => _run.Active && _run.Hand == CarryHandSide.Both && _run.Now != HandActRun.Stage.Coming;
+
+        /// <summary>He bends to set a load on its place with both arms: the body sets it down while it is still his.</summary>
+        internal bool SetsDownBoth => _run.Bending && ToAPlace && _run.Reach.Move == HandMove.Put && _run.Reach.Place == HandPlace.Ground;
+
+        /// <summary>At chest height a load goes between his arms and its place with no lifting from the ground.</summary>
+        internal bool KeepsUpright => _run.Active && ToAPlace && _run.Reach.Place != HandPlace.Ground;
+
+        private bool ToAPlace => _run.Hand == CarryHandSide.Both && _run.Reach.Stands != null;
 
         /// <summary>The one frame a load is his and the lift is not drawn yet: it still stands where it stood.</summary>
         internal bool OnlyNowTookIt => HasBothHandsOnIt && _run.Reach.Move == HandMove.Take && Time.frameCount == _metOn;

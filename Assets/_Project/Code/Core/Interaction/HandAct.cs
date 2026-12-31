@@ -20,6 +20,14 @@ namespace HiddenHarbours.Core
         Handle = 3,
     }
 
+    /// <summary>Where a load for both arms stands when it is not in them: on a stack, on a truck. In the picture, foot of
+    /// the thing; asked every frame, since a deck moves.</summary>
+    public interface IStandingPlace
+    {
+        /// <param name="heading">Which way he would face to hold it lying as it lies there (degrees, 0 = north).</param>
+        bool TryStand(out Vector2 drawn, out float heading);
+    }
+
     /// <summary>One thing about to change place by hand: which way, where, and what it is.</summary>
     public readonly struct HandReach
     {
@@ -33,12 +41,18 @@ namespace HiddenHarbours.Core
         /// to carry it across. Only a picture; whose it is changes once, at <see cref="At"/>.</summary>
         public readonly CatchItem Across;
         public readonly bool GoesAcross;
+        /// <summary>It takes both arms, though he has nothing in them yet (a pot still on its stack).</summary>
+        public readonly bool BothArms;
+        /// <summary>Where it goes to, or comes from, when that is not the ground at his feet.</summary>
+        public readonly IStandingPlace Stands;
         /// <summary>He walks up to it, where that place is one he otherwise only turns to (a locker on the wall, not a
         /// counter somebody stands behind).</summary>
         public readonly bool ComesUp;
 
-        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false)
+        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false, bool bothArms = false, IStandingPlace stands = null)
         {
+            BothArms = bothArms;
+            Stands = stands;
             ComesUp = comesUp;
             Move = move;
             Place = place;
@@ -234,7 +248,7 @@ namespace HiddenHarbours.Core
         {
             get
             {
-                if (!Bending || Reach.Place != HandPlace.Ground || _row.LieSeconds <= 0f) return 0f;
+                if (!Bending || (Reach.Place != HandPlace.Ground && Reach.Stands == null) || _row.LieSeconds <= 0f) return 0f;
                 bool take = Reach.Move == HandMove.Take;
                 if (take != (Now == Stage.Rising)) return 0f;
                 return Mathf.SmoothStep(1f, 0f, Mathf.Abs(Seconds - _row.ContactSeconds) / _row.LieSeconds);

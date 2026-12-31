@@ -29,6 +29,12 @@ namespace HiddenHarbours.Player
         /// along the ground, and how far round to the hand's own side. False = no body to ask.</summary>
         bool TryPalmAtContact(in HandActDef.Row row, CarryHandSide hand, out float meters, out float turnDegrees);
 
+        /// <summary>When this body's set-down clip lets go of a load for both arms, and when it ends (s).</summary>
+        bool TrySetDownRelease(out float lets, out float ends);
+
+        /// <summary>The load he takes now comes into his arms from there, over these seconds.</summary>
+        void ComesFrom(IStandingPlace place, float seconds);
+
         /// <summary>The bucket he carries keeps showing what it showed, while a fish that is already in it is still in
         /// his hand to look at.</summary>
         void HoldBucketPicture(bool on);

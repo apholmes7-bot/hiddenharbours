@@ -110,6 +110,7 @@ namespace HiddenHarbours.App
             GameObject go = NpcPotStacks.GroundBlock(pot, cols, tiers, Vector2.zero,
                                                      alongBody ? "CarriedPotAlong" : "CarriedPotAcross", made, out _);
             if (go != null) renderer = go.GetComponent<IHullMeshRenderer>();
+            if (renderer != null) renderer.StandsOn = null;   // it is carried, it stands nowhere
             return go;
         }
 
@@ -136,6 +137,8 @@ namespace HiddenHarbours.App
                 }
                 foreach (CarryHands hands in root.GetComponentsInChildren<CarryHands>(true)) EnsureHands(hands);
             }
+            // He himself outlives his first region: he is in none of the scene's roots by the time it has loaded.
+            if (GameServices.Hands is CarryHands his && his != null) EnsureHands(his);
         }
 
         private static void Refit(BoatController boat)

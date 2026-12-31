@@ -66,7 +66,18 @@ MonoBehaviour:
     LengthSeconds: 0.72
     PalmMeters: 0.4
     PalmTurnDegrees: 0
-    LieSeconds: 0
+    LieSeconds: 0.2
+    ComesToIt: 1
+  - Place: 1
+    BothHands: 1
+    ClipRight: pickWaist_R
+    ClipLeft: pickWaist_L
+    ContactSeconds: 0.24
+    FreeSeconds: 0.44
+    LengthSeconds: 0.56
+    PalmMeters: 0.41
+    PalmTurnDegrees: 0
+    LieSeconds: 0.2
     ComesToIt: 1
   ShiftMeters: 0.45
   ComeLimitSeconds: 0.9
