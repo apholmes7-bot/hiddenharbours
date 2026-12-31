@@ -330,8 +330,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 float owed = water * IsoGround.HeightScale;
                 float foam = _dory.GetComponent<IHullPresence>().PictureRise;
                 float picture = PictureHeight(_dory);
+                yield return HeHasTakenHisPlace(when);
                 // From his seat by plan, so that a swing of her stern is not read as height.
                 float rider = FigureDrawnBounds().min.y - _switcher.HelmWorldPosition.y;
+                float off = MetresOffHisPlace();
 
                 var body = _dory.GetComponent<Rigidbody2D>();
                 for (int i = 0; i < 180; i++)
@@ -341,7 +343,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 float wake = WakeHeight(out int puffs);
                 Say($"{when}: water {owed:0.00}, datum {ride.BakedWaterlineElevation:0.000}, hull {picture:0.00}, foam {foam:0.00}, " +
-                    $"wake {wake:0.00} ({puffs} puffs), rider {rider:0.00}");
+                    $"wake {wake:0.00} ({puffs} puffs), rider {rider:0.00}, {off:0.00} off his place");
                 yield return Shoot($"readers-{where}-{hull}-{(water < 0f ? "low" : "high")}", 0);
                 body.linearVelocity = Vector2.zero;
                 if (ride.BakedWaterlineElevation != 0f) failures.Add($"{when}: datum {ride.BakedWaterlineElevation}");
@@ -350,12 +352,43 @@ namespace HiddenHarbours.Tests.PlayMode
                 // With the water's own hull waves on, the painted puffs are retired and the water draws her wake from the foam
                 // reading above; the puffs are read only where they are drawn.
                 if (puffs > 0 && Mathf.Abs(wake - owed) > WakeLaneMetres) failures.Add($"{when}: wake at {wake:0.00}, water at {owed:0.00}");
+                if (off > RiderMetres) failures.Add($"{when}: he is drawn {off:0.00} m from the deck he stands on");
                 float rose = rider - lowRider, tide = (Waters[2] - Waters[0]) * IsoGround.HeightScale;
                 if (water < 0f) lowRider = rider;
                 else if (Mathf.Abs(rose - tide) > RiderMetres) failures.Add($"{when}: he rose {rose:0.00} m from low water, the tide {tide:0.00} m");
             }
             PutHer(at);
         }
+        /// <summary>
+        /// Wait till he stands at his place. Taking the helm walks him there from where he stood on the deck, in seconds,
+        /// not frames: on a fast machine <see cref="Hold"/>'s frames end with him still on the way, and the low reading is
+        /// of another place on her deck than the high one (Rice Point, larger boat: 0.4 m higher up her foredeck).
+        /// </summary>
+        private IEnumerator HeHasTakenHisPlace(string when)
+        {
+            DeckRiderMeshPresenter figure = Figure();
+            float until = Time.realtimeSinceStartup + 30f;
+            while (figure.HelmMove.Active && Time.realtimeSinceStartup < until) yield return null;
+            Assert.IsFalse(figure.HelmMove.Active, $"{when}: he is still on his way to the helm");
+        }
+
+        private DeckRiderMeshPresenter Figure()
+        {
+            var figure = _player.GetComponent<DeckRiderMeshPresenter>();
+            Assert.IsNotNull(figure, "no figure presenter on the player");
+            return figure;
+        }
+
+        /// <summary>How far he is drawn from the spot of her deck he stands on, in her own metres, so her tide, swell, roll
+        /// and pitch are in neither side. The spot is the stand's, not the figure's: a figure put down elsewhere is found out.</summary>
+        private float MetresOffHisPlace()
+        {
+            Transform root = Figure().PresentationRoot;
+            Assert.IsTrue(root != null && root.parent != null, "no figure standing on her deck");
+            Vector3 drawn = root.parent.InverseTransformPoint(root.position);
+            return Vector3.Distance(drawn, _player.GetComponent<DeckRiderVisual>().DeckStandRigLocal);
+        }
+
         /// <summary>The live wake foam's mean drawn height over the line she runs along (she runs east or west).</summary>
         private float WakeHeight(out int puffs)
         {
