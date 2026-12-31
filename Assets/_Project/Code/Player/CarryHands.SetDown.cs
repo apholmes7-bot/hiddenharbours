@@ -67,6 +67,23 @@ namespace HiddenHarbours.Player
             return why;
         }
 
+        /// <summary>The same aboard, on the floor he stands on: ahead of him or as near to that as the deck allows.</summary>
+        private DeckSetDownRefusal TryFindDeckSpot(IDeckSetDown deck, Vector3 feetRigLocal, out Vector3 spot)
+        {
+            spot = feetRigLocal;
+            if (deck == null) return DeckSetDownRefusal.NoDeck;
+            Vector2 feet = transform.position;
+            if (!PalmIsDown(out float heading, out Vector2 under)) heading = DrawnHeadingDegrees;
+            else if (deck.CanPlace(_deckWalk.ToDeck(under), out spot) == DeckSetDownRefusal.None) return DeckSetDownRefusal.None;
+            foreach (float turn in _setDownTurns)
+            {
+                Vector2 at = float.IsNaN(turn) ? feet
+                    : feet + Vector2.Scale(CompassDirection(heading + turn), new Vector2(1f, IsoGround.GroundDepthScale)) * _setDownAheadMeters;
+                if (deck.CanPlace(_deckWalk.ToDeck(at), out spot) == DeckSetDownRefusal.None) return DeckSetDownRefusal.None;
+            }
+            return deck.CanPlace(feetRigLocal, out spot);
+        }
+
         private static Vector2 CompassDirection(float degrees)
         {
             float r = degrees * Mathf.Deg2Rad;

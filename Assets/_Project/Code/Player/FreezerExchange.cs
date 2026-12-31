@@ -46,7 +46,23 @@ namespace HiddenHarbours.Player
             CarriableCatch fish = ClamBucket.HeldCatch();
             if (asked == Offer.Put && fish != null && fish.WouldTakePress(actor)) return false;
             if (asked == Offer.None && (fish != null || (freezer.UsedUnits == 0 && !BeltHasCatch()))) return false;
-            reach = new HandReach(asked == Offer.Put ? HandMove.Put : HandMove.Take, HandPlace.Waist, chest.WorldPosition, fish);
+            HandMove move = asked == Offer.Put || (asked == Offer.None && fish == null && BeltHasCatch()) ? HandMove.Put : HandMove.Take;
+            reach = fish == null && TryAcross(freezer, move, out CatchItem across)
+                ? new HandReach(move, HandPlace.Waist, chest.WorldPosition, in across)
+                : new HandReach(move, HandPlace.Waist, chest.WorldPosition, fish);
+            return true;
+        }
+
+        // The first of what the press will move, and only when it will move one.
+        private static bool TryAcross(IHold freezer, HandMove move, out CatchItem item)
+        {
+            item = default;
+            if (!(GameServices.Hands is CarryHands hands) || hands == null || !hands.TryGetComponent(out ClamBucket belt)) return false;
+            IHold pail = PailIn(hands);
+            IHold from = move == HandMove.Take ? freezer : pail != null && pail.UsedUnits > 0 ? pail : belt;
+            IHold into = move == HandMove.Put ? freezer : pail ?? belt;
+            if (from.Items.Count == 0 || into.UsedUnits >= into.CapacityUnits) return false;
+            item = from.Items[0];
             return true;
         }
 

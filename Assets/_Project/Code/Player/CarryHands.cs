@@ -614,9 +614,11 @@ namespace HiddenHarbours.Player
         public CarryRefusal TryPlace(ICarriable thing, bool aboard)
         {
             if (!aboard) return TryPlaceAhead(thing);
-            if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
-                return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
-            return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
+            if (!TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
+                return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
+            // Under his palm when he bends to it; a refusal is still told for where he stands.
+            if (ReachesNow && TryFindDeckSpot(underfoot, feetRigLocal, out Vector3 spot) == DeckSetDownRefusal.None) feetRigLocal = spot;
+            return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
         }
 
         /// <summary>
@@ -785,7 +787,7 @@ namespace HiddenHarbours.Player
             KeepGround();
             KeepBag();
             PoseSettling();
-            if (IsCarrying) ApplyCarriedPose();
+            if (IsCarrying || SeenAcross) ApplyCarriedPose();
             else
             {
                 if (_catchMesh != null && _catchMesh.Drawing) _catchMesh.Hide();
@@ -964,6 +966,7 @@ namespace HiddenHarbours.Player
             _catchMeshPosed = _toolMeshPosed = _pailMeshPosed = false;
             _loadsStowed = LoadsStowed;
             PoseEveryCarried();
+            PoseAcross();
             if (!_catchMeshPosed && _catchMesh != null && _catchMesh.Drawing) _catchMesh.Hide();
             if (!_toolMeshPosed && _toolMesh != null && _toolMesh.Drawing) _toolMesh.Hide();
             if (!_pailMeshPosed)

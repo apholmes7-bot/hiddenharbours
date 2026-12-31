@@ -237,6 +237,13 @@ namespace HiddenHarbours.Player
             return _presenter != null ? _presenter.HeldMeshFor(tierId) : null;
         }
 
+        /// <summary>Keep the fill it draws now until let go (<see cref="BucketFillPresenter.HoldPicture"/>).</summary>
+        internal void HoldPicture(bool on)
+        {
+            ResolvePresenter();
+            if (_presenter != null) _presenter.HoldPicture(on);
+        }
+
         /// <summary>
         /// <b>Held out of the picture while the mesh figure draws this pail in his hand</b>, as
         /// <see cref="CarriableTool.SetDrawnElsewhere"/> is for a tool: the carrier states it every frame and

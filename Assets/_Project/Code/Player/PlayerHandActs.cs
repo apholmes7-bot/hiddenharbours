@@ -16,6 +16,7 @@ namespace HiddenHarbours.Player
         private HandActDef _def;
         private IReachingFeet _walk;
         private DeckWalkController _deck;
+        private DeckRiderVisual _faces;   // aboard, while he bends
         private IsoCharacterSprite _character;
         private IReachingHands _hands;
 
@@ -24,10 +25,19 @@ namespace HiddenHarbours.Player
         private bool _keyStillDown;    // he was walking when he pressed: that is not walking away
         private bool _again;
         private float _againArc;
-        private bool _onFoot;
+        private IReachingFeet _feet;   // his own ashore, his own on a deck; null where he only turns his hands to it
         private Transform _stoodOn;
-        private Vector2 _deckStart;
+        private Vector2 _stoodAt;      // where that was: a boat goes on under him while he bends
         private string _region;
+
+        // Between a chest and his bucket the hand makes two movements, and what it carries is seen in it from the end of
+        // the one to the end of the other.
+        private enum Leg { Only, FromTheBucket, ToTheBucket }
+        private Leg _leg;
+        private bool _twoLegs, _seenInHand;
+        private HandReach _whole;
+        private HandDeed _wholeDeed;
+        private CarryHandSide _wholeHand;
 
         public bool IsReaching => _run.Active;
 
@@ -38,7 +48,7 @@ namespace HiddenHarbours.Player
 
         private void Awake()
         {
-            TryGetComponent(out _walk);
+            if (TryGetComponent(out PlayerWalkController walk)) _walk = walk;   // the deck's feet answer to the same name
             TryGetComponent(out _deck);
             TryGetComponent(out _character);
             TryGetComponent(out _hands);
@@ -59,18 +69,71 @@ namespace HiddenHarbours.Player
             bool both = reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing);
             if (!def.TryRow(reach.Place, both, out HandActDef.Row row)) return false;
 
-            _onFoot = OnItsFeet;
+            _feet = FeetNow;
             Vector2 to = reach.At - (Vector2)transform.position;
             float toward = to.sqrMagnitude > 0.0025f ? IsoGround.BearingDegrees(to) : Heading;
             CarryHandSide hand = both ? CarryHandSide.Both : _hands != null ? _hands.HandFor(in reach, toward) : CarryHandSide.Right;
-            _run.Begin(in reach, in row, hand, def.ComeLimitSeconds, atContact);
+            _whole = reach;
+            _wholeHand = hand;
+            _twoLegs = reach.GoesAcross && _hands != null && def.TryRow(HandPlace.OtherHand, false, out _);
+            _leg = _twoLegs && reach.Move == HandMove.Put ? Leg.FromTheBucket : Leg.Only;
+            _seenInHand = false;
+            // How near he must stand is this body's own reach; the row's numbers are for a figure drawn without one.
+            if (row.ComesToIt && _hands != null && _hands.TryPalmAtContact(in row, hand, out float palm, out float turn))
+            {
+                row.PalmMeters = palm;
+                row.PalmTurnDegrees = turn;
+            }
+            _wholeDeed = _twoLegs ? (in InteractActor now) => MeetTheChest(atContact, in now) : atContact;
+            if (_leg == Leg.FromTheBucket) BeginAcross(def, HandMove.Take, (in InteractActor _) => _seenInHand = true);
+            else _run.Begin(in reach, in row, hand, def.ComeLimitSeconds, _wholeDeed);
             _again = false;
             _stoodOn = transform.parent;
             _region = GameServices.CurrentRegionId;
-            _deckStart = _deck != null ? _deck.DeckLocalPosition : Vector2.zero;
-            _keyStillDown = _onFoot && _walk.AskedMove.sqrMagnitude > 0.0001f;
+            _stoodAt = _stoodOn != null ? (Vector2)_stoodOn.position : Vector2.zero;
+            _keyStillDown = _feet != null && _feet.AskedMove.sqrMagnitude > 0.0001f;
             Advance(0f);   // close enough already: he is bending on the frame of the press
             return true;
+        }
+
+        private void BeginAcross(HandActDef def, HandMove move, HandDeed atContact)
+        {
+            def.TryRow(HandPlace.OtherHand, false, out HandActDef.Row row);
+            var reach = new HandReach(move, HandPlace.OtherHand, transform.position);
+            _run.Begin(in reach, in row, _wholeHand, def.ComeLimitSeconds, atContact);
+        }
+
+        private void MeetTheChest(HandDeed deed, in InteractActor now)
+        {
+            _seenInHand = _whole.Move == HandMove.Take;
+            if (_seenInHand) _hands.HoldBucketPicture(true);   // it shows the fish once the hand has put it in
+            deed(now);
+        }
+
+        // The movement is over: on to the other half, if there is one and he is staying.
+        private bool NextLeg()
+        {
+            if (!_twoLegs || Leaving(false)) return false;
+            HandActDef def = _def != null ? _def : HandActDef.Shipped;
+            if (_leg == Leg.FromTheBucket)
+            {
+                _leg = Leg.Only;
+                def.TryRow(_whole.Place, false, out HandActDef.Row row);
+                _run.Begin(in _whole, in row, _wholeHand, def.ComeLimitSeconds, _wholeDeed);
+                return true;
+            }
+            if (_leg != Leg.Only || !_seenInHand) return false;
+            _leg = Leg.ToTheBucket;
+            BeginAcross(def, HandMove.Put, (in InteractActor _) => { _seenInHand = false; _hands.HoldBucketPicture(false); });
+            return true;
+        }
+
+        /// <summary>The catch his hand is seen to carry between a chest and his bucket.</summary>
+        internal bool TryAcross(out CatchItem item, out CarryHandSide hand)
+        {
+            item = _whole.Across;
+            hand = _wholeHand;
+            return _seenInHand && _run.Active;
         }
 
         public void RememberPress(float facingArcDegrees)
@@ -86,14 +149,20 @@ namespace HiddenHarbours.Player
 
         private void Advance(float seconds)
         {
-            bool met = _run.Now == HandActRun.Stage.Rising;
+            // Taking a fish out of his own bucket to bring it there, he may still think better of it.
+            bool met = _leg != Leg.FromTheBucket && (_leg == Leg.ToTheBucket || _run.Now == HandActRun.Stage.Rising);
             if (MovedOn() || (!met && Interrupted())) { End(); _again = false; return; }
             if (ControlIntentGates.WorldStopped) return;   // after contact: he straightens when the game goes on
 
             bool wasBending = _run.Bending;
             Vector2 left = ToGo();
-            bool close = !_run.Row.ComesToIt || !_onFoot || left.sqrMagnitude <= Shift * Shift;
+            bool close = !_run.Row.ComesToIt || _feet == null || left.sqrMagnitude <= Shift * Shift;
             HandDeed deed = _run.Step(seconds, close, Leaving(met));
+            if (!_run.Active && deed == null && NextLeg())
+            {
+                wasBending = false;   // to the chest he turns, as for any other reach
+                deed = _run.Step(0f, true, false);
+            }
             if (!_run.Active && deed == null) { bool rose = met; End(); if (rose) PressAgain(); else _again = false; return; }
 
             if (_run.Bending && !wasBending) TurnToIt();
@@ -106,45 +175,54 @@ namespace HiddenHarbours.Player
         private float Shift => (_def != null ? _def : HandActDef.Shipped).ShiftMeters;
 
         // From his feet to where he must stand for his palm to meet it.
+        private Vector2 At => _run.Reach.At + (_stoodOn != null ? (Vector2)_stoodOn.position - _stoodAt : Vector2.zero);
+
         private Vector2 ToGo()
         {
-            if (!_run.Row.ComesToIt || !_onFoot) return Vector2.zero;
-            Vector2 to = _run.Reach.At - (Vector2)transform.position;
+            if (!_run.Row.ComesToIt || _feet == null) return Vector2.zero;
+            Vector2 to = At - (Vector2)transform.position;
             Vector2 way = _run.Bending || to.sqrMagnitude < 0.0025f ? Compass(_run.Bending ? _bearing : Heading) : to.normalized;
             return to - way * _run.Row.PalmMeters;
         }
 
         private void Walk(Vector2 left)
         {
-            if (!_onFoot) return;
-            if (_run.Now == HandActRun.Stage.Coming) _walk.Guide(left.normalized, null);
+            if (_feet == null) return;
+            if (_run.Now == HandActRun.Stage.Coming) _feet.Guide(left.normalized, null);
             else if (_run.Now == HandActRun.Stage.Reaching && _run.SecondsToContact > 0f)
-                _walk.Guide(Vector2.zero, left / Mathf.Max(_run.SecondsToContact, Time.fixedDeltaTime));
+                _feet.Guide(Vector2.zero, left / Mathf.Max(_run.SecondsToContact, Time.fixedDeltaTime));
             else if (_run.Now == HandActRun.Stage.Rising || _run.Now == HandActRun.Stage.Reaching)
-                _walk.Guide(Vector2.zero, Vector2.zero);
+                _feet.Guide(Vector2.zero, Vector2.zero);
         }
 
         private bool Leaving(bool met)
         {
-            if (!_onFoot)
-                return _deck != null && _deck.isActiveAndEnabled && (_deck.DeckLocalPosition - _deckStart).sqrMagnitude > 0.0004f;
-            bool asked = _walk.AskedMove.sqrMagnitude > 0.0001f;
+            if (_feet == null) return false;
+            bool asked = _feet.AskedMove.sqrMagnitude > 0.0001f;
             if (!asked) _keyStillDown = false;
             return asked && (met || !_keyStillDown);
         }
 
         // ---- his heading ---------------------------------------------------------------------------
 
-        private bool OnItsFeet => _walk != null && _walk.OnItsFeet;
+        private IReachingFeet FeetNow => _walk != null && _walk.OnItsFeet ? _walk
+                                       : _deck != null && ((IReachingFeet)_deck).OnItsFeet ? _deck : null;
 
         private float Heading => _character != null ? _character.HeadingDegrees : 0f;
 
         private void TurnToIt()
         {
-            Vector2 to = _run.Reach.At - (Vector2)transform.position;
+            Vector2 to = At - (Vector2)transform.position;
             _bearing = to.sqrMagnitude > 0.0025f ? IsoGround.BearingDegrees(to) : Heading;
-            if (!_onFoot || _character == null || _character.IsHeadingHeld || _run.Reach.Place == HandPlace.OtherHand) return;
-            _character.HoldHeading(Mathf.Repeat(_bearing - _run.PalmTurnDegrees, 360f));
+            if (_feet == null || _character == null || _run.Reach.Place == HandPlace.OtherHand) return;
+            float heading = Mathf.Repeat(_bearing - _run.PalmTurnDegrees, 360f);
+            if (ReferenceEquals(_feet, _deck))   // aboard, the rider says which way he faces
+            {
+                if (TryGetComponent(out _faces)) _faces.FaceWork(heading);
+                return;
+            }
+            if (_character.IsHeadingHeld) return;
+            _character.HoldHeading(heading);
             _holdsHeading = true;
         }
 
@@ -158,7 +236,7 @@ namespace HiddenHarbours.Player
         {
             bearing = _bearing;
             under = (Vector2)transform.position + Compass(_bearing) * _run.Row.PalmMeters;
-            return _run.Bending && _onFoot && _run.Reach.Place is HandPlace.Ground or HandPlace.Handle;
+            return _run.Bending && _feet != null && _run.Reach.Place is HandPlace.Ground or HandPlace.Handle;
         }
 
         // A metre of ground that way, as the picture draws it: his palm is nearer his feet to the north and south.
@@ -172,19 +250,24 @@ namespace HiddenHarbours.Player
 
         // Off the ground he stood on: aboard, ashore, into a vehicle, another region.
         private bool MovedOn()
-            => transform.parent != _stoodOn || OnItsFeet != _onFoot
+            => transform.parent != _stoodOn || !ReferenceEquals(FeetNow, _feet)
                || !string.Equals(GameServices.CurrentRegionId, _region, System.StringComparison.Ordinal);
 
         private bool Interrupted()
             => InteractionGate.IsBlocked || ControlIntentGates.WorldStopped
-               || (_onFoot && _walk.Swimming);
+               || (_feet != null && _feet.Swimming);
 
         private void End()
         {
             _run.Stop();
-            if (_walk != null) _walk.EndGuide();
+            _twoLegs = false;
+            if (_seenInHand && _hands != null) _hands.HoldBucketPicture(false);
+            _seenInHand = false;
+            _feet?.EndGuide();
             if (_holdsHeading && _character != null) _character.ReleaseHeading();
             _holdsHeading = false;
+            if (_faces != null) _faces.EndFaceWork();
+            _faces = null;
         }
 
         private void PressAgain()
@@ -201,7 +284,7 @@ namespace HiddenHarbours.Player
                 InteractActor known = InteractActorProbe.Current;
                 return known.At(transform.position);
             }
-            Vector2 facing = _onFoot ? _walk.FacingUnit : Vector2.zero;
+            Vector2 facing = _feet != null ? _feet.FacingUnit : Vector2.zero;
             return new InteractActor(transform.position, facing,
                                      _deck != null && _deck.isActiveAndEnabled ? InteractContext.OnDeck : InteractContext.OnFoot);
         }

@@ -21,5 +21,13 @@ namespace HiddenHarbours.Player
     internal interface IReachingHands
     {
         CarryHandSide HandFor(in HandReach reach, float towardDegrees);
+
+        /// <summary>Where the palm of the body drawn now comes to when the hand meets the thing: how far from the feet
+        /// along the ground, and how far round to the hand's own side. False = no body to ask.</summary>
+        bool TryPalmAtContact(in HandActDef.Row row, CarryHandSide hand, out float meters, out float turnDegrees);
+
+        /// <summary>The bucket he carries keeps showing what it showed, while a fish that is already in it is still in
+        /// his hand to look at.</summary>
+        void HoldBucketPicture(bool on);
     }
 }

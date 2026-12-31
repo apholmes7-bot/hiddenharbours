@@ -29,6 +29,10 @@ namespace HiddenHarbours.Core
         public readonly Vector2 At;
         /// <summary>The thing itself where it can be held; null for one that goes straight into a bag.</summary>
         public readonly ICarriable Thing;
+        /// <summary>A catch that goes between there and the bucket he has with him, never his to hold: his hand is seen
+        /// to carry it across. Only a picture; whose it is changes once, at <see cref="At"/>.</summary>
+        public readonly CatchItem Across;
+        public readonly bool GoesAcross;
 
         public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null)
         {
@@ -36,6 +40,14 @@ namespace HiddenHarbours.Core
             Place = place;
             At = at;
             Thing = thing;
+            Across = default;
+            GoesAcross = false;
+        }
+
+        public HandReach(HandMove move, HandPlace place, Vector2 at, in CatchItem across) : this(move, place, at)
+        {
+            Across = across;
+            GoesAcross = true;
         }
     }
 
@@ -226,8 +238,10 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>The clip's frame now.</summary>
-        public int Frame(int frames)
-            => _row.LengthSeconds <= 0f ? 0 : Mathf.Clamp(Mathf.FloorToInt(Seconds / _row.LengthSeconds * frames + 1e-4f), 0, frames - 1);
+        public int Frame(int frames) => FrameAt(Seconds, _row.LengthSeconds, frames);
+
+        public static int FrameAt(float seconds, float lengthSeconds, int frames)
+            => lengthSeconds <= 0f ? 0 : Mathf.Clamp(Mathf.FloorToInt(seconds / lengthSeconds * frames + 1e-4f), 0, frames - 1);
 
         /// <summary>How far round from straight ahead the palm lies, clockwise degrees: his right hand's mark is
         /// a little to his right, so he squares up a little to its left.</summary>

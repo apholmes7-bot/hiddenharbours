@@ -58,11 +58,21 @@ namespace HiddenHarbours.Player
             {
                 if (!thing.IsCarriable ||
                     _slots.CanTake(HandSlots.LoadOf(thing), HandSlots.NeedsBothHands(thing)) != HandSlotRefusal.None) return false;
-                reach = new HandReach(HandMove.Take, DownTo(thing), thing.Transform.position, thing);
+                // On a deck, where it stands on the level hull: that is where his feet are reckoned too, not in the rock.
+                Vector2 at = onDeck && thing is IInteractable lies ? lies.WorldPosition : (Vector2)thing.Transform.position;
+                reach = new HandReach(HandMove.Take, DownTo(thing), at, thing);
+                return true;
+            }
+            if (onDeck)
+            {
+                if (thing is CarriableTrap || thing is not IDeckSetDownItem ||
+                    !TryDeckUnderfoot(out IDeckSetDown deck, out Vector3 feetRigLocal, out _) ||
+                    TryFindDeckSpot(deck, feetRigLocal, out Vector3 onIt) != DeckSetDownRefusal.None) return false;
+                reach = new HandReach(HandMove.Put, DownTo(thing), _deckWalk.FromDeck(onIt), thing);
                 return true;
             }
             Vector2 spot = transform.position;
-            if (!onDeck && (TryDeckUnderfoot(out _, out _, out _) || TryFindSetDownSpot(out spot) != CarryRefusal.None)) return false;
+            if (TryDeckUnderfoot(out _, out _, out _) || TryFindSetDownSpot(out spot) != CarryRefusal.None) return false;
             reach = new HandReach(HandMove.Put, DownTo(thing), spot, thing);
             return true;
         }
@@ -77,6 +87,42 @@ namespace HiddenHarbours.Player
             bool his = container is ICarriable c && CarriedItem.IsHeld(GameServices.Hands, c) || container is ClamBucket;
             HandPlace place = his ? HandPlace.OtherHand : container is ICarriable ? HandPlace.Handle : HandPlace.Waist;
             return new HandReach(HandMove.Put, place, container.WorldPosition, fish);
+        }
+
+        // ---- a catch seen on its way between a chest and his bucket ---------------------------------------------
+
+        private CarriableCatch _across;   // a picture: in no slot, on no list, in no save
+        private CarriableBucket _heldPicture;
+
+        void IReachingHands.HoldBucketPicture(bool on)
+        {
+            if (on) _heldPicture = _slots.FirstOf(HandLoad.Container) as CarriableBucket;
+            if (_heldPicture != null) _heldPicture.HoldPicture(on);
+            if (!on) _heldPicture = null;
+        }
+
+        // With his bucket on his belt his hands are empty, and the fish is seen in one of them all the same.
+        private bool SeenAcross => _across != null || (_acts != null && _acts.TryAcross(out _, out _));
+
+        private void PoseAcross()
+        {
+            CatchItem item = default;
+            CarryHandSide hand = CarryHandSide.None;
+            bool shown = _acts != null && _acts.TryAcross(out item, out hand) && !_loadsStowed;
+            if (_across != null && (!shown || _across.Item.SpeciesId != item.SpeciesId || _across.Item.WeightKg != item.WeightKg))
+            {
+                _across.gameObject.SetActive(false);   // gone at once; Destroy waits for the end of the frame
+                Destroy(_across.gameObject);
+                _across = null;
+            }
+            if (!shown) return;
+            Resolve();
+            if (_across == null)
+            {
+                _across = CarriableCatch.Create(item, transform, EffectiveCatchArt);
+                _across.enabled = false;   // nothing to press on
+            }
+            Pose(_across, hand);
         }
 
         private PlayerFishingAnimator _digger;
@@ -107,6 +153,32 @@ namespace HiddenHarbours.Player
 
         private Matrix4x4[] _travelWorld;
 
+        // A shorter body's arm is shorter: he steps that much nearer, and the arm stays as it is.
+        bool IReachingHands.TryPalmAtContact(in HandActDef.Row row, CarryHandSide hand, out float meters, out float turnDegrees)
+        {
+            meters = turnDegrees = 0f;
+            Resolve();
+            IsoCharacterFigureRenderer figure = DrawnMeshFigure();
+            return figure != null && TryPalmAtContact(figure.SkinDef, in row, hand, ref _travelWorld, out meters, out turnDegrees);
+        }
+
+        public static bool TryPalmAtContact(CharacterSkinDef skin, in HandActDef.Row row, CarryHandSide hand,
+                                              ref Matrix4x4[] world, out float meters, out float turnDegrees)
+        {
+            meters = turnDegrees = 0f;
+            bool left = hand == CarryHandSide.Left;
+            if (skin == null || hand == CarryHandSide.Both || row.LengthSeconds <= 0f
+                || !skin.TryGetClip(left ? row.ClipLeft : row.ClipRight, out CharacterSkinDef.SkinClip clip)) return false;
+            int bone = skin.IndexOfBone(left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool);
+            if (bone < 0) return false;
+            if (world == null || world.Length < skin.BoneCount) world = new Matrix4x4[skin.BoneCount];
+            CharacterSkinPose.ComposeWorld(clip, HandActRun.FrameAt(row.ContactSeconds, row.LengthSeconds, clip.FrameCount), skin.Bones, world);
+            Vector3 palm = world[bone].MultiplyPoint3x4(Vector3.zero);   // x to his right, y ahead, z up
+            meters = new Vector2(palm.x, palm.y).magnitude;
+            turnDegrees = Mathf.Atan2(left ? -palm.x : palm.x, palm.y) * Mathf.Rad2Deg;
+            return true;
+        }
+
         /// <summary>How far a long tool in his hand is still over toward the way it lay (or goes to lie), 1 = flat on
         /// the ground, and which way that is, clockwise from straight ahead of him.</summary>
         private float LyingInHand(CarriableTool tool, out float asideDegrees)
@@ -119,6 +191,8 @@ namespace HiddenHarbours.Player
             asideDegrees = Mathf.DeltaAngle(DrawnHeadingDegrees, tool.LayBearing);
             return lying;
         }
+
+        private bool ReachesNow => _acts != null && _acts.IsReaching;
 
         /// <summary>He is in the movement of a one-handed reach: what is in his other hand stays there.</summary>
         internal bool ReachesWithOneHand => _acts != null && _acts.HasBodyPerformance;

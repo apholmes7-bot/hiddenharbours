@@ -253,6 +253,16 @@ namespace HiddenHarbours.Player
         // there is, and it is deliberately in the HULL's frame: the hull's turn cannot touch it, so composing
         // it with her drawn heading every frame carries the fisher round with the boat and never drifts.
         private float _deckBearingDegrees;
+        private bool _facesWork;
+        private float _workHeadingDegrees;
+
+        /// <summary>On the deck he faces this compass heading until <see cref="EndFaceWork"/>: his hand is at
+        /// something (<see cref="PlayerHandActs"/>).</summary>
+        internal void FaceWork(float headingDegrees) { _facesWork = true; _workHeadingDegrees = headingDegrees; }
+
+        /// <summary>He faces the way he walks again; until he walks, the way he was facing.</summary>
+        internal void EndFaceWork() => _facesWork = false;
+
         // Last frame's hull-frame stand point, for the deck-frame velocity the bearing and the gait are read
         // from. Un-seeded (_deckTracked false) on the first riding frame and after any re-bind, so a SNAP
         // onto the deck is never read as one enormous stride.
@@ -1192,6 +1202,8 @@ namespace HiddenHarbours.Player
             if (_mode == ControlMode.OnDeck)
             {
                 TrackDeckStep(hullHeading, out deckSpeed);
+                // Reaching for something he faces that, not the small step he shifts to get to it.
+                if (_facesWork) _deckBearingDegrees = DeckRiderFacingMath.DeckBearingFor(_workHeadingDegrees, hullHeading);
             }
             else
             {

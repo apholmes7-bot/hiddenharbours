@@ -151,7 +151,7 @@ namespace HiddenHarbours.Tests.EditMode
                 }
         }
 
-        /// <summary>One distance serves every body: whoever he is, his palm comes down at the same place.</summary>
+        /// <summary>Whoever he is: standing where his own reach says, turned as it says, his palm is on the thing.</summary>
         [Test]
         public void Every_body_s_palm_comes_down_where_the_thing_is()
         {
@@ -161,20 +161,31 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (HandActDef.Row row in HandActDef.Shipped.Rows)
                 foreach (string clip in new[] { row.ClipRight, row.ClipLeft }.Where(c => !string.IsNullOrEmpty(c)))
                 {
-                    string bone = clip == row.ClipLeft && row.ClipLeft != row.ClipRight ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
-                    Vector3 want = PalmAtContact(first, clip, bone);
+                    if (!row.ComesToIt) continue;   // he only turns to those
+                    bool left = clip == row.ClipLeft;
+                    string bone = left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
+                    float height = PalmAtContact(first, clip, bone).z;
                     foreach (CharacterBuildDef build in builder.Builds)
                     {
-                        Vector3 is_ = PalmAtContact(build.Visual.Skin, clip, bone);
-                        string line = $"{clip} {build.Id}: {is_} for {want}, off by {Vector3.Distance(is_, want):0.000}";
+                        CharacterSkinDef skin = build.Visual.Skin;
+                        Assert.IsTrue(CarryHands.TryPalmAtContact(skin, row, left ? CarryHandSide.Left : CarryHandSide.Right,
+                                                                  ref _world, out float metres, out float turn), clip + " " + build.Id);
+                        // The thing is due north of him, that far; he faces it less the turn of that hand.
+                        float heading = (left ? turn : -turn) * Mathf.Deg2Rad;
+                        Vector3 p = PalmAtContact(skin, clip, bone);
+                        var palm = new Vector3(p.x * Mathf.Cos(heading) + p.y * Mathf.Sin(heading),
+                                               p.y * Mathf.Cos(heading) - p.x * Mathf.Sin(heading), p.z);
+                        float off = Vector3.Distance(palm, new Vector3(0f, metres, height));
+                        string line = $"{clip} {build.Id}: {palm} for {metres:0.000} at {height:0.000}, turned {turn:0.0}, off by {off:0.000}";
                         Debug.Log("[palm] " + line);
-                        if (Vector3.Distance(is_, want) > PalmApartMeters) far.Add(line);
+                        if (off > PalmApartMeters) far.Add(line);
                     }
                 }
             Assert.IsEmpty(far, string.Join("\n", far));
         }
 
-        private const float PalmApartMeters = 0.12f;   // the smallest bodies fall 0.11 short
+        private const float PalmApartMeters = 0.04f;   // how much higher or lower a hand may hang
+        private Matrix4x4[] _world;
 
         private static Vector3 PalmAtContact(CharacterSkinDef skin, string clipKey, string boneId)
         {

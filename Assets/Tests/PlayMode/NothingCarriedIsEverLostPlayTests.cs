@@ -254,10 +254,17 @@ namespace HiddenHarbours.Tests.PlayMode
             Interactables.Clear();
         }
 
+        bool IsPicture(CarriableCatch fish) => fish.HasItem && !fish.enabled && fish.transform.parent == _hands.transform
+                                               && _hands.Slots.SideOf(fish) == CarryHandSide.None && !Interactables.Active.Contains(fish);
+
         IEnumerable<CarriableCatch> LooseFish()
         {
-            foreach (CarriableCatch fish in Object.FindObjectsByType<CarriableCatch>(FindObjectsInactive.Exclude))
-                if (fish.HasItem && _hands.Slots.SideOf(fish) == CarryHandSide.None) yield return fish;
+            // The one shown in his hand on its way from the freezer is a picture: switched off, child of him, never two.
+            CarriableCatch[] every = Object.FindObjectsByType<CarriableCatch>(FindObjectsInactive.Exclude);
+            Assert.LessOrEqual(every.Count(f => IsPicture(f)), 1, "one fish shown going across: " +
+                string.Join("; ", every.Where(f => IsPicture(f)).Select(f => $"{f.name} {f.Item.WeightKg}kg {f.transform.localPosition}")) + "\n" + Story());
+            foreach (CarriableCatch fish in every)
+                if (!IsPicture(fish) && fish.HasItem && _hands.Slots.SideOf(fish) == CarryHandSide.None) yield return fish;
         }
 
         static readonly string[] Things = { RodId, ShovelId, BucketId, HodId, ToteId };
