@@ -27,6 +27,6 @@
     ['bpPriceCard', -1.05, 0.9, 0, { edge: 'red' }, 1.1], ['bpPriceCard', -0.6, 0.9, 0, { edge: 'blue' }, 1.1], ['bpPriceCard', -0.15, 0.9, 0, { edge: 'yellow' }, 1.1] ];
   const WRONG = two('door', 1.65, -1);   // the same table put down in the way, for the lesson
   const LAMPS = [[-0.35, -3, 0.75], [-0.35, -0.5, 0.76], [0.5, 1.1, 0.95]];
-  const WORK = { serve: [1.4, 1.72, 0], till: [2.05, 1.72, 0], cook: [1.95, 2.3, 4], wash: [0.02, 2.4, 4], pot: [-2.05, 0.55, 0], bread: [-2.0, 2.35, 4], order: [1.6, 0.2, 4], enter: [2.15, -3, 4] };
+  const WORK = { serve: [0.75, 1.55, 0], till: [2.05, 1.55, 0], cook: [1.95, 2.3, 4], wash: [0.02, 2.4, 4], pot: [-2.05, 0.55, 0], bread: [-2.0, 2.35, 4], order: [1.6, 0.48, 4], enter: [2.15, -3, 4] };
   Y.BigPot = { GRID, z0, mid, room, outside, TABLES, WRONG, FIXED, LAMPS, WORK, two, four, DOOR };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

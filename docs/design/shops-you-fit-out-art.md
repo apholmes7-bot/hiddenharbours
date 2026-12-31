@@ -28,13 +28,23 @@ painted in squares of 1 m, so the player can count without a grid laid over the 
 - **What ties inside to outside:** the blue pot, the red checked curtains, the white lamps; and both
   stoves stand under the chimney and the pipe one sees on the roof.
 
+## The movements
+
+They must read without a word and at a glance: a bowl goes down, a jug tips, a cloth goes round, coins
+stay behind. Each one starts and ends on a pose the people already have, so the game can string them
+together: carry, set down, walk back; pocket, coins, stand.
+
+- **A guest who eats** is served. A guest who sits with hands in the lap is waiting.
+- **Coins by the plate** and then an empty chair: time to clear and wipe.
+- **One dish at a time, in both hands.** It shows what is being served, and it makes steps count.
+
 ## Steps
 
 | Step | What | State |
 |---|---|---|
 | 1 | Two fronts for The Big Pot | done: B |
-| 2 | Its room: empty, busy, by lamplight | drawn, waiting for a look |
-| 3 | Movements the people still need | not begun |
+| 2 | Its room: empty, busy, by lamplight | done |
+| 3 | Movements the people still need | drawn, waiting for a look |
 | 4 | The empty shop in three sizes | not begun, after the demo |
 | 5 | Fittings on squares, eight headings | not begun, after the demo |
 | 6 | Things that tell how it goes | not begun |

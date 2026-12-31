@@ -23,6 +23,17 @@ Source: `docs/art/rigs/shops-you-fit-out-1/`. Sizes, pivots and points: its `REA
 5. The game writes the prices on the three cards and the board, and lights the room at `room.lamps`.
 6. Check on the game's side: sorting of seated guests, and lamps that hang before a guest's face.
 
+## The movements
+
+1. Add `people/cafeClips.js` as a clip add-on between rig 12's tavern clips and its poses; take the names
+   from `people/cafe.clips.json`.
+2. Register the hand pieces of `people/cafeProps.js`, and let the dish pictures ride between the two palms.
+3. Move seated guests ahead by `seatBehindFeet`, so that the seat, not the feet, is on the chair.
+4. Draw what is above the table top a second time, over the table and the dishes.
+5. Swap things on the frame where the hand lets go: `held` turns false in the clip's props.
+6. Bake only the clips and headings that are used; the memory is in the README.
+7. A walk with a dish: `twoHandStart`, `twoHandWalk`, then `dishSet`.
+
 ## Outside this folder, not changed here
 
 - The cafe needs a lot by the main road on St Peters, 7 x 9 squares, front to the south.
@@ -31,4 +42,4 @@ Source: `docs/art/rigs/shops-you-fit-out-1/`. Sizes, pivots and points: its `REA
 
 ## Not tried
 
-Nobody has walked this room in the game; ways and widths were measured by the kit's own check. Nothing has been loaded in the engine. The evening on the sheets is a stand-in for the game's own.
+Nobody has walked this room in the game; ways and widths were measured by the kit's own check. Nothing has been loaded in the engine, the movements neither. The evening on the sheets is a stand-in for the game's own.

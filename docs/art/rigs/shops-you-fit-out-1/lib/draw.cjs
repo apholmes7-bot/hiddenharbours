@@ -41,4 +41,4 @@ function trim(im) { let a = im.w, b = -1, c = im.h, d = -1; for (let y = 0; y < 
 function recut(im, x0, y0, w, h) { const o = { w, h, px: im.px - x0, py: im.py - y0, rgba: new Uint8Array(w * h * 4), night: new Uint8Array(w * h * 4) }; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X1 = x + x0, Y1 = y + y0; if (X1 < 0 || Y1 < 0 || X1 >= im.w || Y1 >= im.h) continue; const s = (Y1 * im.w + X1) * 4, t = (y * w + x) * 4; for (let k = 0; k < 4; k++) { o.rgba[t + k] = im.rgba[s + k]; if (im.night) o.night[t + k] = im.night[s + k]; } } return o; }
 /* pictures brought to one size with one ground point */
 function sameCell(ims) { const L = Math.max(...ims.map((i) => i.px)), T = Math.max(...ims.map((i) => i.py)), R = Math.max(...ims.map((i) => i.w - i.px)), B = Math.max(...ims.map((i) => i.h - i.py)); return ims.map((i) => recut(i, i.px - L, i.py - T, L + R, T + B)); }
-module.exports = { S, SE, CE, X, Y, turn, draw, trim, recut, sameCell, NIGHT, rgb };
+module.exports = { S, SE, CE, X, Y, turn, draw, trim, recut, sameCell, NIGHT, rgb, tint };
