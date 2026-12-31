@@ -82,9 +82,9 @@ namespace HiddenHarbours.Player
             => thing is CarriableBucket or CarriableFuelContainer or CarriableShoppingBag ? HandPlace.Handle : HandPlace.Ground;
 
         /// <summary>The same for the fish in his hand going into <paramref name="container"/>.</summary>
-        internal static HandReach FishInto(CarriableCatch fish, IInteractable container)
+        internal static HandReach FishInto(in InteractActor actor, CarriableCatch fish, IInteractable container)
         {
-            bool his = container is ICarriable c && CarriedItem.IsHeld(GameServices.Hands, c) || container is ClamBucket;
+            bool his = container is ICarriable c && CarriedItem.IsHeld(HandActs.HandsOf(actor), c) || container is ClamBucket;
             HandPlace place = his ? HandPlace.OtherHand : container is ICarriable ? HandPlace.Handle : HandPlace.Waist;
             return new HandReach(HandMove.Put, place, container.WorldPosition, fish);
         }

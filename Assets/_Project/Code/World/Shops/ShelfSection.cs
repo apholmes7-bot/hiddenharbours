@@ -89,7 +89,7 @@ namespace HiddenHarbours.World
         {
             reach = default;
             ShelfGood good = At(action >= 0 ? action : FirstPick());
-            return good != null && good.TryReachIt(WorldPosition, out reach);
+            return good != null && good.TryReachIt(actor, WorldPosition, out reach);
         }
 
         public void Interact(in InteractActor actor)

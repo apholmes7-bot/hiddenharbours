@@ -453,7 +453,7 @@ namespace HiddenHarbours.Player
             if (action != 1 && HeldCatch() is CarriableCatch fish)
             {
                 if (!Accepts(fish.Item) || UsedUnits >= CapacityUnits || fish.WouldTakePress(actor)) return false;
-                reach = CarryHands.FishInto(fish, this);
+                reach = CarryHands.FishInto(actor, fish, this);
                 return true;
             }
             ICarriable what = action == 1 ? HeldPair.OtherSetDown(_hands, this) as ICarriable : this;

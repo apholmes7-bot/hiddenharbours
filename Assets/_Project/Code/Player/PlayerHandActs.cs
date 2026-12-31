@@ -28,7 +28,7 @@ namespace HiddenHarbours.Player
         private IReachingFeet _feet;   // his own ashore, his own on a deck; null where he only turns his hands to it
         private Transform _stoodOn;
         private Vector2 _stoodAt;      // where that was: a boat goes on under him while he bends
-        private string _region;
+        private string _region, _beganIn;   // the place last reported standing round him, and where the act began
 
         // Between a chest and his bucket the hand makes two movements, and what it carries is seen in it from the end of
         // the one to the end of the other.
@@ -40,6 +40,8 @@ namespace HiddenHarbours.Player
         private CarryHandSide _wholeHand;
 
         public bool IsReaching => _run.Active;
+
+        ICarrier IHandFigure.Hands => _hands as ICarrier;
 
         /// <summary>The run itself: what the figure, the tests and the film read.</summary>
         public HandActRun Run => _run;
@@ -54,13 +56,20 @@ namespace HiddenHarbours.Player
             TryGetComponent(out _hands);
         }
 
-        private void OnEnable() => HandActs.Register(InteractActor.LocalPlayerKey, this);
+        private void OnEnable()
+        {
+            HandActs.Register(InteractActor.LocalPlayerKey, this);
+            EventBus.Subscribe<RegionReported>(OnRegionReported);
+        }
 
         private void OnDisable()
         {
             End();
             HandActs.Unregister(InteractActor.LocalPlayerKey, this);
+            EventBus.Unsubscribe<RegionReported>(OnRegionReported);
         }
+
+        private void OnRegionReported(RegionReported now) => _region = now.RegionId;
 
         public bool TryReach(in HandReach reach, HandDeed atContact)
         {
@@ -91,7 +100,7 @@ namespace HiddenHarbours.Player
             else _run.Begin(in reach, in row, hand, def.ComeLimitSeconds, _wholeDeed);
             _again = false;
             _stoodOn = transform.parent;
-            _region = GameServices.CurrentRegionId;
+            _beganIn = _region;
             _stoodAt = _stoodOn != null ? (Vector2)_stoodOn.position : Vector2.zero;
             _keyStillDown = _feet != null && _feet.AskedMove.sqrMagnitude > 0.0001f;
             Advance(0f);   // close enough already: he is bending on the frame of the press
@@ -257,7 +266,7 @@ namespace HiddenHarbours.Player
         // Off the ground he stood on: aboard, ashore, into a vehicle, another region.
         private bool MovedOn()
             => transform.parent != _stoodOn || !ReferenceEquals(FeetNow, _feet)
-               || !string.Equals(GameServices.CurrentRegionId, _region, System.StringComparison.Ordinal);
+               || !string.Equals(_region, _beganIn, System.StringComparison.Ordinal);
 
         private bool Interrupted()
             => InteractionGate.IsBlocked || ControlIntentGates.WorldStopped

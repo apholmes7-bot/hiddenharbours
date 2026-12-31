@@ -297,7 +297,7 @@ namespace HiddenHarbours.Player
         {
             reach = default;
             if (action > 0) return false;   // eaten out of the bag
-            if (_hands == null) _hands = GameServices.BagHands as CarryHands;
+            if (_hands == null) _hands = HandActs.HandsOf(actor) as CarryHands;
             if (_hands == null) return false;
             if (!PutAwayOffered) return _hands.TryReachFor(this, false, out reach);
             reach = new HandReach(HandMove.Put, HandPlace.Waist, WorldPosition, this);
