@@ -71,6 +71,7 @@ namespace HiddenHarbours.Player
             if (!def.TryRow(reach.Place, both, out HandActDef.Row row)) return false;
 
             _feet = FeetNow;
+            row.ComesToIt |= reach.ComesUp;
             Vector2 to = reach.At - (Vector2)transform.position;
             float toward = to.sqrMagnitude > 0.0025f ? IsoGround.BearingDegrees(to) : Heading;
             CarryHandSide hand = both ? CarryHandSide.Both : _hands != null ? _hands.HandFor(in reach, toward) : CarryHandSide.Right;

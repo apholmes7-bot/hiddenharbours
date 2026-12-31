@@ -33,9 +33,13 @@ namespace HiddenHarbours.Core
         /// to carry it across. Only a picture; whose it is changes once, at <see cref="At"/>.</summary>
         public readonly CatchItem Across;
         public readonly bool GoesAcross;
+        /// <summary>He walks up to it, where that place is one he otherwise only turns to (a locker on the wall, not a
+        /// counter somebody stands behind).</summary>
+        public readonly bool ComesUp;
 
-        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null)
+        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false)
         {
+            ComesUp = comesUp;
             Move = move;
             Place = place;
             At = at;

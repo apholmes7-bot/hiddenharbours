@@ -402,7 +402,9 @@ namespace HiddenHarbours.Player
             CarriableTool held = HeldStowable(hands);
             if (held != null ? CanStow(held) != StowRefusal.None
                              : Count == 0 || hands.Slots.CanTake(HandLoad.Tool, false) != HandSlotRefusal.None) return false;
-            reach = new HandReach(held != null ? HandMove.Put : HandMove.Take, HandPlace.Waist, WorldPosition, held);
+            // The side of it that is nearest him: that is where his hand meets it, not the middle of its foot.
+            Vector2 at = TryGetComponent(out Collider2D box) ? box.ClosestPoint(actor.Position) : WorldPosition;
+            reach = new HandReach(held != null ? HandMove.Put : HandMove.Take, HandPlace.Waist, at, held, comesUp: true);
             return true;
         }
 

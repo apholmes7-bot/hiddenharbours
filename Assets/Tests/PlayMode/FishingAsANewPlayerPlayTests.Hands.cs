@@ -109,8 +109,11 @@ namespace HiddenHarbours.Tests.PlayMode
             return With.Hand;
         }
 
-        private void Watch(ICarriable thing)
+        private Bounds? _cabinet;   // what it goes into or comes out of, as tall as it stands
+
+        private void Watch(ICarriable thing, Bounds? cabinet = null)
         {
+            _cabinet = cabinet;
             _watched = thing;
             _farthest = _handOver = _longest = 0f;
             _farthestAt = _longestAt = "";
@@ -139,9 +142,11 @@ namespace HiddenHarbours.Tests.PlayMode
                     float step = Vector2.Distance(at, _was);
                     if (with != _with)
                     {
-                        Say($"    from {_with} to {with} at film {_filmFrame}: {_was} to {at}, {step:0.00} m");
+                        Say($"    from {_with} to {with} at film {_filmFrame}: {_was} to {at}, {step:0.00} m, his feet {(Vector2)_player.position}, heading {_hands.DrawnHeadingDegrees:0}, hand {(with == With.Hand ? socket : "")}");
                         if (_with == With.Nobody || with == With.Nobody)
                         {
+                            // In a cabinet it is not seen, so what counts is his palm at the cabinet, not at the middle of its foot.
+                            if (_cabinet.HasValue) step = Vector2.Distance(with == With.Hand ? at : _was, _cabinet.Value.ClosestPoint(with == With.Hand ? at : _was));
                             _handOver = Mathf.Max(_handOver, step);
                             // The hand that has it is the hand that reached.
                             HandActRun run = _hands.GetComponent<PlayerHandActs>().Run;
@@ -488,9 +493,12 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (InteractVerb.CurrentCandidateId == locker.Id) break;
                 }
                 Say($"at {locker.Id}: offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}, hands {Held()}");
-                Watch(shovel);
+                Bounds stands = locker.GetComponent<Collider2D>().bounds;
+                stands.Encapsulate(new Vector3(stands.center.x, locker.GetComponentInChildren<SpriteRenderer>().bounds.max.y));
+                Watch(shovel, stands);
                 yield return TapAndSee("locker");
-                NoJump(i == 0 ? "the shovel into the locker" : "the shovel out of the locker", 0.8f);   // a locker is reached for from where he stands
+                Say($"  he stands at {(Vector2)_player.position}, the locker at {locker.WorldPosition}, facing {_hands.DrawnHeadingDegrees:0}");
+                NoJump(i == 0 ? "the shovel into the locker" : "the shovel out of the locker");
                 Assert.AreEqual(i == 1, _hands.Slots.SideOf(shovel) != CarryHandSide.None, Held());
                 yield return Frames(15);
             }
@@ -594,6 +602,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int way = 0; way < 2; way++)
             {
                 yield return SeenAcross(way == 0 ? "from the bucket into the freezer" : "out of the freezer into the bucket");
+                Assert.AreEqual((0, 1), (_freshIntoAHold, _shownInHand), "moved, never caught again");
                 Assert.AreEqual(way == 0 ? 1 : 0, freezer.UsedUnits);
                 Assert.AreEqual(way == 0 ? 0 : 1, ((IHold)pail).UsedUnits);
                 yield return Frames(20);
