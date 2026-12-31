@@ -175,6 +175,48 @@ namespace HiddenHarbours.Tests.PlayMode
             StopFilm();
         }
 
+        /// <summary>The first job on his dory: he bends to her, and only then is it under way.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_AtTheMending()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            DoryMendingStation station = Object.FindFirstObjectByType<DoryMendingStation>(FindObjectsInactive.Include);
+            Assert.IsNotNull(station);
+            _save.Current.OwnedBoats.Add(station.Station.Mending.BoatId);
+            station.Refresh();
+            var bag = Asset<ShoppingBagDef>("Assets/_Project/Data/Resources/ShoppingBags/PaperShoppingBag.asset");
+            foreach (var m in DoryMendingStation.NextJob(station.Station.Mending, _save).Materials)
+                for (int i = 0; i < m.Count; i++)
+                {
+                    SupplyLocker.Add(_save.Current, m.ItemId, 1);
+                    Assert.AreEqual(ShoppingBagRefusal.None, GameServices.BagHands.TryBag(bag, m.ItemId), m.ItemId);
+                }
+            foreach (Vector2 side in new[] { new Vector2(0f, -1f), new Vector2(1f, -0.4f), new Vector2(-1f, -0.4f), new Vector2(0f, 1f) })
+            {
+                yield return StandAt(station.WorldPosition + side);
+                if (InteractVerb.CurrentCandidateId == station.Id) break;
+            }
+            Assert.AreEqual(station.Id, InteractVerb.CurrentCandidateId);
+            FilmClose("mending");
+            var acts = _hands.GetComponent<PlayerHandActs>();
+            Hold(Key.E);
+            yield return Frames(2);
+            Hold(Key.E);
+            Assert.IsTrue(acts.IsReaching, "he bends to her");
+            for (int i = 0; i < 60 && acts.IsReaching; i++)
+            {
+                Assert.AreEqual(acts.Run.Now == HandActRun.Stage.Rising, station.IsWorking, "at contact, not before");
+                yield return null;
+            }
+            yield return Frames(20);
+            Assert.IsTrue(station.IsWorking, "the key still down, he works on: " + station.LastReason);
+            Hold();
+            yield return Frames(4);
+            Assert.IsFalse(station.IsWorking);
+            StopFilm();
+        }
+
         private CarryHandSide _reachedWith;
 
         // The key, and what it changes: only when his hand is there.

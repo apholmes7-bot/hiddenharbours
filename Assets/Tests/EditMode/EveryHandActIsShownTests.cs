@@ -29,11 +29,11 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>STILL TO DO. Take a name off when it is done; never put one on.</summary>
         private static readonly string[] StillToDo =
         {
-            "BoatFuelTank", "DoryMendingStation", "FuelPump", "HeldFoodInteraction",
+            "BoatFuelTank", "FuelPump", "HeldFoodInteraction",
             "RoadBed",
         };
 
-        private const int StillToDoAtMost = 5;
+        private const int StillToDoAtMost = 4;
 
         private static IEnumerable<Type> Kinds<T>() => AppDomain.CurrentDomain.GetAssemblies()
             .Where(a => a.GetName().Name.StartsWith("HiddenHarbours") && !a.GetName().Name.Contains("Test") && !a.GetName().Name.Contains("Editor"))
