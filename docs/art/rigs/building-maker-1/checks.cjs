@@ -3,6 +3,8 @@
    Every check is run a second time on work spoiled on purpose, and must notice. */
 const fs = require('fs'), path = require('path'), B = require('./buildingMaker.js'), L = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/twelve.json'), 'utf8')), DIRS = [0, 1, 2, 3, 4, 5, 6, 7];
 const KIT = require('../cmb-houses-kit/bake.cjs').load().NmcStores.RAMP;   // every ramp the houses are drawn with
+// indoors the colours are the St Peters rooms': read out of its script and its room rig, as text
+const ROOMS = fs.readFileSync(path.join(__dirname, '../st-peters-rooms-1/roomPlanRig.js'), 'utf8').replace("'#cf a39a'.replace(' ', '')", "'#cfa39a'") + fs.readFileSync(path.join(__dirname, '../interiorIsoRig.js'), 'utf8'), roomRamp = (v) => ROOMS.replace(/[\s'#]/g, '').includes('[' + v + ']');
 const PL = L.map(q => B.plan(q.list)), PIC = L.map(q => DIRS.map(d => B.draw(q.list, d))), in_ = (P, x, y) => x > P.x && x < P.x + P.w && y > P.y && y < P.y + P.d, copy = (o) => JSON.parse(JSON.stringify(o));
 const inPoly = (Q, x, y) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) if ((Q[i][1] > y) !== (Q[j][1] > y) && x < (Q[j][0] - Q[i][0]) * (y - Q[i][1]) / (Q[j][1] - Q[i][1]) + Q[i][0]) c = !c; return c; };
 const same = (a, b) => a.w === b.w && a.h === b.h && a.px === b.px && a.py === b.py && Buffer.from(a.rgba).equals(Buffer.from(b.rgba)) && Buffer.from(a.glow).equals(Buffer.from(b.glow));
@@ -15,7 +17,7 @@ PL.forEach(pl => { pl.faces = B.faces(pl); });
 const offMiddle = (p) => { let a = p.w, b = 0; for (let i = 0; i < p.w * p.h; i++) if (p.rgba[i * 4 + 3]) { a = Math.min(a, i % p.w); b = Math.max(b, i % p.w + 1); } return (a + b) / 2 - p.px; };
 const CHECKS = [
   // (brickO is the finish's own; a later kit lays another brick under that name)
-  ['the colours are the kits own', (R) => Object.keys(R).filter(k => k !== 'brickO' && KIT[k] && KIT[k].join() !== '#' + R[k].split(',').join(',#')).length === 0 && Object.keys(R).every(k => KIT[k]), B.RAW, () => Object.assign({}, B.RAW, { clapT: B.RAW.clapT.replace('377577', '377578') })],
+  ['the colours are the kits own', (R0) => Object.keys(R0).filter(k => /^in[A-Z]/.test(k)).every(k => roomRamp(R0[k])) && ((R) => Object.keys(R).filter(k => k !== 'brickO' && KIT[k] && KIT[k].join() !== '#' + R[k].split(',').join(',#')).length === 0 && Object.keys(R).every(k => KIT[k]))(Object.fromEntries(Object.entries(R0).filter(([k]) => !/^in[A-Z]/.test(k)))), B.RAW, () => Object.assign({}, B.RAW, { clapT: B.RAW.clapT.replace('377577', '377578') })],
   ['no list has a problem', (A) => A.every(p => !p.problems.length), PL, () => [B.plan({ parts: [{ w: 7, d: 5 }, { x: 20, y: 0 }] })]],
   ['parts stand on whole squares', (A) => A.every(p => p.parts.every(q => [q.x, q.y, q.w, q.d].every(Number.isInteger))), PL, () => { const p = copy({ parts: PL[2].parts }); p.parts[1].x += 0.5; return [p]; }],
   ['the roof covers every square', (A) => A.every(p => roofGaps(p) === 0), PL, () => [Object.assign({}, PL[2], { roof: PL[2].roof.slice(1) })]],
