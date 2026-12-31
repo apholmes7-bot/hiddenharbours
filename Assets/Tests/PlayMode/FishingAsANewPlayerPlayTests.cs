@@ -59,7 +59,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private int _filmFrame, _filmTick;
         private FishingState _rod;
         private int _caught, _sentBack;
-        private bool _autoBindWas;
+        private bool _autoBindWas, _bedAnsweredWas;
         private static string _ownSave;   // the file this class made for itself, when it was given none
         // The canvases that live on between cases, as they were before a picture was taken of them.
         private Camera _words;
@@ -116,6 +116,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) _out = null;
             if (!string.IsNullOrEmpty(_out)) Directory.CreateDirectory(_out);
             _autoBindWas = NpcPotBoats.AutoBind;
+            _bedAnsweredWas = RestSaveResponder.Installed;
             // Never the player's own file: with no redirect given, this class makes its own.
             if (SaveStore.ActivePath == SaveStore.DefaultPath)
             {
@@ -141,6 +142,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             Time.captureDeltaTime = 0f;
             NpcPotBoats.AutoBind = _autoBindWas;
+            if (!_bedAnsweredWas) RestSaveResponder.Uninstall();
             CastActionClaim.Reset();
             EventBus.Unsubscribe<DevNotice>(OnNotice);
             EventBus.Unsubscribe<InnerVoiceCue>(OnVoice);
@@ -624,6 +626,8 @@ namespace HiddenHarbours.Tests.PlayMode
             LicenseService licences = Object.FindFirstObjectByType<LicenseService>();
             if (licences == null) licences = new GameObject("Licences").AddComponent<LicenseService>();
             licences.Register();
+            licences.ReloadFromSave();   // a new player holds none, whatever an earlier case was granted
+            RestSaveResponder.Install();   // the bed is answered, even if an earlier class took that away
             ShellFlow.Reset();
             InteractionGate.Reset();
             EventBus.Publish(new GameLoaded());
