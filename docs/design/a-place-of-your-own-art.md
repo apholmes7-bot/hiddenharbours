@@ -1,6 +1,6 @@
 # A place of your own: the picture side
 
-**Status:** step 1 drawn, waiting for the owner's word. Nothing is in the game.
+**Status:** the look is approved. The camper, outside and in, and the first six pieces are drawn. Nothing is in the game.
 
 ## The idea
 The player wakes on a small piece of ground on St Peters: rough grass and an old camper that will not move again. It is always in sight, and it changes
@@ -19,6 +19,16 @@ The ground, the camera and the camper's place are the same in all four, so the e
 - A lot may lie at any of eight headings, so every piece that is not round turns to all eight.
 - The camper covers 6 x 2 squares with its drawbar. Keep the row in front of its door clear: the awning and step reach one square over it.
 - Things ready in the morning (dry fish, a grown bed) are states of the same piece, so a state can change without anything moving.
+
+## Decided by the owner, 2026-12-31
+- The look goes on as drawn.
+- The player's camper is the short one, 16 ft, not the long one on Ginny's lot. It has an inside of its own.
+- The small shed keeps its size, 4 x 3 squares inside, as the first big thing the player saves up for.
+
+## The camper
+- **Outside:** run down, cleaned, painted, at home. Painted and at home come in sea green, red, blue and yellow.
+- **Inside:** musty, swept out, warm. Swept goes with the cleaned camper, so the player sees the inside change on the day they clean. Warm has the lamp and stove unlit or lit.
+- The bed lies across the back, the stove stands under its pipe, the sink is under the long window, and the table is in the round of the nose.
 
 ## Not decided here
 Which pieces are sold or found, what they cost, any words, whether the camper is a gift, and where on St Peters the lot lies.

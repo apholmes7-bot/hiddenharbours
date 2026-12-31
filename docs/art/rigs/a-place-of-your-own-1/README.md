@@ -1,7 +1,14 @@
 # A place of your own, 1
 
 The player's own lot: an old camper, 12 x 10 squares of rough ground, and what gets built there by hand.
-**Step 1 of 7 is here:** the lot over time, for the owner to judge before the rest is made. Look at `review/01-the-lot-over-time.png`.
+**Here so far:** the lot over time (step 1, approved), the camper outside and inside (step 2), and the first six pieces that are set down (from step 4).
+
+| Sheet | What it shows |
+|---|---|
+| `review/01-the-lot-over-time.png` | the same ground on the first morning, after days, after weeks, a year on |
+| `review/02-the-camper-in-four-states.png` | run down, cleaned, painted in four colours, at home; at night; all eight headings |
+| `review/03-inside-the-camper.png` | musty, swept, warm, and warm in the evening; all eight headings |
+| `review/04-the-first-six-pieces.png` | drying rack, wood pile, work bench, chopping block, crate and barrel, rain barrel |
 
 ## Run it
 Plain Node 18 or newer, no packages. The game's ground pictures must be real files (`git lfs pull`).
@@ -9,12 +16,13 @@ Plain Node 18 or newer, no packages. The game's ground pictures must be real fil
 | Command | What it does |
 |---|---|
 | `node sheets.cjs` | draws the numbered sheets into `review/` |
+| `node bake.cjs` | writes the picture sheets for the game and `manifest.json` into `sheets/` |
 | `node check.cjs` | runs every check |
 | `node check.cjs --spoil` | breaks each thing once on purpose; each check must notice |
 | `node facts.cjs` | writes `pieces.json`: size, pivot, squares, standing places, hand, lamp, memory |
 
 ## What is in it
-- `lib/kit.cjs`: the frame and colours every piece is built in. `lib/camper.cjs`: the camper. `lib/yard.cjs`: everything else.
+- `lib/kit.cjs`: the frame and colours every piece is built in. `lib/camper.cjs`: the camper. `lib/room.cjs`: the camper's inside. `lib/yard.cjs`: everything else.
 - `lib/plants.cjs`: plants borrowed from `plants-land-6`. `lib/lot.cjs`: the four moments, set out on squares. `lib/scene.cjs`: the stand-in for the game's own view.
 
 Every piece is a solid model that turns, not a flat drawing: eight headings, one pivot (the middle of its squares, on the ground), and whole squares.

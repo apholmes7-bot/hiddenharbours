@@ -1,0 +1,341 @@
+{
+ "pixelsPerMetre": 32,
+ "cells": "cell k faces 45 k degrees clockwise from north; four across",
+ "pivot": "pixels from the top left of a cell; the middle of the piece's squares, on the ground. bytesOneState and bytesAllStates: held uncompressed",
+ "pieces": {
+  "camper": {
+   "squares": [
+    6,
+    2
+   ],
+   "cell": [
+    194,
+    177
+   ],
+   "pivot": [
+    97,
+    114
+   ],
+   "pivotUnity": [
+    0.5,
+    0.355932
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    776,
+    354
+   ],
+   "states": {
+    "rundown": {
+     "colour": "Camper_rundown.png",
+     "snow": "Camper_rundown_snow.png"
+    },
+    "clean": {
+     "colour": "Camper_clean.png",
+     "emit": "Camper_clean_emit.png",
+     "snow": "Camper_clean_snow.png"
+    },
+    "painted_sea": {
+     "colour": "Camper_painted_sea.png",
+     "emit": "Camper_clean_emit.png",
+     "snow": "Camper_painted_sea_snow.png"
+    },
+    "painted_red": {
+     "colour": "Camper_painted_red.png",
+     "emit": "Camper_clean_emit.png",
+     "snow": "Camper_painted_sea_snow.png"
+    },
+    "painted_blue": {
+     "colour": "Camper_painted_blue.png",
+     "emit": "Camper_clean_emit.png",
+     "snow": "Camper_painted_sea_snow.png"
+    },
+    "painted_yellow": {
+     "colour": "Camper_painted_yellow.png",
+     "emit": "Camper_clean_emit.png",
+     "snow": "Camper_painted_sea_snow.png"
+    },
+    "home_sea": {
+     "colour": "Camper_home_sea.png",
+     "emit": "Camper_home_sea_emit.png",
+     "snow": "Camper_home_sea_snow.png"
+    },
+    "home_red": {
+     "colour": "Camper_home_red.png",
+     "emit": "Camper_home_sea_emit.png",
+     "snow": "Camper_home_sea_snow.png"
+    },
+    "home_blue": {
+     "colour": "Camper_home_blue.png",
+     "emit": "Camper_home_sea_emit.png",
+     "snow": "Camper_home_sea_snow.png"
+    },
+    "home_yellow": {
+     "colour": "Camper_home_yellow.png",
+     "emit": "Camper_home_sea_emit.png",
+     "snow": "Camper_home_sea_snow.png"
+    }
+   },
+   "bytesAllStates": 12636384,
+   "bytesOneState": 1648224
+  },
+  "camperRoom": {
+   "squares": [
+    6,
+    2
+   ],
+   "cell": [
+    172,
+    147
+   ],
+   "pivot": [
+    86,
+    108
+   ],
+   "pivotUnity": [
+    0.5,
+    0.265306
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    688,
+    294
+   ],
+   "states": {
+    "musty": {
+     "colour": "CamperRoom_musty.png"
+    },
+    "swept": {
+     "colour": "CamperRoom_swept.png"
+    },
+    "warm": {
+     "colour": "CamperRoom_warm.png"
+    },
+    "warm_lit": {
+     "colour": "CamperRoom_warm_lit.png",
+     "emit": "CamperRoom_warm_lit_emit.png"
+    }
+   },
+   "bytesAllStates": 3438624,
+   "bytesOneState": 1011360
+  },
+  "fishRack": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    96,
+    83
+   ],
+   "pivot": [
+    48,
+    53
+   ],
+   "pivotUnity": [
+    0.5,
+    0.361446
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    384,
+    166
+   ],
+   "states": {
+    "empty": {
+     "colour": "FishRack_empty.png",
+     "snow": "FishRack_empty_snow.png"
+    },
+    "fresh": {
+     "colour": "FishRack_fresh.png",
+     "snow": "FishRack_fresh_snow.png"
+    },
+    "half": {
+     "colour": "FishRack_half.png",
+     "snow": "FishRack_fresh_snow.png"
+    },
+    "dry": {
+     "colour": "FishRack_dry.png",
+     "snow": "FishRack_fresh_snow.png"
+    }
+   },
+   "bytesAllStates": 1147392,
+   "bytesOneState": 318720
+  },
+  "workBench": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    62,
+    61
+   ],
+   "pivot": [
+    31,
+    42
+   ],
+   "pivotUnity": [
+    0.5,
+    0.311475
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    248,
+    122
+   ],
+   "states": {
+    "only": {
+     "colour": "WorkBench.png",
+     "snow": "WorkBench_snow.png"
+    }
+   },
+   "bytesAllStates": 151280,
+   "bytesOneState": 151280
+  },
+  "crateBarrel": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    40,
+    43
+   ],
+   "pivot": [
+    20,
+    30
+   ],
+   "pivotUnity": [
+    0.5,
+    0.302326
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    160,
+    86
+   ],
+   "states": {
+    "only": {
+     "colour": "CrateBarrel.png",
+     "snow": "CrateBarrel_snow.png"
+    }
+   },
+   "bytesAllStates": 68800,
+   "bytesOneState": 68800
+  },
+  "rainBarrel": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    26,
+    38
+   ],
+   "pivot": [
+    13,
+    29
+   ],
+   "pivotUnity": [
+    0.5,
+    0.236842
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    104,
+    76
+   ],
+   "states": {
+    "only": {
+     "colour": "RainBarrel.png",
+     "snow": "RainBarrel_snow.png"
+    }
+   },
+   "bytesAllStates": 39520,
+   "bytesOneState": 39520
+  },
+  "woodPile": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    64,
+    67
+   ],
+   "pivot": [
+    32,
+    46
+   ],
+   "pivotUnity": [
+    0.5,
+    0.313433
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    256,
+    134
+   ],
+   "states": {
+    "fill0": {
+     "colour": "WoodPile_fill0.png",
+     "snow": "WoodPile_fill0_snow.png"
+    },
+    "fill1": {
+     "colour": "WoodPile_fill1.png",
+     "snow": "WoodPile_fill1_snow.png"
+    },
+    "fill2": {
+     "colour": "WoodPile_fill2.png",
+     "snow": "WoodPile_fill2_snow.png"
+    },
+    "fill3": {
+     "colour": "WoodPile_fill3.png",
+     "snow": "WoodPile_fill3_snow.png"
+    }
+   },
+   "bytesAllStates": 686080,
+   "bytesOneState": 171520
+  },
+  "chopBlock": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    42,
+    51
+   ],
+   "pivot": [
+    21,
+    38
+   ],
+   "pivotUnity": [
+    0.5,
+    0.254902
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    168,
+    102
+   ],
+   "states": {
+    "only": {
+     "colour": "ChopBlock.png",
+     "snow": "ChopBlock_snow.png"
+    }
+   },
+   "bytesAllStates": 85680,
+   "bytesOneState": 85680
+  }
+ }
+}
