@@ -454,6 +454,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 Ask("Is this a question with two lines of words in it, or more?");
                 view.Tick();
                 InteractChooser.Cancel();
+                _frame++;   // the press that closed one list never opens the next
                 view.Tick();
 
                 OpenAndAdvance();
