@@ -451,7 +451,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (string id in Things)
             {
                 string want = before[id], got = WhereIs(id, "after the load");
-                if (want == "slung")   // his hands have only two places: it lies at his feet
+                if (want == "slung" && !CarriedItemRows.MayBeOnBack(Thing(id, "after the load").DefId))   // the save has no row for it there: at his feet
                     Assert.AreEqual($"ground {stood.x:0.0},{stood.y:0.0}", got, $"{id} was tucked under his arm\n{Story()}");
                 else Assert.AreEqual(want, got, $"{id} is not where he left it after the load\n{Story()}");
             }
@@ -670,11 +670,13 @@ namespace HiddenHarbours.Tests.PlayMode
                     _hereRoot.SetActive(true); _thereRoot.SetActive(false); GameServices.CurrentRegionId = Here;
                     yield return null;
                     yield return null;
-                    Assert.IsFalse(Thing(id, "at home").Transform.gameObject.activeInHierarchy, "not at its first spot too");
+                    // Where he was written with it, or on his back; its first spot is empty.
+                    if (Thing(id, "at home").Transform.gameObject.activeInHierarchy)
+                        Assert.AreEqual("ground 7.0,-8.0", WhereIs(id, "at home"), "not at its first spot too");
                     _hereRoot.SetActive(false); _thereRoot.SetActive(true); GameServices.CurrentRegionId = There;
                     yield return null;
                     yield return null;
-                    Assert.IsTrue(Thing(id, "back").Transform.gameObject.activeInHierarchy, "he can see it");
+                    if (!hasItsOwnRow) Assert.IsTrue(Thing(id, "back").Transform.gameObject.activeInHierarchy, "he can see it");
                 }
                 Assert.AreEqual(hasItsOwnRow ? "slung" : where == Stands.Aboard ? "deck" : "ground 7.0,-8.0", WhereIs(id, "after the load"));
                 Assert.AreEqual("hand", WhereIs(ToteId, "after the load"));
@@ -724,6 +726,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 yield return Step(dice);
                 if (InteractChooser.IsOpen && !InteractChooser.Confirm()) InteractChooser.Cancel();
+                if (i % 10 == 0 && _hands.PutLongToolOnBack(atOnce: true)) _story.Add("a tool on his back");
                 for (int f = _reach != null && _reach.IsReaching ? dice.Next(16) : 0; f >= 0; f--)
                 {
                     string after = $"seed {seed}, step {i} ({(_story.Count > 0 ? _story[_story.Count - 1] : "")}), {f} to go";

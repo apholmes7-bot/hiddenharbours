@@ -3,9 +3,11 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Economy;
 using HiddenHarbours.Player;
+using Object = UnityEngine.Object;
 using Key = UnityEngine.InputSystem.Key;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -133,11 +135,26 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return BoardHer();
             HiddenHarbours.Boats.DeckIceBox box = _player.GetComponentInParent<HiddenHarbours.Boats.DeckIceBox>();
             Assert.IsNotNull(box);
+            // It stands aft on her starboard side: he goes to it.
+            Vector2 stands = box.GetComponent<HiddenHarbours.Boats.ShipHold>().Hull.DeckContainerOffset;
+            // Beside the tiller the key means the tiller, so he stands forward of it.
+            for (float ahead = 0.5f; ahead < 1.3f; ahead += 0.1f)
+            {
+                _player.GetComponent<DeckWalkController>().SnapToDeckLocal(stands + new Vector2(-0.25f, ahead));
+                yield return Frames(20);
+                if ((InteractOffer.Current.Label ?? "").Contains("ice box")) break;
+            }
+            Say($"the box {box.WorldPosition}, he {(Vector2)_player.position}, offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}");
             var hold = box.GetComponent<HiddenHarbours.Boats.ShipHold>();
-            Assert.IsTrue(InteractVerb.CurrentCandidateId == box.Id, InteractVerb.CurrentCandidateId);
+            StringAssert.Contains("ice box", InteractOffer.Current.Label);
             FilmClose("ice-box");
-            for (int i = 0; i < 2; i++)   // on, and off again
+            Vector2 there = _player.GetComponent<DeckWalkController>().DeckLocalPosition;
+            for (int i = 0; i < 2; i++)   // on, and off again; a small step in the act must not bring him to the tiller
+            {
+                _player.GetComponent<DeckWalkController>().SnapToDeckLocal(there);
+                yield return Frames(20);
                 yield return AtContact(() => box.LidOn ? 1 : 0, "the lid");
+            }
             Assert.IsFalse(box.LidOn);
             Assert.IsTrue(hold.TryAdd(ACod(1.6f)));
             yield return Frames(4);
@@ -235,6 +252,113 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreNotEqual(was, state(), what);
             Say($"  {what}: at contact; his feet {(Vector2)_player.position}");
             yield return Frames(12);
+        }
+
+        private CarriableFuelContainer ACan(float fill)
+        {
+            var go = new GameObject("FuelContainer");
+            go.transform.position = (Vector2)_player.position;
+            go.AddComponent<SpriteRenderer>();
+            var level = go.AddComponent<FuelLevelPresenter>();
+            level.Container = Asset<FuelContainerDef>("Assets/_Project/Data/FuelContainers/jerry_s20_gas.asset");
+            level.Fill = fill;
+            go.AddComponent<YSortSprite>();
+            var can = go.AddComponent<CarriableFuelContainer>();
+            can.Configure("fuel.seen");
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(can));
+            return can;
+        }
+
+        /// <summary>His can over her filler: the petrol is hers when the can is there, and the can stays in his hand.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_TheCanAtHerTank()
+        {
+            yield return Begin(onTheSlip: false);
+            _close = CloseMeters;
+            yield return BoardHer();
+            var boat = _player.GetComponentInParent<HiddenHarbours.Boats.BoatController>();
+            boat.GetComponentInChildren<HiddenHarbours.Boats.DevBoatPicker>(true).Show(
+                Asset<HiddenHarbours.Boats.BoatHullDef>("Assets/_Project/Data/Boats/DoryOutboard.asset"));
+            var tank = boat.GetComponent<HiddenHarbours.Boats.BoatFuelTank>();
+            tank.SetLitres(1f);
+            CarriableFuelContainer can = ACan(0.5f);
+            yield return Frames(30);
+            Say($"her filler {tank.WorldPosition}, he {(Vector2)_player.position}, offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}");
+            FilmClose("fuel-tank");
+            yield return Frames(6);
+            Assert.AreEqual(tank.Id, InteractVerb.CurrentCandidateId);
+            yield return AtContact(() => Mathf.RoundToInt(tank.Litres * 10f), "the petrol", () => _hands.GetComponent<PlayerHandActs>().Run.Hand);
+            Assert.AreEqual(_reachedWith, _hands.Slots.SideOf(can), "with the hand that holds the can, and it stays there");
+            yield return Frames(12);
+            StopFilm();
+        }
+
+        /// <summary>The empty can held up to a pump on the creek's forecourt.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_TheCanAtThePump()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            yield return TravelTo(NineMileCreekId, NineMileCreek);
+            GameServices.Wallet?.Add(500);
+            CarriableFuelContainer can = ACan(0f);
+            var level = can.GetComponent<FuelLevelPresenter>();
+            FuelPump pump = Object.FindObjectsByType<FuelPump>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                .Where(p => p.Grade == level.Container.Grade).OrderBy(p => p.Id, System.StringComparer.Ordinal).First();
+            foreach (Vector2 side in new[] { Vector2.down, Vector2.right, Vector2.left, Vector2.up })
+            {
+                yield return StandAt(pump.WorldPosition + side * 0.7f);
+                if (InteractVerb.CurrentCandidateId == pump.Id) break;
+            }
+            Say($"the pump {pump.WorldPosition}, he {(Vector2)_player.position}, offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}");
+            FilmClose("fuel-pump");
+            yield return Frames(6);
+            Assert.AreEqual(pump.Id, InteractVerb.CurrentCandidateId);
+            yield return AtContact(() => Mathf.RoundToInt(level.Litres * 10f), "the fill", () => _hands.GetComponent<PlayerHandActs>().Run.Hand);
+            Assert.AreEqual(_reachedWith, _hands.Slots.SideOf(can), "with the hand that holds the can, and it stays there");
+            yield return Frames(12);
+            StopFilm();
+            _close = 0f;
+            yield return Shoot("42-at-the-pump", _player.position);
+        }
+
+        /// <summary>The words nobody had seen: at his pot stack, and over the catch on her deck.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Pictures_TheWordsAtTheStackAndOverTheCatch()
+        {
+            yield return Begin(onTheSlip: false);
+            GameServices.Licenses.Grant("license.lobster");
+            IPotStackSpot spot = PotStackSpots.ById("spot.stp_wharf_player");
+            PlayerPotStacks.State.Seed(new[] { new PotStackRecord(spot.SpotId, Lobster, 1) });
+            PlayerPotStacks.NotifyChanged();
+            Assert.IsTrue(spot.TryPlace(0, out Vector2 column, out _, out _));
+            yield return StandAt(column + (spot.WorldPosition - column).normalized * 0.9f);
+            yield return Frames(20);
+            Assert.AreEqual(PotStackHands.TakeLabel, InteractOffer.Current.Label);
+            yield return Shoot("words-take-a-pot", default);
+            PlayerPotStacks.State.Seed(new PotStackRecord[0]);
+            PotLocker.AddOwned(_save.Current, Lobster, 2);
+            PlayerPotStacks.NotifyChanged();
+            yield return Frames(20);
+            Say($"with two in the locker and none here: {PlayerPotStacks.CanBringOut(_save.Current, spot)}, {InteractOffer.Current.Label}");
+            Assert.AreEqual(PotStackHands.BringOutLabel, InteractOffer.Current.Label);
+            yield return Shoot("words-bring-a-pot-out", default);
+            _close = CloseMeters;
+            FilmClose("pots-out");
+            yield return Frames(4);
+            yield return AtContact(() => PlayerPotStacks.State.CountAt(spot.SpotId), "a pot out of the locker");
+            StopFilm();
+            _close = 0f;
+
+            yield return BoardHer();
+            var hold = _player.GetComponentInParent<HiddenHarbours.Boats.ShipHold>();
+            foreach ((float spoil, string name) in new[] { (0.6f, "turning"), (1f, "spoiled") })
+            {
+                while (hold.UsedUnits > 0) hold.TryRemoveAt(hold.UsedUnits - 1);
+                Assert.IsTrue(hold.TryAdd(ACod(1.6f).WithFreshness(new FreshnessState(spoil, GameServices.Clock.TotalSeconds, StorageMode.Ambient))));
+                yield return Frames(75);
+                yield return Shoot("words-freshness-" + name, default);
+            }
         }
     }
 }

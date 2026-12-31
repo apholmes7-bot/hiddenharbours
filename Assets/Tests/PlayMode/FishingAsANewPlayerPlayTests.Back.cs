@@ -33,8 +33,15 @@ namespace HiddenHarbours.Tests.PlayMode
             bool mesh = _long.DefId == RodToolId
                 ? Object.FindFirstObjectByType<RodFightPresenter>().MeshRod is { Drawing: true }
                 : _hands.ToolMesh is { Drawing: true };
-            bool sprite = _long.gameObject.activeInHierarchy && _long.GetComponent<SpriteRenderer>() is { enabled: true };
+            bool sprite = _long.gameObject.activeInHierarchy && _long.GetComponent<SpriteRenderer>() is { enabled: true, forceRenderingOff: false };
             return mesh != sprite;
+        }
+
+        private string HowDrawn()
+        {
+            var sprite = _long.GetComponent<SpriteRenderer>();
+            return $"mesh {_hands.ToolMesh is { Drawing: true }}, rod's {Object.FindFirstObjectByType<RodFightPresenter>().MeshRod is { Drawing: true }}, "
+                   + $"sprite {sprite.enabled}/{!sprite.forceRenderingOff}, there {_long.gameObject.activeInHierarchy}, slung {ReferenceEquals(_hands.Slung, _long)}";
         }
 
         // Every frame until his hands have finished and a little more: the tool is drawn exactly once.
@@ -44,7 +51,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 120 && (i < atLeast || acts.IsReaching); i++)
             {
                 yield return null;   // what the frame before drew
-                Assert.IsTrue(DrawnOnce(), $"{what}: frame {i}, it is drawn once");
+                Assert.IsTrue(DrawnOnce(), $"{what}: frame {i} {acts.Run.Now}, it is drawn once; {HowDrawn()}");
             }
         }
 
@@ -105,14 +112,14 @@ namespace HiddenHarbours.Tests.PlayMode
             // Both hands taken: nothing is thrown and nothing moves.
             Assert.IsTrue(_hands.PutLongToolOnBack(atOnce: true));
             Assert.IsTrue(_hands.TryPutInHand(ACod(1.6f)));
-            string said = "";
-            void Hear(DevNotice n) => said += n.Text;
+            var said = new System.Collections.Generic.List<string>();
+            void Hear(DevNotice n) => said.Add(n.Text);
             EventBus.Subscribe<DevNotice>(Hear);
             yield return Flick(Vector2.up);
             yield return Frames(20);
             EventBus.Unsubscribe<DevNotice>(Hear);
             Assert.AreEqual(FishingPhase.Idle, _rod.Phase, "both hands are full");
-            Assert.AreEqual(DevFishingInput.NoticeCastHandsFull, said);
+            Assert.AreEqual(1, said.Count(t => t == DevFishingInput.NoticeCastHandsFull), string.Join(" / ", said));
             Assert.AreSame(_long, _hands.Slung);
 
             Assert.IsTrue(_hands.TryTakeFromHand(out _));
