@@ -135,19 +135,53 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- before the hand is there, nothing; then the whole of it ------------------------------------
 
         [Test]
-        public void The_body_a_new_player_wears_has_every_movement()
+        public void Every_body_a_player_can_wear_has_every_movement()
         {
             CharacterBuilderDef builder = CharacterBuilderDef.LoadShipped();
-            CharacterBuildDef build = builder.Build(builder.PlayerDefaultBuildId);
-            CharacterSkinDef skin = build.Visual.Skin;
+            Assert.IsNotEmpty(builder.Builds);
+            foreach (CharacterBuildDef build in builder.Builds)
             foreach (HandActDef.Row row in HandActDef.Shipped.Rows)
                 foreach (string clip in new[] { row.ClipRight, row.ClipLeft }.Where(c => !string.IsNullOrEmpty(c)))
                 {
+                    CharacterSkinDef skin = build.Visual.Skin;
                     Assert.IsTrue(skin.TryGetClip(clip, out CharacterSkinDef.SkinClip c), $"{build.Id}: {skin.Id} has no {clip}");
                     Assert.IsTrue(skin.DrawsAsMesh(clip) && c.KeysWellFormed(skin.BoneCount), $"{skin.Id} does not draw {clip}");
                     Assert.AreEqual(3, Mathf.FloorToInt(row.ContactSeconds / row.LengthSeconds * c.FrameCount + 0.05f),
                         clip + ": the hand is there on the frame the thing changes hands");
                 }
+        }
+
+        /// <summary>One distance serves every body: whoever he is, his palm comes down at the same place.</summary>
+        [Test]
+        public void Every_body_s_palm_comes_down_where_the_thing_is()
+        {
+            CharacterBuilderDef builder = CharacterBuilderDef.LoadShipped();
+            CharacterSkinDef first = builder.Build(builder.PlayerDefaultBuildId).Visual.Skin;
+            var far = new List<string>();
+            foreach (HandActDef.Row row in HandActDef.Shipped.Rows)
+                foreach (string clip in new[] { row.ClipRight, row.ClipLeft }.Where(c => !string.IsNullOrEmpty(c)))
+                {
+                    string bone = clip == row.ClipLeft && row.ClipLeft != row.ClipRight ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
+                    Vector3 want = PalmAtContact(first, clip, bone);
+                    foreach (CharacterBuildDef build in builder.Builds)
+                    {
+                        Vector3 is_ = PalmAtContact(build.Visual.Skin, clip, bone);
+                        string line = $"{clip} {build.Id}: {is_} for {want}, off by {Vector3.Distance(is_, want):0.000}";
+                        Debug.Log("[palm] " + line);
+                        if (Vector3.Distance(is_, want) > PalmApartMeters) far.Add(line);
+                    }
+                }
+            Assert.IsEmpty(far, string.Join("\n", far));
+        }
+
+        private const float PalmApartMeters = 0.12f;   // the smallest bodies fall 0.11 short
+
+        private static Vector3 PalmAtContact(CharacterSkinDef skin, string clipKey, string boneId)
+        {
+            Assert.IsTrue(skin.TryGetClip(clipKey, out CharacterSkinDef.SkinClip clip), skin.Id + " " + clipKey);
+            var world = new Matrix4x4[skin.BoneCount];
+            CharacterSkinPose.ComposeWorld(clip, 3, skin.Bones, world);
+            return world[skin.IndexOfBone(boneId)].MultiplyPoint3x4(Vector3.zero);
         }
 
         [Test]
