@@ -16,7 +16,9 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `crateBarrel` | 1 x 1 | 40 x 43 | only | 0.07 MB | 0.07 MB |
 | `rainBarrel` | 1 x 1 | 26 x 38 | only | 0.04 MB | 0.04 MB |
 | `woodPile` | 2 x 1 | 64 x 67 | fill0, fill1, fill2, fill3 | 0.16 MB | 0.65 MB |
-| `chopBlock` | 1 x 1 | 42 x 51 | only | 0.08 MB | 0.08 MB |
+| `chopBlock` | 1 x 1 | 42 x 51 | only, billet, split | 0.08 MB | 0.25 MB |
+| `mower` | 1 x 1 | 42 x 49 | only | 0.08 MB | 0.08 MB |
+| `sawBuck` | 2 x 1 | 64 x 58 | empty, stem, sawn | 0.14 MB | 0.42 MB |
 | `pots` | 2 x 1 | 60 x 59 | only | 0.14 MB | 0.14 MB |
 | `netRail` | 3 x 1 | 94 x 94 | only | 0.34 MB | 0.34 MB |
 | `bed` | 3 x 1 | 96 x 70 | bare, sown, potato / carrot / cabbage x s1, s2, s3, ripe | 0.26 MB | 3.59 MB |
@@ -46,11 +48,12 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `grassMid` | 1 x 1 | 47 x 27 | whole | 0.00 MB | 0.00 MB |
 | `grassLow` | 1 x 1 | 48 x 19 | whole | 0.00 MB | 0.00 MB |
 | `grassCut` | 1 x 1 | 37 x 23 | loose, gone, gone_b, gone_c | 0.00 MB | 0.01 MB |
+| `grassBack` | 1 x 1 | 37 x 22 | bare, sprout, thin, mown | 0.00 MB | 0.01 MB |
 | `alder` | 3 x 2 | 137 x 148 | whole, half, loose, gone | 0.08 MB | 0.31 MB |
 | `bramble` | 3 x 2 | 96 x 65 | whole, half, loose, gone | 0.02 MB | 0.10 MB |
 | `brush` | 3 x 1 | 102 x 62 | loose | 0.02 MB | 0.02 MB |
 
-Memory is uncompressed, night and snow pictures included; all of it together is 33.2 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
+Memory is uncompressed, night and snow pictures included; all of it together is 33.9 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
 `camperRoom` uses the camper's own pivot.
 
 Only the camper's present state need be loaded: about 1.6 MB with its night and snow pictures.
@@ -67,6 +70,17 @@ Empty (`null`) means not set.
 - `pieces.json` says what blocks walking. For the plants, `blocksIn` names the steps in which it does; `gone` never blocks.
 - **Grass:** cut goes to `grassCut` `loose` (hay lying), then to one of three stubbles, `gone`, `gone_b`, `gone_c`, so the ground does not repeat.
 - Grass, alder, bramble and the brush heap have no snow picture. The land plant kit draws its own winter.
+
+## Grass that grows back
+- A cleared square goes `grassBack` `bare`, `sprout`, `thin`, then `grassLow`, `grassMid`, `grassTall`. All are one square, so a square can move on by itself. How fast is the game's to set, in data.
+- The mower turns a square to `grassBack` `mown`. The game's own lawn ground, with its stripes, can lie under it.
+- Squares under a piece or a path should not grow.
+- **Mower:** it goes the way its show face looks. The person walks behind it at `push`, facing the same way, hands on the grip at `touch`.
+
+## Working up what was cleared
+- `sawBuck`: empty, stem (an alder stem laid in it), sawn (billets beside it). `chopBlock`: axe in it, billet, split. Then `woodPile` fills.
+- The heaps (`brush`, `stoneHeap`) stay until the player has the means to work on them.
+- **Missing movements:** the people have no clip for pushing a mower or for sawing. The review sheet uses `twoHandWalk` for the mower; `chop` exists for the block. A push walk and a sawing clip belong to the character rig.
 
 ## Notes on single pieces
 - **Hens:** not drawn again. The game already has them: `Assets/_Project/Art/Sprites/Yard/Hen_*.png`. The hen house is the island yard kit's own, put on 2 x 2 squares.

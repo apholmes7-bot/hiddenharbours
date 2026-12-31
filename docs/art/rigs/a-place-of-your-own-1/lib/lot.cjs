@@ -1,7 +1,7 @@
 'use strict';
 /* lot.cjs: the first lot, 12 x 10 squares, at four moments. Columns run west to east 0 to 11, rows south to north 0 to 9. Everything a player set down
    is given by its south-west square; put() finds the middle of its squares, so nothing can stand between squares. */
-const K = require('./kit.cjs'); require('./camper.cjs'); require('./yard.cjs'); const P = require('./plants.cjs'), CL = require('./clear.cjs'), S = require('./scene.cjs'), { hsh, D, PIECES } = K;
+const K = require('./kit.cjs'); require('./camper.cjs'); require('./yard.cjs'); const P = require('./plants.cjs'), CL = require('./clear.cjs'), KP = require('./keep.cjs'), S = require('./scene.cjs'), { hsh, D, PIECES } = K;
 const COLS = 12, ROWS = 10, VIEW = { c: [0, 0.75], w: 18, h: 12.5 };
 /* the squares a piece covers at a quarter turn (cell 4 or 0: as drawn; 2 or 6: turned) */
 const squares = (key, c, r, cell) => { const [w, d] = PIECES[key].sq, t = cell % 4 === 2, a = t ? d : w, b = t ? w : d, o = []; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) o.push([c + i, r + j]); return { list: o, a, b, e: c + a / 2 - COLS / 2, n: r + b / 2 - ROWS / 2 }; };

@@ -332,10 +332,90 @@
     "only": {
      "colour": "ChopBlock.png",
      "snow": "ChopBlock_snow.png"
+    },
+    "billet": {
+     "colour": "ChopBlock_billet.png",
+     "snow": "ChopBlock_billet_snow.png"
+    },
+    "split": {
+     "colour": "ChopBlock_split.png",
+     "snow": "ChopBlock_split_snow.png"
     }
    },
-   "bytesAllStates": 85680,
+   "bytesAllStates": 257040,
    "bytesOneState": 85680
+  },
+  "mower": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    42,
+    49
+   ],
+   "pivot": [
+    21,
+    38
+   ],
+   "pivotUnity": [
+    0.5,
+    0.22449
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    168,
+    98
+   ],
+   "states": {
+    "only": {
+     "colour": "PushMower.png",
+     "snow": "PushMower_snow.png"
+    }
+   },
+   "bytesAllStates": 82320,
+   "bytesOneState": 82320
+  },
+  "sawBuck": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    64,
+    58
+   ],
+   "pivot": [
+    32,
+    39
+   ],
+   "pivotUnity": [
+    0.5,
+    0.327586
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    256,
+    116
+   ],
+   "states": {
+    "empty": {
+     "colour": "SawBuck_empty.png",
+     "snow": "SawBuck_empty_snow.png"
+    },
+    "stem": {
+     "colour": "SawBuck_stem.png",
+     "snow": "SawBuck_stem_snow.png"
+    },
+    "sawn": {
+     "colour": "SawBuck_sawn.png",
+     "snow": "SawBuck_sawn_snow.png"
+    }
+   },
+   "bytesAllStates": 445440,
+   "bytesOneState": 148480
   },
   "pots": {
    "squares": [
@@ -1471,6 +1551,46 @@
    },
    "bytesAllStates": 13616,
    "bytesOneState": 3404
+  },
+  "grassBack": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    37,
+    22
+   ],
+   "pivot": [
+    19,
+    12
+   ],
+   "pivotUnity": [
+    0.513514,
+    0.454545
+   ],
+   "columns": 1,
+   "headings": 1,
+   "sheet": [
+    37,
+    22
+   ],
+   "states": {
+    "bare": {
+     "colour": "GrassBack_bare.png"
+    },
+    "sprout": {
+     "colour": "GrassBack_sprout.png"
+    },
+    "thin": {
+     "colour": "GrassBack_thin.png"
+    },
+    "mown": {
+     "colour": "GrassBack_mown.png"
+    }
+   },
+   "bytesAllStates": 13024,
+   "bytesOneState": 3256
   },
   "alder": {
    "squares": [

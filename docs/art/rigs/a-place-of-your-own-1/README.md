@@ -12,6 +12,7 @@ The player's own lot: an old camper, 12 x 10 squares of rough ground, and what g
 | `review/05-garden-hens-and-hearth.png` | garden beds, hen house, washing line, net rail, table, fire ring, pots, tub |
 | `review/06-fences-path-gate-and-shed.png` | fences, gate, path, lamp post, selling table, tool rack, boat trestle, small shed |
 | `review/07-what-you-clear-away.png` | stump, stones, barrel, fence, net, alder, bramble and grass, whole to gone; a morning's work |
+| `review/08-grass-that-grows-back.png` | how cleared ground grows back, the push mower, saw buck and chopping block at work |
 
 ## Run it
 Plain Node 18 or newer, no packages. The game's ground pictures must be real files (`git lfs pull`).
@@ -25,7 +26,7 @@ Plain Node 18 or newer, no packages. The game's ground pictures must be real fil
 | `node facts.cjs` | writes `pieces.json`: size, pivot, squares, standing places, hand, lamp, memory |
 
 ## What is in it
-- `lib/kit.cjs`: the frame and colours every piece is built in. `lib/camper.cjs`: the camper. `lib/room.cjs`: the camper's inside. `lib/clear.cjs`: what is cleared away. `lib/yard.cjs`: everything else.
+- `lib/kit.cjs`: the frame and colours every piece is built in. `lib/camper.cjs`: the camper. `lib/room.cjs`: the camper's inside. `lib/clear.cjs`: what is cleared away. `lib/keep.cjs`: the mower and the saw buck. `lib/yard.cjs`: everything else.
 - `lib/plants.cjs`: plants borrowed from `plants-land-6`. `lib/lot.cjs`: the four moments, set out on squares. `lib/scene.cjs`: the stand-in for the game's own view.
 
 Every piece is a solid model that turns, not a flat drawing: eight headings, one pivot (the middle of its squares, on the ground), and whole squares.

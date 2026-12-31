@@ -305,7 +305,9 @@
    "height": 0.95,
    "headings": 8,
    "states": [
-    ""
+    "axe in it",
+    "billet",
+    "split"
    ],
    "blocks": [
     [
@@ -1755,6 +1757,114 @@
    ],
    "bytesOneState": 25880
   },
+  "mower": {
+   "name": "Push mower",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.4,
+     0.4,
+     -0.5,
+     0.1
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0.1,
+   "stand": {
+    "push": {
+     "at": [
+      0,
+      0.95
+     ],
+     "face": "s"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0,
+    0.52,
+    0.98
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 28,
+    "h": 46,
+    "px": 14,
+    "py": 38
+   },
+   "largest": [
+    41,
+    49
+   ],
+   "bytesOneState": 42744
+  },
+  "sawBuck": {
+   "name": "Saw buck",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.05,
+   "headings": 8,
+   "states": [
+    "empty",
+    "stem",
+    "sawn"
+   ],
+   "blocks": [
+    [
+     -0.95,
+     0.95,
+     -0.4,
+     0.4
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0.15,
+   "stand": {
+    "stand": {
+     "at": [
+      0.1,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     0
+    ],
+    "z": 0.72
+   },
+   "hand": [
+    0.2,
+    -0.05,
+    0.8
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 36,
+    "h": 39,
+    "px": 17,
+    "py": 30
+   },
+   "largest": [
+    44,
+    49
+   ],
+   "bytesOneState": 55696
+  },
   "camperRoom": {
    "name": "Inside the old camper",
    "squares": [
@@ -1963,6 +2073,28 @@
    "largest": [
     36,
     23
+   ]
+  },
+  "grassBack": {
+   "name": "Grass growing back",
+   "squares": [
+    1,
+    1
+   ],
+   "headings": 1,
+   "states": [
+    "bare",
+    "sprout",
+    "thin",
+    "mown"
+   ],
+   "blocks": [],
+   "blocksIn": [],
+   "reachesOver": 0,
+   "stand": {},
+   "largest": [
+    37,
+    22
    ]
   },
   "alder": {
