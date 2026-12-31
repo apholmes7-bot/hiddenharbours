@@ -1,6 +1,6 @@
 # A place of your own: the picture side
 
-**Status:** the look is approved. The camper, outside and in, and the first six pieces are drawn. Nothing is in the game.
+**Status:** the look is approved. The camper, outside and in, and all the pieces that are set down are drawn. Nothing is in the game.
 
 ## The idea
 The player wakes on a small piece of ground on St Peters: rough grass and an old camper that will not move again. It is always in sight, and it changes
@@ -24,6 +24,8 @@ The ground, the camera and the camper's place are the same in all four, so the e
 - The look goes on as drawn.
 - The player's camper is the short one, 16 ft, not the long one on Ginny's lot. It has an inside of its own.
 - The small shed keeps its size, 4 x 3 squares inside, as the first big thing the player saves up for.
+- The paint colour is the player's choice from the start: all four colours.
+- The pieces that are set down come before the pieces that are cleared away.
 
 ## The camper
 - **Outside:** run down, cleaned, painted, at home. Painted and at home come in sea green, red, blue and yellow.

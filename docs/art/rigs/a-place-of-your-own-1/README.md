@@ -1,7 +1,7 @@
 # A place of your own, 1
 
 The player's own lot: an old camper, 12 x 10 squares of rough ground, and what gets built there by hand.
-**Here so far:** the lot over time (step 1, approved), the camper outside and inside (step 2), and the first six pieces that are set down (from step 4).
+**Here so far:** the lot over time (step 1, approved), the camper outside and inside (step 2), and the pieces that are set down (step 4).
 
 | Sheet | What it shows |
 |---|---|
@@ -9,6 +9,8 @@ The player's own lot: an old camper, 12 x 10 squares of rough ground, and what g
 | `review/02-the-camper-in-four-states.png` | run down, cleaned, painted in four colours, at home; at night; all eight headings |
 | `review/03-inside-the-camper.png` | musty, swept, warm, and warm in the evening; all eight headings |
 | `review/04-the-first-six-pieces.png` | drying rack, wood pile, work bench, chopping block, crate and barrel, rain barrel |
+| `review/05-garden-hens-and-hearth.png` | garden beds, hen house, washing line, net rail, table, fire ring, pots, tub |
+| `review/06-fences-path-gate-and-shed.png` | fences, gate, path, lamp post, selling table, tool rack, boat trestle, small shed |
 
 ## Run it
 Plain Node 18 or newer, no packages. The game's ground pictures must be real files (`git lfs pull`).

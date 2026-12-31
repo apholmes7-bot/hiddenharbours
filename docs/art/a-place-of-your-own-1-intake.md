@@ -1,27 +1,57 @@
 # Intake: a place of your own, 1
 
-**Ready to take in:** the camper outside (10 states), the camper inside (4 states) and six pieces for the lot. The other pieces in `pieces.json` are models only; their sheets follow.
+**Ready to take in:** the camper outside (10 states) and inside (4 states), and every piece that is set down on the lot. What is cleared away (stump, stones, rotten fence, old net, rusted barrel) is in `pieces.json` as models only; the sheets follow.
 
 ## The sheets (`docs/art/rigs/a-place-of-your-own-1/sheets/`, described in `manifest.json`)
 Eight cells, four across: cell k faces 45 k degrees clockwise from north, so cell 4 faces the player. All states of a piece share one cell and one pivot.
 Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 0 to 31; source 1 a window, 5 a lamp or fire) and `_snow`
 (the house snow byte). States that shine or gather snow alike share one such file, and `manifest.json` names which.
 
-| Sheets | Squares | Cell | Pivot rule | States | All states, uncompressed |
+| Piece | Squares | Cell | States | One state | All states |
 |---|---|---|---|---|---|
-| `Camper_*` | 6 x 2 | 194 x 177 | middle of the squares, on the ground | rundown, clean, painted x 4, home x 4 | 12.05 MB |
-| `CamperRoom_*` | 6 x 2 | 172 x 147 | **the camper's own** | musty, swept, warm, warm_lit | 3.28 MB |
-| `FishRack_*` | 3 x 1 | 96 x 83 | same rule | empty, fresh, half, dry | 1.09 MB |
-| `WoodPile_*` | 2 x 1 | 64 x 67 | same rule | fill0 to fill3 | 0.65 MB |
-| `WorkBench` | 2 x 1 | 62 x 61 | same rule | one | 0.14 MB |
-| `ChopBlock` | 1 x 1 | 42 x 51 | same rule | one | 0.08 MB |
-| `CrateBarrel` | 1 x 1 | 40 x 43 | same rule | one | 0.07 MB |
-| `RainBarrel` | 1 x 1 | 26 x 38 | same rule | one | 0.04 MB |
+| `camper` | 6 x 2 | 194 x 177 | rundown, clean, painted x 4, home x 4 | 1.57 MB | 12.05 MB |
+| `camperRoom` | 6 x 2 | 172 x 147 | musty, swept, warm, warm_lit | 0.96 MB | 3.28 MB |
+| `fishRack` | 3 x 1 | 96 x 83 | empty, fresh, half, dry | 0.30 MB | 1.09 MB |
+| `workBench` | 2 x 1 | 62 x 61 | only | 0.14 MB | 0.14 MB |
+| `crateBarrel` | 1 x 1 | 40 x 43 | only | 0.07 MB | 0.07 MB |
+| `rainBarrel` | 1 x 1 | 26 x 38 | only | 0.04 MB | 0.04 MB |
+| `woodPile` | 2 x 1 | 64 x 67 | fill0, fill1, fill2, fill3 | 0.16 MB | 0.65 MB |
+| `chopBlock` | 1 x 1 | 42 x 51 | only | 0.08 MB | 0.08 MB |
+| `pots` | 2 x 1 | 60 x 59 | only | 0.14 MB | 0.14 MB |
+| `netRail` | 3 x 1 | 94 x 94 | only | 0.34 MB | 0.34 MB |
+| `bed` | 3 x 1 | 96 x 70 | bare, sown, potato / carrot / cabbage x s1, s2, s3, ripe | 0.26 MB | 3.59 MB |
+| `henHouse` | 2 x 2 | 83 x 87 | only, eggs | 0.28 MB | 0.55 MB |
+| `washing` | 3 x 1 | 92 x 107 | bare, hung | 0.38 MB | 0.75 MB |
+| `fireRing` | 1 x 1 | 33 x 33 | out, lit | 0.01 MB | 0.01 MB |
+| `tableBench` | 2 x 2 | 78 x 60 | only, laid | 0.18 MB | 0.36 MB |
+| `pathStones` | 1 x 1 | 36 x 25 | a, b, c | 0.03 MB | 0.10 MB |
+| `fence` | 1 x 1 | 34 x 41 | white, pine, silver | 0.05 MB | 0.14 MB |
+| `fenceCorner` | 1 x 1 | 34 x 40 | white, pine, silver | 0.05 MB | 0.13 MB |
+| `fenceEnd` | 1 x 1 | 34 x 39 | white, pine, silver | 0.05 MB | 0.13 MB |
+| `gate` | 2 x 1 | 112 x 92 | white_shut, white_open, pine_shut, pine_open, silver_shut, silver_open | 0.39 MB | 2.04 MB |
+| `lampPost` | 1 x 1 | 28 x 65 | only | 0.08 MB | 0.08 MB |
+| `stall` | 2 x 1 | 66 x 86 | bare, set | 0.22 MB | 0.43 MB |
+| `toolRack` | 2 x 1 | 64 x 78 | only | 0.19 MB | 0.19 MB |
+| `boatTrestle` | 4 x 2 | 118 x 89 | empty, boat | 0.40 MB | 0.80 MB |
+| `flowerTub` | 1 x 1 | 24 x 30 | only | 0.03 MB | 0.03 MB |
+| `shedSmall` | 5 x 4 | 194 x 182 | shut, open | 1.62 MB | 2.96 MB |
+
+Memory is uncompressed, night and snow pictures included; all of it together is 30.2 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
+`camperRoom` uses the camper's own pivot.
 
 Only the camper's present state need be loaded: about 1.6 MB with its night and snow pictures.
 
 `pieces.json` gives, for every piece, what blocks walking, where a person stands and faces, where goods go in and out, where a hand touches it, lamps and smoke.
 Empty (`null`) means not set.
+
+## Notes on single pieces
+- **Hens:** not drawn again. The game already has them: `Assets/_Project/Art/Sprites/Yard/Hen_*.png`. The hen house is the island yard kit's own, put on 2 x 2 squares.
+- **Eggs:** the `eggs` state is a basket beside the hen house. From behind and from the nest-box side the house hides it.
+- **Fence:** straight, corner and end each fill one square and meet through its middle. White, bare pine and silvered are the three wears.
+- **Gate:** the open gate reaches 1.15 m over the squares behind it. Keep them free or let it only open when they are.
+- **Lamp post:** one picture; its light is in `_emit`, shown only when lit.
+- **Fire ring:** round, one picture for all headings.
+- **Tub of flowers** is one piece more than was asked for.
 
 ## The inside
 - Put `CamperRoom` at the camper's own point and hide the camper: walls, floor and window line up. The floor is 0.68 m up, so a person inside is drawn 17 pixels higher.

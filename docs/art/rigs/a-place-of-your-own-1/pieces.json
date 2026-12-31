@@ -561,15 +561,15 @@
    "smoke": null,
    "pictureFront": {
     "w": 58,
-    "h": 50,
+    "h": 46,
     "px": 29,
-    "py": 40
+    "py": 36
    },
    "largest": [
     58,
-    59
+    58
    ],
-   "bytesOneState": 86052
+   "bytesOneState": 82480
   },
   "netRail": {
    "name": "Net drying rail",
@@ -626,7 +626,8 @@
    "height": 1.45,
    "headings": 8,
    "states": [
-    ""
+    "none",
+    "eggs"
    ],
    "blocks": [
     [
@@ -1677,15 +1678,15 @@
    "smoke": null,
    "pictureFront": {
     "w": 150,
-    "h": 128,
+    "h": 129,
     "px": 75,
-    "py": 89
+    "py": 90
    },
    "largest": [
     188,
     170
    ],
-   "bytesOneState": 821120
+   "bytesOneState": 821720
   },
   "stubble": {
    "name": "Cut stubble",
