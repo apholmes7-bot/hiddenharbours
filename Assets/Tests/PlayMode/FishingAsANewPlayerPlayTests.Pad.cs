@@ -594,6 +594,59 @@ namespace HiddenHarbours.Tests.PlayMode
             OnlyThePadWasTouched();
         }
 
+        /// <summary>The camper's door asks before it takes his money: no first, then away, then yes.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator TheCampersDoor_AsksBeforeItIsBought()
+        {
+            yield return Begin(onTheSlip: true);
+            yield return TheDoorAsks(() => Tap(Key.F), () => Tap(Key.E), () => Tap(Key.Escape), () => Tap(Key.DownArrow));
+        }
+
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_TheCampersDoor_AsksBeforeItIsBought()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: true);
+            yield return TheDoorAsks(() => Press(GamepadButton.West), () => Press(GamepadButton.South),
+                                     () => Press(GamepadButton.East), () => Press(GamepadButton.DpadDown));
+            OnlyThePadWasTouched();
+        }
+
+        private IEnumerator TheDoorAsks(System.Func<IEnumerator> ask, System.Func<IEnumerator> confirm,
+                                        System.Func<IEnumerator> away, System.Func<IEnumerator> down)
+        {
+            HomeDoor door = Object.FindObjectsByType<HomeDoor>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                .Single(d => d.Home.Id == "home.ginny_lot_camper");
+            for (int k = 0; k < 8 && !door.PlayerIsAtTheDoor; k++)
+            {
+                float a = k * Mathf.PI / 4f;
+                yield return StandAt((Vector2)door.transform.position + new Vector2(Mathf.Cos(a), Mathf.Sin(a)));
+            }
+            Assert.IsTrue(door.PlayerIsAtTheDoor, "he stands at the camper's door");
+            GameServices.Wallet.Add(door.Home.Price + 50);
+            int money = GameServices.Wallet.Money;
+
+            yield return ask();
+            Assert.IsTrue(InteractChooser.IsOpen, "the press asks, and does not answer itself");
+            Say("the door asks: " + _said[_said.Count - 1] + " [" + InteractChooser.Rows[0].Label + "] [" + InteractChooser.Rows[1].Label + "]");
+            StringAssert.Contains(MoneyFormat.Balance(door.Home.Price), _said[_said.Count - 1]);
+            Assert.AreEqual(0, InteractChooser.Rows.Selected, "no is chosen first");
+            yield return confirm();
+            Assert.IsFalse(InteractChooser.IsOpen, "no puts it away");
+            yield return ask();
+            Assert.IsTrue(InteractChooser.IsOpen);
+            yield return away();
+            Assert.IsFalse(InteractChooser.IsOpen, "and so does backing out");
+            Assert.AreEqual(money, GameServices.Wallet.Money, "neither costs anything");
+            Assert.IsFalse(door.IsOwned);
+
+            yield return ask();
+            yield return down();
+            yield return confirm();
+            Assert.IsTrue(door.IsOwned, "yes buys it");
+            Assert.AreEqual(money - door.Home.Price, GameServices.Wallet.Money);
+        }
+
         /// <summary>The night: the bed's question answered with the pad, in the pad's words.</summary>
         [UnityTest, Timeout(300_000)]
         public IEnumerator OnAPad_SleepTheNight()
