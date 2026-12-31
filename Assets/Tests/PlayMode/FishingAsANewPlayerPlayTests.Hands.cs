@@ -48,7 +48,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 return With.Nobody;
             }
             var fight = _hands.GetComponent<RodFightPresenter>();
-            IsoCharacterFigureRenderer figure = _hands.GetComponent<DeckRiderMeshPresenter>().AshoreFigure;
+            var drawn = _hands.GetComponent<DeckRiderMeshPresenter>();
+            IsoCharacterFigureRenderer figure = drawn.DrawsAshore ? drawn.AshoreFigure : drawn.Figure;
             HeldCatchMesh hung = thing is CarriableBucket ? _hands.PailMesh : null;
             if (thing is CarriableCatch)
             {
@@ -73,12 +74,25 @@ namespace HiddenHarbours.Tests.PlayMode
             else if (thing is CarriableTool && ((thing.DefId == RodToolId ? fight.MeshRod : _hands.ToolMesh) is { Drawing: true } held))
             {
                 grip = held.GripWorld;
+                if (held.Stowed)
+                {
+                    palm = grip;
+                    socket = "his back";
+                    return With.Hand;
+                }
                 Assert.IsTrue(HeldCatchMesh.TrySocketWorld(figure, HeldPropSockets.RightHandTool, out Vector2 right));
                 Assert.IsTrue(HeldCatchMesh.TrySocketWorld(figure, HeldPropSockets.LeftHandTool, out Vector2 left));
-                if (held.PassingHands)
+                if (held.PassingHands || held.Blending)
                 {
                     // From one hand to the other: on the line between them, and done before the reaching hand arrives.
                     HandActRun run = _hands.GetComponent<PlayerHandActs>().Run;
+                    if (!held.PassingHands)
+                    {
+                        // Off his back, or changed over again half way: it comes to his hand from where it was.
+                        palm = grip;
+                        socket = "coming to his hand";
+                        return With.Hand;
+                    }
                     Assert.IsFalse(run.Active && run.Now == HandActRun.Stage.Rising, "still passing it across after contact");
                     float along = Mathf.Clamp01(Vector2.Dot(grip - left, right - left) / Mathf.Max(1e-6f, (right - left).sqrMagnitude));
                     palm = Vector2.Lerp(left, right, along);
@@ -89,7 +103,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 palm = inRight ? right : left;
                 socket = inRight ? HeldPropSockets.RightHandTool : HeldPropSockets.LeftHandTool;
             }
-            else Assert.Fail(thing.DefId + " is his and not drawn in his hand");
+            else if (thing is CarriableTool || thing is CarriableCatch || thing.DefId == "container.bucket")
+                Assert.Fail(thing.DefId + " is his and not drawn in his hand");
+            else socket = _hands.Slots.SpansBoth ? "both his arms" : "his hand";   // a flat picture: judged on the film
             return With.Hand;
         }
 
@@ -131,7 +147,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             HandActRun run = _hands.GetComponent<PlayerHandActs>().Run;
                             string held = with == With.Hand ? socket : wasSocket;
                             string reached = run.Hand == CarryHandSide.Left ? "_L" : "_R";   // tool_ or carry_, one palm
-                            if (run.Active && run.Hand != CarryHandSide.Both && !held.EndsWith(reached, System.StringComparison.Ordinal))
+                            if (held.Contains("_") && run.Active && run.Hand != CarryHandSide.Both && !held.EndsWith(reached, System.StringComparison.Ordinal))
                                 _wrong ??= $"film {_filmFrame}: he reached with {reached} and it was in {held}";
                         }
                     }
@@ -142,7 +158,7 @@ namespace HiddenHarbours.Tests.PlayMode
             };
         }
 
-        private void NoJump(string what)
+        private void NoJump(string what, float reach = FromTheGround)
         {
             _runner.Watch = null;
             Say($"  {what}: {_inHandFrames} frames in his hand, never more than {_farthest * 32f:0.00} px from his palm ({_farthestAt}); " +
@@ -150,16 +166,27 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNull(_wrong, what);
             Assert.Greater(_inHandFrames, 0, what + ": never seen in his hand");
             Assert.LessOrEqual(_farthest, FromThePalm, $"{what}: it left his palm, {_farthestAt}");
-            Assert.LessOrEqual(_handOver, FromTheGround, $"{what}: his hand was not at it when it changed hands");
+            Assert.LessOrEqual(_handOver, reach, $"{what}: his hand was not at it when it changed hands");
             Assert.LessOrEqual(_longest, LongestStepOnTheLine, $"{what}: it jumped, {_longestAt}");
         }
 
         /// <summary>The key, and then until his hands have finished.</summary>
-        private IEnumerator TapAndSee()
+        private IEnumerator TapAndSee(string row = null)
         {
             var acts = _hands.GetComponent<PlayerHandActs>();
             Assert.IsNotNull(acts);
             yield return Tap(Key.E);
+            if (InteractChooser.IsOpen && row != null)
+            {
+                for (int i = 0; i < 6 && !InteractChooser.Rows[InteractChooser.Rows.Selected].Label.Contains(row); i++)
+                {
+                    yield return Tap(Key.DownArrow);
+                    yield return Frames(4);
+                }
+                StringAssert.Contains(row, InteractChooser.Rows[InteractChooser.Rows.Selected].Label);
+                yield return Frames(20);
+                yield return Tap(Key.E);
+            }
             for (int i = 0; i < 90 && acts.IsReaching; i++) yield return null;
             yield return Frames(8);
         }
@@ -269,6 +296,274 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        /// <summary>The shovel and the rod where a new game has them: as they lie once set down, so the first pick-up
+        /// changes neither size nor angle. The other picture is the one they had before.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_TheFirstPickUpByTheLanding()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            var pair = new[] { Thing<CarriableTool>(ShovelId), Thing<CarriableTool>(RodId) };
+            Vector2 between = Vector2.zero;
+            foreach (CarriableTool tool in pair)
+            {
+                Assert.IsTrue(tool.IsLaidFlat, tool.Id + " lies from the start");
+                between += tool.WorldPosition / pair.Length;
+            }
+            yield return StandAt(between + Vector2.down * 1.1f);
+            FilmClose("landing-tools");
+            yield return Frames(4);
+            StopFilm();
+            foreach (CarriableTool tool in pair) tool.OnPlaced();   // stood up: the picture they had
+            FilmClose("landing-tools-before");
+            yield return Frames(4);
+            StopFilm();
+            foreach (CarriableBucket other in Object.FindObjectsByType<CarriableBucket>(FindObjectsSortMode.None)) other.gameObject.SetActive(false);   // a free hand would take it first
+            foreach (CarriableTool tool in pair) tool.LayFlat(LaidToolDef.Find(tool.DefId, LaidToolContents.Any).StartBearing);
+            foreach (CarriableTool tool in pair)
+            {
+                foreach (Vector2 side in new[] { Vector2.down, Vector2.left, Vector2.right, Vector2.up })
+                {
+                    yield return StandAt(tool.WorldPosition + side * 0.6f);
+                    if (InteractVerb.CurrentCandidateId == tool.Id) break;
+                }
+                FilmClose("first-" + tool.DefId);
+                Watch(tool);
+                yield return TapAndSee();
+                NoJump("the first time, " + tool.DefId);
+                yield return Frames(6);
+                StopFilm();
+                Assert.AreEqual(CarryRefusal.None, _hands.TryPlace(tool, false));
+                tool.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>Aboard his dory at her berth: the bucket, the shovel and the rod, down on the deck and up again.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_OnTheDeck([Values(0, 1, 2)] int which)
+        {
+            string id = new[] { BucketId, ShovelId, RodId }[which];   // an id in the name of the test is not a file name
+            yield return Begin(onTheSlip: false);
+            _close = CloseMeters;
+            yield return BoardHer();
+            ICarriable thing = id == BucketId ? Thing<CarriableBucket>(id) : Thing<CarriableTool>(id);
+            string name = thing.DefId;
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(thing), name);
+            yield return Frames(20);
+            FilmClose("deck-" + name);
+            for (int way = 0; way < 2; way++)
+            {
+                string what = $"{name} {(way == 0 ? "down on" : "up off")} the deck";
+                Say($"{what}: the key offers {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}");
+                var deckWalk = _player.GetComponent<DeckWalkController>();
+                Say($"  feet {_player.position} deck {deckWalk.DeckLocalPosition} h {deckWalk.DeckHeightMeters:0.00}, thing at {((IInteractable)thing).WorldPosition} drawn {thing.Transform.position}, heading {_hands.DrawnHeadingDegrees:0}, parent {_player.parent}");
+                Watch(thing);
+                yield return TapAndSee();
+                Say($"  after: feet {_player.position} deck {deckWalk.DeckLocalPosition}, thing at {((IInteractable)thing).WorldPosition} drawn {thing.Transform.position}, reached {_hands.GetComponent<PlayerHandActs>().Run.Reach.At}, heading {_hands.DrawnHeadingDegrees:0}");
+                NoJump(what);
+                Assert.AreEqual(way == 0, _hands.Slots.SideOf(thing) == CarryHandSide.None, what);
+                yield return Frames(12);
+            }
+            StopFilm();
+        }
+
+        /// <summary>What few games of the demo hold, or none yet: a petrol can, the shopping, a tote, a pot, a long fish.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_TheOtherLoads()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            Vector2 lawn = OpenLawn + Vector2.left * 6f;
+            yield return StandAt(lawn);
+
+            var canDef = Asset<FuelContainerDef>("Assets/_Project/Data/FuelContainers/jerry_s20_gas.asset");
+            var go = new GameObject("FuelContainer");
+            go.transform.position = lawn + Vector2.right * 0.8f;
+            go.AddComponent<SpriteRenderer>();
+            var level = go.AddComponent<FuelLevelPresenter>();
+            level.Container = canDef;
+            level.Fill = 0.5f;
+            go.AddComponent<YSortSprite>();
+            var can = go.AddComponent<CarriableFuelContainer>();
+            can.Configure("fuel.seen");
+            yield return UpAndDown(can, "petrol-can");
+            go.SetActive(false);
+
+            SupplyLocker.Add(_save.Current, "supply.bread", 1);
+            Assert.AreEqual(ShoppingBagRefusal.None, _hands.TryBag(Asset<ShoppingBagDef>("Assets/_Project/Data/Resources/ShoppingBags/PaperShoppingBag.asset"), ASupply()));
+            yield return StandAt(lawn);
+            yield return UpAndDown(_hands.Bag, "shopping-bag");
+            _hands.Bag.gameObject.SetActive(false);
+
+            var tote = CarriedContainerBuilder.Place(Asset<HiddenHarbours.Boats.DeckContainerDef>("Assets/_Project/Data/Boats/Containers/ClamTote.asset"),
+                                                     null, lawn + Vector2.right * 0.8f, "tote.seen");
+            yield return UpAndDown(tote, "clam-tote");
+            tote.gameObject.SetActive(false);
+
+            Assert.IsTrue(_hands.TryPutInHand(ACod(14f)));
+            yield return StandAt(lawn);
+            yield return UpAndDown((ICarriable)_hands.Slots.FirstOf(HandLoad.Catch), "long-fish");
+        }
+
+        private static T Asset<T>(string path) where T : Object
+        {
+#if UNITY_EDITOR
+            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<T>(path);
+            Assert.IsNotNull(asset, path);
+            return asset;
+#else
+            Assert.Ignore("authored assets are read in the editor");
+            return null;
+#endif
+        }
+
+        private static string ASupply() => "supply.bread";
+
+        // Up from the ground if it lies there, down, up from the other side, and down.
+        private IEnumerator UpAndDown(ICarriable thing, string name)
+        {
+            FilmClose("load-" + name);
+            yield return Frames(20);
+            for (int i = 0; i < 4; i++)
+            {
+                bool his = _hands.Slots.SideOf(thing) != CarryHandSide.None;
+                if (!his) yield return StandAt((Vector2)thing.Transform.position + (i < 2 ? Vector2.left : new Vector2(0f, 1f)) * 0.8f);
+                string what = $"{name} {(his ? "down" : "up")}";
+                Say($"{what}: the key offers {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}, hands {Held()}");
+                Watch(thing);
+                if (his && !(InteractOffer.Current.Label ?? "").Contains("down")) yield return Pick("down");
+                else yield return TapAndSee(his ? "down" : "Pick up");
+                NoJump(what, 0.8f);   // from its foot to where his arms hold it
+                Assert.AreEqual(his, _hands.Slots.SideOf(thing) == CarryHandSide.None, what + ": " + Held());
+                yield return Frames(12);
+            }
+            if (_hands.Slots.SideOf(thing) != CarryHandSide.None) Assert.AreEqual(CarryRefusal.None, _hands.TryPlace(thing, false));
+            StopFilm();
+        }
+
+        /// <summary>Ginny's locker upstairs, and the freezer his own camper will have.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_AtTheLockerAndTheCamperFreezer()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            var freezer = Object.Instantiate(Asset<GameObject>("Assets/_Project/Prefabs/Props/Kitchen/CamperFreezer.prefab"),
+                                             OpenLawn + Vector2.left * 6f, Quaternion.identity).GetComponent<CamperFreezer>();
+            HomeDeeds.Grant(freezer.Def.DeedHomeId);
+            yield return StandAt((Vector2)freezer.transform.position + Vector2.down * 0.8f);
+            Assert.IsTrue(_hands.TryPutInHand(ACod(1.6f)));
+            yield return Frames(20);
+            Say($"at the camper freezer: offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}");
+            FilmClose("camper-freezer");
+            Watch((ICarriable)_hands.Slots.FirstOf(HandLoad.Catch));
+            yield return TapAndSee();
+            NoJump("the fish into the camper freezer");
+            Assert.AreEqual(1, freezer.UsedUnits);
+            (GameServices.PlayerHold as ClamBucket)?.Clear();
+            yield return Frames(15);
+            yield return SeenAcross("out of the camper freezer onto his belt");
+            Assert.AreEqual(0, freezer.UsedUnits);
+            yield return Frames(20);
+            yield return SeenAcross("from his belt into the camper freezer");
+            Assert.AreEqual(1, freezer.UsedUnits);
+            yield return Frames(10);
+            StopFilm();
+
+            StowageRack locker = Object.FindObjectsByType<StowageRack>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .FirstOrDefault(r => r.Id.Contains("locker"));
+            Assert.IsNotNull(locker, "Ginny's gear locker");
+            BuildingInterior house = locker.GetComponentInParent<BuildingInterior>(true);
+            CarriableTool shovel = Thing<CarriableTool>(ShovelId);
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(shovel));
+            yield return StandAt(house.Footprint.Centre);
+            yield return Frames(30);
+            Assert.IsTrue(house.TryGoToLevel(InteriorLevelLayout.UpperLevel), "up the stairs");
+            for (float until = Time.time + 20f; house.IsClimbing && Time.time < until;) yield return null;
+            FilmClose("locker");
+            for (int i = 0; i < 2; i++)
+            {
+                foreach (Vector2 side in new[] { new Vector2(0f, -0.7f), new Vector2(0.6f, -0.4f), new Vector2(-0.6f, -0.4f), new Vector2(0f, -0.35f) })
+                {
+                    yield return StandAt(locker.WorldPosition + side);
+                    if (InteractVerb.CurrentCandidateId == locker.Id) break;
+                }
+                Say($"at {locker.Id}: offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}, hands {Held()}");
+                Watch(shovel);
+                yield return TapAndSee("locker");
+                NoJump(i == 0 ? "the shovel into the locker" : "the shovel out of the locker", 0.8f);   // a locker is reached for from where he stands
+                Assert.AreEqual(i == 1, _hands.Slots.SideOf(shovel) != CarryHandSide.None, Held());
+                yield return Frames(15);
+            }
+            StopFilm();
+        }
+
+        /// <summary>Mussels off the bed, close to: in his hand, and on into the bucket.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_AtTheMussels()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            GameServices.Licenses.Grant("license.clam");
+            var pail = Thing<CarriableBucket>(BucketId);
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(pail));
+            PickingBedSite bed = Object.FindObjectsByType<PickingBedSite>(FindObjectsSortMode.None).OrderBy(b => b.Id).First(b => b.Id.Contains("mussel"));
+            yield return GoToWater(_ => bed.IsUncoveredNow(), step: true);
+            yield return StandAt((Vector2)bed.transform.position + Vector2.down * 0.5f);
+            int had = Everything(pail);
+            FilmClose("mussels");
+            for (int i = 0; i < 4; i++)
+            {
+                Say($"at the mussels: offered {InteractVerb.CurrentCandidateId}, {InteractOffer.Current.Label}, hands {Held()}");
+                yield return TapAndSee();
+                yield return Frames(40);
+            }
+            StopFilm();
+            Say($"held in all {had} -> {Everything(pail)}, hands {Held()}");
+            Assert.Greater(Everything(pail), had);
+        }
+
+        /// <summary>The shortest bodies: they step in until the hand is on it.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_ByTheShortestBodies()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            CharacterBuilderDef bodies = CharacterBuilderDef.LoadShipped();
+            var figure = _hands.GetComponent<DeckRiderMeshPresenter>();
+            float grown = 0f, lawn = 6f;
+            // The children are the cast's, never the player's; these two are the shortest he can be.
+            foreach (string body in new[] { bodies.PlayerDefaultBuildId, "char_build.cutter", "char_build.nan" })
+            {
+                EventBus.Publish(new PlayerAppearancePreviewRequested(new CharacterRecipe { BuildId = body }));
+                yield return StandAt(OpenLawn + Vector2.left * lawn);
+                lawn -= 3f;   // away from the last one's fish
+                Assert.AreSame(bodies.Build(body).Visual.Skin, figure.EffectiveSkin, figure.LookRefusal);
+                Assert.IsTrue(_hands.TryPutInHand(ACod(1.6f)));
+                var cod = (CarriableCatch)_hands.Slots.FirstOf(HandLoad.Catch);
+                yield return Pick("down");
+                FilmClose("body-" + body);
+                float most = 0f;
+                foreach (Vector2 side in new[] { new Vector2(0.8f, 0f), new Vector2(0f, 0.8f), new Vector2(0f, -0.8f) })
+                {
+                    yield return StandAt((Vector2)cod.Transform.position + side);
+                    Watch(cod);
+                    yield return TapAndSee();
+                    NoJump($"{body}, a fish from {side}");
+                    most = Mathf.Max(most, _handOver);
+                    Watch(cod);
+                    yield return Pick("down");
+                    NoJump($"{body}, down again from {side}", 0.25f);   // measured from the frame before contact, his hand still going down
+                    most = Mathf.Max(most, _handOver);
+                }
+                yield return Frames(6);
+                StopFilm();
+                if (grown == 0f) grown = most;
+                Assert.LessOrEqual(most, grown + 0.06f, body + ": his hand is on it as a grown man's is");
+                yield return TapAndSee();
+                yield return LetGoOfTheFish();
+            }
+        }
+
         /// <summary>A fish into Ginny's freezer and out again, and the rod onto her rack and off, close to.</summary>
         [UnityTest, Timeout(900_000)]
         public IEnumerator Seen_AtGinnysFreezerAndRack()
@@ -290,6 +585,20 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return TapAndSee();
             Assert.AreEqual(0, freezer.UsedUnits, "and out again: " + Held());
             yield return Frames(15);
+            // The same with his bucket: what the hand carries between the two is seen in it both ways.
+            var pail = Thing<CarriableBucket>(BucketId);
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(pail));
+            (GameServices.PlayerHold as ClamBucket)?.Clear();
+            Assert.IsTrue(((IHold)pail).TryAdd(ACod(1.6f)));
+            yield return Frames(20);
+            for (int way = 0; way < 2; way++)
+            {
+                yield return SeenAcross(way == 0 ? "from the bucket into the freezer" : "out of the freezer into the bucket");
+                Assert.AreEqual(way == 0 ? 1 : 0, freezer.UsedUnits);
+                Assert.AreEqual(way == 0 ? 0 : 1, ((IHold)pail).UsedUnits);
+                yield return Frames(20);
+            }
+            Assert.AreEqual(CarryRefusal.None, _hands.TryPlace(pail, false));
             StopFilm();
 
             // His rack stands in his room upstairs, which is switched on only while he is on that floor.
@@ -323,6 +632,22 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.LessOrEqual(_farthest, FromThePalm, _farthestAt);
             Say($"after two: hands {Held()}, never more than {_farthest * 32f:0.00} px from his palm, changing hands {_handOver:0.00} m");
             StopFilm();
+        }
+
+        // One press at the chest, and on how many frames a fish was in the hand between the two.
+        private IEnumerator SeenAcross(string what)
+        {
+            var acts = _hands.GetComponent<PlayerHandActs>();
+            yield return Tap(Key.E);
+            int seen = 0, i = 0;
+            for (; i < 90 && acts.IsReaching; i++)
+            {
+                if (_hands.CatchMesh != null && _hands.CatchMesh.Drawing) seen++;
+                yield return null;
+            }
+            Say($"  {what}: {i} frames, the fish in his hand on {seen}");
+            Assert.Greater(seen, 5, what + ": the fish was seen in his hand");
+            Assert.IsFalse(_hands.TryPeekHand(out _), "and never his to hold");
         }
 
         private IEnumerator LetGoOfTheFish()

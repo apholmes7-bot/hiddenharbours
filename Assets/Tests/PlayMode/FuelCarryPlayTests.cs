@@ -81,6 +81,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // wired: it draws nothing and reports a heading, which is exactly the half under test.
             _skin = playerGo.AddComponent<IsoCharacterSprite>();
             _hands = playerGo.AddComponent<CarryHands>();
+            HandActs.Reset();   // every press acts at once: what it does is under test here, not the reach
             StandAt(AshorePos);
 
             var boatGo = Spawn("Dory");
