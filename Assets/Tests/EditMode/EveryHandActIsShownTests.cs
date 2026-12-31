@@ -30,10 +30,10 @@ namespace HiddenHarbours.Tests.EditMode
         private static readonly string[] StillToDo =
         {
             "BoatFuelTank", "CookingStationFixture", "DeckIceBox", "DoryMendingStation", "FuelPump", "HeldFoodInteraction",
-            "PotStackHands", "RoadBed", "WetBucketPoint",
+            "PotStackHands", "RoadBed",
         };
 
-        private const int StillToDoAtMost = 9;
+        private const int StillToDoAtMost = 8;
 
         private static IEnumerable<Type> Kinds<T>() => AppDomain.CurrentDomain.GetAssemblies()
             .Where(a => a.GetName().Name.StartsWith("HiddenHarbours") && !a.GetName().Name.Contains("Test") && !a.GetName().Name.Contains("Editor"))

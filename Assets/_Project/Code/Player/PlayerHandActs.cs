@@ -69,6 +69,7 @@ namespace HiddenHarbours.Player
             // A long fish needs both hands free, and hangs from one of them by the jaw: that one takes it.
             bool both = reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing) && reach.Thing is not CarriableCatch;
             if (!def.TryRow(reach.Place, both, out HandActDef.Row row)) return false;
+            if (!both && _hands != null && _hands.ArmsFull) return false;
 
             _feet = FeetNow;
             row.ComesToIt |= reach.ComesUp;

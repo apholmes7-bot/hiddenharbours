@@ -32,7 +32,7 @@ namespace HiddenHarbours.Player
     /// board reach, that press boards instead. Step a metre off the boat and the spot is yours again.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class WetBucketPoint : MonoBehaviour, IInteractable
+    public sealed class WetBucketPoint : MonoBehaviour, IInteractable, IHandAct
     {
         [Tooltip("Stable id — the art highlight matches on it, and it is the resolver's last tie-break. " +
                  "Must be unique among live interactables (a second seawater spot needs its own).")]
@@ -87,6 +87,37 @@ namespace HiddenHarbours.Player
         /// <inheritdoc/>
         public void Interact(in InteractActor actor) => Toggle();
 
+        /// <summary>His hand to the barrel when the press will change anything; otherwise it only says why not.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (!WouldChange(out StorageMode target)) return false;
+            // To the rim on his side of it: a barrel is stood at, not in.
+            Vector2 rim = Vector2.MoveTowards(WorldPosition, actor.Position, _rimMeters);
+            reach = new HandReach(target == StorageMode.Live ? HandMove.Take : HandMove.Put, HandPlace.Waist, rim, comesUp: true);
+            return true;
+        }
+
+        [Tooltip("From the middle of the barrel to its rim (m), where his hand goes.")]
+        [SerializeField, Min(0f)] private float _rimMeters = 0.4f;
+
+        private bool WouldChange(out StorageMode target)
+        {
+            target = StorageMode.Ambient;
+            if (!HasBucket()) return false;
+            bool wet = false;
+            for (int i = 0; i < _bucket.Items.Count; i++)
+            {
+                CatchItem it = _bucket.Items[i];
+                if (it.Category != FishCategory.Shellfish) continue;
+                if (it.Freshness.Mode == StorageMode.Ambient) { target = StorageMode.Live; return true; }
+                wet |= it.Freshness.Mode == StorageMode.Live;
+            }
+            return wet;
+        }
+
+        private bool HasBucket() => (_bucket ??= FindAnyObjectByType<ClamBucket>()) != null;
+
         private void OnEnable() => Interactables.Register(this);
         private void OnDisable() => Interactables.Unregister(this);
 
@@ -94,8 +125,7 @@ namespace HiddenHarbours.Player
         /// Public so tests drive it without input.</summary>
         public void Toggle()
         {
-            _bucket ??= FindAnyObjectByType<ClamBucket>();
-            if (_bucket == null || _bucket.UsedUnits == 0)
+            if (!HasBucket() || _bucket.UsedUnits == 0)
             {
                 EventBus.Publish(new DevNotice("Nothing in the bucket to keep."));
                 return;

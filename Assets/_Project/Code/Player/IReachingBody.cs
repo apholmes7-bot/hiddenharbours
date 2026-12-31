@@ -22,6 +22,9 @@ namespace HiddenHarbours.Player
     {
         CarryHandSide HandFor(in HandReach reach, float towardDegrees);
 
+        /// <summary>Both arms are round one load: no hand can go anywhere.</summary>
+        bool ArmsFull { get; }
+
         /// <summary>Where the palm of the body drawn now comes to when the hand meets the thing: how far from the feet
         /// along the ground, and how far round to the hand's own side. False = no body to ask.</summary>
         bool TryPalmAtContact(in HandActDef.Row row, CarryHandSide hand, out float meters, out float turnDegrees);

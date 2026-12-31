@@ -153,6 +153,8 @@ namespace HiddenHarbours.Player
 
         private Matrix4x4[] _travelWorld;
 
+        bool IReachingHands.ArmsFull => _slots.SpansBoth;
+
         // A shorter body's arm is shorter: he steps that much nearer, and the arm stays as it is.
         bool IReachingHands.TryPalmAtContact(in HandActDef.Row row, CarryHandSide hand, out float meters, out float turnDegrees)
         {
