@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Boats
@@ -51,12 +52,6 @@ namespace HiddenHarbours.Boats
                  "tote should be, and on the same grid as the art around it.")]
         [Min(1)] [SerializeField] private int _worldPixelsPerFacePixel = 2;
 
-        // A TextMesh draws one font pixel across a tenth of its characterSize.
-        private const float TextMeshPixelPerCharacterSize = 0.1f;
-
-        // Sits just above the tray so the mark is never hidden behind the catch it describes.
-        private const int TagSortingOrder = DeckContainerPresenter.ContainerSortingOrder + 1;
-
         // The escalation. Colour is reinforcement only — the countdown NUMBER and the ⚠ glyph carry the
         // read on their own (accessibility §8).
         private static readonly Color Turning = new Color(0.96f, 0.80f, 0.35f);  // going off
@@ -67,8 +62,7 @@ namespace HiddenHarbours.Boats
         private const double UrgentHours = 2.0;
 
         private ShipHold _hold;
-        private TextMesh _text;
-        private MeshRenderer _textRenderer;
+        private Text _text;
         private DeckContainerPresenter _tray;
         private float _tickTimer;
         private string _shown;
@@ -85,17 +79,24 @@ namespace HiddenHarbours.Boats
         {
             // Ride the tray wherever the drawn facing puts it (the tray itself jumps with the pictured
             // deck each LateUpdate, so read its position AFTER it has moved).
-            if (_text != null && _tray != null)
-            {
-                Vector3 trayPos = _tray.ContainerWorldPosition;
-                _text.transform.position = new Vector3(trayPos.x, trayPos.y + _heightMeters, trayPos.z);
-            }
+            if (_text != null && _text.enabled && _tray != null) RideTheTray();
 
             _tickTimer -= Time.deltaTime;
             if (_tickTimer > 0f) return;
             _tickTimer = _tickSeconds;
 
             Refresh();
+        }
+
+        private void RideTheTray()
+        {
+            Camera camera = Camera.main;
+            if (camera == null || camera.pixelHeight <= 0) return;
+            float pixelsPerMetre = camera.pixelHeight / (camera.orthographicSize * 2f);
+            _text.rectTransform.localScale = Vector3.one *
+                (_worldPixelsPerFacePixel * pixelsPerMetre / DialogueBubbleKit.PixelsPerUnit);
+            ReadingSurface.PinAt(_text.rectTransform,
+                camera.WorldToScreenPoint(_tray.ContainerWorldPosition + Vector3.up * _heightMeters));
         }
 
         private void Refresh()
@@ -146,35 +147,34 @@ namespace HiddenHarbours.Boats
             if (_text == null) return;
 
             bool show = !string.IsNullOrEmpty(value);
-            if (_textRenderer != null) _textRenderer.enabled = show;
+            _text.enabled = show;
             if (!show) return;
 
             _text.text = value;
             _text.color = color;
+            if (_tray != null) RideTheTray();
         }
 
         private void BuildTag()
         {
-            var go = new GameObject("FreshnessTag");
-            go.transform.SetParent(transform, false);
+            var canvas = new GameObject("FreshnessTag", typeof(RectTransform), typeof(Canvas)).GetComponent<Canvas>();
+            canvas.transform.SetParent(transform, false);
+            // Over the screen, not on the deck: there the water beside her would mirror the words.
+            ReadingSurface.Configure(canvas, ReadingSurface.DeckMark);
+            var go = new GameObject("Words", typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(canvas.transform, false);
 
-            _text = go.AddComponent<TextMesh>();
+            _text = go.GetComponent<Text>();
+            _text.raycastTarget = false;
             _text.font = DefaultFont();
-            _text.anchor = TextAnchor.LowerCenter;
-            _text.alignment = TextAlignment.Center;
+            _text.alignment = TextAnchor.LowerCenter;
+            _text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _text.verticalOverflow = VerticalWrapMode.Overflow;
             _text.fontSize = HarbourType.GlyphHeight;  // the face's own size: one font pixel a face pixel
-            _text.characterSize = _worldPixelsPerFacePixel
-                                  / (float)DialogueBubbleKit.PixelsPerUnit / TextMeshPixelPerCharacterSize;
+            _text.rectTransform.pivot = new Vector2(0.5f, 0f);
+            _text.rectTransform.sizeDelta = Vector2.zero;
             _text.color = Turning;
-
-            _textRenderer = go.GetComponent<MeshRenderer>();
-            if (_textRenderer != null)
-            {
-                // TextMesh renders with the font's own material; point it at the font so the glyphs show.
-                if (_text.font != null) _textRenderer.sharedMaterial = _text.font.material;
-                _textRenderer.sortingOrder = TagSortingOrder;
-                _textRenderer.enabled = false;         // quiet until something is going off
-            }
+            _text.enabled = false;                     // quiet until something is going off
         }
 
         // The game's one pixel face; the built-in font only where the face did not load.

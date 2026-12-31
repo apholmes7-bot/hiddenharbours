@@ -5,13 +5,17 @@ namespace HiddenHarbours.Core
     /// <summary>
     /// Reserve a sorting layer above the whole world, including lamps at short.MaxValue.
     /// Screen overlays also bypass the camera grade. Keep the layer when a camera plate
-    /// redirects them to its target, and on the villagers' world-space chatter.
+    /// redirects them to its target.
+    /// <para>Never draw words in the world: the calm water mirrors every picture the camera takes, so a bubble in
+    /// it is seen upside down in the sea. A mark that belongs to a place is laid over the screen with
+    /// <see cref="PinAt"/>.</para>
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Canvas))]
     public sealed class ReadingSurface : MonoBehaviour
     {
         public const string Layer = "Reading";
+        public const int DeckMark = 88;
         public const int Chatter = 90;
         public const int Tasks = 94;
         public const int Notice = 96;
@@ -27,6 +31,14 @@ namespace HiddenHarbours.Core
             canvas.sortingOrder = order;
             if (!canvas.TryGetComponent<ReadingSurface>(out _))
                 canvas.gameObject.AddComponent<ReadingSurface>();
+        }
+
+        /// <summary>Lay a mark at a point of the camera's picture (<see cref="Camera.WorldToScreenPoint(Vector3)"/>).
+        /// <paramref name="mark"/> is a child of a screen canvas.</summary>
+        public static void PinAt(RectTransform mark, Vector2 screenPoint)
+        {
+            mark.anchorMin = mark.anchorMax = Vector2.zero;
+            mark.anchoredPosition = screenPoint;
         }
 
         Canvas _canvas;

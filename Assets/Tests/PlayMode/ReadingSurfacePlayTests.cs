@@ -57,7 +57,8 @@ namespace HiddenHarbours.Tests.PlayMode
             cam.enabled = false;
 
             int last = int.MinValue;
-            Check(Make<ChatterDirector>(), "Chatter", RenderMode.WorldSpace);
+            Check(Make<HiddenHarbours.Boats.ShipHold>(), "FreshnessTag");
+            Check(Make<ChatterDirector>(), "Chatter");
             Check(note, "QuestNoteCanvas");
             Check(Make<DevToast>(), "DevToast_Canvas");
             Check(Make<HudController>(), "HUD_Canvas");
@@ -99,6 +100,19 @@ namespace HiddenHarbours.Tests.PlayMode
                     c.renderMode = mode;
                 }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator OnlyAFreshCatchIsCalledCaught()
+        {
+            var cod = new CatchItem("fish.atlantic_cod", "Atlantic Cod", FishCategory.InshoreGroundfish, 3.4f, 48, 0.1f);
+            var labels = Make<DevToast>().GetComponentsInChildren<Text>(true);
+            EventBus.Publish(new FishCaught(cod, fresh: false));
+            yield return null;
+            Assert.IsFalse(labels.Any(t => t.enabled), "from his hand into a hold is no catch");
+            EventBus.Publish(new FishCaught(cod));
+            yield return null;
+            Assert.AreEqual("Caught: Atlantic Cod!", labels.Single(t => t.enabled).text);
         }
 
         [UnityTest]
