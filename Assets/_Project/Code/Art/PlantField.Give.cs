@@ -31,7 +31,7 @@ namespace HiddenHarbours.Art
         readonly List<int> _partTriangles = new List<int>();
         readonly List<CapsuleCollider2D> _bushes = new List<CapsuleCollider2D>();
         GameObject _bushRoot;
-        Vector2 _bushesAt;
+        Vector2 _bushesAt, _bushesShift;
         bool _bushesSet;
         int _drawn; // bumped whenever a chunk is rebuilt, so the parts follow the tide and the seasons
 
@@ -243,11 +243,15 @@ namespace HiddenHarbours.Art
                 return;
             }
             Vector2 at = player.Body.Foot;
-            if (_bushesSet && (at - _bushesAt).sqrMagnitude < 1f) return;
-            _bushesSet = true; _bushesAt = at;
+            // The player's own collider hangs lower than his drawn feet: the bush moves by as much, so he stops
+            // where he is seen to touch it.
+            Vector2 shift = player.SolidShift;
+            if (_bushesSet && shift == _bushesShift && (at - _bushesAt).sqrMagnitude < 1f) return;
+            _bushesSet = true; _bushesAt = at; _bushesShift = shift;
             Vector2 reach = Vector2.one * Give.SolidRadius;
             Pick(at - reach, at + reach);
             int used = 0;
+            _wasSolid.Clear(); _wasSolid.UnionWith(_solid); _solid.Clear();
             foreach (var s in _picked)
             {
                 var kind = KindOf(s);
@@ -256,19 +260,18 @@ namespace HiddenHarbours.Art
                 // One already stood in when it turns solid lets go first: nobody is shut in or thrown out.
                 Vector2 d = at - middle;
                 bool inside = Mathf.Abs(d.x) < size.x * 0.5f + player.Body.HalfPicture && Mathf.Abs(d.y) < size.y * 0.5f + player.Body.Near + 0.1f;
-                if (inside && !_solid.Contains(middle)) continue;
+                if (inside && !_wasSolid.Contains(middle)) continue;
+                _solid.Add(middle);
                 CapsuleCollider2D c = BushAt(used++);
-                c.transform.position = middle; c.size = size;
+                c.transform.position = middle + shift; c.size = size;
                 c.direction = size.x >= size.y ? CapsuleDirection2D.Horizontal : CapsuleDirection2D.Vertical;
                 c.enabled = true;
             }
             for (int i = used; i < _bushes.Count; i++) _bushes[i].enabled = false;
-            _solid.Clear();
-            for (int i = 0; i < used; i++) _solid.Add((Vector2)_bushes[i].transform.position);
             if (_bushRoot != null && !_bushRoot.activeSelf) _bushRoot.SetActive(true);
         }
 
-        readonly HashSet<Vector2> _solid = new HashSet<Vector2>();
+        readonly HashSet<Vector2> _solid = new HashSet<Vector2>(), _wasSolid = new HashSet<Vector2>();
 
         void SolidShape(Site s, PlantGiveKind kind, out Vector2 middle, out Vector2 size)
         {

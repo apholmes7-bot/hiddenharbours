@@ -158,6 +158,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 camera.targetTexture = null; Time.captureFramerate = 50; Hold();
                 Object.Destroy(target); Object.Destroy(image);
             }
+            Vector2 end = riding ? _machine.transform.position : GameServices.PlayerTransform.position;
+            foreach (var c in Physics2D.OverlapCircleAll(end, 1.2f))
+                if (!c.isTrigger) Log($"  near the end: {c.name} {c.GetType().Name} {c.bounds.min} to {c.bounds.max}");
             Log($"{name}: from {at + Vector2.left * before} to {(riding ? _machine.transform.position : GameServices.PlayerTransform.position)}");
         }
 
@@ -206,7 +209,32 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return Measure($"{name} {(off == null ? "as it was" : without ? "off" : "on")}", at);
                 }
                 off?.SetValue(null, false);
+                yield return Pictures(name, off);
             }
+        }
+
+        // The whole cost of a picture, drawing card included: render and read one pixel back, over and over.
+        IEnumerator Pictures(string name, System.Reflection.PropertyInfo off)
+        {
+            Camera camera = Camera.main; var target = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32);
+            var pixel = new Texture2D(1, 1, TextureFormat.RGB24, false);
+            camera.targetTexture = target;
+            var took = new[] { new List<double>(), new List<double>() };
+            for (int i = 0; i < 24; i++)
+            {
+                int without = off != null && i % 2 == 1 ? 1 : 0; off?.SetValue(null, without == 1);
+                for (int k = 0; k < 6; k++) { Hold(k < 3 ? Key.D : Key.A); yield return null; }
+                for (int k = 0; k < 12; k++)
+                {
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    camera.Render(); RenderTexture.active = target; pixel.ReadPixels(new Rect(0, 0, 1, 1), 0, 0); RenderTexture.active = null;
+                    if (k > 1) took[without].Add(watch.Elapsed.TotalMilliseconds);
+                }
+            }
+            off?.SetValue(null, false); Hold(); camera.targetTexture = null;
+            Object.Destroy(target); Object.Destroy(pixel);
+            for (int w = 0; w < 2; w++)
+                if (took[w].Count > 0) { took[w].Sort(); Log($"{name} picture {(off == null ? "as it was" : w == 1 ? "off" : "on")}: {took[w][took[w].Count / 4]:0.000}/{took[w][took[w].Count / 2]:0.000} ms (quarter/middle)"); }
         }
 
         IEnumerator Measure(string name, Vector2 at)

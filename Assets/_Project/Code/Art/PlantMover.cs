@@ -54,6 +54,15 @@ namespace HiddenHarbours.Art
         /// <summary>Sitting on a machine: the machine is what the plants meet.</summary>
         internal bool Riding { get; set; }
         internal float Rank { get; set; }
+        /// <summary>How far this one's own collider hangs from its drawn feet; nothing for a machine.</summary>
+        internal Vector2 SolidShift
+        {
+            get
+            {
+                if (IsMachine || !TryGetComponent(out CircleCollider2D feet)) return Vector2.zero;
+                return Vector2.Scale(feet.offset, transform.lossyScale);
+            }
+        }
 
         public static PlantMover Fit(GameObject host, bool player = false)
         {

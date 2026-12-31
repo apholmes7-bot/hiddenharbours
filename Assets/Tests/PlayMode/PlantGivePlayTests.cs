@@ -45,7 +45,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 Physics2D.OverlapCircle(s.middle + Vector2.down * 2f, .8f) == null);
             yield return Stand(player, body, bush.middle + Vector2.down * 2f);
             Assert.That(field.SolidBushCount, Is.GreaterThan(0));
-            var solid = Physics2D.OverlapPoint(bush.middle);
+            // The player's collider hangs below his drawn feet, and the bush is moved by as much.
+            var feet = player.GetComponent<CircleCollider2D>();
+            Vector2 seen = bush.middle + (feet != null ? feet.offset : Vector2.zero);
+            var solid = Physics2D.OverlapPointAll(seen).FirstOrDefault(c => c.name == "SolidBush");
             Assert.That(solid, Is.Not.Null); Assert.That(solid.name, Is.EqualTo("SolidBush"));
         }
 
