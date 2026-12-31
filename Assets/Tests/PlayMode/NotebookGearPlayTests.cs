@@ -90,7 +90,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _book.SelectTab(gear);
             yield return null;
 
-            Assert.NotNull(Lettered("Fishing Rod"), "the owned rod is lettered with its Def's own name");
+            Assert.NotNull(Lettered("Coast Rod"), "the owned rod is lettered with its Def's own name");
             Assert.NotNull(Lettered("RODS AND TACKLE"), "under its heading");
             Assert.NotNull(Lettered("Have 4, 1 set"), "and the pots carry their count");
 
@@ -133,7 +133,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.IsTrue(_book.GetComponentsInChildren<Text>(false).Any(t => t.text.StartsWith("Harbour")),
                           "the starting watch, read through Core's watch selection, never from another module");
-            Assert.NotNull(Lettered("Fishing Rod"), "and the rod this save's wallet holds, so the page read THIS save");
+            Assert.NotNull(Lettered("Coast Rod"), "and the rod this save's wallet holds, so the page read THIS save");
         }
     }
 }

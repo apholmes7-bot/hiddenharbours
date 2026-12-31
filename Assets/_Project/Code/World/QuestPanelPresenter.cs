@@ -92,12 +92,30 @@ namespace HiddenHarbours.World
         /// <summary>The size the note was last laid out at — worth reading in a test or a proof.</summary>
         public QuestPanelFit Fit { get; private set; }
 
+        // The deck lesson temporarily owns the note. Restore the live task and fold on departure.
+        private string _lesson, _task;
+        private TasksNoteMode NoteMode => _lesson != null ? TasksNoteMode.Shown : TasksNoteFold.Mode;
+
+        private Transform _passenger;
+
+        private void ShowLesson(ArrivalLessonHint hint)
+        {
+            if (_passenger != null && _passenger != hint.Passenger) return;
+            _passenger = hint.Text != null ? hint.Passenger : null;
+            if (_lesson == hint.Text) return;
+            _lesson = hint.Text;
+            Show(_task);
+            SyncFold();
+        }
+
         /// <summary>
         /// Put a line on the note, or clear it with null/empty. Cheap to call every frame: the drawing
         /// only happens when the text actually changes.
         /// </summary>
         public void Show(string text)
         {
+            _task = text;
+            text = _lesson ?? text;
             string next = string.IsNullOrEmpty(text) ? null : text;
             if (next == _text) return;
             if (QuestChipSignal.Calls(TasksNoteFold.Mode, _text, next)) _signal.Start(SignalSeconds);
@@ -112,7 +130,7 @@ namespace HiddenHarbours.World
         /// from a test or a proof without waiting for a frame.</summary>
         public void SyncFold()
         {
-            TasksNoteMode mode = TasksNoteFold.Mode;
+            TasksNoteMode mode = NoteMode;
             if (mode == _drawnMode) return;
             // Opened, the note itself says what changed; hidden, nothing flashes. Only the chip flashes.
             if (mode != TasksNoteMode.Chip) _signal.Stop();
@@ -128,7 +146,7 @@ namespace HiddenHarbours.World
         private void LateUpdate()
         {
             // The mode first: one compare a frame, a rebuild only on the press.
-            if (TasksNoteFold.Mode != _drawnMode) { SyncFold(); return; }
+            if (NoteMode != _drawnMode) { SyncFold(); return; }
 
             // The chip's flash: a tint each frame it is lit or unlit, set only when that flips.
             if (_signal.Active)
@@ -185,12 +203,14 @@ namespace HiddenHarbours.World
 
         private void OnEnable()
         {
+            EventBus.Subscribe<ArrivalLessonHint>(ShowLesson);
             if (_drawing && _noteRect != null) Place();
         }
 
         // The canvas hangs off this object, so a disabled or destroyed presenter draws no note.
         private void OnDisable()
         {
+            EventBus.Unsubscribe<ArrivalLessonHint>(ShowLesson);
             QuestNoteFootprint.Clear();
             TasksNoteFold.SetClickTarget(default);
         }
@@ -205,7 +225,7 @@ namespace HiddenHarbours.World
         private void Rebuild()
         {
             // Hidden draws nothing: no chip, no flash, no footprint, nothing to click.
-            _drawnMode = TasksNoteFold.Mode;
+            _drawnMode = NoteMode;
             bool chip = _drawnMode == TasksNoteMode.Chip && (IsShowing || _signal.Active);
             bool note = _drawnMode == TasksNoteMode.Shown && IsShowing;
             _chipLabel = null;

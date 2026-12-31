@@ -26,6 +26,24 @@ namespace HiddenHarbours.Tests.EditMode
                 if (line.Contains(reserved)) Assert.Fail("World renderer on Reading in St Peters.");
         }
 
+        /// <summary>The calm water mirrors every picture the camera takes: words in the world are read upside down in
+        /// it, whatever draws the water. They lie over the screen.</summary>
+        [Test]
+        public void NoWordsAreDrawnInTheWorld()
+        {
+            foreach (string file in Directory.GetFiles("Assets/_Project/Code", "*.cs", SearchOption.AllDirectories))
+            {
+                if (file.Replace('\\', '/').Contains("/Editor/")) continue;
+                string code = File.ReadAllText(file);
+                StringAssert.DoesNotContain("RenderMode.WorldSpace", code, file);
+                StringAssert.DoesNotContain("TextMesh", code, file);
+            }
+            foreach (string folder in new[] { "Assets/_Project/Prefabs", "Assets/_Project/Resources" })
+                foreach (string file in Directory.GetFiles(folder, "*.prefab", SearchOption.AllDirectories))
+                    foreach (string line in File.ReadLines(file))
+                        if (line.StartsWith("TextMesh:") || line.Contains("m_RenderMode: 2")) Assert.Fail(file + ": " + line);
+        }
+
         [TestCase(960, 540)]
         [TestCase(1920, 1080)]
         public void LongestPromptClearsTaskAndEntireWatchBand(int w, int h)

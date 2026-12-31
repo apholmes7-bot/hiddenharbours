@@ -25,7 +25,7 @@ namespace HiddenHarbours.Player
     /// with an empty pail, what fits comes out.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class CamperFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, IInteractable, IRoomFixtureReach
+    public sealed class CamperFreezer : MonoBehaviour, IHold, IHoldRemove, IStorageContainer, IInteractable, IRoomFixtureReach, IHandAct
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The freezer's Def: capacity and the deed that opens it. Null makes it inert.")]
@@ -147,15 +147,21 @@ namespace HiddenHarbours.Player
         public string Id => StorageId;
         public Vector2 WorldPosition => transform.position;
         public float ReachMeters => _reachMeters;
-        public int Priority => InteractPriority.Fixture;
+        public int Priority => IsOpen ? FreezerExchange.Priority(this) : InteractPriority.Fixture;
         public InteractContext Contexts => _contexts;
         public bool RequiresFacing => false;
         public bool IsAvailable => _def != null;
-        public string VerbLabel => "Use the freezer";
+        public string VerbLabel => IsOpen ? FreezerExchange.Label(this) : FreezerExchange.UseLabel;
 
         public bool CanReach(in InteractActor actor) => RoomFixtureReach.Allows(this, actor, WorldPosition);
 
-        public void Interact(in InteractActor actor) { if (CanReach(actor)) Exchange(); }
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            return CanReach(actor) && IsOpen && FreezerExchange.TryReach(this, this, actor, out reach);
+        }
+
+        public void Interact(in InteractActor actor) { if (CanReach(actor) && !(IsOpen && FreezerExchange.LeftToTheFish(this, actor))) Exchange(); }
 
         /// <summary>The <see cref="GinnyFreezer"/> exchange: a full pail goes in, an empty pail comes away full.</summary>
         public void Exchange()
@@ -168,45 +174,17 @@ namespace HiddenHarbours.Player
             _bucket ??= FindAnyObjectByType<ClamBucket>();
             if (_bucket == null) { EventBus.Publish(new DevNotice("You've no bucket to carry with.")); return; }
 
-            if (_bucket.UsedUnits > 0) Deposit();
-            else Withdraw();
-        }
-
-        private void Deposit()
-        {
-            var carried = new List<CatchItem>(_bucket.Items);
-            var keptBack = new List<CatchItem>();
-            int stowed = 0;
-            for (int i = 0; i < carried.Count; i++)
+            int stowed = FreezerExchange.Deposit(_bucket, this, out bool had);
+            if (had)
             {
-                if (TryAdd(carried[i])) stowed++;
-                else keptBack.Add(carried[i]);
+                EventBus.Publish(new DevNotice(stowed > 0
+                    ? $"The {Name()} takes {stowed}. They'll keep. ({UsedUnits}/{CapacityUnits} frozen.)"
+                    : $"The {Name()} is full."));
+                return;
             }
-            _bucket.Clear();
-            for (int i = 0; i < keptBack.Count; i++) _bucket.TryAdd(keptBack[i]);
 
-            EventBus.Publish(new DevNotice(stowed > 0
-                ? $"The {Name()} takes {stowed}. They'll keep. ({UsedUnits}/{CapacityUnits} frozen.)"
-                : $"The {Name()} is full."));
-        }
-
-        private void Withdraw()
-        {
             if (_items.Count == 0) { EventBus.Publish(new DevNotice($"The {Name()} is empty.")); return; }
-
-            SpoilContext spoil = SpoilContext.Capture();
-            int taken = 0;
-            while (_items.Count > 0)
-            {
-                CatchItem it = _items[0];
-                CatchItem thawed = it.WithFreshness(Freshness.WithMode(it.Freshness, spoil.NowGameSeconds,
-                                                                       it.SpoilPerDay, spoil.SecondsPerDay,
-                                                                       spoil.Policy, StorageMode.Ambient));
-                if (!_bucket.TryAdd(thawed)) break;   // bucket full: the rest stays frozen
-                _items.RemoveAt(0);
-                taken++;
-            }
-            if (taken > 0) SyncToSave();
+            int taken = FreezerExchange.Withdraw(_bucket, this);
             EventBus.Publish(new DevNotice(taken > 0
                 ? $"You take {taken} from the {Name()}. Back on the clock now."
                 : "Your bucket has no room."));

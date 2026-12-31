@@ -195,6 +195,7 @@ namespace HiddenHarbours.Player
         private readonly AshoreArrivals _arrivals = new AshoreArrivals();
         private CharacterClipPlayer _clipPlayer;
         private PlayerFishingAnimator _fishingAnimator;
+        private PlayerHandActs _handActs;
         private readonly System.Collections.Generic.HashSet<(CharacterSkinDef, string)> _missingMoves = new();
         private const string ClipCannotDrawReason = "the running clip cannot draw as mesh; the sprite owns this move";
         private PlayerWalkController _walk;
@@ -393,7 +394,12 @@ namespace HiddenHarbours.Player
                 return;
             }
             StepTwoHand(stand);
-            if (!aboard) { ForgetHelmPose(); PoseAshore(stand); return; }
+            if (!aboard)
+            {
+                ForgetHelmPose();
+                if (!PoseRiding(stand)) PoseAshore(stand);
+                return;
+            }
 
             // ⭐ ABOARD, her ashore figure hides and her body is given back BEFORE the rider mirrors
             // that body onto its own child and disables it: one call, one frame, and the id stays
@@ -576,6 +582,48 @@ namespace HiddenHarbours.Player
             _figure.Visible = true;
             DrawsInsteadOfSprite = true;
             NotDrawingReason = null;
+        }
+
+        private PlayerDrivePresenter _drive;
+        private IsoFacetHullRenderer _ridden;
+
+        /// <summary>
+        /// Astride a quad, a trike or a dirt bike he is a part of HER picture, as a rider is of his boat's: under her facet
+        /// child he takes her heading, her lean, her nose and her height, and her parts cover him pixel by pixel. The clips
+        /// are made in her own frame, so he is placed at her origin and nowhere else.
+        /// </summary>
+        private bool PoseRiding(ICharacterFigureStand stand)
+        {
+            GameConfig config = GameServices.Config;
+            if (config == null || !config.MeshCharacter || _rider == null || !_rider.BodyShownOnRoot) return false;
+            if (_drive == null && !TryGetComponent(out _drive)) return false;
+            if (!_drive.TryRidePose(out Transform machine, out string key, out int frame)) return false;
+            SpriteRenderer body = _rider.BodyRenderer;
+            CharacterSkinDef skin = ResolveSkin(stand);
+            if (body == null || skin == null || !skin.IsUsable()) return false;
+            if (_ridden == null || !_ridden.transform.IsChildOf(machine))
+                _ridden = machine.GetComponentInChildren<IsoFacetHullRenderer>();
+            if (_ridden == null || _ridden.PosedMesh == null) return false;
+
+            HideAshore();
+            if (!EnsureFigure(skin, _ridden)) return false;
+            // Stood up, or stepping over her, he reaches past the picture she was given.
+            Vector4 reach = skin.ReachPx;
+            _ridden.EnsureFittingCell(skin.PivotPx, skin.CellW, skin.CellH, skin.PxPerMetre,
+                Mathf.Max(reach.x, reach.y, reach.z, reach.w) / skin.PxPerMetre);
+            FigureLocalMetres = Vector3.zero;
+            FigureYawDegrees = 0f;
+            _figureRoot.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d;
+            IsoCharacterFigureRenderer.Life life = _life.Step(skin, string.Empty, 0u, now, _figure, looks: false, idle: false);
+            if (!_figure.SetPose(key, frame, life)) { _figure.Visible = false; return false; }
+
+            _figure.Visible = true;
+            body.forceRenderingOff = true;
+            _hiddenBody = body;
+            DrawsInsteadOfSprite = true;
+            NotDrawingReason = null;
+            return true;
         }
 
         /// <summary>
@@ -998,6 +1046,8 @@ namespace HiddenHarbours.Player
                                         out string key, out int frame, out float heading)
         {
             if (ClipPlaying()) return TryClipPose(skin, stand, out key, out frame, out heading);
+            if (_handActs == null) TryGetComponent(out _handActs);
+            if (_handActs != null && _handActs.TryMeshPose(skin, out key, out frame, out heading)) return true;
             key = null; frame = 0; heading = 0f;
             if (_fishingAnimator == null) TryGetComponent(out _fishingAnimator);
             return _fishingAnimator != null && stand.FigureCharacter != null &&
@@ -1086,14 +1136,15 @@ namespace HiddenHarbours.Player
         private void StepTwoHand(ICharacterFigureStand stand)
         {
             CarryNow(out ICarrier hands);   // loads the table once; the same hands the carry stance reads
-            bool held = TwoHandCarryClips.OneThingInBothHands(hands);
+            bool held = TwoHandCarryClips.OneThingInBothHands(hands) && !(_handActs != null && _handActs.SetsDownBoth);
             IsoCharacterSprite character = stand.FigureCharacter;
-            bool moving = character != null && character.Gait != CharacterGait.Idle;
+            // The last of the step that brought him to it is not a step away from it.
+            bool moving = character != null && character.Gait != CharacterGait.Idle && !(_handActs != null && _handActs.HasBothHandsOnIt);
             CharacterSkinDef skin = ResolveSkin(stand);
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d;
             string lift = _carryPoses != null ? _carryPoses.TwoHandLiftState : null;
             string set = _carryPoses != null ? _carryPoses.TwoHandSetState : null;
-            _twoHand.Step(held, moving, now, OneShotSeconds(skin, lift), OneShotSeconds(skin, set));
+            _twoHand.Step(held, moving || (_handActs != null && _handActs.KeepsUpright), now, OneShotSeconds(skin, lift), OneShotSeconds(skin, set));
         }
 
         /// <summary>

@@ -38,7 +38,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
-                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHoldRemove, IHandsNeeded, IMultiActionInteractable,
+                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHoldRemove, IHandsNeeded, IMultiActionInteractable, IHandAct,
                                           IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
@@ -237,6 +237,13 @@ namespace HiddenHarbours.Player
             return _presenter != null ? _presenter.HeldMeshFor(tierId) : null;
         }
 
+        /// <summary>Keep the fill it draws now until let go (<see cref="BucketFillPresenter.HoldPicture"/>).</summary>
+        internal void HoldPicture(bool on)
+        {
+            ResolvePresenter();
+            if (_presenter != null) _presenter.HoldPicture(on);
+        }
+
         /// <summary>
         /// <b>Held out of the picture while the mesh figure draws this pail in his hand</b>, as
         /// <see cref="CarriableTool.SetDrawnElsewhere"/> is for a tool: the carrier states it every frame and
@@ -321,8 +328,8 @@ namespace HiddenHarbours.Player
         /// act, and it is the rung the belt pail already claims for the same reason. Otherwise the carried
         /// tool's two rungs, which close the pick-up/put-down loop with no mode flag.
         /// </summary>
-        public int Priority => HeldCatch() != null
-            ? InteractPriority.ToolTarget
+        public int Priority => HeldCatch() is CarriableCatch held
+            ? (!IsCarried && Accepts(held.Item) ? InteractPriority.NearContainer : InteractPriority.ToolTarget)
             : (IsCarried ? InteractPriority.Held : LooseRung());
 
         /// <summary>On your own two feet and on a boat's deck: set down aboard, the pail rides the hull at its
@@ -365,8 +372,9 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            if (HeldCatch() != null)
+            if (HeldCatch() is CarriableCatch fish)
             {
+                if (Accepts(fish.Item) && fish.TakesPress(this, actor)) return;
                 Stow();
                 return;
             }
@@ -413,7 +421,8 @@ namespace HiddenHarbours.Player
         private CarriableCatch HeldCatch()
         {
             ResolveHands();
-            return CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
+            var held = CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
+            return held != null && held.HasItem && UsedUnits < CapacityUnits ? held : null;
         }
 
         // ---- which of two held things to set down (the choice list) -------------------------------
@@ -436,6 +445,21 @@ namespace HiddenHarbours.Player
         public bool ActionAvailable(int index) => true;
 
         /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            ResolveHands();
+            reach = default;
+            if (_hands == null) return false;
+            if (action != 1 && HeldCatch() is CarriableCatch fish)
+            {
+                if (!Accepts(fish.Item) || UsedUnits >= CapacityUnits || fish.WouldTakePress(actor)) return false;
+                reach = CarryHands.FishInto(actor, fish, this);
+                return true;
+            }
+            ICarriable what = action == 1 ? HeldPair.OtherSetDown(_hands, this) as ICarriable : this;
+            return _hands.TryReachFor(what, actor.Context == InteractContext.OnDeck, out reach);
+        }
+
         public void Interact(in InteractActor actor, int index)
         {
             ResolveHands();
@@ -491,11 +515,11 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>Puts the saved catch back exactly (the codec's restore: a species that no longer resolves
-        /// is skipped, a protected one goes back in the water) and redraws the fill.</summary>
+        /// is skipped, a protected one goes back in the water) and redraws the fill. All of it, even past the
+        /// capacity: it was legal when it was saved, and an over-full bucket only refuses more.</summary>
         public void LoadContents(IReadOnlyList<HeldCatchDto> catchRows, float litres)
         {
             HoldCatchCodec.Restore(catchRows, GameServices.CatchFactory, _items);
-            if (_items.Count > CapacityUnits) _items.RemoveRange(CapacityUnits, _items.Count - CapacityUnits);
             HoldCatchFillSource fill = GetComponent<HoldCatchFillSource>();
             if (fill != null) fill.Refresh();
         }

@@ -116,6 +116,9 @@ namespace HiddenHarbours.Audio
         // ---- event -> cue map ---------------------------------------------------------------
 
         /// <summary>The cue a discrete game moment should fire.</summary>
+        /// <summary>A catch only moved from his hand into a hold makes no sound: it was heard when it was caught.</summary>
+        public static AudioCue CueFor(in FishCaught e) => e.Fresh ? CueFor(AudioMoment.FishLanded) : AudioCue.None;
+
         public static AudioCue CueFor(AudioMoment moment) => moment switch
         {
             AudioMoment.FishLanded => AudioCue.CatchSting,

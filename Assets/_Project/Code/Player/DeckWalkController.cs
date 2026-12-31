@@ -54,7 +54,7 @@ namespace HiddenHarbours.Player
     /// <see cref="HeldDeckIntents"/> handed in through <see cref="ConfigureDeckInput"/>. The clamp maths
     /// is pure + static so the bounds rule is EditMode-testable.</para>
     /// </summary>
-    public sealed class DeckWalkController : MonoBehaviour
+    public sealed class DeckWalkController : MonoBehaviour, IReachingFeet
     {
         [Header("Deck walk (greybox tunables, rule 6)")]
         [Tooltip("Walk speed on the deck (m/s). A touch slower than ashore — you're stepping over gear. " +
@@ -1126,6 +1126,40 @@ namespace HiddenHarbours.Player
 
         /// <summary>Where the deck-walk intents come from (ADR 0043) — the bindings asset until something
         /// else is configured; made lazily. Never serialized: a source is code, not scene data.</summary>
+        // ---- his feet while his hands do something (IReachingFeet) ---------------------------------------------
+
+        private bool _guided;
+        private Vector2 _guideMove;
+        private Vector2? _guideShift;
+
+        bool IReachingFeet.OnItsFeet => isActiveAndEnabled && _boatRoot != null;
+        public Vector2 AskedMove { get; private set; }
+        bool IReachingFeet.Swimming => false;
+        Vector2 IReachingFeet.FacingUnit => Vector2.zero;
+
+        void IReachingFeet.Guide(Vector2 move, Vector2? shift)
+        {
+            _guided = true;
+            _guideMove = move;
+            _guideShift = shift;
+        }
+
+        void IReachingFeet.EndGuide()
+        {
+            _guided = false;
+            _guideShift = null;
+        }
+
+        /// <summary>A spot near him on the floor he stands on, in the hull's metres, from where it is on the level picture.</summary>
+        internal Vector3 ToDeck(Vector2 world)
+        {
+            Vector2 off = DeckAreaMath.WorldDirectionToDeck(world - (Vector2)transform.position, DrawnHeadingDegrees(), BakeElevationDegrees());
+            return new Vector3(_deckLocal.x + off.x, _deckLocal.y + off.y, _deckHeight);
+        }
+
+        internal Vector2 FromDeck(Vector3 spot)
+            => (Vector2)_boatRoot.position + DeckAreaMath.DeckToWorld(spot, spot.z, DrawnHeadingDegrees(), BakeElevationDegrees());
+
         private IControlIntentSource<DeckIntents> _input;
 
         public IControlIntentSource<DeckIntents> DeckInputSource
@@ -1149,10 +1183,17 @@ namespace HiddenHarbours.Player
             BoatDeckDef deck = LiveDeck();
             // THE ONE READ PER FRAME (ADR 0043 §2); the gates are applied inside the source.
             Vector2 input = DeckInputSource.Read().Move;
+            AskedMove = input;
             bool wheelKey = IsTheKeyFromTheWheel(input);
             // Traits slice 1 missed the deck: the same trait x needs factor the shore walk reads
             // (CharacterFactors), once per frame, exactly 1 when fed, rested and trait-less.
             float moveSpeed = CharacterFactors.ApplyPlayer(_moveSpeed, TraitStat.WalkSpeed);
+            if (_guided)
+            {
+                input = _guideShift ?? _guideMove;
+                if (_guideShift.HasValue) moveSpeed = DeckAreaMath.WorldDirectionToDeck(input, drawnHeading, BakeElevationDegrees()).magnitude;
+                if (input.sqrMagnitude > 1e-8f) input = input.normalized;
+            }
 
             Vector2 relative, stanceCenter, stanceHalfExtents;
             bool floorKnown;   // does _deckHeight name the floor she stands on? (the door's sill gate)
@@ -1283,7 +1324,7 @@ namespace HiddenHarbours.Player
             // ⭐ Neither, on the key she steered with (StepBackFromTheWheel): the doors and the entry stair ask
             // for a key, so they are handed none, and a cabin route is told in its own loop. Her door only
             // waits where she is held to a room's own floor, which is where it is the way out.
-            if (!_onWashboard)
+            if (!_onWashboard && !_guided)   // a shuffle toward a thing takes no door and no stair
             {
                 Vector2 doorKey = wheelKey && (level != null || entrySurface != null) ? Vector2.zero : held;
                 if (WalkThroughAnOpenCabinDoor(floorKnown, doorKey))

@@ -366,6 +366,13 @@ namespace HiddenHarbours.Core
         [Tooltip("The most rows the list shows (at most 9, one per number key).")]
         [Range(2, InteractChoiceList.HardCap)] public int InteractChooserMaxRows = DefaultInteractChooserMaxRows;
 
+        /// <summary>How long interact is held, seconds, before a thing with a tap and a hold opens its list,
+        /// when no config is wired. The headlamp's hold, so a hold is one length everywhere on foot.</summary>
+        public const float DefaultInteractHoldSeconds = DefaultWalkerHeadlampHoldSeconds;
+        [Tooltip("With a fish in hand and a bucket or freezer to take it: let go of interact sooner than this " +
+                 "(seconds) and the fish goes in; hold it this long and the list of other choices opens.")]
+        [Min(0.05f)] public float InteractHoldSeconds = DefaultInteractHoldSeconds;
+
         /// <summary>How far the list's up/down axis must travel to count as a push when no config is
         /// wired. 0.5 is the latch the keyboard has always used, so W/S and the arrows are unchanged.</summary>
         public const float DefaultInteractChooserPushThreshold = 0.5f;

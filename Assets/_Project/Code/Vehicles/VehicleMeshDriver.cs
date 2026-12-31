@@ -132,6 +132,7 @@ namespace HiddenHarbours.Vehicles
             PoseSorting();
             PoseFlotation();
             PoseJump();
+            PoseLean();
             PoseWheels();
             TrackTirePrints();
         }
@@ -402,6 +403,18 @@ namespace HiddenHarbours.Vehicles
             _renderer.RidePixels = mound * pixels;
             _renderer.AirPixels = (height - mound) * pixels;
             _renderer.PitchDegrees = lifted ? _controller.NoseUpDegrees : 0f;
+        }
+
+        // A two-wheeler leans about the line her tyres touch, which is her own origin.
+        private float _lean;
+
+        private void PoseLean()
+        {
+            if (_controller == null) return;
+            float wanted = _controller.WantedLeanDegrees;
+            if (wanted == 0f && _lean == 0f) return;
+            _lean = Mathf.MoveTowards(_lean, wanted, _controller.Vehicle.LeanDegreesPerSecond * Time.deltaTime);
+            _renderer.RollDegrees = _lean;
         }
 
         /// <summary>Raise or drop the renderer's watertight clamp — her own numbers afloat, 0/0

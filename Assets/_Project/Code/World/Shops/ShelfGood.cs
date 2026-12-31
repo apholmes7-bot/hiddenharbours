@@ -26,7 +26,7 @@ namespace HiddenHarbours.World
     /// calls <see cref="Refresh"/> on a shelf change); the interact popup reads a cached string.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class ShelfGood : MonoBehaviour, IInteractable
+    public sealed class ShelfGood : MonoBehaviour, IInteractable, IHandAct
     {
         /// <summary>The label while there is stock: name, then price. Loc seam.</summary>
         public const string BuyLabelFormat = "Buy {0} — {1}";
@@ -137,6 +137,19 @@ namespace HiddenHarbours.World
         public string VerbLabel => _label;
 
         /// <inheritdoc/>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach) => TryReachIt(actor, WorldPosition, out reach);
+
+        // His hand goes to it whenever the press would buy it; a refusal is said at once.
+        internal bool TryReachIt(in InteractActor actor, Vector2 shelf, out HandReach reach)
+        {
+            IShoppingBagHands bag = _bag != null ? HandActs.HandsOf(actor) as IShoppingBagHands : null;
+            reach = new HandReach(HandMove.Take, HandPlace.Waist, shelf, needsHand: _needsFreeHand || (bag != null && !bag.HoldsBag));
+            if (!_quoted || _soldOut || (GameServices.Wallet != null && GameServices.Wallet.Money < _price)) return false;
+            if (_needsFreeHand && !HasFreeHand()) return false;
+            ShoppingBagRefusal room = bag != null ? bag.CanBag(_bag) : ShoppingBagRefusal.None;
+            return room != ShoppingBagRefusal.BagFull && room != ShoppingBagRefusal.BagElsewhere && room != ShoppingBagRefusal.HandsFull;
+        }
+
         public void Interact(in InteractActor actor) => Press(GameServices.Clock?.TotalSeconds ?? 0.0);
 
         private void OnEnable()
@@ -245,7 +258,8 @@ namespace HiddenHarbours.World
         {
             ICarrier carrier = GameServices.Hands;
             if (carrier == null) return true;
-            if (carrier is IHandsCarrier hands) return hands.Slots.Left == null || hands.Slots.Right == null;
+            if (carrier is IHandsCarrier hands) 
+                return hands.Slots.Left == null || hands.Slots.Right == null || ToolsOnBack.MakesRoom(carrier, HandLoad.Container, false);
             return !carrier.IsCarrying;
         }
     }

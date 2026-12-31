@@ -39,6 +39,15 @@ namespace HiddenHarbours.Core
             return true;
         }
 
+        /// <summary>Is this spot in the way of a door: within <paramref name="within"/> metres of the middle
+        /// of any loaded room's doorway?</summary>
+        public static bool InDoorway(Vector2 at, float within)
+        {
+            for (int i = 0; i < Sources.Count; i++)
+                if (Sources[i] is IRoomDoorway door && (door.DoorWorld - at).sqrMagnitude < within * within) return true;
+            return false;
+        }
+
         public static bool Allows(IInteractable target, in InteractActor actor) =>
             !(target is IRoomFixtureReach room) || room.CanReach(actor);
     }

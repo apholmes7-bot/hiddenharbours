@@ -4,8 +4,8 @@ using UnityEngine.UI;
 
 namespace HiddenHarbours.World
 {
-    // World-space, unlit UI. One art pixel spans a whole number of camera pixels,
-    // including at the normal wide lens. Animate at the tail tip, never at the feet.
+    // Laid over the screen, where the water cannot mirror it. One art pixel spans a
+    // whole number of camera pixels, including at the normal wide lens. Animate at the tail tip, never at the feet.
     internal sealed class ChatterBubble
     {
         readonly ChatterArt _art;
@@ -19,9 +19,9 @@ namespace HiddenHarbours.World
         {
             _art = art;
             var canvas = Child<Canvas>(parent, "Chatter");
-            ReadingSurface.Configure(canvas, ReadingSurface.Chatter + order, RenderMode.WorldSpace);
+            ReadingSurface.Configure(canvas, ReadingSurface.Chatter + order);
             canvas.referencePixelsPerUnit = DialogueBubbleKit.PixelsPerUnit * DialogueBubbleKit.ArtScale;
-            _root = (RectTransform)canvas.transform;
+            _root = Child<RectTransform>(canvas.transform, "Bubble");
             _root.sizeDelta = Vector2.zero;
 
             var panel = Child<Image>(_root, "Paper");
@@ -55,7 +55,7 @@ namespace HiddenHarbours.World
 
         static T Child<T>(Transform parent, string name) where T : Component
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(T));
+            var go = typeof(T) == typeof(RectTransform) ? new GameObject(name, typeof(T)) : new GameObject(name, typeof(RectTransform), typeof(T));
             go.transform.SetParent(parent, false);
             var component = go.GetComponent<T>();
             if (component is Graphic graphic) graphic.raycastTarget = false;
@@ -86,14 +86,13 @@ namespace HiddenHarbours.World
         public void Place(Camera camera, Vector3 head, float elapsed, float duration)
         {
             float pixels = Mathf.Max(1, Mathf.RoundToInt((float)camera.pixelHeight / _art.ReferenceHeight));
-            float units = camera.orthographicSize * 2 / camera.pixelHeight;
             float pop = Mathf.Clamp01(Mathf.Min(elapsed, duration - elapsed) / _art.PopSeconds);
-            _root.localScale = Vector3.one * (pixels * units * pop / DialogueBubbleKit.ArtScale);
+            _root.localScale = Vector3.one * (pixels * pop / DialogueBubbleKit.ArtScale);
             Vector3 point = camera.WorldToScreenPoint(head);
             float halfWidth = _panel.sizeDelta.x * pixels / (2 * DialogueBubbleKit.ArtScale);
             point.x = Mathf.Round(point.x - halfWidth) + halfWidth;
             point.y = Mathf.Round(point.y) + DialogueBubbleKit.TailGap * pixels;
-            _root.position = camera.ScreenToWorldPoint(point);
+            ReadingSurface.PinAt(_root, point);
         }
     }
 }

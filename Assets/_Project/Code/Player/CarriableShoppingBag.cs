@@ -30,7 +30,7 @@ namespace HiddenHarbours.Player
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CarriableShoppingBag : MonoBehaviour, ICarriable, IHandLoad, IInteractable,
-                                              IMultiActionInteractable
+                                              IMultiActionInteractable, IHandAct
     {
         /// <summary>The label near his storage. Loc seam.</summary>
         public const string PutAwayLabel = "Put the shopping away";
@@ -291,6 +291,17 @@ namespace HiddenHarbours.Player
             FoodDef food = FoodAt(index);
             return IsCarried && food != null && !string.IsNullOrEmpty(food.BagEatLabel)
                    && GameServices.Food.CheckBag(food.ItemId, out _) == EatRefusal.None;
+        }
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (action > 0) return false;   // eaten out of the bag
+            if (_hands == null) _hands = HandActs.HandsOf(actor) as CarryHands;
+            if (_hands == null) return false;
+            if (!PutAwayOffered) return _hands.TryReachFor(this, false, out reach);
+            reach = new HandReach(HandMove.Put, HandPlace.Waist, WorldPosition, this);
+            return true;
         }
 
         public void Interact(in InteractActor actor, int index)

@@ -36,7 +36,7 @@ namespace HiddenHarbours.Boats
     /// addition (one double + one bool) if the loss reads as unfair in play.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class DeckIceBox : MonoBehaviour, IInteractable, IMultiActionInteractable
+    public sealed class DeckIceBox : MonoBehaviour, IInteractable, IMultiActionInteractable, IHandAct
     {
         [Tooltip("DEV: add one unit of ice (the store is §7.5's; this is greybox scaffolding).")]
         [SerializeField] private Key _devAddIceKey = Key.I;
@@ -99,6 +99,15 @@ namespace HiddenHarbours.Boats
         public int ActionCount => !_lidOn && _hold != null && _hold.UsedUnits > 0 ? 2 : 1;
         public string ActionLabel(int index) => index == 1 ? "Take a fish ashore" : VerbLabel;
         public bool ActionAvailable(int index) => index >= 0 && index < ActionCount;
+
+        /// <summary>To the lid, or in for a fish.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (actor.Context != InteractContext.OnDeck || !IsAvailable || (action > 0 && !ActionAvailable(action))) return false;
+            reach = new HandReach(action > 0 || _lidOn ? HandMove.Take : HandMove.Put, HandPlace.Handle, WorldPosition);
+            return true;
+        }
 
         public void Interact(in InteractActor actor, int index)
         {
