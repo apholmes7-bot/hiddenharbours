@@ -117,8 +117,39 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(Bend(Machine(path, Slide(slide), 0f), 0.6f), Is.LessThan(1f));
             float dry = Bend(Machine(path, Slide(slide), 0f)), wet = Bend(Machine(path, Slide(slide), 1f));
             Assert.That(wet, Is.GreaterThan(5f));
-            Assert.That(wet, Is.GreaterThan(dry + 3f));
+            Assert.That(wet, Is.GreaterThan(dry * 1.3f));
             Assert.That(wet, Is.LessThanOrEqualTo(Slide(slide).MaxDegrees + 1e-3f), "never round");
+        }
+
+        /// <summary>The bands asked for, at the pace the loop is ridden: they are the proposal until somebody has ridden it.</summary>
+        [TestCaseSource(nameof(Rides))]
+        public void ItReadsOnDirt(string path, string slide)
+        {
+            float Out(string zone, float wet, float strength)
+            {
+                _ground.Zone = zone;
+                VehicleController machine = Machine(path, Slide(slide), wet);
+                machine.SlideStrength = strength;
+                return Bend(machine, 0.85f);
+            }
+            Vector2 band = slide.StartsWith("Enduro") ? new Vector2(10f, 14f) : slide.StartsWith("Utility") ? new Vector2(7f, 10f) : new Vector2(4f, 6f);
+            float dry = Out("path", 0f, 1f), wet = Out("path", 1f, 1f), grass = Out("grass", 0f, 1f), more = Out("path", 0f, 1.5f);
+            TestContext.WriteLine($"SLIDE {slide}: dirt dry {dry:0.0}, wet {wet:0.0}, grass dry {grass:0.0}, stronger {more:0.0}");
+            Assert.That(dry, Is.InRange(band.x, band.y));
+            Assert.That(wet / dry, Is.InRange(1.3f, 1.7f));
+            Assert.That(grass, Is.LessThan(dry).And.GreaterThan(dry * 0.5f));
+            Assert.That(more / dry, Is.InRange(1.35f, 1.65f));
+        }
+
+        [TestCaseSource(nameof(Rides))]
+        public void TheWheelsAreDrawnTurnedIntoItAndOnlyDrawn(string path, string slide)
+        {
+            _ground.Zone = "path";
+            VehicleController machine = Machine(path, Slide(slide), 0f), plain = Machine(path, null, 0f);
+            Bend(machine); Bend(plain);
+            Assert.That(plain.ShownSteer, Is.EqualTo(plain.EffectiveSteer));
+            Assert.That(machine.EffectiveSteer, Is.GreaterThan(0f), "a left bend");
+            Assert.That(machine.ShownSteer, Is.LessThan(-0.1f), "wheels right, into the slide");
         }
 
         [Test]
@@ -166,15 +197,16 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void RockAndPathHoldMostThenGrassSandAndMudAndWetHoldsLess()
+        public void RockHoldsMostThenGrassLooseDirtSandAndMudAndWetHoldsLess()
         {
             SlideGroundDef ground = Slide("UtilityQuadSlide").Ground;
             float last = float.PositiveInfinity;
-            foreach (GroundSurface kind in new[] { GroundSurface.None, GroundSurface.Dirt, GroundSurface.Grass, GroundSurface.Sand, GroundSurface.Mud })
+            foreach (GroundSurface kind in new[] { GroundSurface.None, GroundSurface.Grass, GroundSurface.Dirt, GroundSurface.Sand, GroundSurface.Mud })
             {
                 Assert.That(ground.TryGet(kind, out SlideGroundDef.Hold hold), Is.True, kind.ToString());
                 Assert.That(hold.Dry, Is.LessThan(last), kind.ToString());
                 Assert.That(hold.Wet, Is.LessThan(hold.Dry), kind.ToString());
+                Assert.That(hold.WetReach, Is.GreaterThan(hold.DryReach), kind.ToString());
                 last = hold.Dry;
             }
         }

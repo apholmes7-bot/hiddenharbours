@@ -31,6 +31,10 @@ namespace HiddenHarbours.Vehicles
         public float Slide01 => _slide != null && _slide.MaxDegrees > 0f
             ? Mathf.Clamp01(Mathf.Abs(_slideDegrees) / _slide.MaxDegrees) : 0f;
 
+        /// <summary>What the wheels and bars are drawn at: the steering, turned into the slide. She is not steered by it.</summary>
+        public float ShownSteer => _slide == null || _slideDegrees == 0f ? EffectiveSteer
+            : Mathf.Clamp(EffectiveSteer - Mathf.Sign(_slideDegrees) * Slide01 * _slide.SteersIntoIt, -1f, 1f);
+
         private bool Slides => _slide != null && _slide.Ground != null && !IsAfloat && !IsTowing && !IsSkidSteered
             && _vehicle.Mesh != null && !_vehicle.Mesh.SteersAtTheRear && Kind == VehicleKind.RoadVehicle;
 
@@ -40,7 +44,7 @@ namespace HiddenHarbours.Vehicles
             Vector2 at = _rb != null ? _rb.position : (Vector2)transform.position;
             if (!_slide.Ground.TryGet(s_ground.SurfaceAt(at), out SlideGroundDef.Hold hold)) { _slideDegrees = 0f; return; }
             float wet = GroundWetForced ?? WetNow();
-            SlideMath.Step step = SlideMath.Next(_slideDegrees, _speed, yaw, hold.At(wet) * _slide.GripScale, _slide, SlideStrength, deltaTime);
+            SlideMath.Step step = SlideMath.Next(_slideDegrees, _speed, yaw, hold.At(wet) * _slide.GripScale, hold.ReachAt(wet), _slide, SlideStrength, deltaTime);
             if (step.Degrees == 0f && _slideDegrees == 0f) return;
             Vector2 way = SlideMath.Travel(transform.up, step.Degrees);
             // The way she really goes is looked along too: a slide may not carry her where her nose could not go.

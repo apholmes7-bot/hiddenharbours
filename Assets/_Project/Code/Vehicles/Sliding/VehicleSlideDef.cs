@@ -34,6 +34,8 @@ namespace HiddenHarbours.Vehicles
         [Min(0f)] public float ScrubMetersPerSecondSquared = 1.5f;
         [Tooltip("How many times wider her tyre marks are at the furthest slide.")]
         [Range(1f, 4f)] public float MarkWidening = 2f;
+        [Tooltip("How far the front wheels and bars are drawn turned into the slide at its furthest, as a share of full lock. Picture only.")]
+        [Range(0f, 1.5f)] public float SteersIntoIt = 0.9f;
         [Tooltip("Share of the furthest slide from which the wheels throw dust or spatter.")]
         [Range(0f, 1f)] public float ThrowFrom = 0.25f;
         [Tooltip("Metres ridden between two throws.")]

@@ -18,12 +18,17 @@ namespace HiddenHarbours.Vehicles
             [Min(0.1f)] public float Dry;
             [Tooltip("The same when soaked.")]
             [Min(0.1f)] public float Wet;
+            [Tooltip("How much of a machine's furthest slide this ground allows when dry.")]
+            [Range(0f, 1f)] public float DryReach;
+            [Tooltip("The same when soaked.")]
+            [Range(0f, 1f)] public float WetReach;
             [Tooltip("Dust off it when dry. Alpha 0: none.")]
             public Color Dust;
             [Tooltip("Spatter off it when wet. Alpha 0: none.")]
             public Color Spatter;
 
             public float At(float wet01) => Mathf.Lerp(Dry, Wet, wet01);
+            public float ReachAt(float wet01) => Mathf.Lerp(DryReach, WetReach, wet01);
         }
 
         [Tooltip("Stable id, append-only: slideground.snake_case.")]
