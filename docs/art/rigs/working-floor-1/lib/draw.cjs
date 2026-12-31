@@ -59,4 +59,4 @@ function tidy(ink, W, H, min) { for (let round = 0; round < 24; round++) { const
     if (px.length >= min) continue; const v = new Map(); for (const i of px) [i - 1, i + 1, i - W, i + W].forEach((j) => { if (ink[j] && ink[j] !== c) v.set(ink[j], (v.get(ink[j]) || 0) + 1); });
     if (!v.size) { for (const i of px) ink[i] = 0; changed = true; continue; } const to = [...v].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0]; for (const i of px) ink[i] = to; changed = true; }
   if (!changed) return; } }
-module.exports = { S, SE, CE, DIRS, turn, project, bag, face, box, bar, drum, stamp, render };
+module.exports = { tidy, depth, S, SE, CE, DIRS, turn, project, bag, face, box, bar, drum, stamp, render };

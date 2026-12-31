@@ -1,6 +1,6 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 14 sheets in `sprites/` and every number in `data/pieces.json`. Made and checked with plain Node.
+The kit is `docs/art/rigs/working-floor-1/`: 37 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
 **No game test, no editor and no import has been run.** `NOW.md` puts the plain grey test of this line first; import after that.
 
 ## The pictures
@@ -26,7 +26,7 @@ For `nailWall` it is the floor under the nail, so it lies below the picture.
 | `packedLayer` | - | 28 x 21 | 14, 12 | half, whole | 9 KB |
 | `clamCrate` | - | 36 x 36 | 18, 24 | fill0, fill1, fill2, fill3, fill4, shut | 61 KB |
 
-All together 1.4 MB packed at one byte a pixel, 5.7 MB unpacked. The crank is over a third of it, for its eight wheel frames at three heights of the weight.
+These 14 together 1.4 MB packed at one byte a pixel, 5.7 MB unpacked. The crank is over a third of it, for its eight wheel frames at three heights of the weight.
 
 Import as the other set pieces: Point, no mipmaps, no compression that blurs, 32 per unit, through Git LFS.
 
@@ -73,7 +73,50 @@ Hands, goods in and goods out are in the data too, under `hands` and `goods`. No
 - Goods on a belt or table sort 0.72 m nearer the camera than their own place, 0.55 m on a floor at 45 degrees. Then the next square never cuts them, and a person in front of the belt still covers them.
 - Round the picture's place to whole pixels. Belts reach half a pixel past their square on each side, so two never leave a gap.
 
+## The shelter
+
+`sprites/shelter_<heading>.png`, one file for each way its open front looks. A building stands one way, so the game loads one file. Each file is a column of six cells of one size with one pivot, the middle of the floor at floor height:
+`floor`, `far`, `front`, `near`, `roof`, `glow`. `data/shelter.json` has the numbers.
+
+| Sheet | Cell | Pivot | Packed | Unpacked |
+|---|---|---|---|---|
+| `shelter_N` | 412 x 202 | 206, 143 | 488 KB | 1.9 MB |
+| `shelter_NE` | 428 x 350 | 214, 218 | 878 KB | 3.4 MB |
+| `shelter_E` | 192 x 345 | 96, 214 | 388 KB | 1.5 MB |
+| `shelter_SE` | 428 x 328 | 214, 196 | 823 KB | 3.2 MB |
+| `shelter_S` | 412 x 179 | 206, 120 | 432 KB | 1.7 MB |
+| `shelter_SW` | 428 x 328 | 214, 196 | 823 KB | 3.2 MB |
+| `shelter_W` | 192 x 345 | 96, 214 | 388 KB | 1.5 MB |
+| `shelter_NW` | 428 x 350 | 214, 218 | 878 KB | 3.4 MB |
+
+- **Order:** floor, far, then everything on the floor by its own sort point, then front, near, roof. Someone outside in front of the shelter still sorts before all of it.
+- **Lifting:** when the player steps on the floor, hide `near` and `roof` together. `front` stays: posts, and wall feet 0.3 m high.
+- **Floor:** 12 x 5 squares. `firstSquare` is the middle of the one at the front left; the rest follow at 1 m.
+- **What blocks walking:** the five front posts and the three walls, under `blocks`. All lie outside the squares. The front is open, 2.86 m between posts; the front half of each end is open too.
+- **Night:** `glow` is the lit glass alone. The lantern's place is `lamp`, 2.23 m up, colour #ffcf87, reaching about 6 m. The pool of light on sheet 08 is made for the sheet; the game's own light should make it.
+- **Clipboard:** two places for `nailWall` are given, on a post outside and on the back wall. Behind the post-side nail, use the heading that looks out of the front.
+- No picture of the shelter may be mirrored.
+- Where it stands in the yard is not decided here. Sheet 08 puts it about 3 m from the loading dock as an example.
+
+## While moving things
+
+| Sheet | Cell | Pivot | Rows | Use |
+|---|---|---|---|---|
+| `chalkSquare` | 42 x 28 | 21, 14 | free, fits, blocked | one floor square; free squares while the clipboard is in the hand, the other two under the ghost |
+| `pushPlace` | 18 x 12 | 9, 6 | mark | the column is the way the person looks |
+| `wayArrow` | 28 x 18 | 14, 9 | arrow | on the square after the piece, turned with it |
+| `turnSmall` | 84 x 56 | 42, 28 | left, right | one picture for each way; lies under the piece |
+| `turnLarge` | 114 x 74 | 57, 37 | left, right | one picture for each way; lies under the piece |
+| `answerSign` | 14 x 13 | 7, 12 | fits, blocked | the same in every column; its foot goes 0.35 m above the piece |
+
+- **Ghosts:** `ghost_<piece>` for the nine pieces that stand on squares; rows `fits` and `blocked`, same cell and pivot as the piece. 0.3 MB packed for all. Draw a ghost in front of what stands on the same squares, with `chalkSquare` `fits` or `blocked` under each square and `answerSign` above.
+- **Pushing:** `push` in each piece's data gives four places: where the feet go, the way to look, and where both hands touch. The piece moves one square the way the person looks. `pushPlace` marks them; leave out a mark whose place is blocked.
+- **Turning:** `turnSmall` for 1 x 1 pieces, `turnLarge` for 2 x 1. Pieces turn by quarters on their floor, so a 2 x 1 piece turned once needs its pivot half a square over in both directions to stay on whole squares. Which half is the game side's rule to set.
+- **Flat marks** lie on the floor under everything. Marks may show for eight headings; the sign is the same in all.
+- Marks 0.24 MB packed. The whole kit is 7.0 MB packed, 28 MB unpacked, of which the eight shelters are 5.0 and 20.
+
 ## Outside this folder, not touched
 
 - The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet.
+- A pushing pose. The sheets borrow `twoHandWalk`, which walks with both arms out but does not lean into the weight. It also has no clipboard in it; tucking it under an arm or in a back pocket is the pose's to solve.
 - Rows for these pieces in the set-piece catalogue, and ids. None are proposed here.
