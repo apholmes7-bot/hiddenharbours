@@ -118,5 +118,21 @@ Hands, goods in and goods out are in the data too, under `hands` and `goods`. No
 ## Outside this folder, not touched
 
 - The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet.
-- A pushing pose. The sheets borrow `twoHandWalk`, which walks with both arms out but does not lean into the weight. It also has no clipboard in it; tucking it under an arm or in a back pocket is the pose's to solve.
+- A pushing pose, asked for below.
 - Rows for these pieces in the set-piece catalogue, and ids. None are proposed here.
+
+## Asked for: a real pushing pose
+
+The director wants one (2026-12-31); the player sees it whenever a line is laid out. It belongs to the people rig, not to this folder. What it has to meet:
+
+| | |
+|---|---|
+| Clips | taking hold, pushing one square, and leaning without moving, for a piece that will not go |
+| Headings | all eight, as every other clip |
+| Body | leans well into the weight, arms nearly straight, head up, back foot digging in; slow and heavy, never a stroll |
+| Hands | flat on the edge of the piece, 0.40 m apart, 0.72 m above the floor, 0.36 m in front of the middle of the feet |
+| Distance | one push is 1 m, ending on the same foot it began with, so that pushes can follow each other |
+| Clipboard | in a back pocket, its top showing: seen from behind and from the side, hidden from the front |
+| Who | every body the player can have |
+
+The four places round each piece are in `data/pieces.json` under `push`. Until the pose is there, `twoHandWalk` stands in: it walks with both arms out, but upright.

@@ -25,7 +25,7 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 - The floor is the first shed's floor of 1 m squares, forty winters older. Planks are paler where people walk; here and there a new one is let in.
 - All 60 squares are free. Posts and walls stand outside them.
 - Step inside and the roof lifts off, with any wall that hides the floor. Its foot stays, so one still sees where the wall is.
-- One lantern on the middle post. It lights the middle of the floor and leaves both ends dim: a reason to want the next one.
+- One lantern on the middle post. It lights the middle of the floor and leaves both ends dim, on purpose: a reason to want the next one (settled by the director, 2026-12-31).
 
 ## While moving things
 
@@ -40,8 +40,8 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 |---|---|---|
 | 1 | The first line | drawn, approved by the director on 2026-12-31 |
 | 2 | The open shelter it stands in, 12 x 5 m | drawn |
-| 3 | While moving things: chalk squares, fits and does not fit, pushing, the turning arrow | drawn; the pushing pose is a stand-in |
-| 4 | The first fish line, then the can line | not begun |
+| 3 | While moving things: chalk squares, fits and does not fit, pushing, the turning arrow | drawn; the pushing pose is a stand-in, the real one is asked for in the intake list |
+| 4 | The first fish line, then the can line | waits until the plain grey test of `NOW.md` has been played; it may change the sizes of the pieces (settled by the director, 2026-12-31) |
 | 5 | Marks 2 and 3, worn, stopped, being mended | not begun |
 | 6 | Power | not begun |
 | 7 | Plant and Works, the two larger buildings | not begun |
