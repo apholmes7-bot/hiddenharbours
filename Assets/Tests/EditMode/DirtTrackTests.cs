@@ -132,6 +132,85 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TwoCanPassEverywhereButAtTwoNarrowPlaces()
+        {
+            int places = 0;
+            bool was = false;
+            float length = _track.LengthMetres, narrowMetres = 0f, tightest = 1f;
+            for (float s = 0f; s < length; s += 0.5f)
+            {
+                DirtTrack.Place place = _track.At(s);
+                bool narrow = place.HalfWidth < 2.35f;
+                if (narrow) { narrowMetres += 0.5f; if (!was) places++; }
+                if (Mathf.Abs(place.Bend) > Mathf.Abs(tightest)) tightest = place.Bend;
+                was = narrow;
+            }
+            Assert.That(places, Is.EqualTo(2));
+            Assert.That(narrowMetres, Is.LessThan(28f));
+            void Wide(float from, float to, string what)
+            {
+                for (float s = from; s <= to; s += 0.5f) Assert.That(_track.At(s).HalfWidth, Is.GreaterThan(3.25f), what + " at " + s);
+            }
+            Wide(-7f, 7f, "the start");
+            foreach (DirtMound mound in _loop.Mounds)
+                if (mound.Lip) Wide(mound.AtMetres - 7f, mound.AtMetres + mound.UpMetres + mound.TopMetres + mound.DownMetres + 7f, mound.Name);
+            foreach (DirtLoopDef.Gate gate in _loop.Gates)
+                Assert.That(gate.WidthMetres * 0.5f, Is.GreaterThan(_track.Near(gate.Middle).HalfWidth + 0.15f), "a flag stands on the dirt");
+        }
+
+        [Test]
+        public void NoTreeShrubOrStoneStandsOnTheTrackAndEachOneMovedIsStillThere()
+        {
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(System.IO.File.ReadAllText(StPetersLayerRefresh.ScenePath));
+            Assert.That(StPetersLayerRefresh.DirtLoopTrees(scene, _loop.Setbacks).Render(), Is.EqualTo(scene.Render()), "run the Dirt Loop Trees step again");
+            foreach (DirtLoopDef.Setback one in _loop.Setbacks)
+            {
+                DirtTrack.Place place = _track.Near(one.To);
+                Assert.That((one.To - place.Middle).magnitude, Is.GreaterThan(place.HalfWidth + 1.2f), one.Name);
+            }
+            int counted = 0;
+            foreach (string root in new[] { "IslandWoods", "IslandUnderstorey" })
+                foreach (long id in scene.TransformOf(scene.RootNamed(root)).FieldRefs("m_Children"))
+                {
+                    var tree = scene.Get(id);
+                    if (tree.Stripped) continue;
+                    Vector2 at = StPetersLayerRefresh.ParseVec3(tree.Field("m_LocalPosition"));
+                    DirtTrack.Place place = _track.Near(at);
+                    counted++;
+                    Assert.That((at - place.Middle).magnitude, Is.GreaterThan(place.HalfWidth + 0.5f), scene.Get(tree.FieldRef("m_GameObject")).Field("m_Name") + " at " + at);
+                }
+            Assert.That(counted, Is.GreaterThan(200));
+        }
+
+        /// <summary>What was asked for, as it comes out in a ride once round, dry.</summary>
+        [Test]
+        public void RiddenRoundTheLoopTheQuadSlidesAsFarAsAsked()
+        {
+            const int which = 0;
+            float most = Round(Machine(which, false, 1), out float share, out float seconds);
+            TestContext.WriteLine($"ROUND {Names[which]}: {most:0.0} at the most, sliding {share * 100f:0} % of {seconds:0.0} s");
+            Assert.That(most, Is.InRange(7f, 10f));
+        }
+
+        private float Round(VehicleController machine, out float share, out float seconds)
+        {
+            Put(machine, _loop.StartPlace, _loop.StartForward);
+            var rider = new RouteDriver(machine.transform, new RouteFollowMath.RouteFollowTuning(3f, 7f, 0.85f, 0.5f, 16f, 18f));
+            rider.Follow(_loop.RidingLine);
+            float most = 0f; int out1 = 0, ticks = 0;
+            for (; ticks < 6000 && !rider.Arrived; ticks++)
+            {
+                DriveDemand want = rider.Read();
+                Tick(machine, want.Throttle, want.Steer);
+                float now = Mathf.Abs(machine.SlideDegrees);
+                most = Mathf.Max(most, now);
+                if (now > 2f) out1++;
+            }
+            share = out1 / (float)ticks; seconds = ticks * Dt;
+            return most;
+        }
+
+        [Test]
         public void ThePaintAndTheGroundUnderTheWheelsAreDirtAllTheWay()
         {
             Assert.That(DirtTrackPaint.Ground(false), Is.Zero, "run the Dirt Loop Ground step again");

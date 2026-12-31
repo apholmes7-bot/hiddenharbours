@@ -10,6 +10,8 @@ namespace HiddenHarbours.Vehicles
     {
         private const int Headings = 32;            // drawn directions in half a turn
         private const float InnerShare = 0.85f;     // the inside of a hairpin never reaches the middle of its own bend
+        private const float EvenStepMetres = 0.5f; // the edge is evened out in steps of this
+        private const int EvenReach = 4;            // steps either way: in a hairpin it draws in and out no faster than a machine is turned
         private const float ViewRoomMetres = 3f;
 
         private struct Piece
@@ -23,6 +25,7 @@ namespace HiddenHarbours.Vehicles
         private readonly Dictionary<int, Sprite> _pictures = new Dictionary<int, Sprite>();
         private DirtLoopDef _loop;
         private DirtTrack _track;
+        private float[] _left, _right;      // off the middle, evened out
         private float _spread;      // metres from the start the work has reached
         private bool _up;
 
@@ -41,6 +44,8 @@ namespace HiddenHarbours.Vehicles
             walls.transform.SetParent(under, false);
             walls._loop = loop;
             walls._track = track;
+            walls._left = walls.Even(1f);
+            walls._right = walls.Even(-1f);
             walls.Lay(1f);
             walls.Lay(-1f);
             return walls;
@@ -52,8 +57,35 @@ namespace HiddenHarbours.Vehicles
         /// <summary>How far off the middle the edge stands on one side; +1 is the rider's left.</summary>
         public float EdgeAt(in DirtTrack.Place place, float side)
         {
-            float off = place.HalfWidth + _loop.Walls.OffMetres;
-            return place.Bend * side > 0f ? Mathf.Min(off, InnerShare / Mathf.Abs(place.Bend)) : off;
+            float[] edge = side > 0f ? _left : _right;
+            float step = place.Along / _track.LengthMetres * edge.Length;
+            int i = (int)step;
+            return Mathf.Lerp(edge[i % edge.Length], edge[(i + 1) % edge.Length], step - i);
+        }
+
+        /// <summary>The narrowest within reach, then the mean of those: never further out than the bend leaves room for.</summary>
+        private float[] Even(float side)
+        {
+            int n = Mathf.RoundToInt(_track.LengthMetres / EvenStepMetres);
+            var least = new float[n]; var even = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                DirtTrack.Place place = _track.At(i * _track.LengthMetres / n);
+                float off = place.HalfWidth + _loop.Walls.OffMetres;
+                least[i] = place.Bend * side > 0f ? Mathf.Min(off, InnerShare / Mathf.Abs(place.Bend)) : off;
+            }
+            for (int i = 0; i < n; i++)
+            {
+                float sum = 0f;
+                for (int k = -EvenReach; k <= EvenReach; k++)
+                {
+                    float narrow = float.PositiveInfinity;
+                    for (int m = -EvenReach; m <= EvenReach; m++) narrow = Mathf.Min(narrow, least[(i + k + m + 2 * n) % n]);
+                    sum += narrow;
+                }
+                even[i] = sum / (2 * EvenReach + 1);
+            }
+            return even;
         }
 
         private bool InGap(float along, float side)

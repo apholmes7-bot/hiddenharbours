@@ -37,7 +37,7 @@ namespace HiddenHarbours.App.Editor
         {
             DirtLoopDef loop = Loop();
             var track = new DirtTrack(loop);
-            float reach = Mathf.Max(loop.BendHalfWidth, loop.StraightHalfWidth) + RaggedMetres + SoftMetres;
+            float reach = loop.WidestHalf + RaggedMetres + SoftMetres;
             var seen = new HashSet<int>();
             int around = Mathf.CeilToInt((float)(reach / metres));
             for (int i = 0; i < track.Count; i++)

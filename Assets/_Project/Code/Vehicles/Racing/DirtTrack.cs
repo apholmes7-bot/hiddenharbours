@@ -60,18 +60,20 @@ namespace HiddenHarbours.Vehicles
                 _at[i] = Vector2.Lerp(line[leg], line[(leg + 1) % last], legLength > 0f ? (along - from) / legLength : 0f);
             }
             for (int i = 0; i < n; i++) _way[i] = (_at[(i + 1) % n] - _at[(i + n - 1) % n]).normalized;
-            var share = new float[n];
+            var wide = new float[n];
             for (int i = 0; i < n; i++)
             {
                 Vector2 a = _way[(i + n - BendReach) % n], b = _way[(i + BendReach) % n];
                 _bend[i] = Vector2.SignedAngle(a, b) * Mathf.Deg2Rad / (2 * BendReach * _step);
-                share[i] = Mathf.Clamp01(Mathf.Abs(_bend[i]) * loop.BendRadiusMetres);
+                wide[i] = Mathf.Lerp(loop.StraightHalfWidth, loop.BendHalfWidth, Mathf.Abs(_bend[i]) * loop.BendRadiusMetres);
+                foreach (DirtLoopDef.Stretch stretch in loop.Stretches)
+                    if (Mathf.Repeat(i * _step - stretch.FromMetres, length) <= stretch.ToMetres - stretch.FromMetres) wide[i] = stretch.HalfWidth;
             }
             for (int i = 0; i < n; i++)
             {
                 float sum = 0f;
-                for (int k = -WidenReach; k <= WidenReach; k++) sum += share[(i + k + n) % n];
-                _half[i] = Mathf.Lerp(loop.StraightHalfWidth, loop.BendHalfWidth, sum / (2 * WidenReach + 1));
+                for (int k = -WidenReach; k <= WidenReach; k++) sum += wide[(i + k + n) % n];
+                _half[i] = sum / (2 * WidenReach + 1);
             }
         }
 

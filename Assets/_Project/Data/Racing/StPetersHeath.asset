@@ -28,49 +28,109 @@ MonoBehaviour:
     WidthMetres: 6
   - Middle: {x: 51.69, y: -14.62}
     Forward: {x: 0.9861, y: 0.1661}
-    WidthMetres: 6
+    WidthMetres: 7.4
   - Middle: {x: 71.91, y: -21.85}
     Forward: {x: 0.5051, y: -0.8630}
-    WidthMetres: 6
+    WidthMetres: 6.6
   - Middle: {x: 82.16, y: -42.41}
     Forward: {x: 0.7153, y: -0.6988}
-    WidthMetres: 6
+    WidthMetres: 6.2
   - Middle: {x: 93.95, y: -59.22}
     Forward: {x: -0.7563, y: -0.6543}
-    WidthMetres: 6
+    WidthMetres: 7.6
   - Middle: {x: 71.38, y: -61.88}
     Forward: {x: -0.9636, y: 0.2672}
-    WidthMetres: 6
+    WidthMetres: 7.6
   - Middle: {x: 50.64, y: -53.62}
     Forward: {x: -0.9996, y: -0.0273}
     WidthMetres: 6
   - Middle: {x: 29.45, y: -49.11}
     Forward: {x: -0.5180, y: 0.8554}
-    WidthMetres: 6
+    WidthMetres: 6.8
   - Middle: {x: 9.51, y: -45.73}
     Forward: {x: -0.8254, y: -0.5646}
-    WidthMetres: 6
+    WidthMetres: 6.4
   - Middle: {x: -11.39, y: -42.06}
     Forward: {x: -0.8571, y: 0.5152}
-    WidthMetres: 6
+    WidthMetres: 7.6
   - Middle: {x: -30.40, y: -28.84}
     Forward: {x: -0.8204, y: 0.5717}
-    WidthMetres: 6
+    WidthMetres: 6.5
   - Middle: {x: -21.67, y: -24.10}
     Forward: {x: 0.7800, y: -0.6257}
-    WidthMetres: 6
+    WidthMetres: 7.6
   - Middle: {x: -3.53, y: -22.83}
     Forward: {x: 0.2544, y: 0.9671}
-    WidthMetres: 6
+    WidthMetres: 7.3
   - Middle: {x: 9.00, y: -9.50}
     Forward: {x: 0.9949, y: -0.1011}
-    WidthMetres: 6
+    WidthMetres: 7.6
   MissedGateSeconds: 8
   MissReachMetres: 14
   SkipAhead: 2
-  StraightHalfWidth: 1.9
-  BendHalfWidth: 2.8
+  StraightHalfWidth: 2.5
+  BendHalfWidth: 3.5
   BendRadiusMetres: 9
+  Stretches:
+  - Name: 'Start'
+    FromMetres: 313.3
+    ToMetres: 333.3
+    HalfWidth: 3.5
+  - Name: 'Between the pines'
+    FromMetres: 23
+    ToMetres: 33
+    HalfWidth: 2.5
+  - Name: 'Narrow: the corner above the cliff'
+    FromMetres: 101
+    ToMetres: 111
+    HalfWidth: 2
+  - Name: 'Cliff ramp'
+    FromMetres: 122
+    ToMetres: 147.6
+    HalfWidth: 3.5
+  - Name: 'Narrow: by the brook'
+    FromMetres: 170
+    ToMetres: 181.5
+    HalfWidth: 2
+  - Name: 'Long jump'
+    FromMetres: 221
+    ToMetres: 248.5
+    HalfWidth: 3.5
+  - Name: 'Hairpin ramp'
+    FromMetres: 270.5
+    ToMetres: 296
+    HalfWidth: 3.5
+  Setbacks:
+  - Name: WhiteCedar_0
+    From: {x: 50.476, y: -55.245}
+    To: {x: 50.7, y: -60.6}
+  - Name: BlackSpruce_2
+    From: {x: 45.145, y: -55.996}
+    To: {x: 44.1, y: -61}
+  - Name: BalsamFir_2
+    From: {x: 46.853, y: -51.990}
+    To: {x: 47.1, y: -49.8}
+  - Name: BlackSpruce_0
+    From: {x: 57.871, y: -55.855}
+    To: {x: 56.5, y: -60.5}
+  - Name: RedSpruce_2
+    From: {x: 38.680, y: -51.714}
+    To: {x: 39.7, y: -50.3}
+  - Name: RedSpruce_2
+    From: {x: 50.632, y: -52.344}
+    To: {x: 50.8, y: -49.3}
+  - Name: RedSpruce_2
+    From: {x: 53.467, y: -51.102}
+    To: {x: 53.7, y: -48.9}
+  - Name: Meadowsweet_2
+    From: {x: 47.437, y: -54.588}
+    To: {x: 47.6, y: -57.6}
+  - Name: Meadowsweet_1
+    From: {x: 52.209, y: -55.548}
+    To: {x: 52, y: -57.7}
+  - Name: FieldRock_bs
+    From: {x: 4.584, y: -45.333}
+    To: {x: 4, y: -43.5}
   Mounds:
   - Name: Row bump
     AtMetres: 80

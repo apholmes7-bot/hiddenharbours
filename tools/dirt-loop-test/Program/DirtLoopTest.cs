@@ -36,6 +36,7 @@ public sealed class DirtLoopTest : MonoBehaviour
     private float _tidyAt;
     private bool _ready;
     private ControlSwitcher _hands;
+    private PlayerWalkController _walker;
     private Vector3 _home;
     private Quaternion _homeTurn;
 
@@ -241,6 +242,7 @@ public sealed class DirtLoopTest : MonoBehaviour
 
         _hands = FindAnyObjectByType<ControlSwitcher>();
         _hands.ConfigureDriveInput(new KeysAndPad());
+        _walker = FindAnyObjectByType<PlayerWalkController>();
         float until = Time.time + SeatedWithinSeconds;
         while (!_hands.TryEnterDriving(Machine.Door) && Time.time < until) yield return null;
         if (_hands.Mode != ControlMode.Driving) throw new InvalidOperationException("The rider could not get on.");
@@ -332,6 +334,8 @@ public sealed class DirtLoopTest : MonoBehaviour
             return;
         }
         if (Trial != null) Settings();
+        // Coming off the title page gives the walker his legs back, even in the saddle: his boots would print the track.
+        if (Trial != null && _hands.Mode == ControlMode.Driving && _walker != null && _walker.enabled) _walker.enabled = false;
         if (Choosing) Choose();
     }
 

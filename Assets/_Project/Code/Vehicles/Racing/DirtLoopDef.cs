@@ -19,6 +19,24 @@ namespace HiddenHarbours.Vehicles
             public RaceLine Line => RaceLine.Across(Middle, Forward, WidthMetres);
         }
 
+        /// <summary>A length of the track with a width of its own: room to pass at a ramp, or a narrow place kept for character.</summary>
+        [Serializable]
+        public struct Stretch
+        {
+            public string Name;
+            [Tooltip("Metres from the start, the way it is ridden. To may lie past the start again.")]
+            public float FromMetres, ToMetres;
+            [Min(0.5f)] public float HalfWidth;
+        }
+
+        /// <summary>Something that stood where the track is worn, and where it stands now: moved, never taken away.</summary>
+        [Serializable]
+        public struct Setback
+        {
+            public string Name;
+            public Vector2 From, To;
+        }
+
         /// <summary>The posted times for one machine, slowest first.</summary>
         [Serializable]
         public struct Board
@@ -59,6 +77,10 @@ namespace HiddenHarbours.Vehicles
         [Min(0.5f)] public float BendHalfWidth = 2.8f;
         [Tooltip("A bend this tight or tighter is as wide as bends get.")]
         [Min(1f)] public float BendRadiusMetres = 9f;
+        [Tooltip("Lengths with a width of their own; everywhere else the bend decides.")]
+        public Stretch[] Stretches = Array.Empty<Stretch>();
+        [Tooltip("Trees and stones set beside the track. The map step 'Dirt Loop Trees' moves them.")]
+        public Setback[] Setbacks = Array.Empty<Setback>();
         [Tooltip("The earth heaped on it, in order round the track.")]
         public DirtMound[] Mounds = Array.Empty<DirtMound>();
         [Tooltip("Earth from its dark side to its lit one.")]
@@ -91,6 +113,17 @@ namespace HiddenHarbours.Vehicles
 
         [Tooltip("The line a good rider takes, once round from the start past the finish: what a computer rider follows.")]
         public Vector2[] RidingLine = Array.Empty<Vector2>();
+
+        /// <summary>The widest the worn dirt gets anywhere, half of it.</summary>
+        public float WidestHalf
+        {
+            get
+            {
+                float widest = Mathf.Max(StraightHalfWidth, BendHalfWidth);
+                for (int i = 0; i < Stretches.Length; i++) widest = Mathf.Max(widest, Stretches[i].HalfWidth);
+                return widest;
+            }
+        }
 
         public LoopPostedTime[] TimesFor(string vehicleId)
         {
