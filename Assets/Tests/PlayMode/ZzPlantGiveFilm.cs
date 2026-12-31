@@ -256,17 +256,18 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator SceneBushesPicture()
         {
             yield return Open();
-            PlantGiveDef give = _field.Give; Vector2 at = _field.SceneBushes[0].transform.position;
+            PlantGiveDef give = _field.Give; string[] kinds = give.SceneBushes;
+            Vector2 at = _field.SceneBushes.First(b => b.name.StartsWith("BeakedHazelnut_")).transform.position;
             try
             {
                 foreach (bool old in new[] { true, false })
                 {
-                    give.DrawsSceneBushes = !old; _field.Rebuild();
+                    give.SceneBushes = old ? new string[0] : kinds; _field.Rebuild();
                     Put(GameServices.PlayerTransform, at + new Vector2(-3f, -1f), 0); yield return Frames(200); Still(old ? "bush-old" : "bush-new");
                     Put(GameServices.PlayerTransform, at + Vector2.up * .1f, 0); yield return Frames(200); Still(old ? "bush-old-in" : "bush-new-in");
                 }
             }
-            finally { give.DrawsSceneBushes = true; }
+            finally { give.SceneBushes = kinds; }
         }
 
         void Still(string name)

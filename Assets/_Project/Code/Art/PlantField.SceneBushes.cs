@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace HiddenHarbours.Art
         void TakeInSceneBushes(bool draw)
         {
             if (!Application.isPlaying) return;
-            if (!draw || Give == null || !Give.DrawsSceneBushes)
+            if (!draw || Give == null || Give.SceneBushes == null || Give.SceneBushes.Length == 0)
             {
                 foreach (var bush in _sceneBushes) Show(bush, true);
                 _sceneBushes.Clear();
@@ -41,6 +42,7 @@ namespace HiddenHarbours.Art
             int cut = bush.IndexOf('_');
             variant = cut > 0 && int.TryParse(bush.Substring(cut + 1), out int n) ? n & 3 : 0;
             string key = cut > 0 ? bush.Substring(0, cut) : bush;
+            if (Array.IndexOf(Give.SceneBushes, key) < 0) return null;
             foreach (var s in Species) if (s != null && s.SpeciesKey == key) return s;
             return null;
         }

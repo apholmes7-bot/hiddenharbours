@@ -30,7 +30,9 @@ MonoBehaviour:
   MachinePressSeconds: 6
   PatchColumns: 4
   WorkRadius: 22
-  DrawsSceneBushes: 1
+  SceneBushes:
+  - BeakedHazelnut
+  - Meadowsweet
   SlowEaseSeconds: 0.35
   Kinds:
   - Name: Tall flowers

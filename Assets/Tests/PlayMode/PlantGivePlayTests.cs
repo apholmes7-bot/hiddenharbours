@@ -187,14 +187,16 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TheScenesOwnBushesGiveWayToo()
         {
             yield return Open();
-            Assert.That(_field.SceneBushes.Count, Is.EqualTo(28));
+            Assert.That(_field.SceneBushes.Count(b => b.name.StartsWith("BeakedHazelnut_")), Is.EqualTo(28));
+            Assert.That(_field.SceneBushes.Count(b => b.name.StartsWith("Meadowsweet_")), Is.EqualTo(4));
+            Assert.That(_field.SceneBushes.Count, Is.EqualTo(32), "the shore's own plants stay with the shore");
             foreach (var bush in _field.SceneBushes)
             {
                 Assert.That(bush.enabled, Is.False, bush.name + " is not drawn twice");
                 Vector2 at = bush.transform.position;
-                Assert.That(_sites.Any(s => s.species.SpeciesKey == "BeakedHazelnut" && s.kind != null && (s.root - at).sqrMagnitude < 1e-4f), Is.True, bush.name);
+                Assert.That(_sites.Any(s => s.species.SpeciesKey == bush.name.Substring(0, bush.name.IndexOf('_')) && s.kind != null && (s.root - at).sqrMagnitude < 1e-4f), Is.True, bush.name);
             }
-            Vector2 open = _field.SceneBushes.Select(b => (Vector2)b.transform.position).First(p => Clear(p + new Vector2(-1f, .1f), p + new Vector2(1f, .1f), .5f));
+            Vector2 open = _field.SceneBushes.Where(b => b.name.StartsWith("BeakedHazelnut_")).Select(b => (Vector2)b.transform.position).First(p => Clear(p + new Vector2(-1f, .1f), p + new Vector2(1f, .1f), .5f));
             yield return Stand(open + Vector2.up * .1f); BothSides("hazelnut");
             Assert.That(_field.SlowingAt(open, false), Is.InRange(.3f, .45f));
             int before = _field.SceneBushes.Count;

@@ -55,8 +55,8 @@ namespace HiddenHarbours.Art
         [Min(5)] public float WorkRadius = 22f;
 
         [Header("Bushes the scene draws itself")]
-        [Tooltip("Draw them with this field, in its own picture of the same kind, so they give way like the others. Off, they stand as the scene has them.")]
-        public bool DrawsSceneBushes;
+        [Tooltip("The kinds this field draws for the scene, in its own picture, so they give way like the others. A kind not named stands as the scene has it; the shore's own plants stay with the shore.")]
+        public string[] SceneBushes = System.Array.Empty<string>();
 
         [Header("Green slows")]
         [Tooltip("Seconds in which the thickest growth takes hold of somebody, and lets go.")]
