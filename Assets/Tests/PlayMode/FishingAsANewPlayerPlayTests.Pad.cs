@@ -523,9 +523,9 @@ namespace HiddenHarbours.Tests.PlayMode
             float until = Time.time + seconds;
             while (Time.time < until && Vector2.Distance(boat.position, to) > near)
             {
-                float off = Vector2.SignedAngle(boat.up, to - (Vector2)boat.position);   // positive: to her left, which the right-hand oar rows her to
-                _padNow.leftStick = Mathf.Abs(off) > 50f ? new Vector2(Mathf.Sign(off), 0f)
-                                  : Mathf.Abs(off) > 12f ? new Vector2(Mathf.Sign(off), 1f).normalized : Vector2.up;
+                float off = Vector2.SignedAngle(boat.up, to - (Vector2)boat.position);   // positive: to her left, and she turns the way the stick is pushed
+                _padNow.leftStick = Mathf.Abs(off) > 50f ? new Vector2(-Mathf.Sign(off), 0f)
+                                  : Mathf.Abs(off) > 12f ? new Vector2(-Mathf.Sign(off), 1f).normalized : Vector2.up;
                 Send();
                 yield return null;
             }

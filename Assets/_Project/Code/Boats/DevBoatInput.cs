@@ -265,14 +265,15 @@ namespace HiddenHarbours.Boats
             return (drive, drive);                                        // both oars together (or A+D cancel) → straight
         }
 
-        /// <summary>The same table from a stick: the eight ways it can point are the eight ways the keys can be
-        /// held, so she rows alike on both. Zero (the stick's dead zone, in the bindings asset) is no stroke.</summary>
+        /// <summary>The same strokes from a stick, but the stick says where she should go and not which oar to
+        /// pull: pushed left she goes left, which is the starboard oar's work (owner 2026-12-31, pad only; the
+        /// keys stay one key to one oar). Zero (the stick's dead zone, in the bindings asset) is no stroke.</summary>
         public static (float left, float right) OarStateFor(Vector2 stick)
         {
             if (stick == Vector2.zero) return (0f, 0f);
             Vector2 way = stick.normalized;
             const float eighth = 0.38268343f;   // sin 22.5: the edge between straight and a diagonal
-            return OarStateFor(way.y > eighth, way.y < -eighth, way.x < -eighth, way.x > eighth);
+            return OarStateFor(way.y > eighth, way.y < -eighth, portKey: way.x > eighth, stbdKey: way.x < -eighth);
         }
 
         // Differential hand-rowing (the dory): each oar's state comes from the combo table, then goes

@@ -307,13 +307,20 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- rowing and riding -----------------------------------------------------------------------------
 
         [Test]
-        public void TheStickRowsAsTheKeysDo()
+        public void TheStickTurnsHerTheWayItIsPushed_AndTheKeysStillPullTheirOwnOar()
         {
             Assert.AreEqual((0f, 0f), DevBoatInput.OarStateFor(Vector2.zero));
             Assert.AreEqual(DevBoatInput.OarStateFor(true, false, false, false), DevBoatInput.OarStateFor(Vector2.up));
             Assert.AreEqual(DevBoatInput.OarStateFor(false, true, false, false), DevBoatInput.OarStateFor(Vector2.down));
-            Assert.AreEqual(DevBoatInput.OarStateFor(false, false, true, false), DevBoatInput.OarStateFor(Vector2.left));
-            Assert.AreEqual(DevBoatInput.OarStateFor(true, false, false, true), DevBoatInput.OarStateFor(new Vector2(0.7f, 0.7f)));
+            // The port oar pulling ahead brings her bow right, the starboard one brings it left.
+            Assert.AreEqual((-1f, 1f), DevBoatInput.OarStateFor(Vector2.left), "left: she turns left where she lies");
+            Assert.AreEqual((1f, -1f), DevBoatInput.OarStateFor(Vector2.right), "right: she turns right where she lies");
+            Assert.AreEqual((0f, 1f), DevBoatInput.OarStateFor(new Vector2(-0.7f, 0.7f)), "ahead and left");
+            Assert.AreEqual((1f, 0f), DevBoatInput.OarStateFor(new Vector2(0.7f, 0.7f)), "ahead and right");
+            Assert.AreEqual((0f, -1f), DevBoatInput.OarStateFor(new Vector2(-0.7f, -0.7f)), "astern, her stern going left");
+            Assert.AreEqual((-1f, 0f), DevBoatInput.OarStateFor(new Vector2(0.7f, -0.7f)), "astern, her stern going right");
+            Assert.AreEqual((1f, -1f), DevBoatInput.OarStateFor(false, false, portKey: true, stbdKey: false), "A is the port oar");
+            Assert.AreEqual((-1f, 1f), DevBoatInput.OarStateFor(false, false, portKey: false, stbdKey: true), "D is the starboard oar");
             Assert.AreEqual(DevBoatInput.OarStateFor(true, false, false, false), DevBoatInput.OarStateFor(new Vector2(0.2f, 0.9f)),
                             "a thumb a little off straight still rows both oars");
         }
