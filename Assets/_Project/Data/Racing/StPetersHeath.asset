@@ -131,6 +131,12 @@ MonoBehaviour:
   - Name: FieldRock_bs
     From: {x: 4.584, y: -45.333}
     To: {x: 4, y: -43.5}
+  - Name: WhitePine_1
+    From: {x: 34.888, y: -15.826}
+    To: {x: 36, y: -13.6}
+  - Name: WhitePine_2
+    From: {x: 27.846, y: -20.395}
+    To: {x: 29.5, y: -11.3}
   Mounds:
   - Name: Row bump
     AtMetres: 80
