@@ -18,7 +18,7 @@ namespace HiddenHarbours.Tests.EditMode
         private static readonly string[] NotByHand =
         {
             "BallHitch", "BoatBunk", "BoatCabinDoor", "CabinDoorOffer", "CabinLightSwitch",
-            "CrewStepAshoreOffer", "HomeQuestion", "InteriorBed", "InteriorStair", "InteriorWardrobe", "KnockDoor", "SitPoint", "SlipDory",
+            "CrewStepAshoreOffer", "FerryBoarding", "FerryQuestion", "HomeQuestion", "InteriorBed", "InteriorStair", "InteriorWardrobe", "KnockDoor", "SitPoint", "SlipDory",
             "StepAboardOffer", "StepAshoreOffer", "VehicleDoor", "AltMountSide", "VehicleDoorHandle", "VehicleHitch",
             "WashStationPoint",
         };

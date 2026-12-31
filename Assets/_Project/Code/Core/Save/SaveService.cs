@@ -146,6 +146,8 @@ namespace HiddenHarbours.Core
 
         public void Save()
         {
+            // She has sailed: the game was written at "yes" and stays as it was that morning (DemoWeek.Board).
+            if (DemoWeek.Sailing) return;
             if (_writeDepth > 0)
             {
                 _writePending = true;

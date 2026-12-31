@@ -105,7 +105,8 @@ namespace HiddenHarbours.World
             if (sleep.Phase == SleepPhase.Choosing)
             {
                 var flags = new SaveFlagStore();
-                var gate = StoryGates.FirstLive(flags);
+                var live = StoryGates.FirstLive(flags);
+                var gate = live ?? StoryGates.FirstGiven(flags);    // a demo that goes on after the word
                 var opening = gate?.Opening;
                 if (opening?.Sale != null &&
                     GameServices.Wallet != null && GameServices.Clock != null && GameServices.Save?.Current != null)
@@ -113,12 +114,13 @@ namespace HiddenHarbours.World
                     _bookTitle = opening.BookTitle;
                     int day = GameServices.Clock.DayIndex;
                     var week = GameServices.IslandWeek.Read(GameServices.Save.Current, day);
-                    string goal = gate.AllHoldNote;
-                    if (week.MissingTextKeys.Count != 0 && gate.TryNote(week.MissingTextKeys[0], out var task))
+                    string goal = live != null ? gate.AllHoldNote : null;
+                    if (live != null && week.MissingTextKeys.Count != 0 && gate.TryNote(week.MissingTextKeys[0], out var task))
                         goal = task.TaskNote;
                     entry = _book.Read(opening, GameServices.Save, flags, GameServices.Wallet.Money, day, goal);
                     entry += BedtimeBook.Overnight(opening, GameServices.Save, GameServices.Clock.TotalSeconds,
                         sleep.WakeSeconds, GameServices.SecondsPerDay);
+                    if (DemoFerry.MendedOn(day)) entry += "\n" + DemoFerry.Def.WaitsLine;
                 }
             }
             ShowBook(_bookTitle, entry);

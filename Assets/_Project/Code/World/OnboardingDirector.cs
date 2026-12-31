@@ -95,11 +95,11 @@ namespace HiddenHarbours.World
             if (_panel == null) return;
 
             // The island route takes precedence even on the frame the launch signal arrives.
-            // After the word there is no more checklist, including on a demo Continue.
+            // After the word there is no more checklist, including on a demo Continue. A demo that goes on
+            // keeps the everyday part of it (EverydayNote).
             if (Flags.Get(OnboardingFlags.FirstWeekKey) || DemoBuild.Enabled)
             {
-                StoryGateDef gate = StoryGates.FirstLive(FlagStore);
-                SetHint(IslandNote(gate));
+                SetHint(IslandWeekNote());
                 return;
             }
 
@@ -159,6 +159,66 @@ namespace HiddenHarbours.World
                 boughtDory: boughtDory,
                 doryRepaired: saved.DoryRepaired,
                 onboarded: saved.Onboarded);
+        }
+
+        /// <summary>The note of the island week right now: the checklist up to the word, the everyday note after
+        /// it, and the ferry's row the day she is mended. Null when there is nothing to say.</summary>
+        public string IslandWeekNote()
+        {
+            StoryGateDef gate = StoryGates.FirstLive(FlagStore);
+            return WithFerry(gate != null ? IslandNote(gate) : EverydayNote(StoryGates.FirstGiven(FlagStore)));
+        }
+
+        // ---- after the word --------------------------------------------------------------------
+
+        private double _lowAt = double.NaN, _lowReadAt;
+        private string _lowLine;
+
+        /// <summary>After the word, on every later day: the pots, what neighbours still ask, and the next low
+        /// water. Null while no demo goes on after its word.</summary>
+        private string EverydayNote(StoryGateDef gate)
+        {
+            IGameClock clock = GameServices.Clock;
+            if (gate == null || clock == null) return null;
+            string last = LowWater(gate.Opening, clock.TotalSeconds) ?? DemoFerry.Def.WaitsLine;
+            int room = QuestPanelLayout.MaxLines - 1;
+            if (FerryDay && last != DemoFerry.Def.WaitsLine) room--;
+            return _errands.Read(GameServices.Save, clock.DayIndex + 1, last, room);
+        }
+
+        // Finding the turn walks the tide, so it is looked for again only when that low has passed, or the
+        // clock stands earlier than when it was looked for.
+        private string LowWater(IslandOpening opening, double now)
+        {
+            if (string.IsNullOrEmpty(opening?.LowWater)) return null;
+            if (now < _lowAt && now >= _lowReadAt) return _lowLine;
+            double? low = TideTurningPoints.NextLow(GameServices.Environment, GameServices.Config, now);
+            _lowReadAt = now;
+            _lowAt = low ?? double.NaN;
+            return _lowLine = low.HasValue
+                ? string.Format(opening.LowWater, PotNote.Stamp(low.Value, GameServices.SecondsPerDay, nearest: true))
+                : null;
+        }
+
+        private static bool FerryDay => DemoFerry.Stands && GameServices.Clock != null &&
+                                        GameServices.Clock.DayIndex + 1 == DemoFerry.Def.FromDay;
+
+        private string _ferryFor, _ferryNote;
+
+        /// <summary>The day the ferry is mended the note says so, whatever else is on it, where there is a line
+        /// left. After that day the bedtime book carries it.</summary>
+        private string WithFerry(string note)
+        {
+            if (!FerryDay) return note;
+            string line = DemoFerry.Def.WaitsLine;
+            if (string.IsNullOrEmpty(note)) return line;
+            if (note != _ferryFor)
+            {
+                _ferryFor = note;
+                _ferryNote = note.Contains(line) || QuestPanelLayout.Rows(note).Count >= QuestPanelLayout.MaxLines
+                    ? note : note + "\n" + line;
+            }
+            return _ferryNote;
         }
 
         private string IslandNote(StoryGateDef gate)
@@ -240,6 +300,7 @@ namespace HiddenHarbours.World
             _hasRod = false;
             _boughtDory = false;
             _gateNoteStale = true;
+            _lowAt = double.NaN;    // another game, another tide
         }
 
         // ---- the story gate's note ----------------------------------------------------------

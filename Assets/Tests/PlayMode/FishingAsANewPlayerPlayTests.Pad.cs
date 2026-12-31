@@ -602,6 +602,84 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return TheDoorAsks(() => Tap(Key.F), () => Tap(Key.E), () => Tap(Key.Escape), () => Tap(Key.DownArrow));
         }
 
+        /// <summary>The ferry's landing is not built, so the spot is put beside the camper: no first, away, then
+        /// yes, the scene, the card and its button, every press a real one.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator TheFerry_AsksBeforeSheSails()
+        {
+            yield return Begin(onTheSlip: true);
+            yield return SheAsks(() => Tap(Key.E), () => Tap(Key.Escape), () => Tap(Key.DownArrow), () => Tap(Key.Enter));
+        }
+
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_TheFerry_AsksBeforeSheSails()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: true);
+            yield return SheAsks(() => Press(GamepadButton.South), () => Press(GamepadButton.East),
+                                 () => Press(GamepadButton.DpadDown), () => Press(GamepadButton.South));
+            OnlyThePadWasTouched();
+        }
+
+        private IEnumerator SheAsks(System.Func<IEnumerator> press, System.Func<IEnumerator> away,
+                                    System.Func<IEnumerator> down, System.Func<IEnumerator> submit)
+        {
+            bool? was = DemoBuild.Override;
+            DemoFerryDef ferry = Object.Instantiate(Resources.Load<DemoFerryDef>(DemoFerry.ResourceName));
+            var host = new GameObject("Boarding");
+            int toTitle = 0;
+            try
+            {
+                HomeDoor door = Object.FindObjectsByType<HomeDoor>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                    .Single(d => d.Home.Id == "home.ginny_lot_camper");
+                ferry.Stands = true;
+                ferry.BoardAt = (Vector2)door.transform.position + new Vector2(0f, -6f);
+                DemoFerry.Load(ferry);
+                DemoBuild.Override = true;
+                DemoClosingCard.Listen();
+                DemoClosingCard.Leave = () => toTitle++;
+                host.AddComponent<FerryBoarding>().OnRegion(new RegionReported(ferry.RegionId));
+                GameServices.Clock.SeekTo((19 + 8.0 / 24.0) * GameServices.Config.SecondsPerDay);
+                yield return StandAt(ferry.BoardAt);
+                Assert.Less(Vector2.Distance(_player.position, ferry.BoardAt), ferry.ReachMeters, "he stands at the spot");
+
+                yield return press();
+                Assert.IsTrue(InteractChooser.IsOpen, "the press asks, and does not answer itself");
+                Assert.AreEqual(ferry.QuestionText, _said[_said.Count - 1]);
+                Assert.AreEqual(0, InteractChooser.Rows.Selected, "no is chosen first");
+                yield return press();
+                Assert.IsFalse(InteractChooser.IsOpen, "no puts it away");
+                yield return press();
+                Assert.IsTrue(InteractChooser.IsOpen);
+                yield return away();
+                Assert.IsFalse(InteractChooser.IsOpen, "and so does backing out");
+                Assert.IsFalse(DemoWeek.Sailing);
+                Assert.IsFalse(DemoWeek.Ended);
+
+                yield return press();
+                yield return down();
+                yield return press();
+                Assert.IsTrue(DemoWeek.Ended, "yes ends it");
+                Assert.IsTrue(DemoClosingCard.SceneShowing, "the scene, not skipped by the press that said yes");
+                yield return new WaitForSecondsRealtime(ferry.SkipAfterSeconds + 0.3f);
+                yield return submit();
+                Assert.IsTrue(DemoClosingCard.IsOpen && !DemoClosingCard.SceneShowing, "a press goes on to the card");
+                yield return submit();
+                for (int i = 0; i < 10 && toTitle == 0; i++) yield return null;
+                Assert.AreEqual(1, toTitle, "and the next one leaves for the title");
+            }
+            finally
+            {
+                DemoClosingCard.CloseIfOpen();
+                DemoClosingCard.Leave = null;
+                DemoWeek.EndSailing();
+                DemoFerry.Load(null);
+                DemoBuild.Override = was;
+                Object.Destroy(ferry);
+                Object.Destroy(host);
+            }
+        }
+
         [UnityTest, Timeout(300_000)]
         public IEnumerator OnAPad_TheCampersDoor_AsksBeforeItIsBought()
         {
