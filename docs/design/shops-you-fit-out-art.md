@@ -55,5 +55,5 @@ together: carry, set down, walk back; pocket, coins, stand.
 | 3 | Movements the people still need | done |
 | 4 | The empty shop in three sizes | not begun, after the demo |
 | 5 | Fittings on squares, eight headings | not begun, after the demo |
-| 6 | Things that tell how it goes | drawn for The Big Pot, waiting for a look |
-| 7 | Four key scenes | the two in The Big Pot drawn; the two in the empty shop come with step 4 |
+| 6 | Things that tell how it goes | done for The Big Pot |
+| 7 | Four key scenes | the two in The Big Pot done; the two in the empty shop come with step 4 |
