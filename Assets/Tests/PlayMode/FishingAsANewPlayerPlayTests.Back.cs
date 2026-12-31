@@ -43,8 +43,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var acts = _hands.GetComponent<PlayerHandActs>();
             for (int i = 0; i < 120 && (i < atLeast || acts.IsReaching); i++)
             {
-                yield return null;
-                yield return new WaitForEndOfFrame();
+                yield return null;   // what the frame before drew
                 Assert.IsTrue(DrawnOnce(), $"{what}: frame {i}, it is drawn once");
             }
         }

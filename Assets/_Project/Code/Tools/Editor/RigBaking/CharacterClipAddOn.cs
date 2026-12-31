@@ -78,7 +78,7 @@ namespace HiddenHarbours.Tools.RigBaking
         public static readonly CharacterClipAddOn Pick13 = new CharacterClipAddOn(
             "rig13-pick",
             "docs/art/rigs/character/rig13-pick/Art/characterIsoRig13.pick.js",
-            "typeof CharacterIso13.PICK==='object'&&CharacterIso13.PICK!==null&&CharacterIso13.PICK.VERSION==='1.0.0'",
+            "typeof CharacterIso13.PICK==='object'&&CharacterIso13.PICK!==null&&CharacterIso13.PICK.VERSION==='1.1.0'",
             "CharacterIso13.PICK.clips",
             "CharacterIso13.PICK.clips");
 

@@ -212,7 +212,7 @@ namespace HiddenHarbours.Fishing
 
         private bool RodOnBack(out IToolsOnBack back)
         {
-            back = ToolsOnBack.ActingHands as IToolsOnBack;
+            back = HandActs.HandsOf(InteractActorProbe.Current) as IToolsOnBack;
             return back != null && back.OnBack != null
                    && (string.Equals(back.OnBack.DefId, _rodToolId, System.StringComparison.Ordinal)
                        || (_rodToolId == "tool.rod" && back.OnBack is IRodFishingEquipment { IsFishingRod: true }));
@@ -227,7 +227,7 @@ namespace HiddenHarbours.Fishing
         private bool WaitsForTheRod(ref bool rawHeld)
         {
             if (!_rodComing) return false;
-            if (ToolsOnBack.ActingHands is IToolsOnBack { IsTakingDown: true }) return true;
+            if (HandActs.HandsOf(InteractActorProbe.Current) is IToolsOnBack { IsTakingDown: true }) return true;
             _rodComing = false;
             if (RodInHand) rawHeld = true;
             return false;

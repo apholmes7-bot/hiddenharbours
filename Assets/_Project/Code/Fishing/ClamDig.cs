@@ -559,7 +559,7 @@ namespace HiddenHarbours.Fishing
         /// refusals — press and the game tells you (P5) — not reasons to vanish from the resolver and
         /// leave the press silent. Exposure and the tool decide whether this is a work-site at all.</para>
         /// </summary>
-        public bool IsAvailable => !Consumed && (ShovelInHand() || ToolsOnBack.IsToHand(ToolsOnBack.ActingHands, _shovelToolId)) && IsExposedNow();
+        public bool IsAvailable => !Consumed && (ShovelInHand() || ToolsOnBack.IsToHand(HandActs.HandsOf(InteractActorProbe.Current), _shovelToolId)) && IsExposedNow();
 
         /// <summary>One word, because it is one action and the shovel in your hands has already said the
         /// rest. Only reachable with the shovel held and the flat bared — see <see cref="IsAvailable"/> —

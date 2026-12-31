@@ -35,9 +35,6 @@ namespace HiddenHarbours.Core
     /// <summary>The questions about it that need no body: asked of one carrier, null-safe.</summary>
     public static class ToolsOnBack
     {
-        /// <summary>The hands of the figure the press belongs to.</summary>
-        public static ICarrier ActingHands => InteractActorProbe.Has ? HandActs.HandsOf(InteractActorProbe.Current) : null;
-
         public static bool Has(ICarrier hands, string defId)
             => !string.IsNullOrEmpty(defId) && hands is IToolsOnBack back && back.OnBack != null
                && string.Equals(back.OnBack.DefId, defId, System.StringComparison.Ordinal);
