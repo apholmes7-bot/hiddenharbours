@@ -8,6 +8,7 @@ using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.Player;
 using HiddenHarbours.App.Editor;
+using HiddenHarbours.Art;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -94,6 +95,73 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsTrue(CarriedItem.IsHeld(_hands, _long), what);
             }
             StopFilm();
+        }
+
+        // The farthest any drawn point of a tool may go between two frames of the game (60 a second), from the hand that
+        // has it or, once it hangs there, from him.
+        private const float FarthestInAFrame = 0.12f;
+
+        /// <summary>His hand turns the tool over on its way to his back and down again: it is never over there at once.</summary>
+        [UnityTest, Timeout(1_500_000)]
+        public IEnumerator TheHandTurnsTheTool_NoPointOfItLeaps([Values(0, 1)] int which)
+        {
+            yield return Begin(onTheSlip: true);
+            _long = Thing<CarriableTool>(which == 0 ? RodId : ShovelId);
+            var fight = _hands.GetComponent<RodFightPresenter>();
+            var body = _hands.GetComponent<DeckRiderMeshPresenter>();
+            var acts = _hands.GetComponent<PlayerHandActs>();
+            HeldRodMesh Held() => _long.DefId == RodToolId ? fight.MeshRod : _hands.ToolMesh;
+            yield return StandAt(OpenLawn + Vector2.left * 6f);
+            yield return PickUp(_long.Id, _long.WorldPosition);
+            Time.captureDeltaTime = 1f / 60f;
+            if (_runner == null) _runner = new GameObject("FilmRunner").AddComponent<FilmRunner>();
+            for (int way = 0; way < EightWays.Length; way++)
+            {
+                Hold(EightWays[way]);
+                yield return Frames(8);
+                Hold();
+                yield return Frames(30);
+                foreach (bool up in new[] { true, false })
+                {
+                    float worst = 0f, turned = 0f;
+                    int frames = 0;
+                    string worstAt = "", lost = null;
+                    bool had = false;
+                    Vector2 wasGrip = default, wasTip = default, wasPalm = default, wasFeet = default, wasLean = default;
+                    _runner.Watch = () =>
+                    {
+                        HeldRodMesh held = Held();
+                        if (held is not { Drawing: true }) { lost ??= $"not drawn at {acts.Run.Now} {acts.Run.Seconds:0.00}"; return; }
+                        IsoCharacterFigureRenderer figure = body.DrawsAshore ? body.AshoreFigure : body.Figure;
+                        string socket = acts.Run.Hand == CarryHandSide.Left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
+                        if (!HeldCatchMesh.TrySocketWorld(figure, socket, out Vector2 palm)) { lost ??= "no palm"; return; }
+                        Vector2 grip = held.GripWorld, tip = held.TipWorld, feet = _player.position, lean = tip - grip;
+                        if (had)
+                        {
+                            float Went(Vector2 now, Vector2 then) => Mathf.Min(Vector2.Distance(now - palm, then - wasPalm), Vector2.Distance(now - feet, then - wasFeet));
+                            float step = Mathf.Max(Went(grip, wasGrip), Went(tip, wasTip));
+                            if (step > worst) { worst = step; worstAt = $"{acts.Run.Now} {acts.Run.Seconds:0.00} s"; }
+                            turned += Vector2.Angle(lean, wasLean);
+                        }
+                        had = true;
+                        wasGrip = grip; wasTip = tip; wasPalm = palm; wasFeet = feet; wasLean = lean;
+                        frames++;
+                    };
+                    Assert.IsTrue(up ? _hands.PutLongToolOnBack() : _hands.TakeDown());
+                    for (int i = 0; i < 120 && (i < 4 || acts.IsReaching); i++)
+                    {
+                        // Both hands empty, it would come down by itself; here only when he is asked.
+                        yield return null;
+                    }
+                    yield return Frames(20);
+                    _runner.Watch = null;
+                    string what = $"{_long.DefId}, facing {_hands.DrawnHeadingDegrees:0}, {(up ? "to his back" : "down")}";
+                    Say($"{what}: {frames} frames, farthest in one {worst:0.000} m ({worstAt}), turned {turned:0} degrees in the picture");
+                    Assert.IsNull(lost, what);
+                    Assert.AreEqual(up, ReferenceEquals(_hands.Slung, _long), what);
+                    Assert.LessOrEqual(worst, FarthestInAFrame, $"{what}, {worstAt}");
+                }
+            }
         }
 
         /// <summary>On his back with one hand free: the cast press brings it to his hand and casts.</summary>

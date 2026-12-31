@@ -336,5 +336,57 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(Press(shovel));
             Assert.IsTrue(shovel.IsCarried);
         }
+
+        [Test]
+        public void TheToolIsTurnedByTheHand_UpToTheContactGoing_AndFromItComing()
+        {
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Back, false, out HandActDef.Row row));
+            Assert.Greater(row.TurnSeconds, 0f);
+            foreach (HandMove move in new[] { HandMove.Put, HandMove.Take })
+            {
+                bool put = move == HandMove.Put;
+                var run = new HandActRun();
+                run.Begin(new HandReach(move, HandPlace.Back, Vector2.zero), in row, CarryHandSide.Right, 1f, (in InteractActor _) => { });
+                Assert.IsNull(run.Step(0f, true, false));
+                Assert.AreEqual(put ? 0f : 1f, run.OnBack01, 1e-4f, $"{move}: it starts where it is");
+                float was = run.OnBack01, most = 0f;
+                int frame = 0;
+                bool met = false;
+                while (run.Active)
+                {
+                    met |= run.Step(0.01f, true, false) != null;
+                    if (!run.Active) break;
+                    Assert.IsTrue(put ? run.OnBack01 >= was - 1e-4f : run.OnBack01 <= was + 1e-4f, $"{move}: one way only");
+                    if (put && met || !put && !met) Assert.AreEqual(1f, run.OnBack01, 1e-4f, $"{move}: on his back it does not turn");
+                    most = Mathf.Max(most, Mathf.Abs(run.OnBack01 - was));
+                    Assert.GreaterOrEqual(run.Frame(7), frame, "the clip runs forward");
+                    frame = run.Frame(7);
+                    was = run.OnBack01;
+                }
+                Assert.IsTrue(met);
+                Assert.AreEqual(6, frame, "to its last frame");
+                Assert.Less(most, 0.05f, $"{move}: evenly");
+                Assert.AreEqual(put ? 1f : 0f, was, 0.05f);
+                Assert.AreEqual(row.LengthSeconds + row.TurnSeconds, run.Seconds, 0.02f);
+            }
+        }
+
+        [Test]
+        public void ATurnedTool_StartsAndEndsAsItIsHeld_AndGoesRoundBehindHim()
+        {
+            var tip = new Vector3(0.05f, 0.6f, 0f);
+            Quaternion held = Quaternion.FromToRotation(tip, new Vector3(0f, 0.3f, -0.95f)) * Quaternion.AngleAxis(30f, tip);
+            Quaternion slung = Quaternion.FromToRotation(tip, new Vector3(-0.5f, 0f, 0.87f)) * Quaternion.AngleAxis(200f, tip);
+            Assert.Less(Quaternion.Angle(held, HiddenHarbours.Player.HeldRodMesh.Between(held, slung, tip, Vector3.down, 0f)), 0.2f);
+            Assert.Less(Quaternion.Angle(slung, HiddenHarbours.Player.HeldRodMesh.Between(held, slung, tip, Vector3.down, 1f)), 0.2f);
+            Vector3 was = held * tip;
+            for (int i = 1; i <= 40; i++)
+            {
+                Vector3 now = HiddenHarbours.Player.HeldRodMesh.Between(held, slung, tip, Vector3.down, i / 40f) * tip;
+                Assert.Less(Vector3.Angle(was, now), 6.5f, "at an even pace");
+                if (i > 14 && i < 28) Assert.Less(now.y, 0f, "behind him, not through him");
+                was = now;
+            }
+        }
     }
 }

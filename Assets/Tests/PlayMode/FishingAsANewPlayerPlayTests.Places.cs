@@ -157,9 +157,10 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.IsFalse(box.LidOn);
             Assert.IsTrue(hold.TryAdd(ACod(1.6f)));
-            yield return Frames(4);
+            _player.GetComponent<DeckWalkController>().SnapToDeckLocal(there);
+            yield return Frames(20);
             yield return HoldForTheList();
-            Assert.IsTrue(InteractChooser.IsOpen);
+            Assert.IsTrue(InteractChooser.IsOpen, "the list: " + InteractOffer.Current.Label);
             var acts = _hands.GetComponent<PlayerHandActs>();
             for (int i = 0; i < 4 && !InteractChooser.Rows[InteractChooser.Rows.Selected].Label.Contains("ashore"); i++) { yield return Tap(Key.DownArrow); yield return Frames(4); }
             yield return AtContact(() => hold.UsedUnits, "the fish out of it", () => acts.Run.Hand);
