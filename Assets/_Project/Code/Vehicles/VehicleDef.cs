@@ -68,6 +68,20 @@ namespace HiddenHarbours.Vehicles
                  "paint (nothing is saved, so that is a look change, not a broken save).")]
         public VehiclePaintSchemeDef[] PaintSchemes = System.Array.Empty<VehiclePaintSchemeDef>();
 
+        [Header("Sat astride")]
+        [Tooltip("The front of her rider's clip names on the figure's skin (ride_bike, ride_trike, ride_quad). Empty: nobody " +
+                 "sits astride her, and an open machine's driver keeps the seated drive pose.")]
+        public string RideClips = "";
+
+        [Tooltip("The most she leans into a bend, degrees. 0 on anything that stands on three wheels or four.")]
+        [Range(0f, 45f)] public float LeanMostDegrees;
+
+        [Tooltip("How far she is laid down in her hardest slide, degrees.")]
+        [Range(0f, 45f)] public float LeanSlidingDegrees;
+
+        [Tooltip("How fast she leans over and comes up again, degrees a second.")]
+        [Min(1f)] public float LeanDegreesPerSecond = 90f;
+
         [Header("Mass & power")]
         [Tooltip("Kerb mass. Not yet used by the kinematic drive model — recorded because the ferry, " +
                  "the wharf crane and any future load limit will all ask, and because a one-tonne " +

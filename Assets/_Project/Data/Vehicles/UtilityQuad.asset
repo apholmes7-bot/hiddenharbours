@@ -22,6 +22,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e9f137fe6dfc436fa9d60c0e0cd38515, type: 2}
   - {fileID: 11400000, guid: 014a079f6c4d4603b689f68896919b1e, type: 2}
   - {fileID: 11400000, guid: 7c44e6dae994429f8e608c0675f315fb, type: 2}
+  RideClips: ride_quad
+  LeanMostDegrees: 0
+  LeanSlidingDegrees: 0
+  LeanDegreesPerSecond: 90
   MassKg: 300
   MaxSpeedMetersPerSecond: 9
   MaxReverseSpeedMetersPerSecond: 3
