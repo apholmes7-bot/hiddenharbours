@@ -52,6 +52,8 @@ namespace HiddenHarbours.Tests.EditMode
             new[] { "    - _BeamLitStrength: 1.2\n", "    - _BeamLitStrength: 1.6\n" },
             new[] { "    - _BeamReliefMaxGain: 2\n", "    - _BeamReliefMaxGain: 2.5\n" },
             new[] { "    - _BeamReliefStrength: 1.4\n", "    - _BeamReliefStrength: 1\n" },
+            // Lamp glow on the moonlit night sea: the clouds there take their full share of the moonlight (the shader default is 0.35). Exactly that value is authorized.
+            new[] { "    - _CloudMoonlitVis: 1\n", "" },
         };
 
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";

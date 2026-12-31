@@ -110,6 +110,7 @@ Material:
     - _Chop: 0.12
     - _CloudDriftSpeed: 0.06
     - _CloudCameraShare: 0.4
+    - _CloudMoonlitVis: 1
     - _CloudScale: 0.06
     - _CloudSoftness: 0.6
     - _CloudTones: 0
