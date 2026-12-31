@@ -1,0 +1,204 @@
+{
+ "schema": "shops-you-fit-out-1@1",
+ "ppu": 32,
+ "elevation": 40,
+ "heading": "eighths of a turn, counter-clockwise from above; 0 shows the front to the camera",
+ "pivot": "pixels from the top left: the middle of the footprint, on the ground",
+ "night": "_night holds only what shines; lay it over the graded day picture",
+ "pieces": [
+  {
+   "key": "bigPotTwoStorey",
+   "label": "The Big Pot, two storeys",
+   "size": [
+    285,
+    358
+   ],
+   "pivot": [
+    162,
+    269
+   ],
+   "footMetres": [
+    6.3,
+    7.5
+   ],
+   "blocks": "the whole footprint",
+   "points": {
+    "door": {
+     "metres": [
+      2.188,
+      -3.75,
+      0
+     ],
+     "px": [
+      232,
+      346
+     ]
+    },
+    "lamp": {
+     "metres": [
+      3.594,
+      -3.85,
+      2.448
+     ],
+     "px": [
+      277,
+      288
+     ]
+    },
+    "awning": {
+     "metres": [
+      0,
+      -4.46,
+      3.264
+     ],
+     "px": [
+      162,
+      281
+     ]
+    },
+    "step": {
+     "metres": [
+      2.188,
+      -4.3,
+      0
+     ],
+     "px": [
+      232,
+      357
+     ]
+    },
+    "smoke": {
+     "metres": [
+      1.35,
+      1.85,
+      9.301
+     ],
+     "px": [
+      205,
+      3
+     ]
+    },
+    "sign": {
+     "metres": [
+      -4.063,
+      -3.63,
+      1.999
+     ],
+     "px": [
+      32,
+      295
+     ]
+    }
+   },
+   "bytesInMemory": 1224360,
+   "pictures": {
+    "bigPotTwoStorey_open_h0.png": "a8a27a451f140bf0661ade9b00e016c7ea3f59e379cefb9d09a92b7a93f51cfe",
+    "bigPotTwoStorey_open_h0_night.png": "a9fa46a8f685bd1c236b4eb64af9a0f23cb2876969879b233b2830e9d641736c",
+    "bigPotTwoStorey_shut_h0.png": "d9f4141e0893f914522798fc14fb1bf404700d7afc09bd131b501a4dd8e8ccc4"
+   }
+  },
+  {
+   "key": "bigPotKitchen",
+   "label": "The Big Pot, one storey",
+   "size": [
+    234,
+    264
+   ],
+   "pivot": [
+    110,
+    174
+   ],
+   "footMetres": [
+    6.3,
+    7.5
+   ],
+   "blocks": "the whole footprint",
+   "points": {
+    "door": {
+     "metres": [
+      2.156,
+      -3.75,
+      0
+     ],
+     "px": [
+      179,
+      251
+     ]
+    },
+    "lamp": {
+     "metres": [
+      3.625,
+      -3.85,
+      2.04
+     ],
+     "px": [
+      226,
+      203
+     ]
+    },
+    "step": {
+     "metres": [
+      2.156,
+      -4.35,
+      0
+     ],
+     "px": [
+      179,
+      263
+     ]
+    },
+    "smoke": {
+     "metres": [
+      -1.844,
+      -0.3,
+      6.731
+     ],
+     "px": [
+      51,
+      15
+     ]
+    }
+   },
+   "bytesInMemory": 741312,
+   "pictures": {
+    "bigPotKitchen_open_h0.png": "45b1c5b6267691c354201836e3441012f2e0d8263efd6b956d0f03deed878299",
+    "bigPotKitchen_open_h0_night.png": "33c6666d8ac4375039e0dd9ae9ca489aeff70fc76eec1e42e8875411e6648b69",
+    "bigPotKitchen_shut_h0.png": "2dbe7ff713b40a82c3c1bdbe235d11c5464882cc709178eedda1f01e7ef05941"
+   }
+  },
+  {
+   "key": "bigPotSignPost",
+   "label": "The sign on a post",
+   "size": [
+    68,
+    87
+   ],
+   "pivot": [
+    5,
+    84
+   ],
+   "footMetres": [
+    0.3,
+    0.3
+   ],
+   "blocks": "the whole footprint",
+   "points": {
+    "sign": {
+     "metres": [
+      1.031,
+      0,
+      0.775
+     ],
+     "px": [
+      38,
+      65
+     ]
+    }
+   },
+   "bytesInMemory": 23664,
+   "pictures": {
+    "bigPotSignPost_h0.png": "c39e8b35f1e1d3b86553edb28ec7efb63396aa8b1de0c51e018a16e3353537a9"
+   }
+  }
+ ]
+}

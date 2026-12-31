@@ -1,0 +1,14 @@
+'use strict';
+/* bake.cjs [--all] [--out folder]: the pictures and manifest.json. Every state of a front has one size and one ground point, so states swap in
+   place. --all adds the seven other headings (the cafe itself stands facing the player and needs only heading 0). */
+const fs = require('fs'), path = require('path'), H = require('./lib/host.cjs'), D = require('./lib/draw.cjs');
+const LIST = [['bigPotTwoStorey', ['open', 'shut']], ['bigPotKitchen', ['open', 'shut']], ['bigPotSignPost', ['open']]];
+const r3 = (v) => +(+v).toFixed(3), ALL = [0, 1, 2, 3, 4, 5, 6, 7];
+function cells(key, states, headings) { const ctx = H.load(), Y = ctx.ShopsYouFitOut, raw = []; for (const st of states) for (const h of headings) { const C = Y.make(key, { open: st === 'open' }); raw.push({ st, h, C, im: D.trim(D.draw(ctx, [{ C }], { heading: h })) }); } const same = D.sameCell(raw.map((q) => q.im)); raw.forEach((q, i) => { q.im = same[i]; }); return raw; }
+function bake(out, o) { o = o || {}; const Y = H.load().ShopsYouFitOut, man = { schema: 'shops-you-fit-out-1@1', ppu: 32, elevation: 40, heading: 'eighths of a turn, counter-clockwise from above; 0 shows the front to the camera', pivot: 'pixels from the top left: the middle of the footprint, on the ground', night: '_night holds only what shines; lay it over the graded day picture', pieces: [] }; fs.mkdirSync(out, { recursive: true });
+  for (const [key, states] of LIST) { const P = Y.fronts[key], rows = cells(key, states, o.all ? ALL : [0]), at = rows[0].C.at, im0 = rows[0].im, px = (p) => [Math.round(im0.px + p[0] * 32), Math.round(im0.py - p[1] * 32 * D.SE - p[2] * 32 * D.CE)], pics = {};
+    for (const q of rows) { const base = key + '_' + (states.length > 1 ? q.st + '_' : '') + 'h' + q.h, lit = q.im.night.some((v, i) => i % 4 === 3 && v); for (const [suffix, data] of [['', q.im.rgba]].concat(lit ? [['_night', q.im.night]] : [])) { const b = H.png(q.im.w, q.im.h, data); fs.writeFileSync(path.join(out, base + suffix + '.png'), b); pics[base + suffix + '.png'] = H.shaBytes(b); } }
+    man.pieces.push({ key, label: P.label, size: [im0.w, im0.h], pivot: [im0.px, im0.py], footMetres: P.foot, blocks: 'the whole footprint', points: Object.fromEntries(Object.entries(at).map(([k, p]) => [k, { metres: p.map(r3), px: px(p) }])), bytesInMemory: im0.w * im0.h * 4 * Object.keys(pics).length, pictures: pics }); }
+  return man; }
+module.exports = { LIST, cells, bake };
+if (require.main === module) { const i = process.argv.indexOf('--out'), out = i > 0 ? path.resolve(process.argv[i + 1]) : path.join(__dirname, 'pictures'), m = bake(out, { all: process.argv.includes('--all') }); fs.writeFileSync(path.join(i > 0 ? out : __dirname, 'manifest.json'), JSON.stringify(m, null, 1) + '\n'); for (const p of m.pieces) console.log(p.key, p.size.join(' x '), 'pivot', p.pivot.join(','), Object.keys(p.pictures).length + ' pictures', (p.bytesInMemory / 1024).toFixed(0) + ' KB', JSON.stringify(p.points)); }
