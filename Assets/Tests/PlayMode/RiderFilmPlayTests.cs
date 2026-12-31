@@ -67,6 +67,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator BikeAndQuad_AreRiddenByTheRealRider()
         {
             yield return SetUpTheTrack();
+            _shot = 0;
             yield return Ride("bike", StPetersMachines.EnduroName, "Enduro250", 62f, 9.5f);
             yield return Ride("quad", StPetersMachines.QuadName, "UtilityQuad", 114f, 9.8f);
             WriteNotes("notes.txt");
@@ -77,14 +78,15 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return SetUpTheTrack();
             _shot = 1000;                       // its own numbers, beside the other two's
-            yield return Ride("trike", StPetersMachines.TrikeName, "Trike200", 62f, 9.6f, slideFrom: 96f);
-            WriteNotes("notes-trike.txt");
+            yield return Ride("trike", StPetersMachines.TrikeName, "Trike200", 62f, 13f, slideFrom: 96f);
         }
 
         private IEnumerator SetUpTheTrack()
         {
             WharfNightStage.RequireAGraphicsDevice();
             _stage = new WharfNightStage("StPeters", "RiderFilm");
+            _notes.Clear();
+            _leftBehind.Clear();
             foreach (var old in Object.FindObjectsByType<ControlSwitcher>()) _leftBehind.Add(old);
             foreach (var old in Object.FindObjectsByType<PlayerDrivePresenter>()) _leftBehind.Add(old);
             yield return _stage.Load();
@@ -161,7 +163,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var held = new HeldDriveInput();
             hands.ConfigureDriveInput(held);
             var keys = new HashSet<string>();
-            _posed ??= _stage.Track(new GameObject("Posed")).AddComponent<Posed>();
+            if (_posed == null) _posed = _stage.Track(new GameObject("Posed")).AddComponent<Posed>();   // the last test's is gone
             _posed.Take = string.IsNullOrEmpty(folder) ? null : _stage;
             int steppedOff = 0, wrong = 0, frames = (int)(seconds * FramesPerSecond), stopAt = frames - (int)(2.6f * FramesPerSecond);
             float leanMost = 0f, slideMost = 0f;
@@ -239,6 +241,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(keys, Has.Count.GreaterThanOrEqualTo(4), string.Join(" ", keys));
             if (slideFrom >= 0f)
             {
+                WriteNotes("notes-trike.txt");
+                Assert.That(slides, Is.GreaterThan(0), $"she never came to the slide's place: {track.Near(body.position).Along:0.0} m round the track at the end");
                 machine.GroundWetForced = null;
                 Assert.That(slideMost, Is.GreaterThan(0.95f), "a full slide");
                 Assert.That(laidOver, Is.GreaterThan(5), "and the rider all the way into it, to the left");
