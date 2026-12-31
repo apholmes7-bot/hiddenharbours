@@ -25,7 +25,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_trial != null) Object.Destroy(_trial.gameObject);
             yield return null;
             InteractionGate.Reset();
-            _stage?.TearDown();
+            if (_stage != null) yield return _stage.TearDown();
         }
 
         [UnityTest, Timeout(600000)]
