@@ -90,6 +90,7 @@ MonoBehaviour:
     PalmMeters: 0
     PalmTurnDegrees: 0
     LieSeconds: 0
+    TurnSeconds: 0.15
     ComesToIt: 0
   ShiftMeters: 0.45
   ComeLimitSeconds: 0.9

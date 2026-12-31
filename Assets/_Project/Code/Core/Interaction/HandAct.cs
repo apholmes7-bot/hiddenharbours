@@ -190,6 +190,7 @@ namespace HiddenHarbours.Core
         private HandActDef.Row _row;
         private HandDeed _deed;
         private float _comeSeconds, _comeLimit;
+        private float _clipContact, _clipLength;   // as the clip was made, without the turn
 
         public Stage Now { get; private set; }
         public HandReach Reach { get; private set; }
@@ -206,6 +207,11 @@ namespace HiddenHarbours.Core
         {
             Reach = reach;
             _row = row;
+            _clipContact = row.ContactSeconds;
+            _clipLength = row.LengthSeconds;
+            if (reach.Move == HandMove.Put) _row.ContactSeconds += row.TurnSeconds;
+            _row.FreeSeconds += row.TurnSeconds;
+            _row.LengthSeconds += row.TurnSeconds;
             Hand = hand;
             _deed = deed;
             _comeSeconds = 0f;
@@ -271,7 +277,35 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>The clip's frame now.</summary>
-        public int Frame(int frames) => FrameAt(Seconds, _row.LengthSeconds, frames);
+        public int Frame(int frames) => FrameAt(ClipSeconds, _clipLength, frames);
+
+        // The clip's contact frame is drawn at the contact; the time for the turn goes before it or after it.
+        private float ClipSeconds
+        {
+            get
+            {
+                if (_row.TurnSeconds <= 0f) return Seconds;
+                float contact = _row.ContactSeconds;
+                if (Seconds < contact) return Seconds * _clipContact / contact;
+                float rest = _row.LengthSeconds - contact;
+                return rest <= 0f ? _clipLength : _clipContact + (Seconds - contact) * (_clipLength - _clipContact) / rest;
+            }
+        }
+
+        /// <summary>How far the tool he takes to or from his back has turned from the way he carries it to the way it
+        /// hangs there: his hand is on it for the whole of the turn, up to the contact going, from the contact on coming.</summary>
+        public float OnBack01
+        {
+            get
+            {
+                bool put = Reach.Move == HandMove.Put;
+                if (put != (Now == Stage.Reaching)) return 1f;
+                float from = put ? 0f : _row.ContactSeconds, to = put ? _row.ContactSeconds : _row.LengthSeconds;
+                float x = to > from ? Mathf.Clamp01((Seconds - from) / (to - from)) : 1f;
+                return put ? x : 1f - x;
+            }
+        }
+
 
         public static int FrameAt(float seconds, float lengthSeconds, int frames)
             => lengthSeconds <= 0f ? 0 : Mathf.Clamp(Mathf.FloorToInt(seconds / lengthSeconds * frames + 1e-4f), 0, frames - 1);

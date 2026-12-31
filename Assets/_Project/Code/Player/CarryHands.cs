@@ -846,6 +846,7 @@ namespace HiddenHarbours.Player
             // socket above), never slung on his back as though both hands were taken (owner 2026-12-05).
             HeldRodMesh.Use use = ReachesWithOneHand || tool.Tool.StowOnBack ? HeldRodMesh.Use.Reaching : HeldRodMesh.Use.Free;
             _toolMesh.Lay(LyingInHand(tool, out float aside), aside);
+            _toolMesh.Turn(TurningToBack(tool));
             if (!_toolMesh.TryDraw(on, tool.Tool, LiveFigure(), width, use, Time.deltaTime, carriedSocket)) return;
             tool.SetDrawnElsewhere(true);
             _toolMeshPosed = true;
