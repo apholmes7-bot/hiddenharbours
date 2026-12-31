@@ -13,7 +13,7 @@ namespace HiddenHarbours.Art
     {
         const string GiveKeyword = "_PLANT_GIVE";
         const float NearMargin = 0.75f, NearStep = 0.5f, NearSeconds = 0.25f;
-        const int PlainVertices = 18, PlainIndices = 48; // one column of eight strips: a plant nobody is near
+        const int PlainIndices = 48; // one column of eight strips: a plant nobody is near
 
         sealed class Chunk
         {
@@ -22,8 +22,8 @@ namespace HiddenHarbours.Art
             public MeshRenderer Renderer;
             public List<Site> Sites;
             public bool Under;
-            public bool[] Taken;    // lying chunks only: which of its plants the near mesh draws instead
-            public NearDraw Near;
+            public bool Parted;     // lying chunks only: drawn as the far rows, the near mesh, the nearer rows
+            public NearDraw Near, Nearer;
         }
         sealed class NearDraw { public Mesh Mesh; public MeshRenderer Renderer; }
 
@@ -37,8 +37,6 @@ namespace HiddenHarbours.Art
         static readonly List<Vector3> s_vertices = new List<Vector3>(), s_uv = new List<Vector3>();
         static readonly List<Vector4> s_roots = new List<Vector4>();
         static readonly List<int> s_triangles = new List<int>();
-        static readonly ushort[] s_short = new ushort[PlainIndices];
-        static readonly uint[] s_long = new uint[PlainIndices];
         static MaterialPropertyBlock s_block;
         Material _nearMaterial, _nearShadowMaterial;
         float _nearAgain;
@@ -121,14 +119,16 @@ namespace HiddenHarbours.Art
             if (first.Order != SubmergedOrder) foreach (var s in c.Sites) if (s.Near) near++;
             // Growth under the hulls is one long chunk down the island: only the plants near are taken out of it.
             bool lying = first.Order == SortingBands.UnderHulls;
-            if (lying) Take(c, near > 0);
+            int from = 0, to = c.Sites.Count;
+            if (lying && near > 0) { while (!c.Sites[from].Near) from++; while (!c.Sites[to - 1].Near) to--; }
+            if (lying) PartRows(c, near > 0, from, to);
             else c.Renderer.enabled = near == 0;
             if (near == 0) { PlainAgain(c); return; }
             if (!lying && c.Near != null) return; // the whole chunk is in it already
 
             s_vertices.Clear(); s_uv.Clear(); s_roots.Clear(); s_triangles.Clear();
             var page = first.Pages[first.Cell.Page];
-            foreach (var s in c.Sites) if (!lying || s.Near) AddSite(s, page.Albedo, ColumnsOf(s), s_vertices, s_uv, null, s_roots, s_triangles);
+            for (int i = from; i < to; i++) { var s = c.Sites[i]; AddSite(s, page.Albedo, s.Near ? ColumnsOf(s) : 1, s_vertices, s_uv, null, s_roots, s_triangles); }
             if (c.Near == null) c.Near = NearFor(c, first);
             var mesh = c.Near.Mesh;
             mesh.Clear();
@@ -162,6 +162,7 @@ namespace HiddenHarbours.Art
 
         void PlainAgain(Chunk c)
         {
+            DropNearer(c);
             if (c.Near == null) return;
             var near = c.Near; c.Near = null;
             if (near.Renderer == null) { Scrap(near.Mesh); return; }
@@ -174,37 +175,49 @@ namespace HiddenHarbours.Art
         // The chunk itself goes, and its near part with it (a child cannot be moved while its parent is switched off).
         static void DropNear(Chunk c)
         {
+            DropNearer(c);
             if (c.Near == null) return;
             if (c.Under && c.Near.Renderer != null) UnderWaterRegistry.Unregister(c.Near.Renderer);
             Scrap(c.Near.Mesh); c.Near = null;
         }
 
-        // Fold the plants the near mesh draws out of the plain one, and unfold the others: 48 numbers a plant.
-        static void Take(Chunk c, bool any)
+        // A lying chunk is drawn far rows first and each row covers the one behind it. So that the same row still covers
+        // the same row, the near mesh takes every plant from the first one near to the last, the chunk's own mesh keeps
+        // the rows behind them, and a copy of it draws the rows in front.
+        void PartRows(Chunk c, bool any, int from, int to)
         {
-            if (c.Taken == null) { if (!any) return; c.Taken = new bool[c.Sites.Count]; }
-            const MeshUpdateFlags quiet = MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontResetBoneBounds;
-            bool wide = c.Mesh.indexFormat == IndexFormat.UInt32;
-            for (int i = 0; i < c.Taken.Length; i++)
+            if (!any && !c.Parted) return;
+            c.Parted = any;
+            int rest = any ? c.Sites.Count - to : 0;
+            Rows(c.Mesh, 0, any ? from : c.Sites.Count);
+            c.Renderer.enabled = !any || from > 0;
+            if (rest == 0) { DropNearer(c); return; }
+            if (c.Nearer == null)
             {
-                bool take = c.Sites[i].Near;
-                if (take == c.Taken[i]) continue;
-                c.Taken[i] = take;
-                for (int k = 0; k < PlainIndices; k++)
-                {
-                    int at = i * PlainVertices + (take ? 0 : PlainIndex(k));
-                    if (wide) s_long[k] = (uint)at; else s_short[k] = (ushort)at;
-                }
-                if (wide) c.Mesh.SetIndexBufferData(s_long, 0, i * PlainIndices, PlainIndices, quiet);
-                else c.Mesh.SetIndexBufferData(s_short, 0, i * PlainIndices, PlainIndices, quiet);
+                var mesh = Instantiate(c.Mesh); mesh.name = "PlantChunkNearer"; mesh.hideFlags = HideFlags.DontSave;
+                c.Nearer = new NearDraw { Mesh = mesh, Renderer = Part(mesh, c.Go.transform, 2) };
+                c.Nearer.Renderer.name = "PlantChunkNearer";
+                c.Nearer.Renderer.renderingLayerMask = c.Renderer.renderingLayerMask;
+                s_block ??= new MaterialPropertyBlock();
+                c.Renderer.GetPropertyBlock(s_block); c.Nearer.Renderer.SetPropertyBlock(s_block);
+                if (c.Under) ListUnderWater(c.Nearer.Renderer);
             }
+            Rows(c.Nearer.Mesh, to, rest);
         }
 
-        // The k-th corner of a one-column plant's triangles, as AddSite lays them.
-        static int PlainIndex(int k)
+        static void Rows(Mesh mesh, int from, int count) =>
+            mesh.SetSubMesh(0, new SubMeshDescriptor(from * PlainIndices, count * PlainIndices) { bounds = mesh.bounds },
+                MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontResetBoneBounds);
+
+        static void DropNearer(Chunk c)
         {
-            int a = k / 6 * 2;
-            switch (k % 6) { case 0: return a; case 1: return a + 2; case 2: return a + 1; case 3: return a + 1; case 4: return a + 2; default: return a + 3; }
+            if (c.Nearer == null) return;
+            if (c.Nearer.Renderer != null)
+            {
+                if (c.Under) UnderWaterRegistry.Unregister(c.Nearer.Renderer);
+                Scrap(c.Nearer.Renderer.gameObject);
+            }
+            Scrap(c.Nearer.Mesh); c.Nearer = null;
         }
 
         void ShadeNear(ShadowChunk c)
