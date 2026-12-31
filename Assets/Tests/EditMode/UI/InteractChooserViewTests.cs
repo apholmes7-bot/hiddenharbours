@@ -474,9 +474,13 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 view.Tick();
 
                 // As many rows as the game shows, every one as long as a row may be.
-                _door.VerbLabel = _lid.VerbLabel = _bench.VerbLabel = new string('w', InteractChooserLayout.MaxRowCharacters);
+                // Each begins with a letter of its own: rows that read the same are one row.
+                string rest = new string('w', InteractChooserLayout.MaxRowCharacters);
+                _door.VerbLabel = "a" + rest;
+                _lid.VerbLabel = "b" + rest;
+                _bench.VerbLabel = "c" + rest;
                 for (int i = 0; i < GameConfig.DefaultInteractChooserMaxRows; i++)
-                    Interactables.Register(new Fake { Id = "e." + i, WorldPosition = new Vector2(1f + 0.02f * i, 0.1f), VerbLabel = _door.VerbLabel });
+                    Interactables.Register(new Fake { Id = "e." + i, WorldPosition = new Vector2(1f + 0.02f * i, 0.1f), VerbLabel = (char)('d' + i) + rest });
                 OpenAndAdvance();
                 view.Tick();
                 Assert.AreEqual(GameConfig.DefaultInteractChooserMaxRows, InteractChooser.Rows.Count);
