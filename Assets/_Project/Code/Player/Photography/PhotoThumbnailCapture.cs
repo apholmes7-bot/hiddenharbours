@@ -260,6 +260,9 @@ namespace HiddenHarbours.Player
             {
                 cam.targetTexture = target;
                 PhotoFocus.Print = cam;   // what is in focus comes out in the alpha
+                // Who stands before whom is brought up to date only after every LateUpdate; without this a thing just
+                // taken up or set down can be missing from the print.
+                SortingGroup.UpdateAllSortingGroups();
                 cam.Render();
                 return target;
             }

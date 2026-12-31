@@ -212,6 +212,11 @@ namespace HiddenHarbours.Player
             return null;
         }
 
+        // In his hand, or on his back with a hand free for it.
+        private CarriableTool Stowable(CarryHands hands)
+            => HeldStowable(hands) ?? (hands != null && _def != null && hands.CanTakeDown && hands.Slung is CarriableTool t && t.Tool != null
+                                       && StowageRule.Accepts(Accepts, t.Tool.Stowage) ? t : null);
+
         // ---- memory (save v25) --------------------------------------------------------------------------
 
         /// <summary>
@@ -360,7 +365,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>ToolTarget while a tool it takes is in hand (so E stows it rather than dropping it
         /// beside the rack); a plain fixture otherwise.</summary>
-        public int Priority => HeldStowable(PublishedHands()) != null
+        public int Priority => Stowable(PublishedHands()) != null
                                ? InteractPriority.ToolTarget
                                : InteractPriority.Fixture;
 
@@ -387,7 +392,7 @@ namespace HiddenHarbours.Player
                     _stowLabel = "Stow it in the " + what;
                     _takeLabel = "Take one from the " + what;
                 }
-                return HeldStowable(PublishedHands()) != null ? _stowLabel : _takeLabel;
+                return Stowable(PublishedHands()) != null ? _stowLabel : _takeLabel;
             }
         }
 
@@ -399,7 +404,8 @@ namespace HiddenHarbours.Player
             reach = default;
             CarryHands hands = ResolveHands();
             if (hands == null || !CanReach(actor) || !IsOpen) return false;
-            CarriableTool held = HeldStowable(hands);
+            CarriableTool held = Stowable(hands);
+            if (hands.Slung != null) return false;   // it comes off his back first, or it is refused in words
             if (held != null ? CanStow(held) != StowRefusal.None
                              : Count == 0 || hands.Slots.CanTake(HandLoad.Tool, false) != HandSlotRefusal.None) return false;
             // The side of it that is nearest him: that is where his hand meets it, not the middle of its foot.
@@ -425,9 +431,10 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            CarriableTool held = HeldStowable(hands);
+            CarriableTool held = Stowable(hands);
             if (held != null)
             {
+                if (CanStow(held) == StowRefusal.None && ToolsOnBack.TakeDownFirst(actor, hands, held.DefId)) return;
                 StowRefusal refusal = TryStow(hands, held);
                 EventBus.Publish(new DevNotice(refusal switch
                 {

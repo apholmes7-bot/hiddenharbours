@@ -491,6 +491,18 @@ namespace HiddenHarbours.Boats
                 saved.SaveContents(row.Catch, out row.Litres);
                 rows.Add(row);
             }
+            // A rod or a shovel on the back of somebody standing here: the save has no other row for it.
+            foreach (IHandFigure body in HandActs.Everyone)
+            {
+                if (body.Hands is not ICarriedAboard aboard ||
+                    !aboard.TryBackToolOn(this, out ISavedCarriable tool, out Vector3 spot, out float bearing)) continue;
+                var row = new DeckItemDto
+                {
+                    KindId = tool.DefId, InstanceId = tool.SaveInstanceId, X = spot.x, Y = spot.y, Z = spot.z, Bearing = bearing,
+                };
+                tool.SaveContents(row.Catch, out row.Litres);
+                rows.Add(row);
+            }
             for (int i = 0; i < _waiting.Count; i++) rows.Add(Copy(_waiting[i]));
             CarriedItemRows.WriteDeck(save, key, rows);
         }

@@ -57,6 +57,7 @@ namespace HiddenHarbours.Player
             if (ShoppingBagContents.HoldsAny(save)) return ShoppingBagRefusal.BagElsewhere;
             if (bag == null) return ShoppingBagRefusal.HandsFull;
             return _slots.CanTake(HandLoad.Container, needsBothHands: false) == HandSlotRefusal.None
+                   || GivesWayTo(HandLoad.Container, bothHands: false) != null
                 ? ShoppingBagRefusal.None
                 : ShoppingBagRefusal.HandsFull;
         }
@@ -72,6 +73,7 @@ namespace HiddenHarbours.Player
             bool made = false;
             if (held == null)
             {
+                MakeRoomFor(HandLoad.Container, bothHands: false);
                 held = CarriableShoppingBag.Create(bag, transform, this);
                 if (_slots.TryTake(held, false, PreferredHand(held), out CarryHandSide side) != HandSlotRefusal.None)
                 {
@@ -248,7 +250,7 @@ namespace HiddenHarbours.Player
             if (_slots.SideOf(bag) != CarryHandSide.None) Forget(bag);
             if (ReferenceEquals(_bag, bag)) _bag = null;
             DestroyBag(bag);
-            TakeBackSlung();
+            TakeBackTucked();
         }
 
         private static void DestroyBag(CarriableShoppingBag bag)

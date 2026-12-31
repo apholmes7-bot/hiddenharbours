@@ -18,6 +18,16 @@ namespace HiddenHarbours.Core
         OtherHand = 2,
         /// <summary>The handle or the rim of something knee-high that stands on the ground: a bucket, a can, a bag.</summary>
         Handle = 3,
+        /// <summary>The figure's own back, where a rod or a shovel is slung.</summary>
+        Back = 4,
+    }
+
+    /// <summary>Where a load for both arms stands when it is not in them: on a stack, on a truck. In the picture, foot of
+    /// the thing; asked every frame, since a deck moves.</summary>
+    public interface IStandingPlace
+    {
+        /// <param name="heading">Which way he would face to hold it lying as it lies there (degrees, 0 = north).</param>
+        bool TryStand(out Vector2 drawn, out float heading);
     }
 
     /// <summary>One thing about to change place by hand: which way, where, and what it is.</summary>
@@ -33,12 +43,22 @@ namespace HiddenHarbours.Core
         /// to carry it across. Only a picture; whose it is changes once, at <see cref="At"/>.</summary>
         public readonly CatchItem Across;
         public readonly bool GoesAcross;
+        /// <summary>It takes both arms, though he has nothing in them yet (a pot still on its stack).</summary>
+        public readonly bool BothArms;
+        /// <summary>Where it goes to, or comes from, when that is not the ground at his feet.</summary>
+        public readonly IStandingPlace Stands;
         /// <summary>He walks up to it, where that place is one he otherwise only turns to (a locker on the wall, not a
         /// counter somebody stands behind).</summary>
         public readonly bool ComesUp;
 
-        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false)
+        /// <summary>It ends with something new in his hand that <see cref="Thing"/> does not name (goods off a shelf).</summary>
+        public readonly bool NeedsHand;
+
+        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false, bool bothArms = false, IStandingPlace stands = null, bool needsHand = false)
         {
+            NeedsHand = needsHand;
+            BothArms = bothArms;
+            Stands = stands;
             ComesUp = comesUp;
             Move = move;
             Place = place;
@@ -121,6 +141,9 @@ namespace HiddenHarbours.Core
 
         public static void Reset() => Figures.Clear();
 
+        /// <summary>Every body with hands in play, whoever's it is (for what each of them is given, never to choose one).</summary>
+        public static Dictionary<string, IHandFigure>.ValueCollection Everyone => Figures.Values;
+
         /// <summary>True when his hands are busy and the press is kept for when they are free.</summary>
         internal static bool Remembers(in InteractActor actor, float facingArcDegrees)
         {
@@ -167,6 +190,7 @@ namespace HiddenHarbours.Core
         private HandActDef.Row _row;
         private HandDeed _deed;
         private float _comeSeconds, _comeLimit;
+        private float _clipContact, _clipLength;   // as the clip was made, without the turn
 
         public Stage Now { get; private set; }
         public HandReach Reach { get; private set; }
@@ -183,6 +207,11 @@ namespace HiddenHarbours.Core
         {
             Reach = reach;
             _row = row;
+            _clipContact = row.ContactSeconds;
+            _clipLength = row.LengthSeconds;
+            if (reach.Move == HandMove.Put) _row.ContactSeconds += row.TurnSeconds;
+            _row.FreeSeconds += row.TurnSeconds;
+            _row.LengthSeconds += row.TurnSeconds;
             Hand = hand;
             _deed = deed;
             _comeSeconds = 0f;
@@ -240,7 +269,7 @@ namespace HiddenHarbours.Core
         {
             get
             {
-                if (!Bending || Reach.Place != HandPlace.Ground || _row.LieSeconds <= 0f) return 0f;
+                if (!Bending || (Reach.Place != HandPlace.Ground && Reach.Stands == null) || _row.LieSeconds <= 0f) return 0f;
                 bool take = Reach.Move == HandMove.Take;
                 if (take != (Now == Stage.Rising)) return 0f;
                 return Mathf.SmoothStep(1f, 0f, Mathf.Abs(Seconds - _row.ContactSeconds) / _row.LieSeconds);
@@ -248,7 +277,35 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>The clip's frame now.</summary>
-        public int Frame(int frames) => FrameAt(Seconds, _row.LengthSeconds, frames);
+        public int Frame(int frames) => FrameAt(ClipSeconds, _clipLength, frames);
+
+        // The clip's contact frame is drawn at the contact; the time for the turn goes before it or after it.
+        private float ClipSeconds
+        {
+            get
+            {
+                if (_row.TurnSeconds <= 0f) return Seconds;
+                float contact = _row.ContactSeconds;
+                if (Seconds < contact) return Seconds * _clipContact / contact;
+                float rest = _row.LengthSeconds - contact;
+                return rest <= 0f ? _clipLength : _clipContact + (Seconds - contact) * (_clipLength - _clipContact) / rest;
+            }
+        }
+
+        /// <summary>How far the tool he takes to or from his back has turned from the way he carries it to the way it
+        /// hangs there: his hand is on it for the whole of the turn, up to the contact going, from the contact on coming.</summary>
+        public float OnBack01
+        {
+            get
+            {
+                bool put = Reach.Move == HandMove.Put;
+                if (put != (Now == Stage.Reaching)) return 1f;
+                float from = put ? 0f : _row.ContactSeconds, to = put ? _row.ContactSeconds : _row.LengthSeconds;
+                float x = to > from ? Mathf.Clamp01((Seconds - from) / (to - from)) : 1f;
+                return put ? x : 1f - x;
+            }
+        }
+
 
         public static int FrameAt(float seconds, float lengthSeconds, int frames)
             => lengthSeconds <= 0f ? 0 : Mathf.Clamp(Mathf.FloorToInt(seconds / lengthSeconds * frames + 1e-4f), 0, frames - 1);

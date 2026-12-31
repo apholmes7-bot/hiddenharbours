@@ -1,10 +1,12 @@
 /* RIG 13 ADD-ON: TAKING A THING UP AND PUTTING IT DOWN WITH ONE HAND (globalThis.CharacterIso13.PICK).
 
-   WHAT IT IS. Eight short clips: the hand goes to where the thing is, meets it on one frame, and comes home.
+   WHAT IT IS. Ten short clips: the hand goes to where the thing is, meets it on one frame, and comes home.
      pickGround_R / _L   down to the ground in front of him: knees and back bend, the free hand hangs low by the knee.
      pickHandle_R / _L   to the handle or the rim of a pail, a can or a bag that stands on the ground: a lower lean.
      pickWaist_R  / _L   to a shelf, a counter, a rack or an open freezer at waist height: a lean, no crouch.
      pickAcross_R / _L   to the pail that hangs from his OTHER hand: the free hand crosses to its mouth.
+     pickBack_R   / _L   to the grip of a rod or a shovel slung on his back: behind him at the right hip, where the back
+                         mount's axis comes down (it runs up over the left shoulder). The mark rides the chest.
    The rig's own `reach` is the model (its crouch, its lean and its free hand). It was not enough by itself: it is
    right-handed, it begins with a tool held out in front of him, and it is baked per rest height.
 
@@ -32,6 +34,8 @@
       Handle: { out: 0.13, ahead: 0.40, up: 0.44, sink: 0.13, back: 0.06, tilt: 9, lean: 22, chest: 10, neck: 8, chin: 9, el: [0.7, -0.7, -0.4], free: 'side' },
       Waist:  { out: 0.10, ahead: 0.40, up: 0.92, sink: 0.02, back: 0.02, tilt: 3, lean: 9, chest: 5, neck: 2, chin: 7, el: [0.6, -0.8, -0.4], free: 'hang' },
       Across: { out: -0.10, ahead: 0.22, up: 0.84, sink: 0.02, back: 0.01, tilt: 2, lean: 8, chest: 6, neck: 0, chin: 12, el: [0.8, -0.5, -0.4], free: 'hang' },
+      /* on the chest: the back mount, then this far across, out from the back, and down its axis; the bow keeps the hand clear of the hip */
+      Back:   { slung: [0.14, -0.01, -0.374], bow: { R: [0.12, -0.04], L: [-0.10, -0.20] }, sink: 0.01, back: 0, tilt: 0, lean: 5, chest: 3, neck: 0, chin: 6, el: [0.8, -1, -0.1], free: 'hang' },
     },
     /* the free hand in the crouch, world metres: low by the knee on its own side, the forearm hanging. High enough that a
        full pail hung from it (0.41 m under the palm) clears the ground, far enough out that the pail clears the leg. */
@@ -68,13 +72,14 @@
     I.pelvis.pitch += T.tilt * b; I.spine.pitch += T.lean * b; I.chest.pitch += T.chest * b; I.neck.pitch -= T.neck * b; I.head.pitch += T.chin * b;
     const chestOf = (X) => L.bodyOf(stooped(X, K), K.B).Wc, shoulder = (q) => L.fkp(chestOf(I), sk.rest[sk.ix['shoulder_' + q]]);
     const arm = D.upper + D.fore + D.palmLen - 0.006;
-    const mark = [G(s) * T.out * k.x, T.ahead * k.a / 1.33, T.up];
+    const behind = () => { const r = sk.rest[sk.ix.back]; return L.fkp(chestOf(I), [T.slung[0], r[1] + T.slung[1], r[2] + T.slung[2]]); };
+    let mark = T.slung ? behind() : [G(s) * T.out * k.x, T.ahead * k.a / 1.33, T.up];
     /* a mark past the arm's length is met by bending further, never by a longer arm (rig 10.1's rule) */
     const on = () => L.vlerp(L.fkp(chestOf(I), J.arms[s].c), mark, h);   /* where the hand is on this frame */
     let short = L.vlen(L.vsub(on(), shoulder(s))) - arm;
-    if (h > 0.5) for (let i = 0; i < 24 && short > 0; i++) { I.spine.pitch += 1.2 * b; I.pelvis.p[2] -= 0.008 * k.l * b; short = L.vlen(L.vsub(on(), shoulder(s))) - arm; }
+    if (h > 0.5 && !T.slung) for (let i = 0; i < 24 && short > 0; i++) { I.spine.pitch += 1.2 * b; I.pelvis.p[2] -= 0.008 * k.l * b; short = L.vlen(L.vsub(on(), shoulder(s))) - arm; }
     const go = (q, w, t, el0, el1) => { const c = J.arms[q].c; if (t <= 0) { I.arms[q] = { c: c.slice() }; return; }
-      let p = L.vlerp(L.fkp(chestOf(I), c), w, t); const sh = shoulder(q), d = L.vsub(p, sh), dl = L.vlen(d); if (dl > arm) p = L.vadd(sh, L.vmul(d, arm / dl));
+      let p = L.vlerp(L.fkp(chestOf(I), c), w, t); if (T.bow && q === s) { const y = Math.sin(Math.PI * t); p = L.vadd(p, [T.bow[s][0] * y, T.bow[s][1] * y, 0]); } const sh = shoulder(q), d = L.vsub(p, sh), dl = L.vlen(d); if (dl > arm) p = L.vadd(sh, L.vmul(d, arm / dl));
       I.arms[q] = { w: p, el: L.vlerp(el0, el1, t) }; };
     const hang = (q) => [G(q) * 0.12, -1, -0.1];
     go(s, mark, h, hang(s), [G(s) * T.el[0], T.el[1], T.el[2]]);
@@ -83,5 +88,5 @@
     I.pins.pick = { hand: s, mark: mark.map((x) => +x.toFixed(4)), met: Math.round(f) === TUNABLES.contact, shortMm: Math.round(Math.max(0, short) * 1000) };
     I.meta.handoff = { from: 'idle f0', to: 'idle f0' };
   }
-  C.PICK = { VERSION: '1.0.0', clips: CLIPS, TUNABLES };
+  C.PICK = { VERSION: '1.1.0', clips: CLIPS, TUNABLES };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -78,7 +78,7 @@ namespace HiddenHarbours.Tools.RigBaking
         public static readonly CharacterClipAddOn Pick13 = new CharacterClipAddOn(
             "rig13-pick",
             "docs/art/rigs/character/rig13-pick/Art/characterIsoRig13.pick.js",
-            "typeof CharacterIso13.PICK==='object'&&CharacterIso13.PICK!==null&&CharacterIso13.PICK.VERSION==='1.0.0'",
+            "typeof CharacterIso13.PICK==='object'&&CharacterIso13.PICK!==null&&CharacterIso13.PICK.VERSION==='1.1.0'",
             "CharacterIso13.PICK.clips",
             "CharacterIso13.PICK.clips");
 
@@ -99,6 +99,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Object.keys(CharacterIso13.ANIMS).filter(n=>/^(drive_helm_|astride_helm_|row_oars$)/.test(n))"),
             Module13("dance", "DANCE!=null"),
             Module13("work", "WORK!=null"),
+            // The rider's clips go to the player's figures alone (CharacterSkinAssetBaker.Ride13).
+            Module13("ride", "RIDE!=null"),
             Pick13,
         };
 

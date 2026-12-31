@@ -31,7 +31,7 @@ namespace HiddenHarbours.Player
     /// scene by this slice.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class CookingStationFixture : MonoBehaviour, IInteractable, IRoomFixtureReach
+    public sealed class CookingStationFixture : MonoBehaviour, IInteractable, IRoomFixtureReach, IHandAct
     {
         [Tooltip("The station kind: what it runs, how fast, what it refuses, and what it says.")]
         [SerializeField] private CookingStationDef _def;
@@ -89,6 +89,26 @@ namespace HiddenHarbours.Player
         {
             _def = def;
             if (!string.IsNullOrEmpty(id)) _id = id;
+        }
+
+        /// <summary>What goes into the pan goes there by hand: the fish he holds, or his supplies.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (!CanReach(actor) || GameServices.Cooking.Check(_def, _id, out CookPlan plan) != CookRefusal.None) return false;
+            Vector2 at = NearSide(actor.Position);
+            reach = new HandReach(HandMove.Put, HandPlace.Waist, at, plan.FromHand ? ClamBucket.HeldCatch() : null, comesUp: true);
+            return true;
+        }
+
+        // The side of it he is on: a stove is stood at, not in. One that is part of a room's mesh has no picture of its
+        // own, and its point is already where he stands to use it.
+        private Vector2 NearSide(Vector2 from)
+        {
+            if (TryGetComponent(out Collider2D box)) return box.ClosestPoint(from);
+            foreach (SpriteRenderer art in GetComponentsInChildren<SpriteRenderer>())
+                if (art.enabled && art.sprite != null) return art.bounds.ClosestPoint(new Vector3(from.x, from.y, art.bounds.center.z));
+            return WorldPosition;
         }
 
         private void OnEnable()

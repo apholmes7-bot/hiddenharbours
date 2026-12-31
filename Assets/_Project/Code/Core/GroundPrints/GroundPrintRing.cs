@@ -14,6 +14,11 @@ namespace HiddenHarbours.Core
         public GroundSurface Surface;
         public double MadeAt;
         public bool Alive;
+        // One wheel's own mark (GroundPrintKind.Tire): see GroundPrintMade.
+        public Vector2 From, To;
+        public float RiseFrom, RiseTo, WidthFrom, Along;
+        public int TrailId;
+        public bool Torn;
     }
 
     /// <summary>

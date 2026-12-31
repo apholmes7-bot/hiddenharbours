@@ -33,8 +33,9 @@ namespace HiddenHarbours.Vehicles
             Vector2 at = _rb != null ? _rb.position : (Vector2)transform.position;
             // Her front wheels meet it first.
             if (_vehicle.Mesh != null) at += (Vector2)transform.up * ((_speed < 0f ? _vehicle.Mesh.RearAxleY : _vehicle.Mesh.FrontAxleY) * 0.5f);
-            float share = IsAfloat ? 0f : _throughPlants.Step(at, true, deltaTime);
-            if (IsAfloat) _throughPlants.Reset();
+            bool over = IsAfloat || InAir;   // off a mound she is above them
+            float share = over ? 0f : _throughPlants.Step(at, true, deltaTime);
+            if (over) _throughPlants.Reset();
             if (share <= 0f) return envelope;
             // Pushing in costs her at any speed; coming out, her engine brings it back.
             if (share > was) _speed *= (1f - share) / (1f - was);
