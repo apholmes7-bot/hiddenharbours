@@ -54,6 +54,10 @@ namespace HiddenHarbours.Art
         [Tooltip("Only movers this near the camera's middle (m) are worked on.")]
         [Min(5)] public float WorkRadius = 22f;
 
+        [Header("Bushes the scene draws itself")]
+        [Tooltip("Draw them with this field, in its own picture of the same kind, so they give way like the others. Off, they stand as the scene has them.")]
+        public bool DrawsSceneBushes;
+
         [Header("Green slows")]
         [Tooltip("Seconds in which the thickest growth takes hold of somebody, and lets go.")]
         [Min(0.05f)] public float SlowEaseSeconds = 0.35f;

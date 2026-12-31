@@ -116,9 +116,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Stand(_body.position);
             Assert.That(_field.Trunks.Count, Is.GreaterThan(200));
             var foot = _player.GetComponent<CircleCollider2D>();
-            var tree = _field.Trunks.First(c => Clear((Vector2)c.bounds.center + new Vector2(-6f, 0), (Vector2)c.bounds.center + Vector2.left * 1.4f, 1.1f) &&
-                Clear((Vector2)c.bounds.center + new Vector2(-6f, .7f), (Vector2)c.bounds.center + new Vector2(-1.4f, .7f), 1.1f) &&
-                ((IPlantFieldGround)_field.GroundSource).Sample(c.bounds.center.x - 3, c.bounds.center.y).Elevation > 1f);
+            var tree = OpenTree();
             Vector2 middle = tree.transform.localPosition;
             yield return Go(middle + Vector2.left * 2f, Vector2.right, false, 2.5f, null);
             float touch = tree.size.x * .5f + foot.radius;
@@ -128,30 +126,80 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(_body.position.x, Is.GreaterThan(middle.x + .3f), "a little aside he slides round");
 
             foreach (string name in new[] { StPetersMachines.QuadName, StPetersMachines.TrikeName, StPetersMachines.EnduroName })
+                yield return RollBack(name, GameObject.Find(name).GetComponent<VehicleController>(), tree, .25f, 1.81f);
+        }
+
+        /// <summary>A truck drives through walls for now, but not through a tree: she stops there and rolls back less than a quad.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator ATreeStopsATruckToo_AndSendsHerBackLess()
+        {
+            yield return Open();
+            yield return Stand(_body.position);
+            var tree = OpenTree();
+            var machine = GameObject.Find(StPetersMachines.QuadName).GetComponent<VehicleController>();
+            VehicleDef quad = machine.Vehicle;
+            try
             {
-                var machine = GameObject.Find(name).GetComponent<VehicleController>(); var rb = machine.GetComponent<Rigidbody2D>();
-                var door = machine.GetComponent<VehicleDoor>();
-                yield return Stand(middle + Vector2.up * 30);
-                Vector2 wood = tree.bounds.center; Vector2 from = wood + Vector2.left * 5.5f;
-                machine.transform.SetPositionAndRotation(new Vector3(from.x, from.y, machine.transform.position.z), Quaternion.Euler(0, 0, -90));
-                rb.position = from; rb.rotation = -90; Physics2D.SyncTransforms();
-                door.TakeControls(); float top = 0, back = 0, nose = float.MinValue; int bumps = machine.WoodBumps;
-                for (int i = 0; i < 400; i++)
+                foreach (string truck in new[] { "Dually3500", "CaboverBox" })
                 {
-                    door.SetDriveInput(1, 0, false); yield return new WaitForFixedUpdate();
-                    top = Mathf.Max(top, machine.SpeedMetersPerSecond); back = Mathf.Min(back, machine.SpeedMetersPerSecond);
-                    nose = Mathf.Max(nose, rb.position.x + machine.Vehicle.Mesh.ColliderMaxMeters.y);
+                    var def = UnityEditor.AssetDatabase.LoadAssetAtPath<VehicleDef>($"Assets/_Project/Data/Vehicles/{truck}.asset");
+                    Assert.That(def.StopsAtWalls, Is.False, "she is the kind that drives through walls");
+                    machine.SetVehicle(def);
+                    yield return RollBack(truck, machine, tree, .03f, .56f);
                 }
-                Debug.Log($"[Plants] {name}: met the tree at {top:0.0} m/s, rolled back at {-back:0.00}, {machine.WoodBumps - bumps} bumps, rests at {machine.SpeedMetersPerSecond:0.00}");
-                Assert.That(machine.WoodBumps - bumps, Is.InRange(1, 6), "a bounce or two, then she stands"); Assert.That(back, Is.InRange(-1.81f, -.25f), "gently");
-                Assert.That(nose, Is.LessThan(wood.x + .02f), "never through it");
-                float held = rb.position.x;
-                for (int i = 0; i < 100; i++) { door.SetDriveInput(-1, 0, false); yield return new WaitForFixedUpdate(); }
-                Assert.That(held - rb.position.x, Is.GreaterThan(.5f), "and she can always back out");
-                door.ReleaseControls();
-                Vector2 away = wood + new Vector2(0, 40); machine.transform.position = away; rb.position = away; Physics2D.SyncTransforms();
-                yield return new WaitForFixedUpdate();
             }
+            finally { machine.SetVehicle(quad); }
+        }
+
+        CapsuleCollider2D OpenTree() => _field.Trunks.First(c => Clear((Vector2)c.bounds.center + new Vector2(-6f, 0), (Vector2)c.bounds.center + Vector2.left * 1.4f, 1.1f) &&
+            Clear((Vector2)c.bounds.center + new Vector2(-6f, .7f), (Vector2)c.bounds.center + new Vector2(-1.4f, .7f), 1.1f) &&
+            ((IPlantFieldGround)_field.GroundSource).Sample(c.bounds.center.x - 3, c.bounds.center.y).Elevation > 1f);
+
+        IEnumerator RollBack(string name, VehicleController machine, CapsuleCollider2D tree, float least, float most)
+        {
+            var rb = machine.GetComponent<Rigidbody2D>(); var door = machine.GetComponent<VehicleDoor>();
+            yield return Stand((Vector2)tree.transform.localPosition + Vector2.up * 30);
+            float ahead = machine.Vehicle.Mesh.ColliderMaxMeters.y;
+            Vector2 wood = tree.bounds.center; Vector2 from = wood + Vector2.left * (ahead + 4.3f);
+            machine.transform.SetPositionAndRotation(new Vector3(from.x, from.y, machine.transform.position.z), Quaternion.Euler(0, 0, -90));
+            rb.position = from; rb.rotation = -90; Physics2D.SyncTransforms();
+            door.TakeControls(); float top = 0, back = 0, nose = float.MinValue; int bumps = machine.WoodBumps;
+            for (int i = 0; i < 400; i++)
+            {
+                door.SetDriveInput(1, 0, false); yield return new WaitForFixedUpdate();
+                top = Mathf.Max(top, machine.SpeedMetersPerSecond); back = Mathf.Min(back, machine.SpeedMetersPerSecond);
+                nose = Mathf.Max(nose, rb.position.x + ahead);
+            }
+            Debug.Log($"[Plants] {name}: met the tree at {top:0.0} m/s, rolled back at {-back:0.00}, {machine.WoodBumps - bumps} bumps, rests at {machine.SpeedMetersPerSecond:0.00}, nose {wood.x - nose:0.00} m from its middle");
+            Assert.That(machine.WoodBumps - bumps, Is.InRange(1, 6), name + ": a bounce or two, then she stands"); Assert.That(-back, Is.InRange(least, most), name + ": gently");
+            Assert.That(nose, Is.LessThan(wood.x + .02f), name + ": never through it");
+            Assert.That(nose, Is.GreaterThan(wood.x - 1f), name + ": and it was the tree that stopped her");
+            float held = rb.position.x;
+            for (int i = 0; i < 150; i++) { door.SetDriveInput(-1, 0, false); yield return new WaitForFixedUpdate(); }
+            Assert.That(held - rb.position.x, Is.GreaterThan(.5f), name + ": and she can always back out");
+            door.ReleaseControls();
+            Vector2 away = wood + new Vector2(0, 40); machine.transform.position = away; rb.position = away; Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+        }
+
+        /// <summary>The hazelnuts the scene drew itself stand in the field now, each at its place, and give way like the others.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator TheScenesOwnBushesGiveWayToo()
+        {
+            yield return Open();
+            Assert.That(_field.SceneBushes.Count, Is.EqualTo(28));
+            foreach (var bush in _field.SceneBushes)
+            {
+                Assert.That(bush.enabled, Is.False, bush.name + " is not drawn twice");
+                Vector2 at = bush.transform.position;
+                Assert.That(_sites.Any(s => s.species.SpeciesKey == "BeakedHazelnut" && s.kind != null && (s.root - at).sqrMagnitude < 1e-4f), Is.True, bush.name);
+            }
+            Vector2 open = _field.SceneBushes.Select(b => (Vector2)b.transform.position).First(p => Clear(p + new Vector2(-1f, .1f), p + new Vector2(1f, .1f), .5f));
+            yield return Stand(open + Vector2.up * .1f); BothSides("hazelnut");
+            Assert.That(_field.SlowingAt(open, false), Is.InRange(.3f, .45f));
+            int before = _field.SceneBushes.Count;
+            _field.Rebuild();
+            Assert.That(_field.SceneBushes.Count, Is.EqualTo(before), "a rebuild takes them in once");
         }
 
         /// <summary>Every villager's and every animal's whole day, a weekday and a Sunday, against every tree's foot;

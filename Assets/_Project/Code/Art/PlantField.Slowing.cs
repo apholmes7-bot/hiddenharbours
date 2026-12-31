@@ -8,7 +8,7 @@ namespace HiddenHarbours.Art
     public sealed partial class PlantField : IPlantSlowing
     {
         const float SlowCell = 2f;
-        // Bushes the scene draws itself, not the field: they slow like their kind.
+        // With a Site: a plant of the field. Without: a bush the scene still draws itself, which slows like its kind.
         struct Thick { public Vector2 Middle, Half; public PlantGiveKind Kind; public Site Site; }
         readonly Dictionary<(int, int), List<Thick>> _thick = new Dictionary<(int, int), List<Thick>>();
 
@@ -30,7 +30,7 @@ namespace HiddenHarbours.Art
             if (!Application.isPlaying) return;
             foreach (var bush in FindObjectsByType<SpriteLightBinder>(FindObjectsSortMode.None))
             {
-                if (bush.gameObject.scene != gameObject.scene || !bush.TryGetComponent(out SpriteRenderer sprite) || sprite.sprite == null) continue;
+                if (bush.gameObject.scene != gameObject.scene || !bush.TryGetComponent(out SpriteRenderer sprite) || !sprite.enabled || sprite.sprite == null) continue;
                 int cut = bush.name.IndexOf('_'); // BeakedHazelnut_2
                 var kind = Give.KindOf(cut > 0 ? bush.name.Substring(0, cut) : bush.name);
                 if (kind == null || !kind.Slows) continue;

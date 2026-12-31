@@ -248,6 +248,7 @@ namespace HiddenHarbours.Art
                 }
             }
             ClearSightLines();
+            TakeInSceneBushes(createMeshes);
             IndexSites();
             if (createMeshes) BuildChunks(); else ClearChunks();
             if (createMeshes && SunShadowStrength > 0) BuildShadows();
