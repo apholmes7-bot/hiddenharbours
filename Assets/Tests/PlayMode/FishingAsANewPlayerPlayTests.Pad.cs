@@ -365,10 +365,10 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Press(GamepadButton.West);
 
             yield return RowToward(dory, berth, 4f, 120f);
-            // The last few metres until the planks are in reach, then the oars held and the anchor down, so she lies
-            // there while he gets up.
+            // The last few metres in against the planks until they are in reach, then the oars held and the anchor
+            // down, so she lies there while he gets up.
             float until = Time.time + 60f;
-            while (Time.time < until && !_switcher.CanStepAshore()) yield return RowToward(dory, Vector2.MoveTowards(berth, planks, 0.4f), 0.2f, 0.2f);
+            while (Time.time < until && !_switcher.CanStepAshore()) yield return RowToward(dory, planks, 0.2f, 0.2f);
             Say($"back at {(Vector2)dory.position}, berth {berth}, planks {planks}; ashore {_switcher.CanStepAshore()}");
             _padNow.rightTrigger = 1f;
             Send();
@@ -378,7 +378,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Press(GamepadButton.West);
             for (int i = 0; i < 8 && _switcher.Mode != ControlMode.OnFoot; i++)
             {
-                if (_switcher.Mode == ControlMode.OnDeck) yield return Stick((planks - (Vector2)_player.position).normalized, 12);
+                if (_switcher.Mode == ControlMode.OnDeck) yield return Stick((LandingBeside(planks) - (Vector2)_player.position).normalized, 12);
                 Say($"  A: {_switcher.Mode}, he is at {(Vector2)_player.position}, she at {(Vector2)dory.position}; ashore {_switcher.StepAshoreOnThisPress()}, helm {_switcher.TakesTheHelmOnThisPress()}");
                 Assert.IsTrue(_switcher.Mode != ControlMode.OnDeck || _switcher.StepAshoreOnThisPress(), "the press is the step ashore, not over the side");
                 yield return Press(GamepadButton.South);
@@ -387,6 +387,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode, "A steps him ashore");
             yield return Frames(30);
+            Assert.IsTrue(StandableSurfaces.TryGetDeckElevationNow(_player.position, out _), "onto the planks, and not into the water");
             BoatMooring mooring = Object.FindObjectsByType<BoatMooring>(FindObjectsSortMode.None).First(m => m.gameObject == dory.gameObject);
             Say($"ashore at {(Vector2)_player.position}, she lies at {(Vector2)dory.position}, line {mooring.State}");
             Assert.IsTrue(_switcher.CanToggleMooring(), "her line is in reach");
@@ -394,6 +395,16 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Press(GamepadButton.West);
             Assert.AreNotEqual(held, mooring.IsHeld, "X ties it, or takes it back");
             OnlyThePadWasTouched();
+        }
+
+        /// <summary>Where the switcher would set him down, which is the edge a player sees beside her and looks at.</summary>
+        private Vector2 LandingBeside(Vector2 otherwise)
+        {
+            var asked = new object[] { Vector3.zero };
+            var find = typeof(ControlSwitcher).GetMethod("TryShoreLanding",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(find, "the switcher's own landing");
+            return (bool)find.Invoke(_switcher, asked) ? (Vector2)(Vector3)asked[0] : otherwise;
         }
 
         private static Vector2 SeawardFrom(Vector2 at)

@@ -115,8 +115,8 @@ namespace HiddenHarbours.Tests.EditMode
                     "a configured source is not the one the switcher exposes.");
 
                 switcher.ConfigureDriveInput(null);
-                Assert.That(switcher.DriveInputSource, Is.InstanceOf<KeyboardDriveInputSource>(),
-                    "null did not restore the keyboard.");
+                Assert.That(switcher.DriveInputSource, Is.InstanceOf<DeviceDriveInputSource>(),
+                    "null did not restore the driver's own devices.");
             }
             finally { Object.DestroyImmediate(go); }
         }
