@@ -135,10 +135,10 @@ namespace HiddenHarbours.App
                 {
                     BindDeck(boat, pot, trap, def);
                 }
-                foreach (CarryHands hands in root.GetComponentsInChildren<CarryHands>(true)) EnsureHands(hands);
             }
-            // He himself outlives his first region: he is in none of the scene's roots by the time it has loaded.
-            if (GameServices.Hands is CarryHands his && his != null) EnsureHands(his);
+            // Whoever carries outlives his first region, and is in none of the scene's roots by the time it has loaded.
+            foreach (CarryHands hands in Object.FindObjectsByType<CarryHands>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                EnsureHands(hands);
         }
 
         private static void Refit(BoatController boat)
