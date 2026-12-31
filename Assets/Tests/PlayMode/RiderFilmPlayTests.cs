@@ -78,8 +78,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return SetUpTheTrack();
             _shot = 1000;                       // its own numbers, beside the other two's
-            yield return Ride("trike", StPetersMachines.TrikeName, "Trike200", 62f, 9.6f, slideFrom: 96f);
-            WriteNotes("notes-trike.txt");
+            yield return Ride("trike", StPetersMachines.TrikeName, "Trike200", 62f, 13f, slideFrom: 96f);
         }
 
         private IEnumerator SetUpTheTrack()
@@ -242,6 +241,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(keys, Has.Count.GreaterThanOrEqualTo(4), string.Join(" ", keys));
             if (slideFrom >= 0f)
             {
+                WriteNotes("notes-trike.txt");
+                Assert.That(slides, Is.GreaterThan(0), $"she never came to the slide's place: {track.Near(body.position).Along:0.0} m round the track at the end");
                 machine.GroundWetForced = null;
                 Assert.That(slideMost, Is.GreaterThan(0.95f), "a full slide");
                 Assert.That(laidOver, Is.GreaterThan(5), "and the rider all the way into it, to the left");
