@@ -311,6 +311,10 @@ namespace HiddenHarbours.Tests.EditMode
             "boat.oyster_skiff", "boat.lease_scow",
         };
 
+        /// <summary>The one helm hull without an outboard that carries no autopilot (the owner, 2026-12-30): a
+        /// dinghy is steered by hand.</summary>
+        private const string SteeredByHandId = "boat.sailing_dinghy";
+
         [Test]
         public void EveryHelmHullWithoutAnOutboard_OffersIt_AndNoOutboardHullDoes()
         {
@@ -323,8 +327,19 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string id in OutboardHullIds)
                 CollectionAssert.Contains(ids, id, $"{id} is listed as an outboard hull but no Def has that id.");
 
+            // Read from the Defs themselves: she, and only she, is a helm hull without an outboard or an autopilot.
+            CollectionAssert.AreEqual(new[] { SteeredByHandId },
+                hulls.Where(h => !h.Propulsion.IsTowed() && h.Propulsion != PropulsionType.Oars
+                                 && !OutboardHullIds.Contains(h.Id) && !h.AutopilotOffered).Select(h => h.Id).ToArray(),
+                "the sailing dinghy, and only she, goes without.");
+
             foreach (BoatHullDef h in hulls)
             {
+                if (h.Id == SteeredByHandId)
+                {
+                    Assert.IsFalse(BoatController.AutopilotFitted(h), h.Id);
+                    continue;
+                }
                 bool outboard = OutboardHullIds.Contains(h.Id);
                 bool helmHull = !h.Propulsion.IsTowed() && h.Propulsion != PropulsionType.Oars;   // the rowed dory has no rudder
                 Assert.AreEqual(helmHull && !outboard, h.AutopilotOffered,
@@ -340,6 +355,27 @@ namespace HiddenHarbours.Tests.EditMode
                 if (helmHull && h.Visual != null && (h.Visual.HasMotor() || h.Visual.HasMotorMesh()))
                     Assert.IsTrue(outboard, $"{h.Id} draws an outboard but is not classified as one.");
             }
+        }
+
+        [Test]
+        public void ChangingToTheDinghyWhileItHolds_DropsTheHold_AndHerSwitchDoesNothing()
+        {
+            var dinghy = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/SailingDinghy.asset");
+            Assert.IsNotNull(dinghy);
+            _go = new GameObject("autopilot-to-dinghy");
+            var boat = _go.AddComponent<BoatController>();
+            boat.SetHull(Hull(PropulsionType.Engine, hasAutopilot: true));
+            _go.GetComponent<Rigidbody2D>().linearVelocity = (Vector2)_go.transform.up * 2f;
+            Assert.IsTrue(boat.ToggleAutopilot(), "premise: it holds aboard the other boat");
+
+            boat.SetHull(dinghy);   // a swap in play and a loaded save both come through here
+            Assert.IsFalse(boat.AutopilotEngaged, "it must not still be steering aboard her");
+            Assert.AreEqual(AutopilotDisengage.HullChanged, boat.AutopilotLastDisengage);
+
+            _go.GetComponent<Rigidbody2D>().linearVelocity = (Vector2)_go.transform.up * 2f;
+            Assert.IsFalse(boat.ToggleAutopilot(), "with way on, only her Def refuses it");
+            Assert.IsFalse(boat.AutopilotEngaged);
+            Assert.AreEqual(AutopilotDisengage.NotFitted, boat.AutopilotLastDisengage);
         }
 
         [Test]

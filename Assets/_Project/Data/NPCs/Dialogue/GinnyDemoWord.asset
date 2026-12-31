@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.ginny_demo_word
   FirstLines:
-  - "You've found your feet here, child."
+  - "You've found your feet here."
   - "There's plenty of fishing left on this shore. Come home for supper."
   RepeatLines: []
   ConditionalFlag:

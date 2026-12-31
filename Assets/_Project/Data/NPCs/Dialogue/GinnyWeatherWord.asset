@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.ginny_weather_word
   FirstLines:
-  - "You've found your feet here, child."
+  - "You've found your feet here."
   - "Try Nine Mile Creek come morning. Mind the tide."
   RepeatLines: []
   ConditionalFlag:

@@ -31,13 +31,15 @@ namespace HiddenHarbours.Tests.PlayMode
     /// sorting order or a camera. What it can catch is a boat that does not arrive, which is what it is
     /// for; the eyeball stays the owner's.</para>
     /// </summary>
+    [CheckPlayModeState]
     public class ArrivalOverRealTerrainPlayTests
     {
         /// <summary>The owner was promised "~30 s passage" and the measured one is ~45; harbour speed
         /// inside the wharf line adds about six seconds, and the come-alongside adds the gate's capture
         /// range and a hull length at the berthing speed on top. Give the whole thing three times its
         /// measured length before calling it a failure — this is a regression guard on ARRIVING, not a
-        /// stopwatch on the pacing, and a red that is really a loaded machine teaches nobody anything.</summary>
+        /// stopwatch on the pacing, and a red that is really a loaded machine teaches nobody anything.
+        /// Counted in game time, which is what the passage runs on.</summary>
         private const float TimeoutSeconds = 150f;
 
         private sealed class FakeSave : ISaveService
@@ -91,10 +93,12 @@ namespace HiddenHarbours.Tests.PlayMode
         private ModeProbe _probe;
         private IsoCharacterSprite _skin;
         private CameraFollow _camera;
+        private float _captureBefore;   // the clock is stepped for each test; TearDown puts this back
 
         [SetUp]
         public void SetUp()
         {
+            _captureBefore = Time.captureDeltaTime;
             _root = new GameObject("ArrivalRealFixture");
             _root.AddComponent<AudioListener>();
 
@@ -165,6 +169,10 @@ namespace HiddenHarbours.Tests.PlayMode
             camGo.AddComponent<Camera>().orthographic = true;
             _camera = camGo.AddComponent<CameraFollow>();
             _camera.Target = _player.transform;
+
+            // One physics step per frame, as fast as the machine can draw them. Every wait and deadline below
+            // counts physics steps or game time, so the steps and the limits are the same as on a real clock.
+            Time.captureDeltaTime = Time.fixedDeltaTime;
         }
 
         /// <summary>The player's 8-direction skin — the def the persistent core wires.</summary>
@@ -173,6 +181,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            Time.captureDeltaTime = _captureBefore;
+
             // Stop the probe HERE rather than at the end of the test, so a failing assert cannot leave a
             // handler subscribed to a static bus for the rest of the run.
             if (_probe != null) { _probe.Stop(); _probe = null; }
@@ -272,18 +282,18 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 berth = StPetersArrivalOpening.Berth();
 
             var track = new List<Fix>();
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            float deadline = Time.time + TimeoutSeconds;
             float nextSample = 0f;
 
             // ⚠ WAIT FOR THE LINES, NOT FOR THE HAND-OVER. The hand-over is the PLAYER's now (the owner's
             // Q1 ruling), so a fixture that waits for it is waiting for a press nobody made.
             while (opening.Current != ArrivalOpening.Phase.Moored &&
-                   Time.realtimeSinceStartup < deadline)
+                   Time.time < deadline)
             {
-                if (Time.realtimeSinceStartup >= nextSample && opening.Boat != null)
+                if (Time.time >= nextSample && opening.Boat != null)
                 {
                     track.Add(new Fix(opening.Boat.transform.position, opening.Pilotage));
-                    nextSample = Time.realtimeSinceStartup + 1f;
+                    nextSample = Time.time + 1f;
                 }
                 if (eachFrame != null && opening.Boat != null) eachFrame(opening.Boat.transform);
                 yield return null;
@@ -306,9 +316,9 @@ namespace HiddenHarbours.Tests.PlayMode
             // is a pose sampled before the thing being asserted has happened. CanStepAshore is that
             // moment as a STATE rather than a stopwatch: moored, the settling beat done, the planks
             // offered.
-            float settled = Time.realtimeSinceStartup + TimeoutSeconds;
+            float settled = Time.time + TimeoutSeconds;
             while (!opening.CanStepAshore && opening.Current == ArrivalOpening.Phase.Moored
-                   && Time.realtimeSinceStartup < settled) yield return null;
+                   && Time.time < settled) yield return null;
 
             // ⛔ THE POSE, PRODUCED RATHER THAN WRITTEN. TieUp used to place her on the berth, so this
             // used to be an assertion about an assignment. It is an assertion about the PILOT now, and it
@@ -355,7 +365,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Debug.Log($"[arrival/real] at {what}: alongside {lateral:F2} m off her line, {along:F2} m " +
                       $"along it, {heading:F1}° off her heading, lines fast — after " +
-                      $"{TimeoutSeconds - (deadline - Time.realtimeSinceStartup):F1} s of real time, " +
+                      $"{TimeoutSeconds - (deadline - Time.time):F1} s of game time, " +
                       $"{track.Count} s of track." + Track(track));
         }
 
@@ -373,9 +383,9 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         private IEnumerator PutHerAshore(ArrivalOpening opening)
         {
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            float deadline = Time.time + TimeoutSeconds;
             while (!opening.CanStepAshore && opening.Current != ArrivalOpening.Phase.HandedOver
-                   && Time.realtimeSinceStartup < deadline) yield return null;
+                   && Time.time < deadline) yield return null;
 
             if (opening.Current != ArrivalOpening.Phase.HandedOver)
             {
@@ -385,7 +395,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             while (opening.Current != ArrivalOpening.Phase.HandedOver
-                   && Time.realtimeSinceStartup < deadline) yield return null;
+                   && Time.time < deadline) yield return null;
             Assert.AreEqual(ArrivalOpening.Phase.HandedOver, opening.Current,
                 "the step ashore never landed — " + Stuck(opening));
         }
@@ -637,14 +647,14 @@ namespace HiddenHarbours.Tests.PlayMode
         /// made it ashore. ⚠ The press is not optional scaffolding — it is how the arrival ENDS now.</summary>
         private IEnumerator RunAshore(ArrivalOpening opening, System.Action<bool> done)
         {
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            float deadline = Time.time + TimeoutSeconds;
             while (!opening.CanStepAshore && opening.Current != ArrivalOpening.Phase.HandedOver
-                   && Time.realtimeSinceStartup < deadline) yield return null;
+                   && Time.time < deadline) yield return null;
 
             if (opening.CanStepAshore) opening.StepAshore();
 
             while (opening.Current != ArrivalOpening.Phase.HandedOver &&
-                   Time.realtimeSinceStartup < deadline) yield return null;
+                   Time.time < deadline) yield return null;
             done(opening.Current == ArrivalOpening.Phase.HandedOver);
         }
 
@@ -723,8 +733,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             ArrivalOpening opening = Begin(0f);
 
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
-            while (!opening.CanStepAshore && Time.realtimeSinceStartup < deadline) yield return null;
+            float deadline = Time.time + TimeoutSeconds;
+            while (!opening.CanStepAshore && Time.time < deadline) yield return null;
             Assert.IsTrue(opening.CanStepAshore, "she never got tied up and offered the planks — " +
                           Stuck(opening));
             Assert.AreEqual(ArrivalOpening.Phase.Moored, opening.Current,
@@ -733,8 +743,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector3 aboard = _player.transform.position;
             Vector2 deck = opening.Boat.transform.position;
 
-            float watchUntil = Time.realtimeSinceStartup + 10f;      // four times the old moored beat
-            while (Time.realtimeSinceStartup < watchUntil)
+            float watchUntil = Time.time + 10f;      // four times the old moored beat
+            while (Time.time < watchUntil)
             {
                 Assert.AreNotEqual(ArrivalOpening.Phase.HandedOver, opening.Current,
                     "something handed her over without a press — the exit is HERS now, and a timer here " +
@@ -751,9 +761,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
             // …and the moment she asks, she goes.
             Assert.IsTrue(opening.StepAshore(), "the standing offer must answer the press");
-            deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            deadline = Time.time + TimeoutSeconds;
             while (opening.Current != ArrivalOpening.Phase.HandedOver
-                   && Time.realtimeSinceStartup < deadline) yield return null;
+                   && Time.time < deadline) yield return null;
 
             Assert.AreEqual(ArrivalOpening.Phase.HandedOver, opening.Current,
                 "the step ashore never landed — " + Stuck(opening));
@@ -1042,9 +1052,9 @@ namespace HiddenHarbours.Tests.PlayMode
             float northmostByThePier = float.NegativeInfinity;
             Vector2 northmostAt = Vector2.zero;
 
-            float deadline = Time.realtimeSinceStartup + TimeoutSeconds;
+            float deadline = Time.time + TimeoutSeconds;
             while (opening.Current != ArrivalOpening.Phase.Moored &&
-                   Time.realtimeSinceStartup < deadline)
+                   Time.time < deadline)
             {
                 if (opening.Boat != null)
                 {

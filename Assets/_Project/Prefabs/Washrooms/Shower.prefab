@@ -236,7 +236,7 @@ MonoBehaviour:
   _reachMeters: 1.1
   _walkAwaySlackMeters: 0.6
   _washLabel: Take a shower
-  _beginLine: He turns the tap and steps under the water.
+  _beginLine: You turn the tap and step under the water.
   _doneLine: Rinsed clean.
 --- !u!114 &4662167718837410890
 MonoBehaviour:

@@ -126,7 +126,7 @@ MonoBehaviour:
   _reachMeters: 1.3
   _walkAwaySlackMeters: 0.6
   _washLabel: Have a bath
-  _beginLine: He runs the bath and sinks into it.
+  _beginLine: You run the bath and sink into it.
   _doneLine: Clean and pink from the bath.
 --- !u!114 &7320888016536977140
 MonoBehaviour:

@@ -280,6 +280,11 @@ namespace HiddenHarbours.Boats
                  "fitting bake.")]
         public HiddenHarbours.Core.HullPropMeshDef HelmBarMesh = null;
 
+        [Tooltip("The sail that is DRAWN and moves on this hull (boom, cloth, sheet, tiller extension), and " +
+                 "how she heels under it. Null for every hull with no drawn sail. A hull with one is steered " +
+                 "from her Tiller seat, which then states the STARBOARD side deck.")]
+        public SailRigDef SailRig = null;
+
         [Header("Motor rock coupling (the motor cells are baked LEVEL — these lean them onto the wave)")]
         [Tooltip("Degrees of lean at the peak of the ROLL (the art rigs' rollA). Console 3.4 (heavier hull, " +
                  "stiffer), Sport 3.8 (light glass hull, livelier), Punt 4.2 (beamier than the dory, so a " +
@@ -414,11 +419,12 @@ namespace HiddenHarbours.Boats
 
         /// <summary>
         /// True when the pilot of a hull drawn through this visual with <paramref name="propulsion"/>
-        /// sits at a TILLER: the station is enabled and the hull is driven by her engine. The dory and
+        /// sits at a TILLER: the station is enabled and the hull is driven by her engine, or by a drawn sail. The dory and
         /// the dory with her motor share this visual; only the second is steered from the stern bench.
         /// </summary>
         public bool SeatsAtTiller(PropulsionType propulsion) =>
-            Tiller.Enabled && propulsion == PropulsionType.Engine;
+            Tiller.Enabled && (propulsion == PropulsionType.Engine ||
+                               (propulsion == PropulsionType.Sail && SailRig != null));
 
         /// <summary>
         /// The pilot's stance for a hull drawn through this visual with <paramref name="propulsion"/>:

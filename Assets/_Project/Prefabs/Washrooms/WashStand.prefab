@@ -181,8 +181,8 @@ MonoBehaviour:
   _reachMeters: 1.2
   _walkAwaySlackMeters: 0.6
   _washLabel: Wash up at the basin
-  _beginLine: He splashes his face and scrubs his hands.
-  _doneLine: As clean as a basin gets him.
+  _beginLine: You splash your face and scrub your hands.
+  _doneLine: As clean as a basin gets you.
 --- !u!114 &7353005641984347720
 MonoBehaviour:
   m_ObjectHideFlags: 0

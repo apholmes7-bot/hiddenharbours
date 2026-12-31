@@ -166,6 +166,9 @@ namespace HiddenHarbours.App.Editor
             // (the owner's 09-07 ruling) AND, since 09-17, a workbench rung: the rung does not take her from
             // the resident. ⚠️ Both sloops land BARE-POLED (no boom, no sails: the SailRigDef's charter) and
             // cannot yet be steered, trimmed or stopped from the keys (the sail helm is its own lane).
+            // The sailing dinghy goes just ahead of her: a sail hull too, 4.2 m, and the only one whose sail is
+            // drawn and whose helm is a tiller. On the development key only; nobody sells her yet.
+            "SailingDinghy",
             "Sloop30",
             "CapeIslander",
             "LobsterBoat",

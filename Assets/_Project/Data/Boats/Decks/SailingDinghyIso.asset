@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e963cec94c290ca72be0cf932b826b, type: 3}
+  m_Name: SailingDinghyIso
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatDeckDef
+  Id: deck.sailing_dinghy_iso
+  SourceSidecar: docs/art/rigs/gameplay/dinghyIsoRig.sailing_dinghy.walk.json
+  SourceRig: docs/art/rigs/dinghyIsoRig.js
+  DerivedFromRigSha256: f6ea30af07da33798dc84d23620fe822b8986387bae84fce0db9af8cc27e5db6
+  LoaMeters: 4.2
+  Areas:
+  - Id: cockpit
+    Kind: 0
+    Outline:
+    - {x: 0.136, y: -1.553}
+    - {x: 0.176, y: -1.257}
+    - {x: 0.204, y: -0.96}
+    - {x: 0.22, y: -0.664}
+    - {x: 0.213, y: -0.367}
+    - {x: 0.183, y: -0.071}
+    - {x: 0.138, y: 0.225}
+    - {x: 0.067, y: 0.522}
+    - {x: 0.02, y: 0.818}
+    - {x: -0.02, y: 0.818}
+    - {x: -0.067, y: 0.522}
+    - {x: -0.138, y: 0.225}
+    - {x: -0.183, y: -0.071}
+    - {x: -0.213, y: -0.367}
+    - {x: -0.22, y: -0.664}
+    - {x: -0.204, y: -0.96}
+    - {x: -0.176, y: -1.257}
+    - {x: -0.136, y: -1.553}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 0.11}
+    HeightResidualMax: 0
+    Bounds: {x: -0.22, y: -1.553, z: 0.22, w: 0.818}
+  Cleats:
+  - Id: bow_1
+    Type: eye
+    PositionMeters: {x: 0, y: 1.94, z: 0.7526}
+  - Id: stern_1
+    Type: eye
+    PositionMeters: {x: 0.36, y: -2, z: 0.52}
+  - Id: stern_2
+    Type: eye
+    PositionMeters: {x: -0.36, y: -2, z: 0.52}
+  Casings: []
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0.572, y: -0.95, z: 0.504}
+  HelmStationSource: anchors.helm
+  WalkCenter: {x: 0, y: -0.36749998}
+  WalkHalfExtents: {x: 0.22, y: 1.1855}
+  BoardingFreeboardMetres: 0
+  RailsBlockTheSide: 0
+  ClimbAboardOnlyAtBoardingPoints: 0
+  BoardingPoints: []

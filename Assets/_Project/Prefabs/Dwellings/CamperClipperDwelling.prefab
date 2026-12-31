@@ -96,7 +96,7 @@ MonoBehaviour:
   _reachMeters: 1.1
   _walkAwaySlackMeters: 0.5
   _sitLabel: Sit down
-  _sitLine: He sits a moment.
+  _sitLine: You sit a moment.
   _offerOffset: {x: 0, y: 0}
 --- !u!1 &1072663446441735291
 GameObject:
@@ -178,8 +178,8 @@ MonoBehaviour:
   _reachMeters: 1.2
   _walkAwaySlackMeters: 0.6
   _washLabel: Wash up at the basin
-  _beginLine: He splashes his face and scrubs his hands.
-  _doneLine: As clean as a basin gets him.
+  _beginLine: You splash your face and scrub your hands.
+  _doneLine: As clean as a basin gets you.
 --- !u!1 &1849030334922137735
 GameObject:
   m_ObjectHideFlags: 0
@@ -623,8 +623,8 @@ MonoBehaviour:
   _reachMeters: 1.2
   _walkAwaySlackMeters: 0.6
   _washLabel: Wash up at the basin
-  _beginLine: He splashes his face and scrubs his hands.
-  _doneLine: As clean as a basin gets him.
+  _beginLine: You splash your face and scrub your hands.
+  _doneLine: As clean as a basin gets you.
 --- !u!1 &4706599478830189727
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,8 +674,8 @@ MonoBehaviour:
   _reachMeters: 1.2
   _walkAwaySlackMeters: 0.6
   _washLabel: Wash up at the basin
-  _beginLine: He splashes his face and scrubs his hands.
-  _doneLine: As clean as a basin gets him.
+  _beginLine: You splash your face and scrub your hands.
+  _doneLine: As clean as a basin gets you.
 --- !u!1 &5289548579560560617
 GameObject:
   m_ObjectHideFlags: 0
@@ -770,7 +770,7 @@ MonoBehaviour:
   _reachMeters: 1.1
   _walkAwaySlackMeters: 0.5
   _sitLabel: Sit down
-  _sitLine: He sits a moment.
+  _sitLine: You sit a moment.
   _offerOffset: {x: 0, y: 0}
 --- !u!1 &6838880913631371812
 GameObject:

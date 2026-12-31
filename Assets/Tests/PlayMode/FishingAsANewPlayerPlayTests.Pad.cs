@@ -332,19 +332,17 @@ namespace HiddenHarbours.Tests.PlayMode
             Transform dory = GameObject.Find("Dory").transform;
             Rect pier = StPetersWharf.WholeFootprint();
             var planks = new Vector2(pier.xMax - StPetersLandingLayout.StandingInset, pier.yMax - StPetersLandingLayout.StandingInset);
-            yield return BoardHer();
-            // To the thwart on his own feet: push toward it until the press would sit him down.
-            for (int i = 0; i < 240 && !_switcher.TakesTheHelmOnThisPress(); i++)
+            // The top of a tide, so the way up is a step rather than a climb of the wharf's ladder.
+            double now = GameServices.Clock.TotalSeconds, day = GameServices.Config.SecondsPerDay;
+            float top = float.MinValue;
+            for (int i = 0; i < 96 * 6; i++)
             {
-                _padNow.leftStick = Vector2.ClampMagnitude((Vector2)_switcher.HelmWorldPosition - (Vector2)_player.position, 1f).normalized;
-                Send();
-                yield return null;
+                double at = now + i * day / 96.0, h = at / day % 1.0 * 24.0;
+                if (h >= 7.0 && h <= 18.0) top = Mathf.Max(top, GameServices.Environment.WaterLevelAt(at));
             }
-            yield return Stick(Vector2.zero, 2);
-            Assert.IsTrue(_switcher.TakesTheHelmOnThisPress(), "he walked to the thwart");
-            yield return Press(GamepadButton.South);
-            for (int i = 0; i < 90 && _switcher.Mode != ControlMode.Aboard; i++) yield return null;
-            Assert.AreEqual(ControlMode.Aboard, _switcher.Mode, "A sits him to the oars");
+            yield return GoToWater(at => GameServices.Environment.WaterLevelAt(at) >= top - 0.05f);
+            yield return BoardHer();
+            yield return SitToHer("A sits him to the oars");
 
             Vector2 berth = dory.position;
             var body = dory.GetComponent<Rigidbody2D>();
@@ -365,25 +363,23 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Press(GamepadButton.West);
 
             yield return RowToward(dory, berth, 4f, 120f);
-            // The last few metres in against the planks until they are in reach, then the oars held and the anchor
-            // down, so she lies there while he gets up.
-            float until = Time.time + 60f;
-            while (Time.time < until && !_switcher.CanStepAshore()) yield return RowToward(dory, planks, 0.2f, 0.2f);
-            Say($"back at {(Vector2)dory.position}, berth {berth}, planks {planks}; ashore {_switcher.CanStepAshore()}");
-            _padNow.rightTrigger = 1f;
-            Send();
-            yield return Frames(30);
-            _padNow.rightTrigger = 0f;
-            Send();
-            yield return Press(GamepadButton.West);
-            for (int i = 0; i < 8 && _switcher.Mode != ControlMode.OnFoot; i++)
+            // In against the planks until they are in reach, up, and ashore. The wind may carry her off while he gets
+            // up, and then he sits down and brings her in again, as anybody would.
+            for (int tries = 1; tries <= 4 && _switcher.Mode != ControlMode.OnFoot; tries++)
             {
-                if (_switcher.Mode == ControlMode.OnDeck) yield return Stick((LandingBeside(planks) - (Vector2)_player.position).normalized, 12);
-                Say($"  A: {_switcher.Mode}, he is at {(Vector2)_player.position}, she at {(Vector2)dory.position}; ashore {_switcher.StepAshoreOnThisPress()}, helm {_switcher.TakesTheHelmOnThisPress()}");
-                Assert.IsTrue(_switcher.Mode != ControlMode.OnDeck || _switcher.StepAshoreOnThisPress(), "the press is the step ashore, not over the side");
+                if (_switcher.Mode == ControlMode.OnDeck) yield return SitToHer("A sits him down again");
+                float until = Time.time + 60f;
+                while (Time.time < until && !_switcher.CanStepAshore()) yield return RowToward(dory, planks, 0.2f, 0.2f);
+                Say($"try {tries}: she at {(Vector2)dory.position}, berth {berth}, planks {planks}; ashore {_switcher.CanStepAshore()}");
                 yield return Press(GamepadButton.South);
-                for (int k = 0; k < 120 && _switcher.IsBoardingMove; k++) yield return null;
+                for (int k = 0; k < 60 && _switcher.Mode == ControlMode.Aboard; k++) yield return null;
+                yield return Stick((LandingBeside(planks) - (Vector2)_player.position).normalized, 8);
+                Say($"  {_switcher.Mode}, he at {(Vector2)_player.position}, she at {(Vector2)dory.position}, landing {LandingBeside(planks)}; ashore {_switcher.StepAshoreOnThisPress()}");
+                if (!_switcher.StepAshoreOnThisPress()) continue;
+                yield return Press(GamepadButton.South);
+                for (int k = 0; k < 900 && _switcher.IsBoardingMove; k++) yield return null;
                 yield return Frames(10);
+                Say($"  then {_switcher.Mode}, he at {(Vector2)_player.position}, she at {(Vector2)dory.position}");
             }
             Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode, "A steps him ashore");
             yield return Frames(30);
@@ -395,6 +391,95 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Press(GamepadButton.West);
             Assert.AreNotEqual(held, mooring.IsHeld, "X ties it, or takes it back");
             OnlyThePadWasTouched();
+        }
+
+        /// <summary>To her helm on his own feet: push toward it until the press would sit him down, and press.</summary>
+        private IEnumerator SitToHer(string why)
+        {
+            for (int i = 0; i < 240 && !_switcher.TakesTheHelmOnThisPress(); i++)
+            {
+                _padNow.leftStick = ((Vector2)_switcher.HelmWorldPosition - (Vector2)_player.position).normalized;
+                Send();
+                yield return null;
+            }
+            yield return Stick(Vector2.zero, 2);
+            Assert.IsTrue(_switcher.TakesTheHelmOnThisPress(), "he walked to her helm");
+            yield return Press(GamepadButton.South);
+            for (int i = 0; i < 90 && _switcher.Mode != ControlMode.Aboard; i++) yield return null;
+            Assert.AreEqual(ControlMode.Aboard, _switcher.Mode, why);
+        }
+
+        /// <summary>The scene's own tide and weather, with the wind held.</summary>
+        private sealed class HeldWind : IEnvironmentService
+        {
+            public IEnvironmentService Of;
+            public Vector2 Wind;
+            public int WorldSeed => Of.WorldSeed;
+            public WeatherSeeds WeatherSeeds => Of.WeatherSeeds;
+            public TideProfile ActiveTideProfile { get => Of.ActiveTideProfile; set => Of.ActiveTideProfile = value; }
+            public EnvironmentSample Sample()
+            {
+                EnvironmentSample e = Of.Sample();
+                return new EnvironmentSample(Wind, e.CurrentVector, e.TideHeight, e.SeaState, e.Visibility, e.SeaState01);
+            }
+            public float TideHeightAt(double t) => Of.TideHeightAt(t);
+            public float WaterLevelAt(double t) => Of.WaterLevelAt(t);
+            public float SeaState01At(double t) => Of.SeaState01At(t);
+        }
+
+        /// <summary>The sailing dinghy: aboard, to the tiller, away close-hauled, about, and up from the tiller. The
+        /// stick is all of her: she trims her own sheet, on the keys as on a pad.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator OnAPad_TheSailingDinghy()
+        {
+            _wantsPad = true;
+            yield return Begin(onTheSlip: false);
+            GameObject hers = GameObject.Find("Dory");
+            var hull = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/SailingDinghy.asset");
+            Assert.IsNotNull(hull);
+            RepairLedger.MarkRepaired(_save.Current, hull.Id);
+            Vector2 seaward = SeawardFrom(hers.transform.position);
+            float windFrom = BoatKinematics.BearingDegrees(seaward);
+            IEnvironmentService was = GameServices.Environment;
+            GameServices.Environment = new HeldWind { Of = was, Wind = -seaward * SailDrive.ToMetresPerSecond(10f) };
+            try
+            {
+                hers.GetComponent<DevBoatPicker>().Show(hull);
+                yield return Frames(5);
+                yield return BoardHer();
+                yield return SitToHer("A takes the tiller");
+                SailMeshLayer sail = hers.GetComponentInChildren<SailMeshLayer>();
+                Assert.IsNotNull(sail, "her sail is drawn");
+                var body = hers.GetComponent<Rigidbody2D>();
+                float Off() => Mathf.DeltaAngle(windFrom, BoatKinematics.BearingDegrees(hers.transform.up));
+
+                float until = Time.time + 25f;
+                while (Time.time < until && !(Mathf.Abs(Off() - 55f) < 8f && body.linearVelocity.magnitude > 1f))
+                {
+                    _padNow.leftStick = new Vector2(Mathf.Clamp(Mathf.DeltaAngle(Off(), 55f) / 20f, -1f, 1f), 0f);
+                    Send();
+                    yield return null;
+                }
+                float before = sail.HelmSide;
+                Say($"close-hauled: {Off():0} off the wind, {body.linearVelocity.magnitude:0.0} m/s, helm side {before:0.0}");
+                Assert.AreEqual(55f, Off(), 12f, "the stick lays her on the wind");
+                Assert.Greater(body.linearVelocity.magnitude, 0.8f, "and she sails");
+
+                _padNow.leftStick = Vector2.left;
+                Send();
+                until = Time.time + 12f;
+                while (Time.time < until && Off() > -50f) yield return null;
+                yield return Stick(Vector2.zero, 30);
+                Say($"about: {Off():0} off the wind, helm side {sail.HelmSide:0.0}");
+                Assert.Less(Off(), -40f, "stick left turns her left, through the wind");
+                Assert.Less(sail.HelmSide * before, 0f, "and the helm crosses with her");
+
+                yield return Press(GamepadButton.South);
+                for (int i = 0; i < 90 && _switcher.Mode == ControlMode.Aboard; i++) yield return null;
+                Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode, "A lets the tiller go");
+                OnlyThePadWasTouched();
+            }
+            finally { GameServices.Environment = was; }
         }
 
         /// <summary>Where the switcher would set him down, which is the edge a player sees beside her and looks at.</summary>

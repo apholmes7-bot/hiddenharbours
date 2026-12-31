@@ -133,7 +133,7 @@ namespace HiddenHarbours.CoopSpike
             if (!CoopLaunchOptions.TryAddress(typed, out string address))
             {
                 Tell("That is not an address. It is four numbers with dots, like 192.168.1.20. " +
-                     "The host's own screen shows his.", true);
+                     "The host's own screen shows theirs.", true);
                 return;
             }
             Relaunch(CoopLaunchOptions.Arguments(true, address, _port));

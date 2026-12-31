@@ -240,7 +240,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3cba9e9fa80d26888aee95f8e2b2e884, type: 2}
     AgainAfterDays: 0
   - Id: raymond.fish_from_dory
-    Text: 'You''re a fisherman now. The hens would like the heads, when you think of it.'
+    Text: 'You''re a fisher now. The hens would like the heads, when you think of it.'
     When:
       Days: 0
       Seasons: 0

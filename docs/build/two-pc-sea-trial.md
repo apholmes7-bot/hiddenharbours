@@ -49,7 +49,7 @@ The first line of the summary should read `result=Succeeded`. The folder to copy
    (for example `192.168.1.20`) and click **Join**.
 3. The window closes and opens again by itself.
 4. The strip along the top first reads `Looking for the host at ...`, then
-   `Joined the host at ... You share his clock, tide and weather.`
+   `Joined the host at ... You share their clock, tide and weather.`
 
 ### 3. What you should both see
 

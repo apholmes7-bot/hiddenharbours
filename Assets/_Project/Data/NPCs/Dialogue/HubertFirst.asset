@@ -19,7 +19,7 @@ MonoBehaviour:
   - 'Door''s open at noon and I shut it at midnight. Before noon I''m out on the
     island like anybody else.'
   RepeatLines:
-  - 'There he is. Sit where you like, the stools don''t mind.'
+  - 'There you are. Sit where you like, the stools don''t mind.'
   Options:
   - Id: option.ask_about_tavern
     Label: 'Have you kept the place long?'

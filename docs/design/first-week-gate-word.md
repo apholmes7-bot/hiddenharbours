@@ -14,14 +14,14 @@ Use these lines as written. Keys are proposed text identities, not new registere
 
 | Proposed text key | Exact line | When it is selected |
 |---|---|---|
-| `dialogue.st_peters.ginny_gate.word` | You've found your feet here, child. I'm proud of you. Mind the tide, wherever you go. | All five facts hold for the addressed player; evening; he is ashore talking to Ginny; his word is not completed. |
-| `dialogue.st_peters.ginny_gate.return_evening` | Come by this evening, child. We'll talk then. | All five facts hold; before the authored evening window; his word is not completed. |
-| `dialogue.st_peters.ginny_gate.mend_dory` | Finish putting that dory right, child. We're in no hurry off this island. | DoryMended is the first missing fact. |
-| `dialogue.st_peters.ginny_gate.cod_licence` | Get your cod licence sorted, child. Then you can keep a cod for your trouble. | CodLicence is the first missing fact. |
-| `dialogue.st_peters.ginny_gate.fish_from_dory` | Have a fish from that dory you can keep, child. You'll know her better for it. | FishFromDory is the first missing fact. |
-| `dialogue.st_peters.ginny_gate.sell_shellfish` | Sell a clam at the store, child. You'll need your shellfish licence to keep one. | ShellfishSold is the first missing fact. |
-| `dialogue.st_peters.ginny_gate.first_week` | Stay a little yet, child. There's time to learn this shore before you take on the next. | DayReached is the first missing fact. |
-| `dialogue.st_peters.ginny_gate.pending_morning` | Get some sleep, child. Mind the tide when you go. | Full game only; his word is completed and passage awaits a qualifying sleep. |
+| `dialogue.st_peters.ginny_gate.word` | You've found your feet here. I'm proud of you. Mind the tide, wherever you go. | All five facts hold for the addressed player; evening; he is ashore talking to Ginny; his word is not completed. |
+| `dialogue.st_peters.ginny_gate.return_evening` | Come by this evening. We'll talk then. | All five facts hold; before the authored evening window; his word is not completed. |
+| `dialogue.st_peters.ginny_gate.mend_dory` | Finish putting that dory right. We're in no hurry off this island. | DoryMended is the first missing fact. |
+| `dialogue.st_peters.ginny_gate.cod_licence` | Get your cod licence sorted. Then you can keep a cod for your trouble. | CodLicence is the first missing fact. |
+| `dialogue.st_peters.ginny_gate.fish_from_dory` | Have a fish from that dory you can keep. You'll know her better for it. | FishFromDory is the first missing fact. |
+| `dialogue.st_peters.ginny_gate.sell_shellfish` | Sell a clam at the store. You'll need your shellfish licence to keep one. | ShellfishSold is the first missing fact. |
+| `dialogue.st_peters.ginny_gate.first_week` | Stay a little yet. There's time to learn this shore before you take on the next. | DayReached is the first missing fact. |
+| `dialogue.st_peters.ginny_gate.pending_morning` | Get some sleep. Mind the tide when you go. | Full game only; his word is completed and passage awaits a qualifying sleep. |
 
 The word is a short, player-paced turn in Ginny's ordinary conversation. Completing it triggers the demo closing beat exactly once for that player. Cancelling before completion leaves it available on a later eligible evening. A demo completion does not select the full game's sleep reminder or another task. Nobody speaks at the helm: every line above is spoken during an ashore conversation; no remote voice or helm reminder is queued.
 

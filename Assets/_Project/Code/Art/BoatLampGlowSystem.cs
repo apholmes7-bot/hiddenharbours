@@ -49,6 +49,7 @@ namespace HiddenHarbours.Art
         private static readonly int IdFigure = Shader.PropertyToID("_HHDeckFigure");
         private static readonly int IdFigureLight = Shader.PropertyToID("_HHDeckFigureLight");
         private static readonly int IdOwner = Shader.PropertyToID("_HHBoatGlowOwner");
+        private static readonly int IdCloth = Shader.PropertyToID("_HHBoatGlowCloth");
         private static readonly int IdDayNightTint = Shader.PropertyToID("_DayNightTint");
 
         private static readonly Vector4[] s_Lamp = new Vector4[MaxLamps];
@@ -58,6 +59,8 @@ namespace HiddenHarbours.Art
         // A boat's lamps light HER: a neighbour moored alongside is not washed by them.
         private static readonly Vector4[] s_Owner = new Vector4[MaxLamps];
         private static Vector4 s_BoatOwner;
+        // How far above each lamp her sail begins, metres (0 = she carries none): light passes through cloth.
+        private static readonly float[] s_Cloth = new float[MaxLamps];
 
         /// <summary>The shader's "no cone" (a cone cosine under -1).</summary>
         private const float NoCone = -2f;
@@ -199,7 +202,8 @@ namespace HiddenHarbours.Art
                     else if (work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.PoleFlood)
                         aim = PoolAxis(lens, posed.TransformPoint(work[w].LensMetres + Vector3.down), plane, scale, look.PoleFloodAftStretch);
                     Add(g, wc, wgate, lens, aim, NoCone, look, ambient, plane, scale, eye,
-                        beside: work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.Lantern);
+                        beside: work[w].Kind == HiddenHarbours.Core.BoatLampFittingSet.WorkLightKind.Lantern,
+                        cloth: hull.WorkLightCloth(w));
                 }
                 // A lit cabin's windows: warm light out of each glazed wall the camera sees, onto her side deck and
                 // rail below it, in the same steps; only out of the glass, so the wall it is set in takes none.
@@ -236,10 +240,11 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVectorArray(IdColor, s_Color);
             Shader.SetGlobalVectorArray(IdAim, s_Aim);
             Shader.SetGlobalVectorArray(IdOwner, s_Owner);
+            Shader.SetGlobalFloatArray(IdCloth, s_Cloth);
             Shader.SetGlobalVector(IdPlane, plane);
             Shader.SetGlobalFloat(IdScale, scale);
             Shader.SetGlobalVector(IdParams, new Vector4(look.Bands, look.LensRadiusMetres, look.LensGainMultiple, look.BandCurve));
-            Shader.SetGlobalVector(IdFalloff, new Vector4(look.FalloffPower, look.FacingWrap, 0f, 0f));
+            Shader.SetGlobalVector(IdFalloff, new Vector4(look.FalloffPower, look.FacingWrap, look.ClothShare, 0f));
             Shader.SetGlobalVector(IdSurface, new Vector4(look.SurfaceHueTakenOut, look.SurfaceFloor, look.TintHueCompensation,
                                                           HiddenHarbours.Core.FigurePixelGrid.ArtPixelsPerMetre));
             Shader.SetGlobalFloat(IdCount, s_Count);
@@ -347,7 +352,8 @@ namespace HiddenHarbours.Art
         }
 
         private void Add(BoatLampGlowLook.Glow glow, Color c, float gate, Vector3 lensWorld, Vector4 aim, float cone,
-                         BoatLampGlowLook look, float ambient, Vector4 plane, float scale, Vector2 eye, bool beside = false)
+                         BoatLampGlowLook look, float ambient, Vector4 plane, float scale, Vector2 eye, bool beside = false,
+                         float cloth = 0f)
         {
             if (gate <= 0f || glow.Strength <= 0f || glow.ReachMetres <= 0f) return;
             float distSq = ((Vector2)lensWorld - eye).sqrMagnitude;
@@ -357,7 +363,7 @@ namespace HiddenHarbours.Art
             while (at > 0 && s_DistSq[at - 1] > distSq) at--;
             if (at >= MaxLamps) return;
             int last = Mathf.Min(s_Count, MaxLamps - 1);
-            for (int k = last; k > at; k--) { s_Lamp[k] = s_Lamp[k - 1]; s_Color[k] = s_Color[k - 1]; s_Aim[k] = s_Aim[k - 1]; s_Owner[k] = s_Owner[k - 1]; s_DistSq[k] = s_DistSq[k - 1]; }
+            for (int k = last; k > at; k--) { s_Lamp[k] = s_Lamp[k - 1]; s_Color[k] = s_Color[k - 1]; s_Aim[k] = s_Aim[k - 1]; s_Owner[k] = s_Owner[k - 1]; s_Cloth[k] = s_Cloth[k - 1]; s_DistSq[k] = s_DistSq[k - 1]; }
 
             // The colours are authored as seen (sRGB); the array is a plain vector, which Unity hands the shader
             // as it is, so it is taken to linear here, as SetGlobalColor would (else a warm amber arrives pale).
@@ -369,6 +375,7 @@ namespace HiddenHarbours.Art
             s_Aim[at] = new Vector4(aim.x, aim.y, aim.z, cone);
             s_Owner[at] = s_BoatOwner;
             s_Owner[at].w = beside ? 1f : 0f;   // the shader reads x, y and z; this is for the people (PublishFigures)
+            s_Cloth[at] = cloth;
             s_DistSq[at] = distSq;
             if (s_Count < MaxLamps) s_Count++;
         }

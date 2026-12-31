@@ -213,6 +213,35 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsEmpty(owed, string.Join("\n", owed));
         }
 
+        /// <summary>The same of the words kept in assets: a line says {act}, {tide} or {cast}, or has a pad's twin beside it.</summary>
+        [Test]
+        public void EveryLineInTheData_ThatNamesAKey_HasAPadTwin()
+        {
+            var namesAKey = new System.Text.RegularExpressions.Regex(
+                @"\b(Space|Esc|Backspace|Tab|[Ll]eft mouse|([Pp]ress|[Hh]old|[Tt]ap) (the )?[A-Z])\b|— [A-Z] (to|sets)\b");
+            var line = new System.Text.RegularExpressions.Regex(@"^\s*(?:- )?(\w+): (.*)$");
+            var owed = new List<string>();
+            int read = 0;
+            foreach (string path in System.IO.Directory.GetFiles("Assets/_Project/Data", "*.asset", System.IO.SearchOption.AllDirectories))
+            {
+                string at = path.Replace('\\', '/');
+                if (at.Contains("/KeyScenes/") || at.Contains("/SetPieces/")) continue;   // notes for builders, never said
+                read++;
+                string text = System.IO.File.ReadAllText(path);
+                if (!namesAKey.IsMatch(text)) continue;
+                foreach (string row in text.Split('\n'))
+                {
+                    var said = line.Match(row.TrimEnd('\r'));
+                    if (!namesAKey.IsMatch(row) || (said.Success && said.Groups[1].Value.StartsWith("Pad", StringComparison.Ordinal))) continue;
+                    if (!said.Success || !text.Contains("\n  Pad" + said.Groups[1].Value + ": ")) owed.Add(at + ": " + row.Trim());
+                }
+            }
+            Assert.Greater(read, 500, "the data was read");
+            Assert.IsEmpty(owed, string.Join("\n", owed));
+            foreach (string token in new[] { "{act}", "{tide}", "{cast}" })
+                Assert.AreNotEqual(token, KeyNames.Fill(token), "the token is filled");
+        }
+
         // ---- the rod --------------------------------------------------------------------------------------
 
         private const float Dt = 1f / 60f, Reach = 4f, Swing = 0.14f, Least = 0.3f;
