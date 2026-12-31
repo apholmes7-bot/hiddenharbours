@@ -138,10 +138,13 @@ namespace HiddenHarbours.Economy
             _reach.CanInteract(transform.position, out Vector2 at);
             InteractActor actor = InteractActorProbe.Has ? InteractActorProbe.Current
                                                          : new InteractActor(at, Vector2.zero, InteractContext.OnFoot);
-            if (!InteractChooser.OpenUnregistered(_rows, actor, FullCircle)) return LastOutcome = Outcome.None;
-            EventBus.Publish(new DevNotice($"{_home.DisplayName}: buy it for {MoneyFormat.Balance(_home.Price)}?"));
-            return LastOutcome = Outcome.Asked;
+            return LastOutcome = InteractChooser.OpenUnregistered(_rows, actor, FullCircle, QuestionFor(_home))
+                ? Outcome.Asked : Outcome.None;
         }
+
+        /// <summary>What a home for sale asks, drawn over its two answers.</summary>
+        public static string QuestionFor(HomeDef home)
+            => $"{home.DisplayName}: buy it for {MoneyFormat.Balance(home.Price)}?";
 
         private const float FullCircle = 360f;
         private readonly InteractChoiceList _rows = new InteractChoiceList();

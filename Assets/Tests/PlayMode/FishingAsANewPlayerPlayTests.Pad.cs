@@ -628,11 +628,13 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return ask();
             Assert.IsTrue(InteractChooser.IsOpen, "the press asks, and does not answer itself");
-            Say("the door asks: " + _said[_said.Count - 1] + " [" + InteractChooser.Rows[0].Label + "] [" + InteractChooser.Rows[1].Label + "]");
-            StringAssert.Contains(MoneyFormat.Balance(door.Home.Price), _said[_said.Count - 1]);
+            string question = HomeDoor.QuestionFor(door.Home);
+            StringAssert.Contains(MoneyFormat.Balance(door.Home.Price), question);
+            TheListAsks(question);
             Assert.AreEqual(0, InteractChooser.Rows.Selected, "no is chosen first");
             yield return confirm();
             Assert.IsFalse(InteractChooser.IsOpen, "no puts it away");
+            TheQuestionIsGone(question);
             yield return ask();
             Assert.IsTrue(InteractChooser.IsOpen);
             yield return away();
@@ -645,6 +647,40 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return confirm();
             Assert.IsTrue(door.IsOwned, "yes buys it");
             Assert.AreEqual(money - door.Home.Price, GameServices.Wallet.Money);
+        }
+
+        /// <summary>What is on the screen while the list is open: the question whole, inside the frame, and the frame
+        /// inside the screen.</summary>
+        private void TheListAsks(string question)
+        {
+            InteractChooserView view = InteractChooserView.Instance;
+            UnityEngine.UI.Text drawn = view.ShownHeading;
+            Say("the list asks: " + drawn.text.Replace("\n", " / ") + " [" + view.ShownRow(0) + "] [" + view.ShownRow(1) + "]");
+            Assert.IsTrue(view.IsShowing && drawn.isActiveAndEnabled && drawn.canvas != null && drawn.canvas.isActiveAndEnabled,
+                "the question is on the screen while he chooses");
+            Assert.AreEqual(question, drawn.text.Replace("\n", " "));
+            Assert.LessOrEqual(drawn.preferredWidth, drawn.rectTransform.rect.width, "no line runs out of its place");
+            Inside(view.ShownPanel, drawn.rectTransform);
+            Inside((RectTransform)drawn.canvas.rootCanvas.transform, view.ShownPanel);
+        }
+
+        private void TheQuestionIsGone(string question)
+        {
+            Assert.IsFalse(InteractChooserView.Instance.ShownHeading.gameObject.activeInHierarchy, "the question goes with its answer");
+            Assert.IsFalse(_said.Contains(question), "and no note asks it again afterwards");
+        }
+
+        private static void Inside(RectTransform frame, RectTransform part)
+        {
+            var corners = new Vector3[4];
+            part.GetWorldCorners(corners);
+            Rect r = frame.rect;
+            foreach (Vector3 corner in corners)
+            {
+                Vector2 p = frame.InverseTransformPoint(corner);
+                Assert.IsTrue(p.x >= r.xMin - 0.5f && p.x <= r.xMax + 0.5f && p.y >= r.yMin - 0.5f && p.y <= r.yMax + 0.5f,
+                    part.name + " stands inside " + frame.name + ": " + p + " in " + r);
+            }
         }
 
         /// <summary>The night: the bed's question answered with the pad, in the pad's words.</summary>
