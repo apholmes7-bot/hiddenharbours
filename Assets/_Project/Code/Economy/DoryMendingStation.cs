@@ -345,9 +345,9 @@ namespace HiddenHarbours.Economy
             reach = default;
             ISaveService save = GameServices.Save;
             if (!_available || _working || _station == null || save?.Current == null || IsMended(save.Current, _station.Mending.BoatId)
-                || !EnsureSession(save, GameServices.BagHands)) return false;
+                || !EnsureSession(save, HandActs.HandsOf(actor) as IShoppingBagHands)) return false;
             DoryMendingJobDef job = _session.NextJob;
-            if (job == null || _session.CheckStart(job.Id, GameServices.CurrentRegionId) != DoryMendReason.None) return false;
+            if (job == null || _session.CheckStart(job.Id, _station.Mending.PlaceId) != DoryMendReason.None) return false;   // he is at her
             reach = new HandReach(HandMove.Put, HandPlace.Handle, WorldPosition);
             return true;
         }

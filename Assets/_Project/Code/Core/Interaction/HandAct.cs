@@ -135,6 +135,9 @@ namespace HiddenHarbours.Core
 
         public static void Reset() => Figures.Clear();
 
+        /// <summary>Every body with hands in play, whoever's it is (for what each of them is given, never to choose one).</summary>
+        public static Dictionary<string, IHandFigure>.ValueCollection Everyone => Figures.Values;
+
         /// <summary>True when his hands are busy and the press is kept for when they are free.</summary>
         internal static bool Remembers(in InteractActor actor, float facingArcDegrees)
         {

@@ -244,13 +244,13 @@ namespace HiddenHarbours.Tests.EditMode
             _spawned.Add(wetGo);
             var wet = wetGo.AddComponent<WetBucketPoint>();
 
-            wet.Toggle();
+            wet.Toggle(bucket);
             Assert.AreEqual(StorageMode.Live, FindBySpecies(bucket, "fish.clam").Freshness.Mode,
                             "the clam keeps");
             Assert.AreEqual(StorageMode.Ambient, FindBySpecies(bucket, "fish.cod").Freshness.Mode,
                             "the cod never qualifies — that limit is why ice is worth buying");
 
-            wet.Toggle();
+            wet.Toggle(bucket);
             Assert.AreEqual(StorageMode.Ambient, FindBySpecies(bucket, "fish.clam").Freshness.Mode,
                             "tipping the water out puts it back on the clock");
         }
