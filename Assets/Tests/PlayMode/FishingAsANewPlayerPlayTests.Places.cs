@@ -154,6 +154,27 @@ namespace HiddenHarbours.Tests.PlayMode
             StopFilm();
         }
 
+        /// <summary>A cod fillet from his supplies into the pan.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_AtTheStove()
+        {
+            yield return Begin(onTheSlip: true);
+            _close = CloseMeters;
+            var stove = Object.Instantiate(Asset<GameObject>("Assets/_Project/Prefabs/Props/Kitchen/Stove.prefab"),
+                                           OpenLawn + Vector2.left * 6f, Quaternion.identity).GetComponentInChildren<CookingStationFixture>();
+            stove.Configure(stove.Def, "station.seen");
+            yield return StandAt(stove.WorldPosition + new Vector2(-0.3f, -0.85f));
+            SupplyLocker.Add(_save.Current, "food.cod_fillet", 1);
+            yield return Frames(20);
+            Assert.AreEqual(stove.Id, InteractVerb.CurrentCandidateId);
+            FilmClose("stove");
+            yield return AtContact(() => GameServices.Cooking.IsCooking(stove.Id, out _) ? 1 : 0, "the fillet into the pan");
+            Assert.IsTrue(GameServices.Cooking.IsCooking(stove.Id, out _));
+            Assert.IsFalse(SupplyLocker.Has(_save.Current, "food.cod_fillet"), "and no longer among his supplies");
+            yield return Frames(15);
+            StopFilm();
+        }
+
         private CarryHandSide _reachedWith;
 
         // The key, and what it changes: only when his hand is there.
