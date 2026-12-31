@@ -56,7 +56,7 @@ take off the roof, then the street wall. Room and layers: 1207 KB. All 35 loose 
 - **Tables:** a table for two with its chairs takes 2 x 1 squares, the big table 2 x 2. Seats are
   metres from the table's middle, with the way the guest looks.
 - **The lesson:** `room.tableInTheWay` is the same table put down wrong. Right, the way to the counter
-  is 1.2 m wide and two people pass; wrong, it is 0.5 m and only one gets through.
+  is 1.1 m wide and two people pass; wrong, it is 0.5 m and only one gets through.
 
 | Place | Metres east, north | Looks | For |
 |---|---|---|---|
