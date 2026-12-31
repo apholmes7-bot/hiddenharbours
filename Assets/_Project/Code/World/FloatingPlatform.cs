@@ -42,7 +42,7 @@ namespace HiddenHarbours.World
     /// case.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class FloatingPlatform : MonoBehaviour, IStandableSurface, IStandableOutline, IReflectedUnderside
+    public sealed class FloatingPlatform : MonoBehaviour, IStandableSurface, IStandableOutline, IReflectedUnderside, IStruckDeck
     {
         [Header("Identity")]
         [Tooltip("Stable id of the float (e.g. 'wharf.nine_mile_creek.float') — diagnostics only; never " +
@@ -116,6 +116,13 @@ namespace HiddenHarbours.World
             _draughtMetres = draughtMetres;
             _freeboardMetres = freeboardMetres;
         }
+
+        // ---- where a sea breaks on it (IStruckDeck, presentation only) ---------------------------------
+
+        public Rect Extent => _footprint;
+        public bool OnPiles => false;
+        public float DrawnEdgeY(Vector2 edge) => edge.y + StandableOutline.Lift(DeckElevationNow());
+        public float DrawnWaterY(Vector2 edge, float level) => edge.y + StandableOutline.Lift(level);
 
         private void OnEnable() => StandableSurfaces.Register(this);
 

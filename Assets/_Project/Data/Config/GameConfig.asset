@@ -1400,15 +1400,50 @@ MonoBehaviour:
     WetByLamp: {r: 0.14, g: 0.13, b: 0.11, a: 1}
     WetInTheDark: {r: 0.14, g: 0.18, b: 0.2, a: 1}
     WetLampTint: 0.15
-    DropsPerSlap: 7
     GustSeconds: 0.9
-    SlapGust: 0.22
-    SlapEverySeconds: 1.2
-    SlapSweepSeconds: 1
-    SlapSeconds: 0.45
-    SlapPlaces: 8
     DropGravity: 7
     SmokeCrowd: 4
+  Splash:
+    ThrowPerCrest: 1
+    ThrowPerQuick: 3.6
+    HighestThrow: 7
+    OffAPost: 1
+    OffAShore: 0.3
+    OffARock: 1
+    OffABuoy: 0.5
+    OffAHull: 0.8
+    HullNearSidePerBeam: 0.45
+    BowTimesSide: 2.6
+    HighestOffABuoy: 1.4
+    LiesOnDeckSeconds: 1.8
+    InTheDark: 0.35
+    BrightestByALamp: 0.55
+    Foam: {r: 0.92, g: 0.97, b: 1, a: 1}
+    Piles:
+    - SurfaceId: wharf.st_peters
+      FirstX: 0
+      PitchX: 3.05
+      PitchY: 1.96
+      Radius: 0.16
+    - SurfaceId: structure.nmc_yard_pier_w.walk
+      FirstX: 0.42
+      PitchX: 1.78
+      PitchY: 1.96
+      Radius: 0.14
+    - SurfaceId: structure.nmc_yard_pier_e.walk
+      FirstX: 0.42
+      PitchX: 1.78
+      PitchY: 1.96
+      Radius: 0.14
+    - SurfaceId: dock.cmb_main_pier
+      FirstX: 0.35
+      PitchX: 2.3
+      PitchY: 3.1
+      Radius: 0.16
+    ThingNames:
+    - Rock
+    - CmbShore_SwimBuoy
+    - prop.nmc_bar_stake
   WashVisuals:
     Enabled: 1
     FillSeconds: 1.6

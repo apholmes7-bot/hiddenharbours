@@ -5,7 +5,7 @@ namespace HiddenHarbours.App
 {
     /// <summary>The delivered wharf's convex fixed decks and sloping slipway panels.</summary>
     [DisallowMultipleComponent]
-    public sealed class NmcWharfWalkSurface : MonoBehaviour, IStandableSurface, IStandableOutline, IReflectedUnderside
+    public sealed class NmcWharfWalkSurface : MonoBehaviour, IStandableSurface, IStandableOutline, IReflectedUnderside, IStruckDeck
     {
         [SerializeField] string _id = "";
         [SerializeField] Vector2[] _polygon = System.Array.Empty<Vector2>();
@@ -33,6 +33,33 @@ namespace HiddenHarbours.App
         public void SetUnderside(UndersideDef underside) => _underside = underside;
         void OnEnable() => StandableSurfaces.Register(this);
         void OnDisable() => StandableSurfaces.Unregister(this);
+
+        // ---- where a sea breaks on it (IStruckDeck, presentation only) ---------------------------------
+
+        public Rect Extent
+        {
+            get
+            {
+                if (_polygon == null || _polygon.Length == 0) return default;
+                Vector2 low = _polygon[0], high = _polygon[0];
+                for (int i = 1; i < _polygon.Length; i++) { low = Vector2.Min(low, _polygon[i]); high = Vector2.Max(high, _polygon[i]); }
+                return new Rect(low, high - low);
+            }
+        }
+
+        public bool OnPiles => false;   // cribs, poured quays and rubble arms: the sea cannot run under
+
+        /// <summary>A slanted wharf is drawn where it lies. The kit's own pieces are drawn round their middle, lifted
+        /// by their height and squashed as the camera squashes them, so their front edge is drawn well up the wall.</summary>
+        public float DrawnEdgeY(Vector2 edge)
+        {
+            if (_drawAtPlanHeight) return edge.y;
+            float middle = Extent.center.y;
+            return middle + StandableOutline.Lift(ElevationAt(edge)) + (edge.y - middle) * IsoGround.GroundDepthScale;
+        }
+
+        /// <summary>The row <c>TidalFaceWaterline</c> cuts the drawn wall at.</summary>
+        public float DrawnWaterY(Vector2 edge, float level) => edge.y + TidalRide.ScreenRise(level, ElevationAt(edge));
 
         float ElevationAt(Vector2 at)
         {

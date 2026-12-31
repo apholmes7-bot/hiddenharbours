@@ -265,7 +265,7 @@ namespace HiddenHarbours.Art
         public void DisableAll()
         {
             SetEnabled(ref _held, false);
-            _active = 0;
+            _active = s_Drawn = 0;
             Shader.SetGlobalFloat(IdFaceCount, 0f);   // no pool, so no face of hers to light
             Shader.SetGlobalFloat(IdHoldCount, 0f);   // and none to hold
             for (int i = 0; i < _slots.Length; i++)
@@ -547,6 +547,7 @@ namespace HiddenHarbours.Art
             }
             _active = drawn;
             PoseHeld(together, heldMin, heldMax, z);
+            s_Drawn = Mathf.Min(drawn, MaxFaceLamps);
 
             // Every slot of the arrays goes up each frame (a shader global's length is fixed by its first
             // upload); the count says how many are live. No faces (the switch off, or no sea frame to read
@@ -563,6 +564,7 @@ namespace HiddenHarbours.Art
             Vector4 hold = LightMath.PoolHold(tint, p.PoolHoldAt, QualitySettings.activeColorSpace == ColorSpace.Linear);
             hold.w = p.PoolHoldEase;
             Shader.SetGlobalVector(IdHold, hold);
+            s_Hold = p.PoolHoldAt > 0f ? hold : Vector4.zero;
         }
 
         /// <summary>The one quad over every held pool; off when there is none.</summary>
@@ -585,6 +587,59 @@ namespace HiddenHarbours.Art
                 _held.T.localScale = new Vector3((max.x - min.x) * .5f, (max.y - min.y) * .5f, 1f);
             }
             SetEnabled(ref _held, any);
+        }
+
+        private static int s_Drawn;
+        private static Vector4 s_Hold;   // what the pools may lift the frame by together, and the ease past it; none: zero
+
+        /// <summary>Any pool on screen now.</summary>
+        public static bool AnyDrawn => s_Drawn > 0;
+
+        /// <summary>How many times brighter the pools make the frame over a box of ground, channel by channel in linear light: at
+        /// the point of it nearest to each lamp, so nowhere in it is it more. The CPU twin of the pool shader, for what must
+        /// know its own colour under a lamp. 1 where no lamp reaches.</summary>
+        public static Color LiftOver(Vector2 low, Vector2 high)
+        {
+            Color lift = Color.white, all = Color.white, inARoom = Color.white;
+            bool held = s_Hold.x > 0f;
+            for (int i = 0; i < s_Drawn; i++)
+            {
+                Vector4 lamp = s_FaceLamp[i];
+                var off = new Vector2(Mathf.Clamp(lamp.x, low.x, high.x) - lamp.x, Mathf.Clamp(lamp.y, low.y, high.y) - lamp.y);
+                float d = off.magnitude;
+                if (d >= lamp.w || lamp.z <= 0f) continue;
+                Vector4 cone = s_FaceCone[i], wall = s_FaceWall[i], sea = s_FaceSea[i], c = s_FaceColor[i];
+                var axis = new Vector2(cone.z, cone.w);
+                float gain = LightMath.PoolGain(c.w, lamp.z, d, lamp.w, cone.x);
+                // Inside the box the way to the lamp may turn: a gate that opens anywhere in it is taken as open.
+                if (d > 1e-3f)
+                    gain *= LightMath.PoolCone(Vector2.Dot(off / d, axis), cone.y, cone.x) * LightMath.PoolWallGate(off, new Vector2(wall.x, wall.y), wall.z, wall.w)
+                          * LightMath.ThrowGate(off, axis, sea.y, sea.z);
+                lift.r *= 1f + gain * Mathf.GammaToLinearSpace(Mathf.Max(0f, c.x));
+                lift.g *= 1f + gain * Mathf.GammaToLinearSpace(Mathf.Max(0f, c.y));
+                lift.b *= 1f + gain * Mathf.GammaToLinearSpace(Mathf.Max(0f, c.z));
+                if (!held) continue;
+                // The limit is measured on the colours as they are chosen (HHPoolsTogether).
+                all.r *= 1f + gain * c.x; all.g *= 1f + gain * c.y; all.b *= 1f + gain * c.z;
+                if (sea.w < 0.5f) continue;
+                inARoom.r *= 1f + gain * Mathf.GammaToLinearSpace(Mathf.Max(0f, c.x));
+                inARoom.g *= 1f + gain * Mathf.GammaToLinearSpace(Mathf.Max(0f, c.y));
+                inARoom.b *= 1f + gain * Mathf.GammaToLinearSpace(Mathf.Max(0f, c.z));
+            }
+            return held ? Held(lift, all, inARoom) : lift;
+        }
+
+        /// <summary>HHHeldFactor of the pool shader: together the pools lift the frame no further than the hold. A pool in a lit
+        /// room is drawn unheld.</summary>
+        private static Color Held(Color own, Color all, Color inARoom)
+        {
+            float share = 1f;
+            for (int i = 0; i < 3; i++) share = Mathf.Min(share, Mathf.Max(s_Hold[i] - 1f, 0f) / Mathf.Max(all[i] - 1f, 1e-4f));
+            if (share >= 1f) return own;
+            share *= 1f - s_Hold.w * Mathf.Log(Mathf.Max(share, 1e-4f));
+            for (int i = 0; i < 3; i++)
+                own[i] = inARoom[i] * Mathf.Pow(own[i] / inARoom[i], Mathf.Log(1f + (all[i] - 1f) * share) / Mathf.Max(Mathf.Log(all[i]), 1e-4f));
+            return own;
         }
 
         /// <summary>The world Z the pool quads sit at: <see cref="PoolDepthOffset"/> in front of the camera,
@@ -641,7 +696,7 @@ namespace HiddenHarbours.Art
             _slots = grown;
             _drawn = new int[want];
             _order = new int[want];
-            _active = 0;
+            _active = s_Drawn = 0;
         }
 
         private Slot MakeQuad(string called)

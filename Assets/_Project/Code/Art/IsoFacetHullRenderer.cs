@@ -15,6 +15,8 @@ namespace HiddenHarbours.Art
         /// (materialId, faceBias b, depthBias db, 0)).</summary>
         public Mesh Mesh;
         public bool ReceivesWaterCaustics;
+        /// <summary>How far up her own metres the sea stands when she floats at rest; 0 for what never floats.</summary>
+        public float WaterlineMeters;
         public bool SnowOnRoof;
         public bool SnowAtBerth;
         /// <summary>Her door leaf shut and open, in <see cref="Mesh"/>'s layout
@@ -1195,6 +1197,7 @@ namespace HiddenHarbours.Art
         internal int ReflectionDoorLeafCount => _doorLeafFilters.Count;
         internal MeshRenderer ReflectionDoorLeaf(int index) => _doorLeafRenderers[index];
         internal Mesh ReflectionDoorLeafMesh(int index) => _doorLeafFilters[index].sharedMesh;
+        internal float WaterlineMeters => _setup != null ? _setup.WaterlineMeters : 0f;
         internal float ReflectionElevation => _setup != null ? _setup.ElevationDeg : 0;
         internal float ReflectionHeave => _setup != null ? _heavePixels / (float)_setup.PxPerMetre : 0;
         internal void SetLegacyReflection(bool enabled)
