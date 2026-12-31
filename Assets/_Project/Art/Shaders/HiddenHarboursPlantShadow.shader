@@ -41,6 +41,7 @@ Shader "HiddenHarbours/PlantShadow"
             CBUFFER_END
             float4 _ShadowUVPerUnit, _WindWorld;
             #include "Assets/_Project/Art/Shaders/Include/GaleBend.hlsl"
+            #include "Assets/_Project/Art/Shaders/Include/PlantGive.hlsl"
             float4 _SnowGround;
             float _FoliageSnow;
             struct Input { float3 vertex : POSITION; float2 uv : TEXCOORD0; float4 root : TEXCOORD1; float4 cell : TEXCOORD2; };
@@ -54,6 +55,9 @@ Shader "HiddenHarbours/PlantShadow"
                 wp.xy += PlantWindOffset(v.root.xy, _SwaySeconds, _WindWorld.xy, _Sway) * bend * (1 - saturate(_FoliageSnow) * 0.8);
                 wp.xy += GaleBend(v.root.xy, dot(v.root.xy, float2(12.9, 7.8)), _WindWorld, _GaleBend.xy)
                        * (min(bend * 2.0, 1.5) * (1 - saturate(_FoliageSnow) * 0.8));
+                // Its plant's own give, so a pressed or swinging plant keeps its shade.
+                wp.xy += PlantGive(TransformObjectToWorld(v.vertex).xy, v.root.xy, v.root.z * _GivePress.w, v.root.w)
+                       * (1 - saturate(_FoliageSnow) * 0.8);
                 float2 shear = _ShadowDir.xy * (_ShadowLen * (wp.y - v.root.y));
                 wp.xy += shear;
                 o.vertex = TransformWorldToHClip(wp); o.uv = v.uv;

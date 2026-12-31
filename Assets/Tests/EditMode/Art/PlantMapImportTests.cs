@@ -16,13 +16,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         // Each kind of plant map's import, stated here rather than read from PlantRig5Baker, so a change to the baker's
         // rule has to change this table too. Only the albedo (unlit) is colour. Standalone keeps, uncompressed and byte
-        // for byte, every channel HiddenHarboursPlant.shader reads: all of unlit and normal, r and g of light, and the
+        // for byte, every channel HiddenHarboursPlant.shader reads: all of unlit, normal and light, and the
         // detail map's part, which the swizzle moves from b to r. Every other platform imports the default, RGBA32.
         static readonly (string kind, bool srgb, TextureImporterFormat standalone, TextureFormat loaded, TextureImporterSwizzle r)[] Kinds =
         {
             ("unlit", true, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R),
             ("normal", false, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R),
-            ("light", false, TextureImporterFormat.RG16, TextureFormat.RG16, TextureImporterSwizzle.R),
+            ("light", false, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R),
             ("detail", false, TextureImporterFormat.R8, TextureFormat.R8, TextureImporterSwizzle.B),
         };
 
@@ -102,7 +102,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(faults, Is.Empty, string.Join("\n", faults));
         }
 
-        [Test] public void ThePlantShaderReadsPartFromRAndNeverReadsLightB()
+        [Test] public void ThePlantShaderReadsPartFromRAndEveryChannelOfLight()
         {
             // Comments dropped, so a note about a channel can neither pass nor fail the read.
             string source = Regex.Replace(File.ReadAllText(ShaderPath), "//[^\n]*", "");
@@ -112,11 +112,12 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(detail, Is.All.EqualTo(".r"), "the detail map imports as R8 on Standalone, so part must be read from r");
             Assert.That(Regex.Matches(source, @"SAMPLE_TEXTURE2D\(\s*_LightTex\b").Count, Is.EqualTo(1), "the light map is sampled once");
             Assert.That(Regex.IsMatch(source, @"\blight\s*=\s*SAMPLE_TEXTURE2D\(\s*_LightTex\b"), Is.True, "the light sample is no longer stored in light");
-            // Every use of the sample after it is stored: RG16 keeps r (sky) and g (through) and reads b (height) as 0.
+            // Every use of the sample after it is stored: r (sky), g (through) and b (height), which says where in a
+            // patch a stalk grows. A format without b would put every stalk at the back of the patch.
             var uses = Regex.Matches(source, @"\blight\b(?!\s*=[^=])(\s*\.\s*\w+)?").Cast<Match>()
                 .Select(m => Regex.Replace(m.Groups[1].Value, @"\s", "")).ToArray();
-            Assert.That(uses, Is.Not.Empty, "the shader no longer reads the light sample");
-            Assert.That(uses, Is.All.Matches<string>(u => u == ".r" || u == ".g"), "the light map imports as RG16 on Standalone: " + string.Join(" ", uses));
+            Assert.That(uses, Does.Contain(".b"), "the shader no longer reads the height, which is why light imports as RGBA32");
+            Assert.That(uses, Is.All.Matches<string>(u => u == ".r" || u == ".g" || u == ".b"), "an unknown read of the light map: " + string.Join(" ", uses));
         }
 
         static string[] Maps()

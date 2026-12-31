@@ -155,6 +155,7 @@ namespace HiddenHarbours.Art
         private void OnEnable()
         {
             EnsurePool();
+            PlantMover.Fit(gameObject, _priority >= PlayerPriority);   // the plant field's own way of giving
             for (int i = 0; i < PointsPerWalker; i++) { _born[i] = -1e9f; _pos[i] = Vector2.zero; _heading[i] = 0f; }
             _head = 0;
             _seeded = false;

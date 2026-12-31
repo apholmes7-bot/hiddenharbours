@@ -1,0 +1,238 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using HiddenHarbours.App;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
+using HiddenHarbours.Player;
+using HiddenHarbours.UI;
+using HiddenHarbours.Vehicles;
+using NUnit.Framework;
+using Unity.Profiling;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    /// <summary>
+    /// The film and the numbers for how plants give way, in the real St Peters with real keys. It writes only where
+    /// HH_PLANTS_OUTPUT names a folder. It reads nothing newer than the field itself, so the same file films the
+    /// game as it was before.
+    /// </summary>
+    public class ZzPlantGiveFilm
+    {
+        static readonly string Output = System.Environment.GetEnvironmentVariable("HH_PLANTS_OUTPUT");
+        WharfNightStage _stage;
+        Keyboard _keyboard;
+        InputSettings _original, _temporary;
+        ControlSwitcher _switcher;
+        PlantField _field;
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Time.captureFramerate = 0; Time.timeScale = 1f;
+            if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
+            if (_original != null) InputSystem.settings = _original;
+            if (_temporary != null) Object.Destroy(_temporary);
+            HudScreen.Reset();
+            if (_stage != null) yield return _stage.TearDown();
+            _stage = null;
+        }
+
+        IEnumerator Open()
+        {
+            if (string.IsNullOrEmpty(Output) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                Assert.Ignore("needs HH_PLANTS_OUTPUT and a graphics device");
+            Directory.CreateDirectory(Output);
+            _stage = new WharfNightStage("StPeters", "PlantGive");
+            yield return _stage.Load();
+            foreach (var opening in Object.FindObjectsByType<ArrivalOpening>(FindObjectsSortMode.None)) opening.enabled = false;
+            GameServices.OpeningCinematicRunning = false;
+            ShellFlow.Reset(); TitleScreen.CloseIfOpen(); InteractionGate.Reset();
+            GameServices.Clock.IsPaused = GameServices.Clock.IsHeld = false;
+            GameServices.Clock.TimeScale = 0;
+            _original = InputSystem.settings;
+            _temporary = Object.Instantiate(_original);
+            _temporary.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            _temporary.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            InputSystem.settings = _temporary;
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            InputSystem.EnableDevice(_keyboard);
+            _switcher = Object.FindFirstObjectByType<ControlSwitcher>();
+            GameServices.Clock.SeekTo((P1Summer() + 0.5) * GameServices.Config.SecondsPerDay);
+            yield return Frames(60);
+            _field = Object.FindFirstObjectByType<PlantField>();
+            _field.RefreshAppearance();
+        }
+
+        static int P1Summer() => HiddenHarbours.Tests.Support.PlateCalendar.ElapsedDay(GameServices.Config, Season.HighSummer, 5);
+        static IEnumerator Frames(int n) { while (n-- > 0) yield return null; }
+        void Hold(params Key[] held) { _keyboard.MakeCurrent(); InputSystem.QueueStateEvent(_keyboard, new KeyboardState(held)); }
+        IEnumerator Keys(int frames, params Key[] held) { Hold(held); yield return Frames(frames); }
+
+        List<Vector2> Of(string key, bool patch) => _field.Placements()
+            .Where(p => p.species.SpeciesKey == key && (p.group != null && p.group.Role == PlantRole.Patch) == patch && (patch || p.stage == 0))
+            .Select(p => p.root).ToList();
+
+        /// <summary>The place where a run east goes through most of these and meets nothing solid.</summary>
+        static Vector2 Run(List<Vector2> roots, float before, float after, float rise, List<Vector2> dull)
+        {
+            Vector2 best = Vector2.zero; float bestScore = float.MinValue;
+            var filter = new ContactFilter2D { useTriggers = false };
+            var hits = new List<RaycastHit2D>();
+            foreach (var root in roots)
+            {
+                Vector2 line = root + Vector2.up * rise, from = line + Vector2.left * before;
+                if (Physics2D.CircleCast(from, 0.9f, Vector2.right, filter, hits, before + after) > 0) continue;
+                if (Physics2D.OverlapCircle(line + Vector2.down * 2.5f, 2f, filter, new List<Collider2D>()) > 0) continue;
+                float score = roots.Count(r => Mathf.Abs(r.y + rise - line.y) < 0.5f && r.x > from.x && r.x < line.x + after * 0.6f);
+                score -= 0.4f * dull.Count(r => r.x > from.x - 1 && r.x < line.x + after && r.y < line.y && r.y > line.y - 3f);
+                if (score > bestScore) { bestScore = score; best = line; }
+            }
+            Assert.That(bestScore, Is.GreaterThan(float.MinValue), "no open run");
+            return best;
+        }
+
+        void Put(Transform who, Vector2 at, float compass)
+        {
+            var body = who.GetComponent<Rigidbody2D>();
+            who.SetPositionAndRotation(new Vector3(at.x, at.y, who.position.z), Quaternion.Euler(0, 0, -compass));
+            if (body != null) { body.position = at; body.rotation = -compass; body.linearVelocity = Vector2.zero; body.angularVelocity = 0; }
+            Physics2D.SyncTransforms();
+        }
+
+        IEnumerator GetOn(string name)
+        {
+            var machine = GameObject.Find(name).GetComponent<VehicleController>();
+            var door = machine.GetComponent<VehicleDoor>();
+            for (int i = 0; i < 30 && _switcher.Mode != ControlMode.Driving; i++)
+            {
+                Put(GameServices.PlayerTransform, door.DoorWorldPosition, 0);
+                yield return Keys(3); yield return Keys(3, Key.E); yield return Keys(8);
+            }
+            Assert.AreEqual(ControlMode.Driving, _switcher.Mode, name);
+            _machine = machine;
+        }
+        VehicleController _machine;
+
+        IEnumerator GetOff()
+        {
+            yield return Keys(80, Key.Space); yield return Keys(3, Key.E); yield return Keys(6);
+            Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode);
+            _machine = null;
+        }
+
+        IEnumerator Shoot(string name, Vector2 at, float before, int frames, params Key[] held)
+        {
+            bool riding = _machine != null;
+            if (riding) { yield return Keys(80, Key.Space); Put(_machine.transform, at + Vector2.left * before, 90); yield return Keys(60, Key.Space); }
+            else { Put(GameServices.PlayerTransform, at + Vector2.left * before, 0); yield return Keys(60); }
+            Hold();
+            string folder = Path.Combine(Output, name); Directory.CreateDirectory(folder);
+            Camera camera = Camera.main; var target = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+            var image = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+            HudScreen.Override(new Vector2Int(1280, 720));
+            camera.targetTexture = target; Time.captureFramerate = 25;
+            yield return Frames(12);
+            try
+            {
+                for (int i = 0; i < frames; i++)
+                {
+                    Hold(i < 6 ? new Key[0] : held);
+                    yield return null;
+                    RenderTexture.active = target; image.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); RenderTexture.active = null;
+                    File.WriteAllBytes(Path.Combine(folder, $"{i:0000}.jpg"), image.EncodeToJPG(93));
+                }
+            }
+            finally
+            {
+                camera.targetTexture = null; Time.captureFramerate = 50; Hold();
+                Object.Destroy(target); Object.Destroy(image);
+            }
+            Log($"{name}: from {at + Vector2.left * before} to {(riding ? _machine.transform.position : GameServices.PlayerTransform.position)}");
+        }
+
+        static void Log(string text) { Debug.Log("[PlantFilm] " + text); File.AppendAllText(Path.Combine(Output, "log.txt"), text + "\n"); }
+
+        [UnityTest, Timeout(1500000)]
+        public IEnumerator Film()
+        {
+            yield return Open();
+            Time.captureFramerate = 50;
+            var roses = Of("WildRose", false).Concat(Of("WildRose", true)).ToList();
+            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, roses), ferns = Run(Of("OstrichFern", true).Concat(Of("Bracken", true)).ToList(), 6f, 8f, .3f, roses);
+            Vector2 daisies = Run(Of("OxeyeDaisy", true), 6f, 8f, .3f, roses);
+            // Behind a rose bush, close along its upper edge.
+            Vector2 rose = Run(Of("WildRose", true), 5f, 5f, 1.0f, new List<Vector2>());
+            yield return Shoot("1-walk-lupins", lupins, 4f, 100, Key.D);
+            yield return Shoot("2-run-lupins", lupins, 5f, 70, Key.D, Key.LeftShift);
+            yield return Shoot("3-walk-behind-rose", rose, 3f, 80, Key.D);
+            yield return GetOn(StPetersMachines.QuadName);
+            yield return Shoot("4-quad-lupins", lupins, 6f, 90, Key.W);
+            yield return Shoot("5-quad-ferns", ferns, 6f, 70, Key.W);
+            yield return Shoot("6-quad-rose", rose + Vector2.down * .55f, 5f, 70, Key.W);
+            yield return GetOff();
+            yield return GetOn(StPetersMachines.EnduroName);
+            yield return Shoot("7-bike-daisies", daisies, 6f, 70, Key.W);
+        }
+
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator Numbers()
+        {
+            yield return Open();
+            foreach (var row in _field.Placements().GroupBy(p => (p.species.SpeciesKey, p.group != null ? p.group.Role.ToString() : "single")).OrderByDescending(g => g.Count()))
+                Log($"count {row.Key.SpeciesKey} {row.Key.Item2} {row.Count()}");
+            Log($"plants {_field.PlantCount} chunks {_field.ChunkCount}");
+            var off = typeof(PlantField).Assembly.GetType("HiddenHarbours.Art.PlantGiveRunner")?.GetProperty("Off");
+            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, new List<Vector2>());
+            foreach (var (name, at) in new[] { ("heath", lupins), ("village", new Vector2(6f, 24f)) })
+            {
+                Put(GameServices.PlayerTransform, at, 0);
+                yield return Frames(120);
+                for (int round = 0; round < 8; round++)
+                {
+                    bool without = round % 2 == 1; off?.SetValue(null, without);
+                    yield return Frames(30);
+                    yield return Measure($"{name} {(off == null ? "as it was" : without ? "off" : "on")}", at);
+                }
+                off?.SetValue(null, false);
+            }
+        }
+
+        IEnumerator Measure(string name, Vector2 at)
+        {
+            var main = ProfilerRecorder.StartNew(ProfilerCategory.Internal, "Main Thread", 400);
+            var render = ProfilerRecorder.StartNew(ProfilerCategory.Internal, "Render Thread", 400);
+            var draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count", 400);
+            var give = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "PlantGive", 400);
+            var gpu = new List<double>(); var timing = new FrameTiming[1];
+            // Pacing to and fro through the patch, so the work is done and not only stood in.
+            for (int i = 0; i < 360; i++)
+            {
+                Hold(i / 60 % 2 == 0 ? Key.D : Key.A);
+                FrameTimingManager.CaptureFrameTimings();
+                yield return null;
+                if (FrameTimingManager.GetLatestTimings(1, timing) > 0 && timing[0].gpuFrameTime > 0) gpu.Add(timing[0].gpuFrameTime);
+            }
+            Hold();
+            string Mid(ProfilerRecorder r, double unit)
+            {
+                if (!r.Valid || r.Count == 0) return "-";
+                var v = new List<ProfilerRecorderSample>(); r.CopyTo(v); var s = v.Select(x => x.Value / unit).OrderBy(x => x).ToList();
+                return $"{s[s.Count / 2]:0.000}/{s[(int)(s.Count * .95)]:0.000}";
+            }
+            gpu.Sort();
+            Log($"{name}: main {Mid(main, 1e6)} render {Mid(render, 1e6)} gpu {(gpu.Count > 0 ? gpu[gpu.Count / 2].ToString("0.000") : "-")} give {Mid(give, 1e6)} ms (middle/95 %), draws {Mid(draws, 1)}");
+            main.Dispose(); render.Dispose(); draws.Dispose(); give.Dispose();
+        }
+    }
+}
+#endif

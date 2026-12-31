@@ -197,10 +197,10 @@ namespace HiddenHarbours.Art.Editor
             return tex;
         }
         // The narrowest uncompressed format that keeps every channel HiddenHarboursPlant.shader reads, byte for byte
-        // (art bible §9.2: Compression None). It reads all of unlit (rgba) and normal (rgb); r (sky) and g (through)
-        // of light, never b (height); and only the part of detail, which the swizzle above has moved to r.
+        // (art bible §9.2: Compression None). It reads all of unlit (rgba) and normal (rgb); r (sky), g (through) and b (height)
+        // of light; and only the part of detail, which the swizzle above has moved to r.
         // Block formats need whole 4x4 blocks and change pixels: BC7 moved a quarter of the drawn albedo texels.
         static TextureImporterFormat StandaloneFormat(string channel) =>
-            channel == "light" ? TextureImporterFormat.RG16 : channel == "detail" ? TextureImporterFormat.R8 : TextureImporterFormat.RGBA32;
+            channel == "detail" ? TextureImporterFormat.R8 : TextureImporterFormat.RGBA32;
     }
 }

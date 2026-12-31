@@ -71,6 +71,7 @@ namespace HiddenHarbours.Art
             renderer.Configure(ToSetup(def, scheme));
             HullSunShadowCaster.Fit(host);
             HullLampShadowCaster.Fit(host);
+            PlantMover.FitMachine(host, def);
             if (def.HeadLenses != null && def.HeadLenses.Length != 0 && host.transform.parent != null)
             {
                 var lamps = host.GetComponent<RoadLamps>() ?? host.AddComponent<RoadLamps>();
@@ -154,6 +155,7 @@ namespace HiddenHarbours.Art
                 }
             }
 
+            PlantMover.Remove(host);
             var lamps = host.GetComponent<RoadLamps>();
             if (lamps != null) lamps.Clear();
             if (vehicle != null) Destroy(vehicle);

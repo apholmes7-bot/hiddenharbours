@@ -43,6 +43,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Art.NavLightLookDef", new[] { "navlight_look" } },
             { "HiddenHarbours.Art.PlantGroupDef", new[] { "plant_group" } },
             { "HiddenHarbours.Art.PlantClumpDef", new[] { "plant_clump" } },
+            { "HiddenHarbours.Art.PlantGiveDef", new[] { "plant_give" } },
             { "HiddenHarbours.Art.PlantSpeciesDef", new[] { "plant", "shoreplant" } },
             { "HiddenHarbours.Art.SeaweedDef", new[] { "decor" } },
             { "HiddenHarbours.Art.SetPieceDef", new[] { "harbour", "prop", "station", "structure" } },

@@ -24,6 +24,7 @@ namespace HiddenHarbours.Art
             YSortSprite sort = host.GetComponent<YSortSprite>();
             if (sort == null) sort = host.AddComponent<YSortSprite>();
             sort.Dynamic = true;
+            PlantMover.Fit(host);
         }
     }
 }
