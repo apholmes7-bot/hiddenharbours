@@ -1,7 +1,7 @@
 'use strict';
 /* scene.cjs: a floor at any heading with pieces, goods and people on it, put together the way the game would: every picture is drawn whole,
    back to front by its sort point. Nothing is cut to fit. People: character/rig13 as it is (rig 12's bodies and clips and more). */
-const { MARKS23, RATTLE } = require('./marks.cjs'), LINES = Object.assign({}, require('./pieces.cjs').PIECES, require('./lines.cjs').LINES, MARKS23), D = require('./draw.cjs'), B = require('../bake.cjs'), P = require('./pieces.cjs'), I = require('../../catch-storage-1/lib/img.cjs'), F = require('../../nmc-rooms-1/lib/people.cjs'), RAMP = require('./ramps.cjs');
+const { MARKS23, RATTLE } = require('./marks.cjs'), LINES = Object.assign({}, require('./pieces.cjs').PIECES, require('./lines.cjs').LINES, MARKS23, require('./power.cjs').POWER), D = require('./draw.cjs'), B = require('../bake.cjs'), P = require('./pieces.cjs'), I = require('../../catch-storage-1/lib/img.cjs'), F = require('../../nmc-rooms-1/lib/people.cjs'), RAMP = require('./ramps.cjs');
 /* the finished sheets, as they lie in sprites/: bake first */
 let A = null; const art = () => { if (!A) { const J = JSON.parse(require('fs').readFileSync(__dirname + '/../data/pieces.json', 'utf8')).pieces; A = {}; for (const k of Object.keys(J)) { let sheet = null; A[k] = { data: J[k], get sheet() { return sheet || (sheet = I.read(__dirname + '/../sprites/' + k + '.png')); } }; } } return A; };
 function pic(key, state, h) { const a = art()[key], c = a.data.cell, j = a.data.rows.indexOf(state); if (j < 0) throw new Error(key + ' has no state ' + state); const im = I.sub(a.sheet, h * c.w, j * c.h, c.w, c.h); im.px = a.data.pivot.x; im.py = a.data.pivot.y; return im; }
@@ -34,9 +34,11 @@ function line(s, f, de, dn) { const S0 = s; de = de || 0; dn = dn || 0; s = { pi
 /* the two lines of step 4, all Mark 1, on the shelter's 12 x 5 squares: [piece, its state, e, n, own turn, who works there] */
 const FISH = [['scaleMark1', 'run', -4.5, 1, 0], ['beltStraight', 'run', -2.5, 1, 0], ['filletMark1', 'run', -0.5, 0.5, 0], ['beltStraight', 'run', 1.5, 1, 0], ['packMark1', 'run', 4, 0.5, 0], ['crank', 'half', -2.5, 0, 0], ['iceHand', 'full', 2.5, -1.5, 2]];
 const CANS = [['fillerMark1', 'run', -4, 0.5, 0], ['beltStraight', 'run', -2.5, 1, 0], ['closerMark1', 'run', -1, 1, 0], ['beltStraight', 'run', 0.5, 1, 0], ['cookerMark1', 'run', 2.5, 0.5, 0], ['beltEnd', 'run', 4.5, 1, 0], ['crank', 'half', 0.5, 0, 0]];
-const setUp = (s, L, f) => { for (const [k, st, e, n, o] of L) s.piece(k, st === 'run' ? 'run' + f % (/Mark[23]/.test(k) ? 4 : 8) : st === 'half' ? 'half' + (7 - f % 8) : st, e, n, o); return s; };
+const setUp = (s, L, f) => { for (const [k, st, e, n, o] of L) s.piece(k, st === 'run' ? 'run' + f % (/Mark[23]|motor|generator/.test(k) ? 4 : 8) : st === 'half' ? 'half' + (7 - f % 8) : st, e, n, o); return s; };
 const onBelt = (s, list, f) => { for (const [k, e, n] of list) s.goods('fishTray', k, e + f / 16, n, P.TOP); return s; };
 /* the same line in Mark 2 and in Mark 3, with a corner and an end */
 const MARK = (m) => [['beltStraight', -5.5, 1, 0], ['closer', -4, 1, 0], ['beltStraight', -2.5, 1, 0], ['pack', 0, 0.5, 0], ['beltStraight', 2.5, 1, 0], ['beltRight', 3.5, 1, 0], ['beltStraight', 3.5, 0, 2], ['beltEnd', 3.5, -1, 2]].map(([k, e, n, o]) => [k + 'Mark' + m, 'run', e, n, o]);
-const TWO = MARK(2), THREE = MARK(3);
-module.exports = { TWO, THREE, RATTLE, FISH, CANS, setUp, onBelt, scene, line, pic, art, I, D, P, F };
+/* the Mark 2 line again, turned by a motor; its cable lies along the row before it */
+const LEAD = [...[-5.5, -4.5, -3.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5].map((e) => ['straight', e, -1, 0]), ['tee', -2.5, -1, 4], ['end', 4.5, -1, 0]];
+const TWO = MARK(2), THREE = MARK(3), POWERED = TWO.concat([['motor', 'run', -2.5, 0, 0], ['dialPost', 'need3', 5.5, -1, 0]]);
+module.exports = { LEAD, POWERED, TWO, THREE, RATTLE, FISH, CANS, setUp, onBelt, scene, line, pic, art, I, D, P, F };

@@ -1,6 +1,6 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 121 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
+The kit is `docs/art/rigs/working-floor-1/`: 135 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
 **No game test, no editor and no import has been run.** `NOW.md` puts a plain grey test first; the director approved going on without it on 2026-12-31.
 
 ## The pictures
@@ -109,7 +109,7 @@ Hands, goods in and goods out are in the data too, under `hands` and `goods`. No
 | `turnLarge` | 114 x 74 | 57, 37 | left, right | one picture for each way; lies under the piece |
 | `answerSign` | 14 x 13 | 7, 12 | fits, blocked | the same in every column; its foot goes 0.35 m above the piece |
 
-- **Ghosts:** `ghost_<piece>` for every piece that stands on squares; rows `fits` and `blocked`, same cell and pivot as the piece. 3.4 MB packed for all 35. Draw a ghost in front of what stands on the same squares, with `chalkSquare` `fits` or `blocked` under each square and `answerSign` above.
+- **Ghosts:** `ghost_<piece>` for every piece that stands on squares; rows `fits` and `blocked`, same cell and pivot as the piece. 3.5 MB packed for all 40. Draw a ghost in front of what stands on the same squares, with `chalkSquare` `fits` or `blocked` under each square and `answerSign` above.
 - **Pushing:** `push` in each piece's data gives four places: where the feet go, the way to look, and where both hands touch. The piece moves one square the way the person looks. `pushPlace` marks them; leave out a mark whose place is blocked.
 - **Turning:** `turnSmall` for 1 x 1 pieces, `turnLarge` for 2 x 1. Pieces turn by quarters on their floor, so a 2 x 1 piece turned once needs its pivot half a square over in both directions to stay on whole squares. Which half is the game side's rule to set.
 - **Flat marks** lie on the floor under everything. Marks may show for eight headings; the sign is the same in all.
@@ -221,7 +221,7 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 - **Two lanes:** `lanes` gives them, 0.24 m either side of the middle of the row, for Mark 3. Two trays fit side by side.
 - **Mark 3 corners:** the inner lane is the shorter way round. Turn both lanes in the same time, so that they keep step with the arrows.
 - **Mark 3 packing machine** has a gap for its operator, a square wide in the middle of the front. `blocks` is a list of boxes, as for the scale.
-- **Operator:** `stands` is where. A Mark 3 without anybody there should hold its row; when it may run is the game side's rule.
+- **Operator:** `stands` is where. A Mark 3 stands still while nobody is there: hold its row (settled by the director, 2026-12-31).
 - **Goods before and behind:** as for Mark 1. Ghosts are there too. None may be mirrored.
 
 ## Worn, stopped, being mended
@@ -258,18 +258,50 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 - **Rattle:** `rattle` gives four small steps in whole pixels, 125 ms each. Move the piece, its wear and its goods by them together while it is worn.
 - **Under `stopped` and `mending`** always show the row in `over`. Under another row the patches do not fit the arrows.
 - The person mending stands where the machine's worker stands.
-- The scale, fillet table, ice bin, filler and cooker have no wear pictures; they were not asked for.
+- The scale, fillet table, ice bin, filler and cooker have no wear pictures yet. The director wants them, after step 8.
+
+## Power
+
+| Sheet | Squares | Cell | Pivot | Rows | Packed |
+|---|---|---|---|---|---|
+| `generator` | 1 x 1 | 38 x 51 | 19, 40 | still, run0 to run3 | 76 KB |
+| `generatorPuff` | - | 12 x 23 | 6, 22 | puff0 to puff3 | 9 KB |
+| `fuelCan` | - | 38 x 27 | 19, 21 | stand, pour | 16 KB |
+| `generatorPad` | 1 x 2 | 70 x 48 | 35, 25 | clean, oily | 53 KB |
+| `cable` | 1 x 1 | 36 x 26 | 18, 14 | straight, bend, tee, end | 29 KB |
+| `motor` | 1 x 1 | 38 x 43 | 19, 31 | still, run0 to run3 | 64 KB |
+| `switchBox` | - | 24 x 78 | 12, 75 | off, on | 29 KB |
+| `dialPost` | 1 x 1 | 28 x 60 | 14, 52 | none, need0, need1, need2, need3, full, over1, over2 | 105 KB |
+| `dialWall` | - | 28 x 57 | 14, 52 | none, need0, need1, need2, need3, full, over1, over2 | 100 KB |
+
+| Piece | To do | Place | Looks |
+|---|---|---|---|
+| Generator | pull the cord, fill the tank | +0.00, -0.78 | N |
+| Motor | switch on or off | +0.00, -0.80 | N |
+| Switch box | throw the switch | +0.00, -0.60 | N |
+| Dial, on a post | read it | +0.00, -0.86 | N |
+| Dial, on a wall | read it | +0.00, -0.60 | N |
+
+- **Generator:** `run0` to `run3`, 125 ms, in step with the belts. `points.smoke` is the mouth of its pipe: play `generatorPuff` there, 180 ms a row, then nothing for 360 ms. The puffs are whole pixels and the same in every column. The cable leaves at `points.cable`, at the back.
+- **Pad:** 1 x 2, its back edge against the outside wall. The generator stands on the back square, the front one is for the person. One pad a generator; they join side by side. `oily` for one that has run a while. Draw it as ground, under everything; nothing on it is raised.
+- **Fuel can:** carried by the handle like other goods. `pour` is for the moment of filling.
+- **Motor:** not in the brief. Every line piece is turned by the axle below it, so a cable needs something that turns the axle. It stands on the crank's square, and `power` is the crank's own point. The crank stays the way without fuel.
+- **Cable:** one square a picture, on the floor, drawn as ground; one walks over it and pieces may stand on it. `ends` says which sides each row joins: `straight` W and E, `bend` W and S, `tee` W, E and S, `end` W alone, with its plug. Turn by quarters for the rest. How it passes a wall is the game side's rule; no hole is drawn.
+- **Switch box:** hangs on a wall like `nailWall`, up to 2.75 m, so the wall has to be that high or the bracket stands over its top. `points.townLeft` and `townRight` are where the two wires from the town end; the wires themselves are the game's to draw, two pixels thick. The cable goes on from `points.cable`.
+- **Dial:** `none` is no power at all, the pointer hangs down. Then `need0` to `need3` as more of the supply is needed, `full` on the black bar, `over1` and `over2` in the red. Position says it, not colour. Need divided by supply: up to 0.15, 0.4, 0.65, 0.9, 1.0, 1.2, more. These steps are a proposal; the numbers belong in the game's data.
+- **Blocks:** generator and motor their whole square, the post dial only its foot; pad, cable and what hangs on a wall nothing.
+- None may be mirrored but the puffs. No piece has a lamp.
 
 ## Load only what is built
 
 Settled by the director on 2026-12-31: the game loads only the sheets of pieces the player has built, not the whole kit.
 
 - A piece needs its own sheet, `over_` where there is one, and the goods that ride on it. `wear_` only once it is worn, `ghost_` only while the clipboard is in the hand, `glow_` only at night, one shelter.
-- The whole kit is 24.5 MB packed, 98 MB unpacked. The first line with one shelter is about 2 MB and 9 MB.
+- The whole kit is 25.2 MB packed, 101 MB unpacked. The first line with one shelter is about 2 MB and 9 MB.
 
 ## Outside this folder, not touched
 
-- The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet. Cutting, weighing, filling cans, turning the closer and feeding the fire, working levers and mending borrow the same two.
+- The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet. Cutting, weighing, filling cans, turning the closer and feeding the fire, working levers, mending, pulling the generator's cord, pouring fuel and throwing the switch borrow the same two.
 - A pushing pose, asked for below.
 - Rows for these pieces in the set-piece catalogue, and ids. None are proposed here.
 

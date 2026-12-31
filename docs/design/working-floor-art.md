@@ -45,7 +45,7 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 ## Marks 2 and 3
 
 - **Mark 2** is what a tinsmith adds: riveted grey tin, iron legs, a black belt with double arrowheads that runs twice as fast. The machine does the closing and icing; a person feeds it.
-- **Mark 3** is the proud one: blue cast iron, brass edges, two lanes with a brass line between. It still wants somebody at its red levers. Old foundry work, never sleek.
+- **Mark 3** is the proud one: blue cast iron, brass edges, two lanes with a brass line between. It still wants somebody at its red levers, and stands still without them. Old foundry work, never sleek.
 - A filled can wears a band of blue paper, so it is told from an open one at a glance.
 
 ## Wear
@@ -55,6 +55,13 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 - **Being mended:** a canvas patch, new pale wood, a red tool box. The flag stays up until it is done.
 - Wear tells of care, not of ruin. A mended machine looks well kept again.
 
+## Power
+
+- First the crank and its weight. Then a small fuel generator outside the wall, then more of them side by side. On the mainland the town's cable comes to a switch box instead.
+- The generator is a ribbed little engine with a flywheel, a pull cord, a green tank and a rusty pipe. It shakes and puffs. It stands outside because it is loud and smells.
+- A cable on the floor runs to a motor on the crank's own square. One sees where the power goes.
+- One plain dial: the pointer climbs as more is needed. At the black bar it is just enough; in the red it is too much. It can be read without colour.
+
 ## Steps
 
 | Step | What | State |
@@ -63,8 +70,8 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 | 2 | The open shelter it stands in, 12 x 5 m | drawn |
 | 3 | While moving things: chalk squares, fits and does not fit, pushing, the turning arrow | drawn; the pushing pose is a stand-in, the real one is asked for in the intake list |
 | 4 | The first fish line, then the can line | drawn, approved by the director on 2026-12-31 |
-| 5 | Marks 2 and 3, worn, stopped, being mended | drawn |
-| 6 | Power | not begun |
+| 5 | Marks 2 and 3, worn, stopped, being mended | drawn, approved by the director on 2026-12-31; the other machines get wear after step 8 |
+| 6 | Power: generator, fuel can, pad, cable, switch box, motor, dial | drawn |
 | 7 | Plant and Works, the two larger buildings | not begun |
 | 8 | Four key scenes | not begun |
 
