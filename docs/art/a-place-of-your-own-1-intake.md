@@ -19,6 +19,7 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `chopBlock` | 1 x 1 | 42 x 51 | only, billet, split | 0.08 MB | 0.25 MB |
 | `mower` | 1 x 1 | 42 x 51 | only, rusty | 0.08 MB | 0.16 MB |
 | `sawBuck` | 2 x 1 | 64 x 58 | empty, stem, sawn | 0.14 MB | 0.42 MB |
+| `scythe` | 1 x 1 | 48 x 56 | only | 0.10 MB | 0.10 MB |
 | `pots` | 2 x 1 | 60 x 59 | only | 0.14 MB | 0.14 MB |
 | `netRail` | 3 x 1 | 94 x 94 | only | 0.34 MB | 0.34 MB |
 | `bed` | 3 x 1 | 96 x 70 | bare, sown, potato / carrot / cabbage x s1, s2, s3, ripe | 0.26 MB | 3.59 MB |
@@ -37,6 +38,12 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `boatTrestle` | 4 x 2 | 118 x 89 | empty, boat | 0.40 MB | 0.80 MB |
 | `flowerTub` | 1 x 1 | 24 x 30 | only | 0.03 MB | 0.03 MB |
 | `shedSmall` | 5 x 4 | 194 x 182 | shut, open | 1.62 MB | 2.96 MB |
+| `shedRoomSmall` | 5 x 4 | 178 x 164 | day, lit | 1.11 MB | 2.00 MB |
+| `storeShelf` | 2 x 1 | 68 x 87 | empty, low, half, full | 0.23 MB | 0.90 MB |
+| `storeHooks` | 1 x 1 | 44 x 70 | empty, low, half, full | 0.12 MB | 0.47 MB |
+| `storeBins` | 2 x 1 | 66 x 67 | empty, low, half, full | 0.17 MB | 0.67 MB |
+| `storeSalt` | 1 x 1 | 46 x 54 | empty, low, half, full | 0.09 MB | 0.38 MB |
+| `storeChest` | 1 x 1 | 44 x 47 | shut, empty, low, half, full | 0.08 MB | 0.39 MB |
 | `square` | 1 x 1 | 48 x 32 | free, fits, no, stand | 0.05 MB | 0.19 MB |
 | `string` | 1 x 1 | 34 x 24 | only | 0.03 MB | 0.03 MB |
 | `stringStake` | 1 x 1 | 34 x 24 | only | 0.03 MB | 0.03 MB |
@@ -58,7 +65,7 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `bramble` | 3 x 2 | 96 x 65 | whole, half, loose, gone | 0.02 MB | 0.10 MB |
 | `brush` | 3 x 1 | 102 x 62 | loose | 0.02 MB | 0.02 MB |
 
-Memory is uncompressed, night and snow pictures included; all of it together is 34.3 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
+Memory is uncompressed, night and snow pictures included; all of it together is 39.2 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
 `camperRoom` uses the camper's own pivot.
 
 Only the camper's present state need be loaded: about 1.6 MB with its night and snow pictures.
@@ -112,6 +119,18 @@ Empty (`null`) means not set.
 - Walls between the player and the room are cut low, and there is no ceiling. Each heading is its own picture.
 - Standing places are in `pieces.json` under `camperRoom`: bed, stove, sink, table, chest, door. The clear floor is about 2 x 1.2 m, room for one person.
 - `warm_lit` is the evening: lamp on the table, fire in the stove.
+
+## Inside the sheds
+- **The small shed:** put `ShedRoomSmall` at the shed's own point and hide the shed. 4 x 3 squares, floor 0.17 m up (4 pixels). The first square's south-west corner, the door's square and the lamps are in `pieces.json` under `shedRoomSmall`.
+- **The 8 x 6 shed** and its inside are drawn in pull request 2033 (`room` pictures, floor 0.3 m up) and are not drawn again here. In sheet 10 it is a stand-in with that shed's doors, window and floor.
+  That kit has its inside for two headings, south and east. If a lot with that shed lies at another heading, that kit needs more pictures.
+- **Stores:** `storeShelf` and `storeBins` take 2 x 1 squares, `storeHooks`, `storeSalt` and `storeChest` one. States `empty, low, half, full`; the chest also `shut`. Each stands on its own feet, so none hangs in the air where a wall is cut away.
+- **What is in them** is only a sign of how full they are. The bins always show potatoes, carrots and cabbage, whatever is stored.
+- **Seen from behind:** when the shed lies with a store's back to the player, the store hides what is in it. Show how full it is in words there.
+- **Rule for the player's layout:** nothing on the door's square, and from the door one must be able to walk to a square in front of each store. `wrong()` in `lib/store.cjs` does exactly this.
+- **Light:** the lantern hangs on the north and the south wall, and only the one on a standing wall is drawn. `_emit` has it.
+- `workBench`, `toolRack`, `crateBarrel`, `pots` stand inside as well as out.
+- **`scythe`** leans north, on whatever stands on the next square. A mowing movement with a scythe is missing in the character rig.
 
 ## Things the game side should know
 - The game already has a camper: the long one on Ginny's lot (`home.ginny_lot_camper`), with a room inside. This lot's camper is a shorter, 16 ft one, 6 x 2 squares with the drawbar.

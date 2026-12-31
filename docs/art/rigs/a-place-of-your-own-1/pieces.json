@@ -1808,6 +1808,49 @@
    ],
    "bytesOneState": 42744
   },
+  "scythe": {
+   "name": "Old scythe",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.8,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0.2,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0.1,
+    0.06,
+    0.8
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 29,
+    "h": 56,
+    "px": 19,
+    "py": 52
+   },
+   "largest": [
+    31,
+    56
+   ],
+   "bytesOneState": 39332
+  },
   "sawBuck": {
    "name": "Saw buck",
    "squares": [
@@ -2109,6 +2152,7 @@
     1.58
    ],
    "smoke": null,
+   "floorHeight": 0.68,
    "pictureFront": {
     "w": 140,
     "h": 76,
@@ -2120,6 +2164,400 @@
     127
    ],
    "bytesOneState": 370272
+  },
+  "shedRoomSmall": {
+   "name": "Inside the small shed",
+   "squares": [
+    5,
+    4
+   ],
+   "height": 2.4,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -2.12,
+     2.12,
+     1.64,
+     1.7
+    ],
+    [
+     -2.12,
+     -2,
+     -1.42,
+     1.7
+    ],
+    [
+     2,
+     2.12,
+     -1.42,
+     1.7
+    ],
+    [
+     -2.12,
+     0.2,
+     -1.42,
+     -1.3599999999999999
+    ],
+    [
+     1.04,
+     2.12,
+     -1.42,
+     -1.3599999999999999
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "door": {
+     "at": [
+      0.62,
+      -0.9599999999999999
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": [
+    [
+     0.5,
+     1.41,
+     1.72
+    ],
+    [
+     -0.2,
+     -1.13,
+     1.72
+    ]
+   ],
+   "smoke": null,
+   "room": {
+    "squares": [
+     4,
+     3
+    ],
+    "southWest": [
+     -2,
+     -1.3599999999999999
+    ],
+    "doorSquares": [
+     [
+      2,
+      0
+     ]
+    ]
+   },
+   "floorHeight": 0.17,
+   "pictureFront": {
+    "w": 140,
+    "h": 117,
+    "px": 70,
+    "py": 86
+   },
+   "largest": [
+    172,
+    160
+   ],
+   "bytesOneState": 688400
+  },
+  "storeShelf": {
+   "name": "Shelves",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.95,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -1,
+     1,
+     0,
+     0.48
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.2,
+    0.8
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 64,
+    "h": 53,
+    "px": 32,
+    "py": 52
+   },
+   "largest": [
+    64,
+    83
+   ],
+   "bytesOneState": 109560
+  },
+  "storeHooks": {
+   "name": "Hooks",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.75,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -0.5,
+     0.5,
+     0.1,
+     0.48
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    0.1,
+    1.45
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 32,
+    "h": 51,
+    "px": 16,
+    "py": 52
+   },
+   "largest": [
+    32,
+    64
+   ],
+   "bytesOneState": 49080
+  },
+  "storeBins": {
+   "name": "Bins",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.05,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -1,
+     1,
+     -0.3,
+     0.48
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.3,
+    0.5
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 64,
+    "h": 40,
+    "px": 32,
+    "py": 34
+   },
+   "largest": [
+    64,
+    65
+   ],
+   "bytesOneState": 89456
+  },
+  "storeSalt": {
+   "name": "Salt box",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.15,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -0.46,
+     0.46,
+     -0.3,
+     0.46
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.28,
+    0.6
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 32,
+    "h": 44,
+    "px": 16,
+    "py": 38
+   },
+   "largest": [
+    41,
+    52
+   ],
+   "bytesOneState": 49240
+  },
+  "storeChest": {
+   "name": "Chest",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.95,
+   "headings": 8,
+   "states": [
+    "shut",
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -0.46,
+     0.46,
+     -0.24,
+     0.4
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.24,
+    0.46
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 34,
+    "h": 37,
+    "px": 17,
+    "py": 32
+   },
+   "largest": [
+    38,
+    45
+   ],
+   "bytesOneState": 40072
   },
   "grassTall": {
    "name": "Long grass, tall",

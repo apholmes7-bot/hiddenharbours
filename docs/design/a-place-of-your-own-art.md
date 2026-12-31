@@ -30,7 +30,8 @@ The ground, the camera and the camper's place are the same in all four, so the e
 - There is a way to work up what was cleared, but the player does not have it at the start. Until then it lies in a heap.
 - Cleared ground slowly grows grass again. A lawnmower keeps it down.
 - The player finds the mower rusty and mends it, and builds the saw buck at the work bench. The mower lies in the lot's long grass, because the small shed is not there yet at the start.
-- Tall grass is too much for the mower. It is cut by hand first.
+- Tall grass is too much for the mower. It is cut by hand first, with an old scythe that leans on the camper from the first morning.
+- The shed's inside: shelves, hooks, bins, a salt box and a chest, set down on squares by the player, each from empty to full.
 
 ## Working up what was cleared (a proposal, not decided)
 | What lies there | What it needs | What comes of it |

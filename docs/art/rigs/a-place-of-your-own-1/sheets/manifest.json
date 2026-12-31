@@ -381,6 +381,38 @@
    "bytesAllStates": 171360,
    "bytesOneState": 85680
   },
+  "scythe": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    48,
+    56
+   ],
+   "pivot": [
+    24,
+    52
+   ],
+   "pivotUnity": [
+    0.5,
+    0.071429
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    192,
+    112
+   ],
+   "states": {
+    "only": {
+     "colour": "OldScythe.png",
+     "snow": "OldScythe_snow.png"
+    }
+   },
+   "bytesAllStates": 107520,
+   "bytesOneState": 107520
+  },
   "sawBuck": {
    "squares": [
     2,
@@ -1132,6 +1164,265 @@
    },
    "bytesAllStates": 3107104,
    "bytesOneState": 1694784
+  },
+  "shedRoomSmall": {
+   "squares": [
+    5,
+    4
+   ],
+   "cell": [
+    178,
+    164
+   ],
+   "pivot": [
+    89,
+    107
+   ],
+   "pivotUnity": [
+    0.5,
+    0.347561
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    712,
+    328
+   ],
+   "states": {
+    "day": {
+     "colour": "ShedRoomSmall_day.png"
+    },
+    "lit": {
+     "colour": "ShedRoomSmall_lit.png",
+     "emit": "ShedRoomSmall_lit_emit.png"
+    }
+   },
+   "bytesAllStates": 2101824,
+   "bytesOneState": 1167680
+  },
+  "storeShelf": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    68,
+    87
+   ],
+   "pivot": [
+    34,
+    65
+   ],
+   "pivotUnity": [
+    0.5,
+    0.252874
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    272,
+    174
+   ],
+   "states": {
+    "empty": {
+     "colour": "StoreShelves_empty.png",
+     "snow": "StoreShelves_empty_snow.png"
+    },
+    "low": {
+     "colour": "StoreShelves_low.png",
+     "snow": "StoreShelves_low_snow.png"
+    },
+    "half": {
+     "colour": "StoreShelves_half.png",
+     "snow": "StoreShelves_half_snow.png"
+    },
+    "full": {
+     "colour": "StoreShelves_full.png",
+     "snow": "StoreShelves_full_snow.png"
+    }
+   },
+   "bytesAllStates": 946560,
+   "bytesOneState": 236640
+  },
+  "storeHooks": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    44,
+    70
+   ],
+   "pivot": [
+    22,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    0.2
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    176,
+    140
+   ],
+   "states": {
+    "empty": {
+     "colour": "StoreHooks_empty.png",
+     "snow": "StoreHooks_empty_snow.png"
+    },
+    "low": {
+     "colour": "StoreHooks_low.png",
+     "snow": "StoreHooks_low_snow.png"
+    },
+    "half": {
+     "colour": "StoreHooks_half.png",
+     "snow": "StoreHooks_half_snow.png"
+    },
+    "full": {
+     "colour": "StoreHooks_full.png",
+     "snow": "StoreHooks_full_snow.png"
+    }
+   },
+   "bytesAllStates": 492800,
+   "bytesOneState": 123200
+  },
+  "storeBins": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    66,
+    67
+   ],
+   "pivot": [
+    33,
+    45
+   ],
+   "pivotUnity": [
+    0.5,
+    0.328358
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    264,
+    134
+   ],
+   "states": {
+    "empty": {
+     "colour": "StoreBins_empty.png",
+     "snow": "StoreBins_empty_snow.png"
+    },
+    "low": {
+     "colour": "StoreBins_low.png",
+     "snow": "StoreBins_low_snow.png"
+    },
+    "half": {
+     "colour": "StoreBins_half.png",
+     "snow": "StoreBins_half_snow.png"
+    },
+    "full": {
+     "colour": "StoreBins_full.png",
+     "snow": "StoreBins_full_snow.png"
+    }
+   },
+   "bytesAllStates": 707520,
+   "bytesOneState": 176880
+  },
+  "storeSalt": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    46,
+    54
+   ],
+   "pivot": [
+    23,
+    41
+   ],
+   "pivotUnity": [
+    0.5,
+    0.240741
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    184,
+    108
+   ],
+   "states": {
+    "empty": {
+     "colour": "StoreSaltBox_empty.png",
+     "snow": "StoreSaltBox_empty_snow.png"
+    },
+    "low": {
+     "colour": "StoreSaltBox_low.png",
+     "snow": "StoreSaltBox_low_snow.png"
+    },
+    "half": {
+     "colour": "StoreSaltBox_half.png",
+     "snow": "StoreSaltBox_half_snow.png"
+    },
+    "full": {
+     "colour": "StoreSaltBox_full.png",
+     "snow": "StoreSaltBox_full_snow.png"
+    }
+   },
+   "bytesAllStates": 397440,
+   "bytesOneState": 99360
+  },
+  "storeChest": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    44,
+    47
+   ],
+   "pivot": [
+    22,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.234043
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    176,
+    94
+   ],
+   "states": {
+    "shut": {
+     "colour": "StoreChest_shut.png",
+     "snow": "StoreChest_shut_snow.png"
+    },
+    "empty": {
+     "colour": "StoreChest_empty.png",
+     "snow": "StoreChest_empty_snow.png"
+    },
+    "low": {
+     "colour": "StoreChest_low.png",
+     "snow": "StoreChest_low_snow.png"
+    },
+    "half": {
+     "colour": "StoreChest_half.png",
+     "snow": "StoreChest_half_snow.png"
+    },
+    "full": {
+     "colour": "StoreChest_full.png",
+     "snow": "StoreChest_full_snow.png"
+    }
+   },
+   "bytesAllStates": 413600,
+   "bytesOneState": 82720
   },
   "square": {
    "squares": [
