@@ -34,7 +34,7 @@ a line by the day, the hour or the weather, or by more than one deed: what that 
 
 | He has | Line | Kept in the save today | Where |
 |---|---|---|---|
-| sold his first shellfish | "You dug it, you carried it, you sold it. That's a whole cannery, and one man in it." | yes | `st_peters.fact.shellfish_sold` |
+| sold his first shellfish | "You dug it, you carried it, you sold it. That's a whole cannery, and one person in it." | yes | `st_peters.fact.shellfish_sold` |
 | bought the dory | "You bought a boat with a hole in her. I admire that, I think." | yes | owned boats: `boat.dory` |
 | painted the dory | "That's a good coat of paint. Rene says you missed a bit, so it must be right." | yes | `st_peters.dory_mend.paint` |
 | mended the dory | "She's done. I'd have put a label on her." | yes | repaired boats: `boat.dory` |

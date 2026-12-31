@@ -53,8 +53,8 @@ MonoBehaviour:
   _reachMeters: 1.2
   _walkAwaySlackMeters: 0.6
   _washLabel: Wash up at the sink
-  _beginLine: He runs the tap and scrubs his hands at the sink.
-  _doneLine: As clean as a sink gets him.
+  _beginLine: You run the tap and scrub your hands at the sink.
+  _doneLine: As clean as a sink gets you.
 --- !u!114 &8979622393243261543
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -624,7 +624,7 @@ namespace HiddenHarbours.Tests.Economy
             license.FeeRecoveryGrantFlag = FrontedFeeGrant.DefaultGrantKey;
             license.FeeRecoveryUsedFlag = RecoveryUsed;
             license.FeeRecoverySellerId = RecoverySeller;
-            license.FeeRecoveryNote = "Put down what you have, child. I'll settle the rest.";
+            license.FeeRecoveryNote = "Put down what you have. I'll settle the rest.";
             return license;
         }
 

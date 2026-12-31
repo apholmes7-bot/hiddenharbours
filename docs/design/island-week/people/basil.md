@@ -36,7 +36,7 @@ a line by the day, the hour or the weather, or by more than one deed: what that 
 | He has | Line | Kept in the save today | Where |
 |---|---|---|---|
 | bought the dory | "She's yours, then. I'll stop looking at her as if she was mine, give me a week." | yes | owned boats: `boat.dory` |
-| been told what the dory needs | "Ask for the plank first. A man who has his plank has started." | yes | `st_peters.dory_supplies.named` |
+| been told what the dory needs | "Ask for the plank first. Anybody who has the plank has started." | yes | `st_peters.dory_supplies.named` |
 | hung the new plank | "That's her old plank gone and yours in. I'd not have cut it finer." | yes | `st_peters.dory_mend.patch_plank` |
 | mended the dory | "I walked down and put my hand on her. I'll say no more than that." | yes | repaired boats: `boat.dory` |
 | kept a fish caught from the dory | "You kept a fish from her. That's all a boat ever wanted." | yes | `st_peters.fact.fish_from_dory` |

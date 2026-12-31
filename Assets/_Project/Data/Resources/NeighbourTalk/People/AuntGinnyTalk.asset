@@ -17,7 +17,7 @@ MonoBehaviour:
   GreetingLeadsUntil: {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
   Lines:
   - Id: ginny.monday
-    Text: 'She''ll not go lower than this all week, child. Get your boots on.'
+    Text: 'She''ll not go lower than this all week. Get your boots on.'
     When:
       Days: 1
       Seasons: 0
@@ -179,7 +179,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0f0c71bd6fce3751d53481e240c39622, type: 2}
     AgainAfterDays: 0
   - Id: ginny.licence_fee_fronted
-    Text: 'That fee''s down in the book under my name, child. I''m not counting, I''m only saying.'
+    Text: 'That fee''s down in the book under my name. I''m not counting, I''m only saying.'
     When:
       Days: 0
       Seasons: 0
@@ -322,7 +322,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 0
   - Id: ginny.muddy
-    Text: 'Wash first, child. The flats can stay out on the step.'
+    Text: 'Wash first. The flats can stay out on the step.'
     When:
       Days: 0
       Seasons: 0

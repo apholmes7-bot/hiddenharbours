@@ -20,13 +20,13 @@ MonoBehaviour:
   ProgressId: island_week.st_peters
   FromHour: 17
   ToHour: 4.5
-  OutsideHoursLine: "You put that dory right yourself, child. Come by this evening. We'll talk then."
+  OutsideHoursLine: "You put that dory right yourself. Come by this evening. We'll talk then."
   AllHoldNote: See Ginny at her cottage from 5 pm to 4:30 am.
   LiveWhileFlag: st_peters.first_week
   SetsFlag: st_peters.ginny_word_completed
   MorningSetsFlag: st_peters.weather_turned
   EndsDemo: 1
-  DemoAfterLine: "There's plenty of fishing here yet, child. Come home for supper."
+  DemoAfterLine: "There's plenty of fishing here yet. Come home for supper."
   PendingUntilFlag: st_peters.weather_turned
   PendingDialogue: {fileID: 11400000, guid: c3f82c125c08472993659b3219517dde, type: 2}
   Opening:
@@ -67,16 +67,16 @@ MonoBehaviour:
   Notes:
   - TextKey: tasks.st_peters.mend_dory
     TaskNote: Mend the dory at the island slip.
-    SpokenHint: "There's good timber in that dory at the slip, child. We're in no hurry off this island."
+    SpokenHint: "There's good timber in that dory at the slip. We're in no hurry off this island."
   - TextKey: tasks.st_peters.cod_licence
     TaskNote: Buy a cod licence at LeBlanc's.
-    SpokenHint: "Get your cod licence sorted, child. Then you can keep a cod for your trouble."
+    SpokenHint: "Get your cod licence sorted. Then you can keep a cod for your trouble."
   - TextKey: tasks.st_peters.fish_from_dory
     TaskNote: "Pier head. Hold {cast}, flick. Keep a fish from the dory."
-    SpokenHint: "Have a fish from that dory you can keep, child. You'll know her better for it."
+    SpokenHint: "Have a fish from that dory you can keep. You'll know her better for it."
   - TextKey: tasks.st_peters.sell_shellfish
     TaskNote: Carry shellfish to the island store and sell them.
-    SpokenHint: "Sell a clam at the store, child. You'll need your shellfish licence to keep one."
+    SpokenHint: "Sell a clam at the store. You'll need your shellfish licence to keep one."
   - TextKey: tasks.st_peters.first_week
     TaskNote: Ginny, day seven after 5pm.
-    SpokenHint: "Stay a little yet, child. There's time to learn this shore before you take on the next. There's music at the tavern of a night. Come see me on the seventh evening."
+    SpokenHint: "Stay a little yet. There's time to learn this shore before you take on the next. There's music at the tavern of a night. Come see me on the seventh evening."
