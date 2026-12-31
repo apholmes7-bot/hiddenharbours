@@ -525,6 +525,7 @@ namespace HiddenHarbours.Player
         private void OnDisable()
         {
             OnFootPresences.Unregister(transform);
+            _throughPlants.Reset();
             _footPrints.Reset();
             LeaveTheWater();
         }
@@ -560,6 +561,8 @@ namespace HiddenHarbours.Player
                  "tick of travel keeps the stop clean without feeling sticky.")]
         [SerializeField] private float _wadeProbeDistance = 0.5f;
 
+        private PlantSlowing.Pace _throughPlants;
+
         private void FixedUpdate()
         {
             if (_rb == null) return;
@@ -571,6 +574,8 @@ namespace HiddenHarbours.Player
 
             float speed = SpeedFor(_sprintHeld, WithWalkTrait(_moveSpeed), WithWalkTrait(_sprintSpeed),
                                    depthAtFeet, _wadeDepth);
+            // Thick growth holds him back a little, walking or running (PlantSlowing; nothing where no field answers).
+            speed *= 1f - _throughPlants.Step(_rb.position, false, Time.fixedDeltaTime);
             Vector2 desired = VelocityFor(_moveInput, speed);
 
             // The owner's three-band wade model (St Peters, P1/P5): full speed on dry ground, slowed as you

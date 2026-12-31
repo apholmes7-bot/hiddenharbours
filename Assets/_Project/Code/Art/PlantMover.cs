@@ -140,6 +140,30 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>The ground on which a plant's root may stand and still be moved, parted or drawn against this one:
+        /// round it, and along its way for as long as anything there is not settled.</summary>
+        internal void Stirred(List<Rect> boxes, float now, PlantGiveDef give, float margin)
+        {
+            float squash = IsoGround.GroundDepthScale;
+            PlantBody b = Body;
+            float half = Mathf.Max(b.HalfPicture, b.HalfLength + 0.2f) + PlantGiveMath.SiteHalfWidth + margin;
+            float near = Mathf.Max(b.Near, b.HalfLength * squash) + PlantGiveMath.SiteDepth + margin;
+            // The player shows through tall growth nearer the viewer too.
+            if (IsPlayer || Rank < 0f) near = Mathf.Max(near, TallestAhead);
+            boxes.Add(Rect.MinMaxRect(b.Foot.x - half, b.Foot.y - near, b.Foot.x + half, Mathf.Max(b.SortY, b.Foot.y) + PlantGiveMath.SiteRung + margin));
+            float swings = give.LongestSwing, pressed = (_machine != null ? give.MachinePressSeconds : give.PersonPressSeconds) * give.LongestPress;
+            for (int i = 0; i + 1 < Mathf.Max(_count, 2); i++)
+            {
+                int k = Back(i), old = Back(Mathf.Min(i + 1, Mathf.Max(0, _count - 1)));
+                if (now - _passed[k] > swings && now - _trod[k] > pressed) break; // newest first: the rest is older
+                float reach = b.HalfWidth + give.Reach + give.ReachAtSpeed * Mathf.Max(_throw[k], _throw[old]) + margin;
+                Vector2 low = Vector2.Min(_at[k], _at[old]), high = Vector2.Max(_at[k], _at[old]);
+                float side = reach + PlantGiveMath.SiteHalfWidth, deep = reach * squash;
+                boxes.Add(Rect.MinMaxRect(low.x - side, low.y - deep - PlantGiveMath.SiteDepth * 0.5f, high.x + side, high.y + deep));
+            }
+        }
+        const float TallestAhead = 3.6f;
+
         void Place(PlantGiveDef give)
         {
             float squash = IsoGround.GroundDepthScale;

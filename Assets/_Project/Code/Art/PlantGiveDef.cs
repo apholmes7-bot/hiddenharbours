@@ -1,11 +1,12 @@
 using System;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Art
 {
     /// <summary>
     /// How plants give way: what stands in front of and behind somebody inside a patch, how far a brushed plant
-    /// swings and how it settles, how long it stays pressed, and which bushes nobody goes through. Every number
+    /// swings and how it settles, how long it stays pressed, how much it slows whoever pushes through, and how wide a tree's solid foot is. Every number
     /// the rule reads is here. A field with none bound draws its plants as before.
     /// </summary>
     [CreateAssetMenu(menuName = "Hidden Harbours/Plant Give")]
@@ -53,18 +54,35 @@ namespace HiddenHarbours.Art
         [Tooltip("Only movers this near the camera's middle (m) are worked on.")]
         [Min(5)] public float WorkRadius = 22f;
 
-        [Header("Bushes nobody goes through")]
-        [Tooltip("Within this far (m) of the player such a bush is solid.")]
-        [Min(2)] public float SolidRadius = 6f;
+        [Header("Green slows")]
+        [Tooltip("Seconds in which the thickest growth takes hold of somebody, and lets go.")]
+        [Min(0.05f)] public float SlowEaseSeconds = 0.35f;
 
         public PlantGiveKind[] Kinds = Array.Empty<PlantGiveKind>();
 
-        /// <summary>The kind a species belongs to, or null: that plant only knows the wind.</summary>
-        public PlantGiveKind KindOf(PlantSpeciesDef species)
+        [Header("Wood blocks")]
+        public PlantGiveTrunk[] Trunks = Array.Empty<PlantGiveTrunk>();
+
+        /// <summary>Seconds until the slowest kind has stopped swinging to the eye.</summary>
+        public float LongestSwing { get { float s = 0f; foreach (var k in Kinds) s = Mathf.Max(s, k.Settle); return s * 4.5f; } }
+        /// <summary>The longest any kind stays pressed, against the times above.</summary>
+        public float LongestPress { get { float s = 0f; foreach (var k in Kinds) s = Mathf.Max(s, k.PressTime); return s; } }
+
+        /// <summary>Half the width (m) of a tree's foot as drawn, by the start of its picture's name; 0 when unknown.</summary>
+        public float TrunkHalfWidth(string picture)
         {
-            if (species == null || Kinds == null) return null;
+            foreach (var t in Trunks)
+                if (t != null && !string.IsNullOrEmpty(t.Picture) && picture.StartsWith(t.Picture, StringComparison.Ordinal)) return t.HalfWidth;
+            return 0f;
+        }
+
+        /// <summary>The kind a species belongs to, or null: that plant only knows the wind.</summary>
+        public PlantGiveKind KindOf(PlantSpeciesDef species) => species == null ? null : KindOf(species.SpeciesKey);
+        public PlantGiveKind KindOf(string speciesKey)
+        {
+            if (Kinds == null) return null;
             foreach (var kind in Kinds)
-                if (kind != null && kind.Species != null && Array.IndexOf(kind.Species, species.SpeciesKey) >= 0) return kind;
+                if (kind != null && kind.Species != null && Array.IndexOf(kind.Species, speciesKey) >= 0) return kind;
             return null;
         }
     }
@@ -87,7 +105,20 @@ namespace HiddenHarbours.Art
         [Range(0, 1)] public float Press = 0.6f;
         [Tooltip("How long it stays pressed, against the times above.")]
         [Range(0.1f, 3f)] public float PressTime = 1f;
-        [Tooltip("The share of its width and depth that is solid. 0: one goes through it and stands inside it.")]
-        [Range(0, 1)] public float Solid;
+        [Tooltip("Share of speed a grown one takes from somebody walking or running through it.")]
+        [Range(0, PlantSlowing.Most)] public float SlowsOnFoot;
+        [Tooltip("The same for a quad, trike, bike or truck.")]
+        [Range(0, PlantSlowing.Most)] public float SlowsMachines;
+        [Tooltip("Leaves shaken off for each metre pushed through.")]
+        [Min(0)] public float LeavesPerMetre;
+        public bool Slows => SlowsOnFoot > 0f || SlowsMachines > 0f;
+    }
+
+    [Serializable]
+    public sealed class PlantGiveTrunk
+    {
+        [Tooltip("How the names of its pictures start: species and stage.")]
+        public string Picture;
+        [Min(0)] public float HalfWidth;
     }
 }

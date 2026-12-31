@@ -305,6 +305,7 @@ namespace HiddenHarbours.Vehicles
             ClearImplementHandling();   // nor her forks' load
             _steer = 0f;
             _speed = 0f;
+            _throughPlants.Reset();
             _leftTrackOdometerMeters = 0f;
             _rightTrackOdometerMeters = 0f;
             LeftTrackSpeedMetersPerSecond = 0f;
@@ -350,7 +351,7 @@ namespace HiddenHarbours.Vehicles
 
             // The envelope she is driving in, NARROWED by whatever her turn is spending — so the
             // wheel is moved first and the trade is priced against where the stick actually is.
-            DriveEnvelope envelope = SkidNarrowed(Envelope);
+            DriveEnvelope envelope = ThroughPlants(SkidNarrowed(Envelope), deltaTime);
 
             _speed = StepSpeed(_speed, Throttle, Brake, in envelope, deltaTime);
             _speed = GroundSpeed(_speed, in envelope);
@@ -359,8 +360,9 @@ namespace HiddenHarbours.Vehicles
 
             // THE WALLS LAST, once everything else has had its say about how fast she goes: her speed after
             // this is the ground she really covers, so the odometer, the wheels and the needle all agree.
+            float met = _speed;
             bool atWall = MeetsWall(in envelope, deltaTime, out VehicleWallContact.Step contact);
-            if (atWall) _speed = contact.Speed;
+            if (atWall) _speed = BackOffWood(met, contact.Speed);
 
             _odometerMeters += _speed * deltaTime;
             StepTrackOdometers(deltaTime);
@@ -393,12 +395,13 @@ namespace HiddenHarbours.Vehicles
         private bool MeetsWall(in DriveEnvelope envelope, float deltaTime, out VehicleWallContact.Step contact)
         {
             contact = default;
-            if (!_vehicle.StopsAtWalls) return false;
+            bool woodOnly = !_vehicle.StopsAtWalls;
+            if (woodOnly && !IsRidden) return false;
 
             Vector2 at = _rb != null ? _rb.position : (Vector2)transform.position;
             Vector2 nose = transform.up;
             if (!VehicleWallContact.TryStep(_vehicle, transform, at, nose, _speed, YawRateDegreesPerSecond,
-                                            envelope.CeilingFor(_speed), deltaTime, out contact)) return false;
+                                            envelope.CeilingFor(_speed), deltaTime, out contact, woodOnly)) return false;
 
             if (Kind != VehicleKind.AmphibiousVehicle && !StaysDry(at, nose, contact.Shift)) contact = default;
             return true;

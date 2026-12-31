@@ -119,7 +119,7 @@ namespace HiddenHarbours.Art.Editor
                     if (sp.pages[p].w > MaxPageSize || sp.pages[p].h > MaxPageSize) throw new InvalidOperationException("Plant atlas too large");
                     pages[p] = new PlantSheetPage { Albedo = Load(sp.key, p, "unlit", sp.pages[p]),
                         Normal = Load(sp.key, p, "normal", sp.pages[p]), Light = Load(sp.key, p, "light", sp.pages[p]),
-                        Detail = Load(sp.key, p, "detail", sp.pages[p]) };
+                        Detail = Load(sp.key, p, "detail", sp.pages[p]), Through = ThroughOf(sp.key, p) };
                 }
                 var cells = new PlantCell[sp.cells.Length + sp.dormant.Length];
                 for (int i = 0; i < sp.cells.Length; i++)
@@ -186,7 +186,8 @@ namespace HiddenHarbours.Art.Editor
             importer.alphaIsTransparency = false; importer.isReadable = false;
             // The detail map's part moves from b to r on every platform, so the shader reads .r whatever the format.
             importer.swizzleR = channel == "detail" ? TextureImporterSwizzle.B : TextureImporterSwizzle.R;
-            importer.swizzleG = TextureImporterSwizzle.G; importer.swizzleB = TextureImporterSwizzle.B; importer.swizzleA = TextureImporterSwizzle.A;
+            // Light's height moves from b to g the same way; what was in g is ThroughOf's four numbers.
+            importer.swizzleG = channel == "light" ? TextureImporterSwizzle.B : TextureImporterSwizzle.G; importer.swizzleB = TextureImporterSwizzle.B; importer.swizzleA = TextureImporterSwizzle.A;
             // DefaultTexturePlatform stays Uncompressed (RGBA32, the exact pixels) for every platform without an
             // override. Standalone names each kind's format instead of trusting Automatic, as ADR 0046 does for R16.
             importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings { name = "Standalone", overridden = true,
@@ -197,10 +198,34 @@ namespace HiddenHarbours.Art.Editor
             return tex;
         }
         // The narrowest uncompressed format that keeps every channel HiddenHarboursPlant.shader reads, byte for byte
-        // (art bible §9.2: Compression None). It reads all of unlit (rgba) and normal (rgb); r (sky), g (through) and b (height)
-        // of light; and only the part of detail, which the swizzle above has moved to r.
+        // (art bible §9.2: Compression None). It reads all of unlit (rgba) and normal (rgb); r (sky) and b (height) of light,
+        // which the swizzle above has moved to g; and only the part of detail, moved to r.
         // Block formats need whole 4x4 blocks and change pixels: BC7 moved a quarter of the drawn albedo texels.
         static TextureImporterFormat StandaloneFormat(string channel) =>
-            channel == "detail" ? TextureImporterFormat.R8 : TextureImporterFormat.RGBA32;
+            channel == "light" ? TextureImporterFormat.RG16 : channel == "detail" ? TextureImporterFormat.R8 : TextureImporterFormat.RGBA32;
+
+        /// <summary>The light a sheet lets through for each of its four leaf and flower parts (the detail map's b at
+        /// 128, 170, 212 and 255). The rig paints one value per part per sheet into the light map's g, and none on
+        /// stems, so four numbers say all of it and the map need not carry it. Throws if a sheet ever says otherwise.</summary>
+        public static Vector4 ThroughOf(string key, int page)
+        {
+            Color32[] Read(string channel)
+            {
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+                try { tex.LoadImage(File.ReadAllBytes(Destination + "/" + key + "_" + page + "_" + channel + ".png")); return tex.GetPixels32(); }
+                finally { UnityEngine.Object.DestroyImmediate(tex); }
+            }
+            Color32[] drawn = Read("unlit"), light = Read("light"), detail = Read("detail");
+            var through = Vector4.zero; var seen = new bool[4];
+            for (int i = 0; i < drawn.Length; i++)
+            {
+                if (drawn[i].a == 0) continue;
+                float value = light[i].g / 255f; int part = PlantSheetPage.ThroughIndex(detail[i].b / 255f);
+                if (part < 0 ? value != 0 : seen[part] && through[part] != value)
+                    throw new InvalidOperationException("Plant sheet " + key + " lets light through unevenly");
+                if (part >= 0) { through[part] = value; seen[part] = true; }
+            }
+            return through;
+        }
     }
 }

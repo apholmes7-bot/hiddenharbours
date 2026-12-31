@@ -91,6 +91,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (var root in roots)
             {
                 Vector2 line = root + Vector2.up * rise, from = line + Vector2.left * before;
+                if (Trees().Any(t => t.x > from.x - 2f && t.x < line.x + after + 2f && Mathf.Abs(t.y - line.y) < 2f)) continue;
                 if (Physics2D.CircleCast(from, 0.9f, Vector2.right, filter, hits, before + after) > 0) continue;
                 if (Physics2D.OverlapCircle(line + Vector2.down * 2.5f, 2f, filter, new List<Collider2D>()) > 0) continue;
                 if (bushes.Any(b => b.x > from.x - 1.5f && b.x < line.x + after + 1.5f && Mathf.Abs(b.y + .3f - line.y) < clear)) continue;
@@ -100,6 +101,19 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.That(bestScore, Is.GreaterThan(float.MinValue), "no open run");
             return best;
+        }
+
+        static List<Vector2> s_trees;
+        static List<Vector2> Trees() => s_trees ??= Object.FindObjectsByType<TreeTrunkAnchor>(FindObjectsSortMode.InstanceID).Select(t => (Vector2)t.transform.position).OrderBy(t => t.x).ToList();
+
+        /// <summary>A tree with open ground west of it and as few plants as may be.</summary>
+        static Vector2 LoneTree(List<Vector2> bushes)
+        {
+            var filter = new ContactFilter2D { useTriggers = false }; var hits = new List<RaycastHit2D>();
+            return Trees().Where(t => Physics2D.CircleCast(t + Vector2.left * 8f, 1.1f, Vector2.right, filter, hits, 6.3f) == 0 &&
+                    Physics2D.CircleCast(t + new Vector2(-8f, .7f), 1.1f, Vector2.right, filter, hits, 6.3f) == 0 && t.y > 5f &&
+                    !Trees().Any(o => o != t && o.x > t.x - 9f && o.x < t.x + 4f && o.y > t.y - 5f && o.y < t.y + 2f))
+                .OrderBy(t => bushes.Count(b => b.x > t.x - 9f && b.x < t.x + 1f && Mathf.Abs(b.y - t.y) < 2f)).First();
         }
 
         void Put(Transform who, Vector2 at, float compass)
@@ -171,22 +185,22 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return Open();
             Time.captureFramerate = 50;
-            var roses = Of("WildRose", false).Concat(Of("WildRose", true)).ToList();
+            s_trees = null;
             var bushes = new[] { "WildRose", "Raspberry", "Bayberry", "BeakedHazelnut", "PussyWillow", "RedElderberry", "RedOsierDogwood", "Serviceberry", "SpeckledAlder", "StaghornSumac", "WildRaisin", "WinterberryHolly" }.SelectMany(k => Of(k, true).Concat(Of(k, false))).ToList();
-            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, roses, bushes, .9f), ferns = Run(Of("OstrichFern", true).Concat(Of("Bracken", true)).ToList(), 6f, 8f, .3f, roses, bushes, .9f);
-            Vector2 daisies = Run(Of("OxeyeDaisy", true), 6f, 8f, .3f, roses, bushes, .9f);
-            // Behind a rose bush, close along its upper edge.
-            Vector2 rose = Run(Of("WildRose", true), 5f, 5f, 1.0f, new List<Vector2>(), bushes, .65f);
-            yield return Shoot("1-walk-lupins", lupins, 4f, 100, Key.D);
-            yield return Shoot("2-run-lupins", lupins, 5f, 70, Key.D, Key.LeftShift);
-            yield return Shoot("3-walk-behind-rose", rose, 3f, 80, Key.D);
+            Vector2 lupins = Run(Of("Lupin", true), 5f, 6f, .3f, bushes, bushes, .9f), ferns = Run(Of("OstrichFern", true).Concat(Of("Bracken", true)).ToList(), 6f, 8f, .3f, bushes, bushes, .9f);
+            // Straight through the middle of a rose bush.
+            Vector2 rose = Run(Of("WildRose", true), 6f, 5f, .35f, new List<Vector2>(), new List<Vector2>(), 0f);
+            Vector2 tree = LoneTree(bushes);
+            yield return Shoot("1-walk-lupins", lupins, 4f, 90, Key.D);
+            yield return Shoot("2-run-lupins", lupins, 5f, 65, Key.D, Key.LeftShift);
+            yield return Shoot("3-walk-rose", rose, 3f, 95, Key.D);
+            yield return Shoot("4-run-rose", rose, 4f, 65, Key.D, Key.LeftShift);
+            yield return Shoot("8-walk-tree", tree + Vector2.up * .1f, 2f, 80, Key.D);
             yield return GetOn(StPetersMachines.QuadName);
-            yield return Shoot("4-quad-lupins", lupins, 6f, 90, Key.W);
-            yield return Shoot("5-quad-ferns", ferns, 6f, 70, Key.W);
-            yield return Shoot("6-quad-rose", rose + Vector2.down * .55f, 5f, 70, Key.W);
+            yield return Shoot("5-quad-ferns", ferns, 6f, 75, Key.W);
+            yield return Shoot("6-quad-rose", rose, 6f, 80, Key.W);
+            yield return Shoot("7-quad-tree", tree, 7f, 110, Key.W);
             yield return GetOff();
-            yield return GetOn(StPetersMachines.EnduroName);
-            yield return Shoot("7-bike-daisies", daisies, 6f, 70, Key.W);
         }
 
         [UnityTest, Timeout(1200000)]
@@ -220,7 +234,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var pixel = new Texture2D(1, 1, TextureFormat.RGB24, false);
             camera.targetTexture = target;
             var took = new[] { new List<double>(), new List<double>() };
-            for (int i = 0; i < 24; i++)
+            for (int i = 0; i < 40; i++)
             {
                 int without = off != null && i % 2 == 1 ? 1 : 0; off?.SetValue(null, without == 1);
                 for (int k = 0; k < 6; k++) { Hold(k < 3 ? Key.D : Key.A); yield return null; }

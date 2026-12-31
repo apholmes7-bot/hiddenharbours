@@ -65,7 +65,7 @@ namespace HiddenHarbours.Art
             Camera camera = give != null && !Off ? Camera.main : null;
             if (camera == null)
             {
-                if (_published) { Clear(); foreach (var field in PlantField.Fields) field.StandAround(_near); }
+                if (_published) { Clear(); foreach (var field in PlantField.Fields) field.StandAround(_near, _now, 0f); }
                 return;
             }
             float dt = AmbientGlobals.GameHeld ? 0f : Time.deltaTime;
@@ -83,7 +83,7 @@ namespace HiddenHarbours.Art
             }
             Publish(give);
             _published = true;
-            foreach (var field in PlantField.Fields) field.StandAround(_near);
+            foreach (var field in PlantField.Fields) field.StandAround(_near, _now, dt);
         }
 
         void Gather(PlantGiveDef give, Vector2 eye, float dt)

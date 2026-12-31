@@ -4,7 +4,7 @@ Shader "HiddenHarbours/Plant"
     {
         [NoScaleOffset] _MainTex ("Albedo", 2D) = "white" {}
         [NoScaleOffset] _NormalTex ("Normal", 2D) = "bump" {}
-        [NoScaleOffset] _LightTex ("Sky transmission height", 2D) = "white" {}
+        [NoScaleOffset] _LightTex ("Sky (r) height (g)", 2D) = "white" {}
         [NoScaleOffset] _DetailTex ("Part (r)", 2D) = "black" {}
         _Sway ("Wind bend metres", Float) = 0.16
         _SkyAmount ("Sky amount", Float) = 0.8
@@ -29,6 +29,9 @@ Shader "HiddenHarbours/Plant"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            // On only for the few chunks somebody is in or has just left (PlantField.Near.cs); all others draw
+            // without a word of PlantGive.hlsl. With nobody by, both draw the same picture.
+            #pragma multi_compile_local _ _PLANT_GIVE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/_Project/Art/Shaders/Include/SpriteLightResponse.hlsl"
             #include "Assets/_Project/Art/Shaders/Include/PlantWind.hlsl"
@@ -44,11 +47,17 @@ Shader "HiddenHarbours/Plant"
             float4 _SnowGround;
             float4 _SnowEdgeGrade;
             float _FoliageSnow, _ShadowStrength, _SunElevation;
+            #if defined(_PLANT_GIVE)
             #include "Assets/_Project/Art/Shaders/Include/PlantGive.hlsl"
             // The player's own shape behind a bush, as the trees read it (SpriteLitDecor.hlsl SilhouetteThrough).
+            // Growth taller than this hides him, metres.
+            #define HIDES_HIM 1.4
             Texture2D<float4> _HHSilhouetteMaskTex;
             float4 _HHSilhouetteParams;
             float4 _MainTex_TexelSize;
+            #endif
+            // The light each of this sheet's four leaf and flower parts lets through (PlantSheetPage.Through), per chunk.
+            float4 _PlantThrough;
             // The clump law's tone steps (PlantClumpDef.ToneSteps), set per chunk by PlantField. Entry 0 is unused.
             #define TONES_N 8
             float4 _PlantTone[TONES_N];
@@ -57,9 +66,11 @@ Shader "HiddenHarbours/Plant"
             {
                 float4 vertex : SV_POSITION; float height : TEXCOORD3; float2 uv : TEXCOORD0;
                 nointerpolation half3 tone : TEXCOORD1;
+                #if defined(_PLANT_GIVE)
                 float2 give : TEXCOORD2;                    // how far it gives here, art pixels
                 float2 rest : TEXCOORD4;                    // where this point stands when nobody is by
-                nointerpolation float2 stands : TEXCOORD5;  // height in metres; GIVE_LIES, GIVE_STANDS or 0
+                nointerpolation float3 stands : TEXCOORD5;  // height in metres; GIVE_LIES, GIVE_STANDS or 0; root y
+                #endif
             };
             Output Vert(Input v)
             {
@@ -71,23 +82,31 @@ Shader "HiddenHarbours/Plant"
                 // root.w carries a family flag in its unit and the tone step in twos above it.
                 // Step 0 is "as drawn": the tint is exactly 1 and the table is never read.
                 float toneStep = floor(v.root.w * 0.5);
+                #if defined(_PLANT_GIVE)
                 // uv.z carries the plant's height in metres, and how it stands to a mover in tens above it.
-                o.stands.y = floor(v.uv.z * 0.1); o.stands.x = v.uv.z - o.stands.y * 10;
+                o.stands.y = floor(v.uv.z * 0.1); o.stands.x = v.uv.z - o.stands.y * 10; o.stands.z = v.root.y;
                 o.rest = wp.xy;
+                #endif
                 float2 offset = PlantWindOffset(v.root.xy, _SwaySeconds, _WindWorld.xy, _Sway);
                 wp.xy += GaleBend(v.root.xy, dot(v.root.xy, float2(12.9, 7.8)), _WindWorld, _GaleBend.xy)
                        * (min(bend * 2.0, 1.5) * (1 - saturate(_FoliageSnow) * 0.8));
                 wp.xy += offset * bend * (1 - saturate(_FoliageSnow) * 0.8);
+                #if defined(_PLANT_GIVE)
                 float2 give = PlantGive(o.rest, v.root.xy, v.root.z * _GivePress.w, o.stands.x) * (1 - saturate(_FoliageSnow) * 0.8);
                 wp.xy += give; o.give = give * 32;
+                #endif
                 o.tone = toneStep < 0.5 ? half3(1, 1, 1) : _PlantTone[(int)min(toneStep, TONES_N - 1)].rgb;
                 o.vertex = TransformWorldToHClip(wp); o.uv = v.uv.xy;
+                #if defined(_PLANT_GIVE)
                 // Drawn in another part: fold the plant to nothing.
                 if (!PlantDrawnHere(v.root.xy, o.stands.y)) o.vertex = float4(0, 0, 0, 1);
+                #endif
                 return o;
             }
             half4 Frag(Output i) : SV_Target
             {
+                float2 uv = i.uv;
+                #if defined(_PLANT_GIVE)
                 // The plant's own art pixel at this place on the screen, and how far that whole pixel has moved:
                 // it gives in whole art pixels, so nothing smears.
                 float2 size = _MainTex_TexelSize.zw;
@@ -95,7 +114,7 @@ Shader "HiddenHarbours/Plant"
                 float2 mid = floor(here) + 0.5 - here;
                 float2 dx = float2(ddx(here.x), ddx(here.y)), dy = float2(ddy(here.x), ddy(here.y));
                 float2 gx = ddx(i.give), gy = ddy(i.give);
-                float2 uv = i.uv; float2 rest = i.rest;
+                float2 rest = i.rest;
                 if (dot(i.give, i.give) > 1e-6)
                 {
                     float det = dx.x * dy.y - dx.y * dy.x;
@@ -109,25 +128,32 @@ Shader "HiddenHarbours/Plant"
                     rest += (texel - i.uv * size) / 32;
                     uv = texel / size;
                 }
+                #endif
                 // Bury the bottom of low plants and their matching shadow together.
                 if (_FoliageSnow > 0) clip(i.height - _SnowGround.w * _FoliageSnow);
                 half4 albedo = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv); clip(albedo.a - 0.01);
-                float3 light = SAMPLE_TEXTURE2D(_LightTex, sampler_MainTex, uv).rgb;
+                // The import moves height from the light map's b to g (PlantRig5Baker.Load), so Standalone keeps it as RG16.
+                float2 light = SAMPLE_TEXTURE2D(_LightTex, sampler_MainTex, uv).rg;
+                #if defined(_PLANT_GIVE)
+                bool hides = i.stands.x > HIDES_HIM;
                 if (_GivePart.x > 0.5)
                 {
-                    // light.b is this pixel's height in the plant, so the stalk under it is known: the ground it
+                    // light.g is this pixel's height in the plant, so the stalk under it is known: the ground it
                     // grows from says which side of the mover it stands.
                     int m = (int)_GivePart.y;
-                    float2 ground = float2(rest.x, rest.y - light.b * i.stands.x * HEIGHT_UP);
+                    float2 ground = float2(rest.x, rest.y - light.g * i.stands.x * HEIGHT_UP);
                     int side = PlantSide(m, ground);
                     if (_GivePart.x > 1.5)
                     {
                         float2 up = rest + round(i.give) / 32 - _PlantMover[m].xy;
                         float ragged = frac(sin(floor(here.x) * 12.9898) * 43758.5453) * _PlantGiveLook.x;
-                        if (side != 1 || abs(up.x) > _PlantMoverSplit[m].x + 0.2 || up.y > _PlantMoverSplit[m].z - ragged) discard;
+                        if (side != 1 || abs(up.x) > _PlantMoverSplit[m].x + 0.2 ||
+                            up.y > _PlantMoverSplit[m].z - ragged + PlantCoverRise(m, i.stands.z, i.stands.x)) discard;
+                        hides = hides && up.y > _PlantMoverSplit[m].z;
                     }
                     else if (side == 2 && _PlantMoverBody[m].w > 0) discard; // under a machine there is nothing to see
                 }
+                #endif
                 // One tone step for the whole plant: a discrete tint, never a gradient across it.
                 albedo.rgb *= i.tone;
                 float3 n = normalize(SAMPLE_TEXTURE2D(_NormalTex, sampler_MainTex, uv).rgb * 2 - 1);
@@ -141,7 +167,8 @@ Shader "HiddenHarbours/Plant"
                 float nl = dot(n, sun);
                 float skyTerm = _SkyAmount * (0.3 + 0.7 * light.r) * (0.45 + 0.55 * up);
                 float direct = _SunAmount * sunAmount * pow(max(0, nl), 1.25);
-                float through = light.g * sunAmount * pow(max(0, -nl), 0.7) * 0.24;
+                float through = part < 0.4 ? 0 : _PlantThrough[(int)round((part - 0.5) * 6)];
+                through *= sunAmount * pow(max(0, -nl), 0.7) * 0.24;
                 float level = skyTerm + direct + through + _Bounce * (0.5 - 0.5 * up);
                 // Four-map approximation: the voxel sun transmission and palette ramps stay in the rig.
                 albedo.rgb *= clamp(level, 0.2, 1.6);
@@ -152,10 +179,12 @@ Shader "HiddenHarbours/Plant"
                 }
                 float snow = step(1.02 - saturate(_FoliageSnow) * 0.95, up) * step(0.2, light.r) * step(0.4, part);
                 albedo.rgb = lerp(albedo.rgb, half3(0.81, 0.87, 0.89) * (1.0 + _SnowEdgeGrade.rgb), snow * saturate(_FoliageSnow));
-                // Behind a bush nobody goes through, the player reads as behind a tree. The strength is the gate.
-                if (_HHSilhouetteParams.a > 1e-4 && i.stands.y < 0.5 && i.stands.x > 1)
+                #if defined(_PLANT_GIVE)
+                // Behind a bush, the player reads as behind a tree. The strength is the gate.
+                if (_HHSilhouetteParams.a > 1e-4 && hides)
                     albedo.rgb = lerp(albedo.rgb, _HHSilhouetteParams.rgb,
                         saturate(_HHSilhouetteMaskTex.Load(int3(int2(i.vertex.xy), 0)).r * _HHSilhouetteParams.a));
+                #endif
                 // The scene overlay applies the day and night grade after this pass.
                 return albedo;
             }

@@ -87,6 +87,18 @@ namespace HiddenHarbours.Art
             enter = Mathf.Min(p, q); leave = Mathf.Max(p, q);
         }
 
+        /// <summary>How much higher than <see cref="PlantBody.Cover"/> a plant covers somebody once he is out of its
+        /// far side: all of it just before the plant stops being shared.</summary>
+        public static float CoverRise(in PlantBody b, float rootY, float height) =>
+            Mathf.SmoothStep(0f, height, Mathf.Clamp01(((b.Foot.y - b.Near - rootY) / SiteDepth - 0.75f) / 0.25f));
+
+        /// <summary>1 well inside an oval footprint, 0 a fringe outside it, and even between.</summary>
+        public static float Inside(Vector2 from, Vector2 half, float fringe)
+        {
+            float x = from.x / (half.x + fringe), y = from.y / (half.y + fringe);
+            return 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((Mathf.Sqrt(x * x + y * y) - 0.6f) / 0.4f));
+        }
+
         /// <summary>How hard a mover throws the plants, 0 at a standstill, 1 a heavy one at full speed.</summary>
         public static float Throw(float speed, float weight, float fullSpeed, float curve) =>
             weight * Mathf.Pow(Mathf.Clamp01(speed / Mathf.Max(fullSpeed, 0.1f)), curve);

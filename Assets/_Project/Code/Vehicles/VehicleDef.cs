@@ -153,6 +153,10 @@ namespace HiddenHarbours.Vehicles
                  "nearly all tyre. Rounder slides off a gate post, squarer catches on it.")]
         [Min(0f)] public float SolidCornerMeters = 0.15f;
 
+        [Tooltip("How a tree trunk or a stump sends her back. Every machine the player drives meets wood, also one " +
+                 "that drives through walls.")]
+        public WoodBumpFeel WoodBump = WoodBumpFeel.Default;
+
         [Header("Skid steer (a machine with no steering axle — SkidSteerMath)")]
         [Tooltip("How fast she spins ON THE SPOT at full stick, degrees per second, on the ground. " +
                  "The skid machine's whole steering feel in one number: a differential's yaw rate " +

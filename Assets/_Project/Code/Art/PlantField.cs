@@ -66,7 +66,7 @@ namespace HiddenHarbours.Art
         }
         public string EncodeCurrentField() => PlantFieldCodec.Encode(_plane);
         readonly List<Site> _sites = new List<Site>();
-        readonly Dictionary<(int, int, int, int), (GameObject go, Mesh mesh)> _chunks = new Dictionary<(int, int, int, int), (GameObject, Mesh)>();
+        readonly Dictionary<(int, int, int, int), Chunk> _chunks = new Dictionary<(int, int, int, int), Chunk>();
         readonly PlantSpeciesDef[] _codes = new PlantSpeciesDef[64];
         readonly HashSet<(int, int, int, int)> _dirty = new HashSet<(int, int, int, int)>();
         readonly Dictionary<(int, int, int, int, int), PlantCell> _cells = new Dictionary<(int, int, int, int, int), PlantCell>();
@@ -79,6 +79,7 @@ namespace HiddenHarbours.Art
         static readonly int ShadowLengthId = Shader.PropertyToID("_ShadowLen"), ShadowColorId = Shader.PropertyToID("_ShadowColor");
         static readonly int MainTextureId = Shader.PropertyToID("_MainTex"), ShadowUvPerUnitId = Shader.PropertyToID("_ShadowUVPerUnit");
         static readonly int SwayId = Shader.PropertyToID("_Sway");
+        static readonly int ThroughId = Shader.PropertyToID("_PlantThrough");
         static readonly int ToneTableId = Shader.PropertyToID("_PlantTone");
         static readonly int UnderWaterSwayId = Shader.PropertyToID("_UnderWaterSway");
         static readonly int UnderWaterSwayPeriodId = Shader.PropertyToID("_UnderWaterSwayPeriod");
@@ -128,6 +129,8 @@ namespace HiddenHarbours.Art
             public PlantCell Cell;
             public bool CastsSun;
             public PlantGiveKind Kind;
+            public Chunk Chunk; // the one that draws it now, or null
+            public bool Near;
         }
         sealed class ShadowChunk
         {
@@ -138,6 +141,7 @@ namespace HiddenHarbours.Art
             public readonly List<int> Triangles = new List<int>();
             public Mesh Mesh;
             public MeshRenderer Renderer;
+            public bool Near;
         }
 
         // Root coverage is deliberately stricter than full-height submerged sorting.
@@ -145,8 +149,8 @@ namespace HiddenHarbours.Art
             cell != null && !cell.Dormant && waterOverRoot <= 0;
 
         void Start() { if (GroundSource != null) Rebuild(); }
-        void OnEnable() { Fields.Add(this); if (_ground != null) Rebuild(); }
-        void OnDisable() { Fields.Remove(this); ClearChunks(); ClearShadows(); ClearGive(); }
+        void OnEnable() { Fields.Add(this); PlantSlowing.Register(this); if (_ground != null) Rebuild(); }
+        void OnDisable() { Fields.Remove(this); PlantSlowing.Unregister(this); ClearChunks(); ClearShadows(); ClearGive(); }
         void OnDestroy() { ClearShadows(); }
 
         // Called once after a region has made its terrain available, or after an explicit edit.
@@ -285,7 +289,7 @@ namespace HiddenHarbours.Art
             {
                 _propsOn = propsOn;
                 foreach (var chunk in _chunks)
-                    if (chunk.Value.go != null) ApplyUnderWater(chunk.Key, chunk.Value.go.GetComponent<MeshRenderer>());
+                    if (chunk.Value.Go != null) ApplyUnderWater(chunk.Key, chunk.Value);
             }
             foreach (var key in _shadowDirty)
                 if (_shadowChunks.TryGetValue(key, out var chunk)) RebuildShadowChunk(chunk);
@@ -344,9 +348,9 @@ namespace HiddenHarbours.Art
             var first = sites[0]; var page = first.Pages[first.Cell.Page];
             if (Material == null || page.Albedo == null || page.Normal == null || page.Light == null || page.Detail == null)
                 throw new InvalidOperationException("Plant bake maps are incomplete");
-            var verts = new List<Vector3>(); var uv = new List<Vector3>();
+            var verts = new List<Vector3>(); var uv = new List<Vector2>();
             var roots = new List<Vector4>(); var triangles = new List<int>();
-            foreach (var s in sites) AddSite(s, page.Albedo, verts, uv, roots, triangles);
+            foreach (var s in sites) AddSite(s, page.Albedo, 1, verts, null, uv, roots, triangles);
             var mesh = new Mesh { name = "PlantChunk", hideFlags = HideFlags.DontSave };
             if (verts.Count > 65535) mesh.indexFormat = IndexFormat.UInt32;
             mesh.SetVertices(verts); mesh.SetUVs(0, uv); mesh.SetUVs(1, roots); mesh.SetTriangles(triangles, 0); mesh.RecalculateBounds();
@@ -358,15 +362,19 @@ namespace HiddenHarbours.Art
             var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = Material; mr.sortingOrder = first.Order;
             mr.shadowCastingMode = ShadowCastingMode.Off; mr.receiveShadows = false;
             go.AddComponent<SortingGroup>().sortingOrder = first.Order;
-            var props = new MaterialPropertyBlock(); WriteChunk(props, first); WriteGive(props, first, 0f, 0);
-            mr.SetPropertyBlock(props); _chunks.Add(key, (go, mesh));
-            ApplyUnderWater(key, mr);
+            var props = new MaterialPropertyBlock(); WriteChunk(props, first);
+            mr.SetPropertyBlock(props);
+            var chunk = new Chunk { Go = go, Mesh = mesh, Renderer = mr, Sites = sites };
+            _chunks.Add(key, chunk);
+            foreach (var s in sites) { s.Chunk = chunk; if (s.Near) _touched.Add(chunk); }
+            ApplyUnderWater(key, chunk);
         }
 
-        void AddSite(Site s, Texture2D albedo, List<Vector3> verts, List<Vector3> uv, List<Vector4> roots, List<int> triangles)
+        // Near somebody a plant is cut finer across and carries how it stands (giveUv); everywhere else uv is enough.
+        void AddSite(Site s, Texture2D albedo, int columns, List<Vector3> verts, List<Vector3> giveUv, List<Vector2> uv, List<Vector4> roots, List<int> triangles)
         {
             const int strips = 8;
-            int columns = ColumnsOf(s), wide = columns + 1;
+            int wide = columns + 1;
             var c = s.Cell; int start = verts.Count;
             float rootY = s.Y + s.Z * HeightProjection;
             // z: the plant's height in the unit scale of the light map's b, and how it stands to a mover in tens above.
@@ -375,7 +383,8 @@ namespace HiddenHarbours.Art
             {
                 float cx = col * c.Rect.width / columns, cy = row * c.Rect.height / strips;
                 verts.Add(new Vector3(s.X + (cx - c.Pivot.x) / 32, rootY + (cy - c.Pivot.y) / 32, 0));
-                uv.Add(new Vector3((c.Rect.x + cx) / albedo.width, (c.Rect.y + cy) / albedo.height, stands));
+                var at = new Vector2((c.Rect.x + cx) / albedo.width, (c.Rect.y + cy) / albedo.height);
+                if (giveUv != null) giveUv.Add(new Vector3(at.x, at.y, stands)); else uv.Add(at);
                 // w: 1 for all but shrubs in the unit, the tone step in twos above it (HiddenHarboursPlant.shader).
                 roots.Add(new Vector4(s.X, rootY, s.Bend * Mathf.Max(0, (cy - c.Pivot.y) / Math.Max(1, c.Rect.height - c.Pivot.y)), (s.Def.Family == "shrub" ? 0 : 1) + 2 * s.Tone));
             }
@@ -392,6 +401,7 @@ namespace HiddenHarbours.Art
             var page = first.Pages[first.Cell.Page];
             props.SetTexture("_MainTex", page.Albedo);
             props.SetTexture("_NormalTex", page.Normal); props.SetTexture("_LightTex", page.Light); props.SetTexture("_DetailTex", page.Detail);
+            props.SetVector(ThroughId, page.Through);
             if (_toned) props.SetVectorArray(ToneTableId, _toneTable);
             // The under-water pass's rows (HHPlantUnderWater): read only while the chunk is in the sea's list.
             props.SetFloat(UnderWaterSwayId, UnderWaterSwayM);
@@ -442,16 +452,22 @@ namespace HiddenHarbours.Art
             return new Color(tinted.r * k, tinted.g * k, tinted.b * k, albedo.a);
         }
 
-        void ApplyUnderWater((int, int, int, int) key, MeshRenderer mr)
+        // The one place this field puts a drawing on the sea's list: a whole chunk, or the near part of one.
+        static void ListUnderWater(Renderer r) => UnderWaterRegistry.Register(r);
+
+        void ApplyUnderWater((int, int, int, int) key, Chunk chunk)
         {
+            var mr = chunk.Renderer;
             if (mr == null) return;
+            if (chunk.Near != null) { PlainAgain(chunk); _touched.Add(chunk); } // its near mesh, if it has one, joins or leaves with it
             var species = key.Item3 > 0 && key.Item3 < _codes.Length ? _codes[key.Item3] :
                 key.Item3 >= _codes.Length ? Definition.Groups[key.Item3 - _codes.Length].Main : null;
             bool tidal = species != null && species.TideLadder != null && species.TideLadder.Length > 0;
             bool under = JoinsUnderWater(key.Item2, SubmergedOrder, tidal, UnderWater, _propsOn);
             uint mask = ShorePlantTideMath.UnderWaterMask(mr.renderingLayerMask, under, true);
             if (mask != mr.renderingLayerMask) mr.renderingLayerMask = mask;
-            if (under) { UnderWaterRegistry.Register(mr); _underWater[key] = mr; }
+            chunk.Under = under;
+            if (under) { ListUnderWater(mr); _underWater[key] = mr; }
             else if (_underWater.Remove(key)) UnderWaterRegistry.Unregister(mr);
         }
 
@@ -459,8 +475,10 @@ namespace HiddenHarbours.Art
         {
             if (_underWater.TryGetValue(key, out var listed)) { UnderWaterRegistry.Unregister(listed); _underWater.Remove(key); }
             if (!_chunks.TryGetValue(key, out var chunk)) return;
-            if (chunk.go != null) { chunk.go.SetActive(false); if (Application.isPlaying) Destroy(chunk.go); else DestroyImmediate(chunk.go); }
-            if (chunk.mesh != null) { if (Application.isPlaying) Destroy(chunk.mesh); else DestroyImmediate(chunk.mesh); }
+            DropNear(chunk); _touched.Remove(chunk);
+            foreach (var s in chunk.Sites) if (s.Chunk == chunk) s.Chunk = null;
+            if (chunk.Go != null) { chunk.Go.SetActive(false); if (Application.isPlaying) Destroy(chunk.Go); else DestroyImmediate(chunk.Go); }
+            if (chunk.Mesh != null) { if (Application.isPlaying) Destroy(chunk.Mesh); else DestroyImmediate(chunk.Mesh); }
             _chunks.Remove(key);
         }
         void ClearChunks()
@@ -478,6 +496,8 @@ namespace HiddenHarbours.Art
             var asset = Resources.Load<Material>("PlantFieldSunShadow");
             if (asset == null) return;
             _shadowMaterial = new Material(asset) { name = "PlantFieldSunShadow", hideFlags = HideFlags.DontSave };
+            _nearShadowMaterial = new Material(_shadowMaterial) { name = "PlantFieldSunShadow (near)", hideFlags = HideFlags.DontSave };
+            _nearShadowMaterial.EnableKeyword(GiveKeyword);
             _shadowRoot = new GameObject("PlantFieldSunShadows") { hideFlags = HideFlags.DontSave };
             _shadowRoot.transform.SetParent(transform, false);
             _shadowRoot.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -504,7 +524,6 @@ namespace HiddenHarbours.Art
             go.AddComponent<SortingGroup>().sortingOrder = SortingBands.SunShade;
             var properties = new MaterialPropertyBlock(); properties.SetTexture(MainTextureId, page.Albedo);
             properties.SetVector(ShadowUvPerUnitId, new Vector4(PlantPixelsPerMetre / page.Albedo.width, PlantPixelsPerMetre / page.Albedo.height, 0, 0));
-            WriteGive(properties, site, 0f, 0);
             renderer.SetPropertyBlock(properties);
             var chunk = new ShadowChunk { Mesh = mesh, Renderer = renderer };
             _shadowChunks.Add(key, chunk); return chunk;
@@ -517,6 +536,7 @@ namespace HiddenHarbours.Art
             float tallest = 0;
             foreach (var site in chunk.Sites)
             {
+                if (site.Near || chunk.Near) _touchedShadows.Add(chunk);
                 if (!site.CastsSun) continue;
                 var cell = site.Cell; var page = site.Pages[cell.Page]; int first = chunk.Vertices.Count;
                 float rootY = site.Y + site.Z * HeightProjection;
@@ -556,11 +576,18 @@ namespace HiddenHarbours.Art
             Vector4 light = Shader.GetGlobalVector(SunDirectionId);
             Vector2 direction = new Vector2(-light.x, -light.y);
             if (direction.sqrMagnitude > 1e-6f) direction.Normalize(); else direction = Vector2.up;
-            _shadowMaterial.SetVector(ShadowDirectionId, new Vector4(direction.x, direction.y, 0, 0));
-            _shadowMaterial.SetFloat(ShadowLengthId, DayNightMath.ShadowLength(elevation, look.LengthAtNoon, look.LengthAtHorizon, look.MaxLength));
+            float length = DayNightMath.ShadowLength(elevation, look.LengthAtNoon, look.LengthAtHorizon, look.MaxLength);
             Color tint = look.ShadowColor;
-            _shadowMaterial.SetColor(ShadowColorId, new Color(tint.r, tint.g, tint.b, alpha));
-            _shadowMaterial.SetFloat(SwayId, Material.HasProperty(SwayId) ? Material.GetFloat(SwayId) : 0);
+            FeedShadowSun(_shadowMaterial, direction, length, new Color(tint.r, tint.g, tint.b, alpha));
+            FeedShadowSun(_nearShadowMaterial, direction, length, new Color(tint.r, tint.g, tint.b, alpha));
+        }
+
+        void FeedShadowSun(Material shade, Vector2 direction, float length, Color tint)
+        {
+            shade.SetVector(ShadowDirectionId, new Vector4(direction.x, direction.y, 0, 0));
+            shade.SetFloat(ShadowLengthId, length);
+            shade.SetColor(ShadowColorId, tint);
+            shade.SetFloat(SwayId, Material.HasProperty(SwayId) ? Material.GetFloat(SwayId) : 0);
         }
 
         void ClearShadows()
@@ -572,7 +599,8 @@ namespace HiddenHarbours.Art
             _shadowChunks.Clear(); _shadowDirty.Clear();
             if (_shadowRoot != null) { if (Application.isPlaying) Destroy(_shadowRoot); else DestroyImmediate(_shadowRoot); }
             if (_shadowMaterial != null) { if (Application.isPlaying) Destroy(_shadowMaterial); else DestroyImmediate(_shadowMaterial); }
-            _shadowRoot = null; _shadowMaterial = null;
+            Scrap(_nearShadowMaterial); _touchedShadows.Clear();
+            _shadowRoot = null; _shadowMaterial = null; _nearShadowMaterial = null;
         }
     }
 }

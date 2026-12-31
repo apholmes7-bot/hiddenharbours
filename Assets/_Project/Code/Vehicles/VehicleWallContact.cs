@@ -59,6 +59,7 @@ namespace HiddenHarbours.Vehicles
             public float Speed;
         }
 
+        private static bool s_woodOnly; // a machine that drives through walls still meets a tree
         private static readonly List<Collider2D> s_near = new List<Collider2D>(16);
         private static readonly List<Vector2> s_points = new List<Vector2>(128);
         private static readonly List<Vector2> s_shapePoints = new List<Vector2>(16);
@@ -78,9 +79,11 @@ namespace HiddenHarbours.Vehicles
         /// <param name="yawDegreesPerSecond">The turn that goes with it.</param>
         /// <param name="ceiling">Her top speed this way round, which a slide takes a share of.</param>
         public static bool TryStep(VehicleDef vehicle, Transform root, Vector2 at, Vector2 nose, float speed,
-                                   float yawDegreesPerSecond, float ceiling, float deltaTime, out Step step)
+                                   float yawDegreesPerSecond, float ceiling, float deltaTime, out Step step,
+                                   bool woodOnly = false)
         {
             step = default;
+            s_woodOnly = woodOnly;
             VehicleMeshDef mesh = vehicle != null ? vehicle.Mesh : null;
             if (mesh == null || !mesh.HasCollider || deltaTime <= 0f) return false;
 
@@ -165,6 +168,7 @@ namespace HiddenHarbours.Vehicles
                                             float reach, out Collider2D nearest)
         {
             nearest = null;
+            s_woodOnly = false;
             VehicleMeshDef mesh = vehicle != null ? vehicle.Mesh : null;
             if (mesh == null || !mesh.HasCollider) return reach;
             VehicleFootprint.Write(mesh.ColliderMinMeters, mesh.ColliderMaxMeters, vehicle.SolidCornerMeters,
@@ -224,7 +228,7 @@ namespace HiddenHarbours.Vehicles
         }
 
         private static bool IsHers(Collider2D found, Transform root) =>
-            found == null || (root != null && found.transform.IsChildOf(root));
+            found == null || (root != null && found.transform.IsChildOf(root)) || (s_woodOnly && !found.TryGetComponent(out GentleStop _));
 
         /// <summary>A collider's convex pieces, relative to <paramref name="origin"/> so the arithmetic stays
         /// fine a long way from the middle of the map.</summary>

@@ -321,7 +321,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             yield return Still($"before-{target.Name}-{name}");
                         }
                         if (Fault && Vector2.Dot(m.GetComponent<Rigidbody2D>().position - target.Start, nose) > target.Run + 6f) break;
-                        if (!Fault && speed <= 0f && fastest > 1f && i > 60) break;
+                        if (!Fault && speed == 0f && fastest > 1f && i > 60) break; // a tree rolls her back a little first
                     }
 
                     float rest = Clearance(m, out Collider2D nearest);

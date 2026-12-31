@@ -82,6 +82,14 @@ int PlantSide(int m, float2 ground)
     return d.y < 0 ? 1 : 0;
 }
 
+// How much higher than "never the face" a plant covers somebody, once he is out of its far side: it grows to its
+// whole height just before the plant stops being shared, so nothing jumps when its own order takes over.
+float PlantCoverRise(int m, float rootY, float heightM)
+{
+    float beyond = (_PlantMover[m].y - _PlantMoverSplit[m].y - rootY) / SITE_DEPTH;
+    return smoothstep(0.75, 1, beyond) * heightM;
+}
+
 // How far this corner of a plant moves, world units. z: its height in the plant, 0 at the foot and 1 at the top.
 // heightM: the whole plant's height, metres.
 float2 PlantGive(float2 corner, float2 root, float z, float heightM)

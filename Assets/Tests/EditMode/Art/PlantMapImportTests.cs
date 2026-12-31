@@ -3,6 +3,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using HiddenHarbours.Art;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -16,14 +17,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         // Each kind of plant map's import, stated here rather than read from PlantRig5Baker, so a change to the baker's
         // rule has to change this table too. Only the albedo (unlit) is colour. Standalone keeps, uncompressed and byte
-        // for byte, every channel HiddenHarboursPlant.shader reads: all of unlit, normal and light, and the
-        // detail map's part, which the swizzle moves from b to r. Every other platform imports the default, RGBA32.
-        static readonly (string kind, bool srgb, TextureImporterFormat standalone, TextureFormat loaded, TextureImporterSwizzle r)[] Kinds =
+        // for byte, every channel HiddenHarboursPlant.shader reads: all of unlit and normal, r and b of light
+        // (the swizzle moves b to g) and the detail map's part, which the swizzle moves from b to r. Every other platform imports the default, RGBA32.
+        static readonly (string kind, bool srgb, TextureImporterFormat standalone, TextureFormat loaded, TextureImporterSwizzle r, TextureImporterSwizzle g)[] Kinds =
         {
-            ("unlit", true, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R),
-            ("normal", false, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R),
-            ("light", false, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R),
-            ("detail", false, TextureImporterFormat.R8, TextureFormat.R8, TextureImporterSwizzle.B),
+            ("unlit", true, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R, TextureImporterSwizzle.G),
+            ("normal", false, TextureImporterFormat.RGBA32, TextureFormat.RGBA32, TextureImporterSwizzle.R, TextureImporterSwizzle.G),
+            ("light", false, TextureImporterFormat.RG16, TextureFormat.RG16, TextureImporterSwizzle.R, TextureImporterSwizzle.B),
+            ("detail", false, TextureImporterFormat.R8, TextureFormat.R8, TextureImporterSwizzle.B, TextureImporterSwizzle.G),
         };
 
         [Test] public void EveryPlantMapIsDefaultWithNoSpriteModeOrSliceRows()
@@ -69,7 +70,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Check(!importer.alphaIsTransparency, "alpha is transparency, which recolours the clear texels");
                 Check(fallback.format == TextureImporterFormat.Automatic && fallback.textureCompression == TextureImporterCompression.Uncompressed,
                     "the default platform is " + fallback.format + "/" + fallback.textureCompression + ", not RGBA32 through Uncompressed");
-                Check(importer.swizzleR == kind.r && importer.swizzleG == TextureImporterSwizzle.G && importer.swizzleB == TextureImporterSwizzle.B
+                Check(importer.swizzleR == kind.r && importer.swizzleG == kind.g && importer.swizzleB == TextureImporterSwizzle.B
                     && importer.swizzleA == TextureImporterSwizzle.A, "swizzle is " + importer.swizzleR + importer.swizzleG + importer.swizzleB + importer.swizzleA);
                 Check(standalone.overridden && standalone.format == kind.standalone && standalone.textureCompression == TextureImporterCompression.Uncompressed,
                     "Standalone is " + (standalone.overridden ? standalone.format + "/" + standalone.textureCompression : "not overridden") + ", not " + kind.standalone);
@@ -102,7 +103,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(faults, Is.Empty, string.Join("\n", faults));
         }
 
-        [Test] public void ThePlantShaderReadsPartFromRAndEveryChannelOfLight()
+        [Test] public void ThePlantShaderReadsPartFromRAndOnlySkyAndHeightOfLight()
         {
             // Comments dropped, so a note about a channel can neither pass nor fail the read.
             string source = Regex.Replace(File.ReadAllText(ShaderPath), "//[^\n]*", "");
@@ -112,12 +113,28 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(detail, Is.All.EqualTo(".r"), "the detail map imports as R8 on Standalone, so part must be read from r");
             Assert.That(Regex.Matches(source, @"SAMPLE_TEXTURE2D\(\s*_LightTex\b").Count, Is.EqualTo(1), "the light map is sampled once");
             Assert.That(Regex.IsMatch(source, @"\blight\s*=\s*SAMPLE_TEXTURE2D\(\s*_LightTex\b"), Is.True, "the light sample is no longer stored in light");
-            // Every use of the sample after it is stored: r (sky), g (through) and b (height), which says where in a
-            // patch a stalk grows. A format without b would put every stalk at the back of the patch.
+            // Every use of the sample after it is stored: r (sky) and g (height, which says where in a patch a stalk
+            // grows). RG16 has no more; the light a part lets through comes from PlantSheetPage.Through.
             var uses = Regex.Matches(source, @"\blight\b(?!\s*=[^=])(\s*\.\s*\w+)?").Cast<Match>()
                 .Select(m => Regex.Replace(m.Groups[1].Value, @"\s", "")).ToArray();
-            Assert.That(uses, Does.Contain(".b"), "the shader no longer reads the height, which is why light imports as RGBA32");
-            Assert.That(uses, Is.All.Matches<string>(u => u == ".r" || u == ".g" || u == ".b"), "an unknown read of the light map: " + string.Join(" ", uses));
+            Assert.That(uses, Does.Contain(".g"), "the shader no longer reads the height");
+            Assert.That(uses, Is.All.Matches<string>(u => u == ".r" || u == ".g"), "the light map imports as RG16 on Standalone: " + string.Join(" ", uses));
+        }
+
+        [Test] public void EveryPageCarriesTheLightItsSheetLetsThrough()
+        {
+            // The light map's g is not imported any more: these four numbers must be all it ever said, pixel for pixel.
+            int pages = 0;
+            void Check(string key, PlantSheetPage[] all)
+            {
+                for (int i = 0; i < all.Length; i++, pages++)
+                    Assert.That((all[i].Through - HiddenHarbours.Art.Editor.PlantRig5Baker.ThroughOf(key, i)).magnitude, Is.LessThan(1e-5f), key + " page " + i);
+            }
+            string KeyOf(PlantSheetPage page) => Regex.Replace(Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(page.Light)), @"_\d+_light$", "");
+            var field = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>("Assets/_Project/Data/Plants5/StPetersPlantField.asset");
+            foreach (var species in field.Species) Check(KeyOf(species.Pages[0]), species.Pages);
+            foreach (var group in field.Groups) Check(KeyOf(group.Pages[0]), group.Pages);
+            Assert.That(pages, Is.EqualTo(Directory.GetFiles(MapFolder, "*_light.png").Length));
         }
 
         static string[] Maps()
@@ -127,7 +144,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             return maps;
         }
 
-        static (string kind, bool srgb, TextureImporterFormat standalone, TextureFormat loaded, TextureImporterSwizzle r) KindOf(string path) =>
+        static (string kind, bool srgb, TextureImporterFormat standalone, TextureFormat loaded, TextureImporterSwizzle r, TextureImporterSwizzle g) KindOf(string path) =>
             Kinds.FirstOrDefault(k => path.EndsWith("_" + k.kind + ".png", StringComparison.Ordinal));
 
         // A PNG's own size, from its IHDR: width and height are big-endian at bytes 16 and 20.

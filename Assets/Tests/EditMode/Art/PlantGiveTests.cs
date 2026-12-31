@@ -103,7 +103,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(give.PersonPressShare, Is.InRange(.1f, .6f), "feet part growth, wheels flatten it");
         }
 
-        [Test] public void EveryLandPlantHasOneKind_AndOnlyTheTallBushesAreSolid()
+        [Test] public void EveryLandPlantHasOneKind_AndItSlowsByThicknessAndHeight()
         {
             var field = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(FieldPath);
             Assert.That(field.Give, Is.SameAs(AssetDatabase.LoadAssetAtPath<PlantGiveDef>(GivePath)));
@@ -112,8 +112,58 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 int kinds = field.Give.Kinds.Count(k => k.Species.Contains(species.SpeciesKey));
                 bool weed = species.Habitat == "fringe" || species.Habitat == "mid";
                 Assert.That(kinds, Is.EqualTo(weed ? 0 : 1), species.SpeciesKey);
-                if (!weed && field.Give.KindOf(species).Solid > 0) Assert.That(species.StandingHeightM, Is.GreaterThan(1.2f), species.SpeciesKey);
+                if (weed) continue;
+                var kind = field.Give.KindOf(species);
+                Assert.That(kind.SlowsMachines, Is.LessThanOrEqualTo(kind.SlowsOnFoot), kind.Name);
+                Assert.That(kind.SlowsOnFoot, Is.LessThanOrEqualTo(.45f), kind.Name);
+                if (species.StandingHeightM < .7f) Assert.That(kind.Slows, Is.False, species.SpeciesKey + " is low");
+                if (kind.SlowsOnFoot > .2f) Assert.That(species.StandingHeightM, Is.GreaterThan(1.2f), species.SpeciesKey);
             }
+            float Foot(string key) => field.Give.KindOf(key).SlowsOnFoot;
+            Assert.That(Foot("MeadowGrass"), Is.Zero); Assert.That(Foot("OxeyeDaisy"), Is.Zero);
+            foreach (string some in new[] { "Lupin", "Bracken", "Timothy", "Cattail" }) Assert.That(Foot(some), Is.InRange(.1f, .15f), some);
+            foreach (string much in new[] { "WildRose", "Raspberry", "BeakedHazelnut" }) Assert.That(Foot(much), Is.InRange(.35f, .45f), much);
+        }
+
+        sealed class Thicket : IPlantSlowing
+        {
+            public float Share;
+            public float SlowingAt(Vector2 feet, bool machine) => feet.x > 0 ? Share : 0f;
+            public float SlowingEaseSeconds => .35f;
+        }
+
+        [Test] public void GrowthTakesHoldAndLetsGoGently_AndTwoPlantsDoNotAddUp()
+        {
+            var one = new Thicket { Share = .4f }; var two = new Thicket { Share = .3f };
+            PlantSlowing.Register(one); PlantSlowing.Register(two);
+            try
+            {
+                var pace = new PlantSlowing.Pace(); float last = 0;
+                for (int i = 0; i < 100; i++)
+                {
+                    float now = pace.Step(new Vector2(i < 50 ? 1 : -1, 0), false, .02f);
+                    Assert.That(Mathf.Abs(now - last), Is.LessThan(.03f), "never a jerk"); last = now;
+                    if (i == 49) Assert.That(now, Is.EqualTo(.4f).Within(1e-4f), "the thicker one, not both");
+                }
+                Assert.That(last, Is.Zero, "and it lets go");
+            }
+            finally { PlantSlowing.Unregister(one); PlantSlowing.Unregister(two); }
+        }
+
+        [Test] public void SomebodyBehindAPlantIsCoveredBitByBit_BeforeItsOwnOrderTakesOver()
+        {
+            var b = Person();
+            float edge = -b.Near - PlantGiveMath.SiteDepth;
+            Assert.That(PlantGiveMath.CoverRise(b, -.3f, 3), Is.Zero, "in it: never the face");
+            Assert.That(PlantGiveMath.CoverRise(b, edge + .001f, 3), Is.EqualTo(3).Within(.01f), "behind it: all of it");
+            Assert.That(PlantGiveMath.Shares(b, new Vector2(0, edge - .001f)), Is.False);
+        }
+
+        [Test] public void EveryTreePictureOfTheIslandHasAFoot()
+        {
+            var give = AssetDatabase.LoadAssetAtPath<PlantGiveDef>(GivePath);
+            foreach (string path in Directory.GetFiles("Assets/_Project/Art/Foliage/Trees", "*_mature_summer.png"))
+                Assert.That(give.TrunkHalfWidth(Path.GetFileNameWithoutExtension(path) + "_v0"), Is.InRange(.1f, .4f), path);
         }
 
         [Test] public void NoPlantCoversAFaceOrAMachinesTop()
@@ -134,6 +184,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(Define("MOVERS_N"), Is.EqualTo(PlantGiveMath.MaxMovers)); Assert.That(Define("WAY_N"), Is.EqualTo(PlantGiveMath.WayPoints));
             Assert.That(Define("SITE_HALF"), Is.EqualTo(PlantGiveMath.SiteHalfWidth)); Assert.That(Define("SITE_DEPTH"), Is.EqualTo(PlantGiveMath.SiteDepth));
             Assert.That(Define("SITE_RUNG"), Is.EqualTo(PlantGiveMath.SiteRung)); Assert.That(Define("HEIGHT_UP"), Is.EqualTo(PlantGiveMath.HeightUp));
+            StringAssert.Contains("smoothstep(0.75, 1, beyond) * heightM", law);
             Assert.That(Define("GROUND_DEPTH"), Is.EqualTo(IsoGround.GroundDepthScale).Within(1e-5f));
         }
     }

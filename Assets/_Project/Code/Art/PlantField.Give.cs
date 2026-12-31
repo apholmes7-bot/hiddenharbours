@@ -13,11 +13,11 @@ namespace HiddenHarbours.Art
         /// <summary>How this field's plants give way; none, and they only know the wind.</summary>
         [NonSerialized] public PlantGiveDef Give;
 
-        // How a chunk stands to a mover (GIVE_* in PlantGive.hlsl): not at all (solid bushes, weed under the
-        // sea), lying under everything with only its nearer stalks drawn again over the feet, or standing and
+        // How a chunk stands to a mover (GIVE_* in PlantGive.hlsl): not at all (weed under the sea),
+        // lying under everything with only its nearer stalks drawn again over the feet, or standing and
         // drawn in two parts.
         const float Apart = 0f, Lies = 1f, Stands = 2f;
-        const float GatherSlack = 0.5f, IndexCell = 4f;
+        const float GatherSlack = 0.5f, IndexCell = 3f;
 
         static readonly int GiveSwingId = Shader.PropertyToID("_GiveSwing"), GivePressId = Shader.PropertyToID("_GivePress");
         static readonly int GivePartId = Shader.PropertyToID("_GivePart");
@@ -29,10 +29,6 @@ namespace HiddenHarbours.Art
         readonly List<Vector3> _partVertices = new List<Vector3>(), _partUv = new List<Vector3>();
         readonly List<Vector4> _partRoots = new List<Vector4>();
         readonly List<int> _partTriangles = new List<int>();
-        readonly List<CapsuleCollider2D> _bushes = new List<CapsuleCollider2D>();
-        GameObject _bushRoot;
-        Vector2 _bushesAt, _bushesShift;
-        bool _bushesSet;
         int _drawn; // bumped whenever a chunk is rebuilt, so the parts follow the tide and the seasons
 
         /// <summary>Draws added now for plants somebody stands in.</summary>
@@ -45,11 +41,6 @@ namespace HiddenHarbours.Art
                     if (a.Shown) for (int i = 0; i < a.Used; i++) count += a.Runs[i].Back.enabled ? 2 : 1;
                 return count;
             }
-        }
-        /// <summary>How many bushes are solid round the player now.</summary>
-        public int SolidBushCount
-        {
-            get { int count = 0; foreach (var c in _bushes) if (c != null && c.enabled) count++; return count; }
         }
 
         sealed class Run
@@ -65,6 +56,7 @@ namespace HiddenHarbours.Art
             public SortingGroup Back, Front;
             public readonly List<Run> Runs = new List<Run>();
             public int Used, Drawn = -1, Order = int.MinValue, Slot = -1;
+            public float Shed;
             public bool Shown;
             public Vector2 At;
             public PlantMover Of;
@@ -74,10 +66,8 @@ namespace HiddenHarbours.Art
         // DepthM is measured along the ground; the sheets draw it foreshortened.
         static float DepthOf(Site s) => s.Group != null ? s.Group.DepthM * Core.IsoGround.GroundDepthScale : 0f;
         float StandingOf(Site s, PlantGiveKind kind) =>
-            kind == null || IsSolid(s, kind) || s.Order == SubmergedOrder ? Apart :
+            kind == null || s.Order == SubmergedOrder ? Apart :
             s.Order == Core.SortingBands.UnderHulls ? Lies : Stands;
-        // Only a grown bush is in the way; a young one is pushed through.
-        static bool IsSolid(Site s, PlantGiveKind kind) => kind != null && kind.Solid > 0f && s.Stage == 0;
         int ColumnsOf(Site s) => Give != null && s.Group != null ? Mathf.Clamp(Give.PatchColumns, 1, 8) : 1;
 
         void WriteGive(MaterialPropertyBlock props, Site s, float part, int mover)
@@ -94,9 +84,9 @@ namespace HiddenHarbours.Art
         void IndexSites()
         {
             foreach (var list in _index.Values) list.Clear();
-            _drawn++; _bushesSet = false;
+            _drawn++; _nearCells.Clear(); _nearAsked.Clear();
             foreach (var s in _sites) s.Kind = null;
-            if (Give == null) return;
+            if (Give == null) { IndexThick(); PlantTrunks(); return; }
             var kinds = new Dictionary<PlantSpeciesDef, PlantGiveKind>();
             foreach (var s in _sites)
             {
@@ -106,6 +96,7 @@ namespace HiddenHarbours.Art
                 if (!_index.TryGetValue(key, out var list)) _index[key] = list = new List<Site>();
                 list.Add(s);
             }
+            IndexThick(); PlantTrunks();
         }
 
         void Pick(Vector2 min, Vector2 max)
@@ -121,19 +112,22 @@ namespace HiddenHarbours.Art
                 }
         }
 
-        internal void StandAround(List<PlantMover> movers)
+        internal void StandAround(List<PlantMover> movers, float now, float dt)
         {
+            MarkNear(movers, now);
             for (int i = 0; i < _around.Count; i++)
                 if (_around[i].Shown && (Give == null || i >= movers.Count)) Hide(_around[i]);
-            if (Give == null || _index.Count == 0) { SetBushes(null); return; }
+            if (Give == null || _index.Count == 0) return;
             PlantMover player = null;
             for (int i = 0; i < movers.Count; i++)
             {
                 if (movers[i].Rank < 0f && player == null) player = movers[i];
                 if (_around.Count == i) _around.Add(new Around());
                 Stand(_around[i], movers[i], i);
+                ShakeLeaves(_around[i], movers[i], now, dt);
             }
-            SetBushes(player);
+            DropLeaves(now);
+            ShiftTrunks(player);
         }
 
         void Stand(Around a, PlantMover mover, int slot)
@@ -178,7 +172,7 @@ namespace HiddenHarbours.Art
                 {
                     Site t = _picked[next];
                     if (t.Sheet != s.Sheet || t.Cell.Page != s.Cell.Page || StandingOf(t, KindOf(t)) != standing) break;
-                    AddSite(t, s.Pages[s.Cell.Page].Albedo, _partVertices, _partUv, _partRoots, _partTriangles);
+                    AddSite(t, s.Pages[s.Cell.Page].Albedo, ColumnsOf(t), _partVertices, _partUv, null, _partRoots, _partTriangles);
                 }
                 Run run = RunAt(a, a.Used++);
                 run.Mesh.Clear();
@@ -189,6 +183,7 @@ namespace HiddenHarbours.Art
                 WriteGive(run.Properties, s, 1f, slot); run.Back.SetPropertyBlock(run.Properties);
                 WriteGive(run.Properties, s, 2f, slot); run.Front.SetPropertyBlock(run.Properties);
                 run.Back.enabled = standing == Stands; run.Front.enabled = true;
+                run.Back.sharedMaterial = run.Front.sharedMaterial = NearMaterial;
                 first = next;
             }
             for (int i = a.Used; i < a.Runs.Count; i++) a.Runs[i].Back.enabled = a.Runs[i].Front.enabled = false;
@@ -232,67 +227,6 @@ namespace HiddenHarbours.Art
             return go;
         }
 
-        // ---- the bushes nobody goes through: solid only round the player and what he drives -----------------
-
-        void SetBushes(PlantMover player)
-        {
-            if (player == null)
-            {
-                if (_bushRoot != null && _bushRoot.activeSelf) _bushRoot.SetActive(false);
-                _bushesSet = false;
-                return;
-            }
-            Vector2 at = player.Body.Foot;
-            // The player's own collider hangs lower than his drawn feet: the bush moves by as much, so he stops
-            // where he is seen to touch it.
-            Vector2 shift = player.SolidShift;
-            if (_bushesSet && shift == _bushesShift && (at - _bushesAt).sqrMagnitude < 1f) return;
-            _bushesSet = true; _bushesAt = at; _bushesShift = shift;
-            Vector2 reach = Vector2.one * Give.SolidRadius;
-            Pick(at - reach, at + reach);
-            int used = 0;
-            _wasSolid.Clear(); _wasSolid.UnionWith(_solid); _solid.Clear();
-            foreach (var s in _picked)
-            {
-                var kind = KindOf(s);
-                if (!IsSolid(s, kind) || s.Order == SubmergedOrder) continue;
-                SolidShape(s, kind, out Vector2 middle, out Vector2 size);
-                // One already stood in when it turns solid lets go first: nobody is shut in or thrown out.
-                Vector2 d = at - middle;
-                bool inside = Mathf.Abs(d.x) < size.x * 0.5f + player.Body.HalfPicture && Mathf.Abs(d.y) < size.y * 0.5f + player.Body.Near + 0.1f;
-                if (inside && !_wasSolid.Contains(middle)) continue;
-                _solid.Add(middle);
-                CapsuleCollider2D c = BushAt(used++);
-                c.transform.position = middle + shift; c.size = size;
-                c.direction = size.x >= size.y ? CapsuleDirection2D.Horizontal : CapsuleDirection2D.Vertical;
-                c.enabled = true;
-            }
-            for (int i = used; i < _bushes.Count; i++) _bushes[i].enabled = false;
-            if (_bushRoot != null && !_bushRoot.activeSelf) _bushRoot.SetActive(true);
-        }
-
-        readonly HashSet<Vector2> _solid = new HashSet<Vector2>(), _wasSolid = new HashSet<Vector2>();
-
-        void SolidShape(Site s, PlantGiveKind kind, out Vector2 middle, out Vector2 size)
-        {
-            float width = s.Group != null ? s.Group.WidthM[Mathf.Min(s.Variant, s.Group.WidthM.Length - 1)] : s.Cell.Rect.width / PlantPixelsPerMetre;
-            float depth = s.Group != null ? DepthOf(s) : width * Core.IsoGround.GroundDepthScale;
-            size = new Vector2(Mathf.Max(0.1f, width * kind.Solid), Mathf.Max(0.1f, depth * kind.Solid));
-            // A patch's root is its front edge, a single bush's is its middle.
-            middle = new Vector2(s.X, s.Y + s.Z * HeightProjection + (s.Group != null ? depth * 0.5f : 0f));
-        }
-
-        CapsuleCollider2D BushAt(int i)
-        {
-            if (_bushRoot == null) _bushRoot = Child("SolidBushes", transform);
-            while (_bushes.Count <= i)
-            {
-                var c = Child("SolidBush", _bushRoot.transform).AddComponent<CapsuleCollider2D>();
-                c.enabled = false; _bushes.Add(c);
-            }
-            return _bushes[i];
-        }
-
         void ClearGive()
         {
             foreach (var a in _around)
@@ -300,8 +234,8 @@ namespace HiddenHarbours.Art
                 foreach (var run in a.Runs) Scrap(run.Mesh);
                 Scrap(a.Root);
             }
-            _around.Clear(); _bushes.Clear(); _solid.Clear(); _bushesSet = false;
-            Scrap(_bushRoot); _bushRoot = null;
+            _around.Clear();
+            ClearNear(); ClearLeaves(); ClearTrunks();
         }
 
         static void Scrap(UnityEngine.Object o)
@@ -311,16 +245,13 @@ namespace HiddenHarbours.Art
         }
 
 #if UNITY_EDITOR
-        /// <summary>For the counts: every plant's kind, solid outline (zero when none) and root.</summary>
-        public IEnumerable<(Vector2 root, PlantSpeciesDef species, PlantGroupDef group, PlantGiveKind kind, Vector2 middle, Vector2 size)> GiveSites()
+        /// <summary>For the counts: every plant's kind and root.</summary>
+        public IEnumerable<(Vector2 root, PlantSpeciesDef species, PlantGroupDef group, PlantGiveKind kind)> GiveSites()
         {
             foreach (var s in _sites)
             {
                 if (s.Cell == null || s.Cell.Dormant) continue;
-                var kind = KindOf(s);
-                Vector2 middle = default, size = default;
-                if (IsSolid(s, kind)) SolidShape(s, kind, out middle, out size);
-                yield return (new Vector2(s.X, s.Y), s.Def, s.Group, kind, middle, size);
+                yield return (new Vector2(s.X, s.Y), s.Def, s.Group, KindOf(s));
             }
         }
 #endif
