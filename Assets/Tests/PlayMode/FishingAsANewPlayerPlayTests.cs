@@ -150,7 +150,7 @@ namespace HiddenHarbours.Tests.PlayMode
             EventBus.Unsubscribe<UnlicensedCatchReleased>(OnBack);
             EventBus.Unsubscribe<FishingStateChanged>(OnRod);
             if (!string.IsNullOrEmpty(_out))
-                File.WriteAllText(Path.Combine(_out, TestContext.CurrentContext.Test.Name + ".txt"), _log.ToString());
+                File.WriteAllText(Path.Combine(_out, TestContext.CurrentContext.Test.Name.Replace("\"", "") + ".txt"), _log.ToString());
             _log.Clear(); _said.Clear(); _film = null; _rod = default; _caught = _sentBack = _freshIntoAHold = _shownInHand = 0;
             foreach ((Canvas canvas, int order, int layer, float distance) in _overlays)
             {
