@@ -56,8 +56,10 @@ namespace HiddenHarbours.Player
             if (thing == null || thing.Transform == null) return false;
             if (_slots.SideOf(thing) == CarryHandSide.None)
             {
-                if (!thing.IsCarriable ||
-                    _slots.CanTake(HandSlots.LoadOf(thing), HandSlots.NeedsBothHands(thing)) != HandSlotRefusal.None) return false;
+                HandLoad load = HandSlots.LoadOf(thing);
+                bool pair = HandSlots.NeedsBothHands(thing);
+                if (!thing.IsCarriable || (load == HandLoad.Tool && Slung != null) ||
+                    (_slots.CanTake(load, pair) != HandSlotRefusal.None && GivesWayTo(load, pair) == null)) return false;
                 // On a deck, where it stands on the level hull: that is where his feet are reckoned too, not in the rock.
                 Vector2 at = onDeck && thing is IInteractable lies ? lies.WorldPosition : (Vector2)thing.Transform.position;
                 reach = new HandReach(HandMove.Take, DownTo(thing), at, thing);

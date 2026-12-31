@@ -204,6 +204,32 @@ namespace HiddenHarbours.Fishing
         private bool RodInHand => CarriedItem.InHand(_rodToolId)
             || (_rodToolId == "tool.rod" && CarriedRod.TryRead(GameServices.Hands, out _));
 
+        // On his back with a hand free: the cast press brings it to his hand and then goes on.
+        private bool _rodComing;
+
+        private bool RodOnBack(out IToolsOnBack back)
+        {
+            back = ToolsOnBack.ActingHands as IToolsOnBack;
+            return back != null && back.OnBack != null
+                   && (string.Equals(back.OnBack.DefId, _rodToolId, System.StringComparison.Ordinal)
+                       || (_rodToolId == "tool.rod" && back.OnBack is IRodFishingEquipment { IsFishingRod: true }));
+        }
+
+        private bool CastWouldBeLive => (_mode == ControlMode.OnFoot || _mode == ControlMode.OnDeck) && !_carried
+            && !InteractionGate.IsBlocked && !ShellFlow.WorldInputBlocked && !CastActionClaim.IsClaimed
+            && !(Haul != null && Haul.IsHauling) && !(DeckWork != null && DeckWork.HasPotAboard)
+            && !(_requireRodOwnership && !OwnsRod());
+
+        // True while the press waits for the rod. A press already let go is given back as the tap it was.
+        private bool WaitsForTheRod(ref bool rawHeld)
+        {
+            if (!_rodComing) return false;
+            if (ToolsOnBack.ActingHands is IToolsOnBack { IsTakingDown: true }) return true;
+            _rodComing = false;
+            if (RodInHand) rawHeld = true;
+            return false;
+        }
+
         private bool OwnsRod()
         {
             var save = GameServices.Save?.Current;
@@ -274,7 +300,10 @@ namespace HiddenHarbours.Fishing
             // A PRESS that cannot cast says why, once (the frames the key stays down say nothing).
             bool pressed = rawHeld && !_rawHeldLastTick;
             _rawHeldLastTick = rawHeld;
-            if (pressed) SayWhyTheCastIsRefused();
+            if (pressed && _requireRodInHand && !RodInHand && !_requireReleaseBeforeCast && CastWouldBeLive
+                && RodOnBack(out IToolsOnBack back) && back.TakeDown()) _rodComing = true;
+            else if (pressed && !_rodComing) SayWhyTheCastIsRefused();
+            if (WaitsForTheRod(ref rawHeld)) { Fishing.Tick(dt, false, pointerWorld, pointerValid); return; }
 
             // Whenever this tick will NOT deliver the raw hold (the gate is closed, or the latch is about
             // to swallow it), a wind-back in progress is ABORTED rather than force-released: the controller
@@ -315,7 +344,7 @@ namespace HiddenHarbours.Fishing
             if (_requireReleaseBeforeCast) return;
             if (InteractionGate.IsBlocked || ShellFlow.WorldInputBlocked || CastActionClaim.IsClaimed) return;
 
-            bool rodInHand = RodInHand;
+            bool rodInHand = RodInHand || RodOnBack(out _);
             if (_carried)
             {
                 if (rodInHand) EventBus.Publish(new DevNotice(NoticeCastOnAnothersDeck));
@@ -328,7 +357,7 @@ namespace HiddenHarbours.Fishing
             }
 
             if (_mode != ControlMode.OnFoot && _mode != ControlMode.OnDeck) return;
-            if (_requireRodInHand && !rodInHand) EventBus.Publish(new DevNotice(NoticeCastNeedsRod));
+            if (_requireRodInHand && !RodInHand) EventBus.Publish(new DevNotice(NoticeCastNeedsRod));
         }
     }
 }

@@ -54,6 +54,9 @@ namespace HiddenHarbours.Core
         [Tooltip("The longest he walks up to a thing (s). Something in the way: then he reaches from where he is.")]
         [Min(0f)] public float ComeLimitSeconds = 0.9f;
 
+        [Tooltip("A rod or shovel on his back comes to his hand by itself once both hands have been empty this long (s).")]
+        [Min(0f)] public float BackReturnSeconds = 0.8f;
+
         public bool TryRow(HandPlace place, bool bothHands, out Row row)
         {
             for (int i = 0; Rows != null && i < Rows.Length; i++)

@@ -120,7 +120,8 @@ namespace HiddenHarbours.Player
             CarryHands hands = Hands;
             if (hands == null) return false;
             HandSlots slots = hands.Slots;
-            return slots == null ? !hands.IsCarrying : slots.CanTake(HandLoad.Container, true) == HandSlotRefusal.None;
+            return slots == null ? !hands.IsCarrying : slots.CanTake(HandLoad.Container, true) == HandSlotRefusal.None
+                                                       || hands.GivesWayTo(HandLoad.Container, true) != null;
         }
 
         /// <summary>

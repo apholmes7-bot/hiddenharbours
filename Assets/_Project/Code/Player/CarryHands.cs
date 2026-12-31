@@ -351,14 +351,9 @@ namespace HiddenHarbours.Player
         /// <summary>
         /// What is SLUNG — the tool tucked away to free a hand for a landed catch, or null.
         ///
-        /// <para><b>It is not a third carry slot and it cannot be used as one:</b> nothing may put anything
-        /// here deliberately. It exists for the one case two hands still cannot cover — <b>both</b> hands
-        /// already committed when a catch lands, where the alternative is dropping the fish on the floor.
-        /// That is rarer than it used to be: with one slot the shovel slung on EVERY dug clam, and now it
-        /// only slings if the other hand is holding something too.</para>
-        ///
-        /// <para>The sling fills only in <see cref="TryPutInHand"/> and empties the moment a hand is
-        /// free.</para>
+        /// <para>Two ways in. A catch landing with both hands committed tucks the tool away until the catch leaves. And
+        /// the rod or the shovel goes on his back by itself when he takes up more than his hands hold, and stays there
+        /// until he uses it or both hands are empty (CarryHands.Back.cs).</para>
         /// </summary>
         public ICarriable Slung => _slung is Object o && o == null ? null : _slung;
 
@@ -389,7 +384,6 @@ namespace HiddenHarbours.Player
         private bool TakeCatch(in CatchItem item, bool landed)
         {
             if (!CatchKeep.MayKeep(in item)) return false;    // protected: release-only, never in hand
-            if (Slung != null) return false;                  // a sling outstanding means a hand is busy
 
             float lengthMeters = CatchSize.LengthMeters(item);
             bool cradle = HandSlots.NeedsBothHands(lengthMeters, GameServices.MaxOneHandFishLengthMeters);
@@ -404,11 +398,17 @@ namespace HiddenHarbours.Player
                 // Both hands committed. Tuck a TOOL under her arm — it stays parented to the fisher and
                 // stays HERS, it simply stops being posed at a wrist. Deliberately not TryPlace(): setting
                 // the shovel on the sand every time a clam comes up would be a different, worse game.
-                tucked = _slots.FirstOf(HandLoad.Tool);
+                tucked = Slung == null ? _slots.FirstOf(HandLoad.Tool) : null;
                 if (tucked == null) return false;
                 Sling(tucked);
                 refusal = _slots.CanTake(HandLoad.Catch, cradle);
             }
+            else if (refusal == HandSlotRefusal.NeedsBothHands && (tucked = GivesWayTo(HandLoad.Catch, cradle)) != null)
+            {
+                Sling(tucked);   // alone in his hands: a fish for both arms puts it on his back
+                refusal = HandSlotRefusal.None;
+            }
+            _tuckedForCatch |= tucked != null;
 
             if (landed && refusal == HandSlotRefusal.None && _fight != null && _fight.DrawsRod) FreeTheLandingHand();
 
@@ -500,7 +500,7 @@ namespace HiddenHarbours.Player
             Forget(held);
             DestroyCatch(held);
             _catchMesh?.Hide();
-            TakeBackSlung();
+            TakeBackTucked();
             EventBus.Publish(new CatchTakenFromHand(item));
             return item;
         }
@@ -517,6 +517,7 @@ namespace HiddenHarbours.Player
             if (_slots.CanTake(HandSlots.LoadOf(slung), needsBothHands: false) != HandSlotRefusal.None) return;
 
             _slung = null;
+            _tuckedForCatch = false;
             if (slung.Transform != null) slung.Transform.gameObject.SetActive(true);
             if (_slots.TryTake(slung, false, PreferredHand(slung), out CarryHandSide side)
                 == HandSlotRefusal.None)
@@ -576,7 +577,10 @@ namespace HiddenHarbours.Player
             // assumed: a two-handed load takes the pair or nothing, and never moves what is held.
             bool bothHands = HandSlots.NeedsBothHands(container);
             HandSlotRefusal verdict = _slots.CanTake(HandSlots.LoadOf(container), bothHands);
-            if (verdict != HandSlotRefusal.None) return CarryMath.From(verdict);
+            if (verdict == HandSlotRefusal.None && Slung != null && HandSlots.LoadOf(container) == HandLoad.Tool)
+                verdict = HandSlotRefusal.OneOfThoseAtATime;   // the one on his back counts
+            if (verdict != HandSlotRefusal.None && (!container.IsCarriable || !MakeRoomFor(HandSlots.LoadOf(container), bothHands)))
+                return CarryMath.From(verdict);
             if (!container.IsCarriable) return CarryRefusal.NotCarriable;
 
             HandSlotRefusal refusal =
@@ -677,7 +681,7 @@ namespace HiddenHarbours.Player
             if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
             NoteSetDownAshore(thing, spot, DrawnHeadingDegrees);
             if (fish != null) NoteCatchSetDown(fish, spot);
-            TakeBackSlung();
+            TakeBackTucked();
             // Where it lands is decided above; its picture follows his hands until the set-down lets go.
             if (settles) BeginSettle(thing, spot);
             return CarryRefusal.None;
@@ -721,7 +725,7 @@ namespace HiddenHarbours.Player
             if (refusal != DeckSetDownRefusal.None) return CarryMath.From(refusal);
 
             Forget(thing);
-            TakeBackSlung();
+            TakeBackTucked();
             return CarryRefusal.None;
         }
 
@@ -778,7 +782,7 @@ namespace HiddenHarbours.Player
             thing.Transform.SetParent(holder, worldPositionStays: false);
             thing.Transform.localPosition = Vector3.zero;
             thing.OnPlaced();
-            TakeBackSlung();
+            TakeBackTucked();
             return true;
         }
 
@@ -786,9 +790,11 @@ namespace HiddenHarbours.Player
         {
             KeepWaitingHeld();
             KeepGround();
+            NoteDryGround();
+            KeepBack(Time.deltaTime);
             KeepBag();
             PoseSettling();
-            if (IsCarrying || SeenAcross) ApplyCarriedPose();
+            if (IsCarrying || SeenAcross || Slung != null) ApplyCarriedPose();
             else
             {
                 if (_catchMesh != null && _catchMesh.Drawing) _catchMesh.Hide();
@@ -838,7 +844,7 @@ namespace HiddenHarbours.Player
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
             // In a hand is in a hand: a tool sharing the pair with a bucket is drawn in ITS hand (the
             // socket above), never slung on his back as though both hands were taken (owner 2026-12-05).
-            HeldRodMesh.Use use = ReachesWithOneHand ? HeldRodMesh.Use.Reaching : HeldRodMesh.Use.Free;
+            HeldRodMesh.Use use = ReachesWithOneHand || tool.Tool.StowOnBack ? HeldRodMesh.Use.Reaching : HeldRodMesh.Use.Free;
             _toolMesh.Lay(LyingInHand(tool, out float aside), aside);
             if (!_toolMesh.TryDraw(on, tool.Tool, LiveFigure(), width, use, Time.deltaTime, carriedSocket)) return;
             tool.SetDrawnElsewhere(true);
@@ -968,6 +974,7 @@ namespace HiddenHarbours.Player
             _loadsStowed = LoadsStowed;
             PoseEveryCarried();
             PoseAcross();
+            StateToolOnBack();
             if (!_catchMeshPosed && _catchMesh != null && _catchMesh.Drawing) _catchMesh.Hide();
             if (!_toolMeshPosed && _toolMesh != null && _toolMesh.Drawing) _toolMesh.Hide();
             if (!_pailMeshPosed)

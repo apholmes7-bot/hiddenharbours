@@ -80,5 +80,17 @@ MonoBehaviour:
     PalmTurnDegrees: 0
     LieSeconds: 0.2
     ComesToIt: 1
+  - Place: 4
+    BothHands: 0
+    ClipRight: pickBack_R
+    ClipLeft: pickBack_L
+    ContactSeconds: 0.18
+    FreeSeconds: 0.26
+    LengthSeconds: 0.36
+    PalmMeters: 0
+    PalmTurnDegrees: 0
+    LieSeconds: 0
+    ComesToIt: 0
   ShiftMeters: 0.45
   ComeLimitSeconds: 0.9
+  BackReturnSeconds: 0.8

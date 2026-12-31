@@ -18,6 +18,8 @@ namespace HiddenHarbours.Core
         OtherHand = 2,
         /// <summary>The handle or the rim of something knee-high that stands on the ground: a bucket, a can, a bag.</summary>
         Handle = 3,
+        /// <summary>The figure's own back, where a rod or a shovel is slung.</summary>
+        Back = 4,
     }
 
     /// <summary>Where a load for both arms stands when it is not in them: on a stack, on a truck. In the picture, foot of
@@ -49,8 +51,12 @@ namespace HiddenHarbours.Core
         /// counter somebody stands behind).</summary>
         public readonly bool ComesUp;
 
-        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false, bool bothArms = false, IStandingPlace stands = null)
+        /// <summary>It ends with something new in his hand that <see cref="Thing"/> does not name (goods off a shelf).</summary>
+        public readonly bool NeedsHand;
+
+        public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false, bool bothArms = false, IStandingPlace stands = null, bool needsHand = false)
         {
+            NeedsHand = needsHand;
             BothArms = bothArms;
             Stands = stands;
             ComesUp = comesUp;

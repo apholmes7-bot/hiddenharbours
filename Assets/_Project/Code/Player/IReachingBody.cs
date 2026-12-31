@@ -38,5 +38,11 @@ namespace HiddenHarbours.Player
         /// <summary>The bucket he carries keeps showing what it showed, while a fish that is already in it is still in
         /// his hand to look at.</summary>
         void HoldBucketPicture(bool on);
+
+        /// <summary>The rod or shovel in his hand that must go on his back before this reach, or null.</summary>
+        ICarriable GivesWayTo(in HandReach reach);
+
+        /// <summary>It leaves his hand for his back.</summary>
+        void PutOnBack(ICarriable tool);
     }
 }

@@ -559,7 +559,7 @@ namespace HiddenHarbours.Fishing
         /// refusals — press and the game tells you (P5) — not reasons to vanish from the resolver and
         /// leave the press silent. Exposure and the tool decide whether this is a work-site at all.</para>
         /// </summary>
-        public bool IsAvailable => !Consumed && ShovelInHand() && IsExposedNow();
+        public bool IsAvailable => !Consumed && (ShovelInHand() || ToolsOnBack.IsToHand(ToolsOnBack.ActingHands, _shovelToolId)) && IsExposedNow();
 
         /// <summary>One word, because it is one action and the shovel in your hands has already said the
         /// rest. Only reachable with the shovel held and the flat bared — see <see cref="IsAvailable"/> —
@@ -568,7 +568,12 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>The press: one clam, this hole. The resolver has already picked the nearest qualifying
         /// hole, which is what <c>ClamDigger.NearestDiggable</c> used to do by hand.</summary>
-        public void Interact(in InteractActor actor) => TryDig();
+        public void Interact(in InteractActor actor)
+        {
+            // Off his back first; then the same press digs.
+            if (ToolsOnBack.TakeDownFirst(actor, HandActs.HandsOf(actor), _shovelToolId)) return;
+            TryDig();
+        }
 
         private void OnEnable()
         {
