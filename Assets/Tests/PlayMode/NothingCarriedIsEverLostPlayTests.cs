@@ -612,9 +612,12 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator ATool_OnHisBack_IsThereAfterALoad_AndOnlyOnce(
             [Values(0, 1, 2, 3)] int how,
-            [Values(RodId, ShovelId)] string id)
+            [Values(0, 1)] int tool, [Values] bool hasItsOwnRow)
         {
             var where = (Stands)how;
+            string id = tool == 0 ? RodId : ShovelId;
+            // A kind the save has no row on his back for is written lying where he can find it.
+            if (!hasItsOwnRow) (tool == 0 ? _rodDef : _shovelDef).Id = "gear.walk";
             _rodDef.StowOnBack = _shovelDef.StowOnBack = true;
             _handsTakeTime = true;   // the deck asks the bodies that act
             ITidalTerrain oldTerrain = GameServices.TidalTerrain;
@@ -653,6 +656,7 @@ namespace HiddenHarbours.Tests.PlayMode
                            + _save.Current.HeldItems.Count(r => r.InstanceId == id);
                 Assert.AreEqual(1, rows, "written once");
                 Assert.AreEqual("slung", WhereIs(id, "saving moves nothing"));
+                string saved = _save.Json;
                 _hands.transform.SetParent(null, true);
                 ThrowAway();
                 _save.Current = SaveSerialization.FromJson(_save.Json);
@@ -672,14 +676,36 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return null;
                     Assert.IsTrue(Thing(id, "back").Transform.gameObject.activeInHierarchy, "he can see it");
                 }
-                Assert.AreEqual(where == Stands.Aboard ? "deck" : "ground 7.0,-8.0", WhereIs(id, "after the load"));
-                Assert.IsNull(_hands.Slung);
+                Assert.AreEqual(hasItsOwnRow ? "slung" : where == Stands.Aboard ? "deck" : "ground 7.0,-8.0", WhereIs(id, "after the load"));
+                Assert.AreEqual("hand", WhereIs(ToteId, "after the load"));
+                if (hasItsOwnRow)
+                {
+                    _save.Save();
+                    Assert.AreEqual(saved, _save.Json, "saved, loaded and saved again it is the same file");
+                }
             }
             finally
             {
                 GameServices.TidalTerrain = oldTerrain;
                 GameServices.Environment = oldSea;
             }
+        }
+
+        [UnityTest]
+        public IEnumerator TwoTools_SavedOnOneBack_OneIsThereAndTheOtherAtItsOwnSpot()
+        {
+            Build(Here);
+            _save.Save();
+            ThrowAway();
+            SaveData save = SaveSerialization.FromJson(_save.Json);
+            save.HeldItems.Add(new HeldItemDto { KindId = ToolDef.RodId, InstanceId = RodId });
+            save.HeldItems.Add(new HeldItemDto { KindId = ToolDef.ShovelId, InstanceId = ShovelId });
+            _save.Current = SaveSerialization.FromJson(SaveSerialization.ToJson(save));
+            Build(Here);
+            EventBus.Publish(new GameLoaded());
+            Assert.AreEqual("slung", WhereIs(RodId, "after the load"));
+            Assert.AreEqual("ground 6.0,0.0", WhereIs(ShovelId, "after the load"));
+            yield break;
         }
 
         /// <summary>The long walk again, with a rod and a shovel that go on his back whenever his hands are wanted.</summary>

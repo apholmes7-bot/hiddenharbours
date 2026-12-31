@@ -133,8 +133,9 @@ namespace HiddenHarbours.Player
         }
 
         // ---- in the save ---------------------------------------------------------------------------
-        // The save has no row for a thing on his back. Until it has, the tool is written lying where he can find it: on the
-        // deck he stands on (DeckSetDownHost asks, below), at his feet, or on the last dry ground he stood on.
+        // A tool on his back has its own row (CarryHands.Saved.cs). What that row cannot hold (CarriedItemRows.MayBeOnBack)
+        // is written lying where he can find it: on the deck he stands on (DeckSetDownHost asks, below), at his feet, or on
+        // the last dry ground he stood on.
 
         private Vector2 _dryAt, _dryAsked = new Vector2(float.NaN, float.NaN);
         private float _dryBearing;
@@ -156,7 +157,8 @@ namespace HiddenHarbours.Player
         private bool TrySavedBackTool(out ISavedCarriable tool)
         {
             tool = Slung as ISavedCarriable;
-            return tool != null && !string.IsNullOrEmpty(tool.SaveInstanceId) && !string.IsNullOrEmpty(tool.DefId);
+            return tool != null && !string.IsNullOrEmpty(tool.SaveInstanceId) && !string.IsNullOrEmpty(tool.DefId)
+                   && !CarriedItemRows.MayBeOnBack(tool.DefId);
         }
 
         /// <inheritdoc/>

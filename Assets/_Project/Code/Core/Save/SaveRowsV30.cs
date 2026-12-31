@@ -194,7 +194,7 @@ namespace HiddenHarbours.Core
             for (int i = 0; i < save.HeldItems.Count; i++)
             {
                 HeldItemDto r = save.HeldItems[i];
-                int bits = r != null ? HandBits(r.Hand) : 0;
+                int bits = r == null ? 0 : IsOnBack(r) ? BackBit : HandBits(r.Hand);
                 if (r == null || bits == 0 || string.IsNullOrEmpty(r.KindId) || !Finite(r.Litres))
                 {
                     save.HeldItems.RemoveAt(i--);
@@ -234,6 +234,16 @@ namespace HiddenHarbours.Core
             (int)CarryHandSide.Both => 3,
             _ => 0,
         };
+
+        // Taken once per player, like a hand.
+        private const int BackBit = 4;
+
+        /// <summary>A row with no hand that names a placed tool: the rod or the shovel on his back.</summary>
+        public static bool IsOnBack(HeldItemDto row)
+            => row != null && row.Hand == (int)CarryHandSide.None && !string.IsNullOrEmpty(row.InstanceId) && MayBeOnBack(row.KindId);
+
+        /// <summary>True for the kinds such a row can hold.</summary>
+        public static bool MayBeOnBack(string kindId) => kindId != null && kindId.StartsWith("tool.", StringComparison.Ordinal);
 
         private static void DropDeckRowsHeldInHand(SaveData save)
         {
