@@ -31,6 +31,7 @@ namespace HiddenHarbours.Tools.RigBaking
                     AppendSeatedHelms(host, def, bones, true);
                     AppendRowStroke(host, def, bones, true);
                 }
+                AppendRide(host, def, CharacterSkinExtractor.ReadSkeleton9(host, key));
                 def.ReachPx = CharacterSkinPose.MeasureReach(def);
                 EditorUtility.SetDirty(def);
             }
