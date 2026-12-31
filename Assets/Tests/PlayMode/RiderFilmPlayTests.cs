@@ -66,6 +66,23 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(1200000)]
         public IEnumerator BikeAndQuad_AreRiddenByTheRealRider()
         {
+            yield return SetUpTheTrack();
+            yield return Ride("bike", StPetersMachines.EnduroName, "Enduro250", 62f, 9.5f);
+            yield return Ride("quad", StPetersMachines.QuadName, "UtilityQuad", 114f, 9.8f);
+            WriteNotes("notes.txt");
+        }
+
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator TheTrike_IsRiddenOverTheRow_AndLaidIntoAFullSlide()
+        {
+            yield return SetUpTheTrack();
+            _shot = 1000;                       // its own numbers, beside the other two's
+            yield return Ride("trike", StPetersMachines.TrikeName, "Trike200", 62f, 9.6f, slideFrom: 96f);
+            WriteNotes("notes-trike.txt");
+        }
+
+        private IEnumerator SetUpTheTrack()
+        {
             WharfNightStage.RequireAGraphicsDevice();
             _stage = new WharfNightStage("StPeters", "RiderFilm");
             foreach (var old in Object.FindObjectsByType<ControlSwitcher>()) _leftBehind.Add(old);
@@ -79,10 +96,12 @@ namespace HiddenHarbours.Tests.PlayMode
 
             var loop = AssetDatabase.LoadAssetAtPath<DirtLoopDef>(Data + "Racing/StPetersHeath.asset");
             _trial = DirtLoopTrial.PutUp(loop);
-            yield return Ride("bike", StPetersMachines.EnduroName, "Enduro250", 62f, 9.5f);
-            yield return Ride("quad", StPetersMachines.QuadName, "UtilityQuad", 114f, 9.8f);
+        }
+
+        private void WriteNotes(string file)
+        {
             string folder = System.Environment.GetEnvironmentVariable("HH_RIDER_FILM");
-            if (!string.IsNullOrEmpty(folder)) File.WriteAllLines(Path.Combine(folder, "notes.txt"), _notes);
+            if (!string.IsNullOrEmpty(folder)) File.WriteAllLines(Path.Combine(folder, file), _notes);
         }
 
         private CarriableTool Tool(string asset, Vector2 at)
@@ -95,7 +114,7 @@ namespace HiddenHarbours.Tests.PlayMode
             return tool;
         }
 
-        private IEnumerator Ride(string name, string placed, string def, float from, float seconds)
+        private IEnumerator Ride(string name, string placed, string def, float from, float seconds, float slideFrom = -1f)
         {
             string folder = System.Environment.GetEnvironmentVariable("HH_RIDER_FILM");
             var parked = GameObject.Find(placed).GetComponentInChildren<ParkedVehicle>();
@@ -145,7 +164,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _posed ??= _stage.Track(new GameObject("Posed")).AddComponent<Posed>();
             _posed.Take = string.IsNullOrEmpty(folder) ? null : _stage;
             int steppedOff = 0, wrong = 0, frames = (int)(seconds * FramesPerSecond), stopAt = frames - (int)(2.6f * FramesPerSecond);
-            float leanMost = 0f;
+            float leanMost = 0f, slideMost = 0f;
+            int slides = -1, laidOver = 0;
             for (int i = 0; i < frames; i++)
             {
                 if (i == 10) Assert.IsTrue(hands.TryEnterDriving(parked.Door), name + ": no way on");
@@ -157,6 +177,14 @@ namespace HiddenHarbours.Tests.PlayMode
                     bool settled = !drive.Ride.GettingOn;
                     if (i >= stopAt) held.Set(0f, ask.Steer, true);
                     else held.Set(settled ? ask.Throttle : 0f, settled ? ask.Steer : 0f, settled && ask.Brake);
+                    // On wet ground, at full lock and full throttle: as far round as she goes.
+                    if (slideFrom >= 0f && slides < 0 && settled && track.Near(body.position).Along >= slideFrom && track.Near(body.position).Along < slideFrom + 12f)
+                    {
+                        slides = i;
+                        machine.GroundWetForced = 1f;
+                    }
+                    if (slides >= 0) held.Set(i < slides + 40 ? 1f : 0f, i < slides + 40 ? 1f : 0f, i >= slides + 40);
+                    slideMost = Mathf.Max(slideMost, machine.Slide01);
                     if (i > stopAt && Mathf.Abs(machine.SpeedMetersPerSecond) < 0.05f && name == "quad") { hands.LeaveDriving(); stopAt = int.MaxValue; }
                 }
                 // Read and filmed once everything has been posed: batch mode has no end of frame to wait for.
@@ -180,6 +208,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     {
                         if (pailWrong++ == 0) firstWrong += $" pail at {i}";
                     }
+                    if (drawn != null && drawn.DrawnStateKey == "ride_trike_slide" && drawn.DrawnFrame == 0) laidOver++;
                     float lean = machine.GetComponentInChildren<IsoFacetHullRenderer>().RollDegrees;
                     leanMost = Mathf.Max(leanMost, Mathf.Abs(lean));
                     _notes.Add($"{_shot} {name} {drawn?.DrawnStateKey} {drawn?.DrawnFrame} v {machine.SpeedMetersPerSecond:0.0} steer {machine.ShownSteer:0.00} slide {machine.SlideDegrees:0.0} up {machine.HeightMetres:0.00} air {machine.InAir} lean {lean:0.0}");
@@ -208,6 +237,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That((toolWrong, pailWrong), Is.EqualTo((0, 0)), name + ": the tool once and on the back, the pail on the handlebar;" + firstWrong);
             Assert.That(wrong, Is.Zero, name + ": frames where the rider was not on the machine's picture");
             Assert.That(keys, Has.Count.GreaterThanOrEqualTo(4), string.Join(" ", keys));
+            if (slideFrom >= 0f)
+            {
+                machine.GroundWetForced = null;
+                Assert.That(slideMost, Is.GreaterThan(0.95f), "a full slide");
+                Assert.That(laidOver, Is.GreaterThan(5), "and the rider all the way into it, to the left");
+            }
             if (name == "quad") Assert.That(steppedOff, Is.GreaterThan(8), "stepping down is drawn");
             if (name == "bike") Assert.That(leanMost, Is.InRange(5f, 21.01f));
         }
