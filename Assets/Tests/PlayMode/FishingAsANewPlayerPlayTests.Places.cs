@@ -123,5 +123,55 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.LessOrEqual(atHandOver, 0.12f, what + ": it left its place for another in one frame");
             Assert.LessOrEqual(longest, 0.25f, what + ": it jumped");   // his hands go down .22 m from one picture of the clip to the next
         }
+
+        /// <summary>Aboard his dory: the lid off and on with his hand at it, and a fish lifted out into that hand.</summary>
+        [UnityTest, Timeout(900_000)]
+        public IEnumerator Seen_AtTheIceBox()
+        {
+            yield return Begin(onTheSlip: false);
+            _close = CloseMeters;
+            yield return BoardHer();
+            HiddenHarbours.Boats.DeckIceBox box = _player.GetComponentInParent<HiddenHarbours.Boats.DeckIceBox>();
+            Assert.IsNotNull(box);
+            var hold = box.GetComponent<HiddenHarbours.Boats.ShipHold>();
+            Assert.IsTrue(InteractVerb.CurrentCandidateId == box.Id, InteractVerb.CurrentCandidateId);
+            FilmClose("ice-box");
+            for (int i = 0; i < 2; i++)   // on, and off again
+                yield return AtContact(() => box.LidOn ? 1 : 0, "the lid");
+            Assert.IsFalse(box.LidOn);
+            Assert.IsTrue(hold.TryAdd(ACod(1.6f)));
+            yield return Frames(4);
+            yield return HoldForTheList();
+            Assert.IsTrue(InteractChooser.IsOpen);
+            var acts = _hands.GetComponent<PlayerHandActs>();
+            for (int i = 0; i < 4 && !InteractChooser.Rows[InteractChooser.Rows.Selected].Label.Contains("ashore"); i++) { yield return Tap(Key.DownArrow); yield return Frames(4); }
+            yield return AtContact(() => hold.UsedUnits, "the fish out of it", () => acts.Run.Hand);
+            Assert.AreEqual(0, hold.UsedUnits);
+            var cod = (CarriableCatch)_hands.Slots.FirstOf(HandLoad.Catch);
+            Assert.IsNotNull(cod, "in his hand");
+            Assert.AreEqual(_reachedWith, _hands.Slots.SideOf(cod), "in the hand that went in for it");
+            yield return Frames(15);
+            StopFilm();
+        }
+
+        private CarryHandSide _reachedWith;
+
+        // The key, and what it changes: only when his hand is there.
+        private IEnumerator AtContact(System.Func<int> state, string what, System.Func<CarryHandSide> hand = null)
+        {
+            var acts = _hands.GetComponent<PlayerHandActs>();
+            int was = state();
+            yield return Tap(Key.E);
+            Assert.IsTrue(acts.IsReaching, what + ": his hand goes to it");
+            if (hand != null) _reachedWith = hand();
+            for (int i = 0; i < 90 && acts.IsReaching; i++)
+            {
+                Assert.AreEqual(acts.Run.Now == HandActRun.Stage.Rising, state() != was, what + ": at contact, not before");
+                yield return null;
+            }
+            Assert.AreNotEqual(was, state(), what);
+            Say($"  {what}: at contact; his feet {(Vector2)_player.position}");
+            yield return Frames(12);
+        }
     }
 }
