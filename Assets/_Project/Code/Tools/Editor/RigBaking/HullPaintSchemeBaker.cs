@@ -340,6 +340,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 "paint.mussel_boat_", "mussel_boat"),
             DefaultWalkPaint("canoe", "hullmesh.canoe_iso", "CanoeIso",
                 "paint.canoe_", "canoe"),
+            DefaultWalkPaint("sailingDinghy", "hullmesh.sailing_dinghy_iso", "SailingDinghyIso",
+                "paint.sailing_dinghy_", "sailing_dinghy"),
             DefaultWalkPaint("seaKayak", "hullmesh.sea_kayak_iso", "SeaKayakIso",
                 "paint.sea_kayak_", "sea_kayak"),
             // New hulls, bake 3: the fishing and service hulls publish SCHEMES / schemeIds /
@@ -419,7 +421,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 "schemeIds.slice(0,1).reduce(function(t){" +
                           "var H={G}.byId('" + hull + "'),D=H.matsFor().MATS,M=H.matsFor({0}).MATS," +
                           "A=H.schemeIds.map(function(s){return H.matsFor(s).MATS;})," +
-                          "F=H.faceList({}).concat(H.doorFaces(0)),u={},g={},r={};" +
+                          "F=H" + HullWalkRigExtractor.BodyFaces(hull) + ".concat(H.doorFaces(0)),u={},g={},r={};" +
                           "F.forEach(function(f){u[f.mat]=1;});" +
                           "Object.keys(D).forEach(function(n){if(u[n]){" +
                           "var k=JSON.stringify(A.map(function(m){return [m[n].off||0,m[n].ramp];}));" +

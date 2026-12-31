@@ -20,7 +20,7 @@ namespace HiddenHarbours.World
     /// allocates per frame.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class ShelfSection : MonoBehaviour, IInteractable, IMultiActionInteractable
+    public sealed class ShelfSection : MonoBehaviour, IInteractable, IMultiActionInteractable, IHandAct
     {
         private string _id = "";
         private string _verb = "";
@@ -85,7 +85,20 @@ namespace HiddenHarbours.World
 
         /// <summary>The plain press (one row, or a list with a single good left to buy): the first good with
         /// stock, else the first good, whose press then says the shelf is empty.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            ShelfGood good = At(action >= 0 ? action : FirstPick());
+            return good != null && good.TryReachIt(actor, WorldPosition, out reach);
+        }
+
         public void Interact(in InteractActor actor)
+        {
+            int pick = FirstPick();
+            if (pick >= 0) Interact(actor, pick);
+        }
+
+        private int FirstPick()
         {
             int pick = -1;
             for (int i = 0; i < _goods.Length && pick < 0; i++)
@@ -93,7 +106,7 @@ namespace HiddenHarbours.World
             if (pick < 0)
                 for (int i = 0; i < _goods.Length && pick < 0; i++)
                     if (_goods[i] != null) pick = i;
-            if (pick >= 0) Interact(actor, pick);
+            return pick;
         }
 
         // ---- the chooser's rows --------------------------------------------------------------

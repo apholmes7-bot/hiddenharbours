@@ -154,8 +154,7 @@ namespace HiddenHarbours.Boats
         {
             if (!AnchorKeyLive) return;
             var kb = Keyboard.current;
-            if (kb == null) return;
-            if (!kb[_anchorKey].wasPressedThisFrame) return;
+            if (!(kb != null && kb[_anchorKey].wasPressedThisFrame) && !PadInput.Pressed(PadAct.Rope)) return;
 
             EnsureRefs();
             if (_anchor != null) _anchor.Toggle();

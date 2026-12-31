@@ -46,7 +46,6 @@ namespace HiddenHarbours.World
         private Canvas _canvas;
         private RectTransform _noteRect;
 
-        private Sprite _stock;
         private Sprite _currentMark;
         private Font _face;
         private bool _artResolved;
@@ -92,15 +91,80 @@ namespace HiddenHarbours.World
         /// <summary>The size the note was last laid out at — worth reading in a test or a proof.</summary>
         public QuestPanelFit Fit { get; private set; }
 
+        // The deck lesson temporarily owns the note. Restore the live task and fold on departure.
+        private string _lesson, _task;
+        readonly BedtimeBook _book = new BedtimeBook();
+        string _bedtime, _bookTitle;
+
+        void OnDay(DayStarted _) => _book.BeginDay(GameServices.Clock?.DayIndex ?? -1);
+        void OnLoad(GameLoaded _) => _book.BeginDay(-1);
+
+        void OnSleep(SleepFlowChanged sleep)
+        {
+            string entry = null;
+            if (sleep.Phase == SleepPhase.Choosing)
+            {
+                var flags = new SaveFlagStore();
+                var gate = StoryGates.FirstLive(flags);
+                var opening = gate?.Opening;
+                if (opening?.Sale != null &&
+                    GameServices.Wallet != null && GameServices.Clock != null && GameServices.Save?.Current != null)
+                {
+                    _bookTitle = opening.BookTitle;
+                    int day = GameServices.Clock.DayIndex;
+                    var week = GameServices.IslandWeek.Read(GameServices.Save.Current, day);
+                    string goal = gate.AllHoldNote;
+                    if (week.MissingTextKeys.Count != 0 && gate.TryNote(week.MissingTextKeys[0], out var task))
+                        goal = task.TaskNote;
+                    entry = _book.Read(opening, GameServices.Save, flags, GameServices.Wallet.Money, day, goal);
+                    entry += BedtimeBook.Overnight(opening, GameServices.Save, GameServices.Clock.TotalSeconds,
+                        sleep.WakeSeconds, GameServices.SecondsPerDay);
+                }
+            }
+            ShowBook(_bookTitle, entry);
+        }
+
+        /// <summary>Open the bedtime page over the note, or give the note back with a null entry.</summary>
+        public void ShowBook(string title, string entry)
+        {
+            _bookTitle = title;
+            _bedtimeTemplate = entry;
+            entry = KeyNames.Fill(entry);
+            if (entry == _bedtime) return;
+            _bedtime = entry;
+            Show(_task);
+        }
+
+        private string _bedtimeTemplate;
+
+        // The bedtime page can name a control; picking up the other device says it that device's way.
+        private void OnDevice(ActiveControlDeviceChanged _) => ShowBook(_bookTitle, _bedtimeTemplate);
+
+        private TasksNoteMode NoteMode => _bedtime != null || _lesson != null ? TasksNoteMode.Shown : TasksNoteFold.Mode;
+
+        private Transform _passenger;
+
+        private void ShowLesson(ArrivalLessonHint hint)
+        {
+            if (_passenger != null && _passenger != hint.Passenger) return;
+            _passenger = hint.Text != null ? hint.Passenger : null;
+            if (_lesson == hint.Text) return;
+            _lesson = hint.Text;
+            Show(_task);
+            SyncFold();
+        }
+
         /// <summary>
         /// Put a line on the note, or clear it with null/empty. Cheap to call every frame: the drawing
         /// only happens when the text actually changes.
         /// </summary>
         public void Show(string text)
         {
+            _task = text;
+            text = _bedtime ?? _lesson ?? text;
             string next = string.IsNullOrEmpty(text) ? null : text;
             if (next == _text) return;
-            if (QuestChipSignal.Calls(TasksNoteFold.Mode, _text, next)) _signal.Start(SignalSeconds);
+            if (_bedtime == null && QuestChipSignal.Calls(TasksNoteFold.Mode, _text, next)) _signal.Start(SignalSeconds);
             _text = next;
             Rebuild();
         }
@@ -112,7 +176,7 @@ namespace HiddenHarbours.World
         /// from a test or a proof without waiting for a frame.</summary>
         public void SyncFold()
         {
-            TasksNoteMode mode = TasksNoteFold.Mode;
+            TasksNoteMode mode = NoteMode;
             if (mode == _drawnMode) return;
             // Opened, the note itself says what changed; hidden, nothing flashes. Only the chip flashes.
             if (mode != TasksNoteMode.Chip) _signal.Stop();
@@ -128,7 +192,7 @@ namespace HiddenHarbours.World
         private void LateUpdate()
         {
             // The mode first: one compare a frame, a rebuild only on the press.
-            if (TasksNoteFold.Mode != _drawnMode) { SyncFold(); return; }
+            if (NoteMode != _drawnMode) { SyncFold(); return; }
 
             // The chip's flash: a tint each frame it is lit or unlit, set only when that flips.
             if (_signal.Active)
@@ -159,6 +223,14 @@ namespace HiddenHarbours.World
             QuestPanelFit fit = Fit;
             _placedFor = covered;
 
+            if (_bedtime != null)
+            {
+                _noteRect.anchoredPosition = new Vector2((fit.ScreenWidthPx - _builtScreenW) / 2,
+                    (_builtScreenH - fit.ScreenHeightPx) / 2);
+                QuestNoteFootprint.Clear();
+                TasksNoteFold.SetClickTarget(default);
+                return;
+            }
             if (_drawnMode == TasksNoteMode.Chip)
             {
                 // The chip: the note's own corner, the note's own scale. It states its box like the note
@@ -185,12 +257,24 @@ namespace HiddenHarbours.World
 
         private void OnEnable()
         {
+            EventBus.Subscribe<ArrivalLessonHint>(ShowLesson);
+            EventBus.Subscribe<ActiveControlDeviceChanged>(OnDevice);
+            EventBus.Subscribe<DayStarted>(OnDay);
+            EventBus.Subscribe<GameLoaded>(OnLoad);
+            EventBus.Subscribe<MoneyChanged>(_book.Record);
+            EventBus.Subscribe<SleepFlowChanged>(OnSleep);
             if (_drawing && _noteRect != null) Place();
         }
 
         // The canvas hangs off this object, so a disabled or destroyed presenter draws no note.
         private void OnDisable()
         {
+            EventBus.Unsubscribe<ArrivalLessonHint>(ShowLesson);
+            EventBus.Unsubscribe<ActiveControlDeviceChanged>(OnDevice);
+            EventBus.Unsubscribe<DayStarted>(OnDay);
+            EventBus.Unsubscribe<GameLoaded>(OnLoad);
+            EventBus.Unsubscribe<MoneyChanged>(_book.Record);
+            EventBus.Unsubscribe<SleepFlowChanged>(OnSleep);
             QuestNoteFootprint.Clear();
             TasksNoteFold.SetClickTarget(default);
         }
@@ -205,7 +289,7 @@ namespace HiddenHarbours.World
         private void Rebuild()
         {
             // Hidden draws nothing: no chip, no flash, no footprint, nothing to click.
-            _drawnMode = TasksNoteFold.Mode;
+            _drawnMode = NoteMode;
             bool chip = _drawnMode == TasksNoteMode.Chip && (IsShowing || _signal.Active);
             bool note = _drawnMode == TasksNoteMode.Shown && IsShowing;
             _chipLabel = null;
@@ -227,6 +311,15 @@ namespace HiddenHarbours.World
 
             List<string> rows = QuestPanelLayout.Rows(_text);
             QuestPanelFit fit = QuestPanelLayout.Fit(rows.Count, HudScreen.Width, HudScreen.Height);
+            if (_bedtime != null)
+            {
+                const int bookColumns = NotebookKit.MaxCols;
+                rows.Clear();
+                foreach (string line in _bedtime.Split('\n')) rows.AddRange(NotebookLayout.Wrap(line, bookColumns));
+                int scale = Mathf.Min((HudScreen.Width - 2 * QuestPanelLayout.MarginPx) / NotebookKit.PageWidthFor(bookColumns),
+                    (HudScreen.Height / 2) / NotebookKit.PageHeightFor(rows.Count));
+                fit = new QuestPanelFit(Mathf.Clamp(scale, 1, NotebookKit.MaxScale), bookColumns, rows.Count, false);
+            }
             Fit = fit;
 
             _builtScreenW = HudScreen.Width;
@@ -248,33 +341,34 @@ namespace HiddenHarbours.World
             Place();
 
             // The leaf itself, then its printed furniture, then his hand on top of it.
-            AddPiece(_noteRect, "Leaf", _stock, 0, 0, fit.WidthPx, fit.HeightPx, NotebookInk.Paper);
+            DrawPaper(fit.WidthPx, fit.HeightPx);
 
-            int textX = NotebookKit.PadL + NotebookKit.CursorLane;
+            int textX = NotebookKit.PadL + NotebookKit.CursorLane + (_bedtime != null ? NotebookKit.BoxLane : 0);
             int textW = NotebookKit.CellWidth * fit.Cols - 1;
 
             // The head letters which page this came off — the same stub the book's fore-edge shows, so
             // the note reads as torn from TASKS rather than as a second, separate thing.
-            AddText(_noteRect, NotebookContent.LabelQuests, textX, 2, textW, NotebookInk.InkFaint);
+            AddText(_noteRect, _bedtime != null ? _bookTitle : NotebookContent.LabelQuests, textX, 2, textW, NotebookInk.InkFaint);
 
             // The fold mark at the head's far end: the head is what a click folds, and this says so.
-            AddText(_noteRect, WorldStrings.TasksFoldMark, textX + textW - NotebookKit.CellWidth, 2,
+            if (_bedtime == null) AddText(_noteRect, WorldStrings.TasksFoldMark, textX + textW - NotebookKit.CellWidth, 2,
                     NotebookKit.CellWidth, NotebookInk.InkFaint);
 
             for (int r = 0; r < fit.Lines; r++)
             {
-                int rowY = NotebookKit.HeadHeight + r * NotebookKit.Pitch;
+                int rowY = NotebookKit.HeadHeight + r * HarbourType.LineHeight;
 
                 // Every ruled line is printed whether or not anything sits on it — it is stock, not
                 // decoration that follows the text (the book's own rule).
-                AddPiece(_noteRect, "Rule", null, NotebookKit.RuleInset, rowY + NotebookKit.RuleRow,
+                // It lies in the first row under the letters' tails, so it can never cross the writing.
+                AddPiece(_noteRect, "Rule", null, NotebookKit.RuleInset, rowY + HarbourType.GlyphHeight,
                          fit.WidthPx - 2 * NotebookKit.RuleInset, 1, NotebookInk.Rule);
 
                 if (r >= rows.Count) continue;
 
                 // The current-step arrow, on the first line only: one note, one step, and that arrow is
                 // what says "this is the live one" everywhere else in the book.
-                if (r == 0)
+                if (r == 0 && _bedtime == null)
                 {
                     AddPiece(_noteRect, "Current", _currentMark, NotebookKit.PadL + 2, rowY, 8, 8,
                              NotebookInk.Gold);
@@ -294,7 +388,7 @@ namespace HiddenHarbours.World
             int h = QuestPanelLayout.ChipHeightPx;
             _noteRect.sizeDelta = new Vector2(w, h);
 
-            AddPiece(_noteRect, "Leaf", _stock, 0, 0, w, h, NotebookInk.Paper);
+            DrawPaper(w, h);
 
             int textX = NotebookKit.PadL + NotebookKit.CursorLane;
             int count = Mathf.Min(TaskCount, MaxChipCount);
@@ -367,7 +461,6 @@ namespace HiddenHarbours.World
             _artResolved = true;
 
             // The book's own loaders, so the note cannot end up on a different bake of the same kit.
-            if (_stock == null) _stock = NotebookPresenter.LoadPiece(NotebookKit.ShippedStock);
             if (_currentMark == null) _currentMark = NotebookPresenter.LoadPiece(NotebookKit.ShippedCurrentMark);
             if (_face == null) _face = NotebookPresenter.LoadFace();
         }
@@ -400,6 +493,18 @@ namespace HiddenHarbours.World
         }
 
         // ---- primitives, the book's (top-left origin, kit pixels) ----------------------------------
+
+        /// <summary>
+        /// The leaf, drawn at the note's own size. The baked sheet is one size only: stretched to another, its
+        /// printed lines moved off the writing and ran through it. The lines are printed with the rows instead.
+        /// </summary>
+        private void DrawPaper(int w, int h)
+        {
+            const int marginGap = 3, marginWidth = 2, marginInset = 2;
+            AddPiece(_noteRect, "Leaf", null, 0, 0, w, h, NotebookPageInk.Page);
+            AddPiece(_noteRect, "MarginRule", null, NotebookKit.PadL + NotebookKit.CursorLane - marginGap, marginInset,
+                     marginWidth, h - 2 * marginInset, NotebookPageInk.Red);
+        }
 
         private static RectTransform AddPiece(RectTransform parent, string name, Sprite sprite,
                                               int x, int y, int w, int h, Color fallbackTint)

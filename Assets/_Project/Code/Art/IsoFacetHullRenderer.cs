@@ -76,6 +76,9 @@ namespace HiddenHarbours.Art
         /// <summary>Each of <see cref="WorkLights"/>' strength from the owner's table, same order; 0 (or null) = the
         /// glow look's own strength for its kind.</summary>
         public float[] WorkLightStrength;
+        /// <summary>How far above each of <see cref="WorkLights"/> her sail begins, metres, same order; 0 (or null) =
+        /// she carries none.</summary>
+        public float[] WorkLightCloth;
 
         /// <summary>Each lamp's own size (glow radius, bright middle, metres), a row per lamp; zero = the lamp look's.</summary>
         public Vector2[] LampSizes;
@@ -687,6 +690,13 @@ namespace HiddenHarbours.Art
         {
             float[] s = _setup != null ? _setup.WorkLightStrength : null;
             return s != null && w >= 0 && w < s.Length ? s[w] : 0f;
+        }
+
+        /// <summary>How far above work light <paramref name="w"/> her sail begins, metres; 0 = no sail.</summary>
+        public float WorkLightCloth(int w)
+        {
+            float[] c = _setup != null ? _setup.WorkLightCloth : null;
+            return c != null && w >= 0 && w < c.Length ? c[w] : 0f;
         }
 
         /// <summary>True while someone stands on her deck (a deck slot is in use this frame).</summary>

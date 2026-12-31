@@ -60,6 +60,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private readonly StringBuilder _notes = new StringBuilder();
         private Keyboard _keyboard;
         private InputSettings _savedSettings, _testSettings;
+        private Gamepad _pad;   // set: every press below is made on it, and none on the keyboard
         private bool _keysLand;
         private string _out;
         private int _launches;
@@ -151,6 +152,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             EventBus.Unsubscribe<SlipDoryLaunched>(OnLaunched);
             if (_keyboard != null) { InputSystem.RemoveDevice(_keyboard); _keyboard = null; }
+            if (_pad != null) { InputSystem.RemoveDevice(_pad); _pad = null; ActiveControlDevice.Reset(); }
             if (_savedSettings != null) InputSystem.settings = _savedSettings;
             if (_testSettings != null) Object.Destroy(_testSettings);
             _savedSettings = _testSettings = null;
@@ -261,8 +263,17 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         // Queued, so the change lands inside the next input update and "pressed this frame" reads true.
-        private void Hold(params Key[] held) =>
-            InputSystem.QueueStateEvent(_keyboard, held.Length == 0 ? new KeyboardState() : new KeyboardState(held));
+        private void Hold(params Key[] held)
+        {
+            if (_pad == null)
+            {
+                InputSystem.QueueStateEvent(_keyboard, held.Length == 0 ? new KeyboardState() : new KeyboardState(held));
+                return;
+            }
+            // The same hand on a pad: A for the interact key, the left stick up for both oars ahead.
+            GamepadState now = new GamepadState { leftStick = held.Contains(UnityEngine.InputSystem.Key.W) ? Vector2.up : Vector2.zero };
+            InputSystem.QueueStateEvent(_pad, now.WithButton(GamepadButton.South, held.Contains(UnityEngine.InputSystem.Key.E)));
+        }
 
         private IEnumerator Frames(int n) { for (int i = 0; i < n; i++) yield return null; }
 
@@ -440,6 +451,18 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         // ---- the journey ----------------------------------------------------------------------------
+
+        /// <summary>The same journey with a gamepad: A held through the three jobs, A to launch and board, the stick to row.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator OnAPad_BuyCarryMendLaunch()
+        {
+            if (!_keysLand) Assert.Ignore("SKIPPED: this editor drops the test devices' state, so nothing here would be a press.");
+            _pad = InputSystem.AddDevice<Gamepad>();
+            _pad.MakeCurrent();
+            yield return BuyCarryMendLaunch_SheIsHisDoryAfloat_AndAReloadKeepsIt();
+            Assert.AreEqual(ControlDevice.Gamepad, ActiveControlDevice.Current, "the pad is the device in use");
+            Assert.IsFalse(_keyboard.anyKey.isPressed);
+        }
 
         [UnityTest, Timeout(900000)]
         public IEnumerator BuyCarryMendLaunch_SheIsHisDoryAfloat_AndAReloadKeepsIt()

@@ -42,6 +42,11 @@ namespace HiddenHarbours.Core
                  "0 = the cues land on the press.")]
         [Min(0f)] public float ImpactDelaySeconds;
 
+        [Tooltip("Seconds from the start until a thing the action brings up is seen in his hand (the clam, as the " +
+                 "shovel lifts; the shellfish, as his fingers close on it). It is his from the press; this is only " +
+                 "the picture. 0 = seen at once.")]
+        [Min(0f)] public float CatchShownSeconds;
+
         /// <summary>The value copy the maths reads — a presenter can hold this and never touch the asset again.</summary>
         public ActionTiming Timing => new ActionTiming(PreHoldSeconds, StrikeSeconds, FollowThroughSeconds, SettleSeconds);
     }

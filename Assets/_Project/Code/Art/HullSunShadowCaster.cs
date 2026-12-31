@@ -44,11 +44,15 @@ namespace HiddenHarbours.Art
         static Material _multiply, _legacy;
         IsoFacetHullRenderer _hull;
         GameObject _draw;
-        MeshRenderer _renderer;
+        MeshRenderer _renderer, _fittingRenderer;
+        MeshFilter _fittingFilter;
         SortingGroup _group;
         Mesh _proxy, _source, _closed, _open;
         MaterialPropertyBlock _block;
         readonly Vector4[] _roles = new Vector4[31];
+        /// <summary>The one fitting thrown with her (<see cref="ISunShadowFitting"/>: a sail), or none.</summary>
+        public IsoFacetPropRenderer Fitting { get; set; }
+        public MeshRenderer FittingShadowRenderer => _fittingRenderer;
         public Mesh Proxy => _proxy;
         public MeshRenderer ShadowRenderer => _renderer;
         public SpriteShadowProfile Profile => SpriteShadow.SharedProfile;
@@ -68,6 +72,42 @@ namespace HiddenHarbours.Art
 
         public void Tick()
         {
+            TickHull(out Matrix4x4 pose, out Vector4 projection, out float waterline);
+            TickFitting(pose, projection, waterline);
+        }
+
+        // Thrown by the hull's own numbers, in her material and group: the shade's stencil keeps the two from
+        // darkening the same water twice, and what falls on her own pixels is left out as hers is.
+        void TickFitting(Matrix4x4 pose, Vector4 projection, float waterline)
+        {
+            Mesh mesh = Fitting != null && _renderer != null && _renderer.enabled ? Fitting.SunShadowMesh : null;
+            if (mesh == null)
+            {
+                if (_fittingRenderer != null) _fittingRenderer.enabled = false;
+                return;
+            }
+            if (_fittingRenderer == null)
+            {
+                var go = new GameObject("FittingSunShadow") { hideFlags = HideFlags.HideAndDontSave, layer = _draw.layer };
+                go.transform.SetParent(_draw.transform, false);
+                _fittingFilter = go.AddComponent<MeshFilter>();
+                _fittingRenderer = go.AddComponent<MeshRenderer>();
+                _fittingRenderer.shadowCastingMode = ShadowCastingMode.Off;
+                _fittingRenderer.receiveShadows = false;
+                _fittingRenderer.lightProbeUsage = LightProbeUsage.Off;
+            }
+            if (_fittingFilter.sharedMesh != mesh) _fittingFilter.sharedMesh = mesh;
+            if (_fittingRenderer.sharedMaterial != _renderer.sharedMaterial) _fittingRenderer.sharedMaterial = _renderer.sharedMaterial;
+            _fittingRenderer.localBounds = HullSunShadowMath.ProjectBounds(mesh.bounds, pose, projection, waterline);
+            _block.SetFloat(GateId, 0f);   // a fitting carries no deck levels to be cut away with
+            _fittingRenderer.SetPropertyBlock(_block);
+            _fittingRenderer.sortingOrder = _renderer.sortingOrder;
+            _fittingRenderer.enabled = true;
+        }
+
+        void TickHull(out Matrix4x4 pose, out Vector4 projection, out float waterline)
+        {
+            pose = Matrix4x4.identity; projection = Vector4.zero; waterline = 0f;
             if (!isActiveAndEnabled) { Release(); return; }
             if (_hull == null) _hull = GetComponent<IsoFacetHullRenderer>();
             if (_hull == null || !_hull.IsConfigured || !_hull.isActiveAndEnabled)
@@ -95,10 +135,10 @@ namespace HiddenHarbours.Art
             bool afloat = ShadowOnWater.IsOverWater(transform.position);
             float length = ShadowOnWater.LengthMultiplier(
                 DayNightMath.ShadowLength(e, look.LengthAtNoon, look.LengthAtHorizon, look.MaxLength), afloat, look.WaterMaxLength);
-            Matrix4x4 pose = HullSunShadowMath.Pose(state.Heading, state.Elevation, state.Roll, state.Pitch);
-            Vector4 projection = HullSunShadowMath.Projection(new Vector2(localDirection.x, localDirection.y), length,
+            pose = HullSunShadowMath.Pose(state.Heading, state.Elevation, state.Roll, state.Pitch);
+            projection = HullSunShadowMath.Projection(new Vector2(localDirection.x, localDirection.y), length,
                 state.Elevation, state.HeavePixels, state.RidePixels, state.PixelsPerMetre);
-            float waterline = state.RidePixels / Mathf.Max(1, state.PixelsPerMetre);
+            waterline = state.RidePixels / Mathf.Max(1, state.PixelsPerMetre);
             _draw.transform.SetPositionAndRotation(transform.position, transform.rotation);
             _draw.transform.localScale = transform.lossyScale;
             _renderer.localBounds = HullSunShadowMath.ProjectBounds(_proxy.bounds, pose, projection, waterline);
@@ -148,7 +188,7 @@ namespace HiddenHarbours.Art
             if (_renderer != null) _renderer.enabled = false;
             if (_draw != null) { if (Application.isPlaying) Destroy(_draw); else DestroyImmediate(_draw); }
             if (_proxy != null) { if (Application.isPlaying) Destroy(_proxy); else DestroyImmediate(_proxy); }
-            _draw = null; _renderer = null; _group = null; _proxy = null;
+            _draw = null; _renderer = null; _fittingRenderer = null; _fittingFilter = null; _group = null; _proxy = null;
         }
     }
 }

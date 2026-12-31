@@ -58,6 +58,8 @@ namespace HiddenHarbours.UI
         private Image _cursor;
         private bool _hasPanelArt, _hasPillArt, _hasCursorArt;
         private readonly Text[] _labels = new Text[InteractChoiceList.HardCap];
+        private Text _heading;
+        private float _headingHeight;   // the rows stand this far down the panel, under the question
         private float _width = InteractChooserLayout.MinPanelWidth;
         private readonly string[] _painted = new string[InteractChoiceList.HardCap];
 
@@ -156,6 +158,13 @@ namespace HiddenHarbours.UI
                     longest = Mathf.Max(longest, Mathf.Max(_labels[i].preferredWidth,
                                                            InteractChooserLayout.EstimateTextUnits(text)));
                 }
+                string[] asked = InteractChooserLayout.HeadingLines(InteractChooser.Heading);
+                _headingHeight = InteractChooserLayout.HeadingHeight(asked.Length);
+                _heading.text = string.Join("\n", asked);
+                _heading.gameObject.SetActive(asked.Length > 0);
+                if (asked.Length > 0) longest = Mathf.Max(longest, _heading.preferredWidth);
+                foreach (string line in asked)
+                    longest = Mathf.Max(longest, InteractChooserLayout.EstimateTextUnits(line));
                 _width = InteractChooserLayout.PanelWidth(longest);
 
                 int w = HudScreen.Width, h = HudScreen.Height;
@@ -164,19 +173,23 @@ namespace HiddenHarbours.UI
                 // On whole SCREEN pixels (the speech bubble's own rule), so the face starts on the grid:
                 // the right edge first, exactly as the popup snaps it, so the two end on one column; then
                 // the left from it, and the top.
-                Vector2 at = InteractChooserLayout.PanelAnchoredPosition(popup, _paintedCount, _width);
+                Vector2 at = InteractChooserLayout.PanelAnchoredPosition(popup, _paintedCount, _width, _headingHeight);
                 float s = HudBandLayout.ScaleFactor(w, h);
                 Vector2 span = InteractPopupLayout.SnapSpan(at.x, _width, s);
-                _panel.sizeDelta = new Vector2(span.y, InteractChooserLayout.PanelHeight(_paintedCount));
+                _panel.sizeDelta = new Vector2(span.y, InteractChooserLayout.PanelHeight(_paintedCount) + _headingHeight);
                 _panel.anchoredPosition = new Vector2(span.x, InteractPopupLayout.SnapToScreen(at.y, s));
 
                 Vector2 textSize = InteractChooserLayout.TextSize(_width);
+                _heading.rectTransform.sizeDelta = new Vector2(textSize.x, asked.Length * InteractChooserLayout.HeadingLineHeight);
                 for (int i = 0; i < _labels.Length; i++)
                 {
                     bool used = i < _paintedCount;
                     GameObject row = _labels[i].gameObject;
                     if (row.activeSelf != used) row.SetActive(used);
-                    if (used) _labels[i].rectTransform.sizeDelta = textSize;
+                    if (!used) continue;
+                    _labels[i].rectTransform.sizeDelta = textSize;
+                    _labels[i].rectTransform.anchoredPosition =
+                        InteractChooserLayout.TextAnchoredPosition(i) + Vector2.down * _headingHeight;
                 }
                 _paintedSelected = -1;
                 _panel.gameObject.SetActive(true);
@@ -195,7 +208,7 @@ namespace HiddenHarbours.UI
                 if (_cursor.enabled != valid) _cursor.enabled = valid;
                 if (valid)
                 {
-                    float top = InteractChooserLayout.RowTop(selected);
+                    float top = InteractChooserLayout.RowTop(selected) - _headingHeight;
                     // Both hang off the SAME row maths the words use, so the marks cannot drift from the row.
                     // x is the left inset: on a stretched rect with a left pivot, anchoredPosition.x IS
                     // offsetMin.x, so 0 here would slide the pill out of the panel's ring.
@@ -256,33 +269,8 @@ namespace HiddenHarbours.UI
             Dress(_pill, pillArt, InteractChooserStyle.PillTint(_hasPillArt));
             _pill.enabled = false;
 
-            Font face = Resources.Load<Font>(HarbourType.ResourceKey);
-            if (face == null) face = PaperUi.DefaultFont();
-            for (int i = 0; i < _labels.Length; i++)
-            {
-                var go = new GameObject("Row" + (i + 1), typeof(RectTransform), typeof(Text));
-                go.transform.SetParent(_panel, false);
-                RectTransform rt = go.GetComponent<RectTransform>();
-                TopLeft(rt, new Vector2(0f, 1f));
-                rt.anchoredPosition = InteractChooserLayout.TextAnchoredPosition(i);
-                rt.sizeDelta = InteractChooserLayout.TextSize(_width);
-
-                Text label = go.GetComponent<Text>();
-                label.font = face;
-                label.fontSize = InteractChooserLayout.FontSize;
-                // UPPER-left a whole number of kit pixels into the row, as the speech bubble's body is set;
-                // never middle-aligned (see InteractChooserLayout.TextDrop).
-                label.alignment = TextAnchor.UpperLeft;
-                label.horizontalOverflow = HorizontalWrapMode.Overflow;
-                label.verticalOverflow = VerticalWrapMode.Overflow;
-                label.supportRichText = false;
-                label.color = InteractChooserStyle.Words;
-                // The pointer is hit-tested against the layout's own rects, never by a raycaster, so no
-                // graphic here can eat a click meant for anything else.
-                label.raycastTarget = false;
-                _labels[i] = label;
-                go.SetActive(false);
-            }
+            for (int i = 0; i < _labels.Length; i++) _labels[i] = Words("Row" + (i + 1), i);
+            _heading = Words("Question", 0);   // where a first row would stand: the rows move down under it
 
             // The hand last, over everything, centred in the gutter.
             var cursorGo = new GameObject("Cursor", typeof(RectTransform), typeof(Image));
@@ -300,6 +288,34 @@ namespace HiddenHarbours.UI
             _cursor.enabled = false;
 
             _panel.gameObject.SetActive(false);
+        }
+
+        private Text Words(string name, int row)
+        {
+            Font face = Resources.Load<Font>(HarbourType.ResourceKey);
+            if (face == null) face = PaperUi.DefaultFont();
+            var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(_panel, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            TopLeft(rt, new Vector2(0f, 1f));
+            rt.anchoredPosition = InteractChooserLayout.TextAnchoredPosition(row);
+            rt.sizeDelta = InteractChooserLayout.TextSize(_width);
+
+            Text label = go.GetComponent<Text>();
+            label.font = face;
+            label.fontSize = InteractChooserLayout.FontSize;
+            // UPPER-left a whole number of kit pixels into the row, as the speech bubble's body is set;
+            // never middle-aligned (see InteractChooserLayout.TextDrop).
+            label.alignment = TextAnchor.UpperLeft;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            label.verticalOverflow = VerticalWrapMode.Overflow;
+            label.supportRichText = false;
+            label.color = InteractChooserStyle.Words;
+            // The pointer is hit-tested against the layout's own rects, never by a raycaster, so no
+            // graphic here can eat a click meant for anything else.
+            label.raycastTarget = false;
+            go.SetActive(false);
+            return label;
         }
 
         private static void TopLeft(RectTransform rt, Vector2 pivot)
@@ -347,7 +363,7 @@ namespace HiddenHarbours.UI
         private int RowAt(float top)
         {
             for (int i = 0; i < _paintedCount; i++)
-                if (Mathf.Abs(InteractChooserLayout.RowTop(i) - top) < 0.01f) return i;
+                if (Mathf.Abs(InteractChooserLayout.RowTop(i) - _headingHeight - top) < 0.01f) return i;
             return -1;
         }
 
@@ -367,6 +383,12 @@ namespace HiddenHarbours.UI
         /// <summary>The words on drawn row <paramref name="index"/>, or "".</summary>
         public string ShownRow(int index)
             => _shownOpen && index >= 0 && index < _paintedCount ? _painted[index] ?? "" : "";
+
+        /// <summary>The question over the rows as it is drawn (inactive when the list asks none).</summary>
+        public Text ShownHeading => _heading;
+
+        /// <summary>The panel the list is drawn on.</summary>
+        public RectTransform ShownPanel => _panel;
 
         /// <summary>The canvas this view built, for teardown in one call.</summary>
         public GameObject CanvasObject => _canvasGo;

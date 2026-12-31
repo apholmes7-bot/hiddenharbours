@@ -43,6 +43,12 @@ MonoBehaviour:
   InteractChooserPushThreshold: 0.5
   InteractChooserRepeatDelaySeconds: 0.4
   InteractChooserRepeatIntervalSeconds: 0.12
+  PadRodReachMetres: 4
+  PadRodSwingSeconds: 0.14
+  PadRodLeastDraw: 0.3
+  PadFirmBrakePull: 0.5
+  PadReverseBelowSpeed: 0.3
+  MouseWakePixels: 6
   TasksChipSignalSeconds: 2.4
   TasksChipBlinkSeconds: 0.3
   HeavyWorkNeeds:
@@ -107,8 +113,8 @@ MonoBehaviour:
   SwimSlowFactor: 0.25
   RequireBoatRepairsBeforeBoarding: 0
   BoardReachMetres: 3.5
-  HelmReadyMetres: 10
-  HelmLetGoMetres: 14
+  HelmReadyMetres: 16
+  HelmLetGoMetres: 20
   StepAshoreReachMetres: 1.5
   StepAshoreInsideEdgeMetres: 0.5
   StepAshoreFacingArcDegrees: 120
@@ -507,6 +513,7 @@ MonoBehaviour:
   BoatLegacyCabinGlow: 0
   WalkerAutoLantern: 0
   WalkerHeadlampHoldSeconds: 0.4
+  InteractHoldSeconds: 0.4
   WalkerHeadlampLensForwardMetres: 0.01
   WalkerHeadlampLensUpMetres: 0.1
   WalkerHeadlampStrapBackMetres: 0.18

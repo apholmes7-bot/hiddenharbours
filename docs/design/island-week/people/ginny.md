@@ -1,6 +1,6 @@
 # Aunt Ginny
 
-She keeps Ned's cottage, his memory and the big pot. She says "child", never "nephew". The week begins and ends with her, so these lines leave her evening word alone.
+She keeps Ned's cottage, his memory and the big pot. She never calls the player "child" or "nephew": the player may be anybody. The week begins and ends with her, so these lines leave her evening word alone.
 
 ## The week
 
@@ -18,7 +18,7 @@ Every day is this day, except where a row says otherwise. "There from" counts th
 
 | Day | From | To | Place | Line | Must be true | The game can tell |
 |---|---|---|---|---|---|---|
-| Monday | 07:35 | 09:00 | the green, by the crossing | "She'll not go lower than this all week, child. Get your boots on." | low; lowest of the week | day, hour, tide |
+| Monday | 07:35 | 09:00 | the green, by the crossing | "She'll not go lower than this all week. Get your boots on." | low; lowest of the week | day, hour, tide |
 | Tuesday | 12:00 | 14:30 | the green, by the crossing | "You can't hurry a fog. Go and see is anybody wanting a hand." | fog | day, hour, sky |
 | Wednesday | 08:00 | 16:30 | the green, by the crossing | "If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late." | none | day and hour |
 | Thursday | 08:00 | 16:30 | the green, by the crossing | "Boat day. Fernand will be sore by noon and proud of it by supper." | none | day and hour |
@@ -35,13 +35,13 @@ a line by the day, the hour or the weather, or by more than one deed: what that 
 | He has | Line | Kept in the save today | Where |
 |---|---|---|---|
 | sold his first shellfish | "You sold your first pail. Marguerite told Fernand, and Fernand told the green." | yes | `st_peters.fact.shellfish_sold` |
-| had the licence fee from Ginny | "That fee's down in the book under my name, child. I'm not counting, I'm only saying." | yes | `ginny_fronted_clam_fee` |
+| had the licence fee from Ginny | "That fee's down in the book under my name. I'm not counting, I'm only saying." | yes | `ginny_fronted_clam_fee` |
 | read Ned's letter | "You've read Ned's letter, then. He wrote it out four times before he'd let me see it." | yes | `read_logbook` |
 | bought the dory | "So you've bought yourself trouble with oars. Ned would have done the very same." | yes | owned boats: `boat.dory` |
 | mended the dory | "She's tight, and you did it yourself. Show me those hands." | yes | repaired boats: `boat.dory` |
 | kept a fish caught from the dory | "A fish out of your own boat. Sit down and tell it slow." | yes | `st_peters.fact.fish_from_dory` |
 | got the cod licence | "You've your cod licence. I'll move the big pot to where I can reach it." | yes | owned licences: `license.cod` |
 | brought Odile her seal picture | "Odile showed you her seals, did she? She doesn't do that for everybody." | yes | `st_peters.odile_seals.done` |
-| is muddy | "Wash first, child. The flats can stay out on the step." | yes | `PlayerCleanliness` |
+| is muddy | "Wash first. The flats can stay out on the step." | yes | `PlayerCleanliness` |
 | gave a cod, a day or more ago | "That cod did us two suppers. The pot's been asking for you." | no | which fish, and any day before today, are both forgotten |
 | been out in the blow | "I stood at the window till I saw you come in. Don't thank me, just don't do it again." | no | nothing writes it down; needs one new fact |

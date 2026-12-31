@@ -25,23 +25,31 @@ namespace HiddenHarbours.Tests.PlayMode
     /// when a stat is tuned out of band — which is the point. There is no environment service, so wind,
     /// current and tide are all zero: this is the hull, the engine and the water, and nothing else.</para>
     /// </summary>
+    [CheckPlayModeState]
     public class PilotableFleetPlayTests
     {
         const string DataBoats = "Assets/_Project/Data/Boats";
 
         private readonly List<Object> _spawned = new();
+        private float _captureBefore;   // the clock is stepped for each test; TearDown puts this back
 
         [SetUp]
         public void SetUp()
         {
+            _captureBefore = Time.captureDeltaTime;
             GameServices.Reset();          // null environment → zero wind / current / tide
             EventBus.Clear<ActiveBoatChanged>();
             EventBus.Clear<DevNotice>();
+
+            // One physics step per frame, as fast as the machine can draw them. Every wait and deadline below
+            // counts physics steps or game time, so the steps and the limits are the same as on a real clock.
+            Time.captureDeltaTime = Time.fixedDeltaTime;
         }
 
         [TearDown]
         public void TearDown()
         {
+            Time.captureDeltaTime = _captureBefore;
             GameServices.Reset();
             EventBus.Clear<ActiveBoatChanged>();
             EventBus.Clear<DevNotice>();

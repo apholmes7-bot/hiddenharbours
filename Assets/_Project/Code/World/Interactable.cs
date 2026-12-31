@@ -62,6 +62,12 @@ namespace HiddenHarbours.World
         /// <summary>The NpcDef driving this interactable, if any (the data-driven path).</summary>
         public NpcDef Npc => _npc;
 
+        // A visit can move a working islander. Keep the talk targets that are actually present
+        // so an approach clue can check their station without searching other scenes.
+        internal static readonly System.Collections.Generic.HashSet<Interactable> Speakers = new();
+        private void OnEnable() { if (_npc != null) Speakers.Add(this); }
+        private void OnDisable() => Speakers.Remove(this);
+
         /// <summary>
         /// The transform the bubble FOLLOWS — the wired anchor if there is one, else this object itself.
         /// Paired with <see cref="BubbleAnchorOffset"/>, which is what makes a bare islander's bubble

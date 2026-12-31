@@ -16,7 +16,7 @@ MonoBehaviour:
   Title: 'A roof of your own'
   Context: 'the camper on Ginny''s back lot'
   Steps:
-  - Label: 'talk to Ginny about the lot'
+  - Label: 'meet Aunt Ginny'
     Flag: met_ginny
   - Label: 'buy the camper'
     Flag: deed.home.ginny_lot_camper

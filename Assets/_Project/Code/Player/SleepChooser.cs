@@ -66,14 +66,25 @@ namespace HiddenHarbours.Player
         {
             if (e.Phase == SleepPhase.Choosing && _openedFrame < 0) _openedFrame = Time.frameCount;
             if (e.Phase == SleepPhase.Awake) _openedFrame = -1;
+            _said = e;
+            _saidOn = ActiveControlDevice.Current;
             string line = PromptFor(e, GameServices.SecondsPerDay);
             if (line.Length > 0) EventBus.Publish(new DevNotice(line));
         }
+
+        private SleepFlowChanged _said;
+        private ControlDevice _saidOn;
 
         private void Update()
         {
             SleepPhase phase = SleepFlow.Phase;
             if (phase == SleepPhase.Awake) return;
+            if (_said.Phase == phase && _saidOn != ActiveControlDevice.Current)
+            {
+                // The other device was picked up in bed: say the same line with its buttons.
+                _saidOn = ActiveControlDevice.Current;
+                EventBus.Publish(new DevNotice(PromptFor(_said, GameServices.SecondsPerDay)));
+            }
             if (ShellFlow.WorldInputBlocked) return;               // the pause menu has the keys
             if (Time.frameCount == _openedFrame) return;          // the press that lay you down
 
@@ -88,8 +99,8 @@ namespace HiddenHarbours.Player
                 if (back) { SleepFlow.Decline(); return; }
                 if (confirm) { SleepFlow.Confirm(); return; }
                 int dir = 0;
-                if (Pressed(kb, Key.D) || Pressed(kb, Key.RightArrow) || (pad != null && pad.dpad.right.wasPressedThisFrame)) dir++;
-                if (Pressed(kb, Key.A) || Pressed(kb, Key.LeftArrow) || (pad != null && pad.dpad.left.wasPressedThisFrame)) dir--;
+                if (Pressed(kb, Key.D) || Pressed(kb, Key.RightArrow) || (pad != null && (pad.dpad.right.wasPressedThisFrame || pad.leftStick.right.wasPressedThisFrame))) dir++;
+                if (Pressed(kb, Key.A) || Pressed(kb, Key.LeftArrow) || (pad != null && (pad.dpad.left.wasPressedThisFrame || pad.leftStick.left.wasPressedThisFrame))) dir--;
                 if (dir != 0) SleepFlow.Adjust(dir);
                 return;
             }
@@ -112,9 +123,9 @@ namespace HiddenHarbours.Player
             {
                 case SleepPhase.Choosing:
                     return $"Sleep {HoursText(e.Hours)}, till about {ClockText(e.WakeSeconds, secondsPerDay)}?  " +
-                           KeyNames.LeftRight + KeyNames.Says + "shorter or longer" + KeyNames.Gap + KeyNames.Interact + KeyNames.Says + "sleep" + KeyNames.Gap + KeyNames.Backspace + KeyNames.Says + "get up";
+                           KeyNames.LeftRight + KeyNames.Says + "shorter or longer" + KeyNames.Gap + KeyNames.Pick(KeyNames.Interact, KeyNames.PadConfirm) + KeyNames.Says + "sleep" + KeyNames.Gap + KeyNames.Pick(KeyNames.Backspace, KeyNames.PadBack) + KeyNames.Says + "get up";
                 case SleepPhase.Asleep:
-                    return $"Asleep till about {ClockText(e.WakeSeconds, secondsPerDay)}." + KeyNames.Gap + KeyNames.Interact + KeyNames.Says + "wake up";
+                    return $"Asleep till about {ClockText(e.WakeSeconds, secondsPerDay)}." + KeyNames.Gap + KeyNames.Pick(KeyNames.Interact, KeyNames.PadConfirm) + KeyNames.Says + "wake up";
                 default:
                     return string.Empty;
             }

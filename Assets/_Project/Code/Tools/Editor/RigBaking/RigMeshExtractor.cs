@@ -1874,6 +1874,11 @@ namespace HiddenHarbours.Tools.RigBaking
     /// </summary>
     public sealed class RigHullExtraction
     {
+        /// <summary>Which way this rig's <c>dir</c> turns, read off its own projection, for a hull that
+        /// publishes no anchor pair and whose silhouette misleads the taper probe (a boom and furled sail
+        /// lying over a dinghy's stern make the stern the narrow end). Null: measured, as every other hull.</summary>
+        public AzimuthConvention? DeclaredAzimuth;
+
         /// <summary>
         /// JS returning this variant's face list, evaluated against the rig's global and prefixed
         /// with <c>&lt;Global&gt;.</c> — e.g.
@@ -2323,7 +2328,8 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             if (missingSymbols == null || missingSymbols.Count == 0) return source;
 
-            var anchor = new Regex(@"root\." + Regex.Escape(globalName) + @"\s*=\s*\{",
+            // The literal itself, or the one a hull is spread into: root.X = Object.assign({}, H, { ...
+            var anchor = new Regex(@"root\." + Regex.Escape(globalName) + @"\s*=\s*(?:Object\.assign\(\{\},\s*\w+,\s*)?\{",
                                    RegexOptions.CultureInvariant);
             var matches = anchor.Matches(source);
             if (matches.Count != 1)

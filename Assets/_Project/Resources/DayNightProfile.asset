@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0f2da8bc2044bc78578810b39e575bf, type: 3}
   m_Name: DayNightProfile
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.DayNightProfile
+  ArrivalFill: 0.62
   _skyTint:
     serializedVersion: 2
     key0: {r: 0.15, g: 0.18, b: 0.27, a: 1}

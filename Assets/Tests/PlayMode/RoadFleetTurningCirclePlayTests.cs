@@ -17,6 +17,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// The measurement comes from three body positions and the remaining samples check the fit;
     /// neither the controller's yaw value nor the steering helper supplies the measured radius.
     /// </summary>
+    [CheckPlayModeState]
     public class RoadFleetTurningCirclePlayTests
     {
         private sealed class FlatGround : ITidalTerrain
@@ -38,6 +39,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private IEnvironmentService _previousEnvironment;
         private float _previousTimeScale;
         private float _previousFixedDeltaTime;
+        private float _previousCaptureDeltaTime;
 
         [SetUp]
         public void SetUp()
@@ -46,15 +48,20 @@ namespace HiddenHarbours.Tests.PlayMode
             _previousEnvironment = GameServices.Environment;
             _previousTimeScale = Time.timeScale;
             _previousFixedDeltaTime = Time.fixedDeltaTime;
+            _previousCaptureDeltaTime = Time.captureDeltaTime;
             GameServices.TidalTerrain = new FlatGround();
             GameServices.Environment = new StillWater();
             Time.timeScale = 1f;
             Time.fixedDeltaTime = 0.02f;
+            // One physics step per frame, as fast as the machine can draw them. Every wait below counts
+            // physics steps, so each circle holds the same steps as on a real clock.
+            Time.captureDeltaTime = Time.fixedDeltaTime;
         }
 
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            Time.captureDeltaTime = _previousCaptureDeltaTime;
             if (_truck != null) Object.Destroy(_truck);
             _truck = null;
             yield return null;

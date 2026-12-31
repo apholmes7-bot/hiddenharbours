@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RodOnTheSand
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.InnerVoiceLineDef
   Id: innervoice.rod_on_the_sand
-  Line: A rod, lying in the sand. No use to anyone down there.
+  Line: A rod in the grass. Short cast, but it'll reach off the wharf.
   Voice: {fileID: 11400000, guid: 39c5f36a05544a3ca51529354d86a52a, type: 2}
   Trigger: 0
   SubjectId: tool.st_peters.rod

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 using HiddenHarbours.Core;
+using HiddenHarbours.Tests.Support;
 using HiddenHarbours.UI;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -108,6 +109,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private FakeClock _clock;
         private FakeSave _save;
         private int _gameLoaded;
+        private readonly LastingListeners _lasting = new();   // what the launch installed once must still hear afterwards
         private readonly System.Collections.Generic.List<GameObject> _spawned = new();
 
         [SetUp]
@@ -116,7 +118,7 @@ namespace HiddenHarbours.Tests.PlayMode
             TitleScreen.CloseIfOpen();
             GameServices.Reset();
             ShellFlow.Reset();
-            EventBus.Clear<GameLoaded>();
+            _lasting.Take<GameLoaded>();
             // NOT ShellPhaseChanged: the self-installing ShellPresenter subscribes once for the whole
             // play session, so clearing that channel would silently unsubscribe the very thing under
             // test (and every test after this one).
@@ -134,7 +136,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _spawned.Clear();
 
             TitleScreen.CloseIfOpen();
-            EventBus.Clear<GameLoaded>();
+            _lasting.PutBack();
             GameServices.Reset();
             ShellFlow.Reset();
         }

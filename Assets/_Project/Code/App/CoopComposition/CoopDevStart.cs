@@ -236,7 +236,7 @@ namespace HiddenHarbours.CoopSpike
             _joinDeadline = 0f;
             Say(_manager.IsHost
                 ? HostLine(_manager.ConnectedClientsIds.Count, _settings.Capacity)
-                : $"Joined the host at {_options.Address}. You share his clock, tide and weather.");
+                : $"Joined the host at {_options.Address}. You share their clock, tide and weather.");
             StartCoroutine(BindReplicas());
         }
 

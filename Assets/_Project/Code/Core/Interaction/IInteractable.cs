@@ -115,6 +115,14 @@ namespace HiddenHarbours.Core
         /// anything down near it — the inversion, re-created one rung higher.</para>
         /// </summary>
         public const int ToolTarget = 30;
+
+        /// <summary>A fish in his hand, while there is room for it on him: its own short list (put it in the
+        /// bucket, set it down, let it go) answers before the thing he is standing beside.</summary>
+        public const int CatchInHand = 32;
+
+        /// <summary>A container he has walked up to that will take what he is holding: nearer to hand than the
+        /// bucket on his belt.</summary>
+        public const int NearContainer = 35;
     }
 
     /// <summary>

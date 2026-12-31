@@ -125,6 +125,7 @@ namespace HiddenHarbours.Tests.EditMode
             ("boat.coastal_packet",           Rule.AuditUnchangedKnots, 6.18f),
             ("boat.tanker",                   Rule.AuditUnchangedKnots, 5.06f),
             ("boat.expedition_yacht_120",     Rule.AuditUnchangedKnots, 6.70f),
+            ("boat.sailing_dinghy",           Rule.AuditUnchangedKnots, 0f),      // no engine: her speed is her polar's
             ("boat.sloop_30",                 Rule.AuditUnchangedKnots, 5.50f),   // auxiliary motoring
             ("boat.sloop_88",                 Rule.AuditUnchangedKnots, 9.99f),   // auxiliary motoring
         };

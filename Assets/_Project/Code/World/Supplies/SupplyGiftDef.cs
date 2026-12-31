@@ -96,13 +96,19 @@ namespace HiddenHarbours.World
         /// that used it is done. A null save reads as not received.</summary>
         public bool Received(SaveData data, IFlagStore flags)
         {
-            if (flags != null && ReceivedFlags != null)
-                for (int i = 0; i < ReceivedFlags.Length; i++)
-                    if (!string.IsNullOrEmpty(ReceivedFlags[i]) && flags.Get(ReceivedFlags[i])) return true;
+            if (Used(flags)) return true;
             if (data == null || ItemIds == null || ItemIds.Length == 0) return false;
             for (int i = 0; i < ItemIds.Length; i++)
                 if (SupplyLocker.Owned(data, ItemIds[i]) <= 0) return false;
             return true;
+        }
+
+        public bool Used(IFlagStore flags)
+        {
+            if (flags != null && ReceivedFlags != null)
+                for (int i = 0; i < ReceivedFlags.Length; i++)
+                    if (!string.IsNullOrEmpty(ReceivedFlags[i]) && flags.Get(ReceivedFlags[i])) return true;
+            return false;
         }
 
         /// <summary>The words for an outcome (null: say nothing and end).</summary>

@@ -32,6 +32,26 @@ namespace HiddenHarbours.Fishing
                  "time he casts, waits and reels in empty.")]
         [Range(0f, 1f)] public float BiteChance01 = 0.7f;
 
+        [Header("Player fishing from this region's shore")]
+        public bool PlayerShore;
+        [Range(0f, 1f)] public float ReachFraction;
+        [Min(1f)] public float WaitMultiplier;
+        [Range(0f, 1f)] public float SlackPenalty;
+        [Range(0f, 1f)] public float NightPenalty;
+        [Range(0f, 1f)] public float RoughPenalty;
+        public Vector2 DaylightHours;
+        [Min(0.1f)] public float PromptIntervalSeconds;
+
+        public float PlayerBiteChance(in CatchContext context, float seaState)
+        {
+            float chance = BiteChance01 - RoughPenalty * Mathf.Clamp01(seaState);
+            if (Mathf.Abs(context.TideRateMetresPerHour) < context.MovingWaterThresholdMetresPerHour)
+                chance -= SlackPenalty;
+            if (context.HourOfDay < DaylightHours.x || context.HourOfDay >= DaylightHours.y)
+                chance -= NightPenalty;
+            return Mathf.Clamp01(chance);
+        }
+
         [Header("Where he stands to fish it")]
         [Tooltip("On: an angler fishing this spot stands at Stand Position facing Stand Heading, not at his " +
                  "routine station, and everything he casts or draws in keeps to the water side of the edge line.")]

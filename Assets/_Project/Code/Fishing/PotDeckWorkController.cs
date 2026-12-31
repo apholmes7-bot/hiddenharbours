@@ -183,6 +183,7 @@ namespace HiddenHarbours.Fishing
         private const string NoticeOutOfSeason = "Out of season here — back she goes";
         private const string NoticeBaitTeach = "Pot's empty — HOLD over her to bait";
         private const string NoticePotBaited = "Pot baited — T sets her";
+        private const string PadNoticePotBaited = "Pot baited — d-pad up sets her";
 
         // ---- the deck BEAT (presentation only — published on change, never per frame) ---------------
 
@@ -514,7 +515,7 @@ namespace HiddenHarbours.Fishing
             var kb = Keyboard.current;
             return (kb != null && kb[_workKey].isPressed)
                    || (Mouse.current != null && Mouse.current.leftButton.isPressed)
-                   || (Gamepad.current != null && Gamepad.current.buttonSouth.isPressed);
+                   || PadInput.Held(PadAct.Work);
         }
 
         /// <summary>
@@ -811,7 +812,7 @@ namespace HiddenHarbours.Fishing
             {
                 _pot.MarkBaited(_service.ResolveBait(baitId));
                 RefreshPotSprite();
-                EventBus.Publish(new DevNotice(NoticePotBaited));
+                EventBus.Publish(new DevNotice(KeyNames.Pick(NoticePotBaited, PadNoticePotBaited)));
             }
             else
             {
