@@ -1,6 +1,6 @@
 # A place of your own: the picture side
 
-**Status:** the look is approved. The camper, outside and in, all the pieces that are set down, and all that is cleared away are drawn. Nothing is in the game.
+**Status:** the look is approved. The camper, outside and in, all the pieces that are set down, all that is cleared away, and the marks for laying the lot out are drawn. Nothing is in the game.
 
 ## The idea
 The player wakes on a small piece of ground on St Peters: rough grass and an old camper that will not move again. It is always in sight, and it changes
@@ -29,6 +29,8 @@ The ground, the camera and the camper's place are the same in all four, so the e
 - What is cleared does not turn into items by magic. A stump dug out is a stump lying there; an alder cut down is an alder lying there. Somebody has to carry it away.
 - There is a way to work up what was cleared, but the player does not have it at the start. Until then it lies in a heap.
 - Cleared ground slowly grows grass again. A lawnmower keeps it down.
+- The player finds the mower rusty and mends it, and builds the saw buck at the work bench. The mower lies in the lot's long grass, because the small shed is not there yet at the start.
+- Tall grass is too much for the mower. It is cut by hand first.
 
 ## Working up what was cleared (a proposal, not decided)
 | What lies there | What it needs | What comes of it |
@@ -39,8 +41,6 @@ The ground, the camera and the camper's place are the same in all four, so the e
 | Old net | net rail, mended | a net, or rope |
 | Rotten fence, brambles | fire ring | burnt |
 | Rusted barrel | nothing here | taken away |
-
-The mower copes with low and middle grass. Tall grass has to be cut by hand first.
 
 ## The camper
 - **Outside:** run down, cleaned, painted, at home. Painted and at home come in sea green, red, blue and yellow.

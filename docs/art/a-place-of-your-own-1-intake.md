@@ -17,7 +17,7 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `rainBarrel` | 1 x 1 | 26 x 38 | only | 0.04 MB | 0.04 MB |
 | `woodPile` | 2 x 1 | 64 x 67 | fill0, fill1, fill2, fill3 | 0.16 MB | 0.65 MB |
 | `chopBlock` | 1 x 1 | 42 x 51 | only, billet, split | 0.08 MB | 0.25 MB |
-| `mower` | 1 x 1 | 42 x 49 | only | 0.08 MB | 0.08 MB |
+| `mower` | 1 x 1 | 42 x 51 | only, rusty | 0.08 MB | 0.16 MB |
 | `sawBuck` | 2 x 1 | 64 x 58 | empty, stem, sawn | 0.14 MB | 0.42 MB |
 | `pots` | 2 x 1 | 60 x 59 | only | 0.14 MB | 0.14 MB |
 | `netRail` | 3 x 1 | 94 x 94 | only | 0.34 MB | 0.34 MB |
@@ -37,6 +37,11 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `boatTrestle` | 4 x 2 | 118 x 89 | empty, boat | 0.40 MB | 0.80 MB |
 | `flowerTub` | 1 x 1 | 24 x 30 | only | 0.03 MB | 0.03 MB |
 | `shedSmall` | 5 x 4 | 194 x 182 | shut, open | 1.62 MB | 2.96 MB |
+| `square` | 1 x 1 | 48 x 32 | free, fits, no, stand | 0.05 MB | 0.19 MB |
+| `string` | 1 x 1 | 34 x 24 | only | 0.03 MB | 0.03 MB |
+| `stringStake` | 1 x 1 | 34 x 24 | only | 0.03 MB | 0.03 MB |
+| `stringCorner` | 1 x 1 | 34 x 24 | only | 0.03 MB | 0.03 MB |
+| `stringEnd` | 1 x 1 | 34 x 24 | only | 0.03 MB | 0.03 MB |
 | `stump` | 1 x 1 | 48 x 38 | whole, half, loose, gone | 0.07 MB | 0.26 MB |
 | `stoneBig` | 1 x 1 | 48 x 38 | whole, half, loose, gone | 0.07 MB | 0.26 MB |
 | `stoneSmall` | 1 x 1 | 34 x 27 | whole, half, loose, gone | 0.04 MB | 0.13 MB |
@@ -53,7 +58,7 @@ Beside a colour sheet there may be `_emit` (night light: source x 32 + strength 
 | `bramble` | 3 x 2 | 96 x 65 | whole, half, loose, gone | 0.02 MB | 0.10 MB |
 | `brush` | 3 x 1 | 102 x 62 | loose | 0.02 MB | 0.02 MB |
 
-Memory is uncompressed, night and snow pictures included; all of it together is 33.9 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
+Memory is uncompressed, night and snow pictures included; all of it together is 34.3 MB. The pivot is the middle of the squares, on the ground; its pixel is in `manifest.json`.
 `camperRoom` uses the camper's own pivot.
 
 Only the camper's present state need be loaded: about 1.6 MB with its night and snow pictures.
@@ -70,6 +75,17 @@ Empty (`null`) means not set.
 - `pieces.json` says what blocks walking. For the plants, `blocksIn` names the steps in which it does; `gone` never blocks.
 - **Grass:** cut goes to `grassCut` `loose` (hay lying), then to one of three stubbles, `gone`, `gone_b`, `gone_c`, so the ground does not repeat.
 - Grass, alder, bramble and the brush heap have no snow picture. The land plant kit draws its own winter.
+
+## Laying the lot out
+- **`square` marks:** `free` (four corner ticks), `fits` (a closed frame), `no` (a cross), `stand` (an arrow head on the square where the person will stand, pointing the way they face).
+  Shape tells them apart first, colour second. The two colours stay apart in lightness for the common kinds of colour-blindness and in grey; a check measures it.
+- **When a piece does not fit:** only the squares in the way get `no`, drawn on top of the ghost. The rest stay `free`; none of them says `fits`.
+- `free`, `fits` and `stand` lie on the ground, under everything that stands. Draw all marks after the light of the hour, or they fade in the evening.
+- Each mark keeps a small gap to its neighbours, so rounding to whole pixels never makes two overlap.
+- **The ghost** needs no sheets. Take the piece's own colour sheet, work out each pixel's lightness (0.30 red, 0.59 green, 0.11 blue, 0 to 255) and use four flat colours, with steps at 70, 115 and 165.
+  Fits: `#2c5f75 #4f8ea6 #86c0d4 #c4ecf6`. Does not fit: `#6b2a12 #a34a1e #cc6526 #e88a45`, and also leave clear every pixel where (x + y) mod 12 is below 4, counted from the pivot. This needs a small shader on the game side.
+- **Stakes and string** stand in the ring of squares just outside the lot, on the fence's own line, so a fence piece can take the place of a string piece.
+- **The lot at any heading:** turn each square's middle about the lot's middle, and give every piece and mark the lot's own cell.
 
 ## Grass that grows back
 - A cleared square goes `grassBack` `bare`, `sprout`, `thin`, then `grassLow`, `grassMid`, `grassTall`. All are one square, so a square can move on by itself. How fast is the game's to set, in data.

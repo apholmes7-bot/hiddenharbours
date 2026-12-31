@@ -1766,7 +1766,8 @@
    "height": 1,
    "headings": 8,
    "states": [
-    ""
+    "mended",
+    "rusty"
    ],
    "blocks": [
     [
@@ -1864,6 +1865,130 @@
     49
    ],
    "bytesOneState": 55696
+  },
+  "string": {
+   "name": "String",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 34,
+    "h": 4,
+    "px": 17,
+    "py": 12
+   },
+   "largest": [
+    34,
+    24
+   ],
+   "bytesOneState": 9344
+  },
+  "stringStake": {
+   "name": "String at a stake",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 34,
+    "h": 18,
+    "px": 17,
+    "py": 16
+   },
+   "largest": [
+    34,
+    24
+   ],
+   "bytesOneState": 14400
+  },
+  "stringCorner": {
+   "name": "String at a corner stake",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 20,
+    "h": 24,
+    "px": 3,
+    "py": 22
+   },
+   "largest": [
+    26,
+    24
+   ],
+   "bytesOneState": 13632
+  },
+  "stringEnd": {
+   "name": "String, end stake",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 23,
+    "h": 18,
+    "px": 17,
+    "py": 16
+   },
+   "largest": [
+    23,
+    24
+   ],
+   "bytesOneState": 9936
   },
   "camperRoom": {
    "name": "Inside the old camper",

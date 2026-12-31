@@ -352,7 +352,7 @@
    ],
    "cell": [
     42,
-    49
+    51
    ],
    "pivot": [
     21,
@@ -360,22 +360,26 @@
    ],
    "pivotUnity": [
     0.5,
-    0.22449
+    0.254902
    ],
    "columns": 4,
    "headings": 8,
    "sheet": [
     168,
-    98
+    102
    ],
    "states": {
     "only": {
      "colour": "PushMower.png",
      "snow": "PushMower_snow.png"
+    },
+    "rusty": {
+     "colour": "PushMower_rusty.png",
+     "snow": "PushMower_rusty_snow.png"
     }
    },
-   "bytesAllStates": 82320,
-   "bytesOneState": 82320
+   "bytesAllStates": 171360,
+   "bytesOneState": 85680
   },
   "sawBuck": {
    "squares": [
@@ -1128,6 +1132,174 @@
    },
    "bytesAllStates": 3107104,
    "bytesOneState": 1694784
+  },
+  "square": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    48,
+    32
+   ],
+   "pivot": [
+    24,
+    16
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    192,
+    64
+   ],
+   "states": {
+    "free": {
+     "colour": "Square_free.png"
+    },
+    "fits": {
+     "colour": "Square_fits.png"
+    },
+    "no": {
+     "colour": "Square_no.png"
+    },
+    "stand": {
+     "colour": "Square_stand.png"
+    }
+   },
+   "bytesAllStates": 196608,
+   "bytesOneState": 49152
+  },
+  "string": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    34,
+    24
+   ],
+   "pivot": [
+    17,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.083333
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    136,
+    48
+   ],
+   "states": {
+    "only": {
+     "colour": "String.png",
+     "snow": "String_snow.png"
+    }
+   },
+   "bytesAllStates": 32640,
+   "bytesOneState": 32640
+  },
+  "stringStake": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    34,
+    24
+   ],
+   "pivot": [
+    17,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.083333
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    136,
+    48
+   ],
+   "states": {
+    "only": {
+     "colour": "StringStake.png",
+     "snow": "StringStake_snow.png"
+    }
+   },
+   "bytesAllStates": 32640,
+   "bytesOneState": 32640
+  },
+  "stringCorner": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    34,
+    24
+   ],
+   "pivot": [
+    17,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.083333
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    136,
+    48
+   ],
+   "states": {
+    "only": {
+     "colour": "StringCorner.png",
+     "snow": "StringCorner_snow.png"
+    }
+   },
+   "bytesAllStates": 32640,
+   "bytesOneState": 32640
+  },
+  "stringEnd": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    34,
+    24
+   ],
+   "pivot": [
+    17,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.083333
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    136,
+    48
+   ],
+   "states": {
+    "only": {
+     "colour": "StringEnd.png",
+     "snow": "StringEnd_snow.png"
+    }
+   },
+   "bytesAllStates": 32640,
+   "bytesOneState": 32640
   },
   "stump": {
    "squares": [

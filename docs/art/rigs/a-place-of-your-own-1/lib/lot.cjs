@@ -1,7 +1,7 @@
 'use strict';
 /* lot.cjs: the first lot, 12 x 10 squares, at four moments. Columns run west to east 0 to 11, rows south to north 0 to 9. Everything a player set down
    is given by its south-west square; put() finds the middle of its squares, so nothing can stand between squares. */
-const K = require('./kit.cjs'); require('./camper.cjs'); require('./yard.cjs'); const P = require('./plants.cjs'), CL = require('./clear.cjs'), KP = require('./keep.cjs'), S = require('./scene.cjs'), { hsh, D, PIECES } = K;
+const K = require('./kit.cjs'); require('./camper.cjs'); require('./yard.cjs'); const P = require('./plants.cjs'), CL = require('./clear.cjs'), KP = require('./keep.cjs'), LY = require('./laying.cjs'), S = require('./scene.cjs'), { hsh, D, PIECES } = K;
 const COLS = 12, ROWS = 10, VIEW = { c: [0, 0.75], w: 18, h: 12.5 };
 /* the squares a piece covers at a quarter turn (cell 4 or 0: as drawn; 2 or 6: turned) */
 const squares = (key, c, r, cell) => { const [w, d] = PIECES[key].sq, t = cell % 4 === 2, a = t ? d : w, b = t ? w : d, o = []; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) o.push([c + i, r + j]); return { list: o, a, b, e: c + a / 2 - COLS / 2, n: r + b / 2 - ROWS / 2 }; };
@@ -20,10 +20,10 @@ function around(T) { const tr = (k, o, e, n) => T.items.push({ spr: D.tree(k, o)
 const MOMENTS = [
   { key: 'first', title: 'THE FIRST MORNING', hour: 'morning', build(T) { T.put('camper', 1, 8, { look: 'rundown' }); T.paths = [{ pts: [[-1.2, -8], [-1.4, -4], [-1.7, 0.4]], width: 0.5, surface: 'trod' }];
       // the things lying in the grass keep a little room in front of them, or no one would ever find them
-      const gaps = [[4.6, -3.2, 0.9, 0.9], [-4.5, 0.0, 1.0, 0.95], [2.0, -3.1, 0.7, 0.7], [0.6, -0.9, 0.9, 0.8], [1.6, -5.2, 1.7, 0.7], [-3.5, -5.2, 1.7, 0.7], [0.6, -3.0, 1.0, 0.75], [2.6, 1.0, 1.0, 0.8], [-2.1, 2.5, 1.5, 0.55]];
+      const gaps = [[4.6, -3.2, 0.9, 0.9], [-4.5, 0.0, 1.0, 0.95], [2.0, -3.1, 0.7, 0.7], [0.6, -0.9, 0.9, 0.8], [1.6, -5.2, 1.7, 0.7], [-3.5, -5.2, 1.7, 0.7], [0.6, -3.0, 1.0, 0.75], [2.6, 1.0, 1.0, 0.8], [-2.1, 2.5, 1.5, 0.55], [-3.4, -0.9, 0.9, 0.6]];
       const clear = (e, n) => (Math.abs(e + 1.5) < 0.75 && n < 0.6 && n > -6.9) || (e > -4.9 && e < 0.6 && n > 2.4 && n < 5.4) || Math.hypot(e + 1.5, (n - 0.2) * 0.8) < 1.0 || gaps.some(g => Math.abs(e - g[0]) < g[2] && Math.abs(n - g[1]) < g[3]);
       grass(T, [-6.6, 6.6, -6.3, 6.2], (e, n) => clear(e, n) ? 0 : 0.93); T.plant('SpeckledAlder.thicket', 1, 4.3, 3.9); T.plant('SpeckledAlder', 0, 5.6, 1.9); T.plant('SpeckledAlder', 1, -5.7, 3.6); T.plant('Raspberry.thicket', 1, 4.6, 0.2); T.plant('Raspberry.thicket', 0, -4.4, -2.6); T.plant('Fireweed', 0, 0.8, 2.3); T.plant('Fireweed', 1, 1.3, 2.2);
-      T.put('stoneBig', 10, 2); T.put('stoneBig', 1, 5); T.put('stoneSmall', 7, 2); T.put('stump', 6, 4); T.put('rottenFence', 6, 0); T.put('rottenFence', 1, 0); T.put('oldNet', 5, 2); T.put('rustBarrel', 8, 6);
+      T.put('stoneBig', 10, 2); T.put('stoneBig', 1, 5); T.put('stoneSmall', 7, 2); T.put('stump', 6, 4); T.put('rottenFence', 6, 0); T.put('rottenFence', 1, 0); T.put('oldNet', 5, 2); T.put('rustBarrel', 8, 6); T.put('mower', 2, 4, { look: 'rusty' }, 5);
       T.who('skipper', 'idleHips', 0, -1.5, 0.1); } },
   { key: 'days', title: 'AFTER A FEW DAYS', hour: 'day', build(T) { T.put('camper', 1, 8, { look: 'clean' }); T.paths = [{ pts: [[-1.4, -8], [-1.5, -4], [-1.9, 0], [-2.3, 2.6]], width: 0.95, surface: 'trod' }, { pts: [[-1.6, -3.4], [1.6, -3.5]], width: 0.7, surface: 'trod' }];
       const cut = (e, n) => n > -5.2 && e < 3.0 + Math.sin(n * 1.3) * 0.5 && e > -6.2; grass(T, [-6.6, 6.6, -6.3, 6.2], (e, n) => (cut(e, n) || (Math.abs(e + 1.4) < 0.9 && n < -5) || n > 5.0 && e > -5.4 && e < 1) ? 0 : 0.93);
