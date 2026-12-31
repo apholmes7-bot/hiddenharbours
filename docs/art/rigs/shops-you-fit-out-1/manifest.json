@@ -708,6 +708,74 @@
     0.95
    ]
   ],
+  "queue": {
+   "right": [
+    [
+     1.6,
+     0.48,
+     4
+    ],
+    [
+     2.2,
+     -0.35,
+     4
+    ],
+    [
+     2.2,
+     -1.2,
+     4
+    ],
+    [
+     2.2,
+     -2.05,
+     4
+    ],
+    [
+     2.15,
+     -2.95,
+     4
+    ]
+   ],
+   "wrong": [
+    [
+     1.6,
+     0.48,
+     4
+    ],
+    [
+     2.15,
+     -2.35,
+     4
+    ],
+    [
+     2.15,
+     -3.1,
+     4
+    ]
+   ],
+   "outside": [
+    [
+     2.16,
+     -4.75,
+     4
+    ],
+    [
+     2.95,
+     -4.95,
+     5
+    ],
+    [
+     3.7,
+     -5.05,
+     6
+    ],
+    [
+     4.45,
+     -4.95,
+     6
+    ]
+   ]
+  },
   "places": {
    "serve": [
     0.75,
@@ -1545,6 +1613,358 @@
    "pictures": {
     "bigPot_Lamp_lit.png": "6d688dda76ce2d4d2139f07eea303052261300117a0b8af2613b3e5c166c1196",
     "bigPot_Lamp_lit_night.png": "5557ab146ff380ebbd94e80ec59f7ccb700afce7692602b67ee1f0e05633946c"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_empty",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_empty.png": "cc5616ea9f0933329dc7b4312c2e44abb5ce83c767ddddafd2ba64dc4a92c31d"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_few",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_few.png": "933499f33faeba7d08b04cd44d9c893fa9c1796408ccc5a1c3918ba1af13da58"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_half",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_half.png": "2c148563e7bfcbcebccaf6975e1d14151dea0cd0aca1a558abcc18141e601fee"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_full",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_full.png": "fe1633726d6d4979706afee0ede0b4b0bded5e9a016363f8583777e7d39a37d9"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_empty",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_empty.png": "61f2833c042d3a61467d96d189552e3d4af9fb43cf73437c0fd3b30ee54edbc6"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_few",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_few.png": "f6a2401e07f04da9c16f92c149727b73be5b363ae7319ccffd2a052cd0a95673"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_half",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_half.png": "a94e65fc966b2af8526e34a64e49f784396b9abe5ffdf5133bb4bcd4853cee4e"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_full",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_full.png": "3807f2c6825a7f720a162ee0efcde11077fb7604ef7553b419696354a741047e"
+   }
+  },
+  {
+   "key": "bigPot_Till_0",
+   "name": "Till, its drawer out",
+   "cell": [
+    14,
+    21
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.42,
+    0.55
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1176,
+   "pictures": {
+    "bigPot_Till_0.png": "09b464aaabacda1a859329aec5b3393bcf6490a79f0551641fe549cf0eb46151"
+   }
+  },
+  {
+   "key": "bigPot_Till_1",
+   "name": "Till, its drawer out",
+   "cell": [
+    14,
+    21
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.42,
+    0.55
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1176,
+   "pictures": {
+    "bigPot_Till_1.png": "cc6dabe7d691dfc4cc4d4afc6af3231eb0b0f85e629895be5cb6dcf5ce4d0bff"
+   }
+  },
+  {
+   "key": "bigPot_Till_2",
+   "name": "Till, its drawer out",
+   "cell": [
+    14,
+    21
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.42,
+    0.55
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1176,
+   "pictures": {
+    "bigPot_Till_2.png": "9932999fa731fb014aaf27eb4973ca1d116d7aee8cce0e1bc4165c8135f1147c"
    }
   },
   {

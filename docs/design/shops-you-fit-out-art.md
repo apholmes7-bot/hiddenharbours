@@ -38,14 +38,22 @@ together: carry, set down, walk back; pocket, coins, stand.
 - **Coins by the plate** and then an empty chair: time to clear and wipe.
 - **One dish at a time, in both hands.** It shows what is being served, and it makes steps count.
 
+## How it goes, without a sign over anyone's head
+
+- **Well:** a short line inside, plates on every table, a guest leaning back with a hand on the belly,
+  shelves thinning out, coins in the drawer, someone waving at the door.
+- **Badly:** the line stands outside with arms crossed, food waits on the counter, half the chairs are
+  empty, dirty dishes stay on the table, and the shelves are still full.
+- **The cause is in the picture:** one table stands between the door and the counter.
+
 ## Steps
 
 | Step | What | State |
 |---|---|---|
 | 1 | Two fronts for The Big Pot | done: B |
 | 2 | Its room: empty, busy, by lamplight | done |
-| 3 | Movements the people still need | drawn, waiting for a look |
+| 3 | Movements the people still need | done |
 | 4 | The empty shop in three sizes | not begun, after the demo |
 | 5 | Fittings on squares, eight headings | not begun, after the demo |
-| 6 | Things that tell how it goes | not begun |
-| 7 | Four key scenes | not begun |
+| 6 | Things that tell how it goes | drawn for The Big Pot, waiting for a look |
+| 7 | Four key scenes | the two in The Big Pot drawn; the two in the empty shop come with step 4 |

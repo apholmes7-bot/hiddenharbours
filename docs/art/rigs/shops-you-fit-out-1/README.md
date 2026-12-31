@@ -1,8 +1,9 @@
 # Shops you fit out yourself, 1
 
-Steps 1 to 3 of 7: **The Big Pot**, its front, its room and what the people do in it. **The director chose front B, the
+Steps 1 to 3 of 7, and 6 and 7 as far as they are about **The Big Pot**: its front, its room, what the
+people do in it and how one sees that it goes well or badly. **The director chose front B, the
 one-storey kitchen**, because it looks different from the other island shops. Front A stays in the kit
-for a later town. Look at `review/04-the-room-empty-and-busy.png` first, then at
+for a later town. Look at `review/09-two-mornings.png` first, then at
 `review/08-the-movements-running.png`, which moves when opened in a browser.
 
 | | A `bigPotTwoStorey` | B `bigPotKitchen` |
@@ -47,7 +48,7 @@ the footprint on the ground. Pixels count from the top left of the picture. All 
 The room, the street wall and the roof have the size and pivot of `bigPotKitchen` (234 x 264, pivot
 110, 174). Lay all on one spot, in this order: `bigPotRoom`, things and people, `bigPotStreet_open` or
 `_shut`, `bigPotRoof`. Street wall and roof together are the outside again, pixel for pixel. Going in,
-take off the roof, then the street wall. Room and layers: 1207 KB. All 35 loose things: 261 KB.
+take off the roof, then the street wall. Room and layers: 1207 KB. All 46 loose things: 333 KB.
 
 - **Floor:** 5 x 7 squares of 1 m, 0.245 m above the ground. Column 0 is west, row 0 is by the
   street. The south-west corner of the grid is at -2.35, -3.5. Beside the grid stay 0.6 m in the west
@@ -85,7 +86,7 @@ take off the roof, then the street wall. Room and layers: 1207 KB. All 35 loose 
 
 ## Game side: the movements
 
-No new figure: the people of rig 12, their bones, sizes and shading. `people/cafeClips.js` adds 14 clips to
+No new figure: the people of rig 12, their bones, sizes and shading. `people/cafeClips.js` adds 19 clips to
 them, the way the tavern clips do. Load order: `characterIsoRig12.js`, `characterIsoRig12.tavern.js`,
 `people/cafeClips.js`, `characterIsoRig12.poses.js`. Rig 12's own clips stay the same to the last number.
 
@@ -105,8 +106,13 @@ them, the way the tavern clips do. Load order: `characterIsoRig12.js`, `characte
 | `coinsGive` | 18 x 90 ms | idle f0 | idle f0 | `idle`, pocket, counter, `idle` | 33 x 50 | 928 KB |
 | `coinsTake` | 18 x 90 ms | idle f0 | idle f0 | The other way: counter to apron | 33 x 50 | 928 KB |
 | `coinsSeated` | 18 x 90 ms | sitIdle f0 | sitIdle f0 | The same from `sitIdle`, by the plate | 40 x 52 | 1170 KB |
+| `waitSeated` | 28 x 130 ms, loop | waitSeated f0 | waitSeated f0 | A guest looks round: left, right, ahead | 40 x 53 | 1855 KB |
+| `impatientSeated` | 32 x 90 ms | sitIdle f0 | sitIdle f0 | Chin on the left hand, right hand drums, toe taps | 38 x 52 | 1976 KB |
+| `impatientStanding` | 32 x 90 ms | idle f0 | idle f0 | Arms crossed, toe taps, a look aside | 18 x 50 | 900 KB |
+| `happySeated` | 26 x 100 ms | sitIdle f0 | sitIdle f0 | Leans back, pats the belly, smiles | 46 x 55 | 2055 KB |
+| `happyStanding` | 20 x 100 ms | idle f0 | idle f0 | A wave of thanks, a nod, a smile | 30 x 53 | 993 KB |
 
-All clips of one person take 11.4 MB unpacked, as the figure is drawn 8 ways. Bake only what a person does:
+All clips of one person take 19.0 MB unpacked, as the figure is drawn 8 ways. Bake only what a person does:
 a guest eats at the headings of the chairs, Ginny serves.
 
 - **Already there and used as they are:** `twoHandIdle`, `twoHandStart` and `twoHandWalk` carry a dish
@@ -122,9 +128,28 @@ a guest eats at the headings of the chairs, Ginny serves.
   ever hidden by it, so this is right at all eight headings.
 - **In the hand:** `tableSpoon`, `coin`, `cup`, `jugBlue` and `stream` (what runs from the jug) are in
   `people/cafeProps.js`; the cloth is the tavern's; the dish and the coins lying down are this kit's pictures.
-- **Bodies:** eating and paying at the table fit all ten. The standing ones are not for children:
+- **Bodies:** eating, paying at the table and all five moods fit all ten. The other standing ones are not for children:
   the counter is at their chin. A tall person bends further to a table, worked out for each.
 - **Mirrored pictures:** none. The working hand is always the right one.
+
+## Game side: how the morning goes
+
+No sign floats over anyone. The game shows it by swapping these:
+
+| What the player should see | What to show |
+|---|---|
+| People are coming | `room.queue` in the manifest: `right`, inside, from the counter back; `wrong`, with the table in the way; `outside`, on the walk, at ground height |
+| A guest waits | `waitSeated`; standing, rig 12's `idleLook` |
+| A guest waited too long | `impatientSeated`, `impatientStanding` |
+| A guest is pleased | `happySeated` after eating, `happyStanding` at the door |
+| Bread and cakes run out | `BreadShelf` and `CakeCase`: `empty`, `few`, `half`, `full`. Same size and pivot, swap in place |
+| Money in the till | `Till_0`, `_1`, `_2`, drawer out. Shut, use the plain till. Same foot on the counter |
+| A table to clear | an eaten dish, `Dirty`, `Coins` and an empty chair |
+
+The impatient and happy clips begin and end sitting or standing still: play one, then wait a little.
+`BreadShelf_full` and `CakeCase_full` look the same as `stepShelf` and `glassCounter` in this room.
+These pieces have heading 0 only, like the rest of the kitchen; all eight come with step 5.
+`review/09-two-mornings.png` shows it all together: the same cafe with the table right, and in the way.
 
 ## Reused
 
@@ -150,7 +175,7 @@ Node 18 or newer, nothing to install. The borrowed kits must be there with their
 ```
 node bake.cjs             # pictures/ and manifest.json
 node people/data.cjs --write   # people/cafe.clips.json
-node checks/check.cjs     # 21 checks, each also tried on a spoilt copy
-node checks/people.cjs    # 14 checks of the movements; add 1 or 2 for one half, to run both side by side
+node checks/check.cjs     # 24 checks, each also tried on a spoilt copy
+node checks/people.cjs    # 15 checks of the movements; add 1 or 2 for one half, to run both side by side
 node review/sheets.cjs    # review/
 ```

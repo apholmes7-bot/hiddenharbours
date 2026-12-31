@@ -23,6 +23,13 @@
     pour: { cup: [-0.02, 0.44], cupTop: 0.09, over: 0.10, tilt: 58, lean: 9, clock: { up: [0.02, 0.32], tip: [0.32, 0.44], back: [0.66, 0.76], down: [0.74, 0.98] }, el: [0.75, -0.45, -0.45] },
     wipe: { at: [0.06, 0.37], r: [0.19, 0.06], turns: 1, palmL: [-0.22, 0.29], lean: 15, sway: 4, el: [0.7, -0.7, -0.3] },
     coins: { pocket: [0.17, 0.10, -0.03], at: [0.08, 0.42], lean: 7, clock: { pocket: [0, 0.24], out: [0.32, 0.60], open: 0.64, home: [0.72, 1] }, el: [0.7, -0.8, -0.2], seatAt: [0.20, 0.40] },
+    /* how a guest feels, by pose alone. wait: a look round, degrees and shares. drum: chin on the left hand, the right drumming on the table.
+       tap: arms crossed, the toe going. pat: back in the chair, a hand on the belly. wave: a hand up in thanks. Places from the chest unless said */
+    mood: { inOut: [0.14, 0.86], wait: { chest: 14, neck: 14, head: 30, up: 4, keys: [[0, 0], [0.12, -1], [0.36, -1], [0.54, 1], [0.80, 1], [0.94, 0], [1, 0]] },
+      drum: { lean: 15, chin: [-0.035, 0.045, -0.105], palm: [0.20, 0.36], lift: 0.05, beats: 7, roll: -9, elL: [0.25, 0.35, -1], elR: [0.5, -0.7, -0.5], toe: 16 },
+      tap: { back: 4, L: [0.12, 0.165, -0.13], R: [-0.13, 0.20, -0.09], el: [0.9, -0.1, -0.5], beats: 6, toe: 20, look: 18, hip: 0.02 },
+      pat: { back: 13, belly: [0.02, 0.155, -0.26], out: 0.06, beats: 3, el: [0.8, -0.3, -0.5] },
+      wave: { at: [0.36, 0.30, 0.30], swing: 0.08, beats: 2, el: [0.25, -0.35, -1], nod: 7 } },
     cloth: { t: TT.props.cloth.t }, jug: { spout: [0, 0.132, 0.10] }, spoon: { bowl: 0.15 },
     notFor: { serve: { ages: ['child'], why: 'a child does not wait on tables here, and the counter is at a child\'s chin' } },
   };
@@ -42,6 +49,11 @@
     coinsGive: S(18, 90, Object.assign({ group: 'pay', props: ['coin'], notFor: 'serve' }, once('idle f0', 'idle f0'))),
     coinsTake: S(18, 90, Object.assign({ group: 'pay', props: ['coin'], notFor: 'serve' }, once('idle f0', 'idle f0'))),
     coinsSeated: S(18, 90, Object.assign({ group: 'pay', base: 'seat', props: ['coin'] }, once('sitIdle f0', 'sitIdle f0'))),
+    waitSeated: S(28, 130, { group: 'mood', base: 'seat' }),
+    impatientSeated: S(32, 90, Object.assign({ group: 'mood', base: 'seat' }, once('sitIdle f0', 'sitIdle f0'))),
+    impatientStanding: S(32, 90, Object.assign({ group: 'mood' }, once('idle f0', 'idle f0'))),
+    happySeated: S(26, 100, Object.assign({ group: 'mood', base: 'seat' }, once('sitIdle f0', 'sitIdle f0'))),
+    happyStanding: S(20, 100, Object.assign({ group: 'mood' }, once('idle f0', 'idle f0'))),
   };
   const NAMES = Object.keys(CLIPS), ageOf = (b) => { const B = C.buildOf(b); return B.b && B.b.age; };
   const fits = (n, b) => !CLIPS[n].notFor || TUNABLES.notFor[CLIPS[n].notFor].ages.indexOf(ageOf(b)) < 0;
@@ -121,6 +133,22 @@
     if (t < q.out[0]) ease(I, K, 'R', J, hip, a, M.el); else if (t < q.home[0]) reach(I, K, 'R', add(mix(hip, over, b), [0, 0, 0.05 * Math.sin(Math.PI * b)]), M.el); else ease(I, K, 'R', J, over, 1 - c, M.el);
     const held = t >= q.out[0] && t < q.open, lying = t >= q.open; face(I, 'open', 'flat', !o.back && t > q.open && t < 0.9 ? 'smile' : 'flat'); pin(I, t < q.out[0] ? 'pocket' : t < q.open ? 'hand' : 'let go', t0, { top: { z, coins: r4(at) } }); if (held) { const p = palmOf(I, K, I, 'R'); prop(I, 'coin', 'R', p, mat3.I()); touch(I, 'R', 'coin', p); } if (lying) prop(I, 'coins', null, at, mat3.I()); hand(I, n, ...CLIPS[n].ends); }
   POSE.coinsGive = (u, I, K) => coins(u, I, K, 'coinsGive', {}); POSE.coinsTake = (u, I, K) => coins(u, I, K, 'coinsTake', { back: true }); POSE.coinsSeated = (u, I, K) => coins(u, I, K, 'coinsSeated', { seat: true });
+
+  // ---- 6. how a guest feels: no sign over the head, only the body ----
+  const Mo = TUNABLES.mood, inOut = (t) => seg(t, [0, Mo.inOut[0]]) * (1 - seg(t, [Mo.inOut[1], 1])), onChest = (I, K, p) => L.fkp(chestW(I, K), [p[0] * K.k.x, p[1] * K.k.x, p[2] * K.k.a]);
+  const keyed = (t, q) => { for (let i = 1; i < q.length; i++) if (t <= q[i][0]) return q[i - 1][1] + (q[i][1] - q[i - 1][1]) * seg(t, [q[i - 1][0], q[i][0]]); return q[q.length - 1][1]; };
+  /* the toe up and down, the heel where it stands (rig 12's own foot sizes) */
+  const toe = (I, K, s, deg) => { if (deg <= 0) return; const g = I.legs[s], h = K.D.ankle, r = 0.083 * (K.D.footK || 1), a = deg * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), p = g.p; I.legs[s] = Object.assign({}, g, { p: [p[0], p[1] - r + r * c - h * n, p[2] - h + r * n + h * c], pitch: (g.pitch || 0) - deg }); };
+  const done = (I, n, t, phase, surface) => { pin(I, phase, t, surface); if (CLIPS[n].ends) hand(I, n, ...CLIPS[n].ends); };
+  POSE.waitSeated = (u, I, K) => { const Q = Mo.wait, a = keyed(u, Q.keys), k = Math.abs(a); take(I, base(K, 'sitIdle')); I.chest.yaw += Q.chest * a; I.neck.yaw += Q.neck * a; I.head.yaw += Q.head * a; I.head.pitch -= Q.up * k; if (k > 0.6) face(I, a < 0 ? 'left' : 'right', 'up', 'flat'); done(I, 'waitSeated', u, k > 0.6 ? 'look' : 'turn'); };
+  POSE.impatientSeated = (u, I, K) => { const n = 'impatientSeated', Q = Mo.drum, t = tOf(u, n), J = base(K, 'sitIdle'), k = inOut(t); take(I, J); lean(I, Q.lean * k); I.head.roll += Q.roll * k; const b = c01((t - Mo.inOut[0]) / (Mo.inOut[1] - Mo.inOut[0])), up = k > 0.999 ? Math.abs(Math.sin(Math.PI * Q.beats * b)) : 0;
+    const m = mouthOf(I, K), chin = add(m, [Q.chin[0], Q.chin[1], Q.chin[2]]), at = seatP(K, Q.palm, TUNABLES.tableZ + TUNABLES.palmUp + 0.015), w = add(at, [0, 0, Q.lift * up]); ease(I, K, 'L', J, chin, k, Q.elL); ease(I, K, 'R', J, w, k, Q.elR); toe(I, K, 'R', Q.toe * up); face(I, k > 0.5 ? 'half' : 'open', k > 0.5 ? 'knit' : 'flat', 'flat');
+    done(I, n, t, k > 0.999 ? 'drum' : 'turn', { table: { z: TUNABLES.tableZ } }); if (k > 0.999) { touch(I, 'L', 'chin', chin); if (up < 0.1) touch(I, 'R', 'table', at); } };
+  POSE.impatientStanding = (u, I, K) => { const n = 'impatientStanding', Q = Mo.tap, t = tOf(u, n), J = base(K, 'idle'), k = inOut(t); take(I, J); lean(I, -Q.back * k); const b = c01((t - Mo.inOut[0]) / (Mo.inOut[1] - Mo.inOut[0])), up = k > 0.999 ? Math.abs(Math.sin(Math.PI * Q.beats * b)) : 0, look = Math.sin(Math.PI * c01((b - 0.35) / 0.5)); I.head.yaw += Q.look * look * k; I.head.pitch += 5 * k * (1 - look);
+    for (const s of ['L', 'R']) ease(I, K, s, J, onChest(I, K, Q[s]), k, Q.el); toe(I, K, 'R', Q.toe * up); face(I, 'open', k > 0.5 ? 'knit' : 'flat', 'flat'); done(I, n, t, k > 0.999 ? 'tap' : 'turn'); };
+  POSE.happySeated = (u, I, K) => { const n = 'happySeated', Q = Mo.pat, t = tOf(u, n), J = base(K, 'sitIdle'), k = inOut(t); take(I, J); lean(I, -Q.back * k); I.head.pitch += 3 * k; const b = c01((t - Mo.inOut[0]) / (Mo.inOut[1] - Mo.inOut[0])), off = k > 0.999 ? Math.abs(Math.sin(Math.PI * Q.beats * b)) : 0;
+    ease(I, K, 'R', J, onChest(I, K, add(Q.belly, [0, Q.out * off, 0])), k, Q.el); face(I, k > 0.6 ? 'half' : 'open', k > 0.5 ? 'up' : 'flat', k > 0.5 ? 'smile' : 'flat'); done(I, n, t, k > 0.999 ? 'pat' : 'turn'); if (k > 0.999 && off < 0.1) touch(I, 'R', 'belly', onChest(I, K, Q.belly)); };
+  POSE.happyStanding = (u, I, K) => { const n = 'happyStanding', Q = Mo.wave, t = tOf(u, n), J = base(K, 'idle'), k = seg(t, [0, 0.24]) * (1 - seg(t, [0.76, 1])), b = c01((t - 0.24) / 0.52), sw = Math.sin(2 * Math.PI * Q.beats * b); take(I, J); I.head.pitch += Q.nod * Math.sin(Math.PI * b) * k; ease(I, K, 'R', J, onChest(I, K, add(Q.at, [Q.swing * sw, 0, 0])), k, Q.el); face(I, 'open', k > 0.5 ? 'up' : 'flat', k > 0.3 ? 'smile' : 'flat'); done(I, n, t, k > 0.99 ? 'wave' : 'turn'); };
 
   /* after the bones are solved: what is held rides the palm (a dish: the middle of both), and how far a hand missed its mark is written down */
   function post(So, P) { const T = P.tavern; if (!T) return; const palm = { L: P.handL, R: P.handR }, want = So.I.want || {}; T.miss_m = {}; for (const s of ['L', 'R']) if (want[s]) T.miss_m[s] = +len(sub(palm[s], want[s])).toFixed(4);

@@ -34,6 +34,13 @@ Source: `docs/art/rigs/shops-you-fit-out-1/`. Sizes, pivots and points: its `REA
 6. Bake only the clips and headings that are used; the memory is in the README.
 7. A walk with a dish: `twoHandStart`, `twoHandWalk`, then `dishSet`.
 
+## How the morning goes
+
+1. Let guests take the spots of `room.queue` in order; when the inside is full they line up outside.
+2. Swap `BreadShelf`, `CakeCase` and `Till` by stock and takings; states of one piece share size and pivot.
+3. Choose a guest's clip by how long they have waited: `waitSeated`, then `impatientSeated`.
+4. When it goes on is the game's to set; no time is given here.
+
 ## Outside this folder, not changed here
 
 - The cafe needs a lot by the main road on St Peters, 7 x 9 squares, front to the south.
