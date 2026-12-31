@@ -106,9 +106,14 @@ namespace HiddenHarbours.Tests.PlayMode
             // Both hands taken: nothing is thrown and nothing moves.
             Assert.IsTrue(_hands.PutLongToolOnBack(atOnce: true));
             Assert.IsTrue(_hands.TryPutInHand(ACod(1.6f)));
+            string said = "";
+            void Hear(DevNotice n) => said += n.Text;
+            EventBus.Subscribe<DevNotice>(Hear);
             yield return Flick(Vector2.up);
             yield return Frames(20);
+            EventBus.Unsubscribe<DevNotice>(Hear);
             Assert.AreEqual(FishingPhase.Idle, _rod.Phase, "both hands are full");
+            Assert.AreEqual(DevFishingInput.NoticeCastHandsFull, said);
             Assert.AreSame(_long, _hands.Slung);
 
             Assert.IsTrue(_hands.TryTakeFromHand(out _));

@@ -82,6 +82,9 @@ namespace HiddenHarbours.Fishing
             "Pick up a rod first with " + KeyNames.Interact + " — then hold " + KeyNames.LeftMouse + " or " + KeyNames.Space + " and flick to cast.";
 
         /// <inheritdoc cref="NoticeCastAtHelm"/>
+        public const string NoticeCastHandsFull = "Put one thing down first. Your rod is on your back.";
+
+        /// <inheritdoc cref="NoticeCastAtHelm"/>
         public const string NoticeCastOnAnothersDeck = "No casting from somebody else's boat.";
 
         /// <summary>The handline FSM this drives (required sibling). Resolved lazily + cached so it works
@@ -357,7 +360,8 @@ namespace HiddenHarbours.Fishing
             }
 
             if (_mode != ControlMode.OnFoot && _mode != ControlMode.OnDeck) return;
-            if (_requireRodInHand && !RodInHand) EventBus.Publish(new DevNotice(NoticeCastNeedsRod));
+            if (_requireRodInHand && !RodInHand)
+                EventBus.Publish(new DevNotice(RodOnBack(out _) ? NoticeCastHandsFull : NoticeCastNeedsRod));
         }
     }
 }
