@@ -373,7 +373,16 @@ namespace HiddenHarbours.Tests.PlayMode
                 Say($"try {tries}: she at {(Vector2)dory.position}, berth {berth}, planks {planks}; ashore {_switcher.CanStepAshore()}");
                 yield return Press(GamepadButton.South);
                 for (int k = 0; k < 60 && _switcher.Mode == ControlMode.Aboard; k++) yield return null;
-                yield return Stick((LandingBeside(planks) - (Vector2)_player.position).normalized, 8);
+                // He turns to the planks: the stick toward them until the press would be the step.
+                int pushed = 0;
+                for (; pushed < 90 && _switcher.CanStepAshore() && !_switcher.StepAshoreOnThisPress(); pushed++)
+                {
+                    _padNow.leftStick = (LandingBeside(planks) - (Vector2)_player.position).normalized;
+                    Send();
+                    yield return null;
+                }
+                yield return Stick(Vector2.zero, 2);
+                Say($"  turned to the planks in {pushed} frames");
                 Say($"  {_switcher.Mode}, he at {(Vector2)_player.position}, she at {(Vector2)dory.position}, landing {LandingBeside(planks)}; ashore {_switcher.StepAshoreOnThisPress()}");
                 if (!_switcher.StepAshoreOnThisPress()) continue;
                 yield return Press(GamepadButton.South);
@@ -403,6 +412,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return null;
             }
             yield return Stick(Vector2.zero, 2);
+            var deck = _player.GetComponent<DeckWalkController>();
+            Say($"to her helm: he at {(Vector2)_player.position} (deck {deck.DeckLocalPosition}), helm {(Vector2)_switcher.HelmWorldPosition} (deck {_switcher.HelmDeckOffset()}), " +
+                $"{Vector2.Distance(_player.position, _switcher.HelmWorldPosition):0.00} m; in reach {_switcher.WithinHelmReach()}, a ladder first {_switcher.LooksAtALadderAshore()}");
             Assert.IsTrue(_switcher.TakesTheHelmOnThisPress(), "he walked to her helm");
             yield return Press(GamepadButton.South);
             for (int i = 0; i < 90 && _switcher.Mode != ControlMode.Aboard; i++) yield return null;

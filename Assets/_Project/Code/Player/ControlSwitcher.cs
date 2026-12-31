@@ -672,7 +672,16 @@ namespace HiddenHarbours.Player
         /// it is <see cref="TakesTheHelmOnThisPress"/>, which also hears the cabin door.</summary>
         public bool WithinHelmReach()
             => Player != null && Boat != null
-               && Vector2.Distance(Player.position, HelmWorldPosition) <= _helmRadius;
+               && (Vector2.Distance(Player.position, HelmWorldPosition) <= _helmRadius || AbreastOfHerSideDeckSeat());
+
+        /// <summary>A sailing dinghy's helm sits out on the side deck, up off her floor and outside it, so at some
+        /// headings nobody standing in the cockpit is within the radius of it as drawn. There the seat is in reach
+        /// from the floor abreast of it.</summary>
+        private bool AbreastOfHerSideDeckSeat()
+            => Mode == ControlMode.OnDeck && DeckWalk != null && _boatController != null && _boatController.Hull != null
+               && _boatController.Hull.Visual != null && _boatController.Hull.Visual.SailRig != null
+               && TryHullHelmStation(out Vector3 seat)
+               && Mathf.Abs(DeckWalk.DeckLocalPosition.y - seat.y) <= _helmRadius;
 
         /// <summary>
         /// ⭐ <b>Does E take the helm on this press?</b> Inside <see cref="_helmRadius"/>, and not standing
