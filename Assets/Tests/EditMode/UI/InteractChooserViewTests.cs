@@ -451,8 +451,16 @@ namespace HiddenHarbours.Tests.UI.EditMode
             InteractChooserView view = NewView(ControlDevice.KeyboardMouse, out GameObject go);
             try
             {
+                OpenAndAdvance();           // the same list, before any question: as wide as its own longest row
+                view.Tick();
+                float always = view.ShownWidth;
+                InteractChooser.Cancel();
+                _frame++;
+                view.Tick();
+
                 Ask("Is this a question with two lines of words in it, or more?");
                 view.Tick();
+                Assert.Greater(view.ShownWidth, always, "the question asks for more room");
                 InteractChooser.Cancel();
                 _frame++;   // the press that closed one list never opens the next
                 view.Tick();
@@ -461,7 +469,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 view.Tick();
                 Assert.AreEqual("", InteractChooser.Heading);
                 Assert.IsFalse(view.ShownHeading.gameObject.activeInHierarchy, "no empty line either");
-                Assert.AreEqual(InteractChooserLayout.MinPanelWidth, view.ShownWidth, 0.001f, "nor the question's width");
+                Assert.AreEqual(always, view.ShownWidth, 0.001f, "nor the question's width");
                 Assert.AreEqual(InteractChooserLayout.PanelHeight(3), view.ShownPanel.sizeDelta.y, 0.001f);
                 Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition().y - InteractPopupLayout.PanelHeight,
                     Within(view.ShownPanel).yMin, 1f, "on the popup's foot");
