@@ -343,7 +343,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private static IEnumerator Until(System.Func<bool> done, float seconds)
         {
             float until = Time.time + seconds;
-            while (!done() && Time.time < until) yield return null;
+            yield return Stepped(() => !done() && Time.time < until);
         }
 
         /// <summary>The anchor's rope and the weed on a buoy at low and high water, in the shipped scene.</summary>
