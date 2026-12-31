@@ -2,6 +2,7 @@
 /* scene.cjs: a floor at any heading with pieces, goods and people on it, put together the way the game would: every picture is drawn whole,
    back to front by its sort point. Nothing is cut to fit. People: character/rig13 as it is (rig 12's bodies and clips and more). */
 const { MARKS23, RATTLE } = require('./marks.cjs'), LINES = Object.assign({}, require('./pieces.cjs').PIECES, require('./lines.cjs').LINES, MARKS23, require('./power.cjs').POWER), D = require('./draw.cjs'), B = require('../bake.cjs'), P = require('./pieces.cjs'), I = require('../../catch-storage-1/lib/img.cjs'), F = require('../../nmc-rooms-1/lib/people.cjs'), RAMP = require('./ramps.cjs');
+const BJ = {}, BLD = (k) => BJ[k] || (BJ[k] = JSON.parse(require('fs').readFileSync(__dirname + '/../data/building_' + k + '.json', 'utf8')));
 /* the finished sheets, as they lie in sprites/: bake first */
 let A = null; const art = () => { if (!A) { const J = JSON.parse(require('fs').readFileSync(__dirname + '/../data/pieces.json', 'utf8')).pieces; A = {}; for (const k of Object.keys(J)) { let sheet = null; A[k] = { data: J[k], get sheet() { return sheet || (sheet = I.read(__dirname + '/../sprites/' + k + '.png')); } }; } } return A; };
 function pic(key, state, h) { const a = art()[key], c = a.data.cell, j = a.data.rows.indexOf(state); if (j < 0) throw new Error(key + ' has no state ' + state); const im = I.sub(a.sheet, h * c.w, j * c.h, c.w, c.h); im.px = a.data.pivot.x; im.py = a.data.pivot.y; return im; }
@@ -9,13 +10,18 @@ function pic(key, state, h) { const a = art()[key], c = a.data.cell, j = a.data.
 const LIFT = [0.72, 0.55];
 /* the floor's own turn: `face` is the way its near side looks. at(e, n) is a point of the floor in metres from the floor's middle */
 function scene(w, h, cx, cy, face, o) { o = o || {}; const im = I.make(w, h, o.bg || '#6f7a4c'), list = [], MACH = [], h0 = face, at = (e, n) => D.turn(e, n, h0), px = (e, n, z) => { const [a, b] = at(e, n); return [Math.round(cx + a * 32), Math.round(cy - (b * D.SE + (z || 0) * D.CE) * 32), b]; };
-  const put = (p, e, n, z, bias) => { const q = px(e, n, z); list.push({ y: -(q[2] - (bias || 0)), i: list.length, im: p, x: q[0], sy: q[1] }); };
+  let out = 0; const put = (p, e, n, z, bias) => { const q = px(e, n, (z || 0) - (out ? 0.3 : 0)); list.push({ y: -(q[2] - (bias || 0)) + out, i: list.length, im: p, x: q[0], sy: q[1] }); };
   const slab = (im2, y) => { const q = px(0, 0, 0); list.push({ y, i: list.length, im: im2, x: q[0], sy: q[1] }); };
   const api = { im, at, px, own: (f) => (f + face + 4) % 8,
     floor(x0, x1, y0, y1) { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = (x + 0.5001 - cx) / 32, b = -(y + 0.5001 - cy) / (32 * D.SE), [e, n] = D.turn(a, b, (12 - h0 + 8 - 4) % 8); if (e < x0 || e > x1 || n < y0 || n > y1) continue;
       const i = Math.floor(e), j = Math.floor(n), u = e - i, v = n - j, s = (i + j) & 1 ? u : v, k = u < 0.036 || v < 0.05 ? 2 : ((s % 0.25) + 0.25) % 0.25 < 0.036 ? 3 : (i + j) & 1 ? 4 : 3.5, c = RAMP.wfFloor[Math.floor(k)], c2 = k === 3.5 ? RAMP.wfFloor[4] : c, f = k === 3.5 ? 0.965 : 1; im.rgba.set([(c2 >> 16 & 255) * f, (c2 >> 8 & 255) * f, (c2 & 255) * f, 255], (y * w + x) * 4); } return api; },
     /* the shelter round the floor's middle. in: roof and near wall lifted */
     shelter(inside, glow) { const s = B.shelter(face), l = s.layers; I.over(im, l.floor, cx - l.floor.px, cy - l.floor.py); slab(l.far, -90); slab(l.front, 90); if (!inside) { slab(l.near, 91); slab(l.roof, 92); } if (glow) api.glow = [l.glow, cx - l.glow.px, cy - l.glow.py]; return api; },
+    /* Plant or Works round the floor's middle. o.inside: roof and near walls lifted; o.open: the large doors stand open; o.stage: still being built */
+    building(key, o) { const d = D.DIRS[face], b = (l) => { const m = BLD(key).pictures[d].files[l]; if (!m) return null; const p = I.read(__dirname + '/../' + m.file); p.px = m.pivot.x; p.py = m.pivot.y; return p; }, lay = (l, y) => { const p = b(l); if (p) slab(p, y); }; if (o.stage) { lay('stage_' + o.stage, -95); return api; } const F = BLD(key).pictures[d].frontSeen, dr = o.open ? 'open' : 'shut', f = b('floor'); I.over(im, f, cx - f.px, cy - f.py); lay('far', -90); if (!F) lay(dr, -89); lay('front', 90); if (!o.inside) { lay('near', 91); if (F) lay(dr, 92); lay('roof', 93); }
+      api.glow = (o.inside ? ['glowIn'] : F && o.open ? ['glowOut', 'glowOpen'] : ['glowOut']).map(b).filter(Boolean).map((p) => [p, cx - p.px, cy - p.py]); return api; },
+    /* what stands outside before the building: 0.3 m lower, and drawn after it */
+    outside(fn) { out = 200; fn(api); out = 0; return api; },
     mark(key, state, e, n, own, z) { const p = pic(key, state, (face + (own || 0)) % 8), q = px(e, n, z || 0); if (z) put(p, e, n, z, 3); else I.over(im, p, q[0] - p.px, q[1] - p.py); return api; },
     /* a piece stands with its show face `own` eighths clockwise from the floor's own near side (0, 2, 4, 6) */
     piece(key, state, e, n, own) { put(pic(key, state, (face + (own || 0)) % 8), e, n, 0); const L = LINES[key], y = list[list.length - 1].y; if (L && L.squares && L.squares[0]) { const q = (own || 0) & 2 ? [L.squares[1], L.squares[0]] : L.squares; MACH.push({ e, n, w: q[0] / 2, d: q[1] / 2, y, own: (own || 0) & 2, in: !!art()['over_' + key] }); if (art()['over_' + key]) { put(pic('over_' + key, state, (face + (own || 0)) % 8), e, n, 0); list[list.length - 1].y = y + 2e-6; } } return api; },
@@ -41,4 +47,4 @@ const MARK = (m) => [['beltStraight', -5.5, 1, 0], ['closer', -4, 1, 0], ['beltS
 /* the Mark 2 line again, turned by a motor; its cable lies along the row before it */
 const LEAD = [...[-5.5, -4.5, -3.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5].map((e) => ['straight', e, -1, 0]), ['tee', -2.5, -1, 4], ['end', 4.5, -1, 0]];
 const TWO = MARK(2), THREE = MARK(3), POWERED = TWO.concat([['motor', 'run', -2.5, 0, 0], ['dialPost', 'need3', 5.5, -1, 0]]);
-module.exports = { LEAD, POWERED, TWO, THREE, RATTLE, FISH, CANS, setUp, onBelt, scene, line, pic, art, I, D, P, F };
+module.exports = { BLD, LEAD, POWERED, TWO, THREE, RATTLE, FISH, CANS, setUp, onBelt, scene, line, pic, art, I, D, P, F };

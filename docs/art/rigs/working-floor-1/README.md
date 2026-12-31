@@ -1,25 +1,24 @@
-# Working floor 1: the first line, its shelter, moving things, the fish line, the can line, Marks 2 and 3, power
+# Working floor 1: the first line, its shelter, moving things, the fish line, the can line, Marks 2 and 3, power, Plant and Works
 
 Six pieces of a small clam line that the player lays out square by square: wash trough, belt, packing table, crate stand, crank with its weight, and a
 nail for the clipboard. With them the trays, the packed layer and the clam crate. Drawn at all eight headings. Then the open shelter
 the line stands in, and what shows while the player moves a piece. Then the first fish line and the can line, every
-machine by hand and as Mark 1. Then Marks 2 and 3 of three machines, and what wear does. Last, power. These are steps 1 to 6 of the working floor; the
+machine by hand and as Mark 1. Then Marks 2 and 3 of three machines, and what wear does. Then power. Last, two larger buildings, Plant and Works. These are steps 1 to 7 of the working floor; the
 plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art/working-floor-1-intake.md`. Nothing here has been run in the game.
 
 ![The first line, working](review/01-the-first-line.png)
 
 | In `review/` | |
 |---|---|
-| `01-the-first-line` | the line beside two people, straight and at 45 degrees, and at true size |
+| `01-the-first-line` | the line beside two people, straight and at 45 degrees, at true size, and how belts join |
 | `02-the-pieces` | the six pieces, large, then every piece of the first line at every heading |
 | `03-every-state` | trough, crate, crank, what rides on the belt, and the clipboard on its nail and in the hand |
-| `04-belts-join` | straight, both corners and the end, joined, straight and at 45 degrees |
+| `04-plant-and-works` | both buildings in both lengths, from the front and from behind, being built, inside, at night |
 | `05-power` | generators outside the wall, the town's cable, the motor at work, every part, the dial |
 | `06-marks-and-wear` | Marks 2 and 3 at work, all three Marks side by side, worn, stopped, being mended |
 | `07-running.gif` | the line running |
-| `08-the-shelter` | the shelter in the cannery's yard, roof on, roof lifted, at night, and turned |
-| `10-fish-and-cans` | both lines in the shelter, straight and turned, and each machine by hand beside its Mark 1 |
-| `09-moving-things` | the piece fits, does not fit, both without colour, where to push, the turning arrow |
+| `08-shelter-and-moving` | the shelter in the cannery's yard, roof on, lifted, at night, turned; then a piece that fits, one that does not, both without colour, where to push |
+| `09-fish-and-cans` | both lines in the shelter, straight and turned, and each machine by hand beside its Mark 1 |
 
 ## Run it
 
@@ -27,9 +26,11 @@ Node 18 or newer, nothing to install. Pull the ground picture the sheets use fir
 
 ```
 node bake.cjs            # sprites/, data/pieces.json and data/shelter.json, about 20 seconds; before sheets and checks
+node bake.cjs buildings plant12    # one building; also plant16, works20, works28. Up to 40 seconds each: run them side by side
 node sheets.cjs          # review/, all of them; node sheets.cjs 03 for one, 07 for the moving picture
 node checks.cjs          # seventeen checks, about a minute; or side by side: 1/4, 2/4, 3/4, 4/4
 node checks.cjs spoil    # spoils the work once for each check and shows that it notices
+node checks-buildings.cjs plant12  # ten more checks for a building; with spoil as above
 ```
 
 ## What is reused
@@ -38,7 +39,7 @@ node checks.cjs spoil    # spoils the work once for each check and shows that it
 |---|---|
 | `shop-fittings-1`, and through it the tavern and home furniture kits | camera, the tone each side gets, small goods that always face the camera, all colour ramps and the slight cool tint |
 | `carry-shellfish-kit` | the lobster crate's length, width, weathered wood and rope handles; the clam tote's clam colours; the rule that no patch is under a few pixels |
-| the first shed of pull request 2033 | its floor of 1 m squares, drawn again here for the sheets only; its lettering for the sheets, copied as `lib/letters.cjs` |
+| the first shed of pull request 2033 | for Plant and Works its colours (read from its finished picture), battened boards, white trim, braced doors, tin roof, stone footing, green small door with its lantern, and its way of being built; its floor of 1 m squares; its lettering for the sheets, copied as `lib/letters.cjs` |
 | `wharf-building-kit-v2` | the ruined cannery on sheet 08, its baked picture as the game has it; the shelter takes its colours from it |
 | `catch-storage-1` | the cod and the fillets, the game's own, laid on tables and in trays by the way they point |
 | `character/rig13` with its people and clips | the people on the sheets. It is rig 12's own body and clips, taken further, and what the newest rooms use |
@@ -54,5 +55,6 @@ Those kits are loaded, never changed. New: turning by 45 degrees (the shop fitti
 - `lib/lines.cjs` holds the machines of step 4 and their goods. `lib/scene.cjs` has the two lines laid out (`FISH`, `CANS`) and one each of Marks 2 and 3 (`TWO`, `THREE`), and the Mark 2 line with its motor and cable (`POWERED`, `LEAD`) and reads the finished sheets.
 - `lib/marks.cjs` holds Marks 2 and 3 and wear. Wear is drawn on the machine, then only the pixels it changed are kept.
 - `lib/power.cjs` holds the generator, its pad and can, the cable, motor, switch box and dial.
+- `lib/buildings.cjs` is Plant and Works: one table of sizes, one set of parts. A picture a layer, cut to what it shows. `sprites/buildings/`, `data/building_<key>.json`.
 - `lib/shelter.cjs` is the shelter: one sheet a heading, six layers in a column. `lib/moving.cjs` has the chalk marks, the ghosts and the push places; a ghost is made from the piece's own picture, so it always has its shape.
 - Nothing is random: a repeat run gives the same bytes.

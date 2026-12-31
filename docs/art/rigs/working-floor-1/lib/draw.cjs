@@ -41,7 +41,7 @@ function toneOf(w) { let x = 0, y = 0, z = 0; for (let i = 0; i < w.length; i++)
 /* one picture. cell: { w, h, px, py }. Throws if the piece does not fit with a clear pixel round it */
 function render(C, h, cell, o) { o = o || {}; const W = cell.w, H = cell.h, zb = new Float64Array(W * H).fill(-1e9), ink = new Array(W * H).fill(0);
   const colour = (m, s) => { const r = RAMP[m]; if (!r) throw new Error('no ramp ' + m); return r[Math.max(0, Math.min(r.length - 1, s))]; };
-  const put = (x, y, d, c) => { if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) throw new Error(`outside its cell at ${x},${y} of ${W}x${H}`); const i = y * W + x; if (d <= zb[i] + 1e-6) return; zb[i] = d; ink[i] = c; };
+  const put = (x, y, d, c) => { if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) if (o.clip) return; else throw new Error(`outside its cell at ${x},${y} of ${W}x${H}`); const i = y * W + x; if (d <= zb[i] + 1e-6) return; zb[i] = d; ink[i] = c; };
   for (const f of C.faces) { const w = f.v.map((p) => [...turn(p[0], p[1], h), p[2]]), s = w.map((p) => [cell.px + p[0] * S, cell.py - (p[1] * SE + p[2] * CE) * S, depth(p[1], p[2])]), st = Math.round(toneOf(w) + f.b);
     for (let k = 1; k < s.length - 1; k++) { const A = s[0], B = s[k], D = s[k + 1], det = (B[0] - A[0]) * (D[1] - A[1]) - (D[0] - A[0]) * (B[1] - A[1]); if (Math.abs(det) < 1e-7) continue;
       const x0 = Math.floor(Math.min(A[0], B[0], D[0])), x1 = Math.ceil(Math.max(A[0], B[0], D[0])), y0 = Math.floor(Math.min(A[1], B[1], D[1])), y1 = Math.ceil(Math.max(A[1], B[1], D[1]));

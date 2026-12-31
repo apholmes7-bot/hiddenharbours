@@ -59,8 +59,18 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 
 - First the crank and its weight. Then a small fuel generator outside the wall, then more of them side by side. On the mainland the town's cable comes to a switch box instead.
 - The generator is a ribbed little engine with a flywheel, a pull cord, a green tank and a rusty pipe. It shakes and puffs. It stands outside because it is loud and smells.
-- A cable on the floor runs to a motor on the crank's own square. One sees where the power goes.
-- One plain dial: the pointer climbs as more is needed. At the black bar it is just enough; in the red it is too much. It can be read without colour.
+- A cable on the floor runs to a motor on the crank's own square (kept by the director, 2026-12-31). One sees where the power goes.
+- One plain dial: the pointer climbs as more is needed. At the black bar it is just enough; in the red it is too much, and machines stop (settled by the director, 2026-12-31). It can be read without colour.
+
+## Plant and Works
+
+- The shed's bigger sisters: the same red boards, white trim, tin roof and green staff door. A player who built the shed knows at once whose they are.
+- **Plant:** 10 m deep, 12 or 16 m long, a plank floor, little louvred hats on the ridge that let the steam out.
+- **Works:** 14 m deep, 20 or 28 m long. Brick to the window sills, a poured floor, a long roof window, a brick chimney.
+- The front tells the work: receiving on the left with a ramp and a hook, the staff door, shipping on the right with a platform and a tin canopy. Goods run left to right inside, as on every line.
+- Warm, not new: tin of several ages, one sheet gone rusty, old floats on their pegs, the roof ladder hung on the end wall, a brass fish that knows the wind.
+- Being built: stone footing with the first joists, then the open frame, then half boarded with half a roof.
+- Step inside and the roof lifts off with the walls that hide the floor. All squares are free.
 
 ## Steps
 
@@ -71,8 +81,8 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 | 3 | While moving things: chalk squares, fits and does not fit, pushing, the turning arrow | drawn; the pushing pose is a stand-in, the real one is asked for in the intake list |
 | 4 | The first fish line, then the can line | drawn, approved by the director on 2026-12-31 |
 | 5 | Marks 2 and 3, worn, stopped, being mended | drawn, approved by the director on 2026-12-31; the other machines get wear after step 8 |
-| 6 | Power: generator, fuel can, pad, cable, switch box, motor, dial | drawn |
-| 7 | Plant and Works, the two larger buildings | not begun |
+| 6 | Power: generator, fuel can, pad, cable, switch box, motor, dial | drawn, approved by the director on 2026-12-31 |
+| 7 | Plant and Works, the two larger buildings | drawn, outside and inside |
 | 8 | Four key scenes | not begun |
 
 Steps 1 to 3 are what the demo needs.

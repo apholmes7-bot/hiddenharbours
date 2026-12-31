@@ -16,6 +16,9 @@ Object.assign(R, {
   wfFit: ['#1d4a66', '#2f6d8f', '#5a9cbc', '#a4d0e2', '#e0f1f6'], wfNo: ['#6e2408', '#9c3a10', '#cc5a1c', '#ee8b45', '#ffc793'],      // fits, does not fit
   wfFloor: ['#6d5a40', '#80694a', '#957c58', '#a98f68', '#bba37c', '#ccb692'],     // the first shed's floor (pull request 2033)
 });
+/* the first shed's own colours, read from its finished picture (pull request 2033): already tinted, so they go in as they are */
+const SHED = { shRed: ['#452f2e', '#613f3d', '#784741', '#925046', '#a56153', '#b67767'], shTrim: ['#6e716c', '#80837d', '#a2a398', '#b7b5a6', '#cdcab9', '#dad5c1'], shTin: ['#566367', '#6c7a7e', '#8d9a9c', '#9cabac', '#abbbba', '#bccac8'], shGreen: ['#2c4238', '#3b584a', '#446954', '#4f7b5f', '#5f8c6f', '#739d81'], shStone: ['#3d4140', '#575955', '#6b6a62', '#807d73', '#918d82', '#a39f93'], shDeck: ['#545347', '#696555', '#817a66', '#958c76', '#a89e87', '#bbaf96'], shPane: ['#374c52', '#455c62', '#5b747a', '#94aeb1', '#b3c7c8', '#cfdcda'], shNew: ['#8a7048', '#a4875a', '#bd9d6b', '#d0b27e', '#dfc693', '#ecd8ab'], shIn: ['#4b453d', '#5b5348', '#6c6355', '#7e7463', '#918672', '#a49984'], shSlab: ['#6f7471', '#7f8480', '#8d918b', '#999d96', '#a5a8a0', '#b2b4ab'], shEarth: ['#4c3f33', '#5c4c3d', '#6c5a48', '#7b6853', '#8a7660', '#99866f'], shDim: ['#1c1f20', '#252829', '#303331', '#3b3d39', '#474842', '#53534b'] };
 const t = [118, 134, 152], k = 0.07, out = {};
 for (const m of Object.keys(R)) if (Array.isArray(R[m])) out[m] = R[m].map((h) => [0, 1, 2].reduce((a, i) => a * 256 + Math.round(parseInt(h.slice(1 + i * 2, 3 + i * 2), 16) * (1 - k) + t[i] * k), 0) + 0x1000000);
+for (const m of Object.keys(SHED)) out[m] = SHED[m].map((h) => 0x1000000 + parseInt(h.slice(1), 16));
 module.exports = out;

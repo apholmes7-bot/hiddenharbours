@@ -1,6 +1,6 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 135 sheets in `sprites/` and every number in `data/pieces.json` and `data/shelter.json`. Made and checked with plain Node.
+The kit is `docs/art/rigs/working-floor-1/`: 135 sheets in `sprites/`, 356 pictures of the two buildings in `sprites/buildings/`, and every number in `data/`. Made and checked with plain Node.
 **No game test, no editor and no import has been run.** `NOW.md` puts a plain grey test first; the director approved going on without it on 2026-12-31.
 
 ## The pictures
@@ -285,24 +285,52 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 - **Generator:** `run0` to `run3`, 125 ms, in step with the belts. `points.smoke` is the mouth of its pipe: play `generatorPuff` there, 180 ms a row, then nothing for 360 ms. The puffs are whole pixels and the same in every column. The cable leaves at `points.cable`, at the back.
 - **Pad:** 1 x 2, its back edge against the outside wall. The generator stands on the back square, the front one is for the person. One pad a generator; they join side by side. `oily` for one that has run a while. Draw it as ground, under everything; nothing on it is raised.
 - **Fuel can:** carried by the handle like other goods. `pour` is for the moment of filling.
-- **Motor:** not in the brief. Every line piece is turned by the axle below it, so a cable needs something that turns the axle. It stands on the crank's square, and `power` is the crank's own point. The crank stays the way without fuel.
+- **Too much need:** machines stop, they do not run slower (settled by the director, 2026-12-31). Hold their row as for any stop. Whether all on one supply stop or only some is still open.
+- **Motor:** not in the brief, and kept by the director (2026-12-31). Every line piece is turned by the axle below it, so a cable needs something that turns the axle. It stands on the crank's square, and `power` is the crank's own point. The crank stays the way without fuel.
 - **Cable:** one square a picture, on the floor, drawn as ground; one walks over it and pieces may stand on it. `ends` says which sides each row joins: `straight` W and E, `bend` W and S, `tee` W, E and S, `end` W alone, with its plug. Turn by quarters for the rest. How it passes a wall is the game side's rule; no hole is drawn.
 - **Switch box:** hangs on a wall like `nailWall`, up to 2.75 m, so the wall has to be that high or the bracket stands over its top. `points.townLeft` and `townRight` are where the two wires from the town end; the wires themselves are the game's to draw, two pixels thick. The cable goes on from `points.cable`.
 - **Dial:** `none` is no power at all, the pointer hangs down. Then `need0` to `need3` as more of the supply is needed, `full` on the black bar, `over1` and `over2` in the red. Position says it, not colour. Need divided by supply: up to 0.15, 0.4, 0.65, 0.9, 1.0, 1.2, more. These steps are a proposal; the numbers belong in the game's data.
 - **Blocks:** generator and motor their whole square, the post dial only its foot; pad, cable and what hangs on a wall nothing.
 - None may be mirrored but the puffs. No piece has a lamp.
 
+## Plant and Works
+
+`sprites/buildings/<key>/<heading>_<layer>.png`, and one data file each, `data/building_<key>.json`. The heading is the way the front looks. A building stands one way, so load one heading.
+
+| Key | Squares | Height m, to the vane | Unpacked, straight | Unpacked, at 45 degrees | Middle of receiving, staff, shipping |
+|---|---|---|---|---|---|
+| `plant12` | 12 x 10 | 9.1 | 1.8 MB | 3.8 MB | -4.2, -1.3, +4.2 |
+| `plant16` | 16 x 10 | 9.1 | 2.4 MB | 5.5 MB | -6.1, -3.1, +6.1 |
+| `works20` | 20 x 14 | 10.5 | 4.6 MB | 9.7 MB | -7.4, -3.7, +7.4 |
+| `works28` | 28 x 14 | 10.5 | 6.5 MB | 15.5 MB | -11.2, -7.4, +11.2 |
+
+Memory is for one standing building at one heading, all its layers, the largest of the four. Packed it is a quarter. The three stages are not in it.
+
+- **Pictures** are cut to what they show, so each has its own size and pivot. All pivots of a building are the same ground point: the middle of the floor, on its top, 0.3 m above the ground.
+- **Layers:** `floor` (with footing, ramp, platform), `far`, `front`, `near`, `roof`, and the large doors `shut` or `open`. `order` says for every heading what lies on what; it differs when the front looks away. Then people and pieces sort between `far` and `front`.
+- **Lifting:** when the player steps in, hide what `lifted` names, together. `front` stays: the feet of the near walls, 0.28 m high, with gaps at the doors.
+- **Doors:** `receiving` with a ramp, `staff` with a step, `shipping` with a platform at floor height, all under `doors`: place, width, height, `from` and `to` for walking through. The staff door has no open picture. `shipping.lorry` is where the tail of a lorry or cart comes to. Give the ramp and platform their height when walking on them.
+- **Floor:** `firstSquare` is the middle of the square at the front left. All squares are free, right up to the walls.
+- **What blocks walking:** walls and the chimney, under `blocks`, all outside the squares. The doorways are left out; block them while the doors are shut. The open leaves stand 1.3 to 1.7 m out on both sides of a large door and are not in the list.
+- **Stages:** `stage_footing`, `stage_frame`, `stage_half`: whole pictures that stand in for the building. No one goes in; what lies in front is under `stages`. The lot and the stakes before them are the shed's, pull request 2033.
+- **Night:** `glowOut` over the shut building, `glowOpen` too when the doors are open, `glowIn` when the player is inside. `lamps` gives every lamp with colour and reach, `smoke` the chimney's mouth.
+- **What hangs on walls:** `switchBox`, `dialWall` and `nailWall` fit on the back wall, n = depth / 2; outside it is 0.2 m further.
+- **Mirrors:** none. Receiving and shipping are not alike, and the light comes from the left.
+- Snow pictures are not drawn; the shed has them.
+- One pixel: seen at 45 degrees, up to 1.2 % of the pixels at the seams differ between the layers laid on each other and the building drawn in one go.
+
 ## Load only what is built
 
 Settled by the director on 2026-12-31: the game loads only the sheets of pieces the player has built, not the whole kit.
 
 - A piece needs its own sheet, `over_` where there is one, and the goods that ride on it. `wear_` only once it is worn, `ghost_` only while the clipboard is in the hand, `glow_` only at night, one shelter.
-- The whole kit is 25.2 MB packed, 101 MB unpacked. The first line with one shelter is about 2 MB and 9 MB.
+- Without the two larger buildings the whole kit is 25.2 MB packed, 101 MB unpacked. All four buildings at every heading and stage are 313 MB unpacked: never load them all, one heading is 2 to 15 MB. The first line with one shelter is about 2 MB and 9 MB.
 
 ## Outside this folder, not touched
 
 - The working places need poses for washing, packing and winding. The sheets borrow `bench` and `wipeDown`; there is no winding clip yet. Cutting, weighing, filling cans, turning the closer and feeding the fire, working levers, mending, pulling the generator's cord, pouring fuel and throwing the switch borrow the same two.
 - A pushing pose, asked for below.
+- A clip for opening doors and a cart or lorry at shipping: the kit draws neither.
 - Rows for these pieces in the set-piece catalogue, and ids. None are proposed here.
 
 ## Asked for: a real pushing pose
