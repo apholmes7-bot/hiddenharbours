@@ -9,6 +9,7 @@ namespace HiddenHarbours.Art
     public sealed partial class PlantField
     {
         GameObject _trunkRoot;
+        static PhysicsMaterial2D s_smooth; // no grip: a walker who touches wood a little aside slides round it
         readonly List<CapsuleCollider2D> _trunks = new List<CapsuleCollider2D>();
 
         /// <summary>The solid tree feet made here; a tree the scene already gave one keeps its own.</summary>
@@ -18,11 +19,13 @@ namespace HiddenHarbours.Art
         {
             ClearTrunks();
             if (Give == null || !Application.isPlaying) return;
+            if (s_smooth == null) s_smooth = new PhysicsMaterial2D("Smooth wood") { friction = 0f, bounciness = 0f, hideFlags = HideFlags.DontSave };
             foreach (var tree in FindObjectsByType<TreeTrunkAnchor>(FindObjectsSortMode.None))
             {
                 if (tree.gameObject.scene != gameObject.scene || !tree.TryGetComponent(out SpriteRenderer sprite) || sprite.sprite == null) continue;
                 if (tree.TryGetComponent(out Collider2D own) && !own.isTrigger)
                 {
+                    if (own.sharedMaterial == null) own.sharedMaterial = s_smooth;
                     if (!tree.TryGetComponent(out GentleStop _)) tree.gameObject.AddComponent<GentleStop>();
                     continue; // built with a foot of its own
                 }
@@ -34,6 +37,7 @@ namespace HiddenHarbours.Art
                 var foot = go.AddComponent<CapsuleCollider2D>();
                 foot.direction = CapsuleDirection2D.Horizontal;
                 foot.size = new Vector2(2f * half, 2f * half * IsoGround.GroundDepthScale);
+                foot.sharedMaterial = s_smooth;
                 go.AddComponent<GentleStop>();
                 _trunks.Add(foot);
             }
