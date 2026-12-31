@@ -13,6 +13,9 @@ namespace HiddenHarbours.Core
     {
         public const string ResourcesPath = "HandActs";
 
+        [Tooltip("Stable id, append-only.")]
+        public string Id = "hand_acts.default";
+
         [Serializable]
         public struct Row
         {
