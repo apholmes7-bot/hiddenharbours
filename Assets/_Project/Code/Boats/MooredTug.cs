@@ -33,6 +33,7 @@ namespace HiddenHarbours.Boats
         private MooredBoat _neighbour;
         private BoatMooring _mooring;
         private BoatController _boat;
+        private HelmControlRelay _helm;     // on every boat he can own; it knows whether he is aboard her
         private MeshHullDriver _mesh;
         private HullPresence _hull;
         private HullTideRide _ride;
@@ -43,7 +44,6 @@ namespace HiddenHarbours.Boats
         private Vector2 _way;
         private Vector3 _written, _rest, _offset;
         private int _seed;
-        private static bool s_aboard;       // he is on deck or at the wheel; for a neighbour's boat, she says it herself
 
         /// <summary>How far her picture stands off where she lies, world metres.</summary>
         public Vector2 Offset => _offset;
@@ -66,18 +66,6 @@ namespace HiddenHarbours.Boats
         }
 
         private void OnDisable() => Clear();
-
-        /// <summary>Heard from the start of play, not by each boat: one made after the word has gone out must know it
-        /// too.</summary>
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void HearWhereHeStands()
-        {
-            s_aboard = false;
-            EventBus.Unsubscribe<ControlModeChanged>(OnControlMode);
-            EventBus.Subscribe<ControlModeChanged>(OnControlMode);
-        }
-
-        private static void OnControlMode(ControlModeChanged e) => s_aboard = e.Mode == ControlMode.Aboard || e.Mode == ControlMode.OnDeck;
 
         private void LateUpdate() => Tick(Time.deltaTime);
 
@@ -156,7 +144,9 @@ namespace HiddenHarbours.Boats
                 return true;
             }
 
-            if (s_aboard) return false;
+            // Asked of her own helm each time, not remembered: a word missed between two scenes must not hold her
+            // still for good.
+            if ((_helm != null || TryGetComponent(out _helm)) && _helm.IsPlayersBoat) return false;
             if (_mooring == null) TryGetComponent(out _mooring);
             if (_boat == null) TryGetComponent(out _boat);
             if (_mooring == null || (_boat != null && _boat.enabled)) return false;

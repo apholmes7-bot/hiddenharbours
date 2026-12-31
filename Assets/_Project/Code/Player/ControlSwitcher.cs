@@ -381,6 +381,14 @@ namespace HiddenHarbours.Player
             return plan == at ? reach : Mathf.Min(reach, Vector2.Distance(plan, NearestPointOnHull(plan, BerthPlanSide)));
         }
 
+        // How far he has still to go to her side along the ground, however high the wharf under him is drawn and
+        // wherever she can be boarded from. Her helm is made ready by this, so that a run takes as long everywhere.
+        private float GroundDistanceToHull()
+        {
+            Vector2 foot = PlanFoot(Player.position);
+            return Vector2.Distance(foot, NearestPointOnHull(foot, BerthPlanSide));
+        }
+
         private static Vector2 PlanFoot(Vector2 ashore) => ashore + Vector2.down * StandableSurfaces.DrawnLiftNow(ashore);
 
         /// <summary>
@@ -1365,7 +1373,7 @@ namespace HiddenHarbours.Player
             if (Player == null || Boat == null || _boatController == null || !Boat.gameObject.activeInHierarchy)
                 return false;
             float reach = already ? Mathf.Max(cfg.HelmReadyMetres, cfg.HelmLetGoMetres) : cfg.HelmReadyMetres;
-            return ReachToHull() <= reach;
+            return GroundDistanceToHull() <= reach;
         }
 
         // ---- transitions --------------------------------------------------------------------

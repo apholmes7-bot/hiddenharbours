@@ -481,12 +481,13 @@ namespace HiddenHarbours.Core
                  "not to her root, so a long hull is boardable from her own stern. Ships at the 3.5 m " +
                  "the switcher carried as a serialized field until 2026-09-03.")]
         [Min(0.1f)] public float BoardReachMetres = 3.5f;
-        [Tooltip("How near his boat the player comes, in metres from her outline, before her helm is made " +
-                 "ready, so that it is there when he takes the wheel. Only the one boat's is ever held.")]
-        [Min(0f)] public float HelmReadyMetres = 10f;
+        [Tooltip("How near his boat the player comes, in metres along the ground to her outline, before her helm " +
+                 "is made ready, so that it is there when he takes the wheel. Allow for a run: he can board some " +
+                 "metres before he is beside her. Only the one boat's is ever held.")]
+        [Min(0f)] public float HelmReadyMetres = 16f;
         [Tooltip("How far off his boat he walks before her helm is let go again. More than the distance " +
                  "above, so walking to and fro by her berth does not load it over and over.")]
-        [Min(0f)] public float HelmLetGoMetres = 14f;
+        [Min(0f)] public float HelmLetGoMetres = 20f;
         [Tooltip("How far a registered standing surface (a wharf deck) may be from the hull's WALKABLE " +
                  "deck edge and still be somewhere you can step ashore onto, in metres. ⚠ It must span " +
                  "more than the fendering gap: a hull's walkable strip is set in from her rail, so the " +
