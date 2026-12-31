@@ -30,8 +30,9 @@ namespace HiddenHarbours.Vehicles
     {
         TrackEdgeFeel Feel { get; }
         /// <summary>Would this step touch an edge? <paramref name="back"/> points off it, to the side she is on;
-        /// <paramref name="way"/> runs along it the way the track is ridden.</summary>
-        bool Touches(Vector2 from, Vector2 to, float room, out Vector2 back, out Vector2 way);
+        /// <paramref name="way"/> runs along it the way the track is ridden;
+        /// <paramref name="deep"/> is how far past touching it the step would end, metres.</summary>
+        bool Touches(Vector2 from, Vector2 to, float room, out Vector2 back, out Vector2 way, out float deep);
     }
 
     // The soft edges of a track being raced on. None (every machine outside a race) = nothing here runs.
@@ -74,7 +75,7 @@ namespace HiddenHarbours.Vehicles
         private void MeetEdge(Vector2 from, float room, in TrackEdgeFeel feel, float deltaTime, ref Vector2 travel)
         {
             Vector2 going = travel * _speed;
-            if (!TrackEdges.Touches(from, from + (going + _edgeBack * Nudge(feel)) * deltaTime, room, out Vector2 back, out Vector2 way)) return;
+            if (!TrackEdges.Touches(from, from + (going + _edgeBack * Nudge(feel)) * deltaTime, room, out Vector2 back, out Vector2 way, out float deep)) return;
             float into = -Vector2.Dot(going, back);
             if (into <= 0f) return;
             float share = into / Mathf.Max(Mathf.Abs(_speed), 1e-4f);
@@ -84,6 +85,8 @@ namespace HiddenHarbours.Vehicles
                 _speed *= 1f - feel.Cost * share;
                 EdgeTouches++;
             }
+            // Pressed in deeper than a touch, she is eased back out.
+            _edgeNudge = Mathf.Max(_edgeNudge, Mathf.Min(feel.MostBounceMetresPerSecond, deep / feel.Seconds));
             _edgeFor = feel.Seconds;
             _edgeBack = back;
             _edgeWay = way;

@@ -135,6 +135,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void ThePaintAndTheGroundUnderTheWheelsAreDirtAllTheWay()
         {
             Assert.That(DirtTrackPaint.Ground(false), Is.Zero, "run the Dirt Loop Ground step again");
+            Assert.That(DirtTrackPaint.ClearTurf(false), Is.Zero, "turf grows through the dirt: run the same step again");
             var data = AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.PlantFieldGroundData>(StPetersBuildingClearance.GroundPath);
             byte[] cells = data.Decode();
             for (float s = 0f; s < _track.LengthMetres; s += 0.5f)
@@ -184,6 +185,18 @@ namespace HiddenHarbours.Tests.EditMode
             }
             Assert.That(far[2].Metres, Is.GreaterThan(far[0].Metres));
             Assert.That(far[0].Metres, Is.GreaterThan(far[1].Metres));
+        }
+
+        [Test]
+        public void ASmallBumpIsOnlyAHop()
+        {
+            DirtMound bump = System.Array.Find(_loop.Mounds, one => one.Name == "Row bump");
+            for (int i = 0; i < 3; i++)
+            {
+                Flight hop = Over(Machine(i, true), bump, 1f);
+                TestContext.WriteLine($"{Names[i]} on a bump: {hop.Seconds:0.00} s, {hop.High:0.00} m high");
+                Assert.That(hop.Seconds, Is.LessThan(0.6f), Names[i]);
+            }
         }
 
         [TestCase(0)] [TestCase(1)] [TestCase(2)]

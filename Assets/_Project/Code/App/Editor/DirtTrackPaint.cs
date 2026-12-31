@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using HiddenHarbours.Vehicles;
 using HiddenHarbours.World;
 using UnityEditor;
@@ -17,6 +18,7 @@ namespace HiddenHarbours.App.Editor
     public static class DirtTrackPaint
     {
         public const string LoopPath = "Assets/_Project/Data/Racing/StPetersHeath.asset";
+        private const string TurfPath = "Assets/_Project/Art/Resources/GroundPaint/StPetersSplatA.bytes";
         private const float RaggedMetres = 0.45f, RaggedEveryMetres = 1.6f, SoftMetres = 0.5f;
 
         /// <summary>How much of the ground is worn to dirt at a point, 0 to 1.</summary>
@@ -64,8 +66,9 @@ namespace HiddenHarbours.App.Editor
             HallSquarePaint.Refresh();
             StPetersPlantClearancePatch.Refresh();
             int changed = Ground(true);
-            if (Ground(false) != 0) throw new InvalidDataException("The dirt loop's ground changed on the second run");
-            Debug.Log("[DirtTrackPaint] ground cells changed=" + changed);
+            int turf = ClearTurf(true);
+            if (Ground(false) != 0 || ClearTurf(false) != 0) throw new InvalidDataException("The dirt loop's ground changed on the second run");
+            Debug.Log("[DirtTrackPaint] ground cells changed=" + changed + ", turf cells cleared=" + turf);
         }
 
         /// <summary>Where the track is worn through, the ground says so: no plant grows and wheels are on dirt.</summary>
@@ -90,6 +93,36 @@ namespace HiddenHarbours.App.Editor
                 AssetDatabase.SaveAssetIfDirty(data);
             }
             return changed;
+        }
+
+        /// <summary>The turf laid over the splats (one packed byte a cell, row 0 in the south) would grow through the dirt:
+        /// it goes wherever the track is worn at all, and the splats' own soft edge shows.</summary>
+        public static int ClearTurf(bool write)
+        {
+            var data = AssetDatabase.LoadAssetAtPath<PlantFieldGroundData>(StPetersBuildingClearance.GroundPath);
+            var cells = new byte[data.Width * data.Height];
+            using (var source = new MemoryStream(Convert.FromBase64String(File.ReadAllText(TurfPath))))
+            using (var unzip = new GZipStream(source, CompressionMode.Decompress))
+            {
+                int at = 0, read;
+                while (at < cells.Length && (read = unzip.Read(cells, at, cells.Length - at)) > 0) at += read;
+                if (at != cells.Length || unzip.ReadByte() != -1) throw new InvalidDataException("The turf layer does not fit the ground grid");
+            }
+            int cleared = 0;
+            double north = data.Origin.y + data.Height * (double)data.CellSize;
+            foreach (var (cell, _) in Cells(data.Origin.x, north, data.CellSize, data.Width, data.Height))
+            {
+                int at = (data.Height - 1 - cell / data.Width) * data.Width + cell % data.Width;
+                if (cells[at] == 0) continue;
+                cells[at] = 0;
+                cleared++;
+            }
+            if (!write || cleared == 0) return cleared;
+            using var packed = new MemoryStream();
+            using (var zip = new GZipStream(packed, System.IO.Compression.CompressionLevel.Optimal, true)) zip.Write(cells, 0, cells.Length);
+            File.WriteAllText(TurfPath, Convert.ToBase64String(packed.ToArray()));
+            AssetDatabase.ImportAsset(TurfPath);
+            return cleared;
         }
 
         private static float Patchy(Vector2 at)

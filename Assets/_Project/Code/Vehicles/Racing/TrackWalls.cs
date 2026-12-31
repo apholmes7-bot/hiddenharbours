@@ -59,9 +59,10 @@ namespace HiddenHarbours.Vehicles
         private bool InGap(float along, float side)
             => side > 0f == _loop.Walls.GapOnTheLeft && Mathf.Abs(_track.Ahead(0f, along)) < _loop.Walls.GapMetres * 0.5f;
 
-        public bool Touches(Vector2 from, Vector2 to, float room, out Vector2 back, out Vector2 way)
+        public bool Touches(Vector2 from, Vector2 to, float room, out Vector2 back, out Vector2 way, out float deep)
         {
             back = way = default;
+            deep = 0f;
             DirtTrack.Place now = _track.Near(from), next = _track.Near(to);
             float side = next.Across >= 0f ? 1f : -1f;
             if (InGap(next.Along, side)) return false;
@@ -69,6 +70,7 @@ namespace HiddenHarbours.Vehicles
             // Outside only when clear of it: where the edge draws in, one running along it stays on her own side.
             bool inside = Mathf.Abs(now.Across) < edge + room;
             if (inside ? off <= edge - room : off >= edge + room) return false;
+            deep = inside ? off - (edge - room) : edge + room - off;
             way = (EdgePoint(next.Along + SlopeReach, side) - EdgePoint(next.Along - SlopeReach, side)).normalized;
             back = new Vector2(-way.y, way.x) * (inside ? -side : side);
             return true;
