@@ -207,7 +207,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(_place.IsAvailable, "the place is there all day");
             _place.Interact(AtTheLanding);
             Assert.AreEqual(asks, InteractChooser.IsOpen);
-            Assert.AreEqual(asks ? _ferry.QuestionText : _ferry.OutsideHoursLine, _told);
+            Assert.AreEqual(asks ? _ferry.QuestionText : "", InteractChooser.Heading, "asked in the list itself");
+            Assert.AreEqual(asks ? null : _ferry.OutsideHoursLine, _told, "a note only when no list is up to hide it");
             if (!asks) Assert.IsFalse(DemoWeek.Board(), "nor by any other way");
             Assert.AreEqual(0, _ended);
         }

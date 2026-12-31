@@ -70,8 +70,7 @@ namespace HiddenHarbours.World
             }
             _question ??= new FerryQuestion(this);
             _rows.BuildActionsOf(_question, _question.ActionCount);
-            if (InteractChooser.OpenUnregistered(_rows, actor, FullCircle))
-                EventBus.Publish(new DevNotice(DemoFerry.Def.QuestionText));
+            InteractChooser.OpenUnregistered(_rows, actor, FullCircle, DemoFerry.Def.QuestionText);
         }
 
         private const float FullCircle = 360f;

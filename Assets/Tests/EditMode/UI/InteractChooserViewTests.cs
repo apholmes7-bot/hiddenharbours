@@ -414,7 +414,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
             => new Rect(rt.anchoredPosition.x, rt.anchoredPosition.y - rt.sizeDelta.y, rt.sizeDelta.x, rt.sizeDelta.y);
 
         [Test]
-        public void EveryHomesQuestion_IsSeenWhole_WhileItsListIsUp_AndGoesWithTheAnswer(
+        public void EveryQuestion_IsSeenWhole_WhileItsListIsUp_AndGoesWithTheAnswer(
             [Values(ControlDevice.KeyboardMouse, ControlDevice.Gamepad)] ControlDevice device,
             [Values(720, 1080)] int height)
         {
@@ -426,9 +426,9 @@ namespace HiddenHarbours.Tests.UI.EditMode
             InteractChooserView view = NewView(device, out GameObject go);
             try
             {
-                foreach (HomeDef home in homes)
+                string ferry = Resources.Load<DemoFerryDef>(DemoFerry.ResourceName).QuestionText;
+                foreach (string question in homes.Select(HomeDoor.QuestionFor).Append(ferry))
                 {
-                    string question = HomeDoor.QuestionFor(home);
                     Ask(question);
                     view.Tick();
                     IsSeen(view, question, screen);

@@ -645,10 +645,11 @@ namespace HiddenHarbours.Tests.PlayMode
 
                 yield return press();
                 Assert.IsTrue(InteractChooser.IsOpen, "the press asks, and does not answer itself");
-                Assert.AreEqual(ferry.QuestionText, _said[_said.Count - 1]);
+                TheListAsks(ferry.QuestionText);
                 Assert.AreEqual(0, InteractChooser.Rows.Selected, "no is chosen first");
                 yield return press();
                 Assert.IsFalse(InteractChooser.IsOpen, "no puts it away");
+                TheQuestionIsGone(ferry.QuestionText);
                 yield return press();
                 Assert.IsTrue(InteractChooser.IsOpen);
                 yield return away();
