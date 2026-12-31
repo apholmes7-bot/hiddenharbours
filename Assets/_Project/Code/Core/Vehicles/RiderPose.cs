@@ -20,7 +20,7 @@ namespace HiddenHarbours.Core
         // The frames of the clips, as their rig file orders them.
         public const int SitFrames = 6, BendFrames = 9, SlideFrames = 10, PaceFrames = 4, BackFrames = 3, AirFrames = 14;
         static readonly int[] Lengths = { SitFrames, BendFrames, SlideFrames, PaceFrames, BackFrames, AirFrames };
-        const int BendMiddle = 4, SlideHalf = 5, SlideSteps = 5;
+        const int BendMiddle = 4, BendSlides = 2, SlideHalf = 5, SlideSteps = 5;
         const int AirClimb = 3, AirLip = 4, AirFalling = 6, AirTouch = 7;
         // From where in the air part he comes down, and where on the way down he would be sent up again.
         static readonly int[] DownFrom = { 12, 8, 7, 6, 5, 6, 7 }, UpFrom = { 2, 1, 0, 0, 0, 0, 0 };
@@ -106,6 +106,8 @@ namespace HiddenHarbours.Core
                 float steps = Mathf.Abs(m.Slide) * SlideSteps - 1f;      // 0 the first fifth, 4 the last
                 bool right = m.Slide > 0f;
                 int side = right ? SlideHalf : SlideHalf - 1, way = right ? 1 : -1;
+                // Out of a hard bend he comes in a little first.
+                if (Now == Axis.Bend && Mathf.Abs(Frame - BendMiddle) > BendSlides) { Move(BendMiddle, 0, BendFrames - 1); return; }
                 if (Now != Axis.Slide || (Frame >= SlideHalf) != right) Go(Axis.Slide, side);
                 Move(side + way * Mathf.Clamp(steps, 0f, SlideSteps - 1), right ? SlideHalf : 0, right ? SlideFrames - 1 : SlideHalf - 1);
                 return;

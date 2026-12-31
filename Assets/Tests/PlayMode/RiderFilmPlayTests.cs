@@ -26,6 +26,15 @@ namespace HiddenHarbours.Tests.PlayMode
         private readonly List<string> _notes = new List<string>();
         private int _shot;
         private Posed _posed;
+        private readonly HashSet<Object> _leftBehind = new HashSet<Object>();
+
+        // The one this load brought: an earlier class may have left its own player in the run.
+        private T Brought<T>() where T : Object
+        {
+            foreach (T one in Object.FindObjectsByType<T>()) if (!_leftBehind.Contains(one)) return one;
+            foreach (T one in Object.FindObjectsByType<T>()) return one;
+            return null;
+        }
 
         /// <summary>The last word of a frame: everything has moved, nothing has been drawn.</summary>
         [DefaultExecutionOrder(32000)]
@@ -59,6 +68,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             WharfNightStage.RequireAGraphicsDevice();
             _stage = new WharfNightStage("StPeters", "RiderFilm");
+            foreach (var old in Object.FindObjectsByType<ControlSwitcher>()) _leftBehind.Add(old);
+            foreach (var old in Object.FindObjectsByType<PlayerDrivePresenter>()) _leftBehind.Add(old);
             yield return _stage.Load();
             foreach (var intro in Object.FindObjectsByType<ArrivalOpening>()) intro.enabled = false;
             ShellFlow.ContinueGame();
@@ -69,7 +80,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var loop = AssetDatabase.LoadAssetAtPath<DirtLoopDef>(Data + "Racing/StPetersHeath.asset");
             _trial = DirtLoopTrial.PutUp(loop);
             yield return Ride("bike", StPetersMachines.EnduroName, "Enduro250", 62f, 9.5f);
-            yield return Ride("quad", StPetersMachines.QuadName, "UtilityQuad", 108f, 9f);
+            yield return Ride("quad", StPetersMachines.QuadName, "UtilityQuad", 114f, 9.8f);
             string folder = System.Environment.GetEnvironmentVariable("HH_RIDER_FILM");
             if (!string.IsNullOrEmpty(folder)) File.WriteAllLines(Path.Combine(folder, "notes.txt"), _notes);
         }
@@ -89,8 +100,8 @@ namespace HiddenHarbours.Tests.PlayMode
             machine.transform.SetPositionAndRotation(new Vector3(start.Middle.x, start.Middle.y, machine.transform.position.z), turn);
             body.position = start.Middle; body.rotation = turn.eulerAngles.z;
 
-            var hands = Object.FindAnyObjectByType<ControlSwitcher>();
-            var drive = Object.FindAnyObjectByType<PlayerDrivePresenter>();
+            ControlSwitcher hands = Brought<ControlSwitcher>();
+            PlayerDrivePresenter drive = Brought<PlayerDrivePresenter>();
             var figure = drive.GetComponent<DeckRiderMeshPresenter>();
             var player = drive.GetComponent<Rigidbody2D>();
             Vector2 beside = machine.transform.TransformPoint(new Vector3(-1f, 0f, 0f));
@@ -112,7 +123,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var keys = new HashSet<string>();
             _posed ??= _stage.Track(new GameObject("Posed")).AddComponent<Posed>();
             _posed.Take = string.IsNullOrEmpty(folder) ? null : _stage;
-            int wrong = 0, frames = (int)(seconds * FramesPerSecond), stopAt = frames - (int)(2.6f * FramesPerSecond);
+            int steppedOff = 0, wrong = 0, frames = (int)(seconds * FramesPerSecond), stopAt = frames - (int)(2.6f * FramesPerSecond);
             float leanMost = 0f;
             for (int i = 0; i < frames; i++)
             {
@@ -140,7 +151,11 @@ namespace HiddenHarbours.Tests.PlayMode
                     leanMost = Mathf.Max(leanMost, Mathf.Abs(lean));
                     _notes.Add($"{_shot} {name} {drawn?.DrawnStateKey} {drawn?.DrawnFrame} v {machine.SpeedMetersPerSecond:0.0} steer {machine.ShownSteer:0.00} slide {machine.SlideDegrees:0.0} up {machine.HeightMetres:0.00} air {machine.InAir} lean {lean:0.0}");
                 }
-                else _notes.Add($"{_shot} {name} on foot {drive.Ride.Key} {drive.Ride.Frame}");
+                else
+                {
+                    if (i > 10 && drive.TryRidePose(out _, out string offKey, out _) && offKey.EndsWith("_on")) steppedOff++;
+                    _notes.Add($"{_shot} {name} on foot {drive.Ride.Key} {drive.Ride.Frame}");
+                }
                 if (string.IsNullOrEmpty(folder)) continue;
                 byte[] rgba = _posed.Rgba;
                 var tex = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
@@ -155,6 +170,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log($"[RiderFilm] {name}: {string.Join(" ", keys)}; wrong {wrong}; lean {leanMost:0.0}");
             Assert.That(wrong, Is.Zero, name + ": frames where the rider was not on the machine's picture");
             Assert.That(keys, Has.Count.GreaterThanOrEqualTo(4), string.Join(" ", keys));
+            if (name == "quad") Assert.That(steppedOff, Is.GreaterThan(8), "stepping down is drawn");
             if (name == "bike") Assert.That(leanMost, Is.InRange(5f, 21.01f));
         }
     }

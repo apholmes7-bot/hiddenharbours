@@ -229,8 +229,14 @@ namespace HiddenHarbours.Player
         /// across untouched — the iso sort band lives there.</summary>
         private void SeatDriver()
         {
-            // Drawn on the machine's own picture, he needs no seat of his own: his ground is hers.
-            if (RidesAstride) { transform.position = (Vector3)(Vector2)_seat.Root.position + Vector3.forward * transform.position.z; return; }
+            // Drawn on the machine's own picture, he needs no seat of his own: his ground is hers, a hand to her left, so
+            // that left is the nearer way off, where the clip steps down.
+            if (RidesAstride)
+            {
+                Vector3 at = _seat.Root.TransformPoint(new Vector3(-LeftOfHerMiddleMetres, 0f, 0f));
+                transform.position = new Vector3(at.x, at.y, transform.position.z);
+                return;
+            }
             transform.position = DriveSeatMath.SeatPivotWorld(
                 _seat.DriverSeatWorldPosition, _seat.DriverSeatHeightMeters,
                 _mounts.DriveSeatZ, transform.position.z);
@@ -255,7 +261,7 @@ namespace HiddenHarbours.Player
         private Vector2 _leftAt;
         private bool _leftKnown;
         // Getting on is drawn from her left, where the clip stands; from the right he is simply on.
-        private const float FromLeftMetres = 0.4f;
+        private const float FromLeftMetres = 0.4f, LeftOfHerMiddleMetres = 0.08f;
         private const float StillSpeed = 0.3f, StillMetres = 0.02f, BesideMetres = 1.6f;
 
         /// <summary>He sits astride her in the clips made for her, so her parts cover him and his palms are on her grips.
