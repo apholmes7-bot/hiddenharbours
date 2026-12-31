@@ -24,6 +24,9 @@ namespace HiddenHarbours.Player
         private bool _toldOfFishActs;
         private Func<bool> _actKeyDown;
 
+        bool IFishCarrier.TryReachForFish(CarriableCatch fish, bool onDeck, out HandReach reach)
+            => TryReachFor(fish, onDeck, out reach);
+
         InteractChoiceList IFishCarrier.FishActs => _fishActs ??= new InteractChoiceList();
 
         bool IFishCarrier.ActKeyDown => (_actKeyDown ??= DeviceActKey())();
@@ -43,7 +46,7 @@ namespace HiddenHarbours.Player
         {
             if (_toldOfFishActs) return;
             _toldOfFishActs = true;
-            EventBus.Publish(new DevNotice(CarriableCatch.HoldForMoreLine));
+            EventBus.Publish(new DevNotice(KeyNames.Pick(CarriableCatch.HoldForMoreLine, CarriableCatch.PadHoldForMoreLine)));
         }
 
         private const string LooseCatchPrefix = "catch.loose.";

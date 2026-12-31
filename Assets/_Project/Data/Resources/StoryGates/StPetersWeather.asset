@@ -42,6 +42,7 @@ MonoBehaviour:
     ShellfishLicenceId: license.clam
     ShellfishLine: "Get the Shellfish Licence from Marguerite at LeBlanc's. Ginny fronted the fee."
     DigLine: "Check {tide} for low tide. Dig at two squirts on the flats with the shovel from the mailbox."
+    PadDigLine: "D-pad left: tide table. Look for low tide. Dig at two squirts on the flats with the shovel from the mailbox."
     SellLine: "Sell your clams to Marguerite at LeBlanc's."
     CodLine: "Save for a cod licence at LeBlanc's. Sell clams or cast from the wharf with the worn rod in the grass."
     RodLine: "Save for Basil's dory at the slip. Cast off the wharf. LeBlanc's can upgrade the worn rod."

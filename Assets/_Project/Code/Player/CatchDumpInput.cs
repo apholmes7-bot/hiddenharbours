@@ -29,7 +29,12 @@ namespace HiddenHarbours.Player
         private void Update()
         {
             var kb = Keyboard.current;
-            if (kb == null || !kb[_dumpKey].wasPressedThisFrame) return;
+            bool key = kb != null && kb[_dumpKey].wasPressedThisFrame;
+            // On a pad it is a hold, and only standing up: at an engine helm the same button is neutral.
+            InteractContext at = InteractActorProbe.Current.Context;
+            bool pad = InteractActorProbe.Has && (at == InteractContext.OnFoot || at == InteractContext.OnDeck)
+                       && PadInput.Pressed(PadAct.ThrowOutSpoiled);
+            if (!key && !pad) return;
             DumpSpoiledEverywhere();
         }
 

@@ -1,0 +1,69 @@
+using System;
+using UnityEngine;
+
+namespace HiddenHarbours.Core
+{
+    /// <summary>
+    /// <b>The movements of a hand taking or putting a thing</b>, and when in each the hand meets it. One row
+    /// per place a hand can go, plus one for a load that takes both hands. Shipped at
+    /// <c>Resources/HandActs</c>; any figure that reaches reads the same rows.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Hidden Harbours/Hand Acts", fileName = "HandActs")]
+    public sealed class HandActDef : ScriptableObject
+    {
+        public const string ResourcesPath = "HandActs";
+
+        [Tooltip("Stable id, append-only.")]
+        public string Id = "hand_acts.default";
+
+        [Serializable]
+        public struct Row
+        {
+            [Tooltip("Where the hand goes.")]
+            public HandPlace Place;
+            [Tooltip("This row is for a load that takes both hands. Its own lift and set-down clips show it; here is only " +
+                     "how he comes up to it and how long he stands to it.")]
+            public bool BothHands;
+            [Tooltip("The body clip for the right hand. Empty = no clip of its own.")]
+            public string ClipRight;
+            [Tooltip("The body clip for the left hand.")]
+            public string ClipLeft;
+            [Tooltip("When the hand meets the thing (s from the start of the clip). Before it nothing has changed hands; " +
+                     "walking away leaves the thing where it is.")]
+            [Min(0f)] public float ContactSeconds;
+            [Tooltip("From when he may walk off (s): the thing is his, he need not finish straightening.")]
+            [Min(0f)] public float FreeSeconds;
+            [Tooltip("The whole movement (s).")]
+            [Min(0f)] public float LengthSeconds;
+            [Tooltip("How far from his feet the palm is at contact (m along the ground).")]
+            [Min(0f)] public float PalmMeters;
+            [Tooltip("How far round from straight ahead the palm is at contact (degrees, to the hand's own side).")]
+            [Range(0f, 90f)] public float PalmTurnDegrees;
+            [Tooltip("How long (s) a thing that lies on the ground takes to come round and hang from his hand, from the " +
+                     "contact on; put down, to go over, up to it. 0 = at once.")]
+            [Min(0f)] public float LieSeconds;
+            [Tooltip("He comes to the thing until his palm would meet it. Off = he only turns to it (a shelf, a rack).")]
+            public bool ComesToIt;
+        }
+
+        public Row[] Rows = Array.Empty<Row>();
+
+        [Tooltip("Within this many metres of the right spot his feet shift as he bends; farther off he walks up first.")]
+        [Min(0f)] public float ShiftMeters = 0.45f;
+
+        [Tooltip("The longest he walks up to a thing (s). Something in the way: then he reaches from where he is.")]
+        [Min(0f)] public float ComeLimitSeconds = 0.9f;
+
+        public bool TryRow(HandPlace place, bool bothHands, out Row row)
+        {
+            for (int i = 0; Rows != null && i < Rows.Length; i++)
+                if (Rows[i].BothHands == bothHands && (bothHands || Rows[i].Place == place)) { row = Rows[i]; return true; }
+            row = default;
+            return false;
+        }
+
+        private static HandActDef _shipped;
+
+        public static HandActDef Shipped => _shipped != null ? _shipped : _shipped = Resources.Load<HandActDef>(ResourcesPath);
+    }
+}

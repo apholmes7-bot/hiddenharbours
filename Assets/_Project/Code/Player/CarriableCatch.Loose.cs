@@ -26,6 +26,8 @@ namespace HiddenHarbours.Player
 
         CarryRefusal SetFishDown(CarriableCatch fish);
 
+        bool TryReachForFish(CarriableCatch fish, bool onDeck, out HandReach reach);
+
         /// <summary>Is interact down right now, on whichever device it is bound to?</summary>
         bool ActKeyDown { get; }
 
@@ -43,7 +45,7 @@ namespace HiddenHarbours.Player
     /// opens the list at once, so it never lands on the grass or in the sea by a tap. On the ground it can be
     /// picked up. A dug shellfish still goes straight in the bucket on the press while there is room for it.
     /// </summary>
-    public sealed partial class CarriableCatch : IInteractable, IMultiActionInteractable, IHandsNeeded
+    public sealed partial class CarriableCatch : IInteractable, IMultiActionInteractable, IHandsNeeded, IHandDeed
     {
         [Tooltip("How close (m) he must be to pick it up off the ground.")]
         [SerializeField, Min(0f)] private float _reachMeters = 1.6f;
@@ -51,7 +53,7 @@ namespace HiddenHarbours.Player
         private const float HeldReachMeters = 4f;
 
         // It is drawn hanging from his hand; a quarter turn lays it on its side.
-        private const float LyingDegrees = 90f;
+        internal const float LyingDegrees = 90f;
 
         private enum Act { None, Stow, Eat, SetDown, LetGo, OtherHand, Keep }
 
@@ -140,6 +142,9 @@ namespace HiddenHarbours.Player
 
         internal const string HoldForMoreLine = "Hold " + KeyNames.Interact + " for other choices.";
 
+        /// <summary>The same with a gamepad in hand.</summary>
+        internal const string PadHoldForMoreLine = "Hold " + KeyNames.PadConfirm + " for other choices.";
+
         [Tooltip("How long (s) it has been in his hand before he is told, once, that holding the key offers more.")]
         [SerializeField, Min(0f)] private float _tellAfterSeconds = 1f;
 
@@ -155,10 +160,7 @@ namespace HiddenHarbours.Player
         /// </summary>
         internal bool TakesPress(IInteractable container, in InteractActor actor)
         {
-            if (_acting || _onGround || !_hasItem || Dug || !HasCarrier || actor.Context != InteractContext.OnFoot) return false;
-            GameConfig config = GameServices.Config;
-            if (config != null ? !config.InteractChooserEnabled : !GameConfig.DefaultInteractChooserEnabled) return false;
-            if (!_hands.ActKeyDown) return false;
+            if (!WouldTakePress(actor)) return false;
             _container = container;
             _presser = actor;
             _pressSeconds = 0f;
@@ -166,7 +168,61 @@ namespace HiddenHarbours.Player
             return true;
         }
 
+        /// <summary>Whether a press on a container he stands to is the fish's to answer, tap or hold.</summary>
+        internal bool WouldTakePress(in InteractActor actor)
+        {
+            if (_acting || _onGround || !_hasItem || Dug || !HasCarrier || actor.Context != InteractContext.OnFoot) return false;
+            GameConfig config = GameServices.Config;
+            return (config != null ? config.InteractChooserEnabled : GameConfig.DefaultInteractChooserEnabled) && _hands.ActKeyDown;
+        }
+
         private void Update() => TickPress(Time.deltaTime);
+
+        // ---- seen going there -----------------------------------------------------------------------
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (!_hasItem || !HasCarrier) return false;
+            bool onDeck = actor.Context == InteractContext.OnDeck;
+            if (_onGround) return _hands.TryReachForFish(this, onDeck, out reach);
+            switch (ActAt(Mathf.Max(0, action)))
+            {
+                case Act.Stow:
+                    if (Into == null || (action < 0 && WouldTakePress(actor))) return false;
+                    reach = CarryHands.FishInto(actor, this, Into);
+                    return true;
+                case Act.SetDown: return _hands.TryReachForFish(this, onDeck, out reach);
+                case Act.OtherHand:
+                    return HeldPair.OtherSetDown(_hands, this) is IHandAct other && other.TryHandReach(actor, -1, out reach);
+                default: return false;
+            }
+        }
+
+        // What he chose at the press, whatever the list would read by the time he is there.
+        HandDeed IHandDeed.DeedFor(int action)
+        {
+            if (_onGround) return null;
+            Act act = ActAt(Mathf.Max(0, action));
+            IInteractable into = Into;
+            return (in InteractActor now) =>
+            {
+                if (this == null || !_hasItem || _onGround || !HasCarrier) return;
+                if (act == Act.Stow && !StillBy(into, now)) return;
+                _container = into;
+                Do(act, now);
+            };
+        }
+
+        // The bucket he reached for is still there to put it in.
+        private bool StillBy(IInteractable into, in InteractActor now)
+        {
+            if (into == null || into is Object o && o == null) return false;
+            return into is ICarriable c && CarriedItem.IsHeld(_hands, c)
+                   || Vector2.Distance(now.Position, into.WorldPosition) <= into.ReachMeters + StowSlackMeters;
+        }
+
+        private const float StowSlackMeters = 0.1f;   // he shifts a hand's breadth as he bends
 
         /// <summary>One frame of the press (public so a test can drive it).</summary>
         public void TickPress(float seconds)
@@ -184,7 +240,15 @@ namespace HiddenHarbours.Player
             if (!_hands.ActKeyDown)
             {
                 _pressed = false;
-                Do(Act.Stow, _presser);
+                IInteractable into = Into;
+                if (into == null) return;
+                HandActs.Do(_presser, CarryHands.FishInto(_presser, this, into),
+                            (in InteractActor now) =>
+                            {
+                                if (this == null || !_hasItem || _onGround || !HasCarrier || !StillBy(into, now)) return;
+                                _container = into;
+                                Do(Act.Stow, now);
+                            });
                 return;
             }
             _pressSeconds += seconds;

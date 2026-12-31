@@ -47,6 +47,8 @@ namespace HiddenHarbours.Tools.RigBaking
             FleetHull fleet = HullMeshFleet.Get(Key);
             HullMeshDef mesh = RigMeshAssetBaker.BakeOne(Key);
             if (mesh.RestingDraftMeters <= 0f) SetTheWaterUnderHer(mesh);
+            mesh.FlatTones = true;   // the fleet's flat stepped tones, never the dither
+            EditorUtility.SetDirty(mesh);
             log.AppendLine($"hull {mesh.Mesh.vertexCount} vertices, counter-clockwise {mesh.AzimuthCounterClockwise}");
 
             var visual = AssetDatabase.LoadAssetAtPath<BoatVisualDef>(fleet.VisualAssetPaths.Single());
@@ -91,6 +93,8 @@ namespace HiddenHarbours.Tools.RigBaking
         static int Fitting(string key, StringBuilder log)
         {
             HullPropMeshDef def = RigPropMeshBaker.Bake(HullPropFleet.All.Single(p => p.Key == key));
+            def.FlatTones = true;
+            EditorUtility.SetDirty(def);
             log.AppendLine($"{def.Id} {def.Mesh.vertexCount} vertices, {def.Ramps.Length} paints, turns about {def.PivotLocalMeters}");
             return def.Mesh.vertexCount;
         }

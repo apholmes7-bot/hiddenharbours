@@ -122,7 +122,7 @@ namespace HiddenHarbours.Player
 
         // Name the landed catch (the haul/rod land path both raise FishCaught through Core) — event-time
         // string build only, never per frame.
-        private void OnFishCaught(FishCaught e) => Show("Caught: " + e.Item.DisplayName + "!");
+        private void OnFishCaught(FishCaught e) { if (e.Fresh) Show("Caught: " + e.Item.DisplayName + "!"); }
 
         private void LateUpdate()
         {

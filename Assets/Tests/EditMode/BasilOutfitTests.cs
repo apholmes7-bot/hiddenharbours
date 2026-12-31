@@ -33,6 +33,13 @@ namespace HiddenHarbours.Tests.EditMode
             "drive_helm_bowrider", "drive_helm_express_cruiser", "drive_helm_go_fast", "astride_helm_jet_ski", "row_oars",
         };
 
+        // The player's reaches, until the villagers have them: only he picks things up and sets them down so far.
+        static readonly string[] PlayerReachStates =
+        {
+            "pickAcross_L", "pickAcross_R", "pickGround_L", "pickGround_R",
+            "pickHandle_L", "pickHandle_R", "pickWaist_L", "pickWaist_R",
+        };
+
         static NpcDef Npc(string asset)
         {
             var npc = AssetDatabase.LoadAssetAtPath<NpcDef>($"{Npcs}/{asset}.asset");
@@ -166,7 +173,8 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var (name, other) in new[] { ("the skipper", skipper), ("his rig 10 skin", rig10) })
             {
                 var missing = other.MeshStates.Except(basil.MeshStates).OrderBy(s => s, StringComparer.Ordinal).ToList();
-                var unexpected = missing.Where(s => Array.IndexOf(PlayerBoatStates, s) < 0 && !idles.Contains(s)).ToList();
+                var unexpected = missing.Where(s => Array.IndexOf(PlayerBoatStates, s) < 0
+                                                       && Array.IndexOf(PlayerReachStates, s) < 0 && !idles.Contains(s)).ToList();
                 CollectionAssert.IsEmpty(unexpected,
                     $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}");
             }

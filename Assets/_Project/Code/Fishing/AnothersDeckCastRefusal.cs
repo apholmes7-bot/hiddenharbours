@@ -41,7 +41,8 @@ namespace HiddenHarbours.Fishing
 
         private void Update()
             => Tick((Keyboard.current != null && Keyboard.current.spaceKey.isPressed)
-                    || (Mouse.current != null && Mouse.current.leftButton.isPressed));
+                    || (Mouse.current != null && Mouse.current.leftButton.isPressed)
+                    || PadInput.Held(PadAct.Work));
 
         /// <summary>One frame of the cast keys, free of real input so a test can drive it.</summary>
         public void Tick(bool held)

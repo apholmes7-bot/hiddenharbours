@@ -38,6 +38,14 @@ namespace HiddenHarbours.Tests.Audio
         }
 
         [Test]
+        public void A_fresh_catch_sounds_and_one_only_moved_does_not()
+        {
+            var cod = new CatchItem("fish.atlantic_cod", "Atlantic Cod", FishCategory.InshoreGroundfish, 3.4f, 48, 0.1f);
+            Assert.AreEqual(AudioCue.CatchSting, AudioDirectorLogic.CueFor(new FishCaught(cod)));
+            Assert.AreEqual(AudioCue.None, AudioDirectorLogic.CueFor(new FishCaught(cod, fresh: false)));
+        }
+
+        [Test]
         public void The_four_cues_are_distinct_from_each_other_and_from_none()
         {
             var cues = new[] { AudioCue.LandingHit, AudioCue.SaleChime, AudioCue.DigStrike, AudioCue.CastEntry };

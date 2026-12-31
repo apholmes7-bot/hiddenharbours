@@ -115,7 +115,7 @@ namespace HiddenHarbours.World
                     var week = GameServices.IslandWeek.Read(GameServices.Save.Current, day);
                     string goal = gate.AllHoldNote;
                     if (week.MissingTextKeys.Count != 0 && gate.TryNote(week.MissingTextKeys[0], out var task))
-                        goal = task.TaskNote?.Replace("{cast}", KeyNames.Space);
+                        goal = task.TaskNote;
                     entry = _book.Read(opening, GameServices.Save, flags, GameServices.Wallet.Money, day, goal);
                     entry += BedtimeBook.Overnight(opening, GameServices.Save, GameServices.Clock.TotalSeconds,
                         sleep.WakeSeconds, GameServices.SecondsPerDay);
@@ -128,10 +128,17 @@ namespace HiddenHarbours.World
         public void ShowBook(string title, string entry)
         {
             _bookTitle = title;
+            _bedtimeTemplate = entry;
+            entry = KeyNames.Fill(entry);
             if (entry == _bedtime) return;
             _bedtime = entry;
             Show(_task);
         }
+
+        private string _bedtimeTemplate;
+
+        // The bedtime page can name a control; picking up the other device says it that device's way.
+        private void OnDevice(ActiveControlDeviceChanged _) => ShowBook(_bookTitle, _bedtimeTemplate);
 
         private TasksNoteMode NoteMode => _bedtime != null || _lesson != null ? TasksNoteMode.Shown : TasksNoteFold.Mode;
 
@@ -251,6 +258,7 @@ namespace HiddenHarbours.World
         private void OnEnable()
         {
             EventBus.Subscribe<ArrivalLessonHint>(ShowLesson);
+            EventBus.Subscribe<ActiveControlDeviceChanged>(OnDevice);
             EventBus.Subscribe<DayStarted>(OnDay);
             EventBus.Subscribe<GameLoaded>(OnLoad);
             EventBus.Subscribe<MoneyChanged>(_book.Record);
@@ -262,6 +270,7 @@ namespace HiddenHarbours.World
         private void OnDisable()
         {
             EventBus.Unsubscribe<ArrivalLessonHint>(ShowLesson);
+            EventBus.Unsubscribe<ActiveControlDeviceChanged>(OnDevice);
             EventBus.Unsubscribe<DayStarted>(OnDay);
             EventBus.Unsubscribe<GameLoaded>(OnLoad);
             EventBus.Unsubscribe<MoneyChanged>(_book.Record);

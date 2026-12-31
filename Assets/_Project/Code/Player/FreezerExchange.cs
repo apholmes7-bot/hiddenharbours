@@ -38,6 +38,38 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>A fish in his hand is put in by a tap, and a hold offers the other choices.</summary>
+        // The hand goes to the chest whenever a press on it would move anything.
+        internal static bool TryReach(IHold freezer, IInteractable chest, in InteractActor actor, out HandReach reach)
+        {
+            reach = default;
+            Offer asked = Asked(freezer);
+            var hands = HandActs.HandsOf(actor) as CarryHands;
+            CarriableCatch fish = ClamBucket.HeldCatch();
+            if (asked == Offer.Put && fish != null && fish.WouldTakePress(actor)) return false;
+            if (asked == Offer.None && (fish != null || (freezer.UsedUnits == 0 && !BeltHasCatch(hands)))) return false;
+            HandMove move = asked == Offer.Put || (asked == Offer.None && fish == null && BeltHasCatch(hands)) ? HandMove.Put : HandMove.Take;
+            reach = fish == null && TryAcross(hands, freezer, move, out CatchItem across)
+                ? new HandReach(move, HandPlace.Waist, chest.WorldPosition, in across)
+                : new HandReach(move, HandPlace.Waist, chest.WorldPosition, fish);
+            return true;
+        }
+
+        // The first of what the press will move, and only when it will move one.
+        private static bool TryAcross(CarryHands hands, IHold freezer, HandMove move, out CatchItem item)
+        {
+            item = default;
+            if (hands == null || !hands.TryGetComponent(out ClamBucket belt)) return false;
+            IHold pail = PailIn(hands);
+            IHold from = move == HandMove.Take ? freezer : pail != null && pail.UsedUnits > 0 ? pail : belt;
+            IHold into = move == HandMove.Put ? freezer : pail ?? belt;
+            if (from.Items.Count == 0 || into.UsedUnits >= into.CapacityUnits) return false;
+            item = from.Items[0];
+            return true;
+        }
+
+        private static bool BeltHasCatch(CarryHands hands)
+            => hands != null && hands.TryGetComponent(out ClamBucket belt) && belt.UsedUnits > 0;
+
         internal static bool LeftToTheFish(IHold freezer, in InteractActor actor)
             => Asked(freezer) == Offer.Put && ClamBucket.HeldCatch() is CarriableCatch fish
                && fish.TakesPress(freezer as IInteractable, actor);

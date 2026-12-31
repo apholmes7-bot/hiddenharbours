@@ -36,6 +36,13 @@ namespace HiddenHarbours.World
         /// "E: …" surface in favour of the interaction popup, which names the ACTION.</summary>
         public const string InteractKey  = KeyNames.Interact;
         public const string ContinueHint = KeyNames.Interact + " ▸";   // "press E to continue", shown on the bubble
+        public const string PadContinueHint = KeyNames.PadConfirm + " ▸";
+
+        /// <summary>An opening line with the controls of the device in use.</summary>
+        public static string ForDevice(string line)
+            => line == OnboardTalkGinny ? KeyNames.Pick(line, PadOnboardTalkGinny)
+             : line == OnboardDigClams ? KeyNames.Pick(line, PadOnboardDigClams)
+             : KeyNames.Fill(line);
 
         /// <summary>
         /// The always-last row of every option bubble — the Animal Crossing convention, made a guarantee
@@ -153,6 +160,8 @@ namespace HiddenHarbours.World
         // St Peters. The dory is EARNED, never inherited. Each line points at the next beat; the director
         // (OnboardingDirector) picks which one to show from the opening flags + Core signals.
         public const string OnboardTalkGinny = "Find Aunt Ginny on the island and press " + KeyNames.Interact + " — she'll set you straight.";
+        public const string PadOnboardTalkGinny = "Find Aunt Ginny on the island and press " + KeyNames.PadConfirm + " — she'll set you straight.";
+        public const string PadOnboardDigClams = "D-pad left" + " shows the tide table. First buy the Shellfish Licence at LeBlanc's (Ginny fronted the fee), then dig clams on the bared flats at low water (" + KeyNames.PadConfirm + " by a hole).";
         // The tide table's key is named where the player first needs it. World may not see the UI
         // module that owns the binding (rule 4), so the letter is written here and a test holds it to
         // TidePanelInput's shipped key: rebind the table and that test says this line is stale.

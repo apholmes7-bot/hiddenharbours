@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5792ee2e296942ccb8bead7a1429c8a8, type: 3}
+  m_Name: HandActs
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HandActDef
+  Id: hand_acts.default
+  Rows:
+  - Place: 0
+    BothHands: 0
+    ClipRight: pickGround_R
+    ClipLeft: pickGround_L
+    ContactSeconds: 0.24
+    FreeSeconds: 0.4
+    LengthSeconds: 0.56
+    PalmMeters: 0.41
+    PalmTurnDegrees: 14
+    LieSeconds: 0.16
+    ComesToIt: 1
+  - Place: 3
+    BothHands: 0
+    ClipRight: pickHandle_R
+    ClipLeft: pickHandle_L
+    ContactSeconds: 0.24
+    FreeSeconds: 0.4
+    LengthSeconds: 0.56
+    PalmMeters: 0.41
+    PalmTurnDegrees: 14
+    LieSeconds: 0
+    ComesToIt: 1
+  - Place: 1
+    BothHands: 0
+    ClipRight: pickWaist_R
+    ClipLeft: pickWaist_L
+    ContactSeconds: 0.24
+    FreeSeconds: 0.4
+    LengthSeconds: 0.56
+    PalmMeters: 0.41
+    PalmTurnDegrees: 14
+    LieSeconds: 0
+    ComesToIt: 0
+  - Place: 2
+    BothHands: 0
+    ClipRight: pickAcross_R
+    ClipLeft: pickAcross_L
+    ContactSeconds: 0.1
+    FreeSeconds: 0.16
+    LengthSeconds: 0.23
+    PalmMeters: 0
+    PalmTurnDegrees: 0
+    LieSeconds: 0
+    ComesToIt: 0
+  - Place: 0
+    BothHands: 1
+    ClipRight: 
+    ClipLeft: 
+    ContactSeconds: 0.16
+    FreeSeconds: 0.72
+    LengthSeconds: 0.72
+    PalmMeters: 0.4
+    PalmTurnDegrees: 0
+    LieSeconds: 0
+    ComesToIt: 1
+  ShiftMeters: 0.45
+  ComeLimitSeconds: 0.9

@@ -38,7 +38,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
-                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHoldRemove, IHandsNeeded, IMultiActionInteractable,
+                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHoldRemove, IHandsNeeded, IMultiActionInteractable, IHandAct,
                                           IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
@@ -235,6 +235,13 @@ namespace HiddenHarbours.Player
         {
             ResolvePresenter();
             return _presenter != null ? _presenter.HeldMeshFor(tierId) : null;
+        }
+
+        /// <summary>Keep the fill it draws now until let go (<see cref="BucketFillPresenter.HoldPicture"/>).</summary>
+        internal void HoldPicture(bool on)
+        {
+            ResolvePresenter();
+            if (_presenter != null) _presenter.HoldPicture(on);
         }
 
         /// <summary>
@@ -438,6 +445,21 @@ namespace HiddenHarbours.Player
         public bool ActionAvailable(int index) => true;
 
         /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            ResolveHands();
+            reach = default;
+            if (_hands == null) return false;
+            if (action != 1 && HeldCatch() is CarriableCatch fish)
+            {
+                if (!Accepts(fish.Item) || UsedUnits >= CapacityUnits || fish.WouldTakePress(actor)) return false;
+                reach = CarryHands.FishInto(actor, fish, this);
+                return true;
+            }
+            ICarriable what = action == 1 ? HeldPair.OtherSetDown(_hands, this) as ICarriable : this;
+            return _hands.TryReachFor(what, actor.Context == InteractContext.OnDeck, out reach);
+        }
+
         public void Interact(in InteractActor actor, int index)
         {
             ResolveHands();

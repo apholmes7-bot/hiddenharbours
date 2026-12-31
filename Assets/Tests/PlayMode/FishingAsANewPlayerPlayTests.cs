@@ -59,9 +59,11 @@ namespace HiddenHarbours.Tests.PlayMode
         private int _filmFrame, _filmTick;
         private FishingState _rod;
         private int _caught, _sentBack;
-        private bool _autoBindWas;
+        private bool _autoBindWas, _bedAnsweredWas;
         private static string _ownSave;   // the file this class made for itself, when it was given none
         // The canvases that live on between cases, as they were before a picture was taken of them.
+        private Camera _words;
+        private RenderTexture _wordsRt;
         private readonly List<(Canvas Canvas, int Order, int Layer, float Distance)> _overlays =
             new List<(Canvas, int, int, float)>();
 
@@ -84,7 +86,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private void OnNotice(DevNotice n) { _said.Add(n.Text); Say("  he is told: " + n.Text); }
         private void OnVoice(InnerVoiceCue v) => Say($"  he thinks: {v.CueId} {v.Name}");
-        private void OnCaught(FishCaught e) { _caught++; Say($"  into a hold: {e.Item}"); }
+        private void OnCaught(FishCaught e) { _caught++; if (e.Fresh) _freshIntoAHold++; Say($"  into a hold{(e.Fresh ? ", fresh" : "")}: {e.Item}"); }
+        private void OnShown(CatchShownInHand e) { _shownInHand++; Say($"  heard and seen as caught: {e.Item}"); }
+        private int _freshIntoAHold, _shownInHand;
         private void OnHand(CatchLanded e) { _caught++; Say($"  into his hand: {e.Item}"); }
         private void OnBack(UnlicensedCatchReleased e) { _sentBack++; Say($"  went back, no licence: {e.Item}"); }
         private void OnRod(FishingStateChanged e)
@@ -112,6 +116,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) _out = null;
             if (!string.IsNullOrEmpty(_out)) Directory.CreateDirectory(_out);
             _autoBindWas = NpcPotBoats.AutoBind;
+            _bedAnsweredWas = RestSaveResponder.Installed;
             // Never the player's own file: with no redirect given, this class makes its own.
             if (SaveStore.ActivePath == SaveStore.DefaultPath)
             {
@@ -126,6 +131,7 @@ namespace HiddenHarbours.Tests.PlayMode
             EventBus.Subscribe<InnerVoiceCue>(OnVoice);
             EventBus.Subscribe<FishCaught>(OnCaught);
             EventBus.Subscribe<CatchLanded>(OnHand);
+            EventBus.Subscribe<CatchShownInHand>(OnShown);
             EventBus.Subscribe<UnlicensedCatchReleased>(OnBack);
             EventBus.Subscribe<FishingStateChanged>(OnRod);
             yield return null;
@@ -136,16 +142,18 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             Time.captureDeltaTime = 0f;
             NpcPotBoats.AutoBind = _autoBindWas;
+            if (!_bedAnsweredWas) RestSaveResponder.Uninstall();
             CastActionClaim.Reset();
             EventBus.Unsubscribe<DevNotice>(OnNotice);
             EventBus.Unsubscribe<InnerVoiceCue>(OnVoice);
             EventBus.Unsubscribe<FishCaught>(OnCaught);
             EventBus.Unsubscribe<CatchLanded>(OnHand);
+            EventBus.Unsubscribe<CatchShownInHand>(OnShown);
             EventBus.Unsubscribe<UnlicensedCatchReleased>(OnBack);
             EventBus.Unsubscribe<FishingStateChanged>(OnRod);
             if (!string.IsNullOrEmpty(_out))
                 File.WriteAllText(Path.Combine(_out, TestContext.CurrentContext.Test.Name + ".txt"), _log.ToString());
-            _log.Clear(); _said.Clear(); _film = null; _rod = default; _caught = _sentBack = 0;
+            _log.Clear(); _said.Clear(); _film = null; _rod = default; _caught = _sentBack = _freshIntoAHold = _shownInHand = 0;
             foreach ((Canvas canvas, int order, int layer, float distance) in _overlays)
             {
                 if (canvas == null) continue;
@@ -157,8 +165,11 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             _overlays.Clear();
             if (_cam != null) _cam.targetTexture = null;
+            if (_words != null) Object.Destroy(_words.gameObject);
+            if (_wordsRt != null) { _wordsRt.Release(); Object.Destroy(_wordsRt); _wordsRt = null; }
             if (_rt != null) { _rt.Release(); Object.Destroy(_rt); _rt = null; }
             _cam = null; _player = null; _switcher = null; _hands = null;
+            PutThePadAway();
             InputSystem.RemoveDevice(_keys);
             InputSystem.RemoveDevice(_mouse);
             InputSystem.settings = _savedSettings;
@@ -177,6 +188,7 @@ namespace HiddenHarbours.Tests.PlayMode
             ShoppingBagContents.Clear();
             TasksNoteFold.Reset();   // his keys and clicks may have folded the note
             QuestNoteFootprint.Reset();
+            InteractVerb.Reset();   // a list left open would take the next case's first press
             InteractionGate.Reset();
             GameServices.Reset();
             // A redirect this class made stays for the rest of the run: the quit writes too.
@@ -560,11 +572,15 @@ namespace HiddenHarbours.Tests.PlayMode
 
         // ---- the hands on the keys --------------------------------------------------------------------
 
-        private void Hold(params Key[] held) =>
+        private void Hold(params Key[] held)
+        {
+            if (_onPad) { PadKeys(held); return; }   // the same journey with a gamepad: see the Pad half
             InputSystem.QueueStateEvent(_keys, held.Length == 0 ? new KeyboardState() : new KeyboardState(held));
+        }
 
         private void Point(Vector2 world, bool pressed)
         {
+            if (_onPad) { PadRod(world, pressed); return; }
             Vector2 screen = Camera.main.WorldToScreenPoint(world);
             InputSystem.QueueStateEvent(_mouse, new MouseState { position = screen }.WithButton(MouseButton.Left, pressed));
         }
@@ -581,8 +597,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return StandAt(at + Vector2.down * 0.4f);
             string offered = InteractVerb.CurrentCandidateId;
-            yield return Tap(Key.E);
-            yield return Frames(40);
+            yield return TapAndSee();
+            yield return Frames(30);
             Say($"E at {id}: the key offered {offered}; hands {Held()}");
         }
 
@@ -610,6 +626,8 @@ namespace HiddenHarbours.Tests.PlayMode
             LicenseService licences = Object.FindFirstObjectByType<LicenseService>();
             if (licences == null) licences = new GameObject("Licences").AddComponent<LicenseService>();
             licences.Register();
+            licences.ReloadFromSave();   // a new player holds none, whatever an earlier case was granted
+            RestSaveResponder.Install();   // the bed is answered, even if an earlier class took that away
             ShellFlow.Reset();
             InteractionGate.Reset();
             EventBus.Publish(new GameLoaded());
@@ -630,6 +648,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Hold();
             yield return null;
             if (!lands) Assert.Ignore("SKIPPED: this editor drops the test keyboard's state, so nothing here would be a key press.");
+            if (_wantsPad) TakeThePad();
         }
 
         private IEnumerator TakeTheCamera()
@@ -640,6 +659,19 @@ namespace HiddenHarbours.Tests.PlayMode
             _rt = new RenderTexture(ShotW, ShotH, 24, RenderTextureFormat.ARGB32);
             _rt.Create();
             _cam.targetTexture = _rt;
+            // What lies over the screen gets a camera of its own, drawn after the world's: in the world's camera the
+            // water would mirror it, as it never does in play.
+            _words = new GameObject("WordsCamera").AddComponent<Camera>();
+            _words.enabled = false;
+            _words.orthographic = true;
+            _words.transform.position = new Vector3(50000f, 50000f, -10f);
+            _words.nearClipPlane = 0.1f;
+            _words.farClipPlane = 5f;
+            _words.clearFlags = CameraClearFlags.SolidColor;
+            _words.backgroundColor = Color.clear;
+            _wordsRt = new RenderTexture(ShotW, ShotH, 24, RenderTextureFormat.ARGB32);
+            _wordsRt.Create();
+            _words.targetTexture = _wordsRt;
             int top = SortingLayer.layers[SortingLayer.layers.Length - 1].id;
             foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -647,8 +679,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 int order = c.sortingOrder;
                 _overlays.Add((c, order, c.sortingLayerID, c.planeDistance));
                 c.renderMode = RenderMode.ScreenSpaceCamera;
-                c.worldCamera = _cam;
-                c.planeDistance = Mathf.Max(_cam.nearClipPlane + 0.1f, 1f);
+                c.worldCamera = _words;
+                c.planeDistance = 1f;
                 c.sortingLayerID = top;
                 c.sortingOrder = Mathf.Min(32000, 30000 + order);
             }
@@ -780,11 +812,39 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private byte[] Grab(bool jpg)
         {
+            float tall = _cam.orthographicSize;
+            Vector3 eye = _cam.transform.position;
+            var snap = _close > 0f ? _cam.GetComponent("PixelPerfectCamera") as Behaviour : null;   // it sets its own size
+            bool snaps = snap != null && snap.enabled;
+            if (_close > 0f)
+            {
+                if (snaps) snap.enabled = false;
+                _cam.orthographicSize = _close * 0.5f;
+                _cam.transform.position = new Vector3(_player.position.x, _player.position.y + _close * 0.2f, eye.z);
+            }
             _cam.Render();   // an unattended editor draws no frames of its own
+            _words.Render();
+            if (snaps) snap.enabled = true;
+            _cam.orthographicSize = tall;
+            _cam.transform.position = eye;
             RenderTexture before = RenderTexture.active;
             RenderTexture.active = _rt;
             var tex = new Texture2D(ShotW, ShotH, TextureFormat.RGB24, false);
             tex.ReadPixels(new Rect(0, 0, ShotW, ShotH), 0, 0);
+            RenderTexture.active = _wordsRt;
+            var over = new Texture2D(ShotW, ShotH, TextureFormat.RGBA32, false);
+            over.ReadPixels(new Rect(0, 0, ShotW, ShotH), 0, 0);
+            Color32[] words = over.GetPixels32(), world = tex.GetPixels32();
+            for (int i = 0; i < words.Length; i++)
+            {
+                Color32 w = words[i];
+                if (w.a == 0) continue;
+                float left = 1f - Mathf.Sqrt(w.a / 255f);   // drawn over nothing, its alpha is squared
+                world[i] = new Color32((byte)Mathf.Min(255f, w.r + world[i].r * left), (byte)Mathf.Min(255f, w.g + world[i].g * left),
+                                       (byte)Mathf.Min(255f, w.b + world[i].b * left), 255);
+            }
+            tex.SetPixels32(world);
+            Object.Destroy(over);
             tex.Apply();
             RenderTexture.active = before;
             byte[] bytes = jpg ? tex.EncodeToJPG(88) : tex.EncodeToPNG();
@@ -795,11 +855,13 @@ namespace HiddenHarbours.Tests.PlayMode
         [DefaultExecutionOrder(32000)]
         private sealed class FilmRunner : MonoBehaviour
         {
-            public System.Action EachFrame;
-            private void LateUpdate() => EachFrame?.Invoke();
+            public System.Action EachFrame, Watch;
+            private void LateUpdate() { Watch?.Invoke(); EachFrame?.Invoke(); }
         }
 
         private FilmRunner _runner;
+        private int _filmEvery = 2;
+        private float _close;   // metres of world from top to bottom of the picture; 0 = as the game frames it
 
         /// <summary>Every second frame of a thirty-frame second, for as long as the film runs.</summary>
         private void Film(string name)
@@ -808,10 +870,11 @@ namespace HiddenHarbours.Tests.PlayMode
             _film = Path.Combine(_out, "film-" + name);
             Directory.CreateDirectory(_film);
             _filmFrame = _filmTick = 0;
+            _filmEvery = 2;
             if (_runner == null) _runner = new GameObject("FilmRunner").AddComponent<FilmRunner>();
             _runner.EachFrame = () =>
             {
-                if (_film == null || _filmTick++ % 2 != 0 || _filmFrame > 900) return;
+                if (_film == null || _filmTick++ % _filmEvery != 0 || _filmFrame > 900) return;
                 File.WriteAllBytes(Path.Combine(_film, $"{_filmFrame++:0000}.jpg"), Grab(true));
             };
         }

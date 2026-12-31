@@ -174,12 +174,29 @@ namespace HiddenHarbours.Tests.PlayMode
 
             var item = new CatchItem("fish.atlantic_cod", "Atlantic Cod",
                 FishCategory.InshoreGroundfish, 3.4f, 48, 0.1f);
+            EventBus.Publish(new FishCaught(item, fresh: false));
+            yield return null;
+            Assert.IsFalse(card.enabled, "a fish only moved into the bucket is not caught again");
             EventBus.Publish(new FishCaught(item));
             yield return null;
 
             Assert.IsTrue(card.enabled, "landing a fish should show the catch card");
             Assert.AreEqual("Atlantic Cod — 3.4 kg\nBase value ₲48!", card.text,
                 "the card celebrates the fish name, weight and value");
+        }
+
+        [UnityTest]
+        public IEnumerator ACatchShownInHisHand_ShowsCatchCard()
+        {
+            GameServices.Clock = new FakeClock();
+            GameServices.Environment = new FakeEnv();
+            GameServices.Wallet = new FakeWallet();
+            var hud = MakeHud();
+            yield return null;
+            EventBus.Publish(new CatchShownInHand(new CatchItem("fish.atlantic_cod", "Atlantic Cod",
+                FishCategory.InshoreGroundfish, 3.4f, 48, 0.1f)));
+            yield return null;
+            Assert.IsTrue(Label(hud, "_catchCardLabel").enabled);
         }
 
         [UnityTest]

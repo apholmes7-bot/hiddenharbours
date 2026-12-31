@@ -107,6 +107,8 @@ namespace HiddenHarbours.Player
             HandsBusy,
             /// <summary>He is fishing: the rod is in his hand, whatever the clip.</summary>
             Fishing,
+            /// <summary>He reaches for something with one hand: what he carries stays in the hand it is in.</summary>
+            Reaching,
         }
 
         /// <summary>The renderer, once built. For tests and plates.</summary>
@@ -169,7 +171,8 @@ namespace HiddenHarbours.Player
             if (r == Refusal.None && !EnsureRenderer(figure, lineWidthPx)) r = Refusal.BuildFailed;
             if (r == Refusal.None)
             {
-                Blend(tool, deltaSeconds, ref grip, ref aim);
+                Blend(tool, figure, deltaSeconds, ref grip, ref aim);
+                aim = Laid(figure, aim);
                 if (!_renderer.Mount(figure, grip, aim)) r = Refusal.NoMeshFigure;
             }
             LastRefusal = r;
@@ -179,14 +182,48 @@ namespace HiddenHarbours.Player
             return Drawing;
         }
 
+        private float _lay01, _layAside;
+
+        /// <summary>
+        /// For the next draw: how far it is over from the way he carries it to flat on the ground, its tip away from
+        /// him <paramref name="asideDegrees"/> clockwise of straight ahead. 0 is the carried pose.
+        /// </summary>
+        public void Lay(float amount01, float asideDegrees)
+        {
+            _lay01 = Mathf.Clamp01(amount01);
+            _layAside = asideDegrees;
+        }
+
+        private Quaternion Laid(IsoCharacterFigureRenderer figure, Quaternion aim)
+        {
+            Vector3 tip = aim * _tipLocal;
+            if (_lay01 <= 0f || figure.FacetTransform == null || tip.sqrMagnitude < 1e-8f) return aim;
+            // The figure's frame: ahead is y, up is z; which x is his right depends on the picture's mirror.
+            float r = _layAside * Mathf.Deg2Rad;
+            float right = figure.FacetTransform.localToWorldMatrix.determinant < 0f ? -1f : 1f;
+            Quaternion over = Quaternion.FromToRotation(tip, new Vector3(right * Mathf.Sin(r), Mathf.Cos(r), 0f));
+            return Quaternion.Slerp(Quaternion.identity, over, _lay01) * aim;
+        }
+
         // The move between hand and back: the pose last drawn, and the blend under way. Presentation only:
         // it starts from what was drawn, so it never feeds the simulation.
         private bool _hasLast, _lastStowed, _lastOffHand, _lastFlipped, _blending;
         private Vector3 _lastGrip, _fromGrip;
         private Quaternion _lastAim = Quaternion.identity, _fromAim = Quaternion.identity;
         private float _blendClock;
+        private int _gripBone = CharacterSkinDef.NoBone, _lastBone = CharacterSkinDef.NoBone, _fromBone = CharacterSkinDef.NoBone;
+        private bool _gripMoves;
 
-        private void Blend(ToolDef tool, float dt, ref Vector3 grip, ref Quaternion aim)
+        /// <summary>It is on its way from one of his hands to the other.</summary>
+        public bool PassingHands => _blending && _gripMoves && _fromBone != CharacterSkinDef.NoBone && !Stowed;
+
+        /// <summary>For the next draw: true or false = it is carried in the Def's other hand or not, whichever is
+        /// nearer the camera; null = the nearer-hand rule. Used while he reaches, so it cannot change hands then.</summary>
+        public void KeepInHand(bool? offHand) => _keptOffHand = offHand;
+
+        private bool? _keptOffHand;
+
+        private void Blend(ToolDef tool, IsoCharacterFigureRenderer figure, float dt, ref Vector3 grip, ref Quaternion aim)
         {
             float seconds = tool != null ? tool.StowBlendSeconds : 0f;
             // A move between his back and his hand, or from one hand to the other, is blended the same short
@@ -194,7 +231,10 @@ namespace HiddenHarbours.Player
             if (_hasLast && (Stowed != _lastStowed || CarriedInOffHand != _lastOffHand || PairYawFlipped != _lastFlipped)
                 && seconds > 0f)
             {
-                _fromGrip = _lastGrip;
+                // Only its lean changes: the grip stays in the palm.
+                bool moves = Stowed != _lastStowed || CarriedInOffHand != _lastOffHand;
+                if (moves) { _fromGrip = _lastGrip; _fromBone = _blending && _gripMoves ? CharacterSkinDef.NoBone : _lastBone; }
+                _gripMoves = moves || (_blending && _gripMoves);
                 _fromAim = _lastAim;
                 _blendClock = 0f;
                 _blending = true;
@@ -203,7 +243,9 @@ namespace HiddenHarbours.Player
             {
                 _blendClock += Mathf.Max(0f, dt);
                 float k = seconds > 0f ? Mathf.SmoothStep(0f, 1f, _blendClock / seconds) : 1f;
-                grip = Vector3.Lerp(_fromGrip, grip, k);
+                // From the hand it was in, where that hand is now.
+                if (_gripMoves && _fromBone != CharacterSkinDef.NoBone && figure.TryBonePoint(_fromBone, out Vector3 other)) _fromGrip = other;
+                if (_gripMoves) grip = Vector3.Lerp(_fromGrip, grip, k);
                 aim = Quaternion.Slerp(_fromAim, aim, k);
                 if (k >= 1f) _blending = false;
             }
@@ -211,6 +253,7 @@ namespace HiddenHarbours.Player
             _hasLast = true;
             _lastStowed = Stowed;
             _lastOffHand = CarriedInOffHand;
+            _lastBone = _gripBone;
             _lastFlipped = PairYawFlipped;
             _lastGrip = grip;
             _lastAim = aim;
@@ -297,10 +340,11 @@ namespace HiddenHarbours.Player
             // ⚠️ Sharing the pair (the caller names the hand it is IN), the body is drawn on the OTHER thing's
             // carry clip (walk_bucket): that is still a free gait on the rod's side, so the rod stays in its
             // hand. Owner playtest 2026-12-05: slung there, his rod hand was empty at every facing.
-            bool freeSide = tool.CarriesInHandOn(figure.DrawnStateKey)
+            bool freeSide = use == Use.Reaching || tool.CarriesInHandOn(figure.DrawnStateKey)
                             || (!string.IsNullOrEmpty(carriedMountBone) && tool.CarriesInHandOnCarryOf(figure.DrawnStateKey));
             bool stow = !aimed && tool.StowOnBack && use != Use.Fishing
                         && (use == Use.HandsBusy || !freeSide);
+            _gripBone = CharacterSkinDef.NoBone;
             if (stow) return ResolveStowed(tool, figure, out gripLocal, out aimLocal);
 
             // In his hand: the grip is the palm socket on the frame drawn, every frame, so it follows the
@@ -328,7 +372,7 @@ namespace HiddenHarbours.Player
                     && figure.TryBonePoint(_sideBone, out Vector3 mainPoint)
                     && figure.TryBonePoint(_offSideBone, out Vector3 offPoint))
                 {
-                    _carriedInOffHand = CarryInOffHand(_carriedInOffHand,
+                    _carriedInOffHand = _keptOffHand ?? CarryInOffHand(_carriedInOffHand,
                                                        figure.FacetTransform.TransformPoint(mainPoint).z,
                                                        figure.FacetTransform.TransformPoint(offPoint).z,
                                                        tool.CarriedHandSwapDepthMetres,
@@ -338,6 +382,7 @@ namespace HiddenHarbours.Player
                 }
             }
             if (!figure.TryBonePoint(gripBone, out gripLocal)) return Refusal.NoMeshFigure;
+            _gripBone = gripBone;
             Carried = !aimed;
             CarriedInOffHand = offHand;
             float carriedYaw = CarriedYawFor(tool, offHand);
@@ -460,6 +505,19 @@ namespace HiddenHarbours.Player
             float other = inOffHandNow ? mainDepth : offDepth;
             return other < holding - Mathf.Max(0f, swapDepth) ? !inOffHandNow : inOffHandNow;
         }
+
+        /// <summary>
+        /// The hand a rod taken up while he faces <paramref name="headingDegrees"/> will be carried in: the nearer one,
+        /// as the rule below has it once he stands with it.
+        /// </summary>
+        public static CarryHandSide HandForHeading(ToolDef tool, float headingDegrees)
+        {
+            float r = headingDegrees * Mathf.Deg2Rad;
+            return tool != null && tool.CarryInNearerHand && Mathf.Sin(r) < -LeftIsNearerFrom
+                   && Mathf.Cos(r) >= tool.CarriedOffHandFacingAwayMin ? CarryHandSide.Left : CarryHandSide.Right;
+        }
+
+        private const float LeftIsNearerFrom = 0.35f;   // between straight away from the camera and the next heading round
 
         /// <summary>
         /// As <see cref="CarryInOffHand(bool, float, float, float)"/>, gated by his facing: while he faces the

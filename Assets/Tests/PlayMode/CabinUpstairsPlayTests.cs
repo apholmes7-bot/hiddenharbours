@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using HiddenHarbours.Core;
+using HiddenHarbours.Tests.Support;
 using HiddenHarbours.World;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -108,6 +109,8 @@ namespace HiddenHarbours.Tests.PlayMode
         SpriteRenderer _shell, _ground, _upper;
         GameObject _groundProps, _upperProps, _upperWalls;
         FakeSaveService _save;
+        bool _answered, _woken;   // the launch installs both once, and a later class needs them
+        readonly LastingListeners _lasting = new LastingListeners();
         readonly List<GameSaved> _outcomes = new List<GameSaved>();
         readonly List<DevNotice> _notices = new List<DevNotice>();
 
@@ -123,13 +126,14 @@ namespace HiddenHarbours.Tests.PlayMode
 
             _outcomes.Clear();
             _notices.Clear();
-            EventBus.Clear<GameSaved>();
-            EventBus.Clear<DevNotice>();
+            _lasting.Take<GameSaved>().Take<DevNotice>().Keep<PlayerWokeAt>().Keep<GameLoaded>();
             EventBus.Subscribe<GameSaved>(_outcomes.Add);
             EventBus.Subscribe<DevNotice>(_notices.Add);
 
             _save = new FakeSaveService();
             GameServices.Save = _save;
+            _answered = RestSaveResponder.Installed;
+            _woken = RestWakeRestorer.Installed;
             RestSaveResponder.Install();
             RestWakeRestorer.Install();
 
@@ -150,13 +154,10 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            EventBus.Clear<GameSaved>();
-            EventBus.Clear<DevNotice>();
             Interactables.Clear();
-            RestSaveResponder.Uninstall();
-            RestWakeRestorer.Uninstall();
-            EventBus.Clear<PlayerWokeAt>();
-            EventBus.Clear<GameLoaded>();
+            if (!_answered) RestSaveResponder.Uninstall();
+            if (!_woken) RestWakeRestorer.Uninstall();
+            _lasting.PutBack();
 
             if (_origin.IsValid() && _origin.isLoaded) SceneManager.SetActiveScene(_origin);
             if (_scene.IsValid() && _scene.isLoaded) yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(_scene);
@@ -640,7 +641,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TheWardrobeAnswersUpstairsAndRaisesItsSignal()
         {
             var asked = new List<WardrobeRequested>();
-            EventBus.Clear<WardrobeRequested>();
+            _lasting.Take<WardrobeRequested>();
             EventBus.Subscribe<WardrobeRequested>(asked.Add);
 
             yield return GoUpstairs();
@@ -651,8 +652,6 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.AreEqual(1, asked.Count, "the customization lane's seam fires from the real press");
             Assert.AreEqual(0, _save.Saves, "and opening a wardrobe is not a save");
-
-            EventBus.Clear<WardrobeRequested>();
         }
     }
 }

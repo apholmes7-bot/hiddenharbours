@@ -20,7 +20,7 @@ namespace HiddenHarbours.Player
     /// size, the gameplay-systems mechanic the GearOffer flavour defers to us), editable in the inspector,
     /// not a literal buried in logic.</para>
     /// </summary>
-    public class ClamBucket : MonoBehaviour, IHold, IHoldRemove, IInteractable
+    public class ClamBucket : MonoBehaviour, IHold, IHoldRemove, IInteractable, IHandAct
     {
         [Tooltip("How many clams the pail holds (the design's 20-clam bucket). The gameplay-systems hold " +
                  "mechanic the gear.bucket GearOffer defers to — a tunable, not a hard-coded number.")]
@@ -210,6 +210,14 @@ namespace HiddenHarbours.Player
         /// for us: every read on the way out is laundered, so a destroyed catch is a REAL null here.</para></summary>
         internal static CarriableCatch HeldCatch()
             => CarriedItem.Held(GameServices.Hands, HandLoad.Catch) as CarriableCatch;
+
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            CarriableCatch held = HeldCatch();
+            bool goesIn = held != null && UsedUnits < CapacityUnits;
+            reach = goesIn ? CarryHands.FishInto(actor, held, this) : default;
+            return goesIn;
+        }
 
         /// <summary>The press: stack what is in her hands, or say why it did not go in.</summary>
         public void Interact(in InteractActor actor)

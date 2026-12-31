@@ -60,6 +60,8 @@ namespace HiddenHarbours.Tests.PlayMode
         GameObject _hereRoot, _thereRoot;
         int _nextMark;
         int _bucketRoom = 6;
+        bool _handsTakeTime;
+        PlayerHandActs _reach;
         bool _bucketLoaded = true;
         readonly SortedDictionary<int, string> _ledger = new();
         readonly List<string> _story = new();
@@ -101,6 +103,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _oldFactory = GameServices.CatchFactory;
             _oldRegion = GameServices.CurrentRegionId;
             Interactables.Clear();
+            InteractChooser.Reset();
             InteractionGate.Reset();
             InteractActionClaim.Reset();
             SavedCarriables.Reset();
@@ -126,6 +129,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _nextMark = 0;
             _bucketRoom = 6;
             _bucketLoaded = true;
+            _handsTakeTime = false;
             _ledger.Clear();
             _story.Clear();
         }
@@ -134,6 +138,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public void TearDown()
         {
             ThrowAway();
+            HandActs.Reset();
+            Time.captureDeltaTime = 0f;
             foreach (Object a in _assets) if (a != null) Object.DestroyImmediate(a);
             _assets.Clear();
             GameServices.Save = _oldSave;
@@ -141,6 +147,7 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.CurrentRegionId = _oldRegion;
             SavedCarriables.Reset();
             Interactables.Clear();
+            InteractChooser.Reset();
             InteractionGate.Reset();
             InteractActionClaim.Reset();
             ShellFlow.Reset();
@@ -178,6 +185,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _belt = player.AddComponent<ClamBucket>();
             _belt.Configure(4, false);
             player.SetActive(true);
+            if (!_handsTakeTime) HandActs.Reset();   // every press acts at once
+            _reach = _handsTakeTime ? player.GetComponent<PlayerHandActs>() : null;
 
             Tool(RodId, _rodDef, _hereRoot.transform, new Vector2(2f, 0f));
             Tool(ShovelId, _shovelDef, _hereRoot.transform, new Vector2(6f, 0f));
@@ -245,10 +254,17 @@ namespace HiddenHarbours.Tests.PlayMode
             Interactables.Clear();
         }
 
+        bool IsPicture(CarriableCatch fish) => fish.HasItem && !fish.enabled && fish.transform.parent == _hands.transform
+                                               && _hands.Slots.SideOf(fish) == CarryHandSide.None && !Interactables.Active.Contains(fish);
+
         IEnumerable<CarriableCatch> LooseFish()
         {
-            foreach (CarriableCatch fish in Object.FindObjectsByType<CarriableCatch>(FindObjectsInactive.Exclude))
-                if (fish.HasItem && _hands.Slots.SideOf(fish) == CarryHandSide.None) yield return fish;
+            // The one shown in his hand on its way from the freezer is a picture: switched off, child of him, never two.
+            CarriableCatch[] every = Object.FindObjectsByType<CarriableCatch>(FindObjectsInactive.Exclude);
+            Assert.LessOrEqual(every.Count(f => IsPicture(f)), 1, "one fish shown going across: " +
+                string.Join("; ", every.Where(f => IsPicture(f)).Select(f => $"{f.name} {f.Item.WeightKg}kg {f.transform.localPosition}")) + "\n" + Story());
+            foreach (CarriableCatch fish in every)
+                if (!IsPicture(fish) && fish.HasItem && _hands.Slots.SideOf(fish) == CarryHandSide.None) yield return fish;
         }
 
         static readonly string[] Things = { RodId, ShovelId, BucketId, HodId, ToteId };
@@ -349,9 +365,16 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             var actor = new InteractActor(_hands.transform.position, Vector2.up, InteractContext.OnFoot);
             string what = InteractResolver.TryResolveNow(actor, 360f, out IInteractable best) ? best.Id + " " + best.VerbLabel : "nothing";
-            InteractVerb.TryPerform(actor, 360f);
-            _story.Add($"E near {near}: {what}");
+            bool was = _reach != null && _reach.IsReaching;
+            string before = _reach != null ? Held() : null;
+            bool did = InteractVerb.TryPerform(actor, 360f);
+            string how = _reach == null ? "" : was ? " (kept for after)" : _reach.IsReaching ? " (bends)" : did ? " (at once)" : InteractionGate.IsBlocked ? " (blocked)" : " (refused)";
+            _story.Add($"E near {near}: {what}{how}, hands {before}");
+            if (_reach != null && !was && !_reach.IsReaching)
+                Assert.AreEqual(before, Held(), $"it changed hands and he never moved\n{Story()}");
         }
+
+        string Held() => $"{_hands.Slots.Left?.DefId ?? "-"}/{_hands.Slots.Right?.DefId ?? "-"}";
 
         IEnumerator Step(System.Random dice)
         {
@@ -454,6 +477,48 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.Greater(landed, 8, "the walk really landed fish");
             Assert.Greater(loads, 8, "the walk really saved and loaded");
+        }
+
+        /// <summary>The same walk with his hands taking their time: every press bends him down, and the walk goes on
+        /// in the middle of it, by landing, crossing, putting down, saving and loading, or walking off.</summary>
+        [UnityTest]
+        public IEnumerator TheSameWalk_BrokenOffInTheMiddleOfEveryReach_LosesNothingAndDoublesNothing(
+            [Values(21, 22, 23, 24)] int seed)
+        {
+            var dice = new System.Random(seed);
+            _handsTakeTime = true;
+            Time.captureDeltaTime = 0.05f;
+            Build(Here);
+            EventBus.Publish(new GameLoaded());
+            yield return null;
+            int begun = 0, brokenOff = 0, finished = 0, lists = 0;
+            for (int i = 0; i < 400; i++)
+            {
+                bool was = _reach.IsReaching;
+                yield return Step(dice);
+                if (InteractChooser.IsOpen)   // a press kept for after found several things: he picks one, or none
+                {
+                    bool picks = dice.Next(3) > 0;
+                    _story.Add(picks ? "picks the first in the list" : "puts the list down");
+                    if (!picks || !InteractChooser.Confirm()) InteractChooser.Cancel();
+                    lists++;
+                }
+                if (was && !_reach.IsReaching) brokenOff++;
+                string after = $"seed {seed}, step {i} ({(_story.Count > 0 ? _story[_story.Count - 1] : "")})";
+                int frames = _reach.IsReaching ? dice.Next(16) : 0;   // the whole of it is about eleven
+                if (_reach.IsReaching) begun++;
+                for (int f = 0; f <= frames; f++)
+                {
+                    CountFish(after + ", frame " + f);
+                    foreach (string id in Things) WhereIs(id, after + ", frame " + f);
+                    if (f < frames) yield return null;
+                }
+                if (frames > 0 && !_reach.IsReaching) finished++;
+            }
+            Debug.Log($"[hands] seed {seed}: {begun} reaches, {finished} seen through, {brokenOff} broken off, {lists} lists answered, {_ledger.Count} fish\n{string.Join("\n", _story)}");
+            Assert.Greater(finished, 20, "some were seen through");
+            Assert.Greater(begun - finished, 10, "some were broken into");
+            Assert.Greater(_ledger.Count, 8, "the walk really landed fish");
         }
 
         // ---- the cases the walk rarely meets ---------------------------------------------------------
