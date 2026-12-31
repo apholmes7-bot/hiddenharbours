@@ -121,13 +121,13 @@ namespace HiddenHarbours.Art
         void Publish(PlantGiveDef give)
         {
             Shader.SetGlobalVectorArray(MoverId, _mover);
+            Shader.SetGlobalVector(LookId, new Vector4(give == null ? 0f : give.RaggedEdge * PlantGiveMath.HeightUp, _near.Count, 0f, 0f));
             if (give == null) return;
             Shader.SetGlobalVectorArray(BodyId, _body);
             Shader.SetGlobalVectorArray(SplitId, _split);
             Shader.SetGlobalVectorArray(WayId, _way);
             Shader.SetGlobalVectorArray(TrodId, _trod);
             Shader.SetGlobalVector(ClockId, new Vector4(_now, give.Reach, give.ReachAtSpeed, give.Parting));
-            Shader.SetGlobalVector(LookId, new Vector4(give.RaggedEdge * PlantGiveMath.HeightUp, 0f, 0f, 0f));
         }
     }
 }

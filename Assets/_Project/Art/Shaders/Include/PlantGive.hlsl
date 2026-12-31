@@ -20,7 +20,7 @@ float4 _PlantMoverSplit[MOVERS_N];  // half picture, near edge below the foot, h
 float4 _PlantWay[MOVERS_N * WAY_N]; // newest first: place xy, when passed, how hard
 float4 _PlantTrod[MOVERS_N * WAY_N];// heading, when last trodden, how far down
 float4 _PlantGiveClock;             // now, reach, reach at full swing, parting
-float4 _PlantGiveLook;              // x: the ragged upper edge, world units
+float4 _PlantGiveLook;              // x: the ragged upper edge, world units; y: how many are near
 float4 _GiveSwing;                  // tip metres, radians a second, 1 / settle seconds, nod
 float4 _GivePress;                  // press share, press time share, patch middle up the screen, 1 / wind scale
 float4 _GivePart;                   // 0 whole field, 1 behind a mover, 2 before him; y which mover
@@ -41,7 +41,8 @@ bool PlantDrawnHere(float2 root, float stands)
     if (part == 2) return PlantShares((int)_GivePart.y, root);
     if (stands < GIVE_STANDS - 0.5) return part == 0;
     int owner = -1; float back = -1e9;
-    [loop] for (int m = 0; m < MOVERS_N; m++)
+    int movers = min((int)_PlantGiveLook.y, MOVERS_N);
+    [loop] for (int m = 0; m < movers; m++)
         if (PlantShares(m, root) && _PlantMover[m].w > back) { back = _PlantMover[m].w; owner = m; }
     return part == 0 ? owner < 0 : owner == (int)_GivePart.y;
 }
@@ -90,7 +91,8 @@ float2 PlantGive(float2 corner, float2 root, float z, float heightM)
     float now = _PlantGiveClock.x, reach = _PlantGiveClock.y, wide = _PlantGiveClock.z;
     float best = -1, force = 0, since = 0, press = 0;
     float2 way = float2(0, 0), aside = float2(0, 0), trodAside = float2(0, 0);
-    [loop] for (int m = 0; m < MOVERS_N; m++)
+    int movers = min((int)_PlantGiveLook.y, MOVERS_N);
+    [loop] for (int m = 0; m < movers; m++)
     {
         float4 mover = _PlantMover[m];
         float halfWidth = _PlantMoverBody[m].z;
