@@ -262,7 +262,7 @@ namespace HiddenHarbours.UI
             _panel.anchorMin = new Vector2(0f, 1f);
             _panel.anchorMax = new Vector2(0f, 1f);
             _panel.pivot = new Vector2(0f, 1f);
-            _panel.anchoredPosition = InteractPopupLayout.PanelAnchoredPosition();
+            _panel.anchoredPosition = InteractPopupLayout.PanelAnchoredPosition(HudScreen.Width, HudScreen.Height);
             _panel.sizeDelta = InteractPopupLayout.PanelSize();
 
             // The DRAWN bubble: a one-line speech bubble hung off the frame's right edge, as wide as its

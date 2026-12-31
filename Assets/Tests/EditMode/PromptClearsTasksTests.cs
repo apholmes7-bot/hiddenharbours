@@ -93,7 +93,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             // What the canvas is told agrees with the rect proved above.
             float scale = HudBandLayout.ScaleFactor(s.x, s.y);
-            Vector2 homeAt = InteractPopupLayout.PanelAnchoredPosition();
+            Vector2 homeAt = InteractPopupLayout.PanelAnchoredPosition(s.x, s.y);
             Vector2 placedAt = InteractPopupLayout.PanelAnchoredPosition(in covered, note, s.x, s.y);
             Assert.AreEqual(panel.x - home.x, (placedAt.x - homeAt.x) * scale, Eps, $"{at} — anchored x");
             Assert.AreEqual(panel.y - home.y, (placedAt.y - homeAt.y) * scale, Eps, $"{at} — anchored y");
@@ -113,6 +113,63 @@ namespace HiddenHarbours.Tests.EditMode
                     foreach (HelmDashDef dash in HelmOwnTillerTests.OwnCards())
                         AssertClear(dash.Id, HelmOwnTillerTests.Footprint(dash, cfg, s), lines, s);
                 }
+            }
+        }
+
+        [Test]
+        public void OnEveryShapeOfScreen_TheSignAndTheList_AreOnIt_AndOffTheNote()
+        {
+            var shapes = new[]
+            {
+                new Vector2Int(640, 480), new Vector2Int(1600, 1200), new Vector2Int(1280, 800), new Vector2Int(1920, 1200),
+                new Vector2Int(1280, 720), new Vector2Int(1920, 1080), new Vector2Int(2560, 1080), new Vector2Int(3440, 1440),
+                new Vector2Int(3840, 1080), new Vector2Int(5120, 1440),
+            };
+            float question = InteractChooserLayout.HeadingHeight(2);
+            foreach (Vector2Int s in shapes)
+            {
+                float scale = HudBandLayout.ScaleFactor(s.x, s.y);
+                for (int lines = 0; lines <= QuestPanelLayout.MaxLines; lines++)
+                {
+                    Rect note = lines == 0 ? default : Note(lines, HelmFootprintArea.None, s);
+                    Rect sign = InteractPopupLayout.PanelScreenRect(HelmFootprintArea.None, note, s.x, s.y);
+                    sign.xMin = sign.xMax - InteractPopupLayout.MaxBubbleWidth * scale;     // its longest words
+                    Vector2 at = InteractPopupLayout.PanelAnchoredPosition(HelmFootprintArea.None, note, s.x, s.y);
+                    OnTheScreenOffTheNote("the sign", sign, note, s);
+                    OnTheScreenOffTheNote("six rows", ListPx(at, GameConfig.DefaultInteractChooserMaxRows, 0f, scale, s), note, s);
+                    OnTheScreenOffTheNote("a question", ListPx(at, 2, question, scale, s), note, s);
+                }
+            }
+        }
+
+        private static Rect ListPx(Vector2 popup, int rows, float heading, float scale, Vector2Int s)
+        {
+            float width = InteractChooserLayout.MaxPanelWidth;
+            Vector2 at = InteractChooserLayout.PanelAnchoredPosition(popup, rows, width, heading);
+            float tall = InteractChooserLayout.PanelHeight(rows) + heading;
+            return new Rect(at.x * scale, s.y + (at.y - tall) * scale, width * scale, tall * scale);
+        }
+
+        private static void OnTheScreenOffTheNote(string what, Rect box, Rect note, Vector2Int s)
+        {
+            string at = $"{Name(s)}: {what} {box}, note {note}";
+            Assert.GreaterOrEqual(box.xMin, 0f, at);
+            Assert.LessOrEqual(box.xMax, s.x, at);
+            Assert.GreaterOrEqual(box.yMin, 0f, at);
+            Assert.LessOrEqual(box.yMax, s.y, at);
+            Assert.IsFalse(Shrunk(box).Overlaps(note), at);
+        }
+
+        [Test]
+        public void AtSixteenByNine_TheCornerIsWhereItAlwaysWas_ToTheBit()
+        {
+            foreach (Vector2Int s in new[] { new Vector2Int(1280, 720), new Vector2Int(1600, 900), new Vector2Int(1920, 1080),
+                                             new Vector2Int(2560, 1440), new Vector2Int(3840, 2160) })
+            {
+                Assert.AreEqual(new Vector2(964f, -650f), InteractPopupLayout.PanelAnchoredPosition(s.x, s.y), Name(s));
+                float scale = HudBandLayout.ScaleFactor(s.x, s.y);
+                Assert.AreEqual(new Rect(964f * scale, s.y - 650f * scale - 54f * scale, 300f * scale, 54f * scale),
+                                InteractPopupLayout.PanelScreenRect(s.x, s.y), Name(s));
             }
         }
 
@@ -153,7 +210,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.AreEqual(before, after, $"{Name(s)}, {covered}: no note, no change (bit-exact)");
                 }
 
-                Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition(),
+                Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition(s.x, s.y),
                                 InteractPopupLayout.PanelAnchoredPosition(HelmFootprintArea.None, default, s.x, s.y),
                                 $"{Name(s)}: nothing covered, no note: home");
                 Assert.AreEqual(InteractPopupLayout.PanelScreenRect(s.x, s.y),

@@ -445,6 +445,58 @@ namespace HiddenHarbours.Tests.UI.EditMode
             finally { HudScreen.Reset(); ActiveControlDevice.Reset(); Object.DestroyImmediate(go); }
         }
 
+        // 4:3, 16:10, 16:9, 21:9 and 32:9.
+        private static readonly Vector2Int[] Shapes =
+        {
+            new Vector2Int(640, 480), new Vector2Int(1600, 1200), new Vector2Int(1280, 800), new Vector2Int(1920, 1200),
+            new Vector2Int(1280, 720), new Vector2Int(1920, 1080), new Vector2Int(2560, 1080), new Vector2Int(3440, 1440),
+            new Vector2Int(3840, 1080), new Vector2Int(5120, 1440),
+        };
+
+        [Test]
+        public void TheList_StandsWholeOnEveryShapeOfScreen(
+            [ValueSource(nameof(Shapes))] Vector2Int screen,
+            [Values(ControlDevice.KeyboardMouse, ControlDevice.Gamepad)] ControlDevice device)
+        {
+            HudScreen.Override(screen);
+            InteractChooserView view = NewView(device, out GameObject go);
+            try
+            {
+                string question = AssetDatabase.FindAssets("t:HomeDef")
+                    .Select(g => HomeDoor.QuestionFor(AssetDatabase.LoadAssetAtPath<HomeDef>(AssetDatabase.GUIDToAssetPath(g))))
+                    .OrderByDescending(q => q.Length).First();
+                Assert.Greater(InteractChooserLayout.HeadingLines(question).Length, 1, "a question of two lines: " + question);
+                Ask(question);
+                view.Tick();
+                IsSeen(view, question, screen);
+                InteractChooser.Cancel();
+                _frame++;
+                view.Tick();
+
+                // As many rows as the game shows, every one as long as a row may be.
+                _door.VerbLabel = _lid.VerbLabel = _bench.VerbLabel = new string('w', InteractChooserLayout.MaxRowCharacters);
+                for (int i = 0; i < GameConfig.DefaultInteractChooserMaxRows; i++)
+                    Interactables.Register(new Fake { Id = "e." + i, WorldPosition = new Vector2(1f + 0.02f * i, 0.1f), VerbLabel = _door.VerbLabel });
+                OpenAndAdvance();
+                view.Tick();
+                Assert.AreEqual(GameConfig.DefaultInteractChooserMaxRows, InteractChooser.Rows.Count);
+                Assert.AreEqual(InteractChooserLayout.MaxPanelWidth, view.ShownWidth, InteractChooserLayout.Kit, "the widest it gets");
+                IsOnTheScreen(view, screen);
+            }
+            finally { HudScreen.Reset(); ActiveControlDevice.Reset(); Object.DestroyImmediate(go); }
+        }
+
+        private static void IsOnTheScreen(InteractChooserView view, Vector2Int screen)
+        {
+            string where = $"{screen.x} x {screen.y}: {Within(view.ShownPanel)}";
+            Rect panel = Within(view.ShownPanel);
+            float s = HudBandLayout.ScaleFactor(screen.x, screen.y);
+            Assert.GreaterOrEqual(panel.xMin * s, 0f, where);
+            Assert.LessOrEqual(panel.xMax * s, screen.x, where);
+            Assert.LessOrEqual(panel.yMax, 0f, "the frame's top is on the screen: " + where);
+            Assert.GreaterOrEqual(panel.yMin * s, -screen.y, "and its foot: " + where);
+        }
+
         [Test]
         public void WithNoQuestion_TheListIsThePanelItAlwaysWas_EvenAfterOneThatAsked()
         {
@@ -489,7 +541,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 Assert.AreEqual(fresh.ShownPanel.sizeDelta, view.ShownPanel.sizeDelta, "the same width and height");
                 Assert.AreEqual(fresh.ShownPanel.anchoredPosition, view.ShownPanel.anchoredPosition, "in the same place");
                 Assert.AreEqual(InteractChooserLayout.PanelHeight(3), view.ShownPanel.sizeDelta.y, 0.001f);
-                Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition().y - InteractPopupLayout.PanelHeight,
+                Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition(HudScreen.Width, HudScreen.Height).y - InteractPopupLayout.PanelHeight,
                     Within(view.ShownPanel).yMin, 1f, "on the popup's foot");
                 for (int i = 0; i < 3; i++)
                     Assert.AreEqual(InteractChooserLayout.TextAnchoredPosition(i),
