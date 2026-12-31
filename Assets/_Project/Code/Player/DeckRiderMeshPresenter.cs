@@ -1091,7 +1091,8 @@ namespace HiddenHarbours.Player
             CarryNow(out ICarrier hands);   // loads the table once; the same hands the carry stance reads
             bool held = TwoHandCarryClips.OneThingInBothHands(hands);
             IsoCharacterSprite character = stand.FigureCharacter;
-            bool moving = character != null && character.Gait != CharacterGait.Idle;
+            // The last of the step that brought him to it is not a step away from it.
+            bool moving = character != null && character.Gait != CharacterGait.Idle && !(_handActs != null && _handActs.HasBothHandsOnIt);
             CharacterSkinDef skin = ResolveSkin(stand);
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d;
             string lift = _carryPoses != null ? _carryPoses.TwoHandLiftState : null;

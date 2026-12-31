@@ -66,7 +66,8 @@ namespace HiddenHarbours.Player
         {
             HandActDef def = _def != null ? _def : HandActDef.Shipped;
             if (def == null || _run.Active || !isActiveAndEnabled || atContact == null) return false;
-            bool both = reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing);
+            // A long fish needs both hands free, and hangs from one of them by the jaw: that one takes it.
+            bool both = reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing) && reach.Thing is not CarriableCatch;
             if (!def.TryRow(reach.Place, both, out HandActDef.Row row)) return false;
 
             _feet = FeetNow;
@@ -167,8 +168,12 @@ namespace HiddenHarbours.Player
 
             if (_run.Bending && !wasBending) TurnToIt();
             Walk(left);
-            if (deed != null) deed(ActorNow());
+            if (deed == null) return;
+            _metOn = Time.frameCount;
+            deed(ActorNow());
         }
+
+        private int _metOn = -1;
 
         // ---- his feet ------------------------------------------------------------------------------
 
@@ -292,6 +297,12 @@ namespace HiddenHarbours.Player
         // ---- the picture ---------------------------------------------------------------------------
 
         public bool HasBodyPerformance => _run.Bending && !string.IsNullOrEmpty(_run.ClipKey);
+
+        /// <summary>He stands at a load for both his arms and is lifting it or setting it down.</summary>
+        internal bool HasBothHandsOnIt => _run.Active && _run.Hand == CarryHandSide.Both && _run.Now != HandActRun.Stage.Coming;
+
+        /// <summary>The one frame a load is his and the lift is not drawn yet: it still stands where it stood.</summary>
+        internal bool OnlyNowTookIt => HasBothHandsOnIt && _run.Reach.Move == HandMove.Take && Time.frameCount == _metOn;
 
         /// <summary>The body's frame of the reach. False = this skin has no such clip: he stands, and the thing
         /// still waits for its moment.</summary>
