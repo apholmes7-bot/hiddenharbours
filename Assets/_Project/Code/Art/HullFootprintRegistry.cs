@@ -36,6 +36,8 @@ namespace HiddenHarbours.Art
 
         static readonly Vector4[] s_A = new Vector4[MaxHulls];
         static readonly Vector4[] s_B = new Vector4[MaxHulls];
+        static readonly int Contact = Shader.PropertyToID("_HHHullContact");
+        static readonly Vector4[] s_Contact = new Vector4[MaxHulls];
         static readonly float[] s_Rank = new float[MaxHulls];
         static int s_Count;
         static int s_Frame = -1;
@@ -49,7 +51,7 @@ namespace HiddenHarbours.Art
         /// keeps its slot. Returns false when she got no slot or her shape is degenerate.
         /// </summary>
         public static bool Publish(Vector2 centre, Vector2 halfLength, Vector2 halfBeam,
-                                   float clearMeters, float softMeters, float rank)
+                                   float clearMeters, float softMeters, float rank, float rough = 0f, float bowRipple = 0f)
         {
             RollFrame();
             if (!Pack(centre, halfLength, halfBeam, clearMeters, softMeters, out Vector4 a, out Vector4 b))
@@ -66,6 +68,7 @@ namespace HiddenHarbours.Art
             }
             s_A[slot] = a;
             s_B[slot] = b;
+            s_Contact[slot] = new Vector4(rough, bowRipple, halfLength.magnitude, halfBeam.magnitude);
             s_Rank[slot] = rank;
             Upload();
             return true;
@@ -130,6 +133,7 @@ namespace HiddenHarbours.Art
 
         static void Upload()
         {
+            Shader.SetGlobalVectorArray(Contact, s_Contact);
             Shader.SetGlobalVectorArray(FootprintA, s_A);
             Shader.SetGlobalVectorArray(FootprintB, s_B);
             Shader.SetGlobalFloat(FootprintCount, s_Count);

@@ -182,6 +182,22 @@ namespace HiddenHarbours.Art
             return 1f + (sunUp - 1f) * Saturate(strength);
         }
 
+        /// <summary>Seabed only. Reach is the existing SeaReach01 result in [0,1].</summary>
+        public static float ShelteredPattern(float pattern, float seaReach, float shelter)
+        {
+            if (shelter > 0f && seaReach < 1f)
+                pattern *= 1f - Saturate(shelter) * (1f - seaReach);
+            return pattern;
+        }
+
+        /// <summary>White means sunlit, including outside the mask and when unbound.</summary>
+        public static float ShadowedPattern(float pattern, float maskRed, float shadow)
+        {
+            if (shadow > 0f && maskRed < 1f)
+                pattern *= 1f - Saturate(shadow);
+            return pattern;
+        }
+
         /// <summary>
         /// C2a: attenuate the light nets with the seabed's per-channel, down-and-back law.
         /// Use real column depth (not the caustic placement bias), and band before blending.

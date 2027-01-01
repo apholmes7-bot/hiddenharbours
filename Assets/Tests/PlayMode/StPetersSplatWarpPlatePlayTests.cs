@@ -622,7 +622,9 @@ namespace HiddenHarbours.Tests.PlayMode
                     {
                         Material[] mats = r.sharedMaterials;
                         for (int m = 0; m < mats.Length; m++)
-                            if (mats[m] != null) full.DrawRenderer(r, mats[m], m, -1);
+                            // The sea's material also carries the passes of the sea shaded once: it is priced as its
+                            // mesh pass alone. Any other material has no such pass (-1) and is drawn whole.
+                            if (mats[m] != null) full.DrawRenderer(r, mats[m], m, mats[m].FindPass("HHWaterDisplaced"));
                     }
                 }
                 for (int s = 0; s < GpuWarmSamples + GpuSamples; s++)

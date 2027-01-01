@@ -181,7 +181,7 @@ namespace HiddenHarbours.Art
 
         [Tooltip("How much of its darkness a shadow on water keeps at ANY sun height (1 = as on land). " +
                  "Multiplies the low-sun fade above.")]
-        [Range(0f, 1f)] [SerializeField] private float _waterAlpha = 0.7f;
+        [Range(0f, 1f)] [SerializeField] private float _waterAlpha = 0.85f;
 
         [Tooltip("How much the ripples break a shadow on water into dashes along the wave rows (0 = a " +
                  "solid shade, 1 = every lit dash fully lit).")]

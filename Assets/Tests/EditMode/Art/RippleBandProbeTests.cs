@@ -91,6 +91,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             _sea.SetFloat("_PaletteGradeStrength", 0f);   // the guard-rail would compress the deltas
             _sea.SetFloat("_ObjectReflectStrength", 0f);
             _sea.SetFloat("_RippleStrength", 0f);         // the SHIPPED state
+            // The patch mask (Water.mat carries it on) leaves quiet water across much of this small quad, so
+            // it would measure where the patches fall, not whether the band reaches the surface. The
+            // patches have their own pins in WaterRippleTests; here the band is drawn whole.
+            _sea.SetVector("_RipplePatch", new Vector4(0f, 0.15f, 0.5f, 0.12f));
+            // The broken ripples (Water.mat carries them on) stagger the band's crests along their length, which on
+            // this small quad measures where the seams fall in the same way. They have their own pins in
+            // OpenSeaSecondPassTests; here the band is drawn as one train.
+            _sea.SetVector("_RippleBreak", new Vector4(0f, 1.2f, 0.45f, 0.3f));
 
             _seaGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
             _seaGo.name = "ProbeSea";
@@ -195,7 +203,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // suppresses the signal, so the fixture's first draw must not be one a claim rests on.
             Shoot(null);
 
-            // (0) THE SHIPPED STATE: _RippleStrength is 0 in Water.mat, so the whole block is skipped.
+            // (0) THE OFF STATE: this fixture's own material sits at the shader's default _RippleStrength 0
+            // (the base Water.mat has carried the band dialled in since 11-21), so the whole block is skipped.
             Color32[] off = Shoot("0-shipped-off");
 
             // ---- the temporal noise floor, sampled first -----------------------------------------

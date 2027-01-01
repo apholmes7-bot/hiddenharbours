@@ -324,7 +324,7 @@ Shader "Hidden/HiddenHarbours/FoamBufferAdvect"
                 float band    = max(_WaveFetchParams2.x, 1e-3);                                        \
                 float open = 0.0;                                                                      \
                 float blocked = 1.0;                                                                   \
-                [unroll]                                                                               \
+                [loop]                                                                                 \
                 for (int fi = 1; fi <= FETCH_MARCH_STEPS; fi++)   /* FIXED bound — never a variable */ \
                 {                                                                                      \
                     float2 fp = FetchPixelize(worldXY + upwind * (stepLen * fi));                       \
@@ -412,7 +412,7 @@ Shader "Hidden/HiddenHarbours/FoamBufferAdvect"
                 float contiguous = 1.0;
                 float age = 0.0;
                 float seconds = 0.0;
-                [unroll]
+                [loop]
                 for (int si = 1; si <= SURF_MARCH_STEPS; si++)  // FIXED bound — never a variable
                 {
                     float2 sp = FetchPixelize(worldXY + back * (stepLen * si));
@@ -610,7 +610,7 @@ Shader "Hidden/HiddenHarbours/FoamBufferAdvect"
                 float fs = max(freqScale, 1e-3);
                 float g = max(_BreakerParams.z, 0.0);
                 float height = 0.0;
-                [unroll]
+                [loop]
                 for (int i = 0; i < WAVE_MAX_TRAINS; i++)          // FIXED bound; the count masks inside
                 {
                     float amplitude = trains[i].w;
@@ -694,7 +694,7 @@ Shader "Hidden/HiddenHarbours/FoamBufferAdvect"
                 float transmission = SwellHarbourTransmission(worldXY) \
                                    * SwellBasinTransmission(worldXY, _WaveSwellCove); \
                 if (transmission <= 0.0) return 0.0; \
-                [unroll] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
+                [loop] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
                 { \
                     float2 p = FetchPixelize(worldXY + _WaveSwell.yz * (_WaveSwell.w * si)); \
                     transmission *= smoothstep(0.0, _WaveSwellBand, _WaterLevel - ELEV_FN(p)); \

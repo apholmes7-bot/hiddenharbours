@@ -216,6 +216,31 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
+        public void ADeckDrawnPastItsOutline_TellsTheMirror_SoItsTopNeverHangsDownTheWater()
+        {
+            var pier = AssetDatabase.LoadAssetAtPath<UndersideDef>(DefFolder + "/UndersideStPetersPier.asset");
+            Assert.GreaterOrEqual(pier.DrawnPastDeckMetres, 0.244f, "the pier's picture runs on 0.244 m past the deck at its head");
+            Assert.LessOrEqual(pier.DrawnPastDeckMetres, 0.35f, "and no further: a pile standing beside it still reflects");
+            var atlas = new Texture2D(16, 16, TextureFormat.RGBA32, false);
+            UndersideDef past = MakeDef(atlas, 4);
+            try
+            {
+                past.DrawnPastDeckMetres = 0.25f;
+                var surfaces = new IStandableSurface[] { RectDeck(0f, 2f, past), RectDeck(8f, 2f, null) };
+                var a = new Vector4[4]; var b = new Vector4[4]; var h = new Vector4[4]; var u = new Vector4[4];
+                Texture2D bound = null;
+                Assert.AreEqual(2, CalmMirrorMath.PackTops(surfaces, View, 0.5f, new Vector2[16], new float[16], a, b, h, u, ref bound));
+                Assert.AreEqual(0.25f, h[0].w, "the overhang reaches the mirror");
+                Assert.AreEqual(0f, h[1].w, "a deck that names none packs as before");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(past); UnityEngine.Object.DestroyImmediate(atlas); }
+            string shader = File.ReadAllText(MirrorShader).Replace("\r\n", "\n");
+            StringAssert.Contains("float runOn = _CalmMirrorTopH[ti].w;", shader);
+            StringAssert.Contains("TopColumnRunOn(ti, flipX, runOn, endLo, endHi)", shader);
+            StringAssert.Contains("float w = saturate(strength * water * stand * (1.0 - brk) * reach * endFade);", shader);
+        }
+
+        [Test]
         public void ADeckThatNamesAnUnderside_PacksItsCell_AndOnlyOneSheetIsEverLaid()
         {
             var atlas = new Texture2D(16, 16, TextureFormat.RGBA32, false);

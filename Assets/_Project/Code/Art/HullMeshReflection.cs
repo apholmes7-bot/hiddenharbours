@@ -234,6 +234,8 @@ namespace HiddenHarbours.Art
         /// <summary>Every enabled mesh figure, ashore or aboard.</summary>
         internal static IReadOnlyList<IsoCharacterFigureRenderer> Figures => s_Figures;
         internal static int Count => s_Hulls.Count;
+        /// <summary>One of them (0 to <see cref="Count"/>): every hull drawn from a mesh.</summary>
+        internal static IsoFacetHullRenderer HullAt(int i) => s_Hulls[i];
         /// <summary>Whether the mesh mirror pass has anything to draw for this camera: a hull, or (only while the
         /// calm mirror runs) a figure standing ashore.</summary>
         internal static bool HasSubjects => s_Hulls.Count > 0 || (CalmMirror.Active && HasAshoreFigure());

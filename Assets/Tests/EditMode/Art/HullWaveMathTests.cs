@@ -688,6 +688,66 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void AMotorBoatsTrail_IsLaidByTheMetre_AsFullAtAnySpeed()
+        {
+            HullWaveSettings s = S;
+            const float radius = 1.2f, dt = 0.02f;
+            float slow = 0f, fast = 0f;
+            // What one spot is given while 1.5 radii of way go over it.
+            for (float way = 0f; way < 1.5f * radius; way += 2f * dt) slow += HullWaveMath.MotorTrailDeposit(1f, 2f * dt, radius, in s);
+            for (float way = 0f; way < 1.5f * radius; way += 8f * dt) fast += HullWaveMath.MotorTrailDeposit(1f, 8f * dt, radius, in s);
+            Assert.AreEqual(s.MotorVTrailCover, slow, 0.08f);
+            Assert.AreEqual(slow, fast, 0.1f, "a fast hull leaves as full a trail as a slow one");
+            Assert.AreEqual(0f, HullWaveMath.MotorTrailDeposit(1f, 0f, radius, in s), "lying still she lays nothing");
+        }
+
+        [Test]
+        public void AMotorBoatsTrailOpensAstern_ARowedHullsDoesNot_AndAtZeroNothingChanges()
+        {
+            HullWaveSettings s = S;
+            Assert.AreEqual(s.MotorVTrailFan, HullWaveMath.FoamFanFraction(0.8f, true, in s));
+            Assert.AreEqual(HullWaveMath.FoamFanFraction(0.8f, in s), HullWaveMath.FoamFanFraction(0.8f, false, in s));
+            s.MotorVTrailFan = 0f;
+            s.MotorVWavelengthPerMetreLength = 0f;
+            Assert.AreEqual(HullWaveMath.FoamFanFraction(0.8f, in s), HullWaveMath.FoamFanFraction(0.8f, true, in s));
+            Assert.AreEqual(s.MaxWavelengthPerMetreLength, HullWaveMath.ForMotor(in s).MaxWavelengthPerMetreLength);
+        }
+
+        [Test]
+        public void BehindASmallMotorBoat_TheTrailLiesThinner_BehindABigOneNot()
+        {
+            HullWaveSettings s = S;
+            foreach (float small in new[] { 4.5f, 5.2f, 7f })
+                Assert.AreEqual(s.MotorVSmallHullTrail, HullWaveMath.SmallHullTrailShare(small, in s), 1e-4f);
+            foreach (float big in new[] { 9.4f, 12.9f, 14.6f })
+                Assert.AreEqual(1f, HullWaveMath.SmallHullTrailShare(big, in s), 1e-4f);
+            s.MotorVSmallHullTrail = 1f;
+            Assert.AreEqual(1f, HullWaveMath.SmallHullTrailShare(5f, in s), 1e-4f);
+        }
+
+        [Test]
+        public void AHullUnderSail_LeavesANarrowTrail_AndTheAssetHoldsTheSameDials()
+        {
+            HullWaveSettings s = S;
+            Assert.That(s.SailTrailWidth, Is.InRange(0.1f, 0.6f));
+            string asset = File.ReadAllText(Path.Combine(Application.dataPath, "..", ConfigPath));
+            foreach (var (name, value) in new[] { ("MotorVTrailCover", s.MotorVTrailCover), ("MotorVTrailFan", s.MotorVTrailFan),
+                ("MotorVSmallHullTrail", s.MotorVSmallHullTrail), ("MotorVSmallHullMetres", s.MotorVSmallHullMetres), ("SailTrailWidth", s.SailTrailWidth), ("MotorVWavelengthPerMetreLength", s.MotorVWavelengthPerMetreLength),
+                ("MotorVCrestFoam", s.MotorVCrestFoam), ("MotorVCrestFoamMetres", s.MotorVCrestFoamMetres), ("FoamFlecks", s.FoamFlecks) })
+                StringAssert.Contains(name + ": " + value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "\n", asset.Replace("\r\n", "\n"));
+
+            var hull = new GameObject("hull");
+            try
+            {
+                HullsUnderSail.Set(hull, true);
+                Assert.IsTrue(HullsUnderSail.Contains(hull));
+                HullsUnderSail.Set(hull, false);
+                Assert.IsFalse(HullsUnderSail.Contains(hull));
+            }
+            finally { Object.DestroyImmediate(hull); }
+        }
+
+        [Test]
         public void TheWakesFoam_IsTheSeasFoam_NotAPieceOfItsOwn()
         {
             // The owner, 2026-11-19: "wake foam should be the same as any foam, not a drawn special piece
@@ -701,7 +761,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                                    System.StringComparison.Ordinal);
             Assert.Greater(join, 0, "the crests' foam does not join the shared foam mat");
             Assert.Greater(tear, join, "the crests' foam must be torn and shaped with the churn, not after it");
-            StringAssert.Contains("WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);", src);
+            StringAssert.Contains("WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam,", src);
             StringAssert.DoesNotContain("lerp(col.rgb, _FoamColor.rgb, hwFoam", src,
                 "the hull waves must not draw a foam white of their own");
 

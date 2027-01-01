@@ -149,6 +149,36 @@ namespace HiddenHarbours.Art
 
         private Renderer _flatRenderer;
         private MaterialPropertyBlock _mpb;
+        private static readonly int GridSnapId = Shader.PropertyToID("_ArtGridSnap");
+        private static readonly int CellSnapId = Shader.PropertyToID("_ArtCellSnap");
+        private static readonly int GroundSnapId = Shader.PropertyToID("_ArtCellGround");
+        private static readonly int ArtPpuId = Shader.PropertyToID("_PixelsPerUnit");
+
+        // Defaults and presets that paint continuous water always use native shading.
+        internal float ShownCellPpu
+        {
+            get
+            {
+                var m = _displacedMaterial;
+                if (!m || !m.HasProperty(CellSnapId)) return 0;
+                float snap = _mpb.HasFloat(GridSnapId) ? _mpb.GetFloat(GridSnapId) : m.GetFloat(GridSnapId);
+                float cell = (_mpb.HasVector(CellSnapId) ? _mpb.GetVector(CellSnapId) : m.GetVector(CellSnapId)).x;
+                float ground = (_mpb.HasVector(GroundSnapId) ? _mpb.GetVector(GroundSnapId) : m.GetVector(GroundSnapId)).x;
+                if (snap <= .5f || cell <= .5f || ground <= .5f) return 0;
+                return _mpb.HasFloat(ArtPpuId) ? _mpb.GetFloat(ArtPpuId) : m.GetFloat(ArtPpuId);
+            }
+        }
+        // The shaded-once draw is one triangle over the screen with the chunks' own material and block.
+        internal Material ShownMaterial => _displacedMaterial;
+        internal bool ReadShownBlock(MaterialPropertyBlock into)
+        {
+            if (_chunkRenderers.Count == 0 || !_chunkRenderers[0]) return false;
+            // A block on the material slot wins over the renderer's own, as it does when a chunk draws itself.
+            _chunkRenderers[0].GetPropertyBlock(into, 0);
+            if (into.isEmpty) _chunkRenderers[0].GetPropertyBlock(into);
+            return true;
+        }
+
         private Material _displacedMaterial;
         private Material _runtimeOverlayMaterial;   // only when _overlayMaterial was left empty
         private GameObject _meshRoot;

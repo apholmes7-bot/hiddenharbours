@@ -152,6 +152,10 @@ namespace HiddenHarbours.Art
         /// <summary>True when the picture's retained heights are measured DOWN from its lip (a negative datum
         /// shift): a ladder or fender string hung from a deck, not a face standing up from the bed.</summary>
         public bool HangsFromItsLip => _heightTexture != null && _heightDecode.z < 0f;
+        /// <summary>The picture of its retained heights and how to read it, for what asks where the water stands on
+        /// it now. Null for a face that has none.</summary>
+        public Texture2D HeightTexture => _heightTexture;
+        public Vector3 HeightDecode => _heightDecode;
         /// <inheritdoc cref="_dressing"/>
         public TidalFaceDressing Dressing => _dressing;
 

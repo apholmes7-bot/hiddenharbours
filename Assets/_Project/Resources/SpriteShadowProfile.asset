@@ -36,7 +36,7 @@ MonoBehaviour:
   _hullWaterLowSunAlpha: 0.25
   _hullWaterFullSunElevation: 0.6
   _waterMaxLength: 0.6
-  _waterAlpha: 0.7
+  _waterAlpha: 0.85
   _waterBreakup: 0.6
   _waterBreakupGrid: {x: 32, y: 3, z: 7}
   _aloftMaxLength: 0.35

@@ -1233,6 +1233,10 @@ namespace HiddenHarbours.Core
         public static GaleLookSettings GaleLook =>
             Config != null ? Config.GaleLook : GaleLookSettings.Default;
 
+        /// <summary>How a sea breaks on what stands or floats in it, same contract as <see cref="BoatLoad"/>.
+        /// Pictures only.</summary>
+        public static SplashSettings Splash => Config != null ? Config.Splash : SplashSettings.Usual;
+
         /// <summary>The SEA-YAW policy (the wind and the sea turn a hull's head), same contract as
         /// <see cref="HullTrim"/>: the <c>Config != null</c> discipline and resolved per read, so the
         /// sliders move the next tick. Falls back to <see cref="SeaYawSettings.Default"/> with no config

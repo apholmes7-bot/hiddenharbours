@@ -68,17 +68,30 @@ Material:
     - _ArtGridSnap: 1
     - _CapAgeStrength: 1
     - _DepthBandDitherWin: 0.5
+    - _PondDepthSoftening: 0.75
+    - _StillBandWander: 0.14
+    - _PondShadowRelief: 0.15
+    - _PondShadowWeather: 1
+    - _CreekShadowKeep: 0.62
+    - _PondRainShadowKeep: 0.52
+    - _PondRainShadowReach: 0.1
+    - _PondTuftDensity: 0.52
+    - _PondTuftVariation: 1
+    - _CreekDepthSoftening: 0.75
+    - _CreekBankReach: 32
+    - _CreekBankLevel: 2.2
     - _DepthDitherWashMute: 1
     - _MirrorForm: 1
-    - _MirrorSheen: 0.3125
+    - _MirrorSheen: 0.278
     - _MirrorTiltScale: 6
-    - _BeamLitStrength: 1.6
+    - _MirrorTiltSoft: 1
+    - _BeamLitStrength: 1.2
     - _AbsorptionBands: 6
     - _FloorFadeOneTone: 1
     - _FloorFadeTint: 0.15
-    - _BeamReliefMaxGain: 2.5
+    - _BeamReliefMaxGain: 2
     - _BeamReliefMinElevation: 0.15
-    - _BeamReliefStrength: 1
+    - _BeamReliefStrength: 1.4
     - _BoatLightBrighten: 2.5
     - _BoatLightGain: 0.5
     - _BoatLightTintAmount: 0.25
@@ -91,13 +104,17 @@ Material:
     - _CausticDepth: 1.4
     - _CausticScale: 0.9
     - _CausticShallowBias: 0
+    - _CausticShadow: 1
+    - _CausticShelter: 0.62
     - _CausticTexStrength: 0.78
     - _Chop: 0.12
     - _CloudDriftSpeed: 0.06
+    - _CloudCameraShare: 0.4
+    - _CloudMoonlitVis: 1
     - _CloudScale: 0.06
     - _CloudSoftness: 0.6
     - _CloudTones: 0
-    - _CloudStrength: 0.5
+    - _CloudStrength: 0.15
     - _CrossSwellScale: 0.16
     - _CrossSwellSpeed: 0.025
     - _DeepBlueStart: 0.25
@@ -110,16 +127,17 @@ Material:
     - _DriftLineSeaStateHi: 0.6
     - _DriftLineSeaStateLo: 0.05
     - _DriftLineSpeed: 0.5
-    - _DriftLineStrength: 0.35
+    - _DriftLineStrength: 0.2
     - _DriftLineCut: 0.5
     - _DriftLineEdgeCut: 0.25
     - _DriftLineEdgeTone: 0.5
     - _DriftLineTones: 0
     - _DriftLineConvergence: 0.5
     - _DriftLineStretch: 5
+    - _EnvelopeBandDitherWin: 0
     - _EnvelopeBandPatchMin: 0.5
     - _EnvelopeBandPatchScale: 0.025
-    - _EnvelopeBandWarp: 0.18
+    - _EnvelopeBandWarp: 0.27
     - _FbmDriftSpeed: -0.12
     - _FbmGateHi: 1
     - _FbmGateLo: 0.452
@@ -152,10 +170,10 @@ Material:
     - _FoamWidth: 1.74
     - _HeightMax: 6
     - _HeightMin: -4
-    - _MoonGlitter: 1
+    - _MoonGlitter: 2
     - _MoonGlitterLength: 9
     - _MoonSize: 1.2
-    - _MoonStrength: 0.9
+    - _MoonStrength: 1.8
     - _NightSoftness: 0.3
     - _NightStart: 0.35
     - _NoiseScale: 0.35
@@ -180,10 +198,17 @@ Material:
     - _PixelsPerUnit: 32
     - _RainIntensity: 0
     - _RainRingDensity: 0.35
+    - _RainRingSeaBoost: 0.25
     - _RainRingScale: 6
+    - _RainRingSpan: 3
+    - _RainRingAspect: 0.53
+    - _RainRingGlint: 0.22
+    - _RainRingTones: 4
+    - _RainRingArcSpread: 1
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.6
-    - _RippleStrength: 0.25
+    - _RippleDitherWin: 0
+    - _RippleStrength: 0.36
     - _ReflectionChopScatter: 1.5
     - _ReflectionFadeChop: 0.6
     - _ReflectionSkyTint: 0.85
@@ -235,6 +260,7 @@ Material:
     - _LowSunWakeHold: 0.6
     - _SunSideStrength: 1.7
     - _SurfAgeStrength: 1
+    - _SurfArrivalCover: 0.1
     - _SurfBandDither: 0.7
     - _SurfBands: 4
     - _SurfBarrelBodyDark: 0.6
@@ -259,6 +285,7 @@ Material:
     - _SurfSheetSweepFromMetres: 10
     - _SurfSheetSweepMps: 5
     - _SurfSheetSweepUpMps: 1
+    - _SurfShoreLook: 1
     - _SurfStrength: 1
     - _SurfSupersedeFringe: 1
     - _SurfSwellYield: 1
@@ -336,6 +363,8 @@ Material:
     - _WindChop: 0.07
     - _WindChopScale: 0.7
     - _WindChopSpeed: 0.09
+    - _CapCrestSpan: 0.25
+    - _CapCrestStorm: 0.4
     m_Colors:
     - _AbsorptionRatio: {r: 1, g: 0.18, b: 0.08, a: 0}
     - _CausticColor: {r: 0.5, g: 0.85, b: 0.95, a: 1}
@@ -372,5 +401,73 @@ Material:
     - _SurfColor: {r: 1, g: 1, b: 1, a: 1}
     - _SurfLipColor: {r: 1, g: 1, b: 1, a: 1}
     - _WindDir: {r: 0, g: 1, b: 0, a: 0}
+    - _RipplePatch: {r: 1, g: 0.72, b: 0.4, a: 0.12}
+    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}
+    - _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}
+    - _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}
+    - _FaceRead: {r: 3, g: 0.3, b: 0.9, a: 0}
+    - _RippleBreak: {r: 1, g: 0.45, b: 0.25, a: 0.24}
+    - _StarGlint: {r: 1, g: 32, b: 3, a: 1}
+    - _SunGlitterCeil: {r: 1, g: 0.6, b: 0, a: 0}
+    - _DriftLineBreak: {r: 1, g: 1, b: 0.6, a: 0}
+    - _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}
+    - _CapLip: {r: 1, g: 3, b: 0.8, a: 0.06}
+    - _CapLipShape: {r: 2.5, g: 0.2, b: 0.15, a: 0.2}
+    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.2}
+    - _StormLaneTrim: {r: 1.8, g: 0.1, b: 0, a: 0}
+    - _FaceReadLow: {r: 4, g: 0.1, b: 0.3, a: 2}
+    - _MoonFacet: {r: 1, g: 32, b: 3, a: 3}
+    - _FaceReadLift: {r: 3.5, g: 0.4, b: 0, a: 0}
+    - _CapLipAge: {r: 0.35, g: 0.08, b: 0.6, a: 0.5}
+    - _StormLaneAge: {r: 0.6, g: 3, b: 2, a: 0}
+    - _CapLipTaper: {r: 0.3, g: 0.03, b: 0, a: 0}
+    - _CapTrail: {r: 1, g: 0.5, b: 0.15, a: 0}
+    - _SunStreakBreak: {r: 1, g: 0.2, b: 0.7, a: 0.4}
+    - _SunGlintCrisp: {r: 2, g: 0.75, b: 1, a: 2}
+    - _CapLipEnds: {r: 0.15, g: 0.05, b: 0.065, a: 0.012}
+    - _ArtCellSnap: {r: 1, g: 0, b: 0, a: 0}
+    - _RainSpeckSoft: {r: 0.45, g: 0, b: 0, a: 0}
+    - _EnvelopeTroughEase: {r: 0.75, g: 0.35, b: 0, a: 0}
+    - _SpecRide: {r: 1.5, g: 0, b: 0, a: 0}
+    - _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}
+    - _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}
+    - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}
+    - _SunGlintGroups: {r: 1, g: 17, b: 3.8, a: 2.5}
+    - _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}
+    - _CapLife: {r: 1, g: 0.75, b: 0.08, a: 0.01}
+    - _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}
+    - _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}
+    - _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}
+    - _EnvelopeEdgeLap: {r: 0.16, g: 2.6, b: 0.35, a: 0.5}
+    - _SwellFaceEdge: {r: 1, g: 0.01, b: 6, a: 1}
+    - _ArtCellGround: {r: 1, g: 0, b: 0, a: 0}
+    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}
+    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}
+    - _WashDrainPatches: {r: 1.48, g: 1, b: 0.74, a: 0.88}
+    - _WashDrainDetail: {r: 0.36, g: 0.165, b: 0.14, a: 0.85}
+    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 1}
+    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}
+    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}
+    - _SurfLipDrain: {r: 0.07, g: 0.76, b: 0.18, a: 0.52}
+    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}
+    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}
+    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}
+    - _SurfaceBreak: {r: 1, g: 1.2, b: 2.5, a: 1}
+    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}
+    - _SlowBow: {r: 0.44, g: 1, b: 0.07, a: 0.34}
+    - _SlowBowBreak: {r: 0.13, g: 1.25, b: 1.4, a: 0.9}
+    - _ShelteredGrain: {r: 0.15, g: 0.66, b: 3.4, a: 0.36}
+    - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}
+    - _SurfRafts: {r: 1.72, g: 0.22, b: 0.17, a: 0.86}
+    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}
+    - _SurfEdgeBend: {r: 0.38, g: 1.6, b: 0.7, a: 0.05}
+    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
+    - _SurfWeakCrest: {r: 0.6, g: 0.75, b: 0, a: 0}
+    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}
+    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}
+    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}
+    - _WashLipLobes: {r: 2.4, g: 0.1, b: 1, a: 0.4}
+    - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}
+    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0.85}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

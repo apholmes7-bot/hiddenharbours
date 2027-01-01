@@ -211,5 +211,17 @@ namespace HiddenHarbours.Art
             Vector2 dir = (windDir + new Vector2(0f, 1e-4f)).normalized;
             return dir * (chopSpeed * t * Mathf.Max(drift, 0f));
         }
+
+        /// <summary>
+        /// Twin of the sun glint's ceiling (<c>_SunGlitterCeil</c>): the glitter mask after the ceiling, so that one
+        /// glint adds at most <paramref name="ceiling"/> (mask × <paramref name="strength"/> × <paramref name="sunGate"/>).
+        /// At the sparkle gain a glint added several times the grade's bloom threshold, and the bloom spread it into
+        /// a soft gold blot off the art grid. <paramref name="share"/> 0 returns <paramref name="mask"/> exactly.
+        /// </summary>
+        public static float GlintCeiling(float mask, float strength, float sunGate, float share, float ceiling)
+        {
+            float capped = Mathf.Min(mask, Mathf.Max(ceiling, 0f) / Mathf.Max(strength * sunGate, 1e-4f));
+            return Mathf.Lerp(mask, capped, Mathf.Clamp01(share));
+        }
     }
 }

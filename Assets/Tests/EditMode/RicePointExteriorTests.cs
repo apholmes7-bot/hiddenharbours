@@ -15,6 +15,10 @@ namespace HiddenHarbours.Tests.EditMode
 {
     public class RicePointExteriorTests
     {
+        // The harbour opened here stays open for every class after this one otherwise, its sea with it.
+        [OneTimeTearDown]
+        public void CloseTheHarbour() => EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
         [Test]
         public void RunsAreWholeAndOnlyOpenBuildingsHaveNightGlass()
         {
