@@ -1,0 +1,42 @@
+'use strict';
+/* find.cjs: reads a house's own model and says where its windows, doors, chimneys and wall feet are, in the view's metres: e to the right,
+   n away from the camera, z up, from the ground point. Nothing is measured by eye: a board fits the window it covers because the window is
+   the one the house was drawn from. */
+const F = require('./families.cjs');
+const GLASS = /^(glass|glassHi|glassL|glassU|glassM|glassS|glint|rfPaneD|rfPaneS|lite)$/, INSIDE = /^(cuW|blindW|lampB|lampS|goodA|goodB|goodC|winLeaf|rfCloth|rfClothR|rfClothB)$/;
+const isLamp = (tag, em) => /lantern|lamp/.test(tag) || /lantern|lamp|glow/.test(em);
+const memo = new Map();
+function find(key) { if (memo.has(key)) return memo.get(key); const r = F.draw(key, null), m = r.fr.mdl, C = r.fr.C, view = (p) => [p[0] * C.ct - p[1] * C.st, p[0] * C.st + p[1] * C.ct, p[2]];
+  const px = new Int32Array(m.faces.length), g = r.fr.gb; for (let i = 0; i < g.a.length; i++) if (g.a[i]) px[g.fid[i]]++;
+  const faces = m.faces.map((f, i) => { const P = f.v.map(view); let nx = 0, ny = 0, nz = 0; for (let k = 0; k < P.length; k++) { const a = P[k], b = P[(k + 1) % P.length]; nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]); } const l = Math.hypot(nx, ny, nz) || 1;
+    return { i, P, hi: i, n: [nx / l, ny / l, nz / l], mat: m.MA[f.mi].key, tag: m.TAGS[f.ti] || '', em: m.EM[f.ei] || '', px: px[i] }; });
+  /* upright faces grouped into openings: same plane, touching */
+  const group = (list, gap) => { const out = []; for (const f of list) { if (Math.abs(f.n[2]) > 0.25) continue; const h = Math.hypot(f.n[0], f.n[1]); if (h < 0.5) continue; let o = [f.n[0] / h, f.n[1] / h]; if (o[1] > 0.02 || (Math.abs(o[1]) <= 0.02 && o[0] < 0)) { if (o[1] > 0.02) o = [-o[0], -o[1]]; } const t = [-o[1], o[0]], us = f.P.map(p => p[0] * t[0] + p[1] * t[1]), zs = f.P.map(p => p[2]), d = f.P[0][0] * o[0] + f.P[0][1] * o[1];
+      out.push({ o, t, d, u0: Math.min(...us), u1: Math.max(...us), z0: Math.min(...zs), z1: Math.max(...zs), fs: [f] }); }
+    for (let ch = true; ch;) { ch = false; for (let a = 0; a < out.length; a++) for (let b = a + 1; b < out.length; b++) { const A = out[a], B = out[b]; if (A.o[0] * B.o[0] + A.o[1] * B.o[1] < 0.99 || Math.abs(A.d - B.d) > 0.14) continue; if (A.u0 - gap > B.u1 || B.u0 - gap > A.u1 || A.z0 - gap > B.z1 || B.z0 - gap > A.z1) continue;
+          A.u0 = Math.min(A.u0, B.u0); A.u1 = Math.max(A.u1, B.u1); A.z0 = Math.min(A.z0, B.z0); A.z1 = Math.max(A.z1, B.z1); A.d = Math.max(A.d, B.d); A.fs.push(...B.fs); out.splice(b, 1); b--; ch = true; } }
+    return out; };
+  const glassy = faces.filter(f => !isLamp(f.tag, f.em) && !/^door|entry\.frame/.test(f.tag) && f.em !== 'door' && ((/^win/.test(f.em)) || /^win\.(glass|cloth)/.test(f.tag) || (GLASS.test(f.mat) && !/^door/.test(f.tag))));
+  const doory = faces.filter(f => /^door\.(leaf|panel|glass|light|ledge|muntin)/.test(f.tag));
+  const finish = (q, kind) => { const w = q.u1 - q.u0, h = q.z1 - q.z0, uc = (q.u0 + q.u1) / 2, vis = q.fs.reduce((a, f) => a + f.px, 0); let proud = 0; for (const f of faces) { if (f.px === 0 && !/casing|sill|frame|muntin|rail|sash|trim/.test(f.tag + f.mat)) continue; let u0 = 1e9, u1 = -1e9, z0 = 1e9, z1 = -1e9, d1 = -1e9, d0 = 1e9; for (const p of f.P) { const u = p[0] * q.t[0] + p[1] * q.t[1], d = p[0] * q.o[0] + p[1] * q.o[1] - q.d; u0 = Math.min(u0, u); u1 = Math.max(u1, u); z0 = Math.min(z0, p[2]); z1 = Math.max(z1, p[2]); d0 = Math.min(d0, d); d1 = Math.max(d1, d); }
+      if (d1 > 0.24 || d0 < -0.2 || u1 < q.u0 - 0.02 || u0 > q.u1 + 0.02 || z1 < q.z0 - 0.02 || z0 > q.z1 + 0.02) continue; proud = Math.max(proud, d1); }
+    const flat = (P) => { let a = 0; for (let k = 0; k < P.length; k++) { const s0 = P[k], s1 = P[(k + 1) % P.length], u0 = s0[0] * q.t[0] + s0[1] * q.t[1], u1 = s1[0] * q.t[0] + s1[1] * q.t[1]; a += u0 * s1[2] - u1 * s0[2]; } return Math.abs(a) / 2; }, panes = q.fs.filter(f => !/Hi$|^glint$|^glass[LUS]$|PaneS|^cu|^blind|^lamp|^good|Leaf|Cloth/.test(f.mat)), slant = panes.some(f => { const zs = f.P.map(p => p[2]), m0 = Math.min(...zs), m1 = Math.max(...zs); return zs.some(z => z > m0 + 0.15 && z < m1 - 0.15) || f.P.length === 3; }) && panes.reduce((a, f) => a + flat(f.P), 0) < w * h * 0.8;
+    return { kind, slant, panes: slant ? panes.map(f => f.P) : null, o: q.o, t: q.t, c: [q.t[0] * uc + q.o[0] * q.d, q.t[1] * uc + q.o[1] * q.d], w, h, z0: q.z0, z1: q.z1, vis, proud, faces: q.fs.map(f => f.i), lite: q.fs.some(f => /^garage/.test(f.tag)) || h < 0.45, facing: -q.o[1], e: q.t[0] * uc + q.o[0] * q.d, n: q.t[1] * uc + q.o[1] * q.d }; };
+  const windows = group(glassy, 0.16).map(q => finish(q, 'window')).filter(w => w.vis > 10 && w.w > 0.22 && w.h > 0.25).sort((a, b) => a.z0 - b.z0 || a.e - b.e); windows.forEach((w, i) => { w.id = i; });
+  const allDoors = group(doory, 0.14).map(q => finish(q, 'door')).filter(w => w.h > 1.4), doors = allDoors.filter(w => w.vis > 40).sort((a, b) => b.vis - a.vis);
+  /* THE door: the one the model itself names, else the entry the kit gives, else the widest seen at the lowest floor */
+  const md0 = m.door ? view([-m.door.e, -m.door.n, m.door.z || 0]) : null, fd = md0 ? [md0[0], md0[1], md0[2]] : null; let door = null; if (fd) { const f = allDoors.map(d => [Math.hypot(d.e - fd[0], d.n - fd[1]) + Math.abs(d.z0 - fd[2]), d]).sort((a, b) => a[0] - b[0])[0]; door = f && f[0] < 1.2 ? f[1] : { e: fd[0], n: fd[1], z0: fd[2], w: m.door.width || 0.9, h: m.door.height || 2, vis: 0, hidden: true }; }
+  if (!door && r.job.fam === 'sp') { const HI = F.H.house().HouseIso, q = HI.entrance ? HI.entrance(r.job.opts) : null; if (q && !global.__entrance) global.__entrance = q; }
+  if (!door) door = (doors.length ? doors.slice().sort((a, b) => a.z0 - b.z0 || b.vis - a.vis) : allDoors.slice().sort((a, b) => a.n - b.n))[0] || null;
+  /* chimneys: brick, pots, flues and stovepipes above the ridge line's neighbourhood */
+  const chim = []; for (const f of faces) { if (!(/chimney|flue|stovepipe/.test(f.tag) || (/^(brick|pot)$/.test(f.mat) && !f.tag))) continue; const e0 = Math.min(...f.P.map(p => p[0])), e1 = Math.max(...f.P.map(p => p[0])), n0 = Math.min(...f.P.map(p => p[1])), n1 = Math.max(...f.P.map(p => p[1])), z1 = Math.max(...f.P.map(p => p[2])); const c = chim.find(k => e0 < k.e1 + 0.15 && e1 > k.e0 - 0.15 && n0 < k.n1 + 0.15 && n1 > k.n0 - 0.15);
+    if (c) { c.e0 = Math.min(c.e0, e0); c.e1 = Math.max(c.e1, e1); c.n0 = Math.min(c.n0, n0); c.n1 = Math.max(c.n1, n1); c.z = Math.max(c.z, z1); c.px += f.px; } else chim.push({ e0, e1, n0, n1, z: z1, px: f.px, pipe: /stovepipe/.test(f.tag) }); }
+  const chimneys = chim.filter(c => c.px > 20 && c.z > 2.5);
+  /* the near edge of everything that stands on the ground, every quarter metre: where grass grows and things lean */
+  let E0 = 1e9, E1 = -1e9, zTop = 0; const low = faces.filter(f => Math.min(...f.P.map(p => p[2])) < 0.62 && !/^(plant|seat|table|gear|yard|patio|walk|path)/.test(f.tag)); for (const f of faces) for (const p of f.P) if (p[2] > zTop) zTop = p[2]; for (const f of low) for (const p of f.P) { E0 = Math.min(E0, p[0]); E1 = Math.max(E1, p[0]); }
+  const step = 0.25, N = Math.max(1, Math.ceil((E1 - E0) / step)), near = new Float64Array(N).fill(1e9); for (const f of low) for (let k = 0; k < f.P.length; k++) { const a = f.P[k], b = f.P[(k + 1) % f.P.length], x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]); for (let i = Math.max(0, Math.floor((x0 - E0) / step)); i <= Math.min(N - 1, Math.floor((x1 - E0) / step)); i++) { const x = Math.max(x0, Math.min(x1, E0 + (i + 0.5) * step)), t = x1 - x0 < 1e-6 ? 0 : (x - a[0]) / (b[0] - a[0]), n = x1 - x0 < 1e-6 ? Math.min(a[1], b[1]) : a[1] + (b[1] - a[1]) * t; if (n < near[i]) near[i] = n; } }
+  /* a gap no face crosses takes its neighbours' */ for (let i = 0; i < N; i++) if (near[i] > 1e8) near[i] = i ? near[i - 1] : 0;
+  const front = (e0, e1) => { let v = 1e9; for (let i = 0; i < N; i++) { const x = E0 + (i + 0.5) * step; if (x >= e0 - step / 2 && x <= (e1 == null ? e0 : e1) + step / 2) v = Math.min(v, near[i]); } return v > 1e8 ? near[Math.max(0, Math.min(N - 1, Math.round((e0 - E0) / step)))] : v; };
+  /* the ground beyond the house: a stoop or the steps can stand a metre before the wall */
+  const res = { key, door, allDoors, windows, doors, chimneys, faces, E0, E1, front, zTop, N0: Math.min(...near) }; memo.set(key, res); return res; }
+module.exports = { find, isLamp, GLASS, INSIDE };

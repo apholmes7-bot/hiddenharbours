@@ -1,0 +1,2575 @@
+{
+ "units": "metres from the middle of the lot: e to the east, n to the north; 1 m of ground going north is 0.6428 world units",
+ "sizes": {
+  "small": [16, 14],
+  "middle": [28, 20],
+  "large": [44, 26]
+ },
+ "lots": {
+  "shore_small": {
+   "metres": [16, 14],
+   "whole": {
+    "file": "lots/shore_small.png",
+    "snow": "lots/shore_small_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/shore_small_winter.png",
+    "snow": "lots/shore_small_winter_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "ground": {
+    "file": "lots/shore_small_ground.png",
+    "snow": "lots/shore_small_ground_snow.png",
+    "w": 540,
+    "h": 316,
+    "pivot": {
+     "x": 270,
+     "y": 158,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -3.52,
+    "wide": 2.4
+   },
+   "corners": [
+    [-8, -7],
+    [8, -7],
+    [8, 7],
+    [-8, 7]
+   ],
+   "standing": [
+    {
+     "piece": "post_shore",
+     "e": -7.75,
+     "n": 6.75
+    },
+    {
+     "piece": "post_shore",
+     "e": 7.75,
+     "n": 6.75
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 4.29,
+     "n": 6.43
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 2.57,
+     "n": 6.07
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -6.46,
+     "n": 6.01
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 1.89,
+     "n": 5.54
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -4.36,
+     "n": 5.51
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 6.36,
+     "n": 5.48
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 7.01,
+     "n": 4.48
+    },
+    {
+     "piece": "stones_shore",
+     "e": 5.28,
+     "n": 3.78
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -6.96,
+     "n": 1.77
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -6.8,
+     "n": 1.15
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -6.94,
+     "n": -1.17
+    },
+    {
+     "piece": "stone_shore",
+     "e": -5.76,
+     "n": -1.68
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 7.49,
+     "n": -3.88
+    },
+    {
+     "piece": "log_shore",
+     "e": 4.8,
+     "n": -5.04
+    },
+    {
+     "piece": "board_shore",
+     "e": -0.42,
+     "n": -5.9
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 7.41,
+     "n": -5.94
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 2.2,
+     "n": -6.15
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 6.33,
+     "n": -6.22
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 4.18,
+     "n": -6.28
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 3.63,
+     "n": -6.32
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -6.18,
+     "n": -6.54
+    },
+    {
+     "piece": "post_shore",
+     "e": -7.75,
+     "n": -6.75
+    },
+    {
+     "piece": "post_shore",
+     "e": 7.75,
+     "n": -6.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "shore_middle": {
+   "metres": [28, 20],
+   "whole": {
+    "file": "lots/shore_middle.png",
+    "snow": "lots/shore_middle_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/shore_middle_winter.png",
+    "snow": "lots/shore_middle_winter_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "ground": {
+    "file": "lots/shore_middle_ground.png",
+    "snow": "lots/shore_middle_ground_snow.png",
+    "w": 924,
+    "h": 439,
+    "pivot": {
+     "x": 462,
+     "y": 220,
+     "normalized": [0.5, 0.498861]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -6.16,
+    "wide": 2.4
+   },
+   "corners": [
+    [-14, -10],
+    [14, -10],
+    [14, 10],
+    [-14, 10]
+   ],
+   "standing": [
+    {
+     "piece": "post_shore",
+     "e": -13.75,
+     "n": 9.75
+    },
+    {
+     "piece": "post_shore",
+     "e": 13.75,
+     "n": 9.75
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 1.78,
+     "n": 9.45
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -9.37,
+     "n": 9.34
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -8.02,
+     "n": 9.07
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -7.47,
+     "n": 9.06
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -8.35,
+     "n": 8.81
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -11.15,
+     "n": 8.69
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 4.08,
+     "n": 8.68
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -7.12,
+     "n": 8.66
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 8.4,
+     "n": 8.42
+    },
+    {
+     "piece": "stones_shore",
+     "e": -8.4,
+     "n": 7.2
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -12.92,
+     "n": 5.52
+    },
+    {
+     "piece": "stones_shore",
+     "e": 9.24,
+     "n": 5.4
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 12.65,
+     "n": 4.38
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -13.04,
+     "n": 3.83
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 12.57,
+     "n": 3.28
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -12.79,
+     "n": 2.83
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -13.42,
+     "n": 2.45
+    },
+    {
+     "piece": "stone_shore",
+     "e": -10.08,
+     "n": -2.4
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -12.98,
+     "n": -4.47
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 12.62,
+     "n": -4.85
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 13.12,
+     "n": -5.06
+    },
+    {
+     "piece": "stone_shore",
+     "e": 11.2,
+     "n": -6
+    },
+    {
+     "piece": "log_shore",
+     "e": 8.4,
+     "n": -7.2
+    },
+    {
+     "piece": "board_shore",
+     "e": -3.06,
+     "n": -8.9
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -8.38,
+     "n": -9.15
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 2.31,
+     "n": -9.23
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 5.24,
+     "n": -9.27
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 10.13,
+     "n": -9.41
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -8.94,
+     "n": -9.49
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 8.2,
+     "n": -9.58
+    },
+    {
+     "piece": "post_shore",
+     "e": -13.75,
+     "n": -9.75
+    },
+    {
+     "piece": "post_shore",
+     "e": 13.75,
+     "n": -9.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "shore_large": {
+   "metres": [44, 26],
+   "whole": {
+    "file": "lots/shore_large.png",
+    "snow": "lots/shore_large_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/shore_large_winter.png",
+    "snow": "lots/shore_large_winter_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "ground": {
+    "file": "lots/shore_large_ground.png",
+    "snow": "lots/shore_large_ground_snow.png",
+    "w": 1436,
+    "h": 563,
+    "pivot": {
+     "x": 718,
+     "y": 282,
+     "normalized": [0.5, 0.499112]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -9.68,
+    "wide": 2.4
+   },
+   "corners": [
+    [-22, -13],
+    [22, -13],
+    [22, 13],
+    [-22, 13]
+   ],
+   "standing": [
+    {
+     "piece": "post_shore",
+     "e": -21.75,
+     "n": 12.75
+    },
+    {
+     "piece": "post_shore",
+     "e": 21.75,
+     "n": 12.75
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -19.33,
+     "n": 12.58
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 6.07,
+     "n": 12.37
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -11.85,
+     "n": 12.36
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 10.92,
+     "n": 12.28
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -8.07,
+     "n": 12.25
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 13.17,
+     "n": 12.04
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -18.1,
+     "n": 11.97
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -0.4,
+     "n": 11.97
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -15.18,
+     "n": 11.83
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -21.08,
+     "n": 11.69
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -20.89,
+     "n": 11.65
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 1.87,
+     "n": 11.64
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -15.48,
+     "n": 11.61
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -20.13,
+     "n": 11.61
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -15.55,
+     "n": 11.56
+    },
+    {
+     "piece": "stones_shore",
+     "e": 5.28,
+     "n": 10.66
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 20.51,
+     "n": 9.54
+    },
+    {
+     "piece": "stones_shore",
+     "e": -13.2,
+     "n": 9.36
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -21.32,
+     "n": 9.03
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 21.28,
+     "n": 8.97
+    },
+    {
+     "piece": "stones_shore",
+     "e": 14.52,
+     "n": 7.02
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -20.52,
+     "n": 4.65
+    },
+    {
+     "piece": "stone_shore",
+     "e": -19.36,
+     "n": 3.12
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 21.02,
+     "n": 0.16
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 20.51,
+     "n": -0.45
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 20.75,
+     "n": -1.3
+    },
+    {
+     "piece": "stone_shore",
+     "e": -15.84,
+     "n": -3.12
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 20.76,
+     "n": -5.06
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 20.76,
+     "n": -6.14
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -20.88,
+     "n": -6.15
+    },
+    {
+     "piece": "stone_shore",
+     "e": 17.6,
+     "n": -7.8
+    },
+    {
+     "piece": "log_shore",
+     "e": 13.2,
+     "n": -9.36
+    },
+    {
+     "piece": "board_shore",
+     "e": -6.58,
+     "n": -11.9
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -21.33,
+     "n": -11.97
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -1.49,
+     "n": -12.13
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": -12.53,
+     "n": -12.15
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 8.46,
+     "n": -12.15
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 6.36,
+     "n": -12.18
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 6.2,
+     "n": -12.31
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -14.16,
+     "n": -12.39
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -15.28,
+     "n": -12.47
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": -17.85,
+     "n": -12.57
+    },
+    {
+     "piece": "grass_shore_b",
+     "e": 20.66,
+     "n": -12.61
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 3.16,
+     "n": -12.61
+    },
+    {
+     "piece": "grass_shore_a",
+     "e": 16.34,
+     "n": -12.69
+    },
+    {
+     "piece": "post_shore",
+     "e": -21.75,
+     "n": -12.75
+    },
+    {
+     "piece": "post_shore",
+     "e": 21.75,
+     "n": -12.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "town_small": {
+   "metres": [16, 14],
+   "whole": {
+    "file": "lots/town_small.png",
+    "snow": "lots/town_small_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/town_small_winter.png",
+    "snow": "lots/town_small_winter_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "ground": {
+    "file": "lots/town_small_ground.png",
+    "snow": "lots/town_small_ground_snow.png",
+    "w": 540,
+    "h": 316,
+    "pivot": {
+     "x": 270,
+     "y": 158,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -3.52,
+    "wide": 2.4
+   },
+   "corners": [
+    [-8, -7],
+    [8, -7],
+    [8, 7],
+    [-8, 7]
+   ],
+   "standing": [
+    {
+     "piece": "post_town",
+     "e": -7.75,
+     "n": 6.75
+    },
+    {
+     "piece": "post_town",
+     "e": 7.75,
+     "n": 6.75
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 5.17,
+     "n": 6.32
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -3.59,
+     "n": 6.15
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 3.38,
+     "n": 6
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 3.61,
+     "n": 5.87
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -3.96,
+     "n": 5.84
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -1.73,
+     "n": 5.65
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 7.13,
+     "n": 4.1
+    },
+    {
+     "piece": "stones_town",
+     "e": 5.28,
+     "n": 3.78
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -7.29,
+     "n": 2.53
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 6.5,
+     "n": 1.51
+    },
+    {
+     "piece": "stone_town",
+     "e": -5.76,
+     "n": -1.68
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 6.75,
+     "n": -2.69
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -6.98,
+     "n": -4.09
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 7.42,
+     "n": -5.55
+    },
+    {
+     "piece": "board_town",
+     "e": -0.42,
+     "n": -5.9
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 1.74,
+     "n": -6.24
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 4.41,
+     "n": -6.26
+    },
+    {
+     "piece": "post_town",
+     "e": -7.75,
+     "n": -6.75
+    },
+    {
+     "piece": "post_town",
+     "e": 7.75,
+     "n": -6.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "town_middle": {
+   "metres": [28, 20],
+   "whole": {
+    "file": "lots/town_middle.png",
+    "snow": "lots/town_middle_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/town_middle_winter.png",
+    "snow": "lots/town_middle_winter_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "ground": {
+    "file": "lots/town_middle_ground.png",
+    "snow": "lots/town_middle_ground_snow.png",
+    "w": 924,
+    "h": 439,
+    "pivot": {
+     "x": 462,
+     "y": 220,
+     "normalized": [0.5, 0.498861]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -6.16,
+    "wide": 2.4
+   },
+   "corners": [
+    [-14, -10],
+    [14, -10],
+    [14, 10],
+    [-14, 10]
+   ],
+   "standing": [
+    {
+     "piece": "post_town",
+     "e": -13.75,
+     "n": 9.75
+    },
+    {
+     "piece": "post_town",
+     "e": 13.75,
+     "n": 9.75
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 10.8,
+     "n": 9.41
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -2.14,
+     "n": 9.32
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 1.64,
+     "n": 9.27
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 10.66,
+     "n": 9.24
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -9.03,
+     "n": 9.16
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 5.68,
+     "n": 8.92
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -1.26,
+     "n": 8.65
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 3.55,
+     "n": 8.6
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 3.98,
+     "n": 8.44
+    },
+    {
+     "piece": "stones_town",
+     "e": -8.4,
+     "n": 7.2
+    },
+    {
+     "piece": "stones_town",
+     "e": 9.24,
+     "n": 5.4
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 12.79,
+     "n": 4.59
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 13.29,
+     "n": 3.93
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 12.68,
+     "n": 3.63
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 13.48,
+     "n": 1.34
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -12.67,
+     "n": -1.32
+    },
+    {
+     "piece": "stone_town",
+     "e": -10.08,
+     "n": -2.4
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 13,
+     "n": -4.1
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 13.17,
+     "n": -4.66
+    },
+    {
+     "piece": "stone_town",
+     "e": 11.2,
+     "n": -6
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 13.25,
+     "n": -6.22
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -13.46,
+     "n": -8.09
+    },
+    {
+     "piece": "board_town",
+     "e": -3.06,
+     "n": -8.9
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 3.57,
+     "n": -9.27
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 0.88,
+     "n": -9.43
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -0.86,
+     "n": -9.46
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 5.65,
+     "n": -9.55
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 11.06,
+     "n": -9.6
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -10.9,
+     "n": -9.63
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -9.87,
+     "n": -9.64
+    },
+    {
+     "piece": "post_town",
+     "e": -13.75,
+     "n": -9.75
+    },
+    {
+     "piece": "post_town",
+     "e": 13.75,
+     "n": -9.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "town_large": {
+   "metres": [44, 26],
+   "whole": {
+    "file": "lots/town_large.png",
+    "snow": "lots/town_large_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/town_large_winter.png",
+    "snow": "lots/town_large_winter_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "ground": {
+    "file": "lots/town_large_ground.png",
+    "snow": "lots/town_large_ground_snow.png",
+    "w": 1436,
+    "h": 563,
+    "pivot": {
+     "x": 718,
+     "y": 282,
+     "normalized": [0.5, 0.499112]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -9.68,
+    "wide": 2.4
+   },
+   "corners": [
+    [-22, -13],
+    [22, -13],
+    [22, 13],
+    [-22, 13]
+   ],
+   "standing": [
+    {
+     "piece": "post_town",
+     "e": -21.75,
+     "n": 12.75
+    },
+    {
+     "piece": "post_town",
+     "e": 21.75,
+     "n": 12.75
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 19.78,
+     "n": 12.56
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 10.76,
+     "n": 12.44
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 5.03,
+     "n": 12.44
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -9.75,
+     "n": 12.4
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 18.08,
+     "n": 12.34
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -19.16,
+     "n": 12.29
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -8.79,
+     "n": 12.25
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 14.64,
+     "n": 12.23
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 7.91,
+     "n": 12.16
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 7.11,
+     "n": 11.97
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 16.28,
+     "n": 11.68
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 8.76,
+     "n": 11.61
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -2.38,
+     "n": 11.46
+    },
+    {
+     "piece": "stones_town",
+     "e": 5.28,
+     "n": 10.66
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 21.45,
+     "n": 10.36
+    },
+    {
+     "piece": "stones_town",
+     "e": -13.2,
+     "n": 9.36
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -21.1,
+     "n": 8.35
+    },
+    {
+     "piece": "stones_town",
+     "e": 14.52,
+     "n": 7.02
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -21.02,
+     "n": 5.58
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 20.89,
+     "n": 4.12
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 20.55,
+     "n": 3.4
+    },
+    {
+     "piece": "stone_town",
+     "e": -19.36,
+     "n": 3.12
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -20.54,
+     "n": 1.81
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -21.21,
+     "n": 0.54
+    },
+    {
+     "piece": "grass_town_b",
+     "e": 20.96,
+     "n": -0.55
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 20.54,
+     "n": -1.04
+    },
+    {
+     "piece": "stone_town",
+     "e": -15.84,
+     "n": -3.12
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 21.17,
+     "n": -3.4
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -20.71,
+     "n": -4.09
+    },
+    {
+     "piece": "grass_town_b",
+     "e": -21.33,
+     "n": -4.34
+    },
+    {
+     "piece": "stone_town",
+     "e": 17.6,
+     "n": -7.8
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -21.09,
+     "n": -8.48
+    },
+    {
+     "piece": "board_town",
+     "e": -6.58,
+     "n": -11.9
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -14.78,
+     "n": -12.17
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 3.7,
+     "n": -12.17
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -20.3,
+     "n": -12.19
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -13.61,
+     "n": -12.26
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 14.63,
+     "n": -12.31
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 10.51,
+     "n": -12.42
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -12.48,
+     "n": -12.43
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 0.65,
+     "n": -12.51
+    },
+    {
+     "piece": "grass_town_a",
+     "e": -14.4,
+     "n": -12.57
+    },
+    {
+     "piece": "grass_town_a",
+     "e": 11.85,
+     "n": -12.67
+    },
+    {
+     "piece": "post_town",
+     "e": -21.75,
+     "n": -12.75
+    },
+    {
+     "piece": "post_town",
+     "e": 21.75,
+     "n": -12.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "farm_small": {
+   "metres": [16, 14],
+   "whole": {
+    "file": "lots/farm_small.png",
+    "snow": "lots/farm_small_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/farm_small_winter.png",
+    "snow": "lots/farm_small_winter_snow.png",
+    "w": 540,
+    "h": 384,
+    "pivot": {
+     "x": 270,
+     "y": 192,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "ground": {
+    "file": "lots/farm_small_ground.png",
+    "snow": "lots/farm_small_ground_snow.png",
+    "w": 540,
+    "h": 316,
+    "pivot": {
+     "x": 270,
+     "y": 158,
+     "normalized": [0.5, 0.5]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -3.52,
+    "wide": 2.4
+   },
+   "corners": [
+    [-8, -7],
+    [8, -7],
+    [8, 7],
+    [-8, 7]
+   ],
+   "standing": [
+    {
+     "piece": "post_farm",
+     "e": -7.75,
+     "n": 6.75
+    },
+    {
+     "piece": "post_farm",
+     "e": 7.75,
+     "n": 6.75
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -0.8,
+     "n": 6.42
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -2.36,
+     "n": 6.34
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 0.85,
+     "n": 6.24
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 3.21,
+     "n": 6.16
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 6.1,
+     "n": 6.06
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -6.65,
+     "n": 5.77
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 6.55,
+     "n": 5.71
+    },
+    {
+     "piece": "rocks_farm",
+     "e": -6.4,
+     "n": 4.62
+    },
+    {
+     "piece": "stones_farm",
+     "e": 5.28,
+     "n": 3.78
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -7.5,
+     "n": 3.69
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 6.63,
+     "n": 0.19
+    },
+    {
+     "piece": "stone_farm",
+     "e": -5.76,
+     "n": -1.68
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -6.61,
+     "n": -2.39
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 6.88,
+     "n": -2.72
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -6.56,
+     "n": -4.78
+    },
+    {
+     "piece": "board_farm",
+     "e": -0.42,
+     "n": -5.9
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 2.07,
+     "n": -6.24
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 2.5,
+     "n": -6.63
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 4.94,
+     "n": -6.67
+    },
+    {
+     "piece": "post_farm",
+     "e": -7.75,
+     "n": -6.75
+    },
+    {
+     "piece": "post_farm",
+     "e": 7.75,
+     "n": -6.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "farm_middle": {
+   "metres": [28, 20],
+   "whole": {
+    "file": "lots/farm_middle.png",
+    "snow": "lots/farm_middle_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/farm_middle_winter.png",
+    "snow": "lots/farm_middle_winter_snow.png",
+    "w": 924,
+    "h": 507,
+    "pivot": {
+     "x": 462,
+     "y": 254,
+     "normalized": [0.5, 0.499014]
+    }
+   },
+   "ground": {
+    "file": "lots/farm_middle_ground.png",
+    "snow": "lots/farm_middle_ground_snow.png",
+    "w": 924,
+    "h": 439,
+    "pivot": {
+     "x": 462,
+     "y": 220,
+     "normalized": [0.5, 0.498861]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -6.16,
+    "wide": 2.4
+   },
+   "corners": [
+    [-14, -10],
+    [14, -10],
+    [14, 10],
+    [-14, 10]
+   ],
+   "standing": [
+    {
+     "piece": "post_farm",
+     "e": -13.75,
+     "n": 9.75
+    },
+    {
+     "piece": "post_farm",
+     "e": 13.75,
+     "n": 9.75
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 11.8,
+     "n": 9.51
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 4.39,
+     "n": 9.43
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -0.11,
+     "n": 9.41
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 8.05,
+     "n": 9.34
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -5.44,
+     "n": 9.31
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -5.62,
+     "n": 9.04
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 1.91,
+     "n": 8.71
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -9.29,
+     "n": 8.58
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 12.57,
+     "n": 8.52
+    },
+    {
+     "piece": "stones_farm",
+     "e": -8.4,
+     "n": 7.2
+    },
+    {
+     "piece": "rocks_farm",
+     "e": -11.2,
+     "n": 6.6
+    },
+    {
+     "piece": "stones_farm",
+     "e": 9.24,
+     "n": 5.4
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -13.07,
+     "n": 5.38
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -12.8,
+     "n": 4.21
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -12.5,
+     "n": 4
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -12.7,
+     "n": 2.94
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 13.12,
+     "n": 1.31
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 13.11,
+     "n": 0.97
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 12.98,
+     "n": -2.35
+    },
+    {
+     "piece": "stone_farm",
+     "e": -10.08,
+     "n": -2.4
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 13.32,
+     "n": -5.15
+    },
+    {
+     "piece": "stone_farm",
+     "e": 11.2,
+     "n": -6
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 12.71,
+     "n": -6.15
+    },
+    {
+     "piece": "board_farm",
+     "e": -3.06,
+     "n": -8.9
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 5.27,
+     "n": -9.11
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 6.19,
+     "n": -9.29
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 6,
+     "n": -9.39
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 5.68,
+     "n": -9.43
+    },
+    {
+     "piece": "post_farm",
+     "e": -13.75,
+     "n": -9.75
+    },
+    {
+     "piece": "post_farm",
+     "e": 13.75,
+     "n": -9.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  },
+  "farm_large": {
+   "metres": [44, 26],
+   "whole": {
+    "file": "lots/farm_large.png",
+    "snow": "lots/farm_large_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "wholeInWinter": {
+    "file": "lots/farm_large_winter.png",
+    "snow": "lots/farm_large_winter_snow.png",
+    "w": 1436,
+    "h": 631,
+    "pivot": {
+     "x": 718,
+     "y": 316,
+     "normalized": [0.5, 0.499208]
+    }
+   },
+   "ground": {
+    "file": "lots/farm_large_ground.png",
+    "snow": "lots/farm_large_ground_snow.png",
+    "w": 1436,
+    "h": 563,
+    "pivot": {
+     "x": 718,
+     "y": 282,
+     "normalized": [0.5, 0.499112]
+    }
+   },
+   "gate": {
+    "side": "s",
+    "e": -9.68,
+    "wide": 2.4
+   },
+   "corners": [
+    [-22, -13],
+    [22, -13],
+    [22, 13],
+    [-22, 13]
+   ],
+   "standing": [
+    {
+     "piece": "post_farm",
+     "e": -21.75,
+     "n": 12.75
+    },
+    {
+     "piece": "post_farm",
+     "e": 21.75,
+     "n": 12.75
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 18.48,
+     "n": 12.52
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 16.84,
+     "n": 12.49
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -18.66,
+     "n": 12.48
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 10.55,
+     "n": 12.24
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 9.84,
+     "n": 12.21
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -11.95,
+     "n": 12.19
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 18.72,
+     "n": 11.9
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 18.43,
+     "n": 11.85
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 5.38,
+     "n": 11.75
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 21.2,
+     "n": 11.61
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -6.88,
+     "n": 11.6
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -9.16,
+     "n": 11.54
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 1.38,
+     "n": 11.42
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -21.35,
+     "n": 11.27
+    },
+    {
+     "piece": "stones_farm",
+     "e": 5.28,
+     "n": 10.66
+    },
+    {
+     "piece": "stones_farm",
+     "e": -13.2,
+     "n": 9.36
+    },
+    {
+     "piece": "rocks_farm",
+     "e": -17.6,
+     "n": 8.58
+    },
+    {
+     "piece": "stones_farm",
+     "e": 14.52,
+     "n": 7.02
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 20.69,
+     "n": 5.87
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 21.36,
+     "n": 5.71
+    },
+    {
+     "piece": "stone_farm",
+     "e": -19.36,
+     "n": 3.12
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 20.89,
+     "n": 2.75
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -21.06,
+     "n": 2.6
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 21.21,
+     "n": 1.12
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -21.5,
+     "n": 0.85
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -21,
+     "n": 0.76
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -20.98,
+     "n": -0.09
+    },
+    {
+     "piece": "stone_farm",
+     "e": -15.84,
+     "n": -3.12
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -21.2,
+     "n": -3.88
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": -20.71,
+     "n": -4.86
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 20.53,
+     "n": -5.19
+    },
+    {
+     "piece": "stone_farm",
+     "e": 17.6,
+     "n": -7.8
+    },
+    {
+     "piece": "board_farm",
+     "e": -6.58,
+     "n": -11.9
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -20.85,
+     "n": -11.91
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 14.17,
+     "n": -12.17
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -15.41,
+     "n": -12.18
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -17.49,
+     "n": -12.25
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 20.57,
+     "n": -12.36
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 16.47,
+     "n": -12.46
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -14.53,
+     "n": -12.51
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 19.11,
+     "n": -12.53
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": -2.79,
+     "n": -12.55
+    },
+    {
+     "piece": "grass_farm_b",
+     "e": 2.47,
+     "n": -12.61
+    },
+    {
+     "piece": "grass_farm_a",
+     "e": 14.02,
+     "n": -12.62
+    },
+    {
+     "piece": "post_farm",
+     "e": -21.75,
+     "n": -12.75
+    },
+    {
+     "piece": "post_farm",
+     "e": 21.75,
+     "n": -12.75
+    }
+   ],
+   "inWinter": "the same places; every grass piece has a _winter twin"
+  }
+ },
+ "ways": {
+  "shore_s": {
+   "file": "lots/way_shore_s.png",
+   "snow": "lots/way_shore_s_snow.png",
+   "w": 125,
+   "h": 152,
+   "pivot": {
+    "x": 63,
+    "y": 76,
+    "normalized": [0.504, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "shore_n": {
+   "file": "lots/way_shore_n.png",
+   "snow": "lots/way_shore_n_snow.png",
+   "w": 125,
+   "h": 152,
+   "pivot": {
+    "x": 63,
+    "y": 76,
+    "normalized": [0.504, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "shore_e": {
+   "file": "lots/way_shore_e.png",
+   "snow": "lots/way_shore_e_snow.png",
+   "w": 227,
+   "h": 86,
+   "pivot": {
+    "x": 114,
+    "y": 43,
+    "normalized": [0.502203, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "shore_w": {
+   "file": "lots/way_shore_w.png",
+   "snow": "lots/way_shore_w_snow.png",
+   "w": 227,
+   "h": 86,
+   "pivot": {
+    "x": 114,
+    "y": 43,
+    "normalized": [0.502203, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "town_s": {
+   "file": "lots/way_town_s.png",
+   "snow": "lots/way_town_s_snow.png",
+   "w": 125,
+   "h": 152,
+   "pivot": {
+    "x": 63,
+    "y": 76,
+    "normalized": [0.504, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "town_n": {
+   "file": "lots/way_town_n.png",
+   "snow": "lots/way_town_n_snow.png",
+   "w": 125,
+   "h": 152,
+   "pivot": {
+    "x": 63,
+    "y": 76,
+    "normalized": [0.504, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "town_e": {
+   "file": "lots/way_town_e.png",
+   "snow": "lots/way_town_e_snow.png",
+   "w": 227,
+   "h": 86,
+   "pivot": {
+    "x": 114,
+    "y": 43,
+    "normalized": [0.502203, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "town_w": {
+   "file": "lots/way_town_w.png",
+   "snow": "lots/way_town_w_snow.png",
+   "w": 227,
+   "h": 86,
+   "pivot": {
+    "x": 114,
+    "y": 43,
+    "normalized": [0.502203, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "farm_s": {
+   "file": "lots/way_farm_s.png",
+   "snow": "lots/way_farm_s_snow.png",
+   "w": 125,
+   "h": 152,
+   "pivot": {
+    "x": 63,
+    "y": 76,
+    "normalized": [0.504, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "farm_n": {
+   "file": "lots/way_farm_n.png",
+   "snow": "lots/way_farm_n_snow.png",
+   "w": 125,
+   "h": 152,
+   "pivot": {
+    "x": 63,
+    "y": 76,
+    "normalized": [0.504, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "farm_e": {
+   "file": "lots/way_farm_e.png",
+   "snow": "lots/way_farm_e_snow.png",
+   "w": 227,
+   "h": 86,
+   "pivot": {
+    "x": 114,
+    "y": 43,
+    "normalized": [0.502203, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  },
+  "farm_w": {
+   "file": "lots/way_farm_w.png",
+   "snow": "lots/way_farm_w_snow.png",
+   "w": 227,
+   "h": 86,
+   "pivot": {
+    "x": 114,
+    "y": 43,
+    "normalized": [0.502203, 0.5]
+   },
+   "metres": {
+    "long": 6.6,
+    "wide": 3.4
+   },
+   "note": "its middle stands 1.7 m inside the lot’s edge"
+  }
+ },
+ "pieces": {
+  "post_shore": {
+   "file": "lots/pieces/post_shore.png",
+   "snow": "lots/pieces/post_shore_snow.png",
+   "w": 10,
+   "h": 34,
+   "pivot": {
+    "x": 5,
+    "y": 31,
+    "normalized": [0.5, 0.088235]
+   },
+   "blocks": {
+    "e": [-0.13, 0.13],
+    "n": [-0.13, 0.13]
+   }
+  },
+  "post_town": {
+   "file": "lots/pieces/post_town.png",
+   "snow": "lots/pieces/post_town_snow.png",
+   "w": 10,
+   "h": 35,
+   "pivot": {
+    "x": 5,
+    "y": 31,
+    "normalized": [0.5, 0.114286]
+   },
+   "blocks": {
+    "e": [-0.12, 0.12],
+    "n": [-0.12, 0.12]
+   }
+  },
+  "post_farm": {
+   "file": "lots/pieces/post_farm.png",
+   "snow": "lots/pieces/post_farm_snow.png",
+   "w": 8,
+   "h": 30,
+   "pivot": {
+    "x": 4,
+    "y": 27,
+    "normalized": [0.5, 0.1]
+   },
+   "blocks": {
+    "e": [-0.13, 0.13],
+    "n": [-0.13, 0.13]
+   }
+  },
+  "board_shore": {
+   "file": "lots/pieces/board_shore.png",
+   "snow": "lots/pieces/board_shore_snow.png",
+   "w": 58,
+   "h": 40,
+   "pivot": {
+    "x": 29,
+    "y": 38,
+    "normalized": [0.5, 0.05]
+   },
+   "blocks": {
+    "e": [-0.95, 0.95],
+    "n": [-0.12, 0.1]
+   }
+  },
+  "board_town": {
+   "file": "lots/pieces/board_town.png",
+   "snow": "lots/pieces/board_town_snow.png",
+   "w": 62,
+   "h": 39,
+   "pivot": {
+    "x": 31,
+    "y": 37,
+    "normalized": [0.5, 0.051282]
+   },
+   "blocks": {
+    "e": [-0.95, 0.95],
+    "n": [-0.12, 0.1]
+   }
+  },
+  "board_farm": {
+   "file": "lots/pieces/board_farm.png",
+   "snow": "lots/pieces/board_farm_snow.png",
+   "w": 58,
+   "h": 40,
+   "pivot": {
+    "x": 29,
+    "y": 37,
+    "normalized": [0.5, 0.075]
+   },
+   "blocks": {
+    "e": [-0.95, 0.95],
+    "n": [-0.12, 0.1]
+   }
+  },
+  "stones_shore": {
+   "file": "lots/pieces/stones_shore.png",
+   "snow": "lots/pieces/stones_shore_snow.png",
+   "w": 44,
+   "h": 26,
+   "pivot": {
+    "x": 23,
+    "y": 17,
+    "normalized": [0.522727, 0.346154]
+   },
+   "blocks": {
+    "e": [-0.7, 0.75],
+    "n": [-0.35, 0.4]
+   }
+  },
+  "stone_shore": {
+   "file": "lots/pieces/stone_shore.png",
+   "snow": "lots/pieces/stone_shore_snow.png",
+   "w": 21,
+   "h": 19,
+   "pivot": {
+    "x": 11,
+    "y": 12,
+    "normalized": [0.52381, 0.368421]
+   },
+   "blocks": {
+    "e": [-0.34, 0.34],
+    "n": [-0.22, 0.22]
+   }
+  },
+  "stones_town": {
+   "file": "lots/pieces/stones_town.png",
+   "snow": "lots/pieces/stones_town_snow.png",
+   "w": 44,
+   "h": 26,
+   "pivot": {
+    "x": 23,
+    "y": 17,
+    "normalized": [0.522727, 0.346154]
+   },
+   "blocks": {
+    "e": [-0.7, 0.75],
+    "n": [-0.35, 0.4]
+   }
+  },
+  "stone_town": {
+   "file": "lots/pieces/stone_town.png",
+   "snow": "lots/pieces/stone_town_snow.png",
+   "w": 21,
+   "h": 19,
+   "pivot": {
+    "x": 11,
+    "y": 12,
+    "normalized": [0.52381, 0.368421]
+   },
+   "blocks": {
+    "e": [-0.34, 0.34],
+    "n": [-0.22, 0.22]
+   }
+  },
+  "stones_farm": {
+   "file": "lots/pieces/stones_farm.png",
+   "snow": "lots/pieces/stones_farm_snow.png",
+   "w": 44,
+   "h": 26,
+   "pivot": {
+    "x": 23,
+    "y": 17,
+    "normalized": [0.522727, 0.346154]
+   },
+   "blocks": {
+    "e": [-0.7, 0.75],
+    "n": [-0.35, 0.4]
+   }
+  },
+  "stone_farm": {
+   "file": "lots/pieces/stone_farm.png",
+   "snow": "lots/pieces/stone_farm_snow.png",
+   "w": 21,
+   "h": 19,
+   "pivot": {
+    "x": 11,
+    "y": 12,
+    "normalized": [0.52381, 0.368421]
+   },
+   "blocks": {
+    "e": [-0.34, 0.34],
+    "n": [-0.22, 0.22]
+   }
+  },
+  "log_shore": {
+   "file": "lots/pieces/log_shore.png",
+   "snow": "lots/pieces/log_shore_snow.png",
+   "w": 81,
+   "h": 23,
+   "pivot": {
+    "x": 41,
+    "y": 19,
+    "normalized": [0.506173, 0.173913]
+   },
+   "blocks": {
+    "e": [-1.3, 1.3],
+    "n": [-0.2, 0.2]
+   }
+  },
+  "rocks_farm": {
+   "file": "lots/pieces/rocks_farm.png",
+   "snow": "lots/pieces/rocks_farm_snow.png",
+   "w": 57,
+   "h": 33,
+   "pivot": {
+    "x": 28,
+    "y": 21,
+    "normalized": [0.491228, 0.363636]
+   },
+   "blocks": {
+    "e": [-0.9, 0.95],
+    "n": [-0.5, 0.5]
+   }
+  },
+  "grass_shore_a": {
+   "file": "lots/pieces/grass_shore_a.png",
+   "snow": "lots/pieces/grass_shore_a_snow.png",
+   "w": 58,
+   "h": 25,
+   "pivot": {
+    "x": 28,
+    "y": 20,
+    "normalized": [0.482759, 0.2]
+   },
+   "blocks": null
+  },
+  "grass_shore_b": {
+   "file": "lots/pieces/grass_shore_b.png",
+   "snow": "lots/pieces/grass_shore_b_snow.png",
+   "w": 44,
+   "h": 23,
+   "pivot": {
+    "x": 20,
+    "y": 20,
+    "normalized": [0.454545, 0.130435]
+   },
+   "blocks": null
+  },
+  "grass_town_a": {
+   "file": "lots/pieces/grass_town_a.png",
+   "snow": "lots/pieces/grass_town_a_snow.png",
+   "w": 55,
+   "h": 18,
+   "pivot": {
+    "x": 24,
+    "y": 13,
+    "normalized": [0.436364, 0.277778]
+   },
+   "blocks": null
+  },
+  "grass_town_b": {
+   "file": "lots/pieces/grass_town_b.png",
+   "snow": "lots/pieces/grass_town_b_snow.png",
+   "w": 31,
+   "h": 14,
+   "pivot": {
+    "x": 14,
+    "y": 11,
+    "normalized": [0.451613, 0.214286]
+   },
+   "blocks": null
+  },
+  "grass_farm_a": {
+   "file": "lots/pieces/grass_farm_a.png",
+   "snow": "lots/pieces/grass_farm_a_snow.png",
+   "w": 61,
+   "h": 28,
+   "pivot": {
+    "x": 28,
+    "y": 23,
+    "normalized": [0.459016, 0.178571]
+   },
+   "blocks": null
+  },
+  "grass_farm_b": {
+   "file": "lots/pieces/grass_farm_b.png",
+   "snow": "lots/pieces/grass_farm_b_snow.png",
+   "w": 38,
+   "h": 22,
+   "pivot": {
+    "x": 16,
+    "y": 19,
+    "normalized": [0.421053, 0.136364]
+   },
+   "blocks": null
+  },
+  "grass_shore_a_winter": {
+   "file": "lots/pieces/grass_shore_a_winter.png",
+   "snow": "lots/pieces/grass_shore_a_winter_snow.png",
+   "w": 58,
+   "h": 25,
+   "pivot": {
+    "x": 28,
+    "y": 20,
+    "normalized": [0.482759, 0.2]
+   },
+   "blocks": null
+  },
+  "grass_shore_b_winter": {
+   "file": "lots/pieces/grass_shore_b_winter.png",
+   "snow": "lots/pieces/grass_shore_b_winter_snow.png",
+   "w": 44,
+   "h": 23,
+   "pivot": {
+    "x": 20,
+    "y": 20,
+    "normalized": [0.454545, 0.130435]
+   },
+   "blocks": null
+  },
+  "grass_town_a_winter": {
+   "file": "lots/pieces/grass_town_a_winter.png",
+   "snow": "lots/pieces/grass_town_a_winter_snow.png",
+   "w": 55,
+   "h": 18,
+   "pivot": {
+    "x": 24,
+    "y": 13,
+    "normalized": [0.436364, 0.277778]
+   },
+   "blocks": null
+  },
+  "grass_town_b_winter": {
+   "file": "lots/pieces/grass_town_b_winter.png",
+   "snow": "lots/pieces/grass_town_b_winter_snow.png",
+   "w": 31,
+   "h": 14,
+   "pivot": {
+    "x": 14,
+    "y": 11,
+    "normalized": [0.451613, 0.214286]
+   },
+   "blocks": null
+  },
+  "grass_farm_a_winter": {
+   "file": "lots/pieces/grass_farm_a_winter.png",
+   "snow": "lots/pieces/grass_farm_a_winter_snow.png",
+   "w": 61,
+   "h": 28,
+   "pivot": {
+    "x": 28,
+    "y": 23,
+    "normalized": [0.459016, 0.178571]
+   },
+   "blocks": null
+  },
+  "grass_farm_b_winter": {
+   "file": "lots/pieces/grass_farm_b_winter.png",
+   "snow": "lots/pieces/grass_farm_b_winter_snow.png",
+   "w": 38,
+   "h": 22,
+   "pivot": {
+    "x": 16,
+    "y": 19,
+    "normalized": [0.421053, 0.136364]
+   },
+   "blocks": null
+  }
+ }
+}
