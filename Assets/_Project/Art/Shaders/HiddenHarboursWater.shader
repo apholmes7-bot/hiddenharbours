@@ -3881,7 +3881,7 @@ Shader "HiddenHarbours/Water"
             {
                 if (_WakeLiftMetres <= 0.0 || _WakeLiftDecayMetres <= 0.0) return 0.0;
                 float total = 0.0;
-                [unroll]
+                [loop]
                 for (int i = 0; i < HH_WAKE_LIFT_MAX; i++)
                 {
                     float4 shape = _HHWakeLiftShape[i];
@@ -3908,7 +3908,7 @@ Shader "HiddenHarbours/Water"
                 float2 total = 0.0;
                 float2 ex = float2(HH_WAKE_BOW_SLOPE_STEP, 0.0);
                 float2 ey = float2(0.0, HH_WAKE_BOW_SLOPE_STEP);
-                [unroll]
+                [loop]
                 for (int i = 0; i < HH_WAKE_LIFT_MAX; i++)
                 {
                     float4 shape = _HHWakeLiftShape[i];
@@ -4177,7 +4177,7 @@ Shader "HiddenHarbours/Water"
                 float step = _ShorewardDryReach / SHORE_DRY_SAMPLES;
                 float before = SeabedElevation(worldXY);
                 float dryAt = -1.0;
-                [unroll] for (int i = 1; i <= SHORE_DRY_SAMPLES; i++)
+                [loop] for (int i = 1; i <= SHORE_DRY_SAMPLES; i++)
                 {
                     float e = SeabedElevation(worldXY + dir * (step * i));
                     if (dryAt < 0.0 && e >= _WaterLevel)
@@ -4373,7 +4373,9 @@ Shader "HiddenHarbours/Water"
             //               weighting always puts the biggest train there. A spectrum moves the peak, and
             //               foam breaking on the face of a train that is no longer the big one is a defect
             //               with nothing red to show for it.
-            // HLSL discipline: a FIXED [unroll] bound of WAVE_MAX_TRAINS with the live count masked INSIDE
+            // The loops over the trains and the marches are [loop], not [unroll]: laid out in full, in every copy of them,
+            // they made a third of what the compiler has to work through. The bounds stay fixed all the same.
+            // HLSL discipline: a FIXED bound of WAVE_MAX_TRAINS with the live count masked INSIDE
             // (NEVER [unroll] a runtime count — the #96 magenta trap); pow bases floored at 1e-6 because
             // HLSL pow(0, 0) is NaN on some GPUs (the deviation lives where cos(theta) ~ 0 — invisible).
             // ====================================================================================================
@@ -4486,7 +4488,7 @@ Shader "HiddenHarbours/Water"
                 float band    = max(_WaveFetchParams2.x, 1e-3);                                        \
                 float open = 0.0;                                                                      \
                 float blocked = 1.0;                                                                   \
-                [unroll]                                                                               \
+                [loop]                                                                                 \
                 for (int fi = 1; fi <= FETCH_MARCH_STEPS; fi++)   /* FIXED bound — never a variable */ \
                 {                                                                                      \
                     float2 fp = FetchPixelize(worldXY + upwind * (stepLen * fi));                       \
@@ -4574,7 +4576,7 @@ Shader "HiddenHarbours/Water"
                 float contiguous = 1.0;
                 float age = 0.0;
                 float seconds = 0.0;
-                [unroll]
+                [loop]
                 for (int si = 1; si <= SURF_MARCH_STEPS; si++)  // FIXED bound — never a variable
                 {
                     float2 sp = FetchPixelize(worldXY + back * (stepLen * si));
@@ -4772,7 +4774,7 @@ Shader "HiddenHarbours/Water"
                 float fs = max(freqScale, 1e-3);
                 float g = max(_BreakerParams.z, 0.0);
                 float height = 0.0;
-                [unroll]
+                [loop]
                 for (int i = 0; i < WAVE_MAX_TRAINS; i++)          // FIXED bound; the count masks inside
                 {
                     float amplitude = trains[i].w;
@@ -4856,7 +4858,7 @@ Shader "HiddenHarbours/Water"
                 float transmission = SwellHarbourTransmission(worldXY) \
                                    * SwellBasinTransmission(worldXY, _WaveSwellCove); \
                 if (transmission <= 0.0) return 0.0; \
-                [unroll] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
+                [loop] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
                 { \
                     float2 p = FetchPixelize(worldXY + _WaveSwell.yz * (_WaveSwell.w * si)); \
                     transmission *= smoothstep(0.0, _WaveSwellBand, _WaterLevel - ELEV_FN(p)); \
@@ -5089,7 +5091,7 @@ Shader "HiddenHarbours/Water"
                 int dominant = (int)(_WaveFieldParams.w + 0.5);
                 float fs = max(freqScale, 1e-3);
 
-                [unroll]
+                [loop]
                 for (int i = 0; i < WAVE_MAX_TRAINS; i++)          // FIXED bound; the count masks inside
                 {
                     float amplitude = trains[i].w;
@@ -5245,7 +5247,7 @@ Shader "HiddenHarbours/Water"
                 float fs = max(freqScale, 1e-3);
                 float steepest = 0.0;
                 localAmp = 0.0;
-                [unroll]
+                [loop]
                 for (int i = 0; i < WAVE_MAX_TRAINS; i++)
                 {
                     float amplitude = max(trains[i].w, 0.0) * FetchFactorAt(fetch, i);
@@ -5263,7 +5265,7 @@ Shader "HiddenHarbours/Water"
                                                                       saturate(_Roughness)));
                 crest = -1.0;
                 faceCos = 0.0;
-                [unroll]
+                [loop]
                 for (int j = 0; j < WAVE_MAX_TRAINS; j++)
                 {
                     float amplitude = max(trains[j].w, 0.0) * FetchFactorAt(fetch, j);

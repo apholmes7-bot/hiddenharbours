@@ -88,7 +88,9 @@ namespace HiddenHarbours.Tests.EditMode
         // two passes added (HHWaterGround, HHWaterResolve). No surf, bore, march, clip or clock term moved.
         // Work whose result is multiplied by 0 or thrown away is skipped, and the four side samples of the waves are taken once and shared.
         // Same arithmetic wherever it is drawn; the card rounds a handful of pixels in rough views one step the other way.
-        const string BaseWaterHash = "4fdd178636fe91fe3511ea4cd173045b9f8134dc93cc8c2eec15f13835d85f4b";
+        // The loops over the wave trains, the lifted wakes and the marches stay loops ([loop], not [unroll]), with the same fixed
+        // bounds and the same arithmetic in them: the compiler is done in two thirds of the time. No term moved.
+        const string BaseWaterHash = "3ce3120c404b2434b07dbf9c15261fe1370394a8243ba579be353dee2dcebce3";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
