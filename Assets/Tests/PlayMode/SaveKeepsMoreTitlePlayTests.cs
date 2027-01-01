@@ -137,12 +137,9 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(controls.TryEnterDriving(TheQuad().Door), "premise: he gets on");
             var hands = new HeldDriveInput();
             controls.ConfigureDriveInput(hands);
-            foreach (float way in new[] { 1f, -1f })
-            {
-                hands.Set(way, 0.3f, false);
-                for (int i = 0; i < 250 && Vector2.Distance(TheQuad().transform.position, home) < 4f; i++)
-                    yield return new WaitForFixedUpdate();
-            }
+            hands.Set(1f, 0f, false);       // straight ahead: the other machines stand beside her
+            for (int i = 0; i < 500 && Vector2.Distance(TheQuad().transform.position, home) < 4f; i++)
+                yield return new WaitForFixedUpdate();
             Assert.Greater(Vector2.Distance(TheQuad().transform.position, home), 2f, "premise: he rode her away");
             Assert.AreEqual(ControlMode.Driving, controls.Mode, "premise: still riding when he quits");
 
