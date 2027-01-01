@@ -95,11 +95,7 @@ Shader "HiddenHarbours/DeckOccludedSprite"
             #pragma multi_compile_instancing
             #pragma multi_compile _ DEBUG_DISPLAY SKINNED_SPRITE
 
-            // The hull screen texture the facet pass resolves — bound globally BEFORE any sprite
-            // draws (IsoFacetHullFeature injects at BeforeRenderingSprites on the lowest sorting
-            // layer), with a 1x1 CLEAR fallback bound before it has ever run, so an early Load reads
-            // alpha 0 and matches nothing.
-            Texture2D<float4> _HHHullScreenTex;
+            #include "Include/DeckFront.hlsl"
 
             // NOTE: Do not ifdef the properties here as SRP batcher can not handle different layouts.
             CBUFFER_START(UnityPerMaterial)
@@ -133,13 +129,7 @@ Shader "HiddenHarbours/DeckOccludedSprite"
                 //
                 // The top clamps the range to the OWNING hull's block: ids above it belong to
                 // another boat, and a fisher must never be cut out by a hull she is not standing on.
-                if (_HHDeckOccluderId > 0.0)
-                {
-                    float hullAlpha = _HHHullScreenTex.Load(int3(int2(input.positionCS.xy), 0)).a;
-                    float id = hullAlpha * 255.0;
-                    if (id > _HHDeckOccluderId * 255.0 - 0.5 &&
-                        id < _HHDeckOccluderIdTop * 255.0 + 0.5) discard;
-                }
+                if (HHHiddenOnDeck(input.positionCS.xy, _HHDeckOccluderId, _HHDeckOccluderIdTop)) discard;
 
                 return CommonUnlitFragment(input, input.color);
             }

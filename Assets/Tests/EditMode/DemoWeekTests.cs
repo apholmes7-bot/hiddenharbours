@@ -9,7 +9,8 @@ using HiddenHarbours.World;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// <b>The demo ends at her word, and only the demo.</b> In the demo configuration the word that
+    /// <b>Where no ferry stands, the demo ends at her word, and only the demo.</b> (Where she does, it ends
+    /// when she is boarded: <see cref="DemoFerryTests"/>.) In the demo configuration the word that
     /// ends the island week writes the ending into the save's existing flag list and raises the
     /// ending once; opened again later, the game still reads as ended and nothing is replayed. In the
     /// full game the same word ends nothing. A guest raises the ending and writes nothing: the save is
@@ -25,6 +26,7 @@ namespace HiddenHarbours.Tests.EditMode
         private StoryGateTests.FlagSave _save;
         private StoryGateTests.FixedClock _clock;
         private SaveFlagStore _flags;
+        private DemoFerryDef _noFerry;
         private int _ended;
         private int _words;
 
@@ -46,6 +48,8 @@ namespace HiddenHarbours.Tests.EditMode
             StoryGates.Load(_gate);
             DemoBuild.Override = true;
             DemoWeek.IsHost = null;
+            _noFerry = ScriptableObject.CreateInstance<DemoFerryDef>();
+            DemoFerry.Load(_noFerry);
             DemoWeek.Listen();
             _ended = 0;
             _words = 0;
@@ -59,6 +63,8 @@ namespace HiddenHarbours.Tests.EditMode
             EventBus.Unsubscribe<DemoEnded>(CountEnded);
             EventBus.Unsubscribe<StoryWordGiven>(CountWord);
             StoryGates.Load(null);
+            DemoFerry.Load(null);
+            Object.DestroyImmediate(_noFerry);
             DemoBuild.Override = null;
             DemoWeek.IsHost = null;
             GameServices.Reset();
@@ -78,7 +84,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void InTheDemo_HerWordEndsIt_Once_AndTheEndingIsInTheSave()
+        public void InTheDemo_WithNoFerry_HerWordEndsIt_Once_AndTheEndingIsInTheSave()
         {
             Assert.IsFalse(DemoWeek.Ended, "not before the word");
 

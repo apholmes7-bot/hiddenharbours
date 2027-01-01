@@ -127,6 +127,43 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(second, third);
         }
 
+        // ---- a tool on his back: a row with no hand ------------------------------------------------------
+
+        static HeldItemDto OnBack(string kind, string instance) => new HeldItemDto { Hand = 0, KindId = kind, InstanceId = instance };
+
+        [Test]
+        public void ARowWithNoHand_ThatNamesAPlacedTool_IsKept_OnePerPlayer()
+        {
+            SaveData save = WithCarried();
+            int before = save.HeldItems.Count;
+            save.HeldItems.Add(OnBack("tool.rod", "tool.st_peters.rod"));
+            save.HeldItems.Add(OnBack("tool.rod_deep", "tool.st_peters.rod_deep"));
+            string first = SaveSerialization.ToJson(save);
+            SaveData loaded = SaveSerialization.FromJson(first);
+            Assert.AreEqual(before + 1, loaded.HeldItems.Count, "one on his back; the other lies at its own spot");
+            Assert.AreEqual("tool.st_peters.rod", loaded.HeldItems[before].InstanceId);
+            Assert.IsTrue(CarriedItemRows.IsHeld(loaded, "tool.st_peters.rod"));
+            Assert.IsFalse(CarriedItemRows.IsHeld(loaded, "tool.st_peters.rod_deep"));
+            string second = SaveSerialization.ToJson(loaded);
+            Assert.AreEqual(second, SaveSerialization.ToJson(SaveSerialization.FromJson(second)));
+            // The first files with such a row are of version 35.
+            SaveData older = UnityEngine.JsonUtility.FromJson<SaveData>(second);
+            older.SchemaVersion = 35;
+            Assert.AreEqual(second, SaveSerialization.ToJson(SaveMigration.Migrate(older)), "a version 35 file keeps the tool on his back");
+        }
+
+        [TestCase("", "tool.st_peters.rod")]
+        [TestCase("tool.rod", "")]
+        [TestCase("container.bucket", "container.st_peters.bucket")]
+        [TestCase("fish.soft_shell_clam", "")]
+        public void ARowWithNoHand_ThatNamesNoTool_IsThrownAway(string kind, string instance)
+        {
+            SaveData save = WithCarried();
+            int before = save.HeldItems.Count;
+            save.HeldItems.Add(OnBack(kind, instance));
+            Assert.AreEqual(before, SaveSerialization.FromJson(SaveSerialization.ToJson(save)).HeldItems.Count);
+        }
+
         [Test]
         public void TheRows_ComeBackExactly()
         {
@@ -175,7 +212,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "null," +
                 "{\"PlayerKey\":\"\",\"Hand\":1,\"KindId\":\"tool.shovel\",\"InstanceId\":\"a\"}," +       // kept (key filled)
                 "{\"PlayerKey\":\"player.local\",\"Hand\":1,\"KindId\":\"tool.rod\",\"InstanceId\":\"b\"}," + // right taken
-                "{\"PlayerKey\":\"player.local\",\"Hand\":0,\"KindId\":\"tool.rod\",\"InstanceId\":\"c\"}," + // no hand
+                "{\"PlayerKey\":\"player.local\",\"Hand\":0,\"KindId\":\"container.hod\",\"InstanceId\":\"c\"}," + // no hand, no tool
                 "{\"PlayerKey\":\"player.local\",\"Hand\":2,\"KindId\":\"\",\"InstanceId\":\"d\"}," +        // no kind
                 "{\"PlayerKey\":\"player.local\",\"Hand\":2,\"KindId\":\"container.bucket\",\"InstanceId\":\"e\"," +
                     "\"Catch\":[{\"SpeciesId\":\"\",\"Quantity\":1},{\"SpeciesId\":\"fish.soft_shell_clam\",\"Quantity\":0}," +

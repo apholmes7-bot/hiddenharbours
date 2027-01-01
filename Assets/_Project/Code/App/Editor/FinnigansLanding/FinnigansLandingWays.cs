@@ -218,7 +218,9 @@ namespace HiddenHarbours.App.Editor
             var truck = Child(root, "vehicle.finnigans_pickup", Point(row.Get("at")));
             truck.transform.rotation = Quaternion.Euler(0f, 0f, Number(row.Get("heading")));
             truck.AddComponent<Rigidbody2D>().gravityScale = 0f;
-            truck.AddComponent<ParkedVehicle>().Configure(Load<VehicleDef>(NineMileCreekTruckPark.Modern3500DefPath), drivable: true);
+            var parked = truck.AddComponent<ParkedVehicle>();
+            parked.Configure(Load<VehicleDef>(NineMileCreekTruckPark.Modern3500DefPath), drivable: true);
+            parked.ConfigureKeeping(truck.name, "region.finnigans_landing");   // she stays where she was left
         }
 
         // ---- the quays' edges ----------------------------------------------------------------------------------------

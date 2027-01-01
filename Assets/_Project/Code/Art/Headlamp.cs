@@ -17,7 +17,7 @@ namespace HiddenHarbours.Art
     /// on his head. Putting it on (<see cref="PutOn"/>) draws a small lamp on a head strap at his
     /// forehead, and it stays drawn while he wears it, lit or not (<see cref="FittingShows"/>); taking it
     /// off (<see cref="TakeOff"/>) puts it back in the pocket and switches it off. Lighting it implies
-    /// wearing it. The worn state is a transient like the switch: nothing is saved.</para>
+    /// wearing it. Both are kept in the save by <see cref="WalkerLights"/>.</para>
     ///
     /// <para><b>The light leaves the lens.</b> The lens is a point on his head, in the head bone's own
     /// frame (<see cref="GameConfig.WalkerHeadlampLensForwardMetres"/>, <see cref="GameConfig.WalkerHeadlampLensUpMetres"/>
@@ -47,11 +47,11 @@ namespace HiddenHarbours.Art
     [RequireComponent(typeof(SceneLight))]
     public sealed class Headlamp : MonoBehaviour, IWaterLightEmitter
     {
-        [Tooltip("Is the beam switched ON? A transient — never saved, and off is the state he starts in.")]
+        [Tooltip("Is the beam switched ON? Kept in the save by WalkerLights; off is the state he starts in.")]
         [SerializeField] private bool _on;
 
-        [Tooltip("Is the lamp on his head (true) or in his pocket (false)? A transient — never saved; " +
-                 "it starts in the pocket.")]
+        [Tooltip("Is the lamp on his head (true) or in his pocket (false)? Kept in the save by " +
+                 "WalkerLights; it starts in the pocket.")]
         [SerializeField] private bool _worn;
 
         [Tooltip("How hard the beam reads on WATER relative to land, so the owner can balance the two " +

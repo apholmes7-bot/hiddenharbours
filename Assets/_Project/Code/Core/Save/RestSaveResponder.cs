@@ -278,6 +278,8 @@ namespace HiddenHarbours.Core
             // next save is an autosave on quit, which is the exact moment the player expects this to
             // have worked.
             RecordWake(save.Current, request, GameServices.CurrentRegionId);
+            // And where every boat of his lies, at this same moment: a load puts them back with him.
+            EventBus.Publish(new BoatPlacesNoting(save.Current));
 
             save.Save();
             return save.LoadedExistingSave

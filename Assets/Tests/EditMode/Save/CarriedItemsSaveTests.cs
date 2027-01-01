@@ -264,6 +264,30 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreSame(back.Region, back.Shovel.transform.parent);
         }
 
+        [Test]
+        public void Things_from_a_bigger_deck_come_aboard_the_small_one_apart_and_with_their_contents()
+        {
+            World w = Build();
+            Assert.IsTrue(w.Pail.TryAdd(Clam(Fresh(0.1f, 100d))));
+            Assert.AreEqual(DeckSetDownRefusal.None, w.Deck.TryPlace(w.Pail, new Vector3(0f, 0f, 0.5f), 0f, w.Region));
+            Assert.AreEqual(DeckSetDownRefusal.None, w.Deck.TryPlace(w.Shovel, new Vector3(0f, 1.5f, 0.5f), 0f, w.Region));
+            SaveData save = Save(w);
+            foreach (DeckItemDto row in save.DeckItems) { row.X = 0.3f; row.Y = -6f; row.Z = 1.2f; }
+
+            World back = Load(save);
+
+            Assert.IsTrue(back.Deck.TryGetSpot(back.Pail, out Vector3 pail));
+            Assert.IsTrue(back.Deck.TryGetSpot(back.Shovel, out Vector3 shovel));
+            foreach (Vector3 at in new[] { pail, shovel })
+            {
+                Assert.That(at.x, Is.InRange(-1.001f, 1.001f));
+                Assert.That(at.y, Is.InRange(-2.001f, 2.001f), "aboard, not over the side");
+                Assert.AreEqual(0.5f, at.z, 1e-4f, "on her own floor");
+            }
+            Assert.Greater(Vector2.Distance(pail, shovel), 0.1f, "not one inside the other");
+            Assert.AreEqual(1, back.Pail.UsedUnits);
+        }
+
         // ---- contents ----------------------------------------------------------------------------------
 
         [Test]
@@ -407,6 +431,46 @@ namespace HiddenHarbours.Tests.EditMode
             w.Hands.TryPickUp(w.Pail);
             Assert.AreEqual(0, CarriedItemRows.OnDeck(live, DeckKey).Count, "gone from the deck when lifted");
         }
+
+        /// <summary>The ice box has a new place in her. What an older save has in it is still in it, and a bucket the
+        /// save has standing there comes out beside it, with its catch; whichever of the two is there first.</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void An_older_save_keeps_what_is_in_the_ice_box_and_what_stood_where_it_now_stands(bool boxFirst)
+        {
+            World old = Build();
+            Assert.IsTrue(old.Pail.TryAdd(Clam(Fresh(0.05f, 60d))));
+            old.Hands.TryPickUp(old.Pail);
+            Assert.AreEqual(CarryRefusal.None, old.Hands.TryPlaceOnDeck(old.Pail, old.Deck, new Vector3(0.1f, -0.2f, 0.5f), 0f));
+            SaveData save = SaveMigration.NewGame();
+            HoldCatchCodec.Capture(new List<CatchItem> { Clam(Fresh(0.10f, 100d)), Clam(Fresh(0.35f, 200d)) },
+                                   save.BoatHoldCatch ??= new List<HeldCatchDto>());
+            save = Save(old, save);
+
+            ThrowTheWorldAway();
+            World w = Build();
+            GameServices.Save = new FakeSave(save);
+            var dory = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var hold = w.Boat.AddComponent<ShipHold>();
+            if (!boxFirst) w.Deck.RestoreFromSave(save);
+            Call(hold, "OnGameLoaded", new GameLoaded());
+            hold.SetHull(dory);
+            var presenter = w.Boat.AddComponent<DeckContainerPresenter>();
+            Call(presenter, "Awake");
+            presenter.Refresh();
+            if (boxFirst) w.Deck.RestoreFromSave(save);
+
+            Assert.AreEqual(2, hold.UsedUnits, "what lay in the box lies in it");
+            Assert.AreEqual(0.35f, hold.Items[1].Freshness.SpoilAccrued, 1e-4f, "as fresh as it was");
+            Assert.IsTrue(w.Deck.Holds(w.Pail));
+            Assert.AreEqual(1, w.Pail.UsedUnits, "with its catch");
+            Assert.IsTrue(w.Deck.TryGetSpot(w.Pail, out Vector3 at));
+            Assert.AreEqual(0.1f, at.x, 1e-4f);
+            Assert.GreaterOrEqual(Mathf.Abs(at.y - dory.DeckContainerOffset.y), dory.DeckContainer.AboardHalfSizeMeters.y + 0.1f, "beside the box, not in it");
+        }
+
+        private static void Call(object on, string method, params object[] with)
+            => on.GetType().GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(on, with);
 
         // ---- one thing, one place ----------------------------------------------------------------------
 

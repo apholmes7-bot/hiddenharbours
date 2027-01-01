@@ -37,6 +37,11 @@ namespace HiddenHarbours.Art
     public sealed class PlantSheetPage
     {
         public Texture2D Albedo, Normal, Light, Detail;
+        [Tooltip("How much light each of the four leaf and flower parts lets through on this sheet. Written by the baker.")]
+        public Vector4 Through;
+        /// <summary>Which of the four a part value (0 to 1) reads, or -1 for stems and wood, which let none through.
+        /// HiddenHarboursPlant.shader does the same sum.</summary>
+        public static int ThroughIndex(float part) => part < 0.4f ? -1 : Mathf.RoundToInt((part - 0.5f) * 6f);
     }
     [Serializable]
     public sealed class PlantCell

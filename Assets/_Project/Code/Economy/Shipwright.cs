@@ -72,7 +72,7 @@ namespace HiddenHarbours.Economy
         /// (<see cref="DoryMendingDef.Mends"/>): bought and repaired at a yard, she is the one the launch asks for.
         /// </summary>
         public static bool HoldsBack(ShipwrightOffer offer) =>
-            SlipDoryStory.WithholdsPlayersBoat(GameServices.Save) && !DoryMendingDef.Mends(offer.BoatId);
+            SlipDoryStory.IsOnTheSlip(GameServices.Save) && !DoryMendingDef.Mends(offer.BoatId);
 
         /// <summary>
         /// The no-arg interaction entrypoint (what dev input / the future buy screen calls). Buys the
@@ -113,18 +113,31 @@ namespace HiddenHarbours.Economy
                 return false;
             }
 
-            if (!wallet.TrySpend(offer.Price))
+            if (GameServices.Save?.Current?.OwnedBoats is { } his && his.Contains(offer.BoatId))
             {
-                Debug.Log($"[Shipwright] Can't afford {offer.DisplayName}: need ₲{offer.Price}, have ₲{wallet.Money}.");
+                Debug.Log($"[Shipwright] {offer.DisplayName} is his already.");
                 return false;
             }
 
-            EventBus.Publish(new BoatPurchased(offer.BoatId, offer.Price, SellerDirectory.Resolve(_sellerId), offer.DeliveryBerthId));
+            // The money, the boat and her mark go into one file: a game cut off in between must not find her his and
+            // unmarked, which is how a boat he never bought looks (SkippersBoatRepair).
+            bool sold = GameServices.Save.InOneWrite(() =>
+            {
+                if (!wallet.TrySpend(offer.Price))
+                {
+                    Debug.Log($"[Shipwright] Can't afford {offer.DisplayName}: need ₲{offer.Price}, have ₲{wallet.Money}.");
+                    return false;
+                }
 
-            // A boat bought in usable condition is repaired the moment it's owned; a damaged boat stays
-            // unusable until TryRepair pays for it. Mark on the live save (no-op headless / no save).
-            if (!offer.StartsDamaged)
-                RepairLedger.MarkRepaired(GameServices.Save?.Current, offer.BoatId);
+                EventBus.Publish(new BoatPurchased(offer.BoatId, offer.Price, SellerDirectory.Resolve(_sellerId), offer.DeliveryBerthId));
+
+                // A boat bought in usable condition is repaired the moment it's owned; a damaged boat stays
+                // unusable until TryRepair pays for it. Mark on the live save (no-op headless / no save).
+                if (!offer.StartsDamaged)
+                    RepairLedger.MarkRepaired(GameServices.Save?.Current, offer.BoatId);
+                return true;
+            });
+            if (!sold) return false;
 
             LastPurchaseSucceeded = true;
             string condition = offer.StartsDamaged ? "DAMAGED — needs repair" : "ready to sail";

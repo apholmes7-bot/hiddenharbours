@@ -452,6 +452,14 @@ namespace HiddenHarbours.Boats
         /// run is counted in this frame's unscaled seconds (picture only).</summary>
         public void Drive() => Drive(WallFrame.DeltaSeconds);
 
+        /// <summary>Turn her to where she lies now instead of at the renderer's own turn in the frame, which comes after
+        /// the lamps and windows have read her pose: for a hull drawn or changed this frame. No time passes.</summary>
+        public void PoseAtOnce()
+        {
+            Drive(0f);
+            if (_renderer != null && !(_renderer is Object o && o == null)) _renderer.ApplyPose();
+        }
+
         /// <summary>One pose push with the flat sea's afloat run advanced by
         /// <paramref name="unscaledDeltaSeconds"/> (a test or plate states the time it means to pass).</summary>
         public void Drive(float unscaledDeltaSeconds)

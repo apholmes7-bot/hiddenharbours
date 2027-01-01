@@ -21,7 +21,6 @@ namespace HiddenHarbours.Tests.Art.EditMode
             "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab",
             "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab",
             "Assets/_Project/Prefabs/Props/Storage/CamperShoreLead.prefab",
-            "Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab",
             "Assets/_Project/Prefabs/Props/Storage/GinnyRodRack.prefab",
         };
 

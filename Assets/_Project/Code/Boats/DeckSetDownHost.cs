@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Boats
@@ -48,6 +49,7 @@ namespace HiddenHarbours.Boats
             public IDeckSetDownItem Item;
             public Transform Transform;
             public SpriteRenderer Renderer;
+            public SpriteRenderer With;      // a second picture of the same thing (a lid), hidden like the first
             public Material OriginalMaterial;
             public Transform HomeParent;
             public Vector3 Spot;
@@ -146,12 +148,7 @@ namespace HiddenHarbours.Boats
             }
 
             e.Transform.SetParent(transform, worldPositionStays: true);
-            if (e.Renderer != null)
-            {
-                e.OriginalMaterial = e.Renderer.sharedMaterial;
-                Material occluder = EnsureOccluderMaterial();
-                if (occluder != null) e.Renderer.sharedMaterial = occluder;
-            }
+            Dress(e);
             _entries.Add(e);
             item.OnSetDownOnDeck(this);
             Draw();   // stood where she is drawn THIS frame
@@ -195,6 +192,7 @@ namespace HiddenHarbours.Boats
 
         private DeckSetDownRefusal Decide(Vector3 feet, out Vector3 spot)
         {
+            feet = BesideFixture(feet);
             spot = feet;
             BoatDeckDef deck = Deck();
             bool hasDeck = deck != null && deck.HasWalkableDeck();
@@ -221,6 +219,72 @@ namespace HiddenHarbours.Boats
 
         private static DeckSetDownTuning Tuning() => DeckSetDownTuning.From(GameServices.Config);
 
+        // ---- her own container -----------------------------------------------------------------------
+
+        // The hull's own container: drawn, sorted and hidden like a thing set down, and nothing is set down in it,
+        // but it is part of her: not counted, not taken up, not saved.
+        private Entry _fixture;
+
+        /// <summary>Stand her own container on her deck at <paramref name="deckMeters"/> (x starboard, y bow).</summary>
+        internal void StandFixture(IDeckSetDownItem item, Vector2 deckMeters, float bearingDegrees, Vector2 halfSize = default,
+                                   SpriteRenderer with = null)
+        {
+            RemoveFixture();
+            float height = 0f;
+            BoatDeckDef deck = Deck();
+            int hint = -1;
+            if (deck != null && deck.HasWalkableDeck()) deck.ClampToWalkable(deckMeters, ref hint, out height, includeWashboards: false);
+            _fixture = new Entry
+            {
+                Item = item,
+                Transform = item.Transform,
+                Renderer = item.DeckRenderer,
+                With = with,
+                Spot = new Vector3(deckMeters.x, deckMeters.y, height),
+                Bearing = bearingDegrees,
+            };
+            bool along = Mathf.Abs(Mathf.Sin(bearingDegrees * Mathf.Deg2Rad)) > 0.7f;
+            _fixtureHalf = along ? new Vector2(halfSize.y, halfSize.x) : halfSize;
+            Dress(_fixture);
+            for (int i = 0; i < _entries.Count; i++) _entries[i].Spot = BesideFixture(_entries[i].Spot);
+            Draw();
+        }
+
+        /// <summary>Take her own container off the deck again. Its object stays its owner's.</summary>
+        internal void RemoveFixture()
+        {
+            if (_fixture == null) return;
+            Hand(_fixture);
+            _fixture = null;
+        }
+
+        private Vector2 _fixtureHalf;
+
+        // A spot in her own container, or half in it, moved along her to beside it; any other as it is. What an older
+        // save has standing there comes out beside it too.
+        private Vector3 BesideFixture(Vector3 spot)
+        {
+            if (_fixture == null || _fixtureHalf == Vector2.zero) return spot;
+            float room = Tuning().SpacingMeters * 0.5f;
+            Vector2 off = spot - _fixture.Spot;
+            if (Mathf.Abs(off.x) >= _fixtureHalf.x + room || Mathf.Abs(off.y) >= _fixtureHalf.y + room) return spot;
+            spot.y = _fixture.Spot.y + (off.y < 0f ? -1f : 1f) * (_fixtureHalf.y + room);
+            BoatDeckDef deck = Deck();
+            if (deck == null || !deck.HasWalkableDeck()) return spot;
+            int hint = -1;
+            Vector2 on = deck.ClampToWalkable(spot, ref hint, out float height, includeWashboards: false);
+            return new Vector3(on.x, on.y, height);
+        }
+
+        private void Dress(Entry e)
+        {
+            if (e.Renderer == null) return;
+            e.OriginalMaterial = e.Renderer.sharedMaterial;
+            Material occluder = EnsureOccluderMaterial();
+            if (occluder != null) e.Renderer.sharedMaterial = occluder;
+            if (e.With != null && occluder != null) e.With.sharedMaterial = occluder;
+        }
+
         // ---- drawing --------------------------------------------------------------------------------
 
         private void LateUpdate()
@@ -236,7 +300,7 @@ namespace HiddenHarbours.Boats
         {
             RefusedClaims = 0;
             DropDestroyed();
-            if (_entries.Count == 0) return;
+            if (_entries.Count == 0 && _fixture == null) return;
 
             IBoatHullPresenter hull = Presenter();
             IDeckOccupantSlots slots = Slots(hull);
@@ -250,9 +314,9 @@ namespace HiddenHarbours.Boats
             bool drawn = hull != null && hull.SupportsContinuousRock && hull.Visual != null;
             Vector3 boatPos = transform.position;
 
-            for (int i = 0; i < _entries.Count; i++)
+            for (int i = _fixture != null ? -1 : 0; i < _entries.Count; i++)
             {
-                Entry e = _entries[i];
+                Entry e = i < 0 ? _fixture : _entries[i];
                 Vector2 level = LevelPoint(e.Spot, heading, elevation);
                 Vector3 world = new Vector3(level.x + thrown.x, level.y + thrown.y, boatPos.z);
                 if (drawn &&
@@ -262,8 +326,6 @@ namespace HiddenHarbours.Boats
                     world = new Vector3(p.x, p.y, boatPos.z);
                 e.Transform.position = world;
 
-                e.Item.ShowDeckHeading(shown + e.Bearing);
-
                 if (e.Renderer != null)
                 {
                     // The ORDER is the level point's, as the gear's is: a heave or a trim never re-sorts a
@@ -271,6 +333,7 @@ namespace HiddenHarbours.Boats
                     int order = DecorOrderFor(level.y);
                     if (e.Renderer.sortingOrder != order) e.Renderer.sortingOrder = order;
                 }
+                e.Item.ShowDeckHeading(shown + e.Bearing);
 
                 // PUBLISH THEN CONSULT, every frame; the claim is held and re-asserted (idempotent), which is
                 // what survives a hull disabled and re-enabled under it.
@@ -355,6 +418,7 @@ namespace HiddenHarbours.Boats
             _block.SetFloat(DeckOccluderIdProperty, id);
             _block.SetFloat(DeckOccluderIdTopProperty, top);
             e.Renderer.SetPropertyBlock(_block);
+            if (e.With != null) e.With.SetPropertyBlock(_block);
             e.IdWritten = id;
             e.TopWritten = top;
         }
@@ -368,6 +432,7 @@ namespace HiddenHarbours.Boats
             {
                 WriteOccluder(e, 0f, 0f);
                 if (e.OriginalMaterial != null) e.Renderer.sharedMaterial = e.OriginalMaterial;
+                if (e.With != null && e.OriginalMaterial != null) e.With.sharedMaterial = e.OriginalMaterial;
             }
         }
 
@@ -381,6 +446,7 @@ namespace HiddenHarbours.Boats
         private void ReleaseAllSlots()
         {
             for (int i = 0; i < _entries.Count; i++) ReleaseSlot(_entries[i]);
+            if (_fixture != null) ReleaseSlot(_fixture);
             _heldSlots = null;
             _warnedOverflow = false;
         }
@@ -388,6 +454,7 @@ namespace HiddenHarbours.Boats
         /// <summary>A thing destroyed while it stood here (a scene teardown) gives its position back.</summary>
         private void DropDestroyed()
         {
+            if (_fixture != null && _fixture.Transform == null) { ReleaseSlot(_fixture); _fixture = null; }
             for (int i = _entries.Count - 1; i >= 0; i--)
             {
                 if (_entries[i].Transform != null) continue;
@@ -423,6 +490,7 @@ namespace HiddenHarbours.Boats
             EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshotting);
             for (int i = 0; i < _entries.Count; i++) Hand(_entries[i]);
             _entries.Clear();
+            RemoveFixture();
             if (_occluderMaterial == null) return;
             if (Application.isPlaying) Destroy(_occluderMaterial);
             else DestroyImmediate(_occluderMaterial);
@@ -437,7 +505,14 @@ namespace HiddenHarbours.Boats
             EventBus.Subscribe<SaveSnapshotting>(OnSaveSnapshotting);
         }
 
-        private void OnGameLoaded(GameLoaded _) => RestoreFromSave(GameServices.Save?.Current);
+        private void OnGameLoaded(GameLoaded _)
+        {
+            // The fleet answers the same signal and may not have changed the hull yet: hers are the things of the boat
+            // in the save, whichever of the two is first.
+            SaveData save = GameServices.Save?.Current;
+            BoatHullDef next = string.IsNullOrEmpty(_configuredKey) && TryGetComponent(out OwnedFleet fleet) ? fleet.SavedHull(save) : null;
+            RestoreFromSave(save, next != null ? next.Id : DeckKey);
+        }
 
         private void OnSaveSnapshotting(SaveSnapshotting _) => WriteRows(GameServices.Save?.Current);
 
@@ -473,7 +548,7 @@ namespace HiddenHarbours.Boats
         /// </summary>
         public void WriteRows(SaveData save)
         {
-            if (save == null) return;
+            if (save == null || _closed) return;
             string key = DeckKey;
             if (string.IsNullOrEmpty(key)) return;
             var rows = new List<DeckItemDto>(_entries.Count + _waiting.Count);
@@ -491,6 +566,18 @@ namespace HiddenHarbours.Boats
                 saved.SaveContents(row.Catch, out row.Litres);
                 rows.Add(row);
             }
+            // A rod or a shovel on the back of somebody standing here: the save has no other row for it.
+            foreach (IHandFigure body in HandActs.Everyone)
+            {
+                if (body.Hands is not ICarriedAboard aboard ||
+                    !aboard.TryBackToolOn(this, out ISavedCarriable tool, out Vector3 spot, out float bearing)) continue;
+                var row = new DeckItemDto
+                {
+                    KindId = tool.DefId, InstanceId = tool.SaveInstanceId, X = spot.x, Y = spot.y, Z = spot.z, Bearing = bearing,
+                };
+                tool.SaveContents(row.Catch, out row.Litres);
+                rows.Add(row);
+            }
             for (int i = 0; i < _waiting.Count; i++) rows.Add(Copy(_waiting[i]));
             CarriedItemRows.WriteDeck(save, key, rows);
         }
@@ -500,12 +587,15 @@ namespace HiddenHarbours.Boats
         /// thing that is in a hand or on another deck is let go (the load repair already gave a hand the win); a
         /// thing not loaded yet waits. Public so a test drives it without a load.
         /// </summary>
-        public void RestoreFromSave(SaveData save)
+        public void RestoreFromSave(SaveData save) => RestoreFromSave(save, DeckKey);
+
+        private void RestoreFromSave(SaveData save, string key)
         {
+            if (_closed) return;
             _restored = true;
             _waiting.Clear();
             if (save == null) return;
-            List<DeckItemDto> rows = CarriedItemRows.OnDeck(save, DeckKey);
+            List<DeckItemDto> rows = CarriedItemRows.OnDeck(save, key);
             for (int i = 0; i < rows.Count; i++)
                 if (!TryRestoreRow(rows[i])) _waiting.Add(Copy(rows[i]));
         }
@@ -524,9 +614,32 @@ namespace HiddenHarbours.Boats
             if (thing is not IDeckSetDownItem item || item.Transform == null) return true;
             if (Holds(item) || thing.AwayFromItsSpot) return true;
             thing.LoadContents(row.Catch, row.Litres);
-            Restore(item, new Vector3(row.X, row.Y, row.Z), row.Bearing, item.Transform.parent);
+            Restore(item, OnThisDeck(new Vector3(row.X, row.Y, row.Z)), row.Bearing, item.Transform.parent);
             return true;
         }
+
+        /// <summary>A saved spot as it is, or, if it is off this deck (the row came from a bigger boat), the nearest
+        /// free one aboard. With none free the thing still stands aboard: it is never left over the side.</summary>
+        private Vector3 OnThisDeck(Vector3 saved)
+        {
+            BoatDeckDef deck = Deck();
+            if (deck == null || !deck.HasWalkableDeck()) return saved;
+            int hint = -1;
+            Vector2 near = deck.ClampToWalkable(new Vector2(saved.x, saved.y), ref hint, out float height, includeWashboards: true);
+            if (Vector2.Distance(near, new Vector2(saved.x, saved.y)) <= OffTheDeckMeters &&
+                Mathf.Abs(height - saved.z) <= Tuning().FloorToleranceMeters) return saved;
+            const int turns = 12, rings = 24;
+            for (int ring = 0; ring <= rings; ring++)
+                for (int k = 0; k < (ring == 0 ? 1 : turns); k++)
+                {
+                    float a = k * Mathf.PI * 2f / turns, r = ring * FreeSpotStepMeters;
+                    var feet = new Vector3(near.x + r * Mathf.Cos(a), near.y + r * Mathf.Sin(a), height);
+                    if (Decide(feet, out Vector3 free) == DeckSetDownRefusal.None) return free;
+                }
+            return new Vector3(near.x, near.y, height);
+        }
+
+        private const float OffTheDeckMeters = 0.05f, FreeSpotStepMeters = 0.2f;
 
         /// <summary>
         /// Stand <paramref name="item"/> at a SAVED deck spot: <see cref="TryPlace"/> without the placement rule
@@ -543,7 +656,7 @@ namespace HiddenHarbours.Boats
                 Transform = item.Transform,
                 Renderer = item.DeckRenderer,
                 HomeParent = homeParent,
-                Spot = spotRigLocal,
+                Spot = BesideFixture(spotRigLocal),
                 Bearing = bearingDegrees,
             };
             IDeckOccupantSlots slots = Slots(Presenter());
@@ -553,15 +666,64 @@ namespace HiddenHarbours.Boats
                 _heldSlots = slots;
             }
             e.Transform.SetParent(transform, worldPositionStays: true);
-            if (e.Renderer != null)
-            {
-                e.OriginalMaterial = e.Renderer.sharedMaterial;
-                Material occluder = EnsureOccluderMaterial();
-                if (occluder != null) e.Renderer.sharedMaterial = occluder;
-            }
+            Dress(e);
             _entries.Add(e);
             item.OnSetDownOnDeck(this);
             Draw();
+        }
+
+        /// <summary>
+        /// Everything standing on this deck, and every saved thing still waiting for its region, goes to the same
+        /// spots on <paramref name="to"/>, and both decks are written. For two drawings of one boat changing places.
+        /// </summary>
+        public void HandAllTo(DeckSetDownHost to) => HandAll(to);
+
+        /// <summary>This deck is about to go: what stands on it goes back to where its own scene keeps it, so that
+        /// it is not destroyed with her, and this deck answers no save or load any more. Its rows stay as written.</summary>
+        public void LetAllGo()
+        {
+            _closed = true;
+            DropDestroyed();
+            var leaving = new List<Entry>(_entries);
+            _entries.Clear();
+            _waiting.Clear();
+            for (int i = 0; i < leaving.Count; i++)
+            {
+                Hand(leaving[i]);
+                leaving[i].Transform.SetParent(leaving[i].HomeParent, worldPositionStays: true);
+                IntoTheRegion(leaving[i].Transform);
+                leaving[i].Item.OnSetDownOnDeck(null);
+            }
+        }
+
+        // With no parent of its own left it would stay in the scene the boats travel in, which outlives the region:
+        // loaded again, the region would bring a second one.
+        private static void IntoTheRegion(Transform thing)
+        {
+            if (!Application.isPlaying || thing.parent != null) return;
+            Scene region = SceneManager.GetActiveScene();
+            if (region.isLoaded && thing.gameObject.scene != region) SceneManager.MoveGameObjectToScene(thing.gameObject, region);
+        }
+
+        private bool _closed;
+
+        private void HandAll(DeckSetDownHost to)
+        {
+            if (to == null || to == this) return;
+            DropDestroyed();
+            var leaving = new List<Entry>(_entries);
+            _entries.Clear();
+            for (int i = 0; i < leaving.Count; i++)
+            {
+                Entry e = leaving[i];
+                Hand(e);
+                to.Restore(e.Item, e.Spot, e.Bearing, e.HomeParent);
+            }
+            to._waiting.AddRange(_waiting);
+            _waiting.Clear();
+            to._restored = true;
+            _restored = true;
+            to.WriteRows(GameServices.Save?.Current);
         }
 
         /// <summary>The bearing a thing on this deck was set down at, off the bow. For tests and tooling.</summary>
