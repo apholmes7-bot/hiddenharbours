@@ -258,6 +258,106 @@
    "bytesAllStates": 53760,
    "bytesOneState": 53760
   },
+  "tarpPile": {
+   "squares": [
+    4,
+    2
+   ],
+   "cell": [
+    126,
+    107
+   ],
+   "pivot": [
+    63,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.327103
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    504,
+    214
+   ],
+   "states": {
+    "only": {
+     "colour": "PlankPileCovered.png",
+     "snow": "PlankPileCovered_snow.png"
+    }
+   },
+   "bytesAllStates": 539280,
+   "bytesOneState": 539280
+  },
+  "boatSnug": {
+   "squares": [
+    4,
+    2
+   ],
+   "cell": [
+    118,
+    82
+   ],
+   "pivot": [
+    59,
+    51
+   ],
+   "pivotUnity": [
+    0.5,
+    0.378049
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    472,
+    164
+   ],
+   "states": {
+    "yellow": {
+     "colour": "BoatRopedDown_yellow.png",
+     "snow": "BoatRopedDown_yellow_snow.png"
+    },
+    "red": {
+     "colour": "BoatRopedDown_red.png",
+     "snow": "BoatRopedDown_yellow_snow.png"
+    }
+   },
+   "bytesAllStates": 696672,
+   "bytesOneState": 387040
+  },
+  "dockFender": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    62,
+    57
+   ],
+   "pivot": [
+    31,
+    16
+   ],
+   "pivotUnity": [
+    0.5,
+    0.719298
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    248,
+    114
+   ],
+   "states": {
+    "only": {
+     "colour": "DockFender.png",
+     "snow": "DockFender_snow.png"
+    }
+   },
+   "bytesAllStates": 141360,
+   "bytesOneState": 141360
+  },
   "dockRoot": {
    "squares": [
     3,

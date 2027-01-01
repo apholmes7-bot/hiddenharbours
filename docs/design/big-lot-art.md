@@ -29,6 +29,9 @@ Sizes, pivots, standing places, what blocks walking and memory are in `pieces.js
 | Dock at the land | 3 x 3 | one |
 | Dock, a length; dock, the end | 3 x 4 | shallow, middle, deep: how far the piles go down |
 | Ladder | 1 x 1 | beach, shallow, middle, deep |
+| Plank pile, covered and roped down | 4 x 2 | one |
+| Boat keel up, roped down | 4 x 2 | yellow, red |
+| Old tyre on the dock's side | 1 x 1 | one. Hangs outside the deck, set in from the edge like the ladder |
 | Mooring post | 1 x 1 | free, tied |
 | Dock lamp on a bracket | 1 x 1 | one, with its night light |
 
@@ -40,6 +43,13 @@ No piece needs a mirrored picture. The boulder, corner stake and mooring post co
 - **Water is left out.** Piles and ladders run down to the sea floor, dry, black and weedy where the tide leaves them so. The game must hide what is under water or under the beach.
 - **The landing stage falls dry.** Its outer end was given as a sea floor at about -1.8 m. At the lowest tides there is no water there, so a dory floats at the stage only while the water is above about -1.6 m. At the pier's end the piles are made for a floor at about -4.4 m: **measure the real one there first.**
 - Boats lie on the east side. The low timbers along the edges block walking; the ladders are the way down.
+
+## Winter and gale
+- **Winter.** Snow comes from each piece's own snow picture, at the cover the game already uses for houses. No boat lies at the landing stage; the dory is keel up on the land, roped down. Garden beds are empty and a path is trodden from door to shed to wood pile.
+- **Gale.** Shown in autumn at the highest tide. The wind is from the west, so a boat on the pier's east side is pushed off it and hangs in her lines: bow, stern and springs, each to a mooring post, with tyres for when she swings back.
+- **What the player could do before a gale:** cover the planks, turn the dory over and rope it, take in washing and fish, put out more lines. Whether anything is lost if they do not is a game question, not settled here.
+- **For the game to draw itself:** wind in trees and grass, smoke, rain, falling snow, the breaking sea, spray, and the mooring lines between post and boat. They are stand-ins in these pictures.
+- The fleet's lobster boat has no snow picture, so it is not shown in winter.
 
 ## What is reused
 From the camper lot: fence, corner, gate, string, brush heap, beds, hen house, washing line, racks, saw buck, work bench, boat trestle, small shed and the rest. From the game's
@@ -53,5 +63,4 @@ kits: trees and plants of pass 6, house, workshop, the dory and the lobster boat
 ## Not checked
 - Nothing has been seen in the game. The trees are placed for these pictures; the game's own wood stands differently.
 - The sea floor under the pier, and whether the ground slopes.
-- Winter: the snow pictures are made but were not looked at.
 - Sawing logs into planks has no movement for a person yet, as already noted for the saw buck.

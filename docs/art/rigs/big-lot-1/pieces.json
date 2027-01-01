@@ -267,6 +267,126 @@
    ],
    "bytesOneState": 20128
   },
+  "tarpPile": {
+   "name": "Plank pile, covered and roped down",
+   "squares": [
+    4,
+    2
+   ],
+   "height": 1.35,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [
+    [
+     -1.95,
+     1.95,
+     -0.7,
+     0.7
+    ]
+   ],
+   "reachesOver": 0.1,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": [
+    0,
+    -0.62,
+    0.9
+   ],
+   "lamp": null,
+   "largest": [
+    126,
+    107
+   ],
+   "bytesOneState": 320572
+  },
+  "boatSnug": {
+   "name": "Boat keel up, roped down",
+   "squares": [
+    4,
+    2
+   ],
+   "height": 0.85,
+   "headings": 8,
+   "states": [
+    "yellow",
+    "red"
+   ],
+   "blocks": [
+    [
+     -1.85,
+     1.85,
+     -0.7,
+     0.7
+    ]
+   ],
+   "reachesOver": 0.1,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": [
+    0,
+    -0.7,
+    0.4
+   ],
+   "lamp": null,
+   "largest": [
+    118,
+    82
+   ],
+   "bytesOneState": 198224
+  },
+  "dockFender": {
+   "name": "Old tyre on the dock's side",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.4,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [],
+   "reachesOver": 0.5,
+   "reachesBelowDeck": true,
+   "stand": {
+    "hang": {
+     "at": [
+      -0.1,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "hand": [
+    0.45,
+    0,
+    0.2
+   ],
+   "lamp": null,
+   "largest": [
+    26,
+    40
+   ],
+   "bytesOneState": 25240
+  },
   "dockRoot": {
    "name": "Dock, where it leaves the land",
    "squares": [
