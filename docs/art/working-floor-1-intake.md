@@ -1,6 +1,6 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 135 sheets in `sprites/`, 356 pictures of the two buildings in `sprites/buildings/`, and every number in `data/`. Made and checked with plain Node.
+The kit is `docs/art/rigs/working-floor-1/`: 137 sheets in `sprites/`, 356 pictures of the two buildings in `sprites/buildings/`, and every number in `data/`. Made and checked with plain Node.
 **No game test, no editor and no import has been run.** `NOW.md` puts a plain grey test first; the director approved going on without it on 2026-12-31.
 
 ## The pictures
@@ -273,6 +273,7 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 | `switchBox` | - | 24 x 78 | 12, 75 | off, on | 29 KB |
 | `dialPost` | 1 x 1 | 28 x 60 | 14, 52 | none, need0, need1, need2, need3, full, over1, over2 | 105 KB |
 | `dialWall` | - | 28 x 57 | 14, 52 | none, need0, need1, need2, need3, full, over1, over2 | 100 KB |
+| `lampWall` | - | 42 x 31 | see data | off, on | 81 KB |
 
 | Piece | To do | Place | Looks |
 |---|---|---|---|
@@ -291,7 +292,8 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 - **Switch box:** hangs on a wall like `nailWall`, up to 2.75 m, so the wall has to be that high or the bracket stands over its top. `points.townLeft` and `townRight` are where the two wires from the town end; the wires themselves are the game's to draw, two pixels thick. The cable goes on from `points.cable`.
 - **Dial:** `none` is no power at all, the pointer hangs down. Then `need0` to `need3` as more of the supply is needed, `full` on the black bar, `over1` and `over2` in the red. Position says it, not colour. Need divided by supply: up to 0.15, 0.4, 0.65, 0.9, 1.0, 1.2, more. These steps are a proposal; the numbers belong in the game's data.
 - **Blocks:** generator and motor their whole square, the post dial only its foot; pad, cable and what hangs on a wall nothing.
-- None may be mirrored but the puffs. No piece has a lamp.
+- **Lamp on a wall:** a green shade on a bracket, the same as Plant and Works have built in, for the shed or any other wall 2.4 m high or more. Row `on`, and `glow_lampWall` over the night; its place, colour and a proposed reach are in the data under `lamps`. It blocks nothing.
+- None may be mirrored but the puffs. Of these only the lamp gives light.
 
 ## Plant and Works
 

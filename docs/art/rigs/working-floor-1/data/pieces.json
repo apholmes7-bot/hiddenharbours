@@ -14186,6 +14186,97 @@
     "packedKB": 29
    }
   },
+  "lampWall": {
+   "name": "Lamp, on a wall",
+   "group": "wall",
+   "file": "sprites/lampWall.png",
+   "cell": {
+    "w": 42,
+    "h": 33
+   },
+   "pivot": {
+    "x": 21,
+    "y": 66
+   },
+   "unityPivot": {
+    "x": 0.5,
+    "y": -1
+   },
+   "columns": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "rows": [
+    "off",
+    "on"
+   ],
+   "squares": [0, 0],
+   "height": 2.38,
+   "goods": {
+    "in": [],
+    "out": []
+   },
+   "stand": [
+    {
+     "e": 0,
+     "n": -0.8,
+     "face": "N",
+     "what": "switch it on or off",
+     "px": [
+      [21, 49.54],
+      [39.1, 54.36],
+      [46.6, 66],
+      [39.1, 77.64],
+      [21, 82.46],
+      [2.9, 77.64],
+      [-4.6, 66],
+      [2.9, 54.36]
+     ],
+     "looks": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    }
+   ],
+   "hands": [],
+   "blocks": null,
+   "lamps": [
+    {
+     "e": 0,
+     "n": -0.4,
+     "z": 1.96,
+     "colour": "#ffcf87",
+     "reach": 5,
+     "px": [
+      [21, 9.73],
+      [30.05, 12.14],
+      [33.8, 17.95],
+      [30.05, 23.77],
+      [21, 26.18],
+      [11.95, 23.77],
+      [8.2, 17.95],
+      [11.95, 12.14]
+     ]
+    }
+   ],
+   "memory": {
+    "pixels": 22176,
+    "rawKB": 87,
+    "packedKB": 22
+   }
+  },
   "dialPost": {
    "name": "Dial, need against supply, on a post",
    "group": "piece",
@@ -15236,6 +15327,42 @@
     "packedKB": 58
    }
   },
+  "glow_lampWall": {
+   "name": "Glow: Lamp, on a wall",
+   "group": "glow",
+   "of": "lampWall",
+   "file": "sprites/glow_lampWall.png",
+   "cell": {
+    "w": 36,
+    "h": 21
+   },
+   "pivot": {
+    "x": 18,
+    "y": 54
+   },
+   "unityPivot": {
+    "x": 0.5,
+    "y": -1.571429
+   },
+   "columns": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "rows": [
+    "on"
+   ],
+   "memory": {
+    "pixels": 6048,
+    "rawKB": 24,
+    "packedKB": 6
+   }
+  },
   "wear_beltStraight": {
    "name": "Wear: Belt, straight",
    "group": "wear",
@@ -15884,15 +16011,15 @@
    "file": "sprites/wear_closerMark2.png",
    "cell": {
     "w": 82,
-    "h": 89
+    "h": 102
    },
    "pivot": {
     "x": 41,
-    "y": 75
+    "y": 88
    },
    "unityPivot": {
     "x": 0.5,
-    "y": 0.157303
+    "y": 0.137255
    },
    "columns": [
     "N",
@@ -15911,9 +16038,9 @@
     "mending"
    ],
    "memory": {
-    "pixels": 233536,
-    "rawKB": 912,
-    "packedKB": 228
+    "pixels": 267648,
+    "rawKB": 1046,
+    "packedKB": 261
    }
   },
   "wear_closerMark3": {

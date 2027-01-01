@@ -83,6 +83,6 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 | 5 | Marks 2 and 3, worn, stopped, being mended | drawn, approved by the director on 2026-12-31; the other machines get wear after step 8 |
 | 6 | Power: generator, fuel can, pad, cable, switch box, motor, dial | drawn, approved by the director on 2026-12-31 |
 | 7 | Plant and Works, the two larger buildings | drawn, outside and inside |
-| 8 | Four key scenes | not begun |
+| 8 | Four key scenes | drawn, waiting for the director's eye |
 
 Steps 1 to 3 are what the demo needs.

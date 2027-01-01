@@ -3,7 +3,7 @@
 Six pieces of a small clam line that the player lays out square by square: wash trough, belt, packing table, crate stand, crank with its weight, and a
 nail for the clipboard. With them the trays, the packed layer and the clam crate. Drawn at all eight headings. Then the open shelter
 the line stands in, and what shows while the player moves a piece. Then the first fish line and the can line, every
-machine by hand and as Mark 1. Then Marks 2 and 3 of three machines, and what wear does. Then power. Last, two larger buildings, Plant and Works. These are steps 1 to 7 of the working floor; the
+machine by hand and as Mark 1. Then Marks 2 and 3 of three machines, and what wear does. Then power. Then two larger buildings, Plant and Works, and last four key scenes. These are all eight steps of the working floor; the
 plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art/working-floor-1-intake.md`. Nothing here has been run in the game.
 
 ![The first line, working](review/01-the-first-line.png)
@@ -19,6 +19,7 @@ plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art
 | `07-running.gif` | the line running |
 | `08-shelter-and-moving` | the shelter in the cannery's yard, roof on, lifted, at night, turned; then a piece that fits, one that does not, both without colour, where to push |
 | `09-fish-and-cans` | both lines in the shelter, straight and turned, and each machine by hand beside its Mark 1 |
+| `10-four-key-scenes` | the player's window, 25 x 14 m: the first belt at the old cannery, a night shift in the shed, a Plant with six people, a jam |
 
 ## Run it
 
@@ -39,8 +40,8 @@ node checks-buildings.cjs plant12  # ten more checks for a building; with spoil 
 |---|---|
 | `shop-fittings-1`, and through it the tavern and home furniture kits | camera, the tone each side gets, small goods that always face the camera, all colour ramps and the slight cool tint |
 | `carry-shellfish-kit` | the lobster crate's length, width, weathered wood and rope handles; the clam tote's clam colours; the rule that no patch is under a few pixels |
-| the first shed of pull request 2033 | for Plant and Works its colours (read from its finished picture), battened boards, white trim, braced doors, tin roof, stone footing, green small door with its lantern, and its way of being built; its floor of 1 m squares; its lettering for the sheets, copied as `lib/letters.cjs` |
-| `wharf-building-kit-v2` | the ruined cannery on sheet 08, its baked picture as the game has it; the shelter takes its colours from it |
+| the first shed of pull request 2033 | for Plant and Works its colours (read from its finished picture), battened boards, white trim, braced doors, tin roof, stone footing, green small door with its lantern, and its way of being built; its floor of 1 m squares; its lettering for the sheets, copied as `lib/letters.cjs`; its 12 m room on sheet 10, copied as `borrowed/shed-12m-room.png`, for the sheet only |
+| `wharf-building-kit-v2` | the ruined cannery on sheets 08 and 10, its baked picture as the game has it; the shelter takes its colours from it |
 | `catch-storage-1` | the cod and the fillets, the game's own, laid on tables and in trays by the way they point |
 | `character/rig13` with its people and clips | the people on the sheets. It is rig 12's own body and clips, taken further, and what the newest rooms use |
 

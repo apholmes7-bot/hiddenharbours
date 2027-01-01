@@ -29,8 +29,8 @@ function scene(w, h, cx, cy, face, o) { o = o || {}; const im = I.make(w, h, o.b
     /* wear lies on its machine: call it right after the piece */
     wear(key, state, e, n, own) { put(pic('wear_' + key, state, (face + (own || 0)) % 8), e, n, 0); list[list.length - 1].y += 5e-7; return api; },
     /* a person looking `looks` (N is away from the near side), on the floor's own compass */
-    person(who, clip, frame, e, n, looks, held) { const d = (looks + face + 4) % 8, f = F.figure(who, D.DIRS[d], clip, frame), g = held && pic(held, 'held', d); const back = d === 0 || d === 1 || d === 7;
-      if (g) { const [x, y] = D.turn(0, -0.30, d); const m = { w: 100, h: 110, rgba: I.make(100, 110).rgba, px: 50, py: 95 }, s = () => I.over(m, g, 50 - g.px + Math.round(x * 32), 95 - g.py - Math.round((y * D.SE + 0.98 * D.CE) * 32)); if (back) s(); I.over(m, f, 50 - f.px, 95 - f.py); if (!back) s(); put(m, e, n, 0); } else put(f, e, n, 0); return api; },
+    person(who, clip, frame, e, n, looks, held) { const d = (looks + face + 4) % 8, f = F.figure(who, D.DIRS[d], clip, frame), load = Array.isArray(held), g = held && pic(load ? held[0] : held, load ? held[1] : 'held', d), [hf, hz] = load ? held.slice(2) : [0.30, 0.98]; const back = d === 0 || d === 1 || d === 7;
+      if (g) { const [x, y] = D.turn(0, -hf, d); const m = { w: 100, h: 110, rgba: I.make(100, 110).rgba, px: 50, py: 95 }, s = () => I.over(m, g, 50 - g.px + Math.round(x * 32), 95 - g.py - Math.round((y * D.SE + hz * D.CE) * 32)); if (back) s(); I.over(m, f, 50 - f.px, 95 - f.py); if (!back) s(); put(m, e, n, 0); } else put(f, e, n, 0); return api; },
     done() { list.sort((a, b) => a.y - b.y || a.i - b.i).forEach((q) => I.over(im, q.im, q.x - q.im.px, q.sy - q.im.py)); return im; } };
   return api; }
 /* the whole first line on a floor of 8 x 5 squares: mud goes in on the left, a packed crate comes out on the right. f: the belt's frame */
