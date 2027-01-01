@@ -185,7 +185,7 @@ namespace HiddenHarbours.Art
             {
                 EnvironmentSample s = LocalWeather.Shade(env.Sample());   // and an authored local storm
                 windMs = s.WindVector;
-                visibility = s.Visibility;
+                visibility = s.AirClarity;   // rain falls out of thick air; fog is not rain
                 seaState01 = s.SeaState01;
             }
 

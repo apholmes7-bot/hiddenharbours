@@ -29,9 +29,10 @@ namespace HiddenHarbours.Tests.EditMode
         const int BetweenDraws = 19_937;
 
         static readonly string[] Names = { "summer", "autumn", "winter", "spring" };
-        // The agreed chart: gales begun in each week of the first year, a game's average; and foggy days a season.
+        // The agreed chart: gales begun in each week of the first year, a game's average; and foggy days a season,
+        // nights counted (the first summer is a day short: its first week has its own fog).
         static readonly double[] ChartGales = { 1.00, 0.01, 0.07, 0.27, 0.52, 1.00, 0.95, 1.22, 1.19, 1.45, 1.35, 1.29, 0.83, 0.48, 0.32, 0.18 };
-        static readonly double[] ChartFog = { 14.1, 11.4, 10.8, 18.4 }, ChartDory = { 27.9, 27.0, 26.3, 27.5 };
+        static readonly double[] ChartFog = { 4.0, 4.0, 3.0, 5.0 }, ChartDory = { 27.9, 27.0, 26.3, 27.5 };
         // The winds the hulls' safe seas end at: canoe; kayak and scow; dory, punt; skiffs and inshore boats; the
         // bigger lobster boats. The ships are safe in any sea.
         static readonly float[] Limits = { 4f, 6f, 8f, 11f, 14f };
@@ -86,15 +87,17 @@ namespace HiddenHarbours.Tests.EditMode
             return seeds;
         }
 
+        /// <summary>Wind, sea and the thick air rain is made of, to the last bit. The fog has days of its own (FogDaysTests).</summary>
         static void AssertSameWeather(WeatherSeeds a, WeatherSeeds b, double fromHour, double toHour, string why)
         {
             WindProfile law = Law();
             GameConfig config = Config();
             for (double h = fromHour; h <= toHour; h += 0.5)
             {
-                WeatherModel.Sample(h * Hour, a, config, law, out Vector2 wa, out SeaState sa, out float va);
-                WeatherModel.Sample(h * Hour, b, config, law, out Vector2 wb, out SeaState sb, out float vb);
-                if (wa != wb || sa != sb || va != vb) Assert.Fail($"{why}: hour {h}, wind {wa} and {wb}, view {va} and {vb}");
+                WeatherModel.Sample(h * Hour, a, config, law, out Vector2 wa, out SeaState sa, out _);
+                WeatherModel.Sample(h * Hour, b, config, law, out Vector2 wb, out SeaState sb, out _);
+                float va = WeatherModel.AirClarity(h * Hour, in a, config), vb = WeatherModel.AirClarity(h * Hour, in b, config);
+                if (wa != wb || sa != sb || va != vb) Assert.Fail($"{why}: hour {h}, wind {wa} and {wb}, air {va} and {vb}");
             }
         }
 
@@ -201,8 +204,8 @@ namespace HiddenHarbours.Tests.EditMode
                 .Select(x => x.ToString(format, CultureInfo.InvariantCulture)));
         }
 
-        static float Rain(float wind, float view) =>
-            Mathf.Clamp01((WeatherModel.SeaState01(wind) - 0.3f) / 0.7f) * Mathf.Clamp01((FogBelow - view) / 0.25f);
+        static float Rain(float wind, float air) =>
+            Mathf.Clamp01((WeatherModel.SeaState01(wind) - 0.3f) / 0.7f) * Mathf.Clamp01((0.65f - air) / 0.25f);
 
         sealed class Tally
         {
@@ -256,9 +259,9 @@ namespace HiddenHarbours.Tests.EditMode
                                 }
                                 lastBlow = h;
                             }
-                            if (Rain(wind, view) >= 0.15f) rain += 1.0 / Looks;
-                            if (look < 6 * Looks || look >= 20 * Looks) continue;
+                            if (Rain(wind, WeatherModel.AirClarity(h * Hour, w, config)) >= 0.15f) rain += 1.0 / Looks;
                             if (view < FogBelow) foggy++;
+                            if (look < 6 * Looks || look >= 20 * Looks) continue;
                             school += FishSchoolMath.AppearanceChance01(WeatherModel.SeaState01(wind), season, config.FishSchools) / (14.0 * Looks * Length);
                         }
                         if (foggy >= 3 * Looks) { fog++; all.WeekFog[day / 7]++; }
@@ -320,7 +323,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(ChartGales[week], now.WeekGales[week], 0.15, "gales in week " + (week + 1));
             for (int q = 0; q < 4; q++)
             {
-                Assert.AreEqual(ChartFog[q], now.Fog[q].Average(), 0.3, "foggy days, " + Names[q]);
+                Assert.AreEqual(now.Fog[q].Min(), now.Fog[q].Max(), "as many foggy days in every game, " + Names[q]);
+                Assert.AreEqual(ChartFog[q], now.Fog[q + 4].Average(), 1e-6, "foggy days, " + Names[q]);
                 Assert.AreEqual(ChartDory[q], now.Work[2][q].Average(), 0.3, "a dory's days, " + Names[q]);
             }
             Assert.That(now.InFirstMonth, Is.InRange(Games * 28 / 100, Games * 39 / 100), "about one game in three has a gale in weeks 2 to 4");
@@ -360,12 +364,10 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>Asked at any hour of a day whose wind is fair, in fog he says he can't see far and to leave the dory,
         /// in winter he speaks of the cold, and of a wind that is coming he always warns. Of the night, of a wind that is here
         /// and of one that is past he says in fog what he always said, whole, and that he can't see far. On a clear day of the other
-        /// seasons, and all the first week, he says what he always said. The last two games had him send a man out in
-        /// fog under a rising wind.</summary>
+        /// seasons, and all the first week, he says what he always said. Asked every two minutes of a fog.</summary>
         [Test]
         public void Basil_CallsNoThickAirAndNoWinterDayFair_AndTheFirstWeekKeepsItsWords([Values(1, 42, 2026, 900001, 7654321, 3749156, 339929)] int drawn)
         {
-            string[] fair = { "Fair for", "good day to row", "enjoy it", "lovely row", "fit for rowing" };
             var save = new NeighbourTalkFakes.Save();
             EnvironmentService world = World(save);
             save.Data.WorldSeed = world.FairSeed(drawn);
@@ -373,10 +375,12 @@ namespace HiddenHarbours.Tests.EditMode
             GameServices.Clock = clock;
             var basil = Load<WeatherReadDef>("NPCs/Dialogue/BasilWeatherRead.asset");
             int thick = 0, winter = 0, usual = 0, evening = 0;
-            var inFog = new HashSet<WeatherOutlook>();
+            const int looks = 30;
             for (clock.Day = 0; clock.Day < Year; clock.Day++)
-                for (clock.Hour = 5f; clock.Hour <= 23f; clock.Hour += 1f)
+                for (int look = 5 * looks; look <= 23 * looks; look++)
                 {
+                    clock.Hour = look / (float)looks;
+                    if (look % looks != 0 && world.VisibilityAt(clock.TotalSeconds) >= FogBelow) continue;
                     string said = WeatherRead.TodayLine(basil);
                     string always = WeatherRead.LineAt(basil, world, world.WorldSeed, clock.TotalSeconds, Config().SecondsPerDay);
                     bool ofTheDay = always == WeatherRead.LineFor(basil, world, world.WorldSeed, clock.Day, Config().SecondsPerDay);
@@ -391,16 +395,61 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     if (fog) thick++; else winter++;
                     WeatherOutlook outlook = WeatherRead.Read(basil, world, clock.Day, Config().SecondsPerDay).Outlook;
-                    if (fog) inFog.Add(outlook);
                     Assert.IsNull(WeatherReadTests.LeavesOut(said, outlook, fog ? WeatherAir.Thick : WeatherAir.Winter), where);
-                    foreach (string word in fair) StringAssert.DoesNotContain(word, said, where);
+                    foreach (string word in Fair) StringAssert.DoesNotContain(word, said, where);
                 }
-            Assert.Greater(thick, 100);
+            TestContext.WriteLine($"seed {world.WorldSeed}: of the day in fog {thick}, of the night or a hard wind in fog {evening}, winter {winter}, as ever {usual}");
+            Assert.Greater(thick, 500);
             Assert.Greater(evening, 100);
-            if (drawn == 3749156) CollectionAssert.Contains(inFog, WeatherOutlook.Building);
-            if (drawn == 339929) CollectionAssert.Contains(inFog, WeatherOutlook.HomeEarly);
             Assert.Greater(winter, 100);
             Assert.Greater(usual, 200);
+        }
+
+        static readonly string[] Fair = { "Fair for", "good day to row", "enjoy it", "lovely row", "fit for rowing" };
+
+        /// <summary>Two games once had him send a man out in fog under a rising wind. Every foggy day of sixty games'
+        /// first year, each half hour of it: whatever the wind will do, or does by
+        /// night, he sends nobody.</summary>
+        [Test]
+        public void Basil_SendsNobodyOutInFog_WhateverTheWindWillDo_InSixtyGames()
+        {
+            var save = new NeighbourTalkFakes.Save();
+            EnvironmentService world = World(save);
+            var clock = new NeighbourTalkFakes.Clock { Config = Config() };
+            GameServices.Clock = clock;
+            var basil = Load<WeatherReadDef>("NPCs/Dialogue/BasilWeatherRead.asset");
+            float perDay = Config().SecondsPerDay;
+            var inFog = new Dictionary<WeatherOutlook, int>();
+            int nights = 0;
+            int drawn = 1000;
+            for (int game = 0; game < 60; game++)
+            {
+                save.Data.WorldSeed = world.FairSeed(drawn += 19_937);
+                for (clock.Day = 7; clock.Day < Year; clock.Day++)
+                {
+                    if (!Config().FogDays.TrySpell(clock.Day, world.WeatherSeeds, Config().DaysPerSeason, Config().StartDayOfYear, out _)) continue;
+                    for (clock.Hour = 5f; clock.Hour <= 23f; clock.Hour += 0.5f)
+                    {
+                        if (world.VisibilityAt(clock.TotalSeconds) >= FogBelow) continue;
+                        string always = WeatherRead.LineAt(basil, world, world.WorldSeed, clock.TotalSeconds, perDay);
+                        string said = WeatherRead.TodayLine(basil), where = $"seed {world.WorldSeed} day {clock.Day + 1} hour {clock.Hour}: '{said}'";
+                        if (always != WeatherRead.LineFor(basil, world, world.WorldSeed, clock.Day, perDay))
+                        {
+                            nights++;
+                            Assert.IsNull(WeatherReadTests.LeavesOutTonight(basil, said, always), where);
+                            continue;
+                        }
+                        WeatherOutlook outlook = WeatherRead.Read(basil, world, clock.Day, perDay).Outlook;
+                        inFog.TryGetValue(outlook, out int n);
+                        inFog[outlook] = n + 1;
+                        Assert.IsNull(WeatherReadTests.LeavesOut(said, outlook, WeatherAir.Thick), where);
+                        foreach (string word in Fair) StringAssert.DoesNotContain(word, said, where);
+                    }
+                }
+            }
+            TestContext.WriteLine(string.Join(", ", inFog.Select(o => $"{o.Key} {o.Value}")) + $", of the night or a hard wind {nights}");
+            Assert.Greater(nights, 300);
+            CollectionAssert.IsSubsetOf(new[] { WeatherOutlook.Building, WeatherOutlook.HomeEarly }, inFog.Keys);
         }
 
         /// <summary>Basil names the wind of the hour he speaks for and how the day turns: every morning of two years,

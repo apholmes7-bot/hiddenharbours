@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d35721b23346483390a5176a7965354c, type: 3}
+  m_Name: VillageWind
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.VillageWindDef
+  Id: village_wind.st_peters
+  Cloth: {fileID: 2100000, guid: fdf8b6e191d2441db2b39ba6ddf027cb, type: 2}
+  Pieces:
+  - Sheet: {fileID: 2800000, guid: e4106c1befe37eb4fac8ca3b51d9f0ca, type: 3}
+    Flag: 0
+    Pin: 88
+    Span: {x: 12, y: 192}
+    Headings: []
+  - Sheet: {fileID: 2800000, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    Flag: 1
+    Pin: 34
+    Span: {x: 112, y: 0}
+    Headings:
+    - {fileID: 3187164334357098102, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    - {fileID: -6169401777425999525, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    - {fileID: -4245103282238462186, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    - {fileID: 544106716417127686, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    - {fileID: -6098601759434897355, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    - {fileID: -5563789811880059793, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    - {fileID: 4753876152138841287, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+    - {fileID: 4206288938406261469, guid: 7499e43395bd65546a444aa2a3a06e76, type: 3}
+  - Sheet: {fileID: 2800000, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    Flag: 1
+    Pin: 31.5
+    Span: {x: 112, y: 0}
+    Headings:
+    - {fileID: 1178948512, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    - {fileID: 1091851069, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    - {fileID: 1307956941, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    - {fileID: 1215233735, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    - {fileID: -621668216, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    - {fileID: 956221164, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    - {fileID: -1004299160, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+    - {fileID: -1635734406, guid: fe75f8d7c6221284890d5b3ccba233a9, type: 3}
+  LeafWind: {x: 0.45, y: 1.5}
+  MostLeaves: 48
+  LeafSpeed: 4.5
+  LeafRangeMetres: 13
+  GustSeconds: 7
+  LeavesBetweenGusts: 0.12
+  LeafHopMetres: 0.7
+  LeafAboveWaterMetres: 0.6
+  LeafColours:
+  - {r: 0.92, g: 0.74, b: 0.34, a: 1}
+  - {r: 0.86, g: 0.5, b: 0.22, a: 1}
+  - {r: 0.74, g: 0.78, b: 0.4, a: 1}

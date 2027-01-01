@@ -1945,7 +1945,7 @@ namespace HiddenHarbours.App
             BoatHullDef hull = _skipper != null ? _skipper.Boat : null;
             if (hull != null)
                 EventBus.Publish(new ActiveBoatChanged(hull.Id, hull.CameraWorldHeightMeters,
-                                                       hull.LengthMeters));
+                                                       hull.LengthMeters, passenger: true));
             EventBus.Publish(new CarriedAboardChanged(true));
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
             SayHeIsAboardHer(true);

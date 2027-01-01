@@ -68,10 +68,10 @@ namespace HiddenHarbours.Tests.EditMode
         const double PotDepthBand = 0.25;
 
         /// <summary>
-        /// An island fisher's string of pots off the south ground (StpLandryMoniquePotDay): the first, the step east, the
+        /// An island fisher's string of pots off the south ground (StpLandryMoniquePotDay): the first, the step south, the
         /// count, and how far each day's set may lie further along the string.
         /// </summary>
-        static readonly Vector2 FisherFirstPot = new Vector2(268f, -40f);
+        static readonly Vector2 FisherFirstPot = new Vector2(261f, -42f);
         const float FisherPotStepMetres = 14f;
         const int FisherPots = 6;
         const float FisherDailyShiftMetres = 3f;
@@ -246,7 +246,7 @@ namespace HiddenHarbours.Tests.EditMode
             for (int k = 0; k < FisherPots; k++)
             for (float shift = 0f; shift <= FisherDailyShiftMetres; shift += 0.5f)
             {
-                var p = FisherFirstPot + new Vector2(k * FisherPotStepMetres + shift, 0f);
+                var p = FisherFirstPot + new Vector2(0f, -(k * FisherPotStepMetres + shift));
                 Assert.IsTrue(PotLegalAtSpringLow(p), $"pot {k} at {p} has {_springLow - _map.Field.ElevationAt(p):0.00} m of water at the spring low");
             }
         }

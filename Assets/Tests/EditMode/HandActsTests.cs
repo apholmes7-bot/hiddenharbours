@@ -13,6 +13,41 @@ namespace HiddenHarbours.Tests.EditMode
     /// that starts it, with a figure that is nobody in particular.</summary>
     public class HandActsTests
     {
+        [Test]
+        public void EmptyingALoad_HasItsOwnRow_AndHisArmsStayOverItWhileItRunsOut()
+        {
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Ground, true, out HandActDef.Row both));
+            Assert.AreEqual(0f, both.HoldSeconds, "any other load: as it was");
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Pour, true, out HandActDef.Row row));
+            SupplyBagDef ice = SupplyBagDef.Of("supply.ice");
+            Assert.IsNotNull(ice);
+            Assert.AreEqual(ice.TipSeconds, row.HoldSeconds, 1e-4f, "they wait as long as the bag takes");
+            Assert.AreEqual(8, ice.Ways);
+            Assert.AreNotSame(ice.PictureAt(-1f, 2), ice.PictureAt(0f, 2));
+            Assert.IsNull(ice.FallingAt(0f, 2));
+            Assert.IsNotNull(ice.FallingAt(0.25f, 2));
+            Assert.IsNull(ice.FallingAt(0.45f, 2));
+
+            var run = new HandActRun();
+            run.Begin(new HandReach(HandMove.Put, HandPlace.Pour, Vector2.zero, bothArms: true), in row, CarryHandSide.Both, 1f, (in InteractActor _) => { });
+            run.Step(0f, true, false);
+            int met = -1, was = 0, last = 0;
+            float tips = 0f;
+            while (run.Active)
+            {
+                if (run.Step(0.01f, true, false) != null) met = run.Frame(16);
+                if (!run.Active) break;
+                last = run.Frame(16);
+                if (met < 0 || tips < ice.TipSeconds - 0.02f) Assert.GreaterOrEqual(last, was, "down to the box");
+                else Assert.LessOrEqual(last, was, "and back up the way he went, never on down to the ground");
+                was = last;
+                if (met >= 0 && was == met) tips += 0.01f;
+            }
+            Assert.GreaterOrEqual(met, 0);
+            Assert.GreaterOrEqual(tips, ice.TipSeconds - 0.02f, "as he was when it began to tip");
+            Assert.AreEqual(0, last, "and he stands again");
+        }
+
         /// <summary>A body with no input, no camera and no player in it.</summary>
         private sealed class Somebody : IHandFigure
         {
@@ -130,16 +165,23 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(def, "Resources/HandActs");
             foreach (HandPlace place in Enum.GetValues(typeof(HandPlace)))
             {
-                Assert.IsTrue(def.TryRow(place, false, out HandActDef.Row row), place.ToString());
+                bool load = place == HandPlace.Pour;   // what is emptied there is in both arms
+                Assert.IsTrue(def.TryRow(place, load, out HandActDef.Row row), place.ToString());
+                Assert.AreEqual(place == HandPlace.Pour, row.Place == HandPlace.Pour, place.ToString());
                 Assert.IsNotEmpty(row.ClipRight, place.ToString());
                 Assert.IsNotEmpty(row.ClipLeft, place.ToString());
                 Assert.Greater(row.ContactSeconds, 0f, place + ": the hand is not there at the press");
                 Assert.Less(row.ContactSeconds, row.FreeSeconds, place.ToString());
                 Assert.LessOrEqual(row.FreeSeconds, row.LengthSeconds, place.ToString());
-                Assert.LessOrEqual(row.LengthSeconds, 0.6f, place + ": a small thing takes about half a second");
+                if (!load) Assert.LessOrEqual(row.LengthSeconds, 0.6f, place + ": a small thing takes about half a second");
             }
             Assert.IsTrue(def.TryRow(HandPlace.Ground, true, out HandActDef.Row both));
             Assert.Greater(both.ContactSeconds, 0f, "he comes to a load before he lifts it");
+            Assert.IsTrue(def.TryRow(HandPlace.Waist, true, out HandActDef.Row high));
+            Assert.AreEqual(HandPlace.Waist, high.Place, "a load at his waist is not lifted off the ground");
+            Assert.IsNotEmpty(high.ClipRight, "his arm is seen going to it");
+            Assert.IsTrue(def.TryRow(HandPlace.Handle, true, out HandActDef.Row other));
+            Assert.AreEqual(HandPlace.Ground, other.Place, "with no row for that place, as from the ground");
         }
 
         // ---- before the hand is there, nothing; then the whole of it ------------------------------------
@@ -156,8 +198,42 @@ namespace HiddenHarbours.Tests.EditMode
                     CharacterSkinDef skin = build.Visual.Skin;
                     Assert.IsTrue(skin.TryGetClip(clip, out CharacterSkinDef.SkinClip c), $"{build.Id}: {skin.Id} has no {clip}");
                     Assert.IsTrue(skin.DrawsAsMesh(clip) && c.KeysWellFormed(skin.BoneCount), $"{skin.Id} does not draw {clip}");
-                    Assert.AreEqual(3, Mathf.FloorToInt(row.ContactSeconds / row.LengthSeconds * c.FrameCount + 0.05f),
+                    int meets = Mathf.FloorToInt(row.ContactSeconds / row.LengthSeconds * c.FrameCount + 0.05f);
+                    if (row.Place == HandPlace.Pour)
+                    {
+                        // Over the rim of a box at his feet: not at his chest, and not down on the floor beside it.
+                        CharacterCarryPoseDef.Row load = Resources.Load<CharacterCarryPoseDef>(CharacterCarryPoseDef.ResourcesPath).TwoHandItem;
+                        float foot = (PalmAt(skin, clip, load.SocketLeft, meets).z + PalmAt(skin, clip, load.SocketRight, meets).z) * 0.5f - load.GripAbovePivotMeters;
+                        Assert.That(foot, Is.InRange(0.2f, 0.55f), $"{skin.Id}: how high the bag is as it tips");
+                        continue;
+                    }
+                    Assert.AreEqual((c.FrameCount - 1) / 2, meets,
                         clip + ": the hand is there on the frame the thing changes hands");
+                }
+        }
+
+        // The farthest a hand goes between two pictures of its way round to his back (the longest is a little over 0.6 m).
+        private const float FarthestBetweenPictures = 0.12f;
+
+        /// <summary>Either hand goes round to his back and home again in even steps, on every body: no picture is missing.</summary>
+        [Test]
+        public void The_hand_goes_round_to_his_back_in_small_steps()
+        {
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Back, false, out HandActDef.Row row));
+            foreach (CharacterBuildDef build in CharacterBuilderDef.LoadShipped().Builds)
+                foreach (string clip in new[] { row.ClipRight, row.ClipLeft })
+                {
+                    CharacterSkinDef skin = build.Visual.Skin;
+                    Assert.IsTrue(skin.TryGetClip(clip, out CharacterSkinDef.SkinClip c));
+                    string bone = clip == row.ClipLeft ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
+                    Vector3 was = PalmAt(skin, clip, bone, 0);
+                    for (int f = 1; f < c.FrameCount; f++)
+                    {
+                        Vector3 now = PalmAt(skin, clip, bone, f);
+                        Assert.LessOrEqual(Vector3.Distance(was, now), FarthestBetweenPictures, $"{skin.Id} {clip}, picture {f}");
+                        was = now;
+                    }
+                    Assert.Less(Vector3.Distance(was, PalmAt(skin, clip, bone, 0)), 0.02f, $"{skin.Id} {clip} ends where it began");
                 }
         }
 
@@ -172,6 +248,7 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (string clip in new[] { row.ClipRight, row.ClipLeft }.Where(c => !string.IsNullOrEmpty(c)))
                 {
                     if (!row.ComesToIt) continue;   // he only turns to those
+                    if (row.Place == HandPlace.Pour) continue;   // no palm on it: both arms hold what is emptied
                     bool left = clip == row.ClipLeft;
                     string bone = left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
                     float height = PalmAtContact(first, clip, bone).z;
@@ -197,11 +274,13 @@ namespace HiddenHarbours.Tests.EditMode
         private const float PalmApartMeters = 0.04f;   // how much higher or lower a hand may hang
         private Matrix4x4[] _world;
 
-        private static Vector3 PalmAtContact(CharacterSkinDef skin, string clipKey, string boneId)
+        private static Vector3 PalmAtContact(CharacterSkinDef skin, string clipKey, string boneId) => PalmAt(skin, clipKey, boneId, 3);
+
+        private static Vector3 PalmAt(CharacterSkinDef skin, string clipKey, string boneId, int frame)
         {
             Assert.IsTrue(skin.TryGetClip(clipKey, out CharacterSkinDef.SkinClip clip), skin.Id + " " + clipKey);
             var world = new Matrix4x4[skin.BoneCount];
-            CharacterSkinPose.ComposeWorld(clip, 3, skin.Bones, world);
+            CharacterSkinPose.ComposeWorld(clip, frame, skin.Bones, world);
             return world[skin.IndexOfBone(boneId)].MultiplyPoint3x4(Vector3.zero);
         }
 
@@ -335,6 +414,58 @@ namespace HiddenHarbours.Tests.EditMode
             CarriableTool shovel = Tool(ToolDef.ShovelId, "tool.test.shovel");
             Assert.IsTrue(Press(shovel));
             Assert.IsTrue(shovel.IsCarried);
+        }
+
+        [Test]
+        public void TheToolIsTurnedByTheHand_UpToTheContactGoing_AndFromItComing()
+        {
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Back, false, out HandActDef.Row row));
+            Assert.Greater(row.TurnSeconds, 0f);
+            foreach (HandMove move in new[] { HandMove.Put, HandMove.Take })
+            {
+                bool put = move == HandMove.Put;
+                var run = new HandActRun();
+                run.Begin(new HandReach(move, HandPlace.Back, Vector2.zero), in row, CarryHandSide.Right, 1f, (in InteractActor _) => { });
+                Assert.IsNull(run.Step(0f, true, false));
+                Assert.AreEqual(put ? 0f : 1f, run.OnBack01, 1e-4f, $"{move}: it starts where it is");
+                float was = run.OnBack01, most = 0f;
+                int frame = 0;
+                bool met = false;
+                while (run.Active)
+                {
+                    met |= run.Step(0.01f, true, false) != null;
+                    if (!run.Active) break;
+                    Assert.IsTrue(put ? run.OnBack01 >= was - 1e-4f : run.OnBack01 <= was + 1e-4f, $"{move}: one way only");
+                    if (put && met || !put && !met) Assert.AreEqual(1f, run.OnBack01, 1e-4f, $"{move}: on his back it does not turn");
+                    most = Mathf.Max(most, Mathf.Abs(run.OnBack01 - was));
+                    Assert.GreaterOrEqual(run.Frame(7), frame, "the clip runs forward");
+                    frame = run.Frame(7);
+                    was = run.OnBack01;
+                }
+                Assert.IsTrue(met);
+                Assert.AreEqual(6, frame, "to its last frame");
+                Assert.Less(most, 0.05f, $"{move}: evenly");
+                Assert.AreEqual(put ? 1f : 0f, was, 0.05f);
+                Assert.AreEqual(row.LengthSeconds + row.TurnSeconds, run.Seconds, 0.02f);
+            }
+        }
+
+        [Test]
+        public void ATurnedTool_StartsAndEndsAsItIsHeld_AndGoesRoundBehindHim()
+        {
+            var tip = new Vector3(0.05f, 0.6f, 0f);
+            Quaternion held = Quaternion.FromToRotation(tip, new Vector3(0f, 0.3f, -0.95f)) * Quaternion.AngleAxis(30f, tip);
+            Quaternion slung = Quaternion.FromToRotation(tip, new Vector3(-0.5f, 0f, 0.87f)) * Quaternion.AngleAxis(200f, tip);
+            Assert.Less(Quaternion.Angle(held, HiddenHarbours.Player.HeldRodMesh.Between(held, slung, tip, Vector3.down, 0f)), 0.2f);
+            Assert.Less(Quaternion.Angle(slung, HiddenHarbours.Player.HeldRodMesh.Between(held, slung, tip, Vector3.down, 1f)), 0.2f);
+            Vector3 was = held * tip;
+            for (int i = 1; i <= 40; i++)
+            {
+                Vector3 now = HiddenHarbours.Player.HeldRodMesh.Between(held, slung, tip, Vector3.down, i / 40f) * tip;
+                Assert.Less(Vector3.Angle(was, now), 6.5f, "at an even pace");
+                if (i > 14 && i < 28) Assert.Less(now.y, 0f, "behind him, not through him");
+                was = now;
+            }
         }
     }
 }

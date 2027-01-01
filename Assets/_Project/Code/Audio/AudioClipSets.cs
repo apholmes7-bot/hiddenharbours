@@ -74,6 +74,7 @@ namespace HiddenHarbours.Audio
                 merged.TalkTicks = publicSet.TalkTicks;
                 merged.Footsteps = publicSet.Footsteps;
                 merged.Rain = publicSet.Rain;
+                merged.Thunder = publicSet.Thunder;
                 merged.Hearth = publicSet.Hearth;
                 merged.Outdoor = publicSet.Outdoor;
                 merged.OneShots = publicSet.OneShots;

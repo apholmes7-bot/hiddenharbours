@@ -86,6 +86,7 @@ namespace HiddenHarbours.Tests.EditMode
                 ("the sample", () => sum += _service.Sample().WindVector.x),
                 ("the wind at a time", () => sum += _service.WaveWindAt(_clock.TotalSeconds).Wind.x),
                 ("the sight at a time", () => sum += ((IVisibilitySource)_service).VisibilityAt(_clock.TotalSeconds)),
+                ("the thick air at a time", () => sum += ((IVisibilitySource)_service).AirClarityAt(_clock.TotalSeconds)),
                 ("the sea state at a time", () => sum += ((IEnvironmentService)_service).SeaState01At(_clock.TotalSeconds)),
                 ("the seeds", () => sum += _service.WorldSeed + _service.WeatherSeeds.Own),
                 ("the tide", () => sum += ((IEnvironmentService)_service).TideHeightAt(_clock.TotalSeconds)),

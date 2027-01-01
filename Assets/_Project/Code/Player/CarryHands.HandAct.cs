@@ -56,8 +56,10 @@ namespace HiddenHarbours.Player
             if (thing == null || thing.Transform == null) return false;
             if (_slots.SideOf(thing) == CarryHandSide.None)
             {
-                if (!thing.IsCarriable ||
-                    _slots.CanTake(HandSlots.LoadOf(thing), HandSlots.NeedsBothHands(thing)) != HandSlotRefusal.None) return false;
+                HandLoad load = HandSlots.LoadOf(thing);
+                bool pair = HandSlots.NeedsBothHands(thing);
+                if (!thing.IsCarriable || (load == HandLoad.Tool && Slung != null) ||
+                    (_slots.CanTake(load, pair) != HandSlotRefusal.None && GivesWayTo(load, pair) == null)) return false;
                 // On a deck, where it stands on the level hull: that is where his feet are reckoned too, not in the rock.
                 Vector2 at = onDeck && thing is IInteractable lies ? lies.WorldPosition : (Vector2)thing.Transform.position;
                 reach = new HandReach(HandMove.Take, DownTo(thing), at, thing);
@@ -153,6 +155,9 @@ namespace HiddenHarbours.Player
 
         private Matrix4x4[] _travelWorld;
 
+        // A long fish needs both hands, but hangs from one of them by the jaw: that hand can still go to a thing.
+        bool IReachingHands.ArmsFull => _slots.SpansBoth && _slots.Right is not CarriableCatch;
+
         // A shorter body's arm is shorter: he steps that much nearer, and the arm stays as it is.
         bool IReachingHands.TryPalmAtContact(in HandActDef.Row row, CarryHandSide hand, out float meters, out float turnDegrees)
         {
@@ -210,6 +215,16 @@ namespace HiddenHarbours.Player
                 return (_acts.Run.Hand == CarryHandSide.Left) == its;
             }
         }
+
+        /// <summary>How far this tool is over from the way he carries it to the way it hangs on his back, while his hand
+        /// takes it there or brings it; null otherwise.</summary>
+        private float? TurningToBack(ICarriable tool)
+            => _acts != null && _acts.Run.Bending && _acts.Run.Reach.Place == HandPlace.Back && ReferenceEquals(_acts.Run.Reach.Thing, tool)
+               ? _acts.Run.OnBack01 : null;
+
+        internal float? FightRodTurningToBack
+            => _acts != null && _acts.Run.Reach.Thing is CarriableTool t
+               && string.Equals(t.DefId, _fightRodToolId, System.StringComparison.Ordinal) ? TurningToBack(t) : null;
 
         /// <summary>The same for the rod its own presenter draws.</summary>
         internal float FightRodLying(out float asideDegrees)

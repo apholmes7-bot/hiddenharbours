@@ -49,7 +49,7 @@ namespace HiddenHarbours.Boats
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Boat Fuel Tank")]
-    public sealed class BoatFuelTank : MonoBehaviour, IFuelVessel, IInteractable
+    public sealed class BoatFuelTank : MonoBehaviour, IFuelVessel, IInteractable, IHandAct
     {
         [Tooltip("The hull whose tank this is. Left empty, it is read from the BoatController on this " +
                  "GameObject and re-read every time — so a hull swap changes the tank with the boat.")]
@@ -636,6 +636,16 @@ namespace HiddenHarbours.Boats
 
         /// <inheritdoc/>
         public void Interact(in InteractActor actor) => TryPour();
+
+        /// <summary>The can by its handle, held out over her filler.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (!FuelInHand.TryFind(HandActs.HandsOf(actor), out ICarriable can, out IFuelVessel from) ||
+                !FuelTransfer.Quote(from, this).CanPour) return false;
+            reach = new HandReach(HandMove.Put, HandPlace.Waist, WorldPosition, can, comesUp: true);
+            return true;
+        }
 
         /// <summary>
         /// Pour what is in the player's hands into her tank. Answers the litres that moved — 0 on any

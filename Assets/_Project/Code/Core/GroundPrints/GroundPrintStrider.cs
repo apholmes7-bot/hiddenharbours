@@ -126,4 +126,65 @@ namespace HiddenHarbours.Core
             return laid;
         }
     }
+
+    /// <summary>
+    /// <b>One wheel's own mark, right up to the tyre.</b> Hold one per wheel and call <see cref="Track(Vector2,float,float,float,bool)"/> each frame, after the
+    /// machine has moved, with the place that tyre touches the ground. The newest piece grows with the wheel; a new one is begun
+    /// at the data's length, where the way bends, and where the tyre starts or stops scraping. Allocation-free.
+    /// </summary>
+    public sealed class WheelPrintTrail
+    {
+        private static int s_last;
+        private readonly int _id = ++s_last;
+        private Vector2 _from, _tip;
+        private float _riseFrom, _riseTip, _widthFrom, _widthTip, _along;
+        private bool _known, _open, _torn;
+
+        /// <summary>Where the newest mark ends; false when there is none (just set down, or lifted off the ground).</summary>
+        public bool TryTip(out Vector2 tip) { tip = _tip; return _known; }
+
+        /// <summary>The wheel left the ground: the next mark starts where it comes down.</summary>
+        public void Reset() => _known = _open = false;
+
+        public void Track(Vector2 contact, float riseMetres, float widthMetres, float gaugeMetres, bool torn)
+        {
+            IGameClock clock = GameServices.Clock;
+            GroundPrintSettings s = GroundPrintSettings.Current;
+            if (!s.Enabled || clock == null) { Reset(); return; }
+            Track(contact, riseMetres, widthMetres, gaugeMetres, torn, clock.TotalSeconds, s);
+        }
+
+        /// <summary>The engine-light core of it: true when a mark was laid or grown.</summary>
+        public bool Track(Vector2 contact, float riseMetres, float widthMetres, float gaugeMetres, bool torn, double gameTime, in GroundPrintSettings s)
+        {
+            if (widthMetres <= 0f) return false;
+            Vector2 step = contact - _tip;
+            float far = step.magnitude;
+            if (!_known || far > s.TeleportMetres)
+            {
+                _known = true; _open = false; _torn = torn;
+                _from = _tip = contact; _riseFrom = _riseTip = riseMetres; _widthFrom = _widthTip = widthMetres;
+                return false;
+            }
+            if (far <= 0f || far < s.TireStepMetres) return false;
+            if (_open)
+            {
+                Vector2 laid = _tip - _from;
+                float length = laid.magnitude;
+                // A mark shorter than it is wide has no direction yet to have turned from.
+                bool bent = length >= widthMetres && Vector2.Dot(laid, step) < length * far * Mathf.Cos(s.TireBendDegrees * Mathf.Deg2Rad);
+                if (length >= s.TireSegmentMetres || bent || torn != _torn)
+                {
+                    _along += length;
+                    _from = _tip; _riseFrom = _riseTip; _widthFrom = _widthTip;
+                    _open = false;
+                }
+            }
+            _torn = torn;
+            _tip = contact; _riseTip = riseMetres; _widthTip = widthMetres;
+            EventBus.Publish(new GroundPrintMade(_id, _open, _from, _tip, _riseFrom, _riseTip, _widthFrom, _widthTip, gaugeMetres, _along, torn, gameTime));
+            _open = true;
+            return true;
+        }
+    }
 }

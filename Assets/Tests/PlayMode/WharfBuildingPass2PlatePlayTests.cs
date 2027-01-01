@@ -852,6 +852,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 borrowed = RenderTexture.GetTemporary(PlateWidthPx, PlateHeightPx, 24, RenderTextureFormat.ARGBHalf);
                 _cam.targetTexture = borrowed;
             }
+            SortingGroup.UpdateAllSortingGroups();   // or a sorted figure can drop out of a single picture
             _cam.Render();
             if (borrowed != null)
             {
@@ -876,6 +877,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         byte[] Capture()
         {
+            SortingGroup.UpdateAllSortingGroups();   // or a sorted figure can drop out of a single picture
             _cam.Render();
             RenderTexture prevActive = RenderTexture.active;
             RenderTexture.active = _rt;

@@ -38,12 +38,11 @@ namespace HiddenHarbours.Fishing
     /// aboard riding the boat; the work resumes when you step back (the live-haul drop rule's spirit,
     /// gentler: nothing is lost).</para>
     ///
-    /// <para><b>Transient state — the ADR 0020 greybox compromise (no schema change).</b> A pot on deck
-    /// mid-sort is transient like <see cref="ControlMode"/>: its trap DTO leaves the save the moment it
-    /// comes aboard (so a reload can never re-haul it — no dupes), and on a region change or a load the
-    /// pot AUTO-RESOLVES cozily: everything still aboard lands as if picked + banded per the
-    /// already-derived deterministic sort, one toast, nothing silent (see <see cref="DeckPot.AutoResolve"/>).
-    /// A save-schema change (persisting the deck pot) needs lead-architect + an ADR — out of scope.</para>
+    /// <para><b>Saved (ADR 0072).</b> A pot's trap row leaves the save the moment she comes aboard (so a reload
+    /// can never re-haul her) and a deck row takes its place (<see cref="DeckPotRows"/>), one per boat: a load
+    /// puts her back on that deck with each animal where he had got to. On a region change she AUTO-RESOLVES
+    /// cozily: everything still aboard lands as if picked + banded per the already-derived deterministic sort,
+    /// one toast, nothing silent (see <see cref="DeckPot.AutoResolve"/>).</para>
     ///
     /// <para><b>Seam discipline (rule 4).</b> Fishing-lane component on the boat GameObject (spawned by
     /// its sibling <see cref="TrapHaulController"/> at pot-aboard). Cross-module strictly via Core: the
@@ -119,8 +118,9 @@ namespace HiddenHarbours.Fishing
         private Transform _boatRoot;   // the deck anchor the props ride (the haul's rail / physics root)
         private Transform _worker;     // the deck-walking player (reach measures from here); null → boat
 
-        // ---- transient state (session-only; NOTHING saved — see the class doc) ------------------
+        // ---- live state (the pot is saved, his hands are not: see the class doc) ------------------
         private DeckPot _pot;
+        private string _boatId = "";    // the boat whose deck she is on
         private bool _onDeck;
         private bool _wasHolding;
         private bool _requireRelease;   // after a band/bait completion or a nip — a fresh action needs a release
@@ -276,9 +276,9 @@ namespace HiddenHarbours.Fishing
             _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
-            // The transient pot cannot survive a load or a region hop (the ADR 0020 greybox compromise) —
-            // both edges square her away cozily instead of losing her silently.
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Subscribe<SaveSnapshotting>(OnSaveSnapshotting);
+            // A region hop squares her away cozily.
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -287,6 +287,7 @@ namespace HiddenHarbours.Fishing
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshotting);
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
@@ -314,11 +315,100 @@ namespace HiddenHarbours.Fishing
         /// without this a pot brought aboard would sit dead until the next mode transition.</summary>
         public void SeedDeckGate(bool onDeck) => _onDeck = onDeck;
 
-        // A load squares away the previous session's pot, but that pot is not one of the loaded save's: it is
-        // never put onto a stack of the new save.
-        private void OnGameLoaded(GameLoaded _) => AutoResolvePot(returnToStack: false);
+        private void OnGameLoaded(GameLoaded _) => RestoreFromSave(GameServices.Save?.Current);
+
+        private void OnSaveSnapshotting(SaveSnapshotting _) => KeepInSave();
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => AutoResolvePot();
+
+        // ---- the save, and his other boats ----------------------------------------------------------
+
+        private bool IsOfThisGame => _potSave != null && ReferenceEquals(_potSave, GameServices.Save?.Current);
+
+        /// <summary>Her row, as she stands now. Done before every save; public so a test can ask for it.</summary>
+        public void KeepInSave()
+        {
+            if (_pot != null && IsOfThisGame) DeckPotRows.Write(_potSave, _pot.ToRow(_boatId));
+        }
+
+        /// <summary>After a load: the pot of the game before is that game's and leaves nothing in this one, and the pot
+        /// this save has on the deck of the boat he sailed last is put back.</summary>
+        public void RestoreFromSave(SaveData save)
+        {
+            if (_pot != null && IsOfThisGame) return;
+            LeaveTheDeck();
+            PutOnDeck(save, save?.ActiveHullId);
+        }
+
+        /// <summary>This hull is <paramref name="boatId"/> now, and the boat she was lies where he left her: each keeps
+        /// the pot on her own deck.</summary>
+        public void ChangeBoats(string boatId)
+        {
+            if (_pot != null && _boatId == boatId) return;
+            KeepInSave();
+            LeaveTheDeck();
+            PutOnDeck(GameServices.Save?.Current, boatId);
+        }
+
+        /// <summary>He was given <paramref name="boatId"/> with all that is on his deck. If a pot stood on hers already,
+        /// the one he brings is squared away first: one deck, one pot.</summary>
+        public void ComeWith(string boatId)
+        {
+            SaveData save = GameServices.Save?.Current;
+            if (_pot != null && _boatId != boatId && IsOfThisGame)
+            {
+                if (DeckPotRows.Find(save, boatId) != null) AutoResolvePot();
+                else
+                {
+                    DeckPotRows.Remove(save, _boatId);
+                    _boatId = boatId ?? "";
+                    KeepInSave();
+                }
+            }
+            if (_pot == null) PutOnDeck(save, boatId);
+        }
+
+        private void PutOnDeck(SaveData save, string boatId)
+        {
+            DeckPotDto row = DeckPotRows.Find(save, boatId);
+            if (_pot != null || row == null) return;
+            TrapDef trap = _service != null ? _service.TrapById(row.TrapDefId) : null;
+            if (trap == null || trap.DeckWork == null)
+            {
+                Debug.LogWarning($"[DeckWork] The pot on {boatId}'s deck is of a kind this game does not have: '{row.TrapDefId}'. Left in the save.");
+                return;
+            }
+            _pot = DeckPot.FromRow(row, trap, _service.ResolveBait(row.BaitId), save.WorldSeed);
+            _potSave = save;
+            _boatId = boatId;
+            EnsureLoadLedger();
+            StandReady();
+            BuildPotVisuals();
+            PublishBeat();
+        }
+
+        // She is off this hull and nobody threw her: the save keeps her row, or it is another game's.
+        private void LeaveTheDeck()
+        {
+            if (_pot == null) return;
+            _pot = null;
+            _potSave = null;
+            _boatId = "";
+            StandReady();
+            HideVisuals();
+            PublishBeat();
+        }
+
+        private void StandReady()
+        {
+            _holdSeconds = 0f;
+            _recoilLeft = 0f;
+            _holdVerb = DeckVerb.None;
+            _requireRelease = true;   // the haul's hold is likely still down — a fresh verb needs a release
+            _run = 0;
+            _idleSeconds = 0f;
+            _toldBeside = false;
+        }
 
         /// <summary>Wire the controller in one call (the sibling haul controller / tests). The boat root
         /// is the deck the props ride; the worker is the deck-walking player reach measures from (null →
@@ -369,11 +459,12 @@ namespace HiddenHarbours.Fishing
         private System.Func<string, int> _countAboard;
         private SaveData _potSave;
 
-        /// <summary>How many pots of <paramref name="trapDefId"/> are ABOARD this deck right now:
-        /// 1 while the hauled pot of that kind rides the deck, else 0 (one deck pot at a time by
-        /// construction — <see cref="BringAboard"/> refuses a second).</summary>
+        /// <summary>How many pots of <paramref name="trapDefId"/> are on his decks right now: 1 while the hauled
+        /// pot of that kind rides this one (one deck pot at a time by construction — <see cref="BringAboard"/>
+        /// refuses a second), and those on the decks of his boats that lie elsewhere.</summary>
         public int CountAboardOf(string trapDefId)
-            => _pot != null && _pot.Trap != null && _pot.Trap.Id == trapDefId ? 1 : 0;
+            => (_pot != null && _pot.Trap != null && _pot.Trap.Id == trapDefId ? 1 : 0)
+               + DeckPotRows.CountOf(GameServices.Save?.Current, trapDefId, _pot != null ? _boatId : "");
 
         // ---- pot aboard --------------------------------------------------------------------------
 
@@ -395,14 +486,10 @@ namespace HiddenHarbours.Fishing
                                trap.PlacementGameTimeSeconds, trap.WorldSeed, catchItems,
                                trap.RegionId, haulDate);
             _potSave = GameServices.Save?.Current;   // the save this pot belongs to (a load never takes it into another)
+            _boatId = _potSave?.ActiveHullId ?? "";   // he stands on her deck: she is the boat he sails
+            KeepInSave();
             EnsureLoadLedger();   // the pot now weighs: make sure the boat is counting it
-            _holdSeconds = 0f;
-            _recoilLeft = 0f;
-            _holdVerb = DeckVerb.None;
-            _requireRelease = true;   // the haul's hold is likely still down — a fresh verb needs a release
-            _run = 0;
-            _idleSeconds = 0f;
-            _toldBeside = false;
+            StandReady();
             ReleaseUnlicensed(_pot);
             BuildPotVisuals();
 
@@ -441,6 +528,7 @@ namespace HiddenHarbours.Fishing
         public void ClearPot()
         {
             bool had = _pot != null;
+            if (had && IsOfThisGame) DeckPotRows.Remove(_potSave, _boatId);
             _pot = null;
             _holdVerb = DeckVerb.None;
             _holdSeconds = 0f;
@@ -452,14 +540,12 @@ namespace HiddenHarbours.Fishing
         }
 
         /// <summary>
-        /// The cozy auto-resolve (load / region change — the ADR 0020 greybox compromise): everything
+        /// The cozy auto-resolve (a region change): everything
         /// still aboard lands as if picked + banded per the already-derived deterministic sort. Keepers go
         /// through the unchanged <see cref="FishCaught"/> land path; ONE summary toast, nothing silent.
         /// Safe to call any time (no-op without a pot). Public so tests and teardown paths can drive it.
         /// </summary>
-        public void AutoResolvePot() => AutoResolvePot(returnToStack: true);
-
-        private void AutoResolvePot(bool returnToStack)
+        public void AutoResolvePot()
         {
             if (_pot == null) return;
             var landed = new List<CatchItem>(_pot.Animals.Count);   // event-time alloc, never per frame
@@ -475,7 +561,7 @@ namespace HiddenHarbours.Fishing
                 : $"Squared away the pot — {kept} stowed, {returned} went back";
             EventBus.Publish(new DevNotice(summary));
             Debug.Log($"[DeckWork] Auto-resolved the deck pot: {kept} kept, {returned} returned, {noRoom} no room.");
-            PutPotAway(returnToStack);
+            PutPotAway();
         }
 
         /// <summary>
@@ -485,10 +571,10 @@ namespace HiddenHarbours.Fishing
         /// to the locker. Only into the save she came aboard under: a load in between leaves it all out of the new
         /// save. True when she went onto the stack.
         /// </summary>
-        private bool PutPotAway(bool returnToStack)
+        private bool PutPotAway()
         {
             SaveData save = GameServices.Save?.Current;
-            bool hers = returnToStack && save != null && ReferenceEquals(save, _potSave);
+            bool hers = save != null && ReferenceEquals(save, _potSave);
             string trapId = _pot.Trap != null ? _pot.Trap.Id : "";
             if (hers && _pot.Baited && _pot.Trap != null && _service != null) _service.PutBaitBack(_pot.Trap.RequiredBaitId);
             ClearPot();
@@ -823,7 +909,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>None of her bait aboard: the empty pot goes back where his pots are kept.</summary>
         private void ResolvePutAway()
-            => EventBus.Publish(new DevNotice(FishingStrings.PotPutAway(PutPotAway(returnToStack: true))));
+            => EventBus.Publish(new DevNotice(FishingStrings.PotPutAway(PutPotAway())));
 
         /// <summary>She is empty: what he does with her next, once in a session; and every time when her bait is
         /// missing, because then it is not the usual thing.</summary>

@@ -447,6 +447,63 @@ Shader "HiddenHarbours/TerrainSplat"
                                   _TLGradeWeights, _TLSeaDir, fi);
             }
 
+            // The rain on open ground (RainLanding): x how full the puddles stand, y the rain falling now, z running
+            // seconds, w the metres from one puddle's place to the next. All zero with no rain about: not a texel changes.
+            // _GroundPuddleSize: x y the shortest and longest half length in metres, z the share of places that hold one.
+            float4 _GroundRain, _GroundPuddle, _GroundPuddleSize;
+
+            // How deep in a puddle this texel lies (over 0 is water). Each place on a loose grid holds one small puddle or
+            // none, wholly inside its own cell, so they never run together and never cross a path. from is the texel from
+            // the puddle's middle, in texels.
+            float PuddleDepth(float2 px, out float2 from, out float halfLong, out float full)
+            {
+                float2 p = (px + 0.5) / 32.0;
+                float2 place = max(_GroundRain.w, 0.5) * float2(1.0, 0.72);
+                float2 g = floor(p / place);
+                float has = TSA_Hash21(g + float2(89.9, 23.1));
+                halfLong = lerp(_GroundPuddleSize.x, _GroundPuddleSize.y, TSA_Hash21(g + float2(3.7, 67.3)));
+                float2 reach = halfLong * float2(1.0, 0.48);
+                float2 mid = g * place + reach * 1.2 + (place - reach * 2.4) * float2(TSA_Hash21(g + float2(7.3, 1.7)), TSA_Hash21(g + float2(41.1, 13.9)));
+                // The deep ones fill first and dry last.
+                float from01 = has / max(_GroundPuddleSize.z, 1e-3) * 0.5;
+                full = has < _GroundPuddleSize.z ? sqrt(saturate((_GroundRain.x - from01) / (1.0 - from01))) : 0.0;
+                if (full < 0.3) full = 0.0;
+                from = floor((p - mid) * 32.0);
+                float ragged = (TSA_VNoise(p * float2(3.3, 4.6), 71.0) - 0.5) * 0.75 + (TSA_VNoise(p * float2(9.0, 12.0), 73.0) - 0.5) * 0.2;
+                return full > 0.0 ? full - length((p - mid) / reach) - ragged : -1.0;
+            }
+
+            // Bare ground in the rain: dark and a little shiny all over, and in its dips a few small puddles that show the
+            // ground through them, a line of the sky, and a ring where a drop lands. On the art's own pixels.
+            float3 RainPuddles(float3 col, float2 wpx, float bare)
+            {
+                float2 px = floor(wpx * 32.0 + 0.01);
+                float wet = saturate(_GroundRain.x * 1.8);
+                float3 dry = col;
+                col *= lerp(1.0, 0.72, wet * bare);
+                float3 sky = _GroundPuddle.rgb;
+                if (bare > 0.4 && fmod(abs(px.x + px.y), 2.0) < 0.5 && TSA_VNoise(px / float2(7.0, 3.0), 75.0) > 0.72)
+                    col += sky * 0.1 * wet;
+                float2 from, f2; float halfLong, full, h2, u2;
+                float deep = PuddleDepth(px, from, halfLong, full);
+                if (deep < -0.2 || full <= 0.0 || bare < 0.45) return col;
+                if (deep <= 0.0) return lerp(col, dry * 0.5, 0.8);
+                // Its far bank stands dark over the water.
+                if (PuddleDepth(px + float2(0.0, 2.0), f2, h2, u2) <= 0.0) return dry * 0.4;
+                float k = _GroundPuddle.a * (deep > 0.3 ? 1.0 : deep > 0.12 ? 0.75 : 0.5);
+                float3 pool = lerp(dry * 0.5, sky, k);
+                float turn = TSA_Hash21(floor(px / 32.0 / max(_GroundRain.w, 0.5) / float2(1.0, 0.72)) + float2(17.3, 5.9));
+                float row = floor((turn - 0.6) * halfLong * 12.0);
+                float x = from.x + (turn - 0.5) * halfLong * 24.0;
+                if (deep > 0.14 && (from.y == row && abs(x) < halfLong * (6.0 + 6.0 * turn) || from.y == row - 2.0 && abs(x - halfLong * 13.0) < halfLong * 5.0))
+                    pool = lerp(pool, sky * 1.35, 0.7);
+                float2 tile = floor(px / 11.0), at = px - tile * 11.0 - 5.0;
+                float n = TSA_VNoise(tile * 3.7 + 0.5, 79.0), age = frac(_GroundRain.z * 0.9 + n * 7.0);
+                float r = length(at * float2(1.0, 1.7));
+                if (n < _GroundRain.y * 0.75 && abs(r - age * 5.5) < 0.6) pool += 0.13 * (1.0 - age);
+                return pool;
+            }
+
             half4 frag (Varyings i) : SV_Target
             {
                 // (W4-4a) THE UNDERWATER CLIP, first: under the sea's opaque pixels this fragment
@@ -762,6 +819,8 @@ Shader "HiddenHarbours/TerrainSplat"
                 // breathes with the SAME _WaterLevel the sea clips by. (Live water/wet effects are
                 // deliberately NOT in the kit's albedo — README §1.)
                 col = TSA_Wet(col, e, _WaterLevel);
+                [branch] if (_GroundRain.x > 0.0 && e > _WaterLevel + _WetBandMetres)
+                    col = RainPuddles(col, wpx, saturate(w[7] + w[19] + w[20]) * (1.0 - saturate(4.0 * _FoliageSnow)));
 
                 // The last film on sand catches light in short steps. Convert the
                 // local rise to metres per art pixel so the lip never spreads across

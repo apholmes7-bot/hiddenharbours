@@ -10,7 +10,7 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>Rigs sort at their pivot unless authored to use the near ground edge.</summary>
     public class VehicleSortingTests
     {
-        sealed class RecordingRenderer : IHullMeshRenderer
+        internal sealed class RecordingRenderer : IHullMeshRenderer
         {
             public readonly List<int> Orders = new List<int>();
             public float HeadingDirUnits { get; set; }

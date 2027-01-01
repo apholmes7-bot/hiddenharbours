@@ -17,8 +17,8 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>Nothing changes place by hand: doors, seats, talk, switches, getting aboard.</summary>
         private static readonly string[] NotByHand =
         {
-            "BallHitch", "BoatBunk", "BoatCabinDoor", "CabinDoorOffer", "CabinLightSwitch",
-            "CrewStepAshoreOffer", "HomeQuestion", "InteriorBed", "InteriorStair", "InteriorWardrobe", "KnockDoor", "SitPoint", "SlipDory",
+            "BallHitch", "BoatBunk", "BoatCabinDoor", "BoatForSale", "BoatQuestion", "CabinDoorOffer", "CabinLightSwitch",
+            "CrewStepAshoreOffer", "FerryBoarding", "FerryQuestion", "HomeQuestion", "InteriorBed", "InteriorStair", "InteriorWardrobe", "KnockDoor", "SitPoint", "SlipDory",
             "StepAboardOffer", "StepAshoreOffer", "VehicleDoor", "AltMountSide", "VehicleDoorHandle", "VehicleHitch",
             "WashStationPoint",
         };
@@ -29,11 +29,10 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>STILL TO DO. Take a name off when it is done; never put one on.</summary>
         private static readonly string[] StillToDo =
         {
-            "BoatFuelTank", "CookingStationFixture", "DeckIceBox", "DoryMendingStation", "FuelPump", "HeldFoodInteraction",
-            "PotStackHands", "RoadBed", "WetBucketPoint",
+            "HeldFoodInteraction", "RoadBed",
         };
 
-        private const int StillToDoAtMost = 9;
+        private const int StillToDoAtMost = 2;
 
         private static IEnumerable<Type> Kinds<T>() => AppDomain.CurrentDomain.GetAssemblies()
             .Where(a => a.GetName().Name.StartsWith("HiddenHarbours") && !a.GetName().Name.Contains("Test") && !a.GetName().Name.Contains("Editor"))

@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using HiddenHarbours.App;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
@@ -171,8 +173,7 @@ namespace HiddenHarbours.Tests.EditMode
                 int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
                 for (int g = 0; g < grades; g++)
                 {
-                    Vector2 at = counter + def.CounterCrateOffsetMeters
-                                 + Vector2.right * ((g - (grades - 1) * 0.5f) * def.CounterCrateSpacingMeters);
+                    Vector2 at = NpcPotLanding.CounterCrate(def, g);
                     foreach ((string id, Vector2 other) in crates)
                     {
                         Assert.That((at - other).magnitude, Is.GreaterThanOrEqualTo(def.CounterCrateSpacingMeters * 0.9f),
@@ -180,6 +181,38 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     crates.Add((def.Id + " crate " + g, at));
                 }
+            }
+        }
+
+        /// <summary>At the buyer's each boat's crates stand as her hands left them: as large as the one she carries, the
+        /// same side to the camera, and as far before her feet as her hands put it on the ground.</summary>
+        [Test]
+        public void EveryCrateAtTheCounter_IsTheOneSheCarried()
+        {
+            foreach (NpcPotDayDef def in _defs)
+            {
+                CarryAnchorTableDef.LoadFrame[] down = def.LandingAnchors.LoadFor("crateSetDown").Frames;
+                CarryAnchorTableDef.LoadFrame last = down[down.Length - 1];
+                Assert.IsTrue(last.Ground, $"{def.Id}: her set-down ends on the ground");
+                Assert.That(def.CounterCrateOffsetMeters.magnitude, Is.EqualTo(last.Centre.y).Within(0.05f), $"{def.Id}: her reach");
+
+                var parent = new GameObject("walk");
+                try
+                {
+                    var walk = new NpcPotLandingWalk(def, null, null, null, parent.transform, 0f);
+                    float carried = def.HeldCrateSize.x / def.DeckCrateFootprintMeters.x;
+                    SpriteRenderer[] crates = parent.GetComponentsInChildren<SpriteRenderer>(true)
+                        .Where(r => r.name.StartsWith("CrateAtCounter")).ToArray();
+                    Assert.AreEqual(walk.GradeCount, crates.Length);
+                    for (int g = 0; g < crates.Length; g++)
+                    {
+                        Assert.That(crates[g].transform.lossyScale.x, Is.EqualTo(carried).Within(0.001f), $"{def.Id} crate {g}: its size");
+                        Assert.AreSame(NpcPotDeck.CrateFacing(def, NpcPotLanding.CounterHeading(def)), crates[g].sprite, $"{def.Id} crate {g}: its side");
+                        Vector2 reach = (Vector2)crates[g].transform.position - NpcPotLanding.CounterStand(def, g);
+                        Assert.That(new Vector2(reach.x, reach.y / IsoGround.GroundDepthScale).magnitude, Is.EqualTo(last.Centre.y).Within(0.05f), $"{def.Id} crate {g}: its place");
+                    }
+                }
+                finally { Object.DestroyImmediate(parent); }
             }
         }
 

@@ -18,7 +18,7 @@ namespace HiddenHarbours.Environment
     {
         /// <summary>
         /// Full weather sample for a region. <paramref name="wind"/> selects the prevailing-wind
-        /// character; fog/visibility still read <see cref="GameConfig.BaseFogBias"/> /
+        /// character; the thick air reads <see cref="GameConfig.BaseFogBias"/> /
         /// <see cref="GameConfig.WeatherChangeHours"/> (unchanged).
         /// </summary>
         public static void Sample(double totalSeconds, WeatherSeeds seed, GameConfig cfg, WindProfile wind,
@@ -29,11 +29,24 @@ namespace HiddenHarbours.Environment
             windVector = SampleWind(totalSeconds, seed, secondsPerHour, wind);
             sea = SeaFromWind(windVector.magnitude);
 
-            // Fog is an independent slow channel (unchanged), kept biasable from config.
-            double hours = totalSeconds / secondsPerHour;
-            float fogN = Channel(hours, Mathf.Max(0.1f, cfg.WeatherChangeHours), 911.0f, in seed) * 0.5f + 0.5f; // 0..1
-            float fog = Mathf.Clamp01(cfg.BaseFogBias + seed.SeasonAt(hours).Fog + (fogN - 0.5f));
-            visibility = 1f - fog;
+            visibility = View(totalSeconds, in seed, cfg, AirClarity(totalSeconds, in seed, cfg));
+        }
+
+        /// <summary>The thick air that cloud, rain and thunder are made of, 1 clear .. 0 thick: an independent slow
+        /// channel, biasable from config. It is not how far he can see (<see cref="View"/>).</summary>
+        public static float AirClarity(double totalSeconds, in WeatherSeeds seed, GameConfig cfg)
+        {
+            double hours = totalSeconds / (cfg.SecondsPerDay / 24.0);
+            float thickN = Channel(hours, Mathf.Max(0.1f, cfg.WeatherChangeHours), 911.0f, in seed) * 0.5f + 0.5f; // 0..1
+            return 1f - Mathf.Clamp01(cfg.BaseFogBias + seed.SeasonAt(hours).Fog + (thickN - 0.5f));
+        }
+
+        /// <summary>How far he can see, 0..1: clear but for a foggy day's fog (<see cref="FogDaySettings"/>) and the haze
+        /// of thick air.</summary>
+        public static float View(double totalSeconds, in WeatherSeeds seed, GameConfig cfg, float airClarity)
+        {
+            double hours = totalSeconds / (cfg.SecondsPerDay / 24.0);
+            return cfg.FogDays.View01(cfg.FogDays.Fog01(hours, in seed, cfg.DaysPerSeason, cfg.StartDayOfYear), airClarity);
         }
 
         /// <summary>

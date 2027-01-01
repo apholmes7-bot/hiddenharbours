@@ -16,6 +16,14 @@ namespace HiddenHarbours.Art
             => profile != null && profile.WeatherDimMax > 0
                 ? Mathf.Clamp01(DayNightMath.WeatherDim(visibility, seaState, profile) / profile.WeatherDimMax) : 0;
 
+        /// <summary>How far cloud hides the sun, 0..1, in the sky as it is drawn: the day's own weather, any storm laid over
+        /// the region (<see cref="LocalWeather"/>), and the dark front coming over.</summary>
+        public static float SunCover(in EnvironmentSample sim, in LocalSquall squall, DayNightProfile profile)
+        {
+            EnvironmentSample seen = LocalWeather.Shade(sim);
+            return Mathf.Max(Overcast(seen.SkyClarity, seen.SeaState01, profile), squall.Loom01);
+        }
+
         /// <summary>Fair-weather cumulus, 0..<see cref="CloudShadowDef.FairCoverMax"/>: a slow, smooth channel
         /// of (seed, time) that is clear for long spells and builds to broken cloud between them.</summary>
         public static float FairCover(CloudShadowDef def, int seed, double gameSeconds)

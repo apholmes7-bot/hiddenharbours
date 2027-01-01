@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Nella Tarn
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 18b430b8c21c5194c9224d7a83af9529, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_nella
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: f2e43668835fae04bbd5a5bf85c9a313, type: 2}
   Gifts:

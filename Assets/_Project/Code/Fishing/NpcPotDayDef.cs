@@ -385,7 +385,7 @@ namespace HiddenHarbours.Fishing
                  "crate covers her whole figure.")]
         [Range(0f, 180f)] public float CrateBehindWithinDegrees = 100f;
 
-        [Tooltip("Where the crates go down, metres from the end of the route.")]
+        [Tooltip("Where the crates go down, metres on the ground from where she stands at the end of the route: her reach.")]
         public Vector2 CounterCrateOffsetMeters = new Vector2(0f, 0.5f);
 
         [Tooltip("Gap between the crates put down at the counter, metres.")]

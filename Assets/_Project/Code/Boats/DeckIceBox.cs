@@ -29,14 +29,12 @@ namespace HiddenHarbours.Boats
     /// which is what "the shop replaces it" looks like when it happens. The lid uses the shared
     /// deck interact verb, with a lower priority than doors and fuel work.</para>
     ///
-    /// <para><b>Known limit (flagged in the PR):</b> remaining ice/lid state is NOT in the save (the
-    /// v5 shape carries hold contents only), so a quit-and-reload forfeits unspent ice: on load any
-    /// still-Iced item is settled at the loaded instant and returned to ambient — freshness itself
-    /// survives exactly; only the unspent duration is lost. Needs a coordinator call on a tiny v6
-    /// addition (one double + one bool) if the loss reads as unfair in play.</para>
+    /// <para><b>Saved</b> per boat (save v36, <see cref="SaveData.BoatIce"/>): the instant the ice gives out and
+    /// the lid, written whenever either changes, as the catch is. Only for the player's own boats. A catch saved
+    /// on ice by a build that did not save the ice is settled at the loaded instant and returned to ambient.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class DeckIceBox : MonoBehaviour, IInteractable, IMultiActionInteractable
+    public sealed class DeckIceBox : MonoBehaviour, IInteractable, IMultiActionInteractable, IHandAct
     {
         [Tooltip("DEV: add one unit of ice (the store is §7.5's; this is greybox scaffolding).")]
         [SerializeField] private Key _devAddIceKey = Key.I;
@@ -48,6 +46,8 @@ namespace HiddenHarbours.Boats
         private bool _lidOn;
         private string _interactId;
         private DeckContainerPresenter _presenter;
+        private string _row = "";                  // the boat whose row in the save is this box's, "" for none
+        private SaveData _save;                    // the game that row is in: a load never carries ice into another
 
         /// <summary>True while the container is actively holding the catch on ice.</summary>
         public bool ProtectionActive
@@ -76,7 +76,7 @@ namespace HiddenHarbours.Boats
         }
 
         public string Id => _interactId ??= $"fixture.ice_box#{GetEntityId()}";
-        public string VerbLabel => _lidOn ? "Open the ice box" : "Close the ice box";
+        public string VerbLabel => BagInArms() is { } bag ? bag.Def.PourLabel : _lidOn ? "Open the ice box" : "Close the ice box";
         public Vector2 WorldPosition
         {
             get
@@ -96,13 +96,55 @@ namespace HiddenHarbours.Boats
 
         // Open the lid first. Only a player standing at this boat's tray can take a fish
         // ashore. The store never reaches into a boat, even if it is tied up nearby.
-        public int ActionCount => !_lidOn && _hold != null && _hold.UsedUnits > 0 ? 2 : 1;
-        public string ActionLabel(int index) => index == 1 ? "Take a fish ashore" : VerbLabel;
+        // With a bag of ice in both arms there is one thing to do here: pour it in. With a bag he owns and has not
+        // brought, the last row says so.
+        public int ActionCount => BagInArms() != null ? 1 : 1 + (FishRow ? 1 : 0) + (OwnsABag ? 1 : 0);
+        public string ActionLabel(int index)
+            => index == 0 ? VerbLabel : IsFishRow(index) ? "Take a fish ashore" : SupplyBagDef.Of(Def.IceSupplyId)?.PourLabel;
+
+        private bool FishRow => !_lidOn && _hold != null && _hold.UsedUnits > 0;
+        private bool IsFishRow(int index) => index == 1 && FishRow;
+        private bool OwnsABag => Def != null && Def.MaxIceUnits > 0 && !IsFull && SupplyBagDef.Of(Def.IceSupplyId) != null
+            && SupplyBags.CountOut(Def.IceSupplyId) == 0 && SupplyLocker.Count(GameServices.Save?.Current, Def.IceSupplyId) > 0;
+        private ISupplyBag BagInArms() => Def != null && Def.MaxIceUnits > 0 ? SupplyBags.InHandsOn(transform, Def.IceSupplyId) : null;
+
+        /// <summary>A whole bag would not go in: what there was no room for would be lost. It melts, and then one does.</summary>
+        public bool IsFull
+        {
+            get
+            {
+                SpoilContext spoil = SpoilContext.Capture();
+                return Def == null || _protectionEndsAt - spoil.NowGameSeconds > (Def.MaxIceUnits - 1) * SecondsPerUnit(Def, _lidOn, spoil.SecondsPerDay) + 1e-6;
+            }
+        }
         public bool ActionAvailable(int index) => index >= 0 && index < ActionCount;
+
+        /// <summary>To the lid, or in for a fish.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (actor.Context != InteractContext.OnDeck || !IsAvailable || (action > 0 && !ActionAvailable(action))) return false;
+            if (BagInArms() is { } bag)
+            {
+                if (_lidOn || IsFull) return false;   // refused in words
+                reach = new HandReach(HandMove.Put, HandPlace.Pour, WorldPosition, bag, comesUp: true, bothArms: true);
+                return true;
+            }
+            if (action > 0 && !IsFishRow(action)) return false;
+            // The lid where it is: on the box, or leaning on its side.
+            Vector2 at = action > 0 || _presenter == null ? WorldPosition : (Vector2)_presenter.LidWorldPosition;
+            reach = new HandReach(action > 0 || _lidOn ? HandMove.Take : HandMove.Put, HandPlace.Handle, at);
+            return true;
+        }
 
         public void Interact(in InteractActor actor, int index)
         {
             if (index == 0) { Interact(actor); return; }
+            if (ActionAvailable(index) && !IsFishRow(index))
+            {
+                EventBus.Publish(new DevNotice(SupplyBagDef.Of(Def.IceSupplyId).NotWithHimNote));
+                return;
+            }
             if (!ActionAvailable(index) || actor.Context != InteractContext.OnDeck || !IsAvailable ||
                 !_actors.TryResolve(actor, out ActorServices services) ||
                 services.Hands is not IUnloadingHands hands) return;
@@ -119,8 +161,7 @@ namespace HiddenHarbours.Boats
                 return;
             }
             _hold.TryRemoveAt(last);
-            if (_presenter == null) _presenter = GetComponent<DeckContainerPresenter>();
-            if (_presenter != null) _presenter.Refresh();
+            ShowIt();
             EventBus.Publish(new DevNotice($"You lift the {item.DisplayName} out."));
         }
 
@@ -128,10 +169,22 @@ namespace HiddenHarbours.Boats
         public void Interact(in InteractActor actor)
         {
             if (actor.Context != InteractContext.OnDeck || !IsAvailable) return;
+            if (BagInArms() is { } bag) { Pour(bag); return; }
             SetLid(!_lidOn);
             EventBus.Publish(new DevNotice(_lidOn
                 ? $"Lid on — the ice keeps longer ({DescribeRemaining()})."
                 : $"Lid off ({DescribeRemaining()})."));
+        }
+
+        // The bag is spent as it tips.
+        private void Pour(ISupplyBag bag)
+        {
+            if (_lidOn) { EventBus.Publish(new DevNotice(bag.Def.LidOnNote)); return; }
+            if (IsFull) { EventBus.Publish(new DevNotice(bag.Def.FullNote)); return; }
+            if (!SupplyLocker.TrySpend(GameServices.Save?.Current, bag.Def.SupplyId)) return;
+            TryAddIce(1);
+            bag.Empty();
+            EventBus.Publish(new DevNotice(bag.Def.PouredNote));
         }
 
         // A catch landed while the ice holds goes straight onto it — otherwise a fresh fish would rot
@@ -189,6 +242,8 @@ namespace HiddenHarbours.Boats
             remaining = System.Math.Min(cap, remaining + units * perUnit);
             _protectionEndsAt = spoil.NowGameSeconds + remaining;
             ReMode(StorageMode.Iced);
+            WriteToSave();
+            ShowIt();
             return true;
         }
 
@@ -208,13 +263,75 @@ namespace HiddenHarbours.Boats
                 _protectionEndsAt = spoil.NowGameSeconds + remaining;
             }
             _lidOn = on;
+            WriteToSave();
+            ShowIt();
+        }
+
+        private void ShowIt()
+        {
+            if (_presenter == null) _presenter = GetComponent<DeckContainerPresenter>();
+            if (_presenter != null) _presenter.Refresh();
+        }
+
+        /// <summary>Take the ice and the lid of <paramref name="other"/>, whose catch has just come here; it is
+        /// left empty and open. Null: this one is left empty and open.</summary>
+        public void TakeOver(DeckIceBox other)
+        {
+            _protectionEndsAt = other != null ? other._protectionEndsAt : 0d;
+            _lidOn = other != null && other._lidOn;
+            if (other != null)
+            {
+                other._protectionEndsAt = 0d;
+                other._lidOn = false;
+                other.WriteToSave();   // first: both may be the same boat, and her row is this one's now
+                other.ShowIt();
+            }
+            WriteToSave();
+            ShowIt();
+        }
+
+        // ---- the save (v36) -----------------------------------------------------------------------
+
+        // Only a boat of the player's has a row: the one he can board, and those that lie where he left them.
+        private string SaveKey => _hold != null && _hold.Hull != null && (_hold.LaidUp || TryGetComponent(out OwnedFleet _))
+            ? _hold.Hull.Id ?? "" : "";
+
+        /// <summary>Write the ice and the lid as they are now under the boat this is. A box never touches a row that
+        /// it neither read nor wrote.</summary>
+        public void WriteToSave()
+        {
+            SaveData save = GameServices.Save?.Current;
+            if (save == null || (_save != null && !ReferenceEquals(_save, save))) return;
+            string key = SaveKey;
+            if (_row.Length > 0) BoatIceRows.Remove(save, _row);
+            _row = "";
+            if (key.Length == 0 || (_protectionEndsAt <= 0d && !_lidOn)) return;
+            BoatIceRows.Write(save, key, _protectionEndsAt, _lidOn);
+            _row = key;
+            _save = save;
+        }
+
+        /// <summary>Take the ice and the lid <paramref name="save"/> has for this boat; no row is no ice and an open
+        /// box. Called once her catch is back.</summary>
+        public void RestoreFromSave(SaveData save, string boatId)
+        {
+            if (save == null || _hold == null || (!_hold.LaidUp && !TryGetComponent(out OwnedFleet _))) return;
+            BoatIceDto row = BoatIceRows.Find(save, boatId);
+            _save = save;
+            _row = row != null ? boatId : "";
+            _protectionEndsAt = row != null ? row.EndsAtGameSeconds : 0d;
+            _lidOn = row != null && row.LidOn;
+            // Fish on ice that is not there would keep for ever.
+            if (_protectionEndsAt <= 0d) ReMode(StorageMode.Ambient, onlyFrom: StorageMode.Iced);
+            else TickProtection();
+            ShowIt();
         }
 
         // ---- the two item rewrites (settle first, always — time already spent is banked) ----------
 
         /// <summary>Move every held item into <paramref name="mode"/>, settling each first
         /// (<see cref="Freshness.WithMode"/> — an hour in the sun before the ice is remembered).</summary>
-        private void ReMode(StorageMode mode)
+        private void ReMode(StorageMode mode, StorageMode? onlyFrom = null)
         {
             if (_hold == null || _hold.UsedUnits == 0) return;
             SpoilContext spoil = SpoilContext.Capture();
@@ -223,6 +340,7 @@ namespace HiddenHarbours.Boats
             for (int i = 0; i < items.Count; i++)
             {
                 CatchItem it = items[i];
+                if (onlyFrom.HasValue && it.Freshness.Mode != onlyFrom.Value) { next.Add(it); continue; }
                 next.Add(it.WithFreshness(Freshness.WithMode(it.Freshness, spoil.NowGameSeconds,
                                                              it.SpoilPerDay, spoil.SecondsPerDay,
                                                              spoil.Policy, mode)));
@@ -236,6 +354,8 @@ namespace HiddenHarbours.Boats
         {
             double endedAt = _protectionEndsAt;
             _protectionEndsAt = 0d;
+            WriteToSave();
+            ShowIt();
             if (_hold == null || _hold.UsedUnits == 0) return;
 
             var items = _hold.Items;

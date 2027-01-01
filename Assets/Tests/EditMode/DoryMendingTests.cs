@@ -274,7 +274,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase(0, false)]
         [TestCase(10, false)]
         [TestCase(10, true)]
-        public void RestartDropsOnlyUnfinishedTimeAndKeepsEveryReservedMaterial(int minutes, bool paused)
+        public void RestartKeepsTheMinutesWorkedAndEveryReservedMaterial(int minutes, bool paused)
         {
             Start();
             if (minutes > 0) Assert.That(_session.WorkFor(minutes, Place, out _), Is.True);
@@ -292,7 +292,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(_carry.Count(material.ItemId), Is.EqualTo(material.Count));
             double before = _clock.TotalSeconds;
             Finish();
-            Assert.That(_clock.TotalSeconds - before, Is.EqualTo(30 * Minute));
+            Assert.That(_clock.TotalSeconds - before, Is.EqualTo((30 - minutes) * Minute).Within(1e-6), "only what was left of it");
             Assert.That(_carry.Consumes, Is.EqualTo(1));
             Assert.That(_carry.Owned("supply.patch_plank"), Is.Zero);
             Assert.That(_carry.Owned("supply.copper_nails"), Is.Zero);
@@ -402,7 +402,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void EndingPlayOnTheSameSaveReleasesTheClaimAndDiscardsPartialTime()
+        public void EndingPlayOnTheSameSaveReleasesTheClaimAndKeepsTheMinutesWorked()
         {
             Start();
             Assert.That(_session.WorkFor(10, Place, out _), Is.True);
@@ -414,8 +414,16 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(_session.Snapshot.WorkedSeconds, Is.Zero);
             Assert.That(_carry.Count("supply.patch_plank"), Is.EqualTo(1));
             Assert.That(_carry.Count("supply.copper_nails"), Is.EqualTo(1));
-            Finish();
+            RestoreState(CaptureState());   // and over a load
+            Start();
+            Assert.That(_session.Snapshot.WorkedSeconds, Is.EqualTo(10 * Minute).Within(1e-6));
+            double before = _clock.TotalSeconds;
+            Assert.That(_session.WorkFor(30, Place, out var why), Is.True, why.TextKey());
+            Assert.That(_clock.TotalSeconds - before, Is.EqualTo(20 * Minute).Within(1e-6), "only what was left of it");
+            Assert.That(_save.GetFlag(_def.Jobs[0].CompletedFlag), Is.True);
             Assert.That(_carry.Consumes, Is.EqualTo(1));
+            Start(1);
+            Assert.That(_session.Snapshot.WorkedSeconds, Is.Zero, "the next job has its own minutes");
         }
 
         [Test]

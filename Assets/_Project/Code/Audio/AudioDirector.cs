@@ -142,6 +142,8 @@ namespace HiddenHarbours.Audio
         private FootstepTuning _footTuning;
         private RainBedPlayer _rain;          // rain on the ground and on water (ambience), following the drawn rain
         private RainAudioTuning _rainTuning;
+        private ThunderPlayer _thunder;       // follows the lightning Core reports, by its distance (silent with no takes)
+        private ThunderAudioTuning _thunderTuning;
         private AudioClip _rainOnGround;      // the RainOnGround slot (null = silent, no placeholder)
         private AudioClip _rainOnWater;       // the RainOnWater slot (null = silent)
         private HearthPlayer _hearth;         // a venue's fire, inside only (ambience)
@@ -321,6 +323,7 @@ namespace HiddenHarbours.Audio
             // Footsteps, rain and the hearth: their recordings and how they are heard (null slots are silent).
             if (set.Footsteps    != null) _footTuning   = set.Footsteps;
             if (set.Rain         != null) _rainTuning   = set.Rain;
+            if (set.Thunder      != null) _thunderTuning = set.Thunder;
             if (set.Hearth       != null) _hearthTuning = set.Hearth;
             if (set.RainOnGround != null) _rainOnGround = set.RainOnGround;
             if (set.RainOnWater  != null) _rainOnWater  = set.RainOnWater;
@@ -382,6 +385,7 @@ namespace HiddenHarbours.Audio
             EventBus.Subscribe<NotebookPageTurned>(OnNotebookPageTurned);
             EventBus.Subscribe<PhotoTaken>(OnPhotoTaken);
             EventBus.Subscribe<PhotoShutterClicked>(OnPhotoShutterClicked);
+            EventBus.Subscribe<LightningSeen>(OnLightningSeen);
             _subscribed = true;
         }
 
@@ -412,6 +416,7 @@ namespace HiddenHarbours.Audio
             EventBus.Unsubscribe<NotebookPageTurned>(OnNotebookPageTurned);
             EventBus.Unsubscribe<PhotoTaken>(OnPhotoTaken);
             EventBus.Unsubscribe<PhotoShutterClicked>(OnPhotoShutterClicked);
+            EventBus.Unsubscribe<LightningSeen>(OnLightningSeen);
             _subscribed = false;
         }
 
@@ -680,6 +685,9 @@ namespace HiddenHarbours.Audio
                 // The rain keeps its own, slower and eased roof (the other beds keep the quick indoor blend).
                 float roof = _rain.StepRoof(PlayerStorey.Indoors, wall);
                 _rain.Tick(VisibleRain.Intensity01, wall, RainAudioLogic.Bus(ambDucked, roof, _tell01, _rainTuning), roof);
+                if (SleepFlow.InProgress) _thunder?.Drop();   // what was on its way when he lay down is long gone by morning
+                IGameClock clock = GameServices.Clock;
+                _thunder?.Tick(wall, clock != null && clock.IsPaused, ambDucked, roof, _tell01);
             }
             if (_hearth != null)
             {
@@ -688,6 +696,11 @@ namespace HiddenHarbours.Audio
                              _conversationsUp > 0);
             }
         }
+
+        private void OnLightningSeen(LightningSeen e) => _thunder?.Hear(in e);
+
+        /// <summary>The thunder's player (captures and tests).</summary>
+        public ThunderPlayer Thunder => _thunder;
 
         /// <summary>How much water lies around the listener (at the 4 Hz sample): all of it at sea; ashore, the share
         /// of a small ring of points the water stands over.</summary>
@@ -896,6 +909,8 @@ namespace HiddenHarbours.Audio
                 if (voice.Engine != null && !voice.Heard) voice.Stop();
         }
 
+        private const float OpenAirHz = 22000f;   // the low-pass wide open
+
         private void ApplyMix()
         {
             float amb = _ambienceVolume * _masterVolume;
@@ -912,15 +927,19 @@ namespace HiddenHarbours.Audio
             SeaNearnessTuning sea = _outdoorTuning != null ? _outdoorTuning.Sea : null;
             if (sea != null)
             {
-                seaBeds *= Mathf.Clamp01(sea.Gain) * _seaNear01 * OutdoorAudioLogic.SeaRoofGain(_seaRoof01, sea);
+                float fog01 = LocalWeather.Fog.Close01;
+                float fogGain = Mathf.Lerp(1f, sea.FogGain, fog01);
+                outdoorBeds *= fogGain;
+                seaBeds *= Mathf.Clamp01(sea.Gain) * _seaNear01 * OutdoorAudioLogic.SeaRoofGain(_seaRoof01, sea) * fogGain;
                 if (_placeLoops != null)
                     bedUnderShore = OutdoorAudioLogic.BedUnderShore(OutdoorAudioLogic.ShoreShare(_placeLoops.Mixer, _outdoorTuning), sea);
-                float cutoff = OutdoorAudioLogic.SeaRoofCutoff(_seaRoof01, sea);
+                float cutoff = Mathf.Min(_seaRoof01 > 0f ? OutdoorAudioLogic.SeaRoofCutoff(_seaRoof01, sea) : OpenAirHz,
+                                         OpenAirHz * Mathf.Pow(sea.FogCutoffHz / OpenAirHz, fog01));
                 for (int i = 0; i < _seaWalls.Length; i++)
                 {
                     AudioLowPassFilter lp = _seaWalls[i];
                     if (lp == null) continue;
-                    bool on = _seaRoof01 > 0f;
+                    bool on = _seaRoof01 > 0f || fog01 > 0f;
                     if (lp.enabled != on) lp.enabled = on;
                     if (on) lp.cutoffFrequency = cutoff;
                 }
@@ -1657,6 +1676,14 @@ namespace HiddenHarbours.Audio
             groundLp.enabled = false;
             waterLp.enabled = false;
             _rain = new RainBedPlayer(_rainTuning, ground, water, groundLp, waterLp);
+            var thunder = new AudioSource[ThunderPlayer.Voices];
+            var thunderLp = new AudioLowPassFilter[ThunderPlayer.Voices];
+            for (int i = 0; i < thunder.Length; i++)
+            {
+                thunder[i] = MakeSource("Thunder " + (i + 1), null, loop: false, play: false);
+                thunderLp[i] = thunder[i].gameObject.AddComponent<AudioLowPassFilter>();
+            }
+            _thunder = new ThunderPlayer(_thunderTuning, thunder, thunderLp);
             _hearth = new HearthPlayer(_hearthTuning, MakeSource("Hearth", _tavernHearth, loop: true, play: false));
         }
 

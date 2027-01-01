@@ -252,10 +252,11 @@ namespace HiddenHarbours.Tests.EditMode
         double T(int day, double hour) => Math.Max(0, day * 24.0 + hour) * _perHour;
         float Sea(int day, double hour) => _env.TideHeightAt(T(day, hour));
         float View(int day, double hour) => _env.VisibilityAt(T(day, hour));
+        float Air(int day, double hour) => _env.AirClarityAt(T(day, hour));
         float Blow(int day, double hour) => _env.WaveWindAt(T(day, hour)).Wind.magnitude;
 
         float Rain(int day, double hour) => Mathf.InverseLerp(_set.RainSeaFrom, _set.RainSeaFull, _env.SeaState01At(T(day, hour)))
-                                            * Mathf.InverseLerp(_set.RainViewNone, _set.RainViewFull, View(day, hour));
+                                            * Mathf.InverseLerp(_set.RainViewNone, _set.RainViewFull, Air(day, hour));
 
         readonly Dictionary<int, float> _lows = new Dictionary<int, float>();
         float LowOf(int day)
@@ -284,7 +285,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 case "fog": return View(day, hour) < 0.65f;
                 case "no fog": return View(day, hour) >= 0.65f;
-                case "clear": return View(day, hour) >= 0.85f;
+                case "clear": return Mathf.Min(View(day, hour), Air(day, hour)) >= 0.85f;
                 case "lifts by 14:30": return hour < 14.5f && View(day, 14.5) >= 0.65f;
                 case "was fog 10:30-12:00": return hour >= 12f && AnyIn(day, 10.5, 12, h => View(day, h) < 0.65f);
                 case "was fog 11:30-13:30": return hour >= 13.5f && AnyIn(day, 11.5, 13.5, h => View(day, h) < 0.65f);
@@ -320,6 +321,11 @@ namespace HiddenHarbours.Tests.EditMode
                 NeighbourTalkFakes.Do(d, save, npcId, day, _perDay);
             return save;
         }
+
+        /// <summary>Words said of a fog. The first week's one fog is off by twenty past eight on its Friday, and these were
+        /// written for a Tuesday's and a Thursday's: they wait for a later week's fog.</summary>
+        static bool WaitsForFog(in NeighbourLine line) =>
+            (line.When.Sky & TalkSky.Fog) != 0 || line.When.AsksFogEarlier || line.When.FogGoneBy > 0f;
 
         /// <summary>Every quarter of an hour from <paramref name="days"/> at which the line may be said.</summary>
         IEnumerable<(int day, float hour, NeighbourTalkFakes.Save save)> Moments(NeighbourTalkDef who, int index, int days,
@@ -446,8 +452,8 @@ namespace HiddenHarbours.Tests.EditMode
             NeighbourLine[] all = _talks.SelectMany(t => t.Lines).ToArray();
             string[] silent = all.Where(l => !withNow.Contains(l.Id)).Select(l => l.Id).ToArray();
             TestContext.WriteLine(now + "\n" + meant + $"\n{silent.Length} silent in the scene's wind: {string.Join(", ", silent)}");
-            CollectionAssert.IsEmpty(all.Where(l => !withMeant.Contains(l.Id)).Select(l => l.Id), "never to be heard in the first week");
-            CollectionAssert.IsEmpty(all.Where(l => !withNow.Contains(l.Id) && !l.When.AsksStrongWind).Select(l => l.Id),
+            CollectionAssert.IsEmpty(all.Where(l => !withMeant.Contains(l.Id) && !WaitsForFog(l)).Select(l => l.Id), "never to be heard in the first week");
+            CollectionAssert.IsEmpty(all.Where(l => !withNow.Contains(l.Id) && !l.When.AsksStrongWind && !WaitsForFog(l)).Select(l => l.Id),
                 "silent in the wind the scene has, and not for want of a strong wind");
         }
 
@@ -476,8 +482,27 @@ namespace HiddenHarbours.Tests.EditMode
             _env.StandIn(Here);
             InTheGameOf(_env.FairSeed(drawn));
             string[] silent = _talks.SelectMany(t => Enumerable.Range(0, t.Lines.Length)
-                .Where(i => !Moments(t, i, 7, step: 0.05f).Any()).Select(i => t.Lines[i].Id)).ToArray();
+                .Where(i => !WaitsForFog(t.Lines[i]) && !Moments(t, i, 7, step: 0.05f).Any()).Select(i => t.Lines[i].Id)).ToArray();
             CollectionAssert.IsEmpty(silent, $"seed {_env.WorldSeed}: never to be heard in the first week");
+        }
+
+        /// <summary>The words of a fog, in the year after: each of them has its foggy day in one game or another. One
+        /// has none, and is owed new words: it may only be said in the first week, whose fog comes on another day.</summary>
+        [Test]
+        public void TheWordsOfAFog_AreHeardInALaterWeeksFog()
+        {
+            _env.StandIn(Here);
+            var silent = new HashSet<string>(_talks.SelectMany(t => t.Lines).Where(l => WaitsForFog(l)).Select(l => l.Id));
+            Assert.AreEqual(18, silent.Count, "the lines that wait for fog");
+            int drawn = 1000;
+            for (int game = 0; game < 40 && silent.Count > 1; game++)
+            {
+                InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
+                foreach (NeighbourTalkDef t in _talks)
+                    for (int i = 0; i < t.Lines.Length; i++)
+                        if (silent.Contains(t.Lines[i].Id) && Moments(t, i, Year).Any()) silent.Remove(t.Lines[i].Id);
+            }
+            CollectionAssert.AreEquivalent(new[] { "angus.thursday" }, silent);
         }
 
         [Test]
@@ -492,7 +517,7 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (NeighbourTalkDef t in _talks)
                     for (int i = 0; i < t.Lines.Length; i++)
                     {
-                        if (Moments(t, i, 7, step: 0.05f).Any()) continue;
+                        if (WaitsForFog(t.Lines[i]) || Moments(t, i, 7, step: 0.05f).Any()) continue;
                         if (!silent.TryGetValue(t.Lines[i].Id, out List<int> games)) silent[t.Lines[i].Id] = games = new List<int>();
                         games.Add(_env.WorldSeed);
                     }
@@ -590,10 +615,24 @@ namespace HiddenHarbours.Tests.EditMode
                     if (!Asks(line)) continue;
                     NeighbourTalkDef copy = Copy(t, Spoil);
                     if (WordsAgainstDeeds(copy.Lines[i]).Any()) { found++; continue; }
-                    var before = new HashSet<(int, float)>(Moments(t, i, Year).Select(m => (m.day, m.hour)));
-                    var more = Moments(copy, i, Year).Where(m => !before.Contains((m.day, m.hour))).ToList();
-                    if (more.Count == 0) idle.Add(line.Id);
-                    else if (more.Any(m => UntrueAt(copy, copy.Lines[i], m.day, m.hour, m.save).Any())) found++;
+                    // A year has few fogs, so the words of one are tried in other games' years as well.
+                    bool more = false, caught = false;
+                    for (int game = 0, drawn = 1000; game == 0 || (WaitsForFog(line) && !caught && game <= 20); game++)
+                    {
+                        if (game > 0) InTheGameOf(_env.FairSeed(drawn += BetweenDraws));
+                        var before = new HashSet<(int, float)>(Moments(t, i, Year).Select(m => (m.day, m.hour)));
+                        foreach ((int day, float hour, NeighbourTalkFakes.Save save) in Moments(copy, i, Year))
+                        {
+                            if (before.Contains((day, hour))) continue;
+                            more = true;
+                            if (!UntrueAt(copy, copy.Lines[i], day, hour, save).Any()) continue;
+                            caught = true;
+                            break;
+                        }
+                    }
+                    if (WaitsForFog(line)) InTheGameOf(WorldSeeds.Authored);
+                    if (!more) idle.Add(line.Id);
+                    else if (caught) found++;
                     else unseen.Add(line.Id + "  \"" + line.Text + "\"");
                 }
             TestContext.WriteLine($"{ask}: {found} lines found out; {idle.Count} may be said no oftener without it: {string.Join(", ", idle)}");
@@ -676,6 +715,7 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     NeighbourLine line = who.Lines[i];
                     var m = Moments(who, i, 7, day => InTheWeek(SaveFor(line, who.Npc.Id, day), who.Npc)).FirstOrDefault();
+                    if (m.save == null && WaitsForFog(line)) continue;   // its moments: TheWordsOfAFog_AreHeardInALaterWeeksFog
                     if (m.save == null) { never.Add(line.Id + ": no moment"); continue; }
                     NeighbourTalk.Use(null, null);
                     GameServices.Save = m.save;

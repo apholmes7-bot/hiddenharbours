@@ -78,6 +78,15 @@ namespace HiddenHarbours.App.Editor
             (EnduroName, EnduroDefPath),
         };
 
+        /// <summary>Each machine's stable key in the save (append-only): she stays where she was left.</summary>
+        public static string InstanceIdOf(string name) => name switch
+        {
+            QuadName => "vehicle.st_peters_quad",
+            TrikeName => "vehicle.st_peters_trike",
+            EnduroName => "vehicle.st_peters_enduro",
+            _ => throw new System.ArgumentException("not one of the row: " + name, nameof(name)),
+        };
+
         // ---- where the row stands, DERIVED ------------------------------------------------------
 
         /// <summary>
@@ -267,7 +276,9 @@ namespace HiddenHarbours.App.Editor
                 // must not fall south through a top-down world. NineMileCreekTruckPark's own note.
                 go.GetComponent<Rigidbody2D>().gravityScale = 0f;
 
-                go.AddComponent<ParkedVehicle>().Configure(defs[i], drivable: true);
+                var parked = go.AddComponent<ParkedVehicle>();
+                parked.Configure(defs[i], drivable: true);
+                parked.ConfigureKeeping(InstanceIdOf(name), "region.st_peters");
                 placed++;
             }
 

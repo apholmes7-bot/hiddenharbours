@@ -12530,8 +12530,8 @@ MonoBehaviour:
   _lent: 1
   _offerId: 
   _cargoKey: 
-  _instanceId: 
-  _region: 
+  _instanceId: vehicle.finnigans_pickup
+  _region: region.finnigans_landing
   _paint: {fileID: 0}
   _paintKey: 
 --- !u!50 &267226209

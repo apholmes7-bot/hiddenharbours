@@ -451,7 +451,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (string id in Things)
             {
                 string want = before[id], got = WhereIs(id, "after the load");
-                if (want == "slung")   // his hands have only two places: it lies at his feet
+                if (want == "slung" && !CarriedItemRows.MayBeOnBack(Thing(id, "after the load").DefId))   // the save has no row for it there: at his feet
                     Assert.AreEqual($"ground {stood.x:0.0},{stood.y:0.0}", got, $"{id} was tucked under his arm\n{Story()}");
                 else Assert.AreEqual(want, got, $"{id} is not where he left it after the load\n{Story()}");
             }
@@ -593,6 +593,150 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Load(Here);
             CountFish("after the load");
             Assert.IsFalse(Get<CarriableBucket>(BucketId).TryAdd(Clam(default)), "and it takes no more");
+        }
+
+        // ---- a tool on his back, saved ---------------------------------------------------------------
+
+        sealed class Shore : ITidalTerrain, IEnvironmentService
+        {
+            public float ElevationAt(Vector2 p) => p.y < -20f ? -5f : 5f;   // the water is south of y = -20
+            public int WorldSeed => 0;
+            public TideProfile ActiveTideProfile { get; set; }
+            public EnvironmentSample Sample() => default;
+            public float TideHeightAt(double totalSeconds) => 0f;
+            public float WaterLevelAt(double totalSeconds) => 0f;
+        }
+
+        enum Stands { Ashore, Aboard, InTheWater, WhereItsOwnRegionIsNotLoaded }
+
+        [UnityTest]
+        public IEnumerator ATool_OnHisBack_IsThereAfterALoad_AndOnlyOnce(
+            [Values(0, 1, 2, 3)] int how,
+            [Values(0, 1)] int tool, [Values] bool hasItsOwnRow)
+        {
+            var where = (Stands)how;
+            string id = tool == 0 ? RodId : ShovelId;
+            // A kind the save has no row on his back for is written lying where he can find it.
+            if (!hasItsOwnRow) (tool == 0 ? _rodDef : _shovelDef).Id = "gear.walk";
+            _rodDef.StowOnBack = _shovelDef.StowOnBack = true;
+            _handsTakeTime = true;   // the deck asks the bodies that act
+            ITidalTerrain oldTerrain = GameServices.TidalTerrain;
+            IEnvironmentService oldSea = GameServices.Environment;
+            var shore = new Shore();
+            GameServices.TidalTerrain = shore;
+            GameServices.Environment = shore;
+            try
+            {
+                Build(Here);
+                EventBus.Publish(new GameLoaded());
+                yield return null;
+                Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(Get<CarriableTool>(id)));
+                Assert.AreEqual(CarryRefusal.None, _hands.TryPickUp(Get<CarriableBucket>(ToteId)));
+                Assert.AreEqual("slung", WhereIs(id, "with the tote in his arms"));
+                string region = Here;
+                if (where == Stands.WhereItsOwnRegionIsNotLoaded)
+                {
+                    region = There;
+                    _hereRoot.SetActive(false);
+                    _thereRoot.SetActive(true);
+                    GameServices.CurrentRegionId = There;
+                }
+                StandAt(new Vector2(7f, -8f));
+                yield return null;
+                if (where == Stands.Aboard)
+                {
+                    _hands.transform.SetParent(_deck.transform, true);
+                    _hands.transform.localPosition = Vector3.zero;
+                }
+                else if (where != Stands.Ashore) StandAt(new Vector2(9f, -30f));   // in the water
+                yield return null;
+
+                _save.Save();
+                int rows = _save.Current.GroundItems.Count(r => r.InstanceId == id) + _save.Current.DeckItems.Count(r => r.InstanceId == id)
+                           + _save.Current.HeldItems.Count(r => r.InstanceId == id);
+                Assert.AreEqual(1, rows, "written once");
+                Assert.AreEqual("slung", WhereIs(id, "saving moves nothing"));
+                string saved = _save.Json;
+                _hands.transform.SetParent(null, true);
+                ThrowAway();
+                _save.Current = SaveSerialization.FromJson(_save.Json);
+                Build(region);
+                EventBus.Publish(new GameLoaded());
+                yield return null;
+                yield return null;
+                if (where == Stands.WhereItsOwnRegionIsNotLoaded)
+                {
+                    // He goes to its own region, where it must not also be, and back.
+                    _hereRoot.SetActive(true); _thereRoot.SetActive(false); GameServices.CurrentRegionId = Here;
+                    yield return null;
+                    yield return null;
+                    // Where he was written with it, or on his back; its first spot is empty.
+                    if (Thing(id, "at home").Transform.gameObject.activeInHierarchy)
+                        Assert.AreEqual("ground 7.0,-8.0", WhereIs(id, "at home"), "not at its first spot too");
+                    _hereRoot.SetActive(false); _thereRoot.SetActive(true); GameServices.CurrentRegionId = There;
+                    yield return null;
+                    yield return null;
+                    if (!hasItsOwnRow) Assert.IsTrue(Thing(id, "back").Transform.gameObject.activeInHierarchy, "he can see it");
+                }
+                Assert.AreEqual(hasItsOwnRow ? "slung" : where == Stands.Aboard ? "deck" : "ground 7.0,-8.0", WhereIs(id, "after the load"));
+                Assert.AreEqual("hand", WhereIs(ToteId, "after the load"));
+                if (hasItsOwnRow)
+                {
+                    _save.Save();
+                    Assert.AreEqual(saved, _save.Json, "saved, loaded and saved again it is the same file");
+                }
+            }
+            finally
+            {
+                GameServices.TidalTerrain = oldTerrain;
+                GameServices.Environment = oldSea;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TwoTools_SavedOnOneBack_OneIsThereAndTheOtherAtItsOwnSpot()
+        {
+            Build(Here);
+            _save.Save();
+            ThrowAway();
+            SaveData save = SaveSerialization.FromJson(_save.Json);
+            save.HeldItems.Add(new HeldItemDto { KindId = ToolDef.RodId, InstanceId = RodId });
+            save.HeldItems.Add(new HeldItemDto { KindId = ToolDef.ShovelId, InstanceId = ShovelId });
+            _save.Current = SaveSerialization.FromJson(SaveSerialization.ToJson(save));
+            Build(Here);
+            EventBus.Publish(new GameLoaded());
+            Assert.AreEqual("slung", WhereIs(RodId, "after the load"));
+            Assert.AreEqual("ground 6.0,0.0", WhereIs(ShovelId, "after the load"));
+            yield break;
+        }
+
+        /// <summary>The long walk again, with a rod and a shovel that go on his back whenever his hands are wanted.</summary>
+        [UnityTest]
+        public IEnumerator TheWalk_WithToolsThatGoOnHisBack_LosesNothingAndDoublesNothing([Values(31, 32, 33)] int seed, [Values] bool handsTakeTime)
+        {
+            _rodDef.StowOnBack = _shovelDef.StowOnBack = true;
+            _handsTakeTime = handsTakeTime;
+            Time.captureDeltaTime = 0.05f;
+            var dice = new System.Random(seed);
+            Build(Here);
+            EventBus.Publish(new GameLoaded());
+            yield return null;
+            int onHisBack = 0;
+            for (int i = 0; i < 400; i++)
+            {
+                yield return Step(dice);
+                if (InteractChooser.IsOpen && !InteractChooser.Confirm()) InteractChooser.Cancel();
+                if (i % 10 == 0 && _hands.PutLongToolOnBack(atOnce: true)) _story.Add("a tool on his back");
+                for (int f = _reach != null && _reach.IsReaching ? dice.Next(16) : 0; f >= 0; f--)
+                {
+                    string after = $"seed {seed}, step {i} ({(_story.Count > 0 ? _story[_story.Count - 1] : "")}), {f} to go";
+                    CountFish(after);
+                    foreach (string id in Things) WhereIs(id, after);
+                    if (_hands.Slung != null) onHisBack++;
+                    if (f > 0) yield return null;
+                }
+            }
+            Assert.Greater(onHisBack, 20, "it really went on his back");
         }
     }
 }

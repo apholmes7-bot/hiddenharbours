@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1cc5a18d87f41d98a2bb33d6ef902c1, type: 3}
+  m_Name: StPetersFogBank
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.FogBankDef
+  Id: fog_bank.st_peters
+  RegionId: region.st_peters
+  StandsInsteadOfStorm: 1
+  BankMetres: 56
+  FeatherMetres: 14
+  KeptClear:
+    serializedVersion: 2
+    x: -400
+    y: -34
+    width: 100
+    height: 68
+  Tint: {r: 0.78, g: 0.82, b: 0.84, a: 1}
+  CloseFromMetres: 66
+  BlindMetres: 46
+  SeeFromMetres: 20
+  LeastCloseSeconds: 1.2
+  LeastSeenMetres: 6
+  GivenBackMetres: 56
+  NeverPastMetres: 36
+  SpeedMetresPerSecond: 4.5
+  MostSecondsOut: 4
+  SpeedChange: 6
+  TurnDegreesPerSecond: 80
+  TurnChange: 220
+  SailClearDegrees: 8
+  Line: "Can't see my own bow. No sense in it. Home, if I can find it."
+  LineAtClose01: 0.4
+  LineCooldownSeconds: 600

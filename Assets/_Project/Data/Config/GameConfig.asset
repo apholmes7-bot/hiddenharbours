@@ -79,6 +79,25 @@ MonoBehaviour:
     MostDaysInEarlyToDay: 28
     SeasonsJudged: 20
     MostTries: 32
+  FogDays:
+    FirstWeek:
+    - Day: 5
+      FromHour: 1.5
+      ToHour: 9.15
+      Thickest: 0.6
+    EarlySpring: 5
+    HighSummer: 4
+    TheTurn: 4
+    HardWinter: 3
+    ComesFrom: 1
+    ComesTo: 11
+    HoursAtLeast: 6
+    HoursAtMost: 11
+    ThinnestDay: 0.5
+    ThickestDay: 0.7
+    EaseHours: 1.5
+    HazeShare: 0.5
+    HazeViewAtLeast: 0.7
   SeasonWeather:
     EarlySpring:
       Wind: 0.95
@@ -1231,12 +1250,17 @@ MonoBehaviour:
     TireSegmentMetres: 0.5
     DefaultTireWidthMetres: 0.22
     TreadRepeatMetres: 0.25
+    TireStepMetres: 0.02
+    TireBendDegrees: 8
+    KnobbyTireMetres: 0.16
+    TornFromSlide: 0.35
     TeleportMetres: 3
     MaxPrintsPerUpdate: 8
-    Capacity: 2048
+    Capacity: 8192
     HeadingSteps: 16
     SlowTickRealSeconds: 0.5
-    TideChecksPerTick: 256
+    RedrawnPerFrame: 512
+    TideChecksPerTick: 1024
     SortingOrder: -9
     ShapeTexturePixels: 8
     Surfaces:

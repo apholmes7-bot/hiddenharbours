@@ -39,6 +39,9 @@ namespace HiddenHarbours.App.Editor
         /// never take her for him.</summary>
         public const string Modern3500Name = "Modern3500AtThePark";
 
+        /// <summary>The two trucks' stable keys in the save (append-only): each stays where she was left.</summary>
+        public const string TruckInstanceId = "vehicle.nmc_park_dually", Modern3500InstanceId = "vehicle.nmc_park_modern3500";
+
         /// <summary>Repo path of the def she carries — the one her row in the fleet bake
         /// (<c>VehicleRigFleet</c>) produces.</summary>
         public const string Modern3500DefPath = "Assets/_Project/Data/Vehicles/Modern3500.asset";
@@ -65,7 +68,9 @@ namespace HiddenHarbours.App.Editor
             // it at play — a truck must not fall south through a top-down world.
             truckGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
 
-            truckGo.AddComponent<ParkedVehicle>().Configure(dually, drivable: true);
+            var parked = truckGo.AddComponent<ParkedVehicle>();
+            parked.Configure(dually, drivable: true);
+            parked.ConfigureKeeping(TruckInstanceId, "region.nine_mile_creek");
             return truckGo;
         }
 
@@ -91,7 +96,9 @@ namespace HiddenHarbours.App.Editor
             // through a top-down world.
             truckGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
 
-            truckGo.AddComponent<ParkedVehicle>().Configure(modern, drivable: true);
+            var parked = truckGo.AddComponent<ParkedVehicle>();
+            parked.Configure(modern, drivable: true);
+            parked.ConfigureKeeping(Modern3500InstanceId, "region.nine_mile_creek");
             return truckGo;
         }
     }

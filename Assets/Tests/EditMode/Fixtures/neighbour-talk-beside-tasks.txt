@@ -21,8 +21,6 @@ basil.shellfish_sold | That's the lot. She's ready for you down at the slip. Go 
 basil.shellfish_sold | Whatever you're short of, somebody's got it put by. | Shellfish first, then fish. That's the right way about, and most won't wait for it.
 basil.sunday | That's the lot. She's ready for you down at the slip. Go at it. | I never fished a Sunday. She'd have let me, mind, and I'd have paid for it.
 basil.sunday | Whatever you're short of, somebody's got it put by. | I never fished a Sunday. She'd have let me, mind, and I'd have paid for it.
-basil.thursday | That's the lot. She's ready for you down at the slip. Go at it. | I went home blind in thicker than this once, by the smell of the cannery. Can't do that now.
-basil.thursday | Whatever you're short of, somebody's got it put by. | I went home blind in thicker than this once, by the smell of the cannery. Can't do that now.
 basil.tuesday | That's the lot. She's ready for you down at the slip. Go at it. | I can't see my own hook. The fish can't either, so we're even.
 basil.tuesday | Whatever you're short of, somebody's got it put by. | I can't see my own hook. The fish can't either, so we're even.
 ginny.after_the_blow | Get your cod licence sorted. Then you can keep a cod for your trouble. | I heard that wind lie down before light. I was awake to hear it, and so was half the island.
@@ -90,8 +88,8 @@ ginny.thursday | There's good timber in that dory at the slip. We're in no hurry
 ginny.tuesday | Get your cod licence sorted. Then you can keep a cod for your trouble. | You can't hurry a fog. Go and see is anybody wanting a hand.
 ginny.tuesday | Have a fish from that dory you can keep. You'll know her better for it. | You can't hurry a fog. Go and see is anybody wanting a hand.
 ginny.tuesday | Sell a clam at the store. You'll need your shellfish licence to keep one. | You can't hurry a fog. Go and see is anybody wanting a hand.
-ginny.tuesday | Stay a little yet. There's time to learn this shore before you take on the next. There's music at the tavern of a night. Come see me on the seventh evening. | You can't hurry a fog. Go and see is anybody wanting a hand.
 ginny.tuesday | There's good timber in that dory at the slip. We're in no hurry off this island. | You can't hurry a fog. Go and see is anybody wanting a hand.
+ginny.tuesday | You put that dory right yourself. Come by this evening. We'll talk then. | You can't hurry a fog. Go and see is anybody wanting a hand.
 ginny.wednesday | Get your cod licence sorted. Then you can keep a cod for your trouble. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.
 ginny.wednesday | Have a fish from that dory you can keep. You'll know her better for it. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.
 ginny.wednesday | Sell a clam at the store. You'll need your shellfish licence to keep one. | If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late.

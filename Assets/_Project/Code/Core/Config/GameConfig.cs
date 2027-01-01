@@ -490,12 +490,14 @@ namespace HiddenHarbours.Core
         public float WindVariability = 5f;
         [Tooltip("How quickly weather evolves. Larger = slower, smoother changes (hours).")]
         public float WeatherChangeHours = 6f;
-        [Tooltip("Base fog tendency for the world (0..1). Regions add their own bias later.")]
+        [Tooltip("How thick the air is on the whole (0..1): what cloud, rain and thunder are made of. Not the fog: see Fog Days.")]
         [Range(0f, 1f)] public float BaseFogBias = 0.15f;
         [Tooltip("Every new game draws a seed: how long the first week's written weather blows, and what the " +
                  "weather after it must hold for a seed to be taken.")]
         public WorldSeedSettings WorldSeed = WorldSeedSettings.Default;
-        [Tooltip("What each season makes of the wind, the storms and the fog, after the first week.")]
+        [Tooltip("Which days are foggy, and how. Changing it moves no wind, no rain and no thunder.")]
+        public FogDaySettings FogDays = new FogDaySettings();
+        [Tooltip("What each season makes of the wind, the storms and the thick air, after the first week.")]
         public SeasonWeatherSettings SeasonWeather = new SeasonWeatherSettings();
         public WeatherYear WeatherYear => new WeatherYear(SeasonWeather, StartDayOfYear, DaysPerSeason);
 

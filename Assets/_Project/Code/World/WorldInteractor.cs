@@ -548,6 +548,7 @@ namespace HiddenHarbours.World
                       if (!string.IsNullOrEmpty(runFlag)) _flagStore.Set(runFlag, true);
                       if (photoHeard != null && !_presenter.WasCancelled) photoHeard();
                       if (neighbourHeard != null && !_presenter.WasCancelled) neighbourHeard();
+                      if (!_presenter.WasCancelled) StoryGates.Heard(in gate);
                   });
         }
 

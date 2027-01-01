@@ -170,7 +170,7 @@ namespace HiddenHarbours.Environment
                 // independently of whether a particle renderer is installed.
                 var gates = _library.Precipitation;
                 float fall = LocalWeather.Precipitation(
-                    Mathf.SmoothStep(0, 1, Mathf.InverseLerp(gates.x, gates.y, sample.Visibility)) *
+                    Mathf.SmoothStep(0, 1, Mathf.InverseLerp(gates.x, gates.y, sample.AirClarity)) *
                     Mathf.SmoothStep(0, 1, Mathf.InverseLerp(gates.z, 1, sample.SeaState01)));
                 var snow = GameServices.SnowToday;
                 _weather = new LandWeather { wind = wind.magnitude, sea01 = sample.SeaState01,

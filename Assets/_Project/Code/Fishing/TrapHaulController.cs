@@ -228,13 +228,35 @@ namespace HiddenHarbours.Fishing
             _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
+            EventBus.Subscribe<GameLoaded>(OnGameLoaded);
         }
 
         private void OnDisable()
         {
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
+            EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
             CancelHaul();   // dropping the component / leaving the scene never leaves a rope dangling
+        }
+
+        /// <summary>A save with a pot on a deck needs the deck work there from the start: to put her back, and to count
+        /// her among his. Public so tests can drive it through the same path the bus uses.</summary>
+        public void OnGameLoaded(GameLoaded _)
+        {
+            SaveData save = GameServices.Save?.Current;
+            if (DeckWork != null || (save?.DeckPots != null && save.DeckPots.Count > 0)) EnsureDeckWork().RestoreFromSave(save);
+        }
+
+        /// <summary>This hull is his boat <paramref name="boatId"/> now, and the one she was lies where he left her.</summary>
+        public void ChangeBoats(string boatId)
+        {
+            if (DeckWork != null || DeckPotRows.Find(GameServices.Save?.Current, boatId) != null) EnsureDeckWork().ChangeBoats(boatId);
+        }
+
+        /// <summary>He was given <paramref name="boatId"/>, and what is on his deck comes with him.</summary>
+        public void ComeWith(string boatId)
+        {
+            if (DeckWork != null || DeckPotRows.Find(GameServices.Save?.Current, boatId) != null) EnsureDeckWork().ComeWith(boatId);
         }
 
         /// <summary>Public so tests can drive the carried gate through the same path the bus uses.</summary>

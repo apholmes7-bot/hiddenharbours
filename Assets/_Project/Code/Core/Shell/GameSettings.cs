@@ -101,6 +101,34 @@ namespace HiddenHarbours.Core
             PlayerPrefs.Save();
         }
 
+        /// <summary>How strong lightning's flashes are drawn (stored as the number of <see cref="Core.StormFlashes"/>).
+        /// About the player's eyes, so it lives here and not in the save. The thunder is not touched by it.</summary>
+        public const string StormFlashesKey = "hh.display.storm_flashes";
+
+        /// <summary>The flashes as the player wants them: full until he changes it; an unknown number reads as soft.</summary>
+        public static StormFlashes StormFlashes
+        {
+            get
+            {
+                if (_stormFlashes.HasValue) return _stormFlashes.Value;
+                int stored = PlayerPrefs.GetInt(StormFlashesKey, (int)Core.StormFlashes.Full);
+                _stormFlashes = stored >= (int)Core.StormFlashes.Full && stored <= (int)Core.StormFlashes.Off
+                    ? (StormFlashes)stored : Core.StormFlashes.Soft;
+                return _stormFlashes.Value;
+            }
+            set
+            {
+                _stormFlashes = value;
+                PlayerPrefs.SetInt(StormFlashesKey, (int)value);
+                PlayerPrefs.Save();
+            }
+        }
+
+        private static StormFlashes? _stormFlashes;
+
+        /// <summary>Forget what was read, so the next reading asks the stored setting again (tests).</summary>
+        public static void ForgetStormFlashes() => _stormFlashes = null;
+
         /// <summary>
         /// Re-apply the stored display choice at launch. Does nothing if the player has never chosen —
         /// then however the build started is what they get.

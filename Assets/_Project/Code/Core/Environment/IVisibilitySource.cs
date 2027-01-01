@@ -9,7 +9,11 @@ namespace HiddenHarbours.Core
     /// </summary>
     public interface IVisibilitySource
     {
-        /// <summary>0..1 air clarity at <paramref name="gameTimeSeconds"/> (1 = clear, 0 = thick murk).</summary>
+        /// <summary>0..1, how far he can see at <paramref name="gameTimeSeconds"/> (1 = clear, 0 = thick murk).</summary>
         float VisibilityAt(double gameTimeSeconds);
+
+        /// <summary>The air the rain is made of at that time (<see cref="EnvironmentSample.AirClarity"/>). A source that
+        /// knows of no difference answers with the view.</summary>
+        float AirClarityAt(double gameTimeSeconds) => VisibilityAt(gameTimeSeconds);
     }
 }

@@ -72,6 +72,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _director = CampaignBarrierDirector.Instance;
             Assert.IsNotNull(_director, "the director installs itself; no scene places it");
             _director.LoadWalls(Resources.LoadAll<CampaignBarrierDef>(CampaignBarrierDirector.ResourcesFolder));
+            _director.LoadFog();         // the storm itself, which the fog bank now stands in place of here
+            _director.LoadClearings();   // the walls alone: how the last of one is played is StPetersClearingPlayTests
             _save = new FlagSave();
             GameServices.Save = _save;
             GameServices.Environment = new FairWeather();
@@ -87,6 +89,8 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (var o in _made) if (o != null) Object.Destroy(o);
             _made.Clear();
             _lines.Clear();
+            _director.LoadFog(Resources.LoadAll<FogBankDef>(CampaignBarrierDirector.ResourcesFolder));
+            _director.LoadClearings(Resources.LoadAll<WeatherClearingDef>(CampaignBarrierDirector.ResourcesFolder));
             GameServices.Reset();
         }
 

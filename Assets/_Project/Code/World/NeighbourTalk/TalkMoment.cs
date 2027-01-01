@@ -108,7 +108,7 @@ namespace HiddenHarbours.World
             if (!TryView(_now, out float view)) return false;
             if ((s & TalkSky.Fog) != 0 && view >= _set.FogBelow) return false;
             if ((s & TalkSky.NoFog) != 0 && view < _set.FogBelow) return false;
-            if ((s & TalkSky.Clear) != 0 && view < _set.ClearFrom) return false;
+            if ((s & TalkSky.Clear) != 0 && Mathf.Min(view, AirAt(_now)) < _set.ClearFrom) return false;
             if ((s & (TalkSky.Rain | TalkSky.DryToday)) != 0 && !(_env is IWaveWindSource)) return false;
             if ((s & TalkSky.Rain) != 0 && RainAt(_now) < _set.RainFrom) return false;
             if ((s & TalkSky.DryToday) != 0)
@@ -121,9 +121,12 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>How hard it rains, 0 to 1, by the two gates the rain on screen is drawn from.</summary>
+        float AirAt(double seconds) => _env is IVisibilitySource sky ? sky.AirClarityAt(Math.Max(0.0, seconds)) : 1f;
+
         float RainAt(double seconds)
         {
-            if (!(_env is IWaveWindSource wind) || !TryView(seconds, out float view)) return 0f;
+            if (!(_env is IWaveWindSource wind) || !(_env is IVisibilitySource)) return 0f;
+            float view = AirAt(seconds);
             float sea = wind.WaveWindAt(Math.Max(0.0, seconds)).SeaState01;
             return Gate(_set.RainSeaFrom, _set.RainSeaFull, sea) * (1f - Gate(_set.RainViewFull, _set.RainViewNone, view));
         }

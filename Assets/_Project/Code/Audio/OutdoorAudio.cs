@@ -206,6 +206,14 @@ namespace HiddenHarbours.Audio
         [Tooltip("Seconds to move under a roof and back.")]
         [Min(0.01f)] public float RoofSeconds = 0.8f;
 
+        [Header("In a bank of fog")]
+        [Tooltip("What is left of the sea beds and the gulls when the fog has closed right in, as a share. The wind's " +
+                 "warning and the boat's own sounds are never touched by it.")]
+        [Range(0f, 1f)] public float FogGain = 0.45f;
+
+        [Tooltip("The low-pass on the sea beds then, Hz.")]
+        [Min(100f)] public float FogCutoffHz = 900f;
+
         [Header("The beach: the shore loops carry it")]
         [Tooltip("How far the calm bed gives way at the water's edge when a shore loop (sand, rocks, far surf, " +
                  "wharf) is at its full level, so the two together sit where the bed alone did. 0.11 is the power " +

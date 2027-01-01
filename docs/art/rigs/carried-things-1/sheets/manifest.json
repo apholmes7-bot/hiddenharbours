@@ -1,0 +1,428 @@
+{
+ "pixelsPerMetre": 32,
+ "cells": "cell k faces 45 k degrees clockwise from north; four across",
+ "pivot": "pixels from the top left of a cell; the middle of the piece's squares, on the ground. bytesOneState and bytesAllStates: held uncompressed",
+ "pieces": {
+  "cropCrate": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    22,
+    21
+   ],
+   "pivot": [
+    11,
+    14
+   ],
+   "pivotUnity": [
+    0.5,
+    0.333333
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    88,
+    42
+   ],
+   "states": {
+    "empty": {
+     "colour": "CropCrate_empty.png"
+    },
+    "potatoes": {
+     "colour": "CropCrate_potatoes.png"
+    },
+    "carrots": {
+     "colour": "CropCrate_carrots.png"
+    },
+    "cabbage": {
+     "colour": "CropCrate_cabbage.png"
+    },
+    "radishes": {
+     "colour": "CropCrate_radishes.png"
+    }
+   },
+   "bytesAllStates": 73920,
+   "bytesOneState": 14784
+  },
+  "eggs": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    20,
+    15
+   ],
+   "pivot": [
+    10,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    80,
+    30
+   ],
+   "states": {
+    "empty": {
+     "colour": "EggBox_empty.png"
+    },
+    "few": {
+     "colour": "EggBox_few.png"
+    },
+    "full": {
+     "colour": "EggBox_full.png"
+    }
+   },
+   "bytesAllStates": 28800,
+   "bytesOneState": 9600
+  },
+  "firewoodArm": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    24,
+    22
+   ],
+   "pivot": [
+    12,
+    15
+   ],
+   "pivotUnity": [
+    0.5,
+    0.318182
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    96,
+    44
+   ],
+   "states": {
+    "only": {
+     "colour": "FirewoodArm.png"
+    }
+   },
+   "bytesAllStates": 16896,
+   "bytesOneState": 16896
+  },
+  "saltedFish": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    18,
+    15
+   ],
+   "pivot": [
+    9,
+    8
+   ],
+   "pivotUnity": [
+    0.5,
+    0.466667
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    72,
+    30
+   ],
+   "states": {
+    "only": {
+     "colour": "SaltedFishArm.png"
+    }
+   },
+   "bytesAllStates": 8640,
+   "bytesOneState": 8640
+  },
+  "driedFish": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    18,
+    15
+   ],
+   "pivot": [
+    9,
+    8
+   ],
+   "pivotUnity": [
+    0.5,
+    0.466667
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    72,
+    30
+   ],
+   "states": {
+    "only": {
+     "colour": "DriedFishArm.png"
+    }
+   },
+   "bytesAllStates": 8640,
+   "bytesOneState": 8640
+  },
+  "hatchetLaid": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    18,
+    13
+   ],
+   "pivot": [
+    9,
+    7
+   ],
+   "pivotUnity": [
+    0.5,
+    0.461538
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    72,
+    26
+   ],
+   "states": {
+    "only": {
+     "colour": "HatchetLaid.png"
+    }
+   },
+   "bytesAllStates": 7488,
+   "bytesOneState": 7488
+  },
+  "fishTub": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    30,
+    34
+   ],
+   "pivot": [
+    15,
+    25
+   ],
+   "pivotUnity": [
+    0.5,
+    0.264706
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    120,
+    68
+   ],
+   "states": {
+    "empty": {
+     "colour": "FishTub_empty.png",
+     "snow": "FishTub_empty_snow.png"
+    },
+    "low": {
+     "colour": "FishTub_low.png",
+     "snow": "FishTub_low_snow.png"
+    },
+    "half": {
+     "colour": "FishTub_half.png",
+     "snow": "FishTub_half_snow.png"
+    },
+    "full": {
+     "colour": "FishTub_full.png",
+     "snow": "FishTub_full_snow.png"
+    }
+   },
+   "bytesAllStates": 163200,
+   "bytesOneState": 40800
+  },
+  "scythe": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    48,
+    56
+   ],
+   "pivot": [
+    24,
+    52
+   ],
+   "pivotUnity": [
+    0.5,
+    0.071429
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    192,
+    112
+   ],
+   "states": {
+    "only": {
+     "colour": "OldScythe.png",
+     "snow": "OldScythe_snow.png"
+    }
+   },
+   "bytesAllStates": 107520,
+   "bytesOneState": 107520
+  },
+  "sawBuck": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    64,
+    58
+   ],
+   "pivot": [
+    32,
+    39
+   ],
+   "pivotUnity": [
+    0.5,
+    0.327586
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    256,
+    116
+   ],
+   "states": {
+    "empty": {
+     "colour": "SawBuck_empty.png",
+     "snow": "SawBuck_empty_snow.png"
+    },
+    "empty_nosaw": {
+     "colour": "SawBuck_empty_nosaw.png",
+     "snow": "SawBuck_empty_nosaw_snow.png"
+    },
+    "stem": {
+     "colour": "SawBuck_stem.png",
+     "snow": "SawBuck_stem_snow.png"
+    },
+    "stem_nosaw": {
+     "colour": "SawBuck_stem_nosaw.png",
+     "snow": "SawBuck_stem_nosaw_snow.png"
+    },
+    "sawn": {
+     "colour": "SawBuck_sawn.png",
+     "snow": "SawBuck_sawn_snow.png"
+    },
+    "sawn_nosaw": {
+     "colour": "SawBuck_sawn_nosaw.png",
+     "snow": "SawBuck_sawn_nosaw_snow.png"
+    }
+   },
+   "bytesAllStates": 890880,
+   "bytesOneState": 148480
+  },
+  "gearLocker": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    58,
+    77
+   ],
+   "pivot": [
+    29,
+    61
+   ],
+   "pivotUnity": [
+    0.5,
+    0.207792
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    232,
+    154
+   ],
+   "states": {
+    "shut": {
+     "colour": "GearLocker_shut.png"
+    },
+    "open": {
+     "colour": "GearLocker_open.png"
+    },
+    "openFull": {
+     "colour": "GearLocker_openFull.png"
+    }
+   },
+   "bytesAllStates": 428736,
+   "bytesOneState": 142912
+  }
+ },
+ "lids": {
+  "DeckTray_LidLeans": {
+   "colour": "DeckTray_LidLeans.png",
+   "cell": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    30
+   ],
+   "layout": "8 cells clockwise from north",
+   "bytes": 73728,
+   "over": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "rule": "over: whether the lid goes over the tray's picture at that heading or under it. It leans on the bow side; for the stern side take cell (k + 4) % 8 and its own over. Open it on the side away from the eye: stern side when the bow points SE, S or SW, else bow side"
+  },
+  "DeckTray_LidOff": {
+   "colour": "DeckTray_LidOff.png",
+   "cell": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    30
+   ],
+   "layout": "8 cells clockwise from north",
+   "bytes": 73728,
+   "grips": [
+    [
+     -0.27,
+     -0.05,
+     0.03
+    ],
+    [
+     0.27,
+     -0.05,
+     0.03
+    ]
+   ]
+  }
+ },
+ "bytes": 1882176
+}

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d348d9a2e8694af592ec99a80fbd371e, type: 3}
+  m_Name: StormLightning
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.StormLightningDef
+  Id: storm_lightning.maritime
+  RainFrom: 0.35
+  RainFull: 0.55
+  WindFrom: 5
+  WindFull: 8
+  FrontFrom: 0.15
+  SlotSeconds: 16
+  StormChance: 0.55
+  FrontChance: 0.4
+  LeastGapSeconds: 3
+  NearestMetres: 700
+  FarthestMetres: 5200
+  FrontNearestMetres: 3200
+  FarBias: 0.6
+  SpreadDegrees: 38
+  RiseSeconds: 0.09
+  FallSeconds: 0.62
+  DayLift: 0.38
+  NightLift: 1.5
+  FarShare: 0.35
+  AwaySide: 0.3
+  CloudGlow: 0.2
+  CloudMetres: 5
+  IndoorsShare: 0.25
+  SoftShare: 0.4
+  Tint: {r: 0.78, g: 0.86, b: 1, a: 1}
+  BoltShare: 0.6
+  BoltWithinMetres: 2200
+  BoltLands: 1
+  BoltClearMetres: 6
+  BoltAlpha: 0.85
+  BoltTint: {r: 0.86, g: 0.92, b: 1, a: 1}
+  SoundMetresPerSecond: 340
