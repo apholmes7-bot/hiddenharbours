@@ -21,6 +21,7 @@ class Summary:
     attributes: dict = field(default_factory=dict)
     counts: Counter = field(default_factory=Counter)
     failures: list = field(default_factory=list)
+    fixtures: Counter = field(default_factory=Counter)
 
     @property
     def total(self):
@@ -74,6 +75,9 @@ def read_results(stream):
         if node.tag == "test-case":
             outcome = node.get("result", "UNKNOWN")
             summary.counts[outcome] += 1
+            # The enclosing fixture, not classname: an inherited case carries its base class there.
+            summary.fixtures[next((suite.get("fullname") for suite in reversed(stack)
+                                   if suite.get("type") == "TestFixture"), "(no fixture)")] += 1
             if outcome == "Failed" and len(summary.failures) < MAX_FAILURES:
                 failure = node.find("failure")
                 details = []
