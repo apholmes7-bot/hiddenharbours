@@ -135,7 +135,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return Open();
             yield return Stand(_body.position);
-            var tree = OpenTree();
+            var tree = OpenTree(12f);   // a truck is seven metres long: room for all of her, and to back out
             var machine = GameObject.Find(StPetersMachines.QuadName).GetComponent<VehicleController>();
             VehicleDef quad = machine.Vehicle;
             try
@@ -151,9 +151,9 @@ namespace HiddenHarbours.Tests.PlayMode
             finally { machine.SetVehicle(quad); }
         }
 
-        CapsuleCollider2D OpenTree() => _field.Trunks.First(c => Clear((Vector2)c.bounds.center + new Vector2(-6f, 0), (Vector2)c.bounds.center + Vector2.left * 1.4f, 1.1f) &&
-            Clear((Vector2)c.bounds.center + new Vector2(-6f, .7f), (Vector2)c.bounds.center + new Vector2(-1.4f, .7f), 1.1f) &&
-            ((IPlantFieldGround)_field.GroundSource).Sample(c.bounds.center.x - 3, c.bounds.center.y).Elevation > 1f);
+        CapsuleCollider2D OpenTree(float room = 6f) => _field.Trunks.First(c => Clear((Vector2)c.bounds.center + new Vector2(-room, 0), (Vector2)c.bounds.center + Vector2.left * 1.4f, 1.1f) &&
+            Clear((Vector2)c.bounds.center + new Vector2(-room, .7f), (Vector2)c.bounds.center + new Vector2(-1.4f, .7f), 1.1f) &&
+            new[] { .5f, 1f }.All(part => ((IPlantFieldGround)_field.GroundSource).Sample(c.bounds.center.x - room * part, c.bounds.center.y).Elevation > 1f));
 
         IEnumerator RollBack(string name, VehicleController machine, CapsuleCollider2D tree, float least, float most)
         {
@@ -176,6 +176,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(nose, Is.GreaterThan(wood.x - 1f), name + ": and it was the tree that stopped her");
             float held = rb.position.x;
             for (int i = 0; i < 150; i++) { door.SetDriveInput(-1, 0, false); yield return new WaitForFixedUpdate(); }
+            Debug.Log($"[Plants] {name}: backed out {held - rb.position.x:0.00} m from the tree at {wood}, {machine.WoodBumps - bumps} bumps by then");
             Assert.That(held - rb.position.x, Is.GreaterThan(.5f), name + ": and she can always back out");
             door.ReleaseControls();
             Vector2 away = wood + new Vector2(0, 40); machine.transform.position = away; rb.position = away; Physics2D.SyncTransforms();
@@ -200,6 +201,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Stand(open + Vector2.up * .1f);
             Assert.That(Gives(bush), Is.True, "somebody in it: it leans");
             Assert.That(bush.sharedMaterial.shader, Is.SameAs(own.shader), "in its own picture and light");
+            Assert.That(bush.sharedMaterial.GetVector("_GiveBush").z, Is.GreaterThan(1f), "and far enough to be seen");
             Assert.That(bushes.All(b => b.enabled), Is.True);
             Assert.That(bushes.Count(Gives), Is.LessThan(8), "only those near him");
             Assert.That(_field.SlowingAt(open, false), Is.InRange(.3f, .45f));

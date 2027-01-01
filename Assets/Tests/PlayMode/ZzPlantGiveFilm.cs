@@ -261,7 +261,9 @@ namespace HiddenHarbours.Tests.PlayMode
             var trees = _field.Trunks.Select(c => (Vector2)c.transform.position).ToList();
             float Shade(SpriteRenderer b) => trees.Count(t => ((Vector2)b.transform.position - t).magnitude < 6f);
             var nuts = _field.SceneBushes.Where(b => b.name.StartsWith("BeakedHazelnut_")).OrderBy(Shade).ToList();
-            var shots = new (string name, Vector2 at)[] { ("open", nuts[0].transform.position), ("shade", nuts[nuts.Count - 3].transform.position),
+            // In the shade, but with no crown hanging before it.
+            var shaded = nuts.Last(b => !trees.Any(t => Mathf.Abs(t.x - b.transform.position.x) < 2.5f && t.y < b.transform.position.y && b.transform.position.y - t.y < 7f));
+            var shots = new (string name, Vector2 at)[] { ("open", nuts[0].transform.position), ("shade", shaded.transform.position),
                 ("meadowsweet", _field.SceneBushes.First(b => b.name.StartsWith("Meadowsweet_")).transform.position) };
             try
             {

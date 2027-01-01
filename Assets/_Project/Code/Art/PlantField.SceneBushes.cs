@@ -40,7 +40,7 @@ namespace HiddenHarbours.Art
                     giving.EnableKeyword(GiveKeyword);
                     giving.SetVector(GiveSwingId, SwingOf(kind));
                     giving.SetVector(GivePressId, new Vector4(kind.Press, kind.PressTime, 0f, 1f));
-                    giving.SetVector(GiveBushId, new Vector4(species.StandingHeightM, SheetRim, 0f, 0f));
+                    giving.SetVector(GiveBushId, new Vector4(species.StandingHeightM, SheetRim, Give.SceneBushLean, 0f));
                     _bushMaterials[kind] = giving;
                 }
                 _sceneBushes.Add(new SceneBush { Sprite = sprite, Root = sprite.transform.position, Plain = sprite.sharedMaterial, Giving = giving });
