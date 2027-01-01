@@ -251,23 +251,32 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.timeScale = 1f;
         }
 
-        /// <summary>One of the scene's own bushes, as the scene drew it and as the field draws it, him beside and in it.</summary>
+        /// <summary>Two of the scene's own hazelnuts and a meadowsweet, in the shade and in the open: at rest with and without the lean
+        /// (the same still moment), and while he goes through.</summary>
         [UnityTest, Timeout(1200000)]
         public IEnumerator SceneBushesPicture()
         {
             yield return Open();
             PlantGiveDef give = _field.Give; string[] kinds = give.SceneBushes;
-            Vector2 at = _field.SceneBushes.First(b => b.name.StartsWith("BeakedHazelnut_")).transform.position;
+            var trees = _field.Trunks.Select(c => (Vector2)c.transform.position).ToList();
+            float Shade(SpriteRenderer b) => trees.Count(t => ((Vector2)b.transform.position - t).magnitude < 6f);
+            var nuts = _field.SceneBushes.Where(b => b.name.StartsWith("BeakedHazelnut_")).OrderBy(Shade).ToList();
+            var shots = new (string name, Vector2 at)[] { ("open", nuts[0].transform.position), ("shade", nuts[nuts.Count - 3].transform.position),
+                ("meadowsweet", _field.SceneBushes.First(b => b.name.StartsWith("Meadowsweet_")).transform.position) };
             try
             {
-                foreach (bool old in new[] { true, false })
+                foreach (var (name, at) in shots)
                 {
-                    give.SceneBushes = old ? new string[0] : kinds; _field.Rebuild();
-                    Put(GameServices.PlayerTransform, at + new Vector2(-3f, -1f), 0); yield return Frames(200); Still(old ? "bush-old" : "bush-new");
-                    Put(GameServices.PlayerTransform, at + Vector2.up * .1f, 0); yield return Frames(200); Still(old ? "bush-old-in" : "bush-new-in");
+                    Put(GameServices.PlayerTransform, at + new Vector2(-1.5f, -.1f), 0); yield return Frames(400);
+                    Time.timeScale = 0f; yield return Frames(3); Still(name + "-rest-with");
+                    give.SceneBushes = new string[0]; _field.Rebuild(); yield return Frames(4); Still(name + "-rest-before");
+                    give.SceneBushes = kinds; _field.Rebuild(); Time.timeScale = 1f; yield return Frames(20);
+                    Hold(Key.D);
+                    for (int i = 0; i < 12; i++) { yield return new WaitForSeconds(.1f); Still(name + "-through-" + i.ToString("00")); }
+                    Hold(); yield return Frames(30);
                 }
             }
-            finally { give.SceneBushes = kinds; }
+            finally { Time.timeScale = 1f; give.SceneBushes = kinds; }
         }
 
         void Still(string name)

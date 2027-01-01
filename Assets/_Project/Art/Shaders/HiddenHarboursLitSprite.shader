@@ -144,9 +144,16 @@ Shader "HiddenHarbours/LitSprite"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing
+            // On only for a bush somebody is in or has just left (PlantField.SceneBushes.cs). Without it, and with
+            // nobody by, the picture is the same to the pixel.
+            #pragma multi_compile_local _ _PLANT_GIVE
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/_Project/Art/Shaders/Include/PlantYear.hlsl"
+            #if defined(_PLANT_GIVE)
+            #include "Assets/_Project/Art/Shaders/Include/PlantGive.hlsl"
+            float4 _GiveBush;   // the bush's height and the furthest its picture may lean, metres
+            #endif
             // The SHARED lit-decor consumer — the sheet declarations, the sun / day-night / boat-lamp
             // globals, the per-material rows and the assembled response. The same file the tree calls.
             #include "Assets/_Project/Art/Shaders/Include/SpriteLitDecor.hlsl"
@@ -168,6 +175,10 @@ Shader "HiddenHarbours/LitSprite"
                 // (see _SpriteRootWS); the fallback is the fragment's own world xy, which is off by the
                 // sprite's drawn height but never off by the whole scene.
                 float2 rootWS     : TEXCOORD1;
+                #if defined(_PLANT_GIVE)
+                float2 rest       : TEXCOORD2;                  // this place, from the root, metres
+                nointerpolation float2 give : TEXCOORD3;        // how far the top leans
+                #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -204,6 +215,11 @@ Shader "HiddenHarbours/LitSprite"
                 OUT.color = IN.color * _Color;
                 OUT.uv = IN.uv;
                 OUT.rootWS = _SpriteRootWS.w > 0.5 ? _SpriteRootWS.xy : wp.xy;
+                #if defined(_PLANT_GIVE)
+                OUT.rest = wp.xy - OUT.rootWS;
+                OUT.give = _SpriteRootWS.w > 0.5
+                    ? clamp(PlantGive(OUT.rootWS, OUT.rootWS, 1, _GiveBush.x) * (1 - saturate(_FoliageSnow) * 0.8), -_GiveBush.y, _GiveBush.y) : 0;
+                #endif
                 return OUT;
             }
 
@@ -215,6 +231,15 @@ Shader "HiddenHarbours/LitSprite"
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
+                #if defined(_PLANT_GIVE)
+                // The foot stands, the top leans: each row of art pixels moves by a whole number of them, so nothing
+                // smears. Every sheet below is read at the same moved place.
+                float row = (floor(IN.rest.y * 32) + 0.5) / 32;
+                float z = saturate(row / max(_GiveBush.x, 0.1));
+                z = saturate((row - IN.give.y * z * z) / max(_GiveBush.x, 0.1));
+                float2 lean = round(IN.give * z * z * 32) / 32;
+                IN.uv -= lean * float2(ddx(IN.uv.x) / ddx(IN.rest.x), ddy(IN.uv.y) / ddy(IN.rest.y));
+                #endif
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
                 clip(col.a - _AlphaClip);

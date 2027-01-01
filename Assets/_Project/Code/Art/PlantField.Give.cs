@@ -73,13 +73,15 @@ namespace HiddenHarbours.Art
         void WriteGive(MaterialPropertyBlock props, Site s, float part, int mover)
         {
             var kind = KindOf(s);
-            props.SetVector(GiveSwingId, kind == null || s.Order == SubmergedOrder ? Vector4.zero :
-                new Vector4(kind.Swing, 2f * Mathf.PI / Mathf.Max(0.1f, kind.Period), 1f / Mathf.Max(0.05f, kind.Settle), kind.Nod));
+            props.SetVector(GiveSwingId, kind == null || s.Order == SubmergedOrder ? Vector4.zero : SwingOf(kind));
             // z: up the screen to the middle of the patch's own ground; w: undoes the wind scale in root.z.
             props.SetVector(GivePressId, new Vector4(kind == null ? 0f : kind.Press, kind != null ? kind.PressTime : 1f,
                 DepthOf(s) * 0.5f, 1f / Mathf.Max(0.01f, s.Bend)));
             props.SetVector(GivePartId, new Vector4(part, mover, 0f, 0f));
         }
+
+        static Vector4 SwingOf(PlantGiveKind kind) =>
+            new Vector4(kind.Swing, 2f * Mathf.PI / Mathf.Max(0.1f, kind.Period), 1f / Mathf.Max(0.05f, kind.Settle), kind.Nod);
 
         void IndexSites()
         {

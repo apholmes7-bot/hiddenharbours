@@ -187,21 +187,26 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TheScenesOwnBushesGiveWayToo()
         {
             yield return Open();
-            Assert.That(_field.SceneBushes.Count(b => b.name.StartsWith("BeakedHazelnut_")), Is.EqualTo(28));
-            Assert.That(_field.SceneBushes.Count(b => b.name.StartsWith("Meadowsweet_")), Is.EqualTo(4));
-            Assert.That(_field.SceneBushes.Count, Is.EqualTo(32), "the shore's own plants stay with the shore");
-            foreach (var bush in _field.SceneBushes)
-            {
-                Assert.That(bush.enabled, Is.False, bush.name + " is not drawn twice");
-                Vector2 at = bush.transform.position;
-                Assert.That(_sites.Any(s => s.species.SpeciesKey == bush.name.Substring(0, bush.name.IndexOf('_')) && s.kind != null && (s.root - at).sqrMagnitude < 1e-4f), Is.True, bush.name);
-            }
-            Vector2 open = _field.SceneBushes.Where(b => b.name.StartsWith("BeakedHazelnut_")).Select(b => (Vector2)b.transform.position).First(p => Clear(p + new Vector2(-1f, .1f), p + new Vector2(1f, .1f), .5f));
-            yield return Stand(open + Vector2.up * .1f); BothSides("hazelnut");
+            var bushes = _field.SceneBushes.ToList();
+            int Of(string kind) => bushes.Count(b => b.name.StartsWith(kind + "_"));
+            Assert.That(Of("BeakedHazelnut"), Is.EqualTo(28)); Assert.That(Of("Meadowsweet"), Is.EqualTo(4));
+            Assert.That(bushes.Count, Is.EqualTo(32), "the shore's own plants stay with the shore");
+            bool Gives(SpriteRenderer b) => b.sharedMaterial.IsKeywordEnabled("_PLANT_GIVE");
+            var bush = bushes.First(b => b.name.StartsWith("BeakedHazelnut_") && Clear((Vector2)b.transform.position + new Vector2(-1f, .1f), (Vector2)b.transform.position + new Vector2(1f, .1f), .5f));
+            Vector2 open = bush.transform.position;
+            yield return Stand(open + new Vector2(12f, 0f)); for (int i = 0; i < 200; i++) yield return null;
+            Material own = bush.sharedMaterial;
+            Assert.That(Gives(bush), Is.False, "nobody by: drawn as it always was");
+            yield return Stand(open + Vector2.up * .1f);
+            Assert.That(Gives(bush), Is.True, "somebody in it: it leans");
+            Assert.That(bush.sharedMaterial.shader, Is.SameAs(own.shader), "in its own picture and light");
+            Assert.That(bushes.All(b => b.enabled), Is.True);
+            Assert.That(bushes.Count(Gives), Is.LessThan(8), "only those near him");
             Assert.That(_field.SlowingAt(open, false), Is.InRange(.3f, .45f));
-            int before = _field.SceneBushes.Count;
             _field.Rebuild();
-            Assert.That(_field.SceneBushes.Count, Is.EqualTo(before), "a rebuild takes them in once");
+            Assert.That(_field.SceneBushes.Count(), Is.EqualTo(32), "a rebuild finds them once");
+            yield return Stand(open + new Vector2(12f, 0f)); for (int i = 0; i < 300; i++) yield return null;
+            Assert.That(bush.sharedMaterial, Is.SameAs(own), "and its own material comes back");
         }
 
         /// <summary>Every villager's and every animal's whole day, a weekday and a Sunday, against every tree's foot;

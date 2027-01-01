@@ -4,54 +4,69 @@ using UnityEngine;
 
 namespace HiddenHarbours.Art
 {
-    // Bushes the scene drew itself before the field had their kind stand in the field instead: same place, same kind,
-    // the field's own picture, so they part, press, swing, cast and turn with the seasons like the others.
+    // Bushes the scene draws itself keep their own picture, light, season and shadow. While somebody is near, or they
+    // still swing behind him, their own shader leans that picture by the sums the field's plants use, a whole art pixel
+    // at a time. All others keep the material they came with.
     public sealed partial class PlantField
     {
-        readonly List<SpriteRenderer> _sceneBushes = new List<SpriteRenderer>();
+        sealed class SceneBush { public SpriteRenderer Sprite; public Vector2 Root; public Material Plain, Giving; public bool Near, NearNow; }
 
-        /// <summary>The scene's own bushes this field draws now.</summary>
-        public IReadOnlyList<SpriteRenderer> SceneBushes => _sceneBushes;
+        static readonly int GiveBushId = Shader.PropertyToID("_GiveBush");
+        // The least free rim round a bush in its sheet, metres: it leans no further, so it never reaches the next picture.
+        const float SheetRim = 5f / PlantPixelsPerMetre;
 
-        void TakeInSceneBushes(bool draw)
+        readonly List<SceneBush> _sceneBushes = new List<SceneBush>();
+        readonly Dictionary<PlantGiveKind, Material> _bushMaterials = new Dictionary<PlantGiveKind, Material>();
+
+        /// <summary>The scene's own bushes that give way.</summary>
+        public IEnumerable<SpriteRenderer> SceneBushes { get { foreach (var b in _sceneBushes) yield return b.Sprite; } }
+
+        void FindSceneBushes()
         {
-            if (!Application.isPlaying) return;
-            if (!draw || Give == null || Give.SceneBushes == null || Give.SceneBushes.Length == 0)
-            {
-                foreach (var bush in _sceneBushes) Show(bush, true);
-                _sceneBushes.Clear();
-                return;
-            }
-            // Kept from an earlier build: they are hidden already and only need their place in the new list of plants.
+            ForgetSceneBushes();
+            if (!Application.isPlaying || Give == null || Give.SceneBushes == null || Give.SceneBushes.Length == 0) return;
             foreach (var binder in FindObjectsByType<SpriteLightBinder>(FindObjectsSortMode.None))
-                if (binder.gameObject.scene == gameObject.scene && binder.TryGetComponent(out SpriteRenderer sprite) &&
-                    sprite.enabled && sprite.sprite != null && SpeciesOf(sprite.name, out _) != null) _sceneBushes.Add(sprite);
-            _sceneBushes.RemoveAll(b => b == null);
-            foreach (var bush in _sceneBushes)
             {
-                Vector2 at = bush.transform.position;
-                var site = new Site { X = at.x, Y = at.y, Z = _ground.Sample(at.x, at.y).Elevation, Def = SpeciesOf(bush.name, out int variant), Variant = variant };
-                RefreshSite(site); _sites.Add(site);
-                Show(bush, false);
+                if (binder.gameObject.scene != gameObject.scene || !binder.TryGetComponent(out SpriteRenderer sprite) || sprite.sharedMaterial == null) continue;
+                int cut = binder.name.IndexOf('_'); // BeakedHazelnut_2
+                string key = cut > 0 ? binder.name.Substring(0, cut) : binder.name;
+                var kind = Array.IndexOf(Give.SceneBushes, key) < 0 ? null : Give.KindOf(key);
+                PlantSpeciesDef species = null;
+                foreach (var s in Species) if (s != null && s.SpeciesKey == key) species = s;
+                if (kind == null || species == null) continue;
+                if (!_bushMaterials.TryGetValue(kind, out var giving))
+                {
+                    giving = new Material(sprite.sharedMaterial) { name = sprite.sharedMaterial.name + " (near)", hideFlags = HideFlags.DontSave };
+                    giving.EnableKeyword(GiveKeyword);
+                    giving.SetVector(GiveSwingId, SwingOf(kind));
+                    giving.SetVector(GivePressId, new Vector4(kind.Press, kind.PressTime, 0f, 1f));
+                    giving.SetVector(GiveBushId, new Vector4(species.StandingHeightM, SheetRim, 0f, 0f));
+                    _bushMaterials[kind] = giving;
+                }
+                _sceneBushes.Add(new SceneBush { Sprite = sprite, Root = sprite.transform.position, Plain = sprite.sharedMaterial, Giving = giving });
             }
         }
 
-        // The scene names one after its kind and its picture: BeakedHazelnut_2.
-        PlantSpeciesDef SpeciesOf(string bush, out int variant)
+        void ForgetSceneBushes()
         {
-            int cut = bush.IndexOf('_');
-            variant = cut > 0 && int.TryParse(bush.Substring(cut + 1), out int n) ? n & 3 : 0;
-            string key = cut > 0 ? bush.Substring(0, cut) : bush;
-            if (Array.IndexOf(Give.SceneBushes, key) < 0) return null;
-            foreach (var s in Species) if (s != null && s.SpeciesKey == key) return s;
-            return null;
+            foreach (var b in _sceneBushes) if (b.Near && b.Sprite != null) b.Sprite.sharedMaterial = b.Plain;
+            _sceneBushes.Clear();
+            foreach (var material in _bushMaterials.Values) Scrap(material);
+            _bushMaterials.Clear();
         }
 
-        static void Show(SpriteRenderer bush, bool on)
+        void StirSceneBushes(Rect box)
         {
-            if (bush == null) return;
-            bush.enabled = on;
-            if (bush.TryGetComponent(out SpriteShadow shadow)) shadow.enabled = on;
+            foreach (var b in _sceneBushes) if (box.Contains(b.Root)) b.NearNow = true;
+        }
+
+        void DressSceneBushes()
+        {
+            foreach (var b in _sceneBushes)
+            {
+                if (b.Near != b.NearNow && b.Sprite != null) b.Sprite.sharedMaterial = b.NearNow ? b.Giving : b.Plain;
+                b.Near = b.NearNow; b.NearNow = false;
+            }
         }
     }
 }

@@ -71,6 +71,8 @@ namespace HiddenHarbours.Art
                     _nearAsked.Add((m, m.Body.Foot));
                     _boxes.Clear(); m.Stirred(_boxes, now, Give, NearMargin);
                     foreach (var box in _boxes)
+                    {
+                        StirSceneBushes(box);
                         for (int y = Cell(box.yMin); y <= Cell(box.yMax); y++)
                             for (int x = Cell(box.xMin); x <= Cell(box.xMax); x++)
                             {
@@ -78,7 +80,9 @@ namespace HiddenHarbours.Art
                                 foreach (var s in sites)
                                     if (s.X >= box.xMin && s.X <= box.xMax && s.Y >= box.yMin && s.Y <= box.yMax) _nearNow.Add(s);
                             }
+                    }
                 }
+            DressSceneBushes();
             _settled.Clear();
             foreach (var s in _nearSites) if (!_nearNow.Contains(s)) _settled.Add(s);
             foreach (var s in _settled) { _nearSites.Remove(s); Mark(s, false); }

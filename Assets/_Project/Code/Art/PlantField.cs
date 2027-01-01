@@ -150,7 +150,7 @@ namespace HiddenHarbours.Art
 
         void Start() { if (GroundSource != null) Rebuild(); }
         void OnEnable() { Fields.Add(this); PlantSlowing.Register(this); if (_ground != null) Rebuild(); }
-        void OnDisable() { Fields.Remove(this); PlantSlowing.Unregister(this); ClearChunks(); ClearShadows(); ClearGive(); }
+        void OnDisable() { Fields.Remove(this); PlantSlowing.Unregister(this); ClearChunks(); ClearShadows(); ClearGive(); ForgetSceneBushes(); }
         void OnDestroy() { ClearShadows(); }
 
         // Called once after a region has made its terrain available, or after an explicit edit.
@@ -248,7 +248,7 @@ namespace HiddenHarbours.Art
                 }
             }
             ClearSightLines();
-            TakeInSceneBushes(createMeshes);
+            FindSceneBushes();
             IndexSites();
             if (createMeshes) BuildChunks(); else ClearChunks();
             if (createMeshes && SunShadowStrength > 0) BuildShadows();
