@@ -5767,5 +5767,597 @@
    "bytesOneState": 108416,
    "bytesAllStates": 108416
   }
+ },
+ "catalogue": {
+  "name": "The catalogue: cell counted along the rows; times: how many whole times its size it is drawn",
+  "cell": [
+   96,
+   96
+  ],
+  "columns": 12,
+  "sheet": [
+   1152,
+   1152
+  ],
+  "picture": "Catalogue.png",
+  "bytesAllStates": 5308416,
+  "things": {
+   "furnishing.good_sofa": {
+    "cell": 0,
+    "times": 1
+   },
+   "furnishing.mended_sofa": {
+    "cell": 1,
+    "times": 1
+   },
+   "furnishing.settle": {
+    "cell": 2,
+    "times": 1
+   },
+   "furnishing.daybed": {
+    "cell": 3,
+    "times": 1
+   },
+   "furnishing.armchair": {
+    "cell": 4,
+    "times": 1
+   },
+   "furnishing.rocking_chair": {
+    "cell": 5,
+    "times": 1
+   },
+   "furnishing.kitchen_chair": {
+    "cell": 6,
+    "times": 2
+   },
+   "furnishing.long_bench": {
+    "cell": 7,
+    "times": 1
+   },
+   "furnishing.three_legged_stool": {
+    "cell": 8,
+    "times": 3
+   },
+   "furnishing.small_chair": {
+    "cell": 9,
+    "times": 3
+   },
+   "furnishing.square_table": {
+    "cell": 10,
+    "times": 1
+   },
+   "furnishing.round_table": {
+    "cell": 11,
+    "times": 2
+   },
+   "furnishing.family_table": {
+    "cell": 12,
+    "times": 1
+   },
+   "furnishing.drop_leaf_table": {
+    "cell": 13,
+    "times": 2
+   },
+   "furnishing.side_table": {
+    "cell": 14,
+    "times": 3
+   },
+   "furnishing.bookcase": {
+    "cell": 15,
+    "times": 1
+   },
+   "furnishing.low_bookshelf": {
+    "cell": 16,
+    "times": 2
+   },
+   "furnishing.writing_desk": {
+    "cell": 17,
+    "times": 1
+   },
+   "furnishing.treadle_sewing_machine": {
+    "cell": 18,
+    "times": 2
+   },
+   "furnishing.wireless_set": {
+    "cell": 19,
+    "times": 2
+   },
+   "furnishing.standing_clock": {
+    "cell": 20,
+    "times": 1
+   },
+   "furnishing.parlour_organ": {
+    "cell": 21,
+    "times": 1
+   },
+   "furnishing.parlour_stove": {
+    "cell": 22,
+    "times": 1
+   },
+   "furnishing.standing_lamp": {
+    "cell": 23,
+    "times": 1
+   },
+   "furnishing.oil_lamp": {
+    "cell": 24,
+    "times": 3
+   },
+   "furnishing.table_lamp": {
+    "cell": 25,
+    "times": 3
+   },
+   "furnishing.lamp_over_the_table": {
+    "cell": 26,
+    "times": 3
+   },
+   "furnishing.woven_rug": {
+    "cell": 27,
+    "times": 1
+   },
+   "furnishing.hooked_rug_large": {
+    "cell": 28,
+    "times": 1
+   },
+   "furnishing.oval_rug": {
+    "cell": 29,
+    "times": 1
+   },
+   "furnishing.hall_runner": {
+    "cell": 30,
+    "times": 1
+   },
+   "furnishing.rope_mat": {
+    "cell": 31,
+    "times": 2
+   },
+   "furnishing.leafy_pot_plant": {
+    "cell": 32,
+    "times": 3
+   },
+   "furnishing.plant_stand": {
+    "cell": 33,
+    "times": 1
+   },
+   "furnishing.jug_of_flowers": {
+    "cell": 34,
+    "times": 3
+   },
+   "furnishing.basket_of_wool": {
+    "cell": 35,
+    "times": 3
+   },
+   "furnishing.toy_box": {
+    "cell": 36,
+    "times": 2
+   },
+   "furnishing.dogs_bed": {
+    "cell": 37,
+    "times": 3
+   },
+   "furnishing.single_iron_bed": {
+    "cell": 38,
+    "times": 1
+   },
+   "furnishing.double_iron_bed": {
+    "cell": 39,
+    "times": 1
+   },
+   "furnishing.single_wooden_bed": {
+    "cell": 40,
+    "times": 1
+   },
+   "furnishing.double_wooden_bed": {
+    "cell": 41,
+    "times": 1
+   },
+   "furnishing.bunk": {
+    "cell": 42,
+    "times": 1
+   },
+   "furnishing.cot": {
+    "cell": 43,
+    "times": 1
+   },
+   "furnishing.bedside_table": {
+    "cell": 44,
+    "times": 3
+   },
+   "furnishing.chest_of_drawers": {
+    "cell": 45,
+    "times": 1
+   },
+   "furnishing.wardrobe": {
+    "cell": 46,
+    "times": 1
+   },
+   "furnishing.blanket_box": {
+    "cell": 47,
+    "times": 2
+   },
+   "furnishing.washstand": {
+    "cell": 48,
+    "times": 2
+   },
+   "furnishing.plate_dresser": {
+    "cell": 49,
+    "times": 1
+   },
+   "furnishing.preserve_shelves": {
+    "cell": 50,
+    "times": 1
+   },
+   "furnishing.bread_table": {
+    "cell": 51,
+    "times": 1
+   },
+   "furnishing.flour_bin": {
+    "cell": 52,
+    "times": 3
+   },
+   "furnishing.kitchen_cupboard": {
+    "cell": 53,
+    "times": 1
+   },
+   "furnishing.ice_box": {
+    "cell": 54,
+    "times": 1
+   },
+   "furnishing.deep_white_sink": {
+    "cell": 55,
+    "times": 1
+   },
+   "furnishing.sink_with_hand_pump": {
+    "cell": 56,
+    "times": 1
+   },
+   "furnishing.enamel_range": {
+    "cell": 57,
+    "times": 1
+   },
+   "furnishing.two_lid_stove": {
+    "cell": 58,
+    "times": 1
+   },
+   "furnishing.boot_tray": {
+    "cell": 59,
+    "times": 3
+   },
+   "furnishing.large_crock_of_sticks": {
+    "cell": 60,
+    "times": 3
+   },
+   "furnishing.broom_and_pan": {
+    "cell": 61,
+    "times": 2
+   },
+   "furnishing.clothes_horse": {
+    "cell": 62,
+    "times": 1
+   },
+   "furnishing.wash_tub_and_board": {
+    "cell": 63,
+    "times": 3
+   },
+   "furnishing.folding_screen": {
+    "cell": 64,
+    "times": 1
+   },
+   "furnishing.picture_islet": {
+    "cell": 65,
+    "times": 3
+   },
+   "furnishing.picture_red_boat": {
+    "cell": 66,
+    "times": 3
+   },
+   "furnishing.picture_flowers": {
+    "cell": 67,
+    "times": 3
+   },
+   "furnishing.looking_glass": {
+    "cell": 68,
+    "times": 3
+   },
+   "furnishing.shelf_of_odds_and_ends": {
+    "cell": 69,
+    "times": 3
+   },
+   "furnishing.row_of_coat_hooks": {
+    "cell": 70,
+    "times": 2
+   },
+   "furnishing.shelf_clock": {
+    "cell": 71,
+    "times": 3
+   },
+   "furnishing.calendar": {
+    "cell": 72,
+    "times": 3
+   },
+   "furnishing.row_of_mugs": {
+    "cell": 73,
+    "times": 3
+   },
+   "furnishing.pans_on_hooks": {
+    "cell": 74,
+    "times": 3
+   },
+   "furnishing.barometer": {
+    "cell": 75,
+    "times": 3
+   },
+   "furnishing.net_and_floats": {
+    "cell": 76,
+    "times": 3
+   },
+   "furnishing.crocheted_hanging": {
+    "cell": 77,
+    "times": 3
+   },
+   "furnishing.pair_of_oars": {
+    "cell": 78,
+    "times": 2
+   },
+   "furnishing.sash_curtains": {
+    "cell": 79,
+    "times": 1
+   },
+   "furnishing.half_curtains": {
+    "cell": 80,
+    "times": 1
+   },
+   "furnishing.fiddle_on_its_nail": {
+    "cell": 81,
+    "times": 3
+   },
+   "furnishing.work_bench": {
+    "cell": 82,
+    "times": 1
+   },
+   "furnishing.tool_board": {
+    "cell": 83,
+    "times": 2
+   },
+   "furnishing.painted_buoys": {
+    "cell": 84,
+    "times": 2
+   },
+   "furnishing.barrel_of_rope": {
+    "cell": 85,
+    "times": 3
+   },
+   "furnishing.card_table": {
+    "cell": 86,
+    "times": 2
+   },
+   "furnishing.globe": {
+    "cell": 87,
+    "times": 2
+   },
+   "furnishing.tree_in_a_bucket": {
+    "cell": 88,
+    "times": 1
+   },
+   "furnishing.fir_garland": {
+    "cell": 89,
+    "times": 2
+   },
+   "furnishing.stockings": {
+    "cell": 90,
+    "times": 3
+   },
+   "furnishing.window_candle": {
+    "cell": 91,
+    "times": 3
+   },
+   "furnishing.rag_rug": {
+    "cell": 92,
+    "times": 1
+   },
+   "furnishing.boat_rug": {
+    "cell": 93,
+    "times": 1
+   },
+   "furnishing.braided_rug": {
+    "cell": 94,
+    "times": 2
+   },
+   "furnishing.green_shade_lamp": {
+    "cell": 95,
+    "times": 3
+   },
+   "furnishing.ships_lantern": {
+    "cell": 96,
+    "times": 3
+   },
+   "furnishing.rose_glass_lamp": {
+    "cell": 97,
+    "times": 3
+   },
+   "furnishing.picture_yellow_dory": {
+    "cell": 98,
+    "times": 3
+   },
+   "furnishing.framed_chart": {
+    "cell": 99,
+    "times": 3
+   },
+   "furnishing.picture_cod": {
+    "cell": 100,
+    "times": 3
+   },
+   "furnishing.pot_plant_by_door": {
+    "cell": 101,
+    "times": 3
+   },
+   "furnishing.crock_of_sticks": {
+    "cell": 102,
+    "times": 3
+   },
+   "furnishing.oilskin_on_hook": {
+    "cell": 103,
+    "times": 1
+   },
+   "furnishing.bath_on_feet": {
+    "cell": 104,
+    "times": 2
+   },
+   "furnishing.water_closet": {
+    "cell": 105,
+    "times": 2
+   },
+   "furnishing.basin_on_a_stand": {
+    "cell": 106,
+    "times": 2
+   },
+   "furnishing.shower": {
+    "cell": 107,
+    "times": 1
+   },
+   "furnishing.small_fridge": {
+    "cell": 108,
+    "times": 1
+   },
+   "furnishing.chest_freezer": {
+    "cell": 109,
+    "times": 1
+   },
+   "furnishing.washer_with_a_wringer": {
+    "cell": 110,
+    "times": 1
+   },
+   "furnishing.worn_chair": {
+    "cell": 111,
+    "times": 2
+   },
+   "furnishing.pine_chair": {
+    "cell": 112,
+    "times": 2
+   },
+   "furnishing.handsome_chair": {
+    "cell": 113,
+    "times": 2
+   },
+   "furnishing.worn_table": {
+    "cell": 114,
+    "times": 1
+   },
+   "furnishing.pine_table": {
+    "cell": 115,
+    "times": 1
+   },
+   "furnishing.handsome_table": {
+    "cell": 116,
+    "times": 1
+   },
+   "furnishing.worn_bed": {
+    "cell": 117,
+    "times": 1
+   },
+   "furnishing.pine_bed": {
+    "cell": 118,
+    "times": 1
+   },
+   "furnishing.handsome_bed": {
+    "cell": 119,
+    "times": 1
+   },
+   "furnishing.worn_dresser": {
+    "cell": 120,
+    "times": 1
+   },
+   "furnishing.pine_dresser": {
+    "cell": 121,
+    "times": 1
+   },
+   "furnishing.handsome_dresser": {
+    "cell": 122,
+    "times": 1
+   },
+   "furnishing.patchwork_quilt": {
+    "cell": 123,
+    "times": 3
+   },
+   "furnishing.grey_wool_blanket": {
+    "cell": 124,
+    "times": 3
+   },
+   "furnishing.star_quilt": {
+    "cell": 125,
+    "times": 3
+   },
+   "furnishing.daisy_quilt": {
+    "cell": 126,
+    "times": 3
+   },
+   "furnishing.ochre_curtains": {
+    "cell": 127,
+    "times": 3
+   },
+   "furnishing.red_check_curtains": {
+    "cell": 128,
+    "times": 3
+   },
+   "furnishing.sea_blue_curtains": {
+    "cell": 129,
+    "times": 3
+   },
+   "furnishing.striped_tablecloth": {
+    "cell": 130,
+    "times": 3
+   },
+   "furnishing.checked_oilcloth": {
+    "cell": 131,
+    "times": 3
+   },
+   "furnishing.sailcloth_table_cover": {
+    "cell": 132,
+    "times": 3
+   },
+   "furnishing.red_bench_cushions": {
+    "cell": 133,
+    "times": 3
+   },
+   "furnishing.ticking_bench_cushions": {
+    "cell": 134,
+    "times": 3
+   },
+   "furnishing.patched_bench_cushions": {
+    "cell": 135,
+    "times": 3
+   },
+   "furnishing.shelf_of_books": {
+    "cell": 136,
+    "times": 3
+   },
+   "furnishing.glass_floats": {
+    "cell": 137,
+    "times": 3
+   },
+   "furnishing.tea_tins_and_jars": {
+    "cell": 138,
+    "times": 3
+   },
+   "furnishing.model_schooner": {
+    "cell": 139,
+    "times": 3
+   },
+   "furnishing.paint_sea_green": {
+    "cell": 140,
+    "times": 3
+   },
+   "furnishing.paint_barn_red": {
+    "cell": 141,
+    "times": 3
+   },
+   "furnishing.paint_navy_blue": {
+    "cell": 142,
+    "times": 3
+   },
+   "furnishing.paint_butter_yellow": {
+    "cell": 143,
+    "times": 3
+   }
+  }
  }
 }

@@ -1,6 +1,7 @@
 # Intake: furnishing what you own, 1
 
-**Ready to take in:** the dressed inside of the camper, the list of its pieces, and each of them in the hand.
+**Ready to take in now, for the demo:** the dressed inside of the camper, the list of its pieces, and each of them in the hand.
+**Ready, for after the demo:** the whole list, each piece by itself, for houses the player builds or buys; bath and kitchen; the catalogue.
 
 ## The pictures (`docs/art/rigs/furnishing-1/sheets/`, described in `manifest.json`)
 Eight cells, four across: cell k faces 45 k degrees clockwise from north, so cell 4 faces the player.
@@ -19,7 +20,7 @@ Eight cells, four across: cell k faces 45 k degrees clockwise from north, so cel
 | `counter` | 90 x 65 | sea, red, navy, butter | 0.18 MB | 0.71 MB |
 | `door` | 54 x 62 | plant, oilskin, crock | 0.10 MB | 0.31 MB |
 
-Uncompressed. One dressed camper needs the bare room and ten layers: about 2.6 MB. All of it is 9.2 MB, and everything in the hand 0.5 MB more.
+Uncompressed. One dressed camper needs the bare room and ten layers: about 2.6 MB. All ten places with every choice are 9.2 MB, and everything in the hand 0.5 MB more.
 
 ## Putting it together
 1. Lay `DressRoom_bare` where `CamperRoom_swept` lay. It has the same cell and the same pivot, the camper's own.
@@ -55,3 +56,42 @@ Every piece in the hand is a picture of its own, `Loose_*`, eight headings, pivo
 
 `lib/loose.cjs` holds the height of the hands on each thing (`grip`). Draw the thing before the person when they look away from the camera, after them otherwise; when they look straight east or west a thing in front goes after.
 **Missing movements:** a walk that pushes a cart (the two-handed walk stands in, and its hands are a little low), setting something on a table rather than the floor, hanging something on a wall, and spreading a cloth or cover. `reach` and `place` can stand in for the last three.
+
+## Pieces for a house (`data/house-pieces.json`, pictures `House_*`)
+123 pieces for sale and 36 that are not, with the reason. Tried in the Cottage of the building maker's twelve: nothing in the way, every piece reached on foot.
+
+| Field | What it says |
+|---|---|
+| `id`, `name`, `words`, `price`, `sells`, `class`, `from` | as for the camper; `class` is small, middling or dear; `secondHand`, `season` where they apply |
+| `squares` | `length` along the arrow, `depth` toward the front, whole squares. None for a thing that stands on a top |
+| `pass` | `Blocks`, `Open` (rugs, mats, what hangs on a wall), `StepOver` (boot tray), `Squeeze` (chairs and stools, which slide under a table) |
+| `free` | the squares round it, each with `Use`, `Along`, `Side`, `AnyOf`, `Looks`, `Foot`, as agreed: the piece's arrow points RIGHT, before a 2 x 1 piece is (0, 1), behind it (0, -1) |
+| `standsOn`, `layer` | floor, wall, top, ceiling; and the order to draw in: `rug`, `wall`, `floor`, `top`. Rugs are a floor layer of their own, so a chair on a rug can be allowed later |
+| `wallOnly`, `atWindow` | needs a wall behind it; needs a window |
+| `top` | for a table or chest: its height, and the places something can stand, in metres from the middle of its squares |
+| `small` | could share a square one day |
+| `sitAt`, `lieAt`, `standIn`, `lamp` | points in metres: along the arrow, toward the back, up |
+| `states`, `colours` | appliances; a picture is called `House_<piece>_<colour>_<state>` |
+| `alsoInCamper` | the camper's place it came from: the same id, a second picture |
+
+- **`Looks`** is given on the same drawing: `Up` is toward the back wall, `Down` toward the front. **`Foot`** is metres from the middle of that square toward the piece. If the code counts them otherwise, this is the one thing to turn round.
+- **A chair** may be reached from any free side, so it can stand with its front at a table.
+- **A hanging lamp** hangs over a table: put its foot on the table top.
+- **Kitchen and bath:** placed like furniture, against a wall, no pipes. Shower and bath have a `near` picture: lay it over somebody who stands or lies in it.
+- **Lamps** have a `_lit` picture and a night picture beside it.
+- **From behind** a thing on a wall is an empty picture. A wall lifted away takes what hangs on it along.
+- **Long beds** reach 15 cm past their squares at the foot, because the wall takes 13 cm at the head.
+- **A fridge door** swings 0.6 m into the free square before it.
+- **Memory:** 22 MB with every colour and state; a middle-sized piece in one colour at all eight headings is about 0.05 MB. Load only what stands in the house.
+
+## The catalogue (`Catalogue.png`)
+144 pictures of 96 x 96, twelve across; `manifest.json` gives each id its cell. A thing is drawn at one, two or three whole times its size (`times`). Prices are not on the pictures.
+
+## Not checked, and stand-ins
+- Nothing has been tried in the game. Sorting, light and ground on the sheets are stand-ins.
+- The two finishes `plain` and the kit's own pine pieces overlap. They can all be sold, or the plain ones can take the kit's place.
+- `lib/buildingMaker.js`, `kit.cjs`, `camper.cjs`, `room.cjs`, `scene.cjs` and `plants.cjs` are copies from open pull requests and can go once those are in main.
+
+## Wanted outside these folders
+- A walk that pushes a cart, in the character rig.
+- The camper from outside with other curtains than ochre, in `a-place-of-your-own-1`.

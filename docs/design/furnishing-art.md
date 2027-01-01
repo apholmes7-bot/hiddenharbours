@@ -10,7 +10,15 @@ bed cover, curtains, rug, table cloth, lamp on the table, bench cushions, what s
 - Nothing here is needed to play. The stove, the sink and the bed work from the start.
 - Any choice goes with any other.
 
-## Elsewhere
-Homes and shops use 1 m squares and eight headings. The list of pieces, how they are carried, and the appliances follow in the next steps.
+## A house of your own, after the demo
+- Every piece is a thing by itself. It covers whole 1 m squares, turns by quarters inside the house, and the house may lie at any of eight headings.
+- **Where it comes from:** Paul makes the wooden things. Appliances, lamps and cloth are ordered at the store and are there the next morning. Now and then a neighbour sells something old for less.
+- **Worn, plain, handsome:** the same four things in three finishes, so a cheap start and a dear wish look different at a glance.
+- **What works:** a stove cooks, an ice box, fridge or freezer keeps food fresh, a chest or cupboard stores, a lamp gives light. Everything else is for looks, and nothing needed is locked behind it.
+- **Bath and kitchen** are bought and placed like furniture, against a wall. There are no pipes to lay.
+- **From the camper to the house:** rug, lamp, picture, plant and hooks come along. Bed cover, counter front and bench cushions stay.
+- Anything sells back for half.
+
+Lists in words: [the camper's pieces](../art/rigs/furnishing-1/data/camper-pieces.md), [the whole list](../art/rigs/furnishing-1/data/house-pieces.md). All names, words and prices are proposals.
 
 Pictures: [`docs/art/rigs/furnishing-1/`](../art/rigs/furnishing-1/README.md). Game side: [`docs/art/furnishing-1-intake.md`](../art/furnishing-1-intake.md).
