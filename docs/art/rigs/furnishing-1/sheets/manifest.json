@@ -1,0 +1,532 @@
+{
+ "pixelsPerMetre": 32,
+ "cells": "cell k faces 45 k degrees clockwise from north; four across",
+ "pivot": "the camper's own ground point, in pixels from the top left of a cell; lay every layer on the room with the two pivots together",
+ "order": "back to front, for each heading 0 to 7",
+ "layers": [
+  [
+   "counter",
+   "rug",
+   "bed",
+   "door",
+   "bench",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ],
+  [
+   "counter",
+   "rug",
+   "bed",
+   "bench",
+   "door",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ],
+  [
+   "counter",
+   "rug",
+   "bed",
+   "bench",
+   "door",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ],
+  [
+   "counter",
+   "rug",
+   "bed",
+   "bench",
+   "door",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ],
+  [
+   "counter",
+   "rug",
+   "bed",
+   "door",
+   "bench",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ],
+  [
+   "counter",
+   "rug",
+   "bed",
+   "door",
+   "bench",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ],
+  [
+   "counter",
+   "rug",
+   "bed",
+   "door",
+   "bench",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ],
+  [
+   "counter",
+   "rug",
+   "bed",
+   "door",
+   "bench",
+   "picture",
+   "shelf",
+   "cloth",
+   "lamp",
+   "curtains"
+  ]
+ ],
+ "empty": "headings in which a layer draws nothing, because its wall is cut away",
+ "places": {
+  "room": {
+   "name": "The bare room",
+   "cell": [
+    172,
+    147
+   ],
+   "pivot": [
+    86,
+    108
+   ],
+   "pivotUnity": [
+    0.5,
+    0.265306
+   ],
+   "sheet": [
+    688,
+    294
+   ],
+   "states": {
+    "bare": {
+     "colour": "DressRoom_bare.png"
+    },
+    "bare_lit": {
+     "colour": "DressRoom_bare_lit.png",
+     "emit": "DressRoom_bare_lit_emit.png"
+    }
+   },
+   "bytesOneState": 809088,
+   "bytesAllStates": 1820448
+  },
+  "bed": {
+   "name": "Bed cover",
+   "cell": [
+    156,
+    100
+   ],
+   "pivot": [
+    78,
+    79
+   ],
+   "pivotUnity": [
+    0.5,
+    0.21
+   ],
+   "sheet": [
+    624,
+    200
+   ],
+   "states": {
+    "found": {
+     "colour": "DressBed_found.png"
+    },
+    "patch": {
+     "colour": "DressBed_patch.png"
+    },
+    "wool": {
+     "colour": "DressBed_wool.png"
+    },
+    "star": {
+     "colour": "DressBed_star.png"
+    },
+    "rose": {
+     "colour": "DressBed_rose.png"
+    }
+   },
+   "bytesOneState": 499200,
+   "bytesAllStates": 2496000
+  },
+  "curtains": {
+   "name": "Curtains",
+   "cell": [
+    136,
+    107
+   ],
+   "pivot": [
+    68,
+    101
+   ],
+   "pivotUnity": [
+    0.5,
+    0.056075
+   ],
+   "sheet": [
+    544,
+    214
+   ],
+   "states": {
+    "ochre": {
+     "colour": "DressCurtains_ochre.png"
+    },
+    "gingham": {
+     "colour": "DressCurtains_gingham.png"
+    },
+    "sea": {
+     "colour": "DressCurtains_sea.png"
+    }
+   },
+   "bytesOneState": 465664,
+   "bytesAllStates": 1396992
+  },
+  "rug": {
+   "name": "Rug",
+   "cell": [
+    70,
+    46
+   ],
+   "pivot": [
+    35,
+    40
+   ],
+   "pivotUnity": [
+    0.5,
+    0.130435
+   ],
+   "sheet": [
+    280,
+    92
+   ],
+   "states": {
+    "rag": {
+     "colour": "DressRug_rag.png"
+    },
+    "boat": {
+     "colour": "DressRug_boat.png"
+    },
+    "braided": {
+     "colour": "DressRug_braided.png",
+     "empty": [
+      0
+     ]
+    }
+   },
+   "bytesOneState": 103040,
+   "bytesAllStates": 309120
+  },
+  "cloth": {
+   "name": "Table cloth",
+   "cell": [
+    68,
+    47
+   ],
+   "pivot": [
+    34,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    -0.191489
+   ],
+   "sheet": [
+    272,
+    94
+   ],
+   "states": {
+    "stripe": {
+     "colour": "DressCloth_stripe.png"
+    },
+    "oil": {
+     "colour": "DressCloth_oil.png"
+    },
+    "sail": {
+     "colour": "DressCloth_sail.png"
+    }
+   },
+   "bytesOneState": 102272,
+   "bytesAllStates": 306816
+  },
+  "lamp": {
+   "name": "Lamp on the table",
+   "cell": [
+    58,
+    45
+   ],
+   "pivot": [
+    29,
+    61
+   ],
+   "pivotUnity": [
+    0.5,
+    -0.355556
+   ],
+   "sheet": [
+    232,
+    90
+   ],
+   "states": {
+    "found": {
+     "colour": "DressLamp_found.png"
+    },
+    "found_lit": {
+     "colour": "DressLamp_found_lit.png",
+     "emit": "DressLamp_found_lit_emit.png"
+    },
+    "green": {
+     "colour": "DressLamp_green.png"
+    },
+    "green_lit": {
+     "colour": "DressLamp_green_lit.png",
+     "emit": "DressLamp_green_lit_emit.png"
+    },
+    "ship": {
+     "colour": "DressLamp_ship.png"
+    },
+    "ship_lit": {
+     "colour": "DressLamp_ship_lit.png",
+     "emit": "DressLamp_ship_lit_emit.png"
+    },
+    "rose": {
+     "colour": "DressLamp_rose.png"
+    },
+    "rose_lit": {
+     "colour": "DressLamp_rose_lit.png",
+     "emit": "DressLamp_rose_lit_emit.png"
+    }
+   },
+   "bytesOneState": 83520,
+   "bytesAllStates": 751680
+  },
+  "bench": {
+   "name": "Bench cushions",
+   "cell": [
+    94,
+    68
+   ],
+   "pivot": [
+    47,
+    63
+   ],
+   "pivotUnity": [
+    0.5,
+    0.073529
+   ],
+   "sheet": [
+    376,
+    136
+   ],
+   "states": {
+    "found": {
+     "colour": "DressBench_found.png"
+    },
+    "red": {
+     "colour": "DressBench_red.png"
+    },
+    "ticking": {
+     "colour": "DressBench_ticking.png"
+    },
+    "patch": {
+     "colour": "DressBench_patch.png"
+    }
+   },
+   "bytesOneState": 204544,
+   "bytesAllStates": 818176
+  },
+  "shelf": {
+   "name": "On the shelf",
+   "cell": [
+    67,
+    51
+   ],
+   "pivot": [
+    26,
+    75
+   ],
+   "pivotUnity": [
+    0.38806,
+    -0.470588
+   ],
+   "sheet": [
+    268,
+    102
+   ],
+   "states": {
+    "books": {
+     "colour": "DressShelf_books.png",
+     "empty": [
+      0,
+      1,
+      7
+     ]
+    },
+    "floats": {
+     "colour": "DressShelf_floats.png",
+     "empty": [
+      0,
+      1,
+      7
+     ]
+    },
+    "tins": {
+     "colour": "DressShelf_tins.png",
+     "empty": [
+      0,
+      1,
+      7
+     ]
+    },
+    "boat": {
+     "colour": "DressShelf_boat.png",
+     "empty": [
+      0,
+      1,
+      7
+     ]
+    }
+   },
+   "bytesOneState": 109344,
+   "bytesAllStates": 437376
+  },
+  "picture": {
+   "name": "Picture under the shelf",
+   "cell": [
+    53,
+    53
+   ],
+   "pivot": [
+    12,
+    63
+   ],
+   "pivotUnity": [
+    0.226415,
+    -0.188679
+   ],
+   "sheet": [
+    212,
+    106
+   ],
+   "states": {
+    "dory": {
+     "colour": "DressPicture_dory.png",
+     "empty": [
+      0,
+      1,
+      2,
+      7
+     ]
+    },
+    "chart": {
+     "colour": "DressPicture_chart.png",
+     "empty": [
+      0,
+      1,
+      2,
+      7
+     ]
+    },
+    "cod": {
+     "colour": "DressPicture_cod.png",
+     "empty": [
+      0,
+      1,
+      2,
+      7
+     ]
+    }
+   },
+   "bytesOneState": 89888,
+   "bytesAllStates": 269664
+  },
+  "counter": {
+   "name": "Counter front",
+   "cell": [
+    90,
+    65
+   ],
+   "pivot": [
+    45,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    0.138462
+   ],
+   "sheet": [
+    360,
+    130
+   ],
+   "states": {
+    "sea": {
+     "colour": "DressCounter_sea.png"
+    },
+    "red": {
+     "colour": "DressCounter_red.png"
+    },
+    "navy": {
+     "colour": "DressCounter_navy.png"
+    },
+    "butter": {
+     "colour": "DressCounter_butter.png"
+    }
+   },
+   "bytesOneState": 187200,
+   "bytesAllStates": 748800
+  },
+  "door": {
+   "name": "By the door",
+   "cell": [
+    54,
+    62
+   ],
+   "pivot": [
+    28,
+    67
+   ],
+   "pivotUnity": [
+    0.518519,
+    -0.080645
+   ],
+   "sheet": [
+    216,
+    124
+   ],
+   "states": {
+    "plant": {
+     "colour": "DressDoor_plant.png"
+    },
+    "oilskin": {
+     "colour": "DressDoor_oilskin.png"
+    },
+    "crock": {
+     "colour": "DressDoor_crock.png"
+    }
+   },
+   "bytesOneState": 107136,
+   "bytesAllStates": 321408
+  }
+ }
+}
