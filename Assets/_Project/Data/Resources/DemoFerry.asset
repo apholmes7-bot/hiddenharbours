@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DemoFerry
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.DemoFerryDef
   Id: demo_ferry.go_between
-  Description: "The Go-Between at the landing below the bait store. Mended from day seven by the date alone. The demo ends when the player goes aboard. The switch stays off until the landing and the boat stand there. All words are provisional."
+  Description: "The Go-Between at the landing below the bait store. Mended from day seven by the date alone. The demo ends when the player goes aboard. The switch stays off until the landing and the boat stand there."
   Stands: 0
   RegionId: region.st_peters
   BoardAt: {x: 202, y: -18.9}

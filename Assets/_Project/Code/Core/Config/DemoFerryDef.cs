@@ -48,7 +48,7 @@ namespace HiddenHarbours.Core
         [Tooltip("How long before a press may skip it, so the press that said yes does not.")]
         [Min(0f)] public float SkipAfterSeconds = 0.6f;
 
-        [Header("Words: PROVISIONAL, not yet approved")]
+        [Header("Words")]
         [Tooltip("What the button at the landing says.")]
         public string BoardLabel;
         [TextArea] public string QuestionText;
