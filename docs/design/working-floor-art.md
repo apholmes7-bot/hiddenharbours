@@ -53,6 +53,7 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 - **Worn:** rust, oil on the floor, a loose brace that swings, a strip of rail that lifts and drops. The machine rattles and still works.
 - **Stopped:** a small red flag above everything else on the line, the belt torn.
 - **Being mended:** a canvas patch, new pale wood, a red tool box. The flag stays up until it is done.
+- Every machine has one trouble of its own: a cracked dial, a strap off its wheel, a board out of the ice bin, a split hopper, bricks fallen out of the cooker.
 - Wear tells of care, not of ruin. A mended machine looks well kept again.
 
 ## Power
@@ -80,10 +81,11 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 | 2 | The open shelter it stands in, 12 x 5 m | drawn |
 | 3 | While moving things: chalk squares, fits and does not fit, pushing, the turning arrow | drawn; the pushing pose is a stand-in, the real one is asked for in the intake list |
 | 4 | The first fish line, then the can line | drawn, approved by the director on 2026-12-31 |
-| 5 | Marks 2 and 3, worn, stopped, being mended | drawn, approved by the director on 2026-12-31; the other machines get wear after step 8 |
+| 5 | Marks 2 and 3, worn, stopped, being mended | drawn, approved by the director on 2026-12-31 |
 | 6 | Power: generator, fuel can, pad, cable, switch box, motor, dial | drawn, approved by the director on 2026-12-31 |
 | 7 | Plant and Works, the two larger buildings | drawn, outside and inside |
 | 8 | Four key scenes | drawn, approved by the director on 2027-01-01 |
-| after | Snow for the outside of Plant and Works | drawn, waiting for the director's eye |
+| after | Snow for the outside of Plant and Works | drawn, approved by the director on 2027-01-01 |
+| after | Wear for the scale, fillet table, ice bin, can filler and cooker | drawn, waiting for the director's eye |
 
 Steps 1 to 3 are what the demo needs.

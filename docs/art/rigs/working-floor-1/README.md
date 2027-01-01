@@ -15,7 +15,7 @@ plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art
 | `03-every-state` | trough, crate, crank, what rides on the belt, and the clipboard on its nail and in the hand |
 | `04-plant-and-works` | both buildings in both lengths, from the front and from behind, being built, at night, in the snow. Inside: sheet 10 |
 | `05-power` | generators outside the wall, the town's cable, the motor at work, every part, the dial |
-| `06-marks-and-wear` | Marks 2 and 3 at work, all three Marks side by side, worn, stopped, being mended |
+| `06-marks-and-wear` | Marks 2 and 3 at work, all three Marks side by side, every machine worn, stopped, being mended |
 | `07-running.gif` | the line running |
 | `08-shelter-and-moving` | the shelter in the cannery's yard, roof on, lifted, at night, turned; then a piece that fits, one that does not, both without colour, where to push |
 | `09-fish-and-cans` | both lines in the shelter, straight and turned, and each machine by hand beside its Mark 1 |

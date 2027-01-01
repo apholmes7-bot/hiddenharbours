@@ -1,6 +1,6 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 137 sheets in `sprites/`, 356 pictures of the two buildings and 244 of their snow in `sprites/buildings/`, and every number in `data/`. Made and checked with plain Node.
+The kit is `docs/art/rigs/working-floor-1/`: 142 sheets in `sprites/`, 356 pictures of the two buildings and 244 of their snow in `sprites/buildings/`, and every number in `data/`. Made and checked with plain Node.
 **No game test, no editor and no import has been run.** `NOW.md` puts a plain grey test first; the director approved going on without it on 2026-12-31.
 
 ## The pictures
@@ -226,7 +226,7 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 
 ## Worn, stopped, being mended
 
-`wear_<piece>` is laid over the piece: same point, its own pivot, straight after the piece and before its goods. It holds only what wear adds. For the belts and for the packing machine and can closer of Marks 1 to 3.
+`wear_<piece>` is laid over the piece: same point, its own pivot, straight after the piece and before its goods. It holds only what wear adds. For the belts and for the packing machine and can closer of Marks 1 to 3, and for Mark 1 of the scale, fillet table, ice bin, can filler and cooker. The hand pieces have none.
 
 | Sheet | Cell | Pivot | Packed |
 |---|---|---|---|
@@ -248,6 +248,11 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 | `wear_closerMark1` | 82 x 77 | 41, 64 | 197 KB |
 | `wear_closerMark2` | 82 x 89 | 41, 75 | 228 KB |
 | `wear_closerMark3` | 86 x 83 | 43, 69 | 223 KB |
+| `wear_scaleMark1` | 112 x 93 | 56, 74 | 326 KB |
+| `wear_filletMark1` | 124 x 101 | 62, 78 | 391 KB |
+| `wear_iceMark1` | 80 x 88 | 40, 70 | 220 KB |
+| `wear_fillerMark1` | 102 x 98 | 51, 78 | 312 KB |
+| `wear_cookerMark1` | 106 x 118 | 53, 87 | 391 KB |
 
 | Row | When | The piece under it |
 |---|---|---|
@@ -258,7 +263,8 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 - **Rattle:** `rattle` gives four small steps in whole pixels, 125 ms each. Move the piece, its wear and its goods by them together while it is worn.
 - **Under `stopped` and `mending`** always show the row in `over`. Under another row the patches do not fit the arrows.
 - The person mending stands where the machine's worker stands.
-- The scale, fillet table, ice bin, filler and cooker have no wear pictures yet. The director wants them, after step 8.
+- **The ice bin** may hold any of its rows while it is stopped or mended, so its ice need not vanish; it has no belt to tear. The others hold the row in `over`: the scale `run0`, fillet table and filler `bare`, the cooker `cold`, so its fire goes out when it breaks.
+- **One trouble of its own** each: the scale's glass cracks, the fillet table's strap comes off its wheel, the ice bin loses a board and melts, the filler's hopper splits, bricks fall out of the cooker.
 
 ## Power
 
@@ -333,7 +339,7 @@ Memory is for one standing building at one heading, all its layers, the largest 
 Settled by the director on 2026-12-31: the game loads only the sheets of pieces the player has built, not the whole kit.
 
 - A piece needs its own sheet, `over_` where there is one, and the goods that ride on it. `wear_` only once it is worn, `ghost_` only while the clipboard is in the hand, `glow_` only at night, one shelter.
-- Without the two larger buildings the whole kit is 25.2 MB packed, 101 MB unpacked. All four buildings at every heading and stage are 313 MB unpacked: never load them all, one heading is 2 to 15 MB. The first line with one shelter is about 2 MB and 9 MB.
+- Without the two larger buildings the whole kit is 26.9 MB packed, 108 MB unpacked. All four buildings at every heading and stage are 313 MB unpacked: never load them all, one heading is 2 to 15 MB. The first line with one shelter is about 2 MB and 9 MB.
 
 ## Outside this folder, not touched
 

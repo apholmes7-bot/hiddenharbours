@@ -4177,6 +4177,14 @@
    "job": "weigh",
    "mark": 1,
    "row": 0,
+   "wear": "sprites/wear_scaleMark1.png",
+   "wearOver": "run0",
+   "rattle": [
+    [0, 0],
+    [1, 0],
+    [0, 0],
+    [0, 1]
+   ],
    "memory": {
     "pixels": 1037696,
     "rawKB": 4054,
@@ -5004,6 +5012,14 @@
    "job": "fillet",
    "mark": 1,
    "row": 0.5,
+   "wear": "sprites/wear_filletMark1.png",
+   "wearOver": "bare",
+   "rattle": [
+    [0, 0],
+    [1, 0],
+    [0, 0],
+    [0, 1]
+   ],
    "memory": {
     "pixels": 741888,
     "rawKB": 2898,
@@ -6519,6 +6535,14 @@
    "job": "ice",
    "mark": 1,
    "row": 0,
+   "wear": "sprites/wear_iceMark1.png",
+   "wearOver": "empty",
+   "rattle": [
+    [0, 0],
+    [1, 0],
+    [0, 0],
+    [0, 1]
+   ],
    "memory": {
     "pixels": 351648,
     "rawKB": 1374,
@@ -7229,6 +7253,14 @@
    "job": "fill",
    "mark": 1,
    "row": 0.5,
+   "wear": "sprites/wear_fillerMark1.png",
+   "wearOver": "bare",
+   "rattle": [
+    [0, 0],
+    [1, 0],
+    [0, 0],
+    [0, 1]
+   ],
    "memory": {
     "pixels": 596160,
     "rawKB": 2329,
@@ -8712,6 +8744,14 @@
    "job": "cook",
    "mark": 1,
    "row": 0.5,
+   "wear": "sprites/wear_cookerMark1.png",
+   "wearOver": "cold",
+   "rattle": [
+    [0, 0],
+    [1, 0],
+    [0, 0],
+    [0, 1]
+   ],
    "memory": {
     "pixels": 871200,
     "rawKB": 3403,
@@ -16081,6 +16121,206 @@
     "pixels": 228416,
     "rawKB": 892,
     "packedKB": 223
+   }
+  },
+  "wear_scaleMark1": {
+   "name": "Wear: Scale, Mark 1",
+   "group": "wear",
+   "of": "scaleMark1",
+   "over": "run0",
+   "file": "sprites/wear_scaleMark1.png",
+   "cell": {
+    "w": 112,
+    "h": 93
+   },
+   "pivot": {
+    "x": 56,
+    "y": 74
+   },
+   "unityPivot": {
+    "x": 0.5,
+    "y": 0.204301
+   },
+   "columns": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "rows": [
+    "worn0",
+    "worn1",
+    "stopped",
+    "mending"
+   ],
+   "memory": {
+    "pixels": 333312,
+    "rawKB": 1302,
+    "packedKB": 326
+   }
+  },
+  "wear_filletMark1": {
+   "name": "Wear: Fillet table, Mark 1",
+   "group": "wear",
+   "of": "filletMark1",
+   "over": "bare",
+   "file": "sprites/wear_filletMark1.png",
+   "cell": {
+    "w": 124,
+    "h": 101
+   },
+   "pivot": {
+    "x": 62,
+    "y": 78
+   },
+   "unityPivot": {
+    "x": 0.5,
+    "y": 0.227723
+   },
+   "columns": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "rows": [
+    "worn0",
+    "worn1",
+    "stopped",
+    "mending"
+   ],
+   "memory": {
+    "pixels": 400768,
+    "rawKB": 1566,
+    "packedKB": 391
+   }
+  },
+  "wear_iceMark1": {
+   "name": "Wear: Ice bin, Mark 1",
+   "group": "wear",
+   "of": "iceMark1",
+   "over": "empty",
+   "file": "sprites/wear_iceMark1.png",
+   "cell": {
+    "w": 80,
+    "h": 88
+   },
+   "pivot": {
+    "x": 40,
+    "y": 70
+   },
+   "unityPivot": {
+    "x": 0.5,
+    "y": 0.204545
+   },
+   "columns": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "rows": [
+    "worn0",
+    "worn1",
+    "stopped",
+    "mending"
+   ],
+   "memory": {
+    "pixels": 225280,
+    "rawKB": 880,
+    "packedKB": 220
+   }
+  },
+  "wear_fillerMark1": {
+   "name": "Wear: Can filler, Mark 1",
+   "group": "wear",
+   "of": "fillerMark1",
+   "over": "bare",
+   "file": "sprites/wear_fillerMark1.png",
+   "cell": {
+    "w": 102,
+    "h": 98
+   },
+   "pivot": {
+    "x": 51,
+    "y": 78
+   },
+   "unityPivot": {
+    "x": 0.5,
+    "y": 0.204082
+   },
+   "columns": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "rows": [
+    "worn0",
+    "worn1",
+    "stopped",
+    "mending"
+   ],
+   "memory": {
+    "pixels": 319872,
+    "rawKB": 1250,
+    "packedKB": 312
+   }
+  },
+  "wear_cookerMark1": {
+   "name": "Wear: Cooker, Mark 1",
+   "group": "wear",
+   "of": "cookerMark1",
+   "over": "cold",
+   "file": "sprites/wear_cookerMark1.png",
+   "cell": {
+    "w": 106,
+    "h": 118
+   },
+   "pivot": {
+    "x": 53,
+    "y": 87
+   },
+   "unityPivot": {
+    "x": 0.5,
+    "y": 0.262712
+   },
+   "columns": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "rows": [
+    "worn0",
+    "worn1",
+    "stopped",
+    "mending"
+   ],
+   "memory": {
+    "pixels": 400256,
+    "rawKB": 1564,
+    "packedKB": 391
    }
   },
   "ghost_beltStraight": {
