@@ -45,7 +45,8 @@ namespace HiddenHarbours.Core
             [Tooltip("How much longer (s) his hand stays on a tool that turns over between his hand and his back: on its way " +
                      "there before the contact, coming from there after it. The clip waits for it.")]
             [Min(0f)] public float TurnSeconds;
-            [Tooltip("How long (s) he stays as he is at the contact, before the clip goes on: while a bag runs empty.")]
+            [Tooltip("How long (s) he stays as he is at the contact, while a bag runs empty. He then comes back the way he " +
+                     "went: the clip is played back from there, never on to its end.")]
             [Min(0f)] public float HoldSeconds;
             [Tooltip("He comes to the thing until his palm would meet it. Off = he only turns to it (a shelf, a rack).")]
             public bool ComesToIt;

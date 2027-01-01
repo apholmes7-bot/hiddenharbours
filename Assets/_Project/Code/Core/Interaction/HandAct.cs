@@ -213,7 +213,7 @@ namespace HiddenHarbours.Core
             _clipLength = row.LengthSeconds;
             if (reach.Move == HandMove.Put) _row.ContactSeconds += row.TurnSeconds;
             _row.FreeSeconds += row.TurnSeconds + row.HoldSeconds;
-            _row.LengthSeconds += row.TurnSeconds + row.HoldSeconds;
+            _row.LengthSeconds = row.HoldSeconds > 0f ? row.ContactSeconds * 2f + row.HoldSeconds : row.LengthSeconds + row.TurnSeconds;
             Hand = hand;
             _deed = deed;
             _comeSeconds = 0f;
@@ -286,7 +286,7 @@ namespace HiddenHarbours.Core
         {
             get
             {
-                if (_row.HoldSeconds > 0f) return Seconds <= _clipContact ? Seconds : Mathf.Max(_clipContact, Seconds - _row.HoldSeconds);
+                if (_row.HoldSeconds > 0f) return _clipContact - Mathf.Max(0f, Mathf.Abs(Seconds - _clipContact - _row.HoldSeconds * 0.5f) - _row.HoldSeconds * 0.5f);
                 if (_row.TurnSeconds <= 0f) return Seconds;
                 float contact = _row.ContactSeconds;
                 if (Seconds < contact) return Seconds * _clipContact / contact;

@@ -14,7 +14,7 @@ namespace HiddenHarbours.Player
         private SupplyBagDef _def;
         private SpriteRenderer _renderer, _falls;
         private YSortSprite _ySort;
-        private CarryHands _hands;
+        private ICarrier _carrier;   // whoever has it
         private string _id;
         private int _facing;
         private float _tips = -1f;   // seconds into the tipping, or not yet
@@ -66,8 +66,8 @@ namespace HiddenHarbours.Player
 
         private void Gone()
         {
-            if (_hands != null) _hands.LetGoOfSupplyBag(this);
-            _hands = null;
+            if (Holder is CarryHands hands) hands.LetGoOfSupplyBag(this);
+            _carrier = null;
             gameObject.SetActive(false);
             if (Application.isPlaying) Destroy(gameObject); else DestroyImmediate(gameObject);
         }
@@ -88,7 +88,8 @@ namespace HiddenHarbours.Player
             Show();
         }
 
-        private bool IsCarried => _hands != null && _hands.Slots.SideOf(this) != CarryHandSide.None;
+        private ICarrier Holder => _carrier is Object o && o == null ? null : _carrier;
+        private bool IsCarried => Holder is CarryHands hands && hands.Slots.SideOf(this) != CarryHandSide.None;
 
         // ---- ICarriable ---------------------------------------------------------------------------------
         public string DefId => _def != null ? _def.Id : "";
@@ -114,14 +115,14 @@ namespace HiddenHarbours.Player
 
         public void OnLifted(ICarrier carrier)
         {
-            _hands = carrier as CarryHands;
+            _carrier = carrier;
             _deck = null;
             _ySort.enabled = false;
         }
 
         public void OnPlaced()
         {
-            _hands = null;
+            _carrier = null;
             _deck = null;
             _ySort.enabled = true;
         }
@@ -131,7 +132,7 @@ namespace HiddenHarbours.Player
         public SpriteRenderer DeckRenderer => _renderer;
         public void OnSetDownOnDeck(IDeckSetDown deck)
         {
-            _hands = null;
+            _carrier = null;
             _deck = deck;
             _ySort.enabled = false;
         }
@@ -163,6 +164,6 @@ namespace HiddenHarbours.Player
             if (refusal != CarryRefusal.None && why != null) EventBus.Publish(new DevNotice(why));
         }
 
-        private CarryHands HandsOf(in InteractActor actor) => IsCarried ? _hands : HandActs.HandsOf(actor) as CarryHands;
+        private CarryHands HandsOf(in InteractActor actor) => IsCarried ? (CarryHands)Holder : HandActs.HandsOf(actor) as CarryHands;
     }
 }

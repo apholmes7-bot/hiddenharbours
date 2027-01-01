@@ -21,6 +21,18 @@ namespace HiddenHarbours.Tests.PlayMode
         private int IceOfHis => SupplyLocker.Count(_save.Current, Ice);
         private CarriableSupplyBag BagHeld => _hands.Slots.Left as CarriableSupplyBag;
 
+        // Where the bag is from the middle of his two hands, as they are drawn. (His bend is a clip of few pictures: the
+        // hands themselves go a quarter of a metre from one to the next, and the bag with them.)
+        private Vector2 FromHisHands(CarriableSupplyBag bag)
+        {
+            var body = _hands.GetComponent<DeckRiderMeshPresenter>();
+            IsoCharacterFigureRenderer figure = body.DrawsAshore ? body.AshoreFigure : body.Figure;
+            CharacterCarryPoseDef.Row row = Resources.Load<CharacterCarryPoseDef>(CharacterCarryPoseDef.ResourcesPath).TwoHandItem;
+            Assert.IsTrue(HeldCatchMesh.TrySocketWorld(figure, row.SocketLeft, out Vector2 left));
+            Assert.IsTrue(HeldCatchMesh.TrySocketWorld(figure, row.SocketRight, out Vector2 right));
+            return (Vector2)bag.transform.position - (left + right) * 0.5f;
+        }
+
         private IEnumerator Press(int frames)
         {
             if (_icePad == null) Hold(Key.E); else InputSystem.QueueStateEvent(_icePad, new GamepadState(GamepadButton.South));
@@ -140,6 +152,12 @@ namespace HiddenHarbours.Tests.PlayMode
             CollectionAssert.Contains(_said, def.LidOnNote);
             box.SetLid(false);
 
+            // The light on the box is hidden by what hides the box.
+            SpriteRenderer light = Object.FindFirstObjectByType<InteractAffordancePresenter>().GetComponentsInChildren<SpriteRenderer>().First(r => r.name == "Affordance_Lift");
+            var block = new MaterialPropertyBlock();
+            light.GetPropertyBlock(block);
+            Assert.Greater(block.GetFloat("_HHDeckOccluderId"), 0f, "he stands before the light on the box, not under it");
+
             FilmClose("ice-pour-" + by);
             yield return Frames(15);
             CarriableSupplyBag bag = BagHeld;
@@ -147,7 +165,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(acts.IsReaching, "his arms go to the box");
             int tipping = 0;
             most = 0f;
-            was = bag.transform.position - _player.position;
+            was = FromHisHands(bag);
             for (int i = 0; i < 120 && acts.IsReaching; i++)
             {
                 bool met = acts.Run.Now == HandActRun.Stage.Rising;
@@ -155,15 +173,15 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.AreEqual(met, box.ProtectionActive, "the ice is there as it tips, not before");
                 if (bag != null)
                 {
-                    Vector2 at = bag.transform.position - _player.position;
+                    Vector2 at = FromHisHands(bag);
                     most = Mathf.Max(most, (at - was).magnitude);
                     was = at;
                     if (met) tipping++;
                 }
                 yield return null;
             }
-            Say($"  over the box: its longest step {most:0.000} m; seen tipping in {tipping} pictures");
-            Assert.Less(most, 0.2f, "it goes with his hands");
+            Say($"  over the box: its longest step from his hands {most:0.000} m; seen tipping in {tipping} pictures");
+            Assert.Less(most, 0.06f, "it goes with his hands");
             Assert.Greater(tipping, 10, "the bag is seen tipping");
             yield return Frames(10);
             Assert.IsTrue(bag == null, "and the empty bag is gone");
@@ -200,6 +218,9 @@ namespace HiddenHarbours.Tests.PlayMode
             StopFilm();
             while (box.TryAddIce(1)) { }
             Assert.IsTrue(box.IsFull);
+            GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + GameServices.Config.SecondsPerDay / 24f);
+            yield return Frames(2);
+            Assert.IsTrue(box.IsFull, "an hour's melting makes no room for a whole bag");
             deck.SnapToDeckLocal(there);
             yield return Frames(20);
             yield return Press(2);

@@ -96,10 +96,10 @@ MonoBehaviour:
     BothHands: 1
     ClipRight: twoHandSet
     ClipLeft: twoHandSet
-    ContactSeconds: 0.64
-    FreeSeconds: 0.72
-    LengthSeconds: 1.28
-    PalmMeters: 0.4
+    ContactSeconds: 0.28
+    FreeSeconds: 0.3
+    LengthSeconds: 2.08
+    PalmMeters: 0.33
     PalmTurnDegrees: 0
     LieSeconds: 0
     TurnSeconds: 0

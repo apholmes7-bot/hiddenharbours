@@ -108,13 +108,13 @@ namespace HiddenHarbours.Boats
             && SupplyBags.CountOut(Def.IceSupplyId) == 0 && SupplyLocker.Count(GameServices.Save?.Current, Def.IceSupplyId) > 0;
         private ISupplyBag BagInArms() => Def != null && Def.MaxIceUnits > 0 ? SupplyBags.InHandsOn(transform, Def.IceSupplyId) : null;
 
-        /// <summary>Not one more hour of ice would go in.</summary>
+        /// <summary>A whole bag would not go in: what there was no room for would be lost. It melts, and then one does.</summary>
         public bool IsFull
         {
             get
             {
                 SpoilContext spoil = SpoilContext.Capture();
-                return Def == null || _protectionEndsAt - spoil.NowGameSeconds >= Def.MaxIceUnits * SecondsPerUnit(Def, _lidOn, spoil.SecondsPerDay) - 1e-6;
+                return Def == null || _protectionEndsAt - spoil.NowGameSeconds > (Def.MaxIceUnits - 1) * SecondsPerUnit(Def, _lidOn, spoil.SecondsPerDay) + 1e-6;
             }
         }
         public bool ActionAvailable(int index) => index >= 0 && index < ActionCount;
