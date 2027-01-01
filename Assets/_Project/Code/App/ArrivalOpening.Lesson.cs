@@ -272,6 +272,9 @@ namespace HiddenHarbours.App
             _pail.Clear();
             _bucket.sprite = _seaOpening.EmptyBucket;
             if (_hands == null || !_hands.TryReceiveCatch(in fish)) OnIceNow(in fish);
+            // As with the rod, the captain's word is the only one about it: a second press of the same key would
+            // put it in his own bucket, and the lesson would wait for it for ever.
+            else if (_hands.Slots.FirstOf(HandLoad.Catch) is CarriableCatch held) Interactables.Unregister(held);
         }
 
         void FishOnIce(in InteractActor _)
