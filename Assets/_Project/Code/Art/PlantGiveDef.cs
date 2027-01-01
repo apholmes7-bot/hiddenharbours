@@ -58,7 +58,7 @@ namespace HiddenHarbours.Art
         [Tooltip("Kinds the scene draws with its own sprites that lean and swing like the field's plants when somebody comes by. They keep their own picture.")]
         public string[] SceneBushes = System.Array.Empty<string>();
         [Tooltip("How much further their picture leans than the kind's swing says: their crowns are few and must be seen to move.")]
-        [Range(1f, 5f)] public float SceneBushLean = 3f;
+        [Range(1f, 10f)] public float SceneBushLean = 5f;
 
         [Header("Green slows")]
         [Tooltip("Seconds in which the thickest growth takes hold of somebody, and lets go.")]

@@ -33,7 +33,7 @@ MonoBehaviour:
   SceneBushes:
   - BeakedHazelnut
   - Meadowsweet
-  SceneBushLean: 3
+  SceneBushLean: 5
   SlowEaseSeconds: 0.35
   Kinds:
   - Name: Tall flowers
