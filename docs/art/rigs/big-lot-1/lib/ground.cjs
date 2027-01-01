@@ -1,0 +1,20 @@
+'use strict';
+/* ground.cjs: the lie of the ground under the larger lot, one flat picture a view. A STAND-IN for the game's own ground: turf, the floor of the wood,
+   the fall of the land to the bay and the water. What is clear here shows the village kit's grass. Metres from the middle of the lot, e east, n north. */
+const A = '../../a-place-of-your-own-1/lib/', K = require(A + 'kit.cjs'), { hsh } = K, NS = K.NSK, rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const vn = (x, y, s) => { const a = Math.floor(x), b = Math.floor(y), q = (t) => t * t * (3 - 2 * t), m = (p, r, t) => p + (r - p) * t, u = q(x - a), v = q(y - b); return m(m(hsh(a, b, s), hsh(a + 1, b, s), u), m(hsh(a, b + 1, s), hsh(a + 1, b + 1, s), u), v); };
+const noise = (e, n, k, s) => vn(e / k + 90, n / k + 90, s) * 0.66 + vn(e / k * 2.3 + 40, n / k * 2.3 + 40, s + 1) * 0.34;
+const DUFF = ['#3b3424', '#473e2a', '#544a31', '#615539', '#716343'].map(rgb), MOSS = ['#39461f', '#485827', '#5a6b31'].map(rgb), LEAF = ['#8a6a35', '#9c7d43', '#7a5230'].map(rgb), FALL = ['#33431f', '#3f5126', '#4c602d', '#5d7036'].map(rgb), STO = ['#746d61', '#8a8375', '#9c9586', '#ada696'].map(rgb), WEED = ['#3d3f27', '#4c4b2c', '#5d5733'].map(rgb), W = ['#8fb0b4', '#5f8f9c', '#4f8292', '#457688'].map(rgb), LT = rgb('#86aeb5');
+/* the line where the land begins to fall to the bay, and how far down the picture the water comes at a tide (0 low, 1 high) */
+const edge = (e) => 17.4 + (noise(e, 3, 5.5, 71) - 0.5) * 2.6, water = (e, tide) => edge(e) + 1.25 + (1 - tide) * 2.3 + (noise(e, 9, 3.4, 73) - 0.5) * 1.1;
+/* wood(e, n): 1 under the trees, 0 in the open. A view is { c: [e, world y], w, h } in world units */
+function ground(view, wood0, tide) { const grid = new Map(), cols = new Map(), wood = (e, n) => { const a = Math.round(e * 6), b = Math.round(n * 4), k = a * 4096 + b; if (!grid.has(k)) grid.set(k, wood0(a / 6, b / 4)); return grid.get(k); }, col = (e) => { const k = Math.floor(e * 32); if (!cols.has(k)) cols.set(k, [edge(e), water(e, tide)]); return cols.get(k); }; const w = Math.round(view.w * 32), h = Math.round(view.h * 32), X0 = Math.round((view.c[0] - view.w / 2) * 32), Y0 = Math.round(-(view.c[1] + view.h / 2) * 32), o = { w, h, px: -X0, py: -Y0, rgba: new Uint8Array(w * h * 4) };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = X0 + x, Y = Y0 + y, e = (X + 0.5) / 32, n = -(Y + 0.5) / 32 / NS; let c = null; const [E0, W0] = col(e), d = n - E0;
+    if (d > 0) { const wl = n - W0; if (wl > 0) { c = wl < 0.14 ? W[0] : wl < 0.5 ? W[1] : wl < 1.5 ? W[2] : W[3]; const row = Math.floor(Y / 5), ox = X + hsh(row, 3, 43) * 60, a = Math.floor(ox / 26); if (wl > 0.3 && K.md(Y, 5) < 1 && hsh(a, row, 45) < 0.34 && K.md(ox, 26) < 8 + hsh(a, row, 47) * 14) c = LT; }
+      else if (d > 1.0 + (noise(e, n, 1.4, 75) - 0.5) * 0.9) { const b = Math.floor(Y / 4), a = Math.floor((X + (b & 1) * 3) / 7), q = hsh(a, b, 41), low = d - 2.1 + (noise(e, n, 1.1, 77) - 0.5) * 1.2; c = low > 0 ? WEED[Math.floor(q * 3)] : STO[Math.floor(q * 4)]; }
+      else { const a = Math.floor(X / 2), b = Math.floor(Y / 5), q = hsh(a, b, 51), t = noise(e, n, 1.2, 53); c = FALL[Math.min(3, Math.floor((t * 0.7 + q * 0.5) * 3.3))]; if (d < 0.16) c = FALL[3]; } }
+    else { const f = wood(e, n); if (f > 0.14 && f + (noise(e, n, 0.9, 61) - 0.5) * 0.7 > 0.5) { // the floor of the wood: needles lying in short strokes, moss in cushions, a few leaves
+        const t = noise(e, n, 1.9, 63), b = Math.floor(Y / 2), a = Math.floor((X + b * 2) / 4), q = hsh(a, b, 65); if (noise(e, n, 1.3, 67) > 0.63) c = MOSS[Math.min(2, Math.floor(vn(X / 4, Y / 3, 69) * 3))]; else { c = DUFF[Math.max(0, Math.min(4, Math.floor(t * 4.2 + q * 1.6 - 0.5)))]; const u = Math.floor(X / 6), v = Math.floor(Y / 5); if (hsh(u, v, 79) < 0.035 && K.md(X, 6) < 3 && K.md(Y, 5) < 2) c = LEAF[Math.floor(hsh(u, v, 81) * 3)]; } } }
+    if (c) o.rgba.set([c[0], c[1], c[2], 255], (y * w + x) * 4); }
+  return o; }
+module.exports = { ground, edge, water, noise, vn, NS, rgb };

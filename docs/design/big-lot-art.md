@@ -1,0 +1,52 @@
+# A larger lot with its own dock: the art
+
+**For:** the director, and whoever builds it into the game. **Pictures:** `docs/art/rigs/big-lot-1/review/`, start with sheet 02.
+
+## What it is like
+A dark spruce wood with a clearing in it, four corner stakes with red rags, string between them, and a board with nothing on it. Through a gap to the
+north you see the bay. You clear it tree by tree, lay a cart track down to the water, and build a landing stage. Later a house and a small shed can
+stand there, and in the end a working yard with a pier long enough for a 12 m boat. The camper lot stays the camper lot: no house is ever drawn on it.
+
+## Where
+St Peters, the north wood, between Ginny's and the old cannery, 40 x 30 m, long side east to west. The dock points north into the bay.
+
+## New pieces
+Sizes, pivots, standing places, what blocks walking and memory are in `pieces.json` and `sheets/manifest.json`. All have eight headings.
+
+| Piece | Squares | States |
+|---|---|---|
+| Fallen tree | 6 x 2 | green, old |
+| Boulder | 3 x 2 | one. It stays where it is in all four pictures |
+| Large stump | 2 x 2 | cut, old and grey, half dug out, gone |
+| Log pile, plank pile | 4 x 2 | low, half, full |
+| Empty board | 2 x 1 | one. No words on it |
+| Corner stake | 1 x 1 | one |
+| Dock at the land | 3 x 3 | one |
+| Dock, a length; dock, the end | 3 x 4 | shallow, middle, deep: how far the piles go down |
+| Ladder | 1 x 1 | beach, shallow, middle, deep |
+| Mooring post | 1 x 1 | free, tied |
+| Dock lamp on a bracket | 1 x 1 | one, with its night light |
+
+No piece needs a mirrored picture. The boulder, corner stake and mooring post could share pictures between headings, but are so small that it saves nothing.
+
+## The dock
+- **Two stages from the same pieces.** Landing stage, 7 m: at the land, the end. Pier, 23 m: at the land, four lengths, the end. Going from one to the other, the end piece is moved out.
+- **Height.** The pivot of every dock piece is on top of the deck. The deck lies 3.2 m above mean water. The region file has the tide at 2.2 m either way, so the highest tide stands 1.0 m under the deck and the lowest 5.4 m.
+- **Water is left out.** Piles and ladders run down to the sea floor, dry, black and weedy where the tide leaves them so. The game must hide what is under water or under the beach.
+- **The landing stage falls dry.** Its outer end was given as a sea floor at about -1.8 m. At the lowest tides there is no water there, so a dory floats at the stage only while the water is above about -1.6 m. At the pier's end the piles are made for a floor at about -4.4 m: **measure the real one there first.**
+- Boats lie on the east side. The low timbers along the edges block walking; the ladders are the way down.
+
+## What is reused
+From the camper lot: fence, corner, gate, string, brush heap, beds, hen house, washing line, racks, saw buck, work bench, boat trestle, small shed and the rest. From the game's
+kits: trees and plants of pass 6, house, workshop, the dory and the lobster boat, people. Nothing of them is changed.
+
+## Stand-ins
+- Ground, shore, water, evening light and lamp pools are only there to show the pieces. The floor of the wood (needles, moss) is not a tile for the game.
+- A felled tree with its branches on is a living tree's picture laid down. It has no sheet.
+- The house and the workshop show that the lot has room for them. Which buildings they will be is not decided.
+
+## Not checked
+- Nothing has been seen in the game. The trees are placed for these pictures; the game's own wood stands differently.
+- The sea floor under the pier, and whether the ground slopes.
+- Winter: the snow pictures are made but were not looked at.
+- Sawing logs into planks has no movement for a person yet, as already noted for the saw buck.
