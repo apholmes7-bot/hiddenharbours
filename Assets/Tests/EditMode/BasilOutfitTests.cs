@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
@@ -43,6 +44,14 @@ namespace HiddenHarbours.Tests.EditMode
 
         // Only the player puts a tool on their back. Held to it by NoVillagerPutsAToolOnTheirBack.
         static readonly string[] PlayerBackStates = { "pickBack_L", "pickBack_R" };
+
+        // Only the player sits astride a machine. Held to it by NoVillagerRidesAMachine.
+        static readonly string[] PlayerRideStates =
+        {
+            "ride_bike_air", "ride_bike_back", "ride_bike_bend", "ride_bike_on", "ride_bike_pace", "ride_bike_sit", "ride_bike_slide",
+            "ride_quad_air", "ride_quad_back", "ride_quad_bend", "ride_quad_on", "ride_quad_pace", "ride_quad_sit", "ride_quad_slide",
+            "ride_trike_air", "ride_trike_back", "ride_trike_bend", "ride_trike_on", "ride_trike_pace", "ride_trike_sit", "ride_trike_slide",
+        };
 
         static NpcDef Npc(string asset)
         {
@@ -179,25 +188,42 @@ namespace HiddenHarbours.Tests.EditMode
             AssertOnlyThePlayerDoes(PlayerReachStates);
         }
 
-        /// <summary>The check above sees a villager's act that is spoilt, and says which act and whose.</summary>
+        /// <summary>As above, for the clips of a rider on a quad, a trike or a bike. Their names are put together as she
+        /// is ridden, so the one body that does it is held to as well.</summary>
         [Test]
-        public void ASpoiltVillagerAct_IsFound_WithItsNameAndThePersons()
+        public void NoVillagerRidesAMachine()
         {
+            CharacterSkinDef player = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(SkipperVisualPath).Skin;
+            CollectionAssert.AreEquivalent(player.MeshStates.Where(RiderPose.IsRide), PlayerRideStates, "the rider's clips have changed");
+            CollectionAssert.AreEqual(new[] { "HiddenHarbours.Player.PlayerDrivePresenter" },
+                AppDomain.CurrentDomain.GetAssemblies().Where(a => a.GetName().Name.StartsWith("HiddenHarbours.") && !a.GetName().Name.Contains("Tests"))
+                    .SelectMany(a => a.GetTypes()).Where(t => t.GetFields(BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public
+                        | BindingFlags.NonPublic | BindingFlags.DeclaredOnly).Any(f => f.FieldType == typeof(RiderPose))).Select(t => t.FullName).ToArray(),
+                "another body rides: its skin may need the rider's clips");
+            AssertOnlyThePlayerDoes(PlayerRideStates, "PlayerDrivePresenter");
+        }
+
+        /// <summary>The checks above see a villager's act that is spoilt, and say which act and whose.</summary>
+        [TestCase("pickHandle_R")]
+        [TestCase("ride_quad_sit")]
+        public void ASpoiltVillagerAct_IsFound_WithItsNameAndThePersons(string state)
+        {
+            string[] states = PlayerReachStates.Concat(PlayerRideStates).ToArray();
             var act = AssetDatabase.LoadAssetAtPath<NpcChoreographyActivityDef>("Assets/_Project/Data/NPCs/Activities/FlatsDigBesideActivity.asset");
             Assert.IsNotNull(act);
-            Assert.IsNull(Asks("whole", EditorJsonUtility.ToJson(act), PlayerReachStates, () => WhoDoes(act)));
+            Assert.IsNull(Asks("whole", EditorJsonUtility.ToJson(act), states, () => WhoDoes(act)));
             NpcChoreographyActivityDef spoilt = UnityEngine.Object.Instantiate(act);
             RoutineDef day = UnityEngine.ScriptableObject.CreateInstance<RoutineDef>();
             try
             {
                 string json = EditorJsonUtility.ToJson(act);
                 Assert.IsTrue(json.Contains("\"lift\""), "the act to spoil has changed");
-                EditorJsonUtility.FromJsonOverwrite(json.Replace("\"lift\"", "\"pickHandle_R\""), spoilt);
+                EditorJsonUtility.FromJsonOverwrite(json.Replace("\"lift\"", $"\"{state}\""), spoilt);
                 day.Npc = Npc("BasilSamson");
                 day.Entries = new[] { new RoutineEntry { Doing = spoilt } };
-                string said = Asks(spoilt.Id, EditorJsonUtility.ToJson(spoilt), PlayerReachStates, () => WhoDoes(spoilt, day));
+                string said = Asks(spoilt.Id, EditorJsonUtility.ToJson(spoilt), states, () => WhoDoes(spoilt, day));
                 Assert.IsNotNull(said, "a spoilt act goes by unseen");
-                StringAssert.Contains("pickHandle_R", said);
+                StringAssert.Contains(state, said);
                 StringAssert.Contains("npc_activity.flats_dig_beside", said);
                 StringAssert.Contains(day.Npc.Id, said);
             }
@@ -210,13 +236,13 @@ namespace HiddenHarbours.Tests.EditMode
 
         // Every asset, prefab and scene of the game and its code. Only the skins that hold these movements and the table of
         // the player's own hand acts may name them.
-        static void AssertOnlyThePlayerDoes(string[] states)
+        static void AssertOnlyThePlayerDoes(string[] states, string body = "CarryHands")
         {
             CollectionAssert.AreEqual(new[] { "HiddenHarbours.Player.PlayerHandActs" },
                 TypeCache.GetTypesDerivedFrom<IHandFigure>().Where(t => !t.FullName.Contains(".Tests.")).Select(t => t.FullName).ToArray(),
                 "another body reaches by the hand acts: its skin may need the player's movements");
 
-            string hands = ScriptGuid("CarryHands"), villager = ScriptGuid("VillagerRoutine");
+            string his = ScriptGuid(body), villager = ScriptGuid("VillagerRoutine");
             var wrong = new List<string>();
             int acts = 0, scenes = 0;
             foreach (string path in Directory.EnumerateFiles("Assets/_Project", "*.*", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/')))
@@ -235,7 +261,7 @@ namespace HiddenHarbours.Tests.EditMode
                 if (kind != ".prefab" && kind != ".unity") continue;
                 if (kind == ".unity") scenes++;
                 var theirs = new HashSet<string>(Carriers(text, villager));
-                if (theirs.Count > 0 && Carriers(text, hands).Any(theirs.Contains)) wrong.Add($"{path}: a villager has the player's hands");
+                if (theirs.Count > 0 && Carriers(text, his).Any(theirs.Contains)) wrong.Add($"{path}: a villager has the player's {body}");
             }
             Assert.Greater(acts, 20, "the villagers' work was not found");
             Assert.Greater(scenes, 5, "the places were not found");
@@ -245,7 +271,7 @@ namespace HiddenHarbours.Tests.EditMode
         // Null when none of the states is named in it; otherwise which, in what, and whose it is.
         static string Asks(string what, string text, string[] states, Func<string> who)
         {
-            string[] named = text.Contains("pick") ? states.Where(s => Regex.IsMatch(text, $@"\b{s}\b")).ToArray() : Array.Empty<string>();
+            string[] named = text.Contains("pick") || text.Contains("ride_") ? states.Where(s => Regex.IsMatch(text, $@"\b{s}\b")).ToArray() : Array.Empty<string>();
             return named.Length == 0 ? null : $"{what}, {who()}: {string.Join(", ", named)}";
         }
 
@@ -303,7 +329,8 @@ namespace HiddenHarbours.Tests.EditMode
                 var missing = other.MeshStates.Except(basil.MeshStates).OrderBy(s => s, StringComparer.Ordinal).ToList();
                 var unexpected = missing.Where(s => Array.IndexOf(PlayerBoatStates, s) < 0
                                                        && Array.IndexOf(PlayerReachStates, s) < 0
-                                                       && Array.IndexOf(PlayerBackStates, s) < 0 && !idles.Contains(s)).ToList();
+                                                       && Array.IndexOf(PlayerBackStates, s) < 0
+                                                       && Array.IndexOf(PlayerRideStates, s) < 0 && !idles.Contains(s)).ToList();
                 CollectionAssert.IsEmpty(unexpected,
                     $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}");
             }
