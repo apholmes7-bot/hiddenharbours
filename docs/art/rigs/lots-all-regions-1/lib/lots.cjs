@@ -4,7 +4,7 @@
 const L = (id, region, name, kind, at, size, high) => ({ id: 'lotplace.' + id, region, name, kind, at, size, high });
 module.exports.LOTS = [
   L('nine_mile_creek_wharf_road', 'NineMileCreek', 'Wharf Road corner', 'village', [-97, 108], [28, 20], [3.8, 3.8]),
-  L('nine_mile_creek_landing_stand', 'NineMileCreek', 'Landing stand', 'shore', [26, 46], [10, 12], [3.8, 3.8]),
+  L('nine_mile_creek_landing_stand', 'NineMileCreek', 'Landing stand', 'shore', [27.3, 46], [8, 12], [3.8, 3.8]),
   L('nine_mile_creek_ox_field', 'NineMileCreek', 'Ox Field', 'field', [-155, -45], [44, 26], [3.8, 3.8]),
   L('nine_mile_creek_stream_house', 'NineMileCreek', 'Stream House lot', 'village', [-102, 129], [20, 16], [2.9, 3.8]),
   L('rice_point_wharf_hill', 'RicePoint', 'Wharf Hill', 'field', [-120, 35], [44, 26], [3.8, 3.8]),
