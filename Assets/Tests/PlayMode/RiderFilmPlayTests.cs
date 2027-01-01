@@ -152,8 +152,11 @@ namespace HiddenHarbours.Tests.PlayMode
             CarriableTool tool = Tool(name == "bike" ? "Rod" : "Shovel", beside);
             CarriableBucket pail = _stage.Track(DevBucketBuilder.Place(null, beside, "container.bucket#rider-film-" + name)).GetComponent<CarriableBucket>();
             yield return null;
-            Assert.That(carry.TryPickUp(tool), Is.EqualTo(CarryRefusal.None));
-            Assert.That(carry.TryPickUp(pail), Is.EqualTo(CarryRefusal.None));
+            // On the quad the other way about, so that the tool goes to the back from the other hand and comes down to it.
+            bool pailFirst = name == "quad";
+            Assert.That(carry.TryPickUp(pailFirst ? pail : (ICarriable)tool), Is.EqualTo(CarryRefusal.None));
+            Assert.That(carry.TryPickUp(pailFirst ? tool : (ICarriable)pail), Is.EqualTo(CarryRefusal.None));
+            CarryHandSide toolHand = carry.Slots.SideOf(tool);
             int toolWrong = 0, pailWrong = 0;
             string firstWrong = "";
 
@@ -233,6 +236,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             Assert.That(carry.TryPlace(pail), Is.EqualTo(CarryRefusal.None), name + ": the pail is set down again");
             carry.TakeBackSlung();
+            Assert.That(carry.Slung, Is.Null, name + ": nothing is left on the back");
+            Assert.That(carry.Slots.SideOf(tool), Is.Not.EqualTo(CarryHandSide.None), name + ": the tool is in a hand again (it was in the " + toolHand + ")");
             Assert.That(carry.TryPlace(tool), Is.EqualTo(CarryRefusal.None), name + ": and the tool, from the back by way of the hand");
             tool.gameObject.SetActive(false); pail.gameObject.SetActive(false);
             Debug.Log($"[RiderFilm] {name}: {string.Join(" ", keys)}; wrong {wrong}; lean {leanMost:0.0}");
