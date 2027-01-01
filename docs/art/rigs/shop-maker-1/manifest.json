@@ -1,0 +1,2903 @@
+{
+ "schema": "shop-maker-1@1",
+ "ppu": 32,
+ "elevation": 40,
+ "square": 1,
+ "pivot": "pixels from the top left of a cell: the middle of the footprint, on the floor the piece stands on. A piece on a piece: on that top. A wall piece: on the floor, in the middle of its square",
+ "heading": "The pictures count headings in eighths of a turn counter-clockwise, 0 looks south to the camera, 2 east, 4 north, 6 west. The arrow's quarter turns go clockwise. Example: arrow down, the front looks west, picture 6. In a building that lies at heading b itself, the picture is (heading of the arrow + b) mod 8.",
+ "headingOfArrow": {
+  "right": 0,
+  "down": 6,
+  "left": 4,
+  "up": 2
+ },
+ "homeFurniture": "home-furniture-1 numbers its cells the other way round: cell = (4 - heading here) mod 8. Example: a chair that looks south is heading 0 here and cell 4 there; looking east, 2 here and 2 there; looking west, 6 here and 6 there",
+ "strips": "eight cells side by side, headings 0 to 7. Goods: three rows, a few, half, full; empty has no picture. Lay goods over the body at the same pivot",
+ "finishesAre": "three, for one price step each",
+ "size": "[length, depth] in squares as the arrow points right; exact",
+ "free": "as the placing tool names them; Along and Side count squares from the first one. Looks: the side of the piece a person turns to: back = away from its front, front = the way it faces",
+ "save": {
+  "building": [
+   "region",
+   "size",
+   "state",
+   "body",
+   "door",
+   "board",
+   "awning",
+   "name"
+  ],
+  "piece": [
+   "ground",
+   "kind",
+   "column",
+   "row",
+   "level",
+   "heading",
+   "finish",
+   "goods"
+  ],
+  "note": "how full a shelf is comes from stock and is not saved"
+ },
+ "pieces": [
+  {
+   "id": "shop.counter",
+   "name": "Counter",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    40,
+    53
+   ],
+   "pivot": [
+    20,
+    41
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [],
+   "tops": [
+    {
+     "along": 0,
+     "side": 0,
+     "high": 0.95
+    }
+   ],
+   "bytesInMemory": 1017600,
+   "pictures": {
+    "shop_counter_worn.png": "fc50c4be22319d1e42a35a1224bbba7988ae78a447bbca671e76d0d7e812789f",
+    "shop_counter_plain.png": "a5f366152d43982f9fc809554ab60c7e2b224e74ccc5fd2eb7bbcbea6f9adaa3",
+    "shop_counter_handsome.png": "26785ca46a60f3d4807157fb0c0bc668c0db10886ff24ef1340f653d43e92c3b",
+    "shop_counter_goods_fish.png": "b2b013669edbc2ae1c2fa8fa228b72a0af70ddce9362ff7382a0cfe848a2ce27",
+    "shop_counter_goods_bread.png": "5c568479a1dce4c3864d1511faeda4010a5e5e0fb56e7fedc624d512b4a21df5",
+    "shop_counter_goods_dry.png": "ecfa1325e74ed0de5d05a320fd2239d7665960392d23c88ba13ab9c34758d2ee",
+    "shop_counter_goods_tools.png": "6bf430fc77b2d2163caa4d3fb50d41f518b8f095734b637f539126b9de2b7809"
+   }
+  },
+  {
+   "id": "shop.counter_end_left",
+   "name": "Counter, left end",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    40,
+    53
+   ],
+   "pivot": [
+    20,
+    41
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [],
+   "tops": [
+    {
+     "along": 0,
+     "side": 0,
+     "high": 0.95
+    }
+   ],
+   "bytesInMemory": 1017600,
+   "pictures": {
+    "shop_counter_end_left_worn.png": "bb0f52221e750caf8651eb853b9ea965e5738dbfe90191e9842bd4926e1aba71",
+    "shop_counter_end_left_plain.png": "0e4c6f9369884fc830d5d1c954577815deb789ba82497507115192620175ac53",
+    "shop_counter_end_left_handsome.png": "bb1e7929d5bcfa741d712fc36aa56419aa6b784d215caddd32c23c94aae8bcad",
+    "shop_counter_end_left_goods_fish.png": "c355291205954ecd29ebc4fd0c3c7f0cc69b9db44052f970fb419060729c8c48",
+    "shop_counter_end_left_goods_bread.png": "1ca4c7600bf805d4996b7b8c98b947919515443af7d4b38470bed628769ec79b",
+    "shop_counter_end_left_goods_dry.png": "19e84202dc94289ebde2fc7fd949c233f1fab429aa3b3e26409007400c35062c",
+    "shop_counter_end_left_goods_tools.png": "1ebd98b59e6be9899253fe1ea4c503afd7d762fb704ab25b30b11c15a316ec19"
+   }
+  },
+  {
+   "id": "shop.counter_end_right",
+   "name": "Counter, right end",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    40,
+    53
+   ],
+   "pivot": [
+    20,
+    41
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [],
+   "tops": [
+    {
+     "along": 0,
+     "side": 0,
+     "high": 0.95
+    }
+   ],
+   "bytesInMemory": 1017600,
+   "pictures": {
+    "shop_counter_end_right_worn.png": "d88fb12e08ac0adc8b4784831eea9fe7a27fb6f706548964b9022cf9b3759124",
+    "shop_counter_end_right_plain.png": "a64b9767ac32fd0e6c5d9751edb2d02e07458a83fa3becef703cd476d0b2c090",
+    "shop_counter_end_right_handsome.png": "5a22127c7bf339a27411f70483d03e15c1f39b2b92382b21897496a8b6116014",
+    "shop_counter_end_right_goods_fish.png": "2a2fb9793252068ffa2c2b5b20fd8d1ef106b2e644ce1d415f2b5c712551fb3f",
+    "shop_counter_end_right_goods_bread.png": "553ce6783599692a19a989e86a22599044fd649509d0545714202f45d756bb2e",
+    "shop_counter_end_right_goods_dry.png": "dee580a87a97f397ad0f8546e51b81b4ab51def237ea6fc74672118deb3662b3",
+    "shop_counter_end_right_goods_tools.png": "d22042785519a46e46c33e19e5b17b0a5eee078105231d9fcb14afdfc51d038b"
+   }
+  },
+  {
+   "id": "shop.counter_corner",
+   "name": "Counter, corner",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    40,
+    49
+   ],
+   "pivot": [
+    20,
+    36
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [],
+   "tops": [
+    {
+     "along": 0,
+     "side": 0,
+     "high": 0.95
+    }
+   ],
+   "bytesInMemory": 188160,
+   "pictures": {
+    "shop_counter_corner_worn.png": "cfb1624dcf35211945a37f2479a4f108ae5ca5b0bb281c8ddc3fb7802e83b048",
+    "shop_counter_corner_plain.png": "c7f9a854362c6b9a43f33d69bd87ab94a6a13599437983877084b1d6b052367f",
+    "shop_counter_corner_handsome.png": "b70937186e62f6e74dcce2125b9f69b92f9a7fd7d3928d7b706f63b6afc80dcc"
+   }
+  },
+  {
+   "id": "shop.counter_flap",
+   "name": "Counter, flap",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "KeeperOnly",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    40,
+    68
+   ],
+   "pivot": [
+    20,
+    55
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "shut",
+    "open"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [],
+   "tops": [],
+   "bytesInMemory": 522240,
+   "pictures": {
+    "shop_counter_flap_worn_shut.png": "4730e5dd92d5220313c326fd8cb7d932b7fad0696755dc78a77a14fc0f8c4b46",
+    "shop_counter_flap_worn_open.png": "4afdbd706989b2fe472880cec66643fb9701425ee00925e42ec0e0d22ed1db4f",
+    "shop_counter_flap_plain_shut.png": "98c81ad220c82c2a2bdc39644251cc4344129ee071cbb7f160a60c147db95e67",
+    "shop_counter_flap_plain_open.png": "4c03382da417807ee526db0ffd6b8889eab2b23c9e5f6987904e5650a2f042a9",
+    "shop_counter_flap_handsome_shut.png": "9cc44b5f186ea27cba289ec9853bb6231af45307fe557aee3e01a2d005cee540",
+    "shop_counter_flap_handsome_open.png": "8fa2ffb4196c84b4ccb873122a85458d669ebee1ee38ac3f62dfad8e1f9295f4"
+   }
+  },
+  {
+   "id": "shop.till",
+   "name": "Till",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Open",
+   "stands": "piece",
+   "standsOn": [
+    "shop.counter",
+    "shop.counter_end_left",
+    "shop.counter_end_right",
+    "shop.counter_corner"
+   ],
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    38,
+    24
+   ],
+   "pivot": [
+    19,
+    15
+   ],
+   "finishes": [
+    "plain"
+   ],
+   "states": [
+    "shut",
+    "empty",
+    "some",
+    "full"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 0,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 116736,
+   "pictures": {
+    "shop_till_plain_shut.png": "cafa9e2227bc615725c103d6eb7aba5fa1a66b84644b02b79042777fd030ece1",
+    "shop_till_plain_empty.png": "6f80aecba784ff6da88c2eb6ba8fee528bebacac4b230b34d61c756e9d38edb3",
+    "shop_till_plain_some.png": "1d8fd3d8126d127789c77b4cfc8ffac20d7095b0ea96a03c85aecf67b4432e87",
+    "shop_till_plain_full.png": "ef31a6d0a5b1c31ef8555752bc8160a205f95ce0f7f2542538be5a3ae29bbe1c"
+   }
+  },
+  {
+   "id": "shop.glass_counter",
+   "name": "Glass counter",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    40,
+    53
+   ],
+   "pivot": [
+    20,
+    40
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 0,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [
+    {
+     "along": 0,
+     "side": -0.03,
+     "high": 1.1
+    }
+   ],
+   "bytesInMemory": 1017600,
+   "pictures": {
+    "shop_glass_counter_worn.png": "c1762c0a4e46e1e14cb00e955a8e9492897fdfa9774dc24d8c86ff6068776808",
+    "shop_glass_counter_plain.png": "8f36071c0d97bc883625b067cbeeda1ca7067700c9657b46a8a9eb9796cc0b8c",
+    "shop_glass_counter_handsome.png": "87fa33e2ce71dc9178232bce3d4efcb98ab03442b4e64d0674d7abeb0be68151",
+    "shop_glass_counter_goods_fish.png": "c92d60547ac20c85a1cbc9f5fac69ba0190f9aadaeca3e0ec1569af0bb4dddd1",
+    "shop_glass_counter_goods_bread.png": "751b8fce069c5b77499b1f015521439dc5bea35e9a7f373a3307539ad81e2ce1",
+    "shop_glass_counter_goods_dry.png": "c8d2832035c1b4326c7e8e21dd421b06429ca6418571d8b0d6043fcf6a7fb9a7",
+    "shop_glass_counter_goods_tools.png": "7a1d717d7858aeac59dafa6edeb692acc9c2551518e0725fb288db03d6c75d94"
+   }
+  },
+  {
+   "id": "shop.cold_counter",
+   "name": "Cold counter",
+   "size": [
+    2,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    66,
+    69
+   ],
+   "pivot": [
+    33,
+    48
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Customer",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 2,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 1,
+     "Side": -1,
+     "AnyOf": 2,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 874368,
+   "pictures": {
+    "shop_cold_counter_worn.png": "4f407a6624b9bc21ee5c32113605c1b76a31c7164dced0075e5ebb232c0534dd",
+    "shop_cold_counter_plain.png": "f0e110048f6cfc24ccce974df9bb95c0e4329fec8871d6a95de91df723e5cae0",
+    "shop_cold_counter_handsome.png": "d58aeae28f9d359705b7b82f5bdc81e95ee7d682ceae43da2910fb24e684cc08",
+    "shop_cold_counter_goods_fish.png": "7b08b4172d19f9ca236fde9f0fc4af382dd267cbf84723a7e2f41393c04a36b4"
+   }
+  },
+  {
+   "id": "shop.shelf_low",
+   "name": "Low shelf",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    48,
+    62
+   ],
+   "pivot": [
+    24,
+    47
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 1428480,
+   "pictures": {
+    "shop_shelf_low_worn.png": "5062b8bc27786911de82f7beb92d3531881bb88de238e9e37e521f77835c0cb4",
+    "shop_shelf_low_plain.png": "d2d890d638b9f1d7b13f1f3de5cedd6586e89cb60fecc54adb32aee9d0c89483",
+    "shop_shelf_low_handsome.png": "a5da663c37b6de3d1292653f387dd64f09926a9f8cbf6061385ee9a80125fd94",
+    "shop_shelf_low_goods_fish.png": "4e3ef0cc22a8443b589bc5e75c727b05f7ce09a0b2c0b24f09b825b9145ba55a",
+    "shop_shelf_low_goods_bread.png": "809254f8626d3c0a113ecdb8b53a58a05b5d4bc883d44673f8d2f0a27958bd93",
+    "shop_shelf_low_goods_dry.png": "f8d464268b8a7b5bd81fe3c2eea442ef330bdafdd0fb5a2a25cf2b9532e9a6e9",
+    "shop_shelf_low_goods_tools.png": "b241e77cc6ea0135559b2cd81adfb3a1238800211df7d80a7e0a491fa8e053b1"
+   }
+  },
+  {
+   "id": "shop.shelf_high",
+   "name": "High shelf",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": "wall",
+   "joinsItsOwnKind": true,
+   "cell": [
+    48,
+    80
+   ],
+   "pivot": [
+    24,
+    64
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 1843200,
+   "pictures": {
+    "shop_shelf_high_worn.png": "48ee0418ba9850bec4a6c3d06fbcbd4f5ea1a8f435afd63c9163034b8652a533",
+    "shop_shelf_high_plain.png": "352112ded87f099c0fe618b5e96e1751e6e6776a32d164e477645a338d19194a",
+    "shop_shelf_high_handsome.png": "d0d6de3f7850c241118acba961f946879de2e7711eff2e9c88a9dc7d086da9ca",
+    "shop_shelf_high_goods_fish.png": "fec12bca7dcc96fae19eacdae2d385c27c047fa2fceda9b57dd02865de62420c",
+    "shop_shelf_high_goods_bread.png": "3169d895f14d492446d8a43e10ed5d8315d0d936bb7565cd737a461e92ecb22d",
+    "shop_shelf_high_goods_dry.png": "23d2945d31f048377780efd1e18a6e5dcf10abad18d22741f2b081c950d62818",
+    "shop_shelf_high_goods_tools.png": "93c57a81e92e67c43f1cbd53439d4bec3ccef41e7266a4631aa0a8c29e7545bb"
+   }
+  },
+  {
+   "id": "shop.shelf_wall",
+   "name": "Wall shelf",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Open",
+   "stands": "wall",
+   "standsOn": null,
+   "backsOnto": "wall",
+   "joinsItsOwnKind": true,
+   "cell": [
+    48,
+    51
+   ],
+   "pivot": [
+    24,
+    60
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 1175040,
+   "pictures": {
+    "shop_shelf_wall_worn.png": "5a3949591b9d3c78f498b6b370f285c09d351d4fddf3a7675e924d277c9a43b3",
+    "shop_shelf_wall_plain.png": "d3c2409b7c5f482fbe3ff591585a03bc23fa65e23e90b71d9f6580690541cb7c",
+    "shop_shelf_wall_handsome.png": "1dc0cc60020f3746a5029f34960390f3a184b6ef639ff1062a8edab2cc865e06",
+    "shop_shelf_wall_goods_fish.png": "182d3c9ec04badc438e29e7a9bc5a8f323c73515947d69d9343a41f57dad47d3",
+    "shop_shelf_wall_goods_bread.png": "4b9f5885cde554057d7f42192cbd1430cc3f639813e56e0e825ed89e5fc97a5a",
+    "shop_shelf_wall_goods_dry.png": "eb8f8b8150371843b9a670c449a7bb6ae728278b2ca2036d7f40862794f1b0a6",
+    "shop_shelf_wall_goods_tools.png": "832a5058c3636878ca3413759ba386f74a894574798196a73f0125985a8c4b80"
+   }
+  },
+  {
+   "id": "shop.display_table",
+   "name": "Display table",
+   "size": [
+    2,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    62,
+    62
+   ],
+   "pivot": [
+    31,
+    44
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Customer",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Customer",
+     "Along": 1,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 1845120,
+   "pictures": {
+    "shop_display_table_worn.png": "38c517d69e29a5c2a80f5f7903d1087402a176ab193826bf639dc010da8a0ee3",
+    "shop_display_table_plain.png": "6bc928b53440fafdf46e70e584a7de2e657bafffa50f1abccfa8464efb0935f1",
+    "shop_display_table_handsome.png": "31e35149a14d06750686b1377e43b6db353b5e9635966a015cecc11cb9b31b75",
+    "shop_display_table_goods_fish.png": "5be1446f1993f1de6bcbf063f7a72b9e063224b7234695e480c6f01a69dccd86",
+    "shop_display_table_goods_bread.png": "85f9e4d05f6a517ae2d21caf8754944f3e175de604a005b361f835ed10324c3f",
+    "shop_display_table_goods_dry.png": "7c03d1feb8fc084f94f161a37533414dd01468da2e887a059fa44fa4a8ed93ac",
+    "shop_display_table_goods_tools.png": "ae4dda7876e4020658840a8676ad4ae18fbcad961e45833024dfbe2f209fbf2b"
+   }
+  },
+  {
+   "id": "shop.barrel",
+   "name": "Barrel",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    30,
+    41
+   ],
+   "pivot": [
+    15,
+    34
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Customer",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "left",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Customer",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "right",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 590400,
+   "pictures": {
+    "shop_barrel_worn.png": "65184933f1b670d5340eda6e8471b09f12e35a9dedcb01c8d52dff76ea56d018",
+    "shop_barrel_plain.png": "5850a4563cd59fcb6307879f7f80c0e2972437fe9bf35bf19ed041c93251e926",
+    "shop_barrel_handsome.png": "c1201f888e8d9cccc1578e4469e708335414aedf2a63c2bf818f2f1b109ff8eb",
+    "shop_barrel_goods_fish.png": "ed9a2f43bc3e362599d799debba5e3704f608816f800d8cb20e3bbe0c66a1a7c",
+    "shop_barrel_goods_bread.png": "94d99f916ed9913e8cf52ae1040b1a0b90c16fb5079f7e369f28304f7242d69c",
+    "shop_barrel_goods_dry.png": "db45976eb66068427ce4fc84e4c8fd9409b72ece2a4a5883f6282385f21b6ddf",
+    "shop_barrel_goods_tools.png": "8b64c9eff482d71ecfc7d405d3d9ae3edd0d3592d05e0593075d146839ad34c5"
+   }
+  },
+  {
+   "id": "shop.window_stage",
+   "name": "Window stage",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": "window",
+   "joinsItsOwnKind": true,
+   "cell": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    33
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 0,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 1105920,
+   "pictures": {
+    "shop_window_stage_worn.png": "82bfc58391c6cf4f0f2ddf5b9546c0d0a10da9f60338dcb7cedbc5dcc3cb80eb",
+    "shop_window_stage_plain.png": "a375f23fa1ed502063b9a17227aa37a85cf2faa72039950efa86d7d1a2710f9b",
+    "shop_window_stage_handsome.png": "d805bfd2d7205a8fc7fd79575295b5fdd540a0b514f4d0facae543a062585d02",
+    "shop_window_stage_goods_fish.png": "524261f1a25e95a1e7539c9aae275c2d7a35abf1eee545bcd599dfc2cb1526c5",
+    "shop_window_stage_goods_bread.png": "5062c06b6cd61d45265cde93aa1b26fd8118b28ab2d4bc65fb35d697e4eeb253",
+    "shop_window_stage_goods_dry.png": "9836fb8b035bb558d46fc84494f9f1a59d9da03bcfd548365b52882ff991c1c0",
+    "shop_window_stage_goods_tools.png": "0140a34f5fce1b1270fe141a8c8fb4aa76ecc7e74d906ef8f03c950e0009698b"
+   }
+  },
+  {
+   "id": "shop.pantry_shelf",
+   "name": "Pantry shelf",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": "wall",
+   "joinsItsOwnKind": true,
+   "cell": [
+    48,
+    73
+   ],
+   "pivot": [
+    24,
+    58
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [
+    "fish",
+    "bread",
+    "dry",
+    "tools"
+   ],
+   "fillings": [
+    "empty",
+    "few",
+    "half",
+    "full"
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 1681920,
+   "pictures": {
+    "shop_pantry_shelf_worn.png": "91ca275863bbc555cad9a5bb5687467d6aa6f2303250395ca4e427501afe9f3f",
+    "shop_pantry_shelf_plain.png": "9d6f152ee5d051480991a68f6d30e65cf66e7aa17c71956263e49d6ed43ee348",
+    "shop_pantry_shelf_handsome.png": "da9b5e4c51e425c2d35803b6878288d7045aa1af1067c5d55d6567c63e515835",
+    "shop_pantry_shelf_goods_fish.png": "3d41663b48bebadf676152d15f53a1da45d47c72683c24fddb419feb5974eea6",
+    "shop_pantry_shelf_goods_bread.png": "e3a9b120e928319d75b77ab623b8a0113a680900fdfaea7667f5dd58e5a76f02",
+    "shop_pantry_shelf_goods_dry.png": "75a1ec7a5125cd237cc0738c693326b81e6750053cf66fd683c41d0a0c44e02d",
+    "shop_pantry_shelf_goods_tools.png": "c85cc0d9c3b619c4bc69ff03d2f9ba3909a03753185d59ac9fd8d116c052a3d7"
+   }
+  },
+  {
+   "id": "shop.table_one",
+   "name": "Table for one",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Squeeze",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    36,
+    43
+   ],
+   "pivot": [
+    18,
+    32
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "whole",
+    "bare"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "front",
+     "Foot": [
+      0,
+      -0.25
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [
+    {
+     "along": 0,
+     "side": -0.18,
+     "high": 0.75
+    }
+   ],
+   "chairs": [
+    {
+     "along": 0,
+     "side": -0.25,
+     "headingMore": 0
+    }
+   ],
+   "chairColour": {
+    "worn": "oak",
+    "plain": "cream",
+    "handsome": "green"
+   },
+   "whenSomebodySits": "draw state 'bare' and the chairs by themselves (home-furniture-1, kitchenChair), each by its own near edge",
+   "bytesInMemory": 297216,
+   "pictures": {
+    "shop_table_one_worn_whole.png": "fbac8a244138d2eb1819718599ed5bf6ac7a177abfb16cdfdb94d2e0bedad1ef",
+    "shop_table_one_worn_bare.png": "3ae07e7b6309f97a5caf78e63280258bf8e35aa2ae0e866b9c0a78e089cb1053",
+    "shop_table_one_plain_whole.png": "dd95079fa89a7a9a44456d6654a4d075aefa7ea7a104065017ac5489ba227066",
+    "shop_table_one_plain_bare.png": "a8dd463a9f6116ad46be84ab6ac6ea1c0c17a131d0d3f71a5b0abe661df96a73",
+    "shop_table_one_handsome_whole.png": "d2926ea7a41b1eb2cdc959aae0046466c2174444db88f3ef0670299c38121b12",
+    "shop_table_one_handsome_bare.png": "4b8b48d27a89ed6afd29748410e465b4e45cfae9b960dcb71031508612994743"
+   }
+  },
+  {
+   "id": "shop.table_two",
+   "name": "Table for two",
+   "size": [
+    2,
+    1
+   ],
+   "pass": "Squeeze",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    52,
+    55
+   ],
+   "pivot": [
+    26,
+    39
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "whole",
+    "bare"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "right",
+     "Foot": [
+      -0.06,
+      0
+     ]
+    },
+    {
+     "Use": "Seat",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "left",
+     "Foot": [
+      0.06,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 1,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [
+    {
+     "along": 0,
+     "side": 0,
+     "high": 0.75
+    }
+   ],
+   "chairs": [
+    {
+     "along": -0.56,
+     "side": 0,
+     "headingMore": 2
+    },
+    {
+     "along": 0.56,
+     "side": 0,
+     "headingMore": 6
+    }
+   ],
+   "chairColour": {
+    "worn": "oak",
+    "plain": "cream",
+    "handsome": "green"
+   },
+   "whenSomebodySits": "draw state 'bare' and the chairs by themselves (home-furniture-1, kitchenChair), each by its own near edge",
+   "bytesInMemory": 549120,
+   "pictures": {
+    "shop_table_two_worn_whole.png": "5d609068c611e48fd9abe1ddb0ba04027a91b3caeda685d67ec1f46cd2c2846a",
+    "shop_table_two_worn_bare.png": "77ffc0ab5aea59edd58324e989c2df10f23bfa16e17f3e4edc8933d45a6d1691",
+    "shop_table_two_plain_whole.png": "637407863d654422e0b2cd8a6fe7399382275fc441bd11412283513c390050d9",
+    "shop_table_two_plain_bare.png": "137e380d8fa2b2912e792ddfc8ffc61f62f8920db4821cf1a67080b2b6c41f8e",
+    "shop_table_two_handsome_whole.png": "f246ebc4133febd0663297be20e3a61560103f4f25d78b9186c40d9fdcd17cdc",
+    "shop_table_two_handsome_bare.png": "31d115c1f121a243c4a38f404ab7135cc10b924354d28448f894c1ceaecd3520"
+   }
+  },
+  {
+   "id": "shop.table_four",
+   "name": "Table for four",
+   "size": [
+    2,
+    2
+   ],
+   "pass": "Squeeze",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    66,
+    64
+   ],
+   "pivot": [
+    33,
+    43
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "whole",
+    "bare"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "right",
+     "Foot": [
+      -0.18,
+      0.2
+     ]
+    },
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "right",
+     "Foot": [
+      -0.18,
+      -0.2
+     ]
+    },
+    {
+     "Use": "Seat",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "left",
+     "Foot": [
+      0.18,
+      0.2
+     ]
+    },
+    {
+     "Use": "Seat",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "left",
+     "Foot": [
+      0.18,
+      -0.2
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": 2,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 1,
+     "Side": 2,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Keeper",
+     "Along": 1,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [
+    {
+     "along": 0,
+     "side": 0,
+     "high": 0.75
+    }
+   ],
+   "chairs": [
+    {
+     "along": -0.68,
+     "side": -0.3,
+     "headingMore": 2
+    },
+    {
+     "along": -0.68,
+     "side": 0.3,
+     "headingMore": 2
+    },
+    {
+     "along": 0.68,
+     "side": -0.3,
+     "headingMore": 6
+    },
+    {
+     "along": 0.68,
+     "side": 0.3,
+     "headingMore": 6
+    }
+   ],
+   "chairColour": {
+    "worn": "oak",
+    "plain": "cream",
+    "handsome": "green"
+   },
+   "whenSomebodySits": "draw state 'bare' and the chairs by themselves (home-furniture-1, kitchenChair), each by its own near edge",
+   "bytesInMemory": 811008,
+   "pictures": {
+    "shop_table_four_worn_whole.png": "c30b413d4c1c050cd79ba96e432d9c406c6bc0a8d75d1badb2ee069b4200445b",
+    "shop_table_four_worn_bare.png": "32299423785f456460ec9b773acebc9ff46c96750686dc8673068178a894319b",
+    "shop_table_four_plain_whole.png": "62c896e9b7608b9df37ade9fcde2643340fbc9860fe87bb36bc2fd24f96d5700",
+    "shop_table_four_plain_bare.png": "988969c5aaf76de73aab7a53475a48a0613743dfe55d0999e254969b2fd4b45a",
+    "shop_table_four_handsome_whole.png": "c82393d376dc339509c20e221ca7cf531987d0975788d15574fa7cbbf57deafb",
+    "shop_table_four_handsome_bare.png": "5bd35a81486a76284f9b850274b9f158eabf43cd185d2713a3cd78186597fdd7"
+   }
+  },
+  {
+   "id": "shop.stove",
+   "name": "Stove",
+   "size": [
+    2,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": "wall",
+   "joinsItsOwnKind": false,
+   "cell": [
+    58,
+    71
+   ],
+   "pivot": [
+    29,
+    52
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "cold",
+    "busy"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 790656,
+   "pictures": {
+    "shop_stove_worn_cold.png": "f286cf756c567d890e405ca77febc3306b9520a192e38e417e96297784dfa800",
+    "shop_stove_worn_busy.png": "a6048b4038ff6890c8220bcdbe5626f424491eb3ebc056b5d9315a1ed63d5cb4",
+    "shop_stove_plain_cold.png": "262485b79eb489baecde95cb7b10eb62ef5bb7adca55d14288983f8aa207d8af",
+    "shop_stove_plain_busy.png": "409db4d889032230ca6173634c543bc0aaa3345cb7898a8974fe31fd565e52d9",
+    "shop_stove_handsome_cold.png": "b2bd2dabbb0c96cdce519439f51e36d3280d2ef7a9b9875a8eca468d00e6a482",
+    "shop_stove_handsome_busy.png": "c3695aa9ba8abcc4d94c599919779dde14fe0f923e4163829a338a8f5839e926"
+   }
+  },
+  {
+   "id": "shop.sink",
+   "name": "Sink",
+   "size": [
+    2,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": "wall",
+   "joinsItsOwnKind": false,
+   "cell": [
+    58,
+    66
+   ],
+   "pivot": [
+    29,
+    48
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "clean",
+    "dirty"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 734976,
+   "pictures": {
+    "shop_sink_worn_clean.png": "8cbf157aaae4a936637534cc33eec75d715994469a2d27ba179eb7b7c7f79679",
+    "shop_sink_worn_dirty.png": "cb96948e7d865946ffd719e9b3ce3cae1d9923c16f8fcd889f83b59b44c87d5b",
+    "shop_sink_plain_clean.png": "4d248b5c7c0b627c46c7d827d13c939c604913a05a32ad4e1725d168bcfd7910",
+    "shop_sink_plain_dirty.png": "368974cd52f60058fd4d65e2ee0a0d1489a1f08827746e1b80c709b844616ece",
+    "shop_sink_handsome_clean.png": "5a78b23017a0c4874be0781be0f4a632c03b4beddfe005219f39295e5fe69eb1",
+    "shop_sink_handsome_dirty.png": "27cd9ccd5e3c3f28aef4e43bdc431952d8e601a002605215d79116b31d5a4f14"
+   }
+  },
+  {
+   "id": "shop.prep_table",
+   "name": "Worktable",
+   "size": [
+    2,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    60,
+    61
+   ],
+   "pivot": [
+    30,
+    42
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [
+    {
+     "along": 0,
+     "side": 0,
+     "high": 0.9
+    }
+   ],
+   "bytesInMemory": 351360,
+   "pictures": {
+    "shop_prep_table_worn.png": "c14b33518fdba977ea6bc46fec2e1d85c1cc2ada36639505945e68252772bfd8",
+    "shop_prep_table_plain.png": "0cb73a51a9bb255d3fa2b36612789e8d11a2970e387c134bf286589e1ba1fc56",
+    "shop_prep_table_handsome.png": "b8c3605d1397b9b175dc863db88826fd1b65df78e7021c8fd9b7c09b3fb5de1e"
+   }
+  },
+  {
+   "id": "shop.bin",
+   "name": "Bin",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": false,
+   "cell": [
+    20,
+    29
+   ],
+   "pivot": [
+    10,
+    23
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "shut",
+    "full"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "front",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "left",
+     "Foot": [
+      0,
+      0
+     ]
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "right",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 111360,
+   "pictures": {
+    "shop_bin_worn_shut.png": "1c36ce69b406d3cda3726a4f273255068663c831e8304f0da1c791c46fde138c",
+    "shop_bin_worn_full.png": "8a7b81eb3bff12f7c386deaa7b2af430a6419dccead4505e9f0af5710ad8078d",
+    "shop_bin_plain_shut.png": "f7f21493edffda108fe35761b0d6a88ebea751284a3f89e9d2a7a7958c9e5c64",
+    "shop_bin_plain_full.png": "671f059e0d1e7da1727fb09833782bae0e9247f2114db385ccd5c0600224d3f1",
+    "shop_bin_handsome_shut.png": "1d2cf2089da36c4ac3913b3e7fbf8a526aa3f983a6163be8569125cffb85fc31",
+    "shop_bin_handsome_full.png": "243a6bb7b4ed783119377d5a89b29c27cf343575f4819a46802f07d809a030c3"
+   }
+  },
+  {
+   "id": "shop.screen",
+   "name": "Screen wall",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Blocks",
+   "stands": "floor",
+   "standsOn": null,
+   "backsOnto": null,
+   "joinsItsOwnKind": true,
+   "cell": [
+    34,
+    71
+   ],
+   "pivot": [
+    17,
+    60
+   ],
+   "finishes": [
+    "worn",
+    "plain",
+    "handsome"
+   ],
+   "states": [
+    "plain"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [],
+   "tops": [],
+   "bytesInMemory": 231744,
+   "pictures": {
+    "shop_screen_worn.png": "1462ba34dbb9b002d84fd6b113c9c903c647de0e625dd1ee302cb4c9a86473b6",
+    "shop_screen_plain.png": "afb08461a02ed2eb2b53e7e24aa0df9b0bb7ba65c644b6a66fb3eccbc2ca280f",
+    "shop_screen_handsome.png": "850e2468373b1bf2110bd684836313c232488b7127671f0868cf368404c9d6c2"
+   }
+  },
+  {
+   "id": "shop.coat_pegs",
+   "name": "Coat pegs",
+   "size": [
+    1,
+    1
+   ],
+   "pass": "Open",
+   "stands": "wall",
+   "standsOn": null,
+   "backsOnto": "wall",
+   "joinsItsOwnKind": false,
+   "cell": [
+    46,
+    47
+   ],
+   "pivot": [
+    23,
+    58
+   ],
+   "finishes": [
+    "plain"
+   ],
+   "states": [
+    "bare",
+    "hung"
+   ],
+   "goods": [],
+   "fillings": [],
+   "free": [
+    {
+     "Use": "Customer",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "back",
+     "Foot": [
+      0,
+      0
+     ]
+    }
+   ],
+   "tops": [],
+   "bytesInMemory": 138368,
+   "pictures": {
+    "shop_coat_pegs_plain_bare.png": "19a9aeb5149c27f9b1e4e345410b9094a3455d551ac8c5f4551365bae6b65f83",
+    "shop_coat_pegs_plain_hung.png": "3ef5a98f89cd825b07d971d3340ce63051bac3db355ebee631c024d5e5676802"
+   }
+  }
+ ],
+ "marks": [
+  {
+   "id": "mark.fits",
+   "name": "The piece fits here",
+   "cell": [
+    46,
+    30
+   ],
+   "pivot": [
+    23,
+    15
+   ],
+   "bytesInMemory": 44160,
+   "pictures": {
+    "mark_fits.png": "46bf05488eafe2fd431f36cb194d1397085a38873219e361a798b55a361073e4"
+   }
+  },
+  {
+   "id": "mark.no",
+   "name": "It cannot stand here",
+   "cell": [
+    46,
+    30
+   ],
+   "pivot": [
+    23,
+    15
+   ],
+   "bytesInMemory": 44160,
+   "pictures": {
+    "mark_no.png": "febce7bde65306b7e5278add73f4278e2632c2e38e334574011ac3de03a6f481"
+   }
+  },
+  {
+   "id": "mark.stand",
+   "name": "Somebody stands here: keep it free",
+   "cell": [
+    46,
+    30
+   ],
+   "pivot": [
+    23,
+    15
+   ],
+   "bytesInMemory": 44160,
+   "pictures": {
+    "mark_stand.png": "708cd1fdc129d95af2138314b6a3ee1e255aab6059ab3c157c607236f93cb746"
+   }
+  },
+  {
+   "id": "mark.way",
+   "name": "The way from the door",
+   "cell": [
+    14,
+    10
+   ],
+   "pivot": [
+    7,
+    5
+   ],
+   "bytesInMemory": 4480,
+   "pictures": {
+    "mark_way.png": "2370ce8975599afca0c98d7129dc888ca13ee1e1c75ca5c104daa8118126d64c"
+   }
+  },
+  {
+   "id": "mark.cut",
+   "name": "Nobody gets here",
+   "cell": [
+    46,
+    30
+   ],
+   "pivot": [
+    23,
+    15
+   ],
+   "bytesInMemory": 44160,
+   "pictures": {
+    "mark_cut.png": "9b772eab1ebd5d572262582b8449b6c2c442c61c9dac5570c2040e97aebb7e4a"
+   }
+  },
+  {
+   "id": "mark.arrow",
+   "name": "The way the piece faces",
+   "cell": [
+    28,
+    18
+   ],
+   "pivot": [
+    14,
+    9
+   ],
+   "bytesInMemory": 16128,
+   "pictures": {
+    "mark_arrow.png": "24c6255f4e8a7a0ec72e68bef85486dc841e77360598deb82e3e5dad6087a9d8"
+   }
+  }
+ ],
+ "shops": [
+  {
+   "region": "region.st_peters",
+   "name": "St Peters Island",
+   "size": "small",
+   "room": {
+    "cell": [
+     284,
+     257
+    ],
+    "pivot": [
+     142,
+     165
+    ]
+   },
+   "ground": [
+    6,
+    7
+   ],
+   "door": [
+    4,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     2,
+     -3.375,
+     0
+    ],
+    "step": [
+     2,
+     -3.875,
+     0
+    ],
+    "board": [
+     [
+      -2.375,
+      -3.475,
+      3.182
+     ],
+     [
+      2.375,
+      -3.475,
+      3.182
+     ],
+     [
+      2.375,
+      -3.475,
+      3.59
+     ],
+     [
+      -2.375,
+      -3.475,
+      3.59
+     ]
+    ],
+    "lamp": [
+     1.25,
+     -3.775,
+     2.325
+    ],
+    "smoke": [
+     1.328,
+     1.531,
+     6.924
+    ]
+   },
+   "outside": {
+    "cell": [
+     304,
+     319
+    ],
+    "pivot": [
+     152,
+     224
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     2,
+     -2.5,
+     0.245
+    ],
+    "door": [
+     2,
+     -3.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 16316544,
+   "pictures": {
+    "shop_st_peters_small_outside_let.png": "3a32f0ffbff8ff11f12b55d8cd1bb73765b31e7b9418fe273ab7ef0f5819c338",
+    "shop_st_peters_small_outside_clean.png": "b3a0e99e30122a0a75aefcbc0f380c1d0b5e424a7324c919ad7709e9b261aad6",
+    "shop_st_peters_small_outside_clean_night.png": "64580dbd6843585a7456acd9466cbdbd7168a68723499ace22eab8209cfe0237",
+    "shop_st_peters_small_room_let.png": "60822a1afc047381111bf28cd41e43dd9cda8d7c4e9f9c3cfac67cf36e74751a",
+    "shop_st_peters_small_room_clean.png": "7624cb97de66d985e1368c4aba811f4461db1ecfb847f8aeeeb63acaa06a277c",
+    "shop_st_peters_small_room_clean_night.png": "8d9a503370a16b9b38f1bd4b612281013841c109b4312ac316303c4c58871f6c"
+   }
+  },
+  {
+   "region": "region.coddle_cove",
+   "name": "Coddle Cove",
+   "size": "small",
+   "room": {
+    "cell": [
+     284,
+     257
+    ],
+    "pivot": [
+     142,
+     165
+    ]
+   },
+   "ground": [
+    6,
+    7
+   ],
+   "door": [
+    4,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     2,
+     -3.375,
+     0
+    ],
+    "step": [
+     2,
+     -3.875,
+     0
+    ],
+    "board": [
+     [
+      -2.375,
+      -3.475,
+      3.182
+     ],
+     [
+      2.375,
+      -3.475,
+      3.182
+     ],
+     [
+      2.375,
+      -3.475,
+      3.59
+     ],
+     [
+      -2.375,
+      -3.475,
+      3.59
+     ]
+    ],
+    "lamp": [
+     1.25,
+     -3.775,
+     2.325
+    ],
+    "smoke": [
+     1.328,
+     1.531,
+     6.924
+    ]
+   },
+   "outside": {
+    "cell": [
+     304,
+     319
+    ],
+    "pivot": [
+     152,
+     224
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     2,
+     -2.5,
+     0.245
+    ],
+    "door": [
+     2,
+     -3.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 16316544,
+   "pictures": {
+    "shop_coddle_cove_small_outside_let.png": "3ee8b01f28b843e01c0219c57b8b4bb6d57db76dbb8acadeef2079743f0841c9",
+    "shop_coddle_cove_small_outside_clean.png": "9e16bb5c4e072aefc3c2cff3a123e41bb7b845b791cb7d4a49128b16a17f4eef",
+    "shop_coddle_cove_small_outside_clean_night.png": "64580dbd6843585a7456acd9466cbdbd7168a68723499ace22eab8209cfe0237",
+    "shop_coddle_cove_small_room_let.png": "9aee9141a7aa2aa636ec79c099b05f9c0fa40322d879de7e2e174ecaeafd24ae",
+    "shop_coddle_cove_small_room_clean.png": "c94fdf258d2849b5b4d93199d09f60fe68c55918393d2fb3fa06c8d3b03476e4",
+    "shop_coddle_cove_small_room_clean_night.png": "8d9a503370a16b9b38f1bd4b612281013841c109b4312ac316303c4c58871f6c"
+   }
+  },
+  {
+   "region": "region.rice_point",
+   "name": "Rice Point",
+   "size": "small",
+   "room": {
+    "cell": [
+     284,
+     257
+    ],
+    "pivot": [
+     142,
+     165
+    ]
+   },
+   "ground": [
+    6,
+    7
+   ],
+   "door": [
+    4,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     2,
+     -3.375,
+     0
+    ],
+    "step": [
+     2,
+     -3.875,
+     0
+    ],
+    "board": [
+     [
+      -2.375,
+      -3.475,
+      3.182
+     ],
+     [
+      2.375,
+      -3.475,
+      3.182
+     ],
+     [
+      2.375,
+      -3.475,
+      3.59
+     ],
+     [
+      -2.375,
+      -3.475,
+      3.59
+     ]
+    ],
+    "lamp": [
+     1.25,
+     -3.775,
+     2.325
+    ],
+    "smoke": [
+     1.328,
+     1.531,
+     6.924
+    ]
+   },
+   "outside": {
+    "cell": [
+     304,
+     319
+    ],
+    "pivot": [
+     152,
+     224
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     2,
+     -2.5,
+     0.245
+    ],
+    "door": [
+     2,
+     -3.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 16316544,
+   "pictures": {
+    "shop_rice_point_small_outside_let.png": "1a205610141f30f5385caefa549541f606a7c10652dd6553552b570f9ba946ce",
+    "shop_rice_point_small_outside_clean.png": "e98a3fcf1e56c250d52c1a21f273159a35ef12f4cea283f110e484e5ba6ac978",
+    "shop_rice_point_small_outside_clean_night.png": "64580dbd6843585a7456acd9466cbdbd7168a68723499ace22eab8209cfe0237",
+    "shop_rice_point_small_room_let.png": "9aa79f4782995203584ea2a769be6298a98a836f98f4c5b4c1e2135edbaf5922",
+    "shop_rice_point_small_room_clean.png": "93e023160e568b2fca523dcf8965d550d816e24d1108960a2ae5de5d716cfeab",
+    "shop_rice_point_small_room_clean_night.png": "8d9a503370a16b9b38f1bd4b612281013841c109b4312ac316303c4c58871f6c"
+   }
+  },
+  {
+   "region": "region.nine_mile_creek",
+   "name": "Nine Mile Creek",
+   "size": "middle",
+   "room": {
+    "cell": [
+     376,
+     315
+    ],
+    "pivot": [
+     188,
+     194
+    ]
+   },
+   "ground": [
+    8,
+    9
+   ],
+   "door": [
+    3,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     0,
+     -4.375,
+     0
+    ],
+    "step": [
+     0,
+     -4.875,
+     0
+    ],
+    "board": [
+     [
+      -2.563,
+      -4.475,
+      3.957
+     ],
+     [
+      2.563,
+      -4.475,
+      3.957
+     ],
+     [
+      2.563,
+      -4.475,
+      4.447
+     ],
+     [
+      -2.563,
+      -4.475,
+      4.447
+     ]
+    ],
+    "smoke": [
+     2.725,
+     1.881,
+     6.16
+    ]
+   },
+   "outside": {
+    "cell": [
+     390,
+     359
+    ],
+    "pivot": [
+     195,
+     237
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     0,
+     -3.5,
+     0.245
+    ],
+    "door": [
+     0,
+     -4.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 24811200,
+   "pictures": {
+    "shop_nine_mile_creek_middle_outside_let.png": "91aba5ed51556d7ceaded26d2361366e53330c89365cf0e1be1b83b1aab6b151",
+    "shop_nine_mile_creek_middle_outside_clean.png": "34f82f8b71dbf6d959dd9d58d944cd52effbf824cbb06c68f3515ffddafaa9fa",
+    "shop_nine_mile_creek_middle_outside_clean_night.png": "7f57b7340920dabdb19c51904d85336736e1021957012a7ab5bbf1101aeb63d5",
+    "shop_nine_mile_creek_middle_room_let.png": "ff6db124550adb8beab991a4ec0a2b8c5f959d856506dbac383fdb0097400d19",
+    "shop_nine_mile_creek_middle_room_clean.png": "c91fc553af404ec716fef5e3ecee0e2d7671e2c1cd9f2e54f8ad720492d9929f",
+    "shop_nine_mile_creek_middle_room_clean_night.png": "30324c756f0f382375837cecb38498909c99a2fc18d2790921a9d9b461962b82"
+   }
+  },
+  {
+   "region": "region.cumberland",
+   "name": "Cumberland",
+   "size": "middle",
+   "room": {
+    "cell": [
+     376,
+     315
+    ],
+    "pivot": [
+     188,
+     194
+    ]
+   },
+   "ground": [
+    8,
+    9
+   ],
+   "door": [
+    3,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     0,
+     -4.375,
+     0
+    ],
+    "step": [
+     0,
+     -4.875,
+     0
+    ],
+    "board": [
+     [
+      -2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.59
+     ],
+     [
+      -2.563,
+      -4.475,
+      3.59
+     ]
+    ],
+    "smoke": [
+     1.667,
+     1.881,
+     7.644
+    ]
+   },
+   "outside": {
+    "cell": [
+     396,
+     384
+    ],
+    "pivot": [
+     198,
+     262
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     0,
+     -3.5,
+     0.245
+    ],
+    "door": [
+     0,
+     -4.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 25968384,
+   "pictures": {
+    "shop_cumberland_middle_outside_let.png": "e7afaf6ecb3390e0605810967291e1e6627110fa645932db2464fea7b40a7bff",
+    "shop_cumberland_middle_outside_clean.png": "568c710ac71de0e9eb4d4750a7c8d79f841ef64f2b6829a7acaf26f926f3fc0c",
+    "shop_cumberland_middle_outside_clean_night.png": "0a4e2b87172aabdb7105f489d77027e93a71a6938e5d018d79058c551fc8b2b2",
+    "shop_cumberland_middle_room_let.png": "49dcc356453c824010c80aa59a9caf562c1c2560b1d52a0a2ec27d6a87e802ef",
+    "shop_cumberland_middle_room_clean.png": "0aaf8c2c346e4dba5264564c053806dcc48e6ce5856018e23de9425141eedf29",
+    "shop_cumberland_middle_room_clean_night.png": "30324c756f0f382375837cecb38498909c99a2fc18d2790921a9d9b461962b82"
+   }
+  },
+  {
+   "region": "region.finnigans_landing",
+   "name": "Finnigan's Landing",
+   "size": "large",
+   "room": {
+    "cell": [
+     444,
+     359
+    ],
+    "pivot": [
+     222,
+     216
+    ]
+   },
+   "ground": [
+    11,
+    9
+   ],
+   "door": [
+    4,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     -0.5,
+     -4.375,
+     0
+    ],
+    "step": [
+     -0.5,
+     -4.875,
+     0
+    ],
+    "board": [
+     [
+      -2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.59
+     ],
+     [
+      -2.563,
+      -4.475,
+      3.59
+     ]
+    ],
+    "hatch": [
+     -3.875,
+     1.5,
+     6.364
+    ],
+    "smoke": [
+     4.225,
+     1.881,
+     8.689
+    ]
+   },
+   "outside": {
+    "cell": [
+     458,
+     470
+    ],
+    "pivot": [
+     229,
+     326
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     -0.5,
+     -3.5,
+     0.245
+    ],
+    "door": [
+     -0.5,
+     -4.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 35966976,
+   "pictures": {
+    "shop_finnigans_landing_large_outside_let.png": "0d9abc60770eb9b356ac210c430c2f9ee4ada15a41b4fe2886103094c61e96fb",
+    "shop_finnigans_landing_large_outside_clean.png": "dff4f5784e614d1ce59741d00b08ca6cc3d99c3b635f8fe6119afeb896d6f558",
+    "shop_finnigans_landing_large_outside_clean_night.png": "1189f2c79be450d56f4863bc4436ced7226d3e899f00d983e1bcbd53de974f91",
+    "shop_finnigans_landing_large_room_let.png": "a5fe874ae91ec03e52aa022bc79729f9b2198f72639f5b23406e98cb825090c0",
+    "shop_finnigans_landing_large_room_clean.png": "653f5f02e11db6d841a49ca7278354e12a89ac3bd67560af941bf92055b0ed55",
+    "shop_finnigans_landing_large_room_clean_night.png": "d1c848cc5a1352bbc5946ea3e22abea35c3e26362b1aca522fd5951480358daa"
+   }
+  },
+  {
+   "region": "region.new_scotland",
+   "name": "New Scotland",
+   "size": "middle",
+   "room": {
+    "cell": [
+     376,
+     315
+    ],
+    "pivot": [
+     188,
+     194
+    ]
+   },
+   "ground": [
+    8,
+    9
+   ],
+   "door": [
+    3,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     0,
+     -4.375,
+     0
+    ],
+    "step": [
+     0,
+     -4.875,
+     0
+    ],
+    "board": [
+     [
+      -2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.59
+     ],
+     [
+      -2.563,
+      -4.475,
+      3.59
+     ]
+    ],
+    "lamp": [
+     -0.75,
+     -4.775,
+     2.325
+    ],
+    "smoke": [
+     1.667,
+     1.881,
+     11.065
+    ]
+   },
+   "outside": {
+    "cell": [
+     396,
+     468
+    ],
+    "pivot": [
+     198,
+     346
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     0,
+     -3.5,
+     0.245
+    ],
+    "door": [
+     0,
+     -4.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 29161728,
+   "pictures": {
+    "shop_new_scotland_middle_outside_let.png": "8c04079962051f3f64aac7c2635a01b825492b2da816be25a29929be51dc4393",
+    "shop_new_scotland_middle_outside_clean.png": "8147e75479a821c750996507bde8e991ad65ed8a4302a822feb65042a5d0cacd",
+    "shop_new_scotland_middle_outside_clean_night.png": "5f3588649251eab6621d76b65b73189c9b1f35ce01f3dd5de350f7af5cb93146",
+    "shop_new_scotland_middle_room_let.png": "7d911416572bd560cdaf5e423360b017d23cfb93b13bcd3bfef6b8a8ebc0cf9f",
+    "shop_new_scotland_middle_room_clean.png": "ee1e9cc716f3b229dd6cea2ba4363cda2020f79d5ead9b3bd0eaed64aead04a6",
+    "shop_new_scotland_middle_room_clean_night.png": "30324c756f0f382375837cecb38498909c99a2fc18d2790921a9d9b461962b82"
+   }
+  },
+  {
+   "region": "region.far_port",
+   "name": "A far port",
+   "size": "large",
+   "room": {
+    "cell": [
+     444,
+     359
+    ],
+    "pivot": [
+     222,
+     216
+    ]
+   },
+   "ground": [
+    11,
+    9
+   ],
+   "door": [
+    4,
+    0
+   ],
+   "floorHeight": 0.245,
+   "outsideAt": {
+    "door": [
+     -0.5,
+     -4.375,
+     0
+    ],
+    "step": [
+     -0.5,
+     -4.875,
+     0
+    ],
+    "board": [
+     [
+      -2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.182
+     ],
+     [
+      2.563,
+      -4.475,
+      3.59
+     ],
+     [
+      -2.563,
+      -4.475,
+      3.59
+     ]
+    ],
+    "hatch": [
+     -3.875,
+     1.5,
+     6.364
+    ],
+    "smoke": [
+     4.225,
+     1.881,
+     8.689
+    ]
+   },
+   "outside": {
+    "cell": [
+     458,
+     470
+    ],
+    "pivot": [
+     229,
+     326
+    ]
+   },
+   "roomAt": {
+    "inside": [
+     -0.5,
+     -3.5,
+     0.245
+    ],
+    "door": [
+     -0.5,
+     -4.375,
+     0
+    ],
+    "bulb": [
+     0,
+     0,
+     1.995
+    ]
+   },
+   "bytesInMemory": 35966976,
+   "pictures": {
+    "shop_far_port_large_outside_let.png": "07c90a177990f5354a2a1deb4029b021c8a939a0eb7f5425b9800ba4c26228e8",
+    "shop_far_port_large_outside_clean.png": "a07f447c855af978f5ef302e20f3f02d9b3ee8469bcfe9d53db5bd151a6c1c4a",
+    "shop_far_port_large_outside_clean_night.png": "1189f2c79be450d56f4863bc4436ced7226d3e899f00d983e1bcbd53de974f91",
+    "shop_far_port_large_room_let.png": "52aab1e02666d9007220c55416a7c7fe5ab0618e86e20e85c7eab5ce957caea3",
+    "shop_far_port_large_room_clean.png": "af148ecab8481932e25bc2f586cdb8bf2d12104c228aca33d3f92a3daf0390d2",
+    "shop_far_port_large_room_clean_night.png": "d1c848cc5a1352bbc5946ea3e22abea35c3e26362b1aca522fd5951480358daa"
+   }
+  }
+ ],
+ "borrowed": [
+  {
+   "id": "home.chair",
+   "from": "home-furniture-1",
+   "piece": "kitchenChair",
+   "size": [
+    1,
+    1
+   ],
+   "stands": "floor",
+   "pass": "Blocks",
+   "note": "not redrawn here"
+  },
+  {
+   "id": "home.stool",
+   "from": "home-furniture-1",
+   "piece": "stool",
+   "size": [
+    1,
+    1
+   ],
+   "stands": "floor",
+   "pass": "Squeeze",
+   "note": "not redrawn here"
+  },
+  {
+   "id": "home.rug",
+   "from": "home-furniture-1",
+   "piece": "rugWoven",
+   "size": [
+    2,
+    2
+   ],
+   "stands": "floor",
+   "pass": "Open",
+   "note": "not redrawn here"
+  },
+  {
+   "id": "home.door_mat",
+   "from": "home-furniture-1",
+   "piece": "doorMat",
+   "size": [
+    1,
+    1
+   ],
+   "stands": "floor",
+   "pass": "Open",
+   "note": "not redrawn here"
+  },
+  {
+   "id": "home.pot_plant",
+   "from": "home-furniture-1",
+   "piece": "potPlant",
+   "size": [
+    1,
+    1
+   ],
+   "stands": "floor",
+   "pass": "Blocks",
+   "note": "not redrawn here"
+  },
+  {
+   "id": "home.floor_lamp",
+   "from": "home-furniture-1",
+   "piece": "floorLamp",
+   "size": [
+    1,
+    1
+   ],
+   "stands": "floor",
+   "pass": "Blocks",
+   "note": "not redrawn here"
+  },
+  {
+   "id": "home.table_lamp",
+   "from": "home-furniture-1",
+   "piece": "tableLamp",
+   "size": [
+    1,
+    1
+   ],
+   "stands": "piece",
+   "pass": "Open",
+   "note": "not redrawn here"
+  },
+  {
+   "id": "home.hanging_lamp",
+   "from": "home-furniture-1",
+   "piece": "hangingLamp",
+   "size": [
+    1,
+    1
+   ],
+   "stands": "piece",
+   "pass": "Open",
+   "note": "not redrawn here"
+  }
+ ],
+ "bytesInMemory": {
+  "pieces": 19457792,
+  "marks": 197248,
+  "shops": 200824896
+ }
+}

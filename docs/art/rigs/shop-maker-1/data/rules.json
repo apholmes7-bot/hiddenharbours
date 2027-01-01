@@ -1,0 +1,25 @@
+{
+  "about": "The rules of a shop floor in plain data, in the placing tool's own words. lib/placing.cjs is a small reading of them; data/rooms.json tries them.",
+  "squares": "One metre. [column, row]: column 0 is west, row 0 is by the street.",
+  "arrow": "A piece lies from its first square along its arrow; its depth goes to the arrow's right, toward its front. Example: a 2 x 1 table with its first square at [1, 3] and its arrow right covers [1, 3] and [2, 3]; before it are [1, 2] and [2, 2], behind it [1, 4] and [2, 4].",
+  "headingOfArrow": { "right": 0, "down": 6, "left": 4, "up": 2 },
+  "headingNote": "The pictures count headings in eighths of a turn counter-clockwise, 0 looks south to the camera, 2 east, 4 north, 6 west. The arrow's quarter turns go clockwise. Example: arrow down, the front looks west, picture 6. In a building that lies at heading b itself, the picture is (heading of the arrow + b) mod 8.",
+  "impossible": {
+    "outside": "a square of the piece, or a square it needs, lies outside the floor",
+    "overlap": "two standing pieces on one square",
+    "door": "something stands on the door's square (a mat may)",
+    "on-free-square": "something stands on a square that another piece needs by itself",
+    "wrong-place": "a till that is not on a counter, or a wall piece with no wall behind it"
+  },
+  "poor": {
+    "guest-cannot-reach": "no way for a guest from the door to a shelf, a seat or the till. The guest shakes their head and goes",
+    "keeper-cannot-reach": "no way for staff from the door to a place where they work. Goods stay out, dishes stay dirty",
+    "through-chairs": "the only way leads past chairs, one person at a time. Guests wait, and look impatient",
+    "no-queue": "the second square before the till is taken. The queue has no place inside",
+    "no-free-side": "all sides of a table, a barrel or a bin are taken. Nobody can serve there, the chairs stay empty",
+    "guests-behind-counter": "guests can walk round behind the till. Put a flap in the gap"
+  },
+  "wide": { "1": "one square all the way: enough to walk", "2": "two squares from the door to the till: two people pass in comfort. Never a fault, only a little quicker" },
+  "queue": { "before": "shop.till", "squares": [[0, 1], [0, 2]], "named": "[along, side] from the till's square" },
+  "moods": { "guest-cannot-reach": "idle, then walks out", "through-chairs": "impatientStanding", "no-queue": "impatientStanding, outside the door", "no-free-side": "waitSeated, then impatientSeated", "fine": "happySeated, happyStanding" }
+}

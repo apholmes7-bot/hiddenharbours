@@ -1,6 +1,7 @@
 # Shop maker 1
 
-Shops for every region, made from a short list of choices: outside and bare room, at any of eight headings. Step 1 of 4.
+Shops for every region, made from a short list of choices: outside and bare room, the fittings
+that stand in it, and the rules for laying them out. It is the art and the data behind the editor the player uses in the game.
 Look at `review/01-a-shop-in-every-region.png` first.
 
 ## Use
@@ -34,6 +35,37 @@ Headings: eighths of a turn, counter-clockwise from above; 0 shows the front to 
 - **Light:** `lamps` and `at.bulb`. Nothing shines while a shop is to let. The night light is a picture of its own.
 - **Mirrored pictures:** none; the door and the light would be on the wrong side.
 
+## Fittings
+
+24 pieces in `parts/fittings.js`; `manifest.json` has size, pivot, squares, free squares, tops and memory for each, `pictures/` the strips.
+
+- **A strip:** eight cells, headings 0 to 7. One cell size and one pivot for all finishes, states and goods of a piece. None is mirrored.
+- **Finishes:** worn, plain, handsome. The till and the coat pegs have one.
+- **Goods:** strips of their own, laid over the piece at the same pivot. Three rows: a few, half, full. Empty has no picture. The cold counter takes fish only.
+- **Which heading:** 0 looks south to the camera, 2 east, 4 north, 6 west. The editor's arrow right, down, left, up is heading 0, 6, 4, 2.
+  Example: arrow down, the front looks west, picture 6. If the building itself lies at heading 1, add 1: picture 7.
+- **Free squares** (`free`): counted as the arrow points right, in the placing tool's words. Goods go in and out from `Customer` and `Keeper` squares,
+  at the heights in `tops`. Repairs and cleaning: `Mend` and `Work`.
+- **Tables with guests:** show the state `bare` and the chairs (`kitchenChair` of `home-furniture-1`) by themselves, so that a guest sits between them.
+- **Lights:** no fitting here has a lamp. Lamps come from `home-furniture-1`, the bulb from the room.
+- **Not redrawn:** chair, stool, rug, door mat, plant, floor lamp, table lamp and hanging lamp are `home-furniture-1`; listed in the manifest under `borrowed`.
+
+## Rules
+
+`data/rules.json` holds them in words, `lib/placing.cjs` is a small reading of them, `data/rooms.json` has 20 rooms with the answer expected.
+The editor refuses only what is **impossible**. A **poor** layout is allowed, and guests show it.
+A piece two squares deep grows from its first square toward its front. `staffWays` is for the Big Pot's narrow strip, which is not a square.
+
+## Marks
+
+`mark.fits`, `mark.no`, `mark.stand`, `mark.way`, `mark.cut`, `mark.arrow`: what the editor lays on the floor, in `pictures/` too.
+
+## Memory
+
+Uncompressed: all fittings with all finishes and goods 19.5 MB, all marks 0.2 MB. A shop, to let and clean, outside and room, all eight headings: 16 MB
+(small), 25 to 29 MB (middle), 36 MB (large). A shop that never turns needs one cell of each strip, an eighth of that.
+Only each region's own size is baked. Other sizes and colours are drawn from the short list.
+
 ## Reused
 
 Palette, roofs, glass painter and drawing from The Big Pot's kit (`shops-you-fit-out-1`) and the kits it loads. None of their files changed.
@@ -42,10 +74,13 @@ Palette, roofs, glass painter and drawing from The Big Pot's kit (`shops-you-fit
 
 ```
 node checks/check.cjs 1    # half the regions; 2 is the other half; each rule is also tried on a spoilt copy
+node checks/pieces.cjs    # fittings, pictures, rules and sample rooms
+node bake.cjs             # pictures and manifest
 node review/sheets.cjs
 ```
 
-## Not done yet
+## Stand-ins and limits
 
-The fittings, the laying out on squares, the signs of good and bad business, the two scenes. Pictures are not baked yet.
-"A far port" is a stand-in for ports that have no look of their own. Nothing has been loaded in the game.
+- "A far port" stands for ports that have no look of their own.
+- The screens in sheet 08 are drawings of the editor, not the editor. Words and lettering are the game's to choose.
+- Nothing has been loaded in the game.
