@@ -67,6 +67,9 @@ namespace HiddenHarbours.Player
                  "instance.")]
         [SerializeField] private string _id;
 
+        [Tooltip("Its picture, when it has a door to open. Empty for an open rack.")]
+        [SerializeField] private StowagePicture _picture;
+
         private readonly List<CarriableTool> _stowed = new List<CarriableTool>();
         private CarryHands _hands;
         private string _resolvedId;
@@ -160,6 +163,7 @@ namespace HiddenHarbours.Player
             tool.gameObject.SetActive(false);   // in the rack, out of the interact registry
             _stowed.Add(tool);
             Remember(tool);
+            if (_picture != null) _picture.Open(true);
             return StowRefusal.None;
         }
 
@@ -196,6 +200,7 @@ namespace HiddenHarbours.Player
             }
 
             _stowed.RemoveAt(last);
+            if (_picture != null) _picture.Open(UsedSlots > 0);
             taken = tool;
             return CarryRefusal.None;
         }
