@@ -49,6 +49,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _close = CloseMeters;
             FilmClose(film);
             int frame = 0;
+            if (_runner == null) _runner = new GameObject("FilmRunner").AddComponent<FilmRunner>();   // no film asked for: still watched
             _runner.Watch = () =>
             {
                 Vector2 feet = who.transform.position;
