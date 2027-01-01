@@ -106,6 +106,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.CookingStationDef", new[] { "cooking_station" } },
             { "HiddenHarbours.Core.CropDef", new[] { "crop" } },
             { "HiddenHarbours.Core.CurlingBreakerSiteDef", new[] { "breaker_site" } },
+            { "HiddenHarbours.Core.DemoFerryDef", new[] { "demo_ferry" } },
             { "HiddenHarbours.Core.DwellingMeshDef", new[] { "dwelling" } },
             { "HiddenHarbours.Core.FarmPlotDef", new[] { "plot" } },
             { "HiddenHarbours.Core.FishingLineDef", new[] { "fishing_line" } },
