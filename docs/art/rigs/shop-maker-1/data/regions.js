@@ -1,0 +1,16 @@
+/* The look of a shop in every region. Data only: a new region is a new row, and a row can be changed without touching the maker.
+   form   gable: its roof shows; false: a board front hides the roof; block: flat roof behind a parapet
+   size   the size most at home there; every region can have all three. Colours are names of ramps in the shared palette */
+(function (root) {
+  'use strict';
+  root.ShopRegions = {
+    'region.st_peters': { name: 'St Peters Island', size: 'small', form: 'gable', floors: 1, wall: 'shingle', body: 'syShing', trim: 'syCream', roof: 'nmRoofBrown', door: 'spGreen', board: 'syPine', awning: null, base: 'spStone', floor: 'boards', floorMat: 'spWood', low: 'sySage', up: 'syButter', bodies: ['syShing', 'spDrift', 'syBarn', 'sySage'] },
+    'region.coddle_cove': { name: 'Coddle Cove', size: 'small', form: 'gable', floors: 1, wall: 'board', body: 'spBlue', trim: 'spWhite', roof: 'nmRoofCedar', door: 'sfYel', board: 'sfNavy', awning: null, base: 'spStone', floor: 'boards', floorMat: 'spDrift', low: 'spBlue', up: 'syCream', bodies: ['spBlue', 'spWhite', 'spSage', 'syBarn'] },
+    'region.rice_point': { name: 'Rice Point', size: 'small', form: 'gable', floors: 1, wall: 'board', body: 'spDrift', trim: 'spWhite', roof: 'spTin', door: 'spRed', board: 'spRed', awning: null, base: 'spTar', floor: 'boards', floorMat: 'tvBark', low: 'spDrift', up: 'spLinen', bodies: ['spDrift', 'spRed', 'spGrey', 'spTeal'] },
+    'region.nine_mile_creek': { name: 'Nine Mile Creek', size: 'middle', form: 'false', floors: 1, wall: 'brick', body: 'syBrick', trim: 'syCream', roof: 'nmRoofSlate', door: 'sfNavy', board: 'sfNavy', awning: ['syCream', 'sfNavy'], base: 'spStone', floor: 'check', floorMat: 'syCream', low: 'tvBlue', up: 'syCream', bodies: ['syBrick', 'spCream', 'tvSage', 'hfTeal'] },
+    'region.cumberland': { name: 'Cumberland', size: 'middle', form: 'gable', floors: 1, wall: 'clap', body: 'syButter', trim: 'spWhite', roof: 'nmRoofGreen', door: 'syPine', board: 'syPine', awning: ['spWhite', 'sfGreen'], base: 'spStone', floor: 'boards', floorMat: 'tvPine', low: 'spWhite', up: 'sfMint', bodies: ['syButter', 'spWhite', 'sfMint', 'sfPink'] },
+    'region.finnigans_landing': { name: "Finnigan's Landing", size: 'large', form: 'block', floors: 2, wall: 'brick', body: 'syBrick', trim: 'sfStone', roof: 'nmTar', door: 'syPine', board: 'syPine', awning: ['syCream', 'syPine'], base: 'sfStone', floor: 'check', floorMat: 'sfTile', low: 'tvWalnut', up: 'syCream', bodies: ['syBrick', 'sfStone', 'hfTeal', 'syCream'] },
+    'region.new_scotland': { name: 'New Scotland', size: 'middle', form: 'gable', floors: 2, wall: 'clap', body: 'hfTeal', trim: 'spWhite', roof: 'nmRoofSlate', door: 'sfOrange', board: 'sfInk', awning: null, base: 'sfStone', floor: 'boards', floorMat: 'tvWalnut', low: 'hfTeal', up: 'spLinen', bodies: ['hfTeal', 'spTar', 'syPine', 'syBarn'] },
+    'region.far_port': { name: 'A far port', size: 'large', form: 'block', floors: 2, wall: 'plaster', body: 'sfCream', trim: 'spWhite', roof: 'nmTar', door: 'sfTeal', board: 'sfTeal', awning: ['spWhite', 'sfOrange'], base: 'sfStone', floor: 'check', floorMat: 'sfFloorT', low: 'sfTeal', up: 'sfCream', bodies: ['sfCream', 'sfPink', 'hfSky', 'syButter'] },
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
