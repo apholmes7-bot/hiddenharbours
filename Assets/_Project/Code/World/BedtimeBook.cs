@@ -51,7 +51,10 @@ namespace HiddenHarbours.World
                     : string.Format(opening.Saving, balance, MoneyFormat.Balance(sale.Price - money));
 
             if (save.Current.RepairedBoats.Contains(sale.BoatId))
-                return balance + "   " + (flags.Get(SlipDoryStory.OnTheSlipFlag) ? opening.Launch : nextGoal);
+            {
+                string next = flags.Get(SlipDoryStory.OnTheSlipFlag) ? opening.Launch : nextGoal;
+                return string.IsNullOrEmpty(next) ? balance : balance + "   " + next;   // after the word: the money alone
+            }
 
             foreach (var job in opening.Jobs)
                 if (job.Gift != null && !job.Gift.Used(flags)) return balance + "   " + job.NextJob;

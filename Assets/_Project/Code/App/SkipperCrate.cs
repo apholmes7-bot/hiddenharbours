@@ -14,6 +14,8 @@ namespace HiddenHarbours.App
         readonly Vector3 _scale;
         CarryAnchorTableDef.LoadTrack _track;
         float _heading;
+        /// <summary>Between her hands as last drawn with a crate, in the world (for tests and plates).</summary>
+        public Vector2 Hands { get; private set; }
         public int Grade { get; private set; } = -1;
         public IFigureLoadMesh DeckMesh { get; set; }
         public string State => _track?.State;
@@ -70,6 +72,7 @@ namespace HiddenHarbours.App
             var f = _track.Frames[drawnFrame];
             var row = Sockets;
             var grip = TwoHandCarryClips.GripInFigure(left, right, in row, false);
+            Hands = figure.MultiplyPoint3x4(grip);
             var centre = f.Ground ? f.Centre : grip + f.Centre - (f.Left + f.Right) * 0.5f;
             if (DeckMesh != null && DeckMesh.Hold(figure * Matrix4x4.TRS(centre,
                     Quaternion.LookRotation(f.Up, f.Forward), Vector3.one), _def.HeldCrateSize))

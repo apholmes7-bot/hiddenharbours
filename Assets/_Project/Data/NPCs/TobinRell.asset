@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Tobin Rell
   Kind: 0
   Dialogue: {fileID: 11400000, guid: e64aa135469265e40a78cc3a73ff078e, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_tobin
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: f3657961f354440449d7042493e9c2f4, type: 2}
   Gifts:

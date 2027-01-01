@@ -755,5 +755,198 @@ namespace HiddenHarbours.Tests.EditMode
             deck.ClearPot();
             Assert.AreEqual(1, BaitCount(_save, _bait.Id), "setting her charges no further bait");
         }
+
+        // ---- the save (v36, ADR 0072) ------------------------------------------------------------
+
+        private const string Dory = "boat.dory", Punt = "boat.punt";
+
+        /// <summary>A full pot of four, with shorts and hens among them, on the dory's deck.</summary>
+        private (PotDeckWorkController deck, FakeHold hold) AFullPotAboard()
+        {
+            _save.OwnedBoats = new List<string> { Dory, Punt };
+            _save.ActiveHullId = Dory;
+            PotLocker.AddOwned(_save, _trap.Id, 3);
+            _trap.CapacityUnits = 4;
+            _deckDef.SpeciesRules[0].MinKeepSizeMm = 90f;
+            _deckDef.SpeciesRules[0].CanBeBerried = true;
+            _deckDef.SpeciesRules[0].BerriedChance01 = 0.3f;
+            GrantBait(2);
+            var svc = MakeService();
+            svc.PlaceTrap(_trap, _bait, new Vector2(1f, 1f), "region.st_peters");
+            _clock.Seconds = PlaceTime + SoakSpan * 6;
+            var hold = new FakeHold { Capacity = 20 };
+            var haul = MakeHaul(svc, hold, new Vector2(1f, 1f));
+            HaulToSurface(haul);
+            var deck = DeckOf(haul);
+            deck.OnControlModeChanged(new ControlModeChanged(ControlMode.OnDeck));
+            Assert.AreEqual(4, deck.Pot.Animals.Count);
+            return (deck, hold);
+        }
+
+        /// <summary>The game is saved and closed, and loaded into a boat and a hold that know nothing of it.</summary>
+        private (TrapHaulController haul, FakeHold hold) CloseAndOpen(PotDeckWorkController deck)
+        {
+            deck.KeepInSave();   // what the edge before every save does
+            _save = SaveSerialization.FromJson(SaveSerialization.ToJson(_save));
+            GameServices.Save = new FakeSaveService(_save);
+            var hold = new FakeHold { Capacity = 20 };
+            var haul = MakeHaul(MakeService(), hold, new Vector2(1f, 1f));
+            haul.OnGameLoaded(new GameLoaded());
+            return (haul, hold);
+        }
+
+        private static void SameAnimals(DeckPot was, DeckPot now)
+        {
+            Assert.AreNotSame(was, now);
+            Assert.AreEqual(was.InstanceId, now.InstanceId);
+            Assert.AreEqual(was.RegionId, now.RegionId);
+            Assert.AreEqual(was.HaulDate, now.HaulDate, "what is in season is read from the day she was hauled");
+            Assert.AreEqual(was.Baited, now.Baited);
+            Assert.AreSame(was.LoadedBait, now.LoadedBait);
+            Assert.AreEqual(was.Animals.Count, now.Animals.Count);
+            for (int i = 0; i < was.Animals.Count; i++)
+            {
+                DeckPot.Animal a = was.Animals[i], b = now.Animals[i];
+                Assert.AreEqual((a.Item.SpeciesId, a.Item.WeightKg, a.Item.BaseValue, a.SizeMm, a.Berried, a.Keeper),
+                                (b.Item.SpeciesId, b.Item.WeightKg, b.Item.BaseValue, b.SizeMm, b.Berried, b.Keeper), "animal " + i);
+                Assert.AreEqual((a.Fate, a.GrabAttempts, a.DeckSlot), (b.Fate, b.GrabAttempts, b.DeckSlot), "how far he got with " + i);
+            }
+        }
+
+        private static void WorkToTheEnd(PotDeckWorkController deck)
+        {
+            for (int i = 0; i < 40 && (deck.Pot.InPotCount > 0 || deck.Pot.OnDeckCount > 0); i++) Work(deck, 3f);
+            Assert.AreEqual(0, deck.Pot.InPotCount + deck.Pot.OnDeckCount, "she is worked out");
+        }
+
+        [Test]
+        public void ThePotOnDeck_ComesBackAsItWas_FromEveryPointOfTheWork([Values(0, 1, 2, 3, 4, 5, 6)] int holds)
+        {
+            var (deck, hold) = AFullPotAboard();
+            for (int i = 0; i < holds && (deck.Pot.InPotCount > 0 || deck.Pot.OnDeckCount > 0); i++) Work(deck, 3f);
+            int stowed = hold.UsedUnits;
+            var (haul, after) = CloseAndOpen(deck);
+            var back = DeckOf(haul);
+            Assert.IsTrue(back.HasPotAboard);
+            SameAnimals(deck.Pot, back.Pot);
+            Assert.AreEqual(0, after.UsedUnits, "nothing of hers is stowed by the load");
+            Assert.AreEqual(0, _save.PlacedTraps.Count, "and she is not in the water too");
+            Assert.AreEqual(1, back.CountAboardOf(_trap.Id));
+
+            // Worked to the end, both give him the same: nothing lost, nothing twice.
+            WorkToTheEnd(deck);
+            WorkToTheEnd(back);
+            Assert.AreEqual(hold.UsedUnits, stowed + after.UsedUnits);
+            for (int i = 0; i < after.UsedUnits; i++)
+                Assert.AreEqual(hold.Items[stowed + i].WeightKg, after.Items[i].WeightKg);
+        }
+
+        [Test]
+        public void ABaitedPot_IsStillBaitedAfterALoad_AndTheLoadDoesNotBringHerBackOnceSheIsGone()
+        {
+            var (deck, _) = AFullPotAboard();
+            WorkToTheEnd(deck);
+            Work(deck, 1.2f);
+            Assert.IsTrue(deck.Pot.ReadyToSet);
+            int bait = BaitCount(_save, _bait.Id);
+            var (haul, _) = CloseAndOpen(deck);
+            var back = DeckOf(haul);
+            Assert.IsTrue(back.Pot.ReadyToSet);
+            Assert.AreSame(_bait, back.Pot.LoadedBait);
+            Assert.AreEqual(bait, BaitCount(_save, _bait.Id));
+
+            back.AutoResolvePot();                  // squared away: the bait is his again, the deck clear
+            Assert.AreEqual(bait + 1, BaitCount(_save, _bait.Id));
+            Assert.IsEmpty(_save.DeckPots);
+            var (again, _) = CloseAndOpen(back);
+            Assert.IsFalse(again.TryGetComponent(out PotDeckWorkController _), "a clear deck needs no deck work");
+        }
+
+        [Test]
+        public void EachBoat_KeepsThePotOnHerOwnDeck_AndBothCountAmongHis()
+        {
+            var (deck, _) = AFullPotAboard();
+            Work(deck, 3f);
+            deck.KeepInSave();
+            DeckPotDto hers = SaveSerialization.FromJson(SaveSerialization.ToJson(_save)).DeckPots[0];
+            hers.BoatId = Punt;
+            hers.InstanceId = "the punt's";
+            DeckPotRows.Write(_save, hers);
+            var haul = deck.GetComponent<TrapHaulController>();
+            for (int i = 0; i < 2; i++)
+            {
+                Assert.AreEqual(2, haul.GetComponent<PotDeckWorkController>().CountAboardOf(_trap.Id));
+                haul.ChangeBoats(Punt);
+                Assert.AreEqual("the punt's", DeckOf(haul).Pot.InstanceId);
+                Assert.AreEqual(2, DeckOf(haul).CountAboardOf(_trap.Id));
+                haul.ChangeBoats(Dory);
+                Assert.AreEqual(1, DeckOf(haul).Pot.OnDeckCount + DeckOf(haul).Pot.ReturnedCount, "as far as he had got with hers");
+                Assert.AreNotEqual("the punt's", DeckOf(haul).Pot.InstanceId);
+                haul = CloseAndOpen(DeckOf(haul)).haul;
+            }
+        }
+
+        [Test]
+        public void AnotherBoatGivenToHim_TakesThePotAlong_AndNoDeckHoldsTwo()
+        {
+            var (deck, hold) = AFullPotAboard();
+            var haul = deck.GetComponent<TrapHaulController>();
+            DeckPot pot = deck.Pot;
+            haul.ComeWith(Punt);
+            Assert.AreSame(pot, deck.Pot);
+            Assert.AreEqual(1, _save.DeckPots.Count);
+            Assert.IsNotNull(DeckPotRows.Find(_save, Punt));
+
+            DeckPotDto dorys = SaveSerialization.FromJson(SaveSerialization.ToJson(_save)).DeckPots[0];
+            dorys.BoatId = Dory;
+            dorys.InstanceId = "the dory's";
+            DeckPotRows.Write(_save, dorys);
+            int keepers = 0;
+            foreach (DeckPot.Animal a in pot.Animals) if (a.Keeper) keepers++;
+            haul.ComeWith(Dory);
+            Assert.AreEqual("the dory's", deck.Pot.InstanceId);
+            Assert.AreEqual(keepers, hold.UsedUnits, "the one he brought is squared away, her keepers stowed");
+            Assert.AreEqual(1, _save.DeckPots.Count);
+        }
+
+        [Test]
+        public void ALoad_NeverCarriesThePotIntoAnotherGame()
+        {
+            var (deck, hold) = AFullPotAboard();
+            var other = SaveMigration.NewGame();
+            other.OwnedBoats = new List<string> { Dory };
+            other.ActiveHullId = Dory;
+            SaveData mine = _save;
+            GameServices.Save = new FakeSaveService(other);
+            deck.KeepInSave();
+            Assert.IsEmpty(other.DeckPots);
+            deck.GetComponent<TrapHaulController>().OnGameLoaded(new GameLoaded());
+            Assert.IsFalse(deck.HasPotAboard);
+            Assert.AreEqual(0, hold.UsedUnits, "nor her catch");
+            Assert.IsEmpty(other.DeckPots);
+            Assert.AreEqual(1, mine.DeckPots.Count, "and she is still in her own");
+        }
+
+        [Test]
+        public void EveryOlderSave_HasNoPotOnDeck_AndBrokenRowsAreDropped()
+        {
+            for (int version = 0; version < 36; version++)
+            {
+                SaveData old = SaveSerialization.FromJson("{\"SchemaVersion\":" + version + ",\"ActiveHullId\":\"" + Dory + "\"}");
+                Assert.IsNotNull(old.DeckPots, "from " + version);
+                Assert.IsEmpty(old.DeckPots, "from " + version);
+            }
+            SaveData save = SaveMigration.NewGame();
+            save.OwnedBoats = new List<string> { Dory, Punt };
+            save.PlacedTraps.Add(new PlacedTrapDto { InstanceId = "set", TrapDefId = _trap.Id });
+            DeckPotDto Row(string boat, string id, string trap = "trap.lobster") => new DeckPotDto { BoatId = boat, InstanceId = id, TrapDefId = trap };
+            save.DeckPots = new List<DeckPotDto> { null, Row("", "a"), Row(Dory, ""), Row(Dory, "a", ""), Row("boat.not_his", "a"),
+                Row(Dory, "set"), Row(Dory, "one"), Row(Dory, "two"), Row(Punt, "three") };
+            save.DeckPots[8].Animals = null;
+            SaveMigration.Migrate(save);
+            Assert.AreEqual(2, save.DeckPots.Count);
+            Assert.AreEqual("one", DeckPotRows.Find(save, Dory).InstanceId);
+            Assert.IsNotNull(DeckPotRows.Find(save, Punt).Animals);
+        }
     }
 }

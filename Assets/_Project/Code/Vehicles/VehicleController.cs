@@ -305,6 +305,10 @@ namespace HiddenHarbours.Vehicles
             ClearImplementHandling();   // nor her forks' load
             _steer = 0f;
             _speed = 0f;
+            _throughPlants.Reset();
+            Slide = null;               // another machine, another slide
+            Jump = null;
+            TrackEdges = null;
             _leftTrackOdometerMeters = 0f;
             _rightTrackOdometerMeters = 0f;
             LeftTrackSpeedMetersPerSecond = 0f;
@@ -350,17 +354,34 @@ namespace HiddenHarbours.Vehicles
 
             // The envelope she is driving in, NARROWED by whatever her turn is spending — so the
             // wheel is moved first and the trade is priced against where the stick actually is.
-            DriveEnvelope envelope = SkidNarrowed(Envelope);
+            DriveEnvelope envelope = ThroughPlants(SkidNarrowed(Envelope), deltaTime);
 
-            _speed = StepSpeed(_speed, Throttle, Brake, in envelope, deltaTime);
+            if (!InAir) _speed = StepSpeed(_speed, Throttle, Brake, in envelope, deltaTime);   // no wheel pushes on air
             _speed = GroundSpeed(_speed, in envelope);
             _speed = EdgeSpeed(_speed, in envelope);
             if (Ball != null && Ball.Hold(_speed)) _speed = 0f;
 
             // THE WALLS LAST, once everything else has had its say about how fast she goes: her speed after
             // this is the ground she really covers, so the odometer, the wheels and the needle all agree.
-            bool atWall = MeetsWall(in envelope, deltaTime, out VehicleWallContact.Step contact);
-            if (atWall) _speed = contact.Speed;
+            float yaw = YawRateDegreesPerSecond;
+            Vector2 travel = transform.up;
+            if (InAir) Fly(ref yaw, ref travel);
+            else StepSlide(in envelope, deltaTime, ref yaw, ref travel);
+            Vector2 nudge = StepTrackEdge(deltaTime, ref yaw, ref travel);
+            float pace = _speed;
+            Vector2 going = travel;
+            if (nudge != Vector2.zero)
+            {
+                Vector2 both = travel * _speed + nudge, at = _rb != null ? _rb.position : (Vector2)transform.position;
+                if (_vehicle.Mesh != null && both != Vector2.zero && StaysDry(at, transform.up, both * deltaTime))
+                {
+                    pace = both.magnitude;
+                    going = both / pace;
+                }
+            }
+            float met = _speed;
+            bool atWall = MeetsWall(in envelope, deltaTime, yaw, going, pace, out VehicleWallContact.Step contact);
+            if (atWall) { _speed = nudge == Vector2.zero ? BackOffWood(met, contact.Speed) : Mathf.Clamp(_speed, -Mathf.Abs(contact.Speed), Mathf.Abs(contact.Speed)); _slideDegrees = 0f; }
 
             _odometerMeters += _speed * deltaTime;
             StepTrackOdometers(deltaTime);
@@ -371,15 +392,16 @@ namespace HiddenHarbours.Vehicles
             {
                 _rb.linearVelocity = contact.Shift / deltaTime;
                 _rb.angularVelocity = contact.TurnDegrees / deltaTime;
+                StepJump(contact.Shift, deltaTime);
                 HoldInside(deltaTime);
                 return;
             }
 
-            float yaw = YawRateDegreesPerSecond;
             _rb.linearVelocity = _vehicle.Mesh != null && _vehicle.Mesh.SteersAtTheRear
                 ? RearSteerBodyVelocity(_vehicle.Mesh, yaw)
-                : (Vector2)transform.up * _speed;
+                : going * pace;
             _rb.angularVelocity = yaw;
+            StepJump(_rb.linearVelocity * deltaTime, deltaTime);
             HoldInside(deltaTime);
         }
 
@@ -390,15 +412,16 @@ namespace HiddenHarbours.Vehicles
         /// <para>A slide carries her sideways, which the land gate never looks at (it reads along her nose), so
         /// one that would take an axle off dry ground is refused here: the water's edge keeps its rule.</para>
         /// </summary>
-        private bool MeetsWall(in DriveEnvelope envelope, float deltaTime, out VehicleWallContact.Step contact)
+        private bool MeetsWall(in DriveEnvelope envelope, float deltaTime, float yaw, Vector2 travel, float speed, out VehicleWallContact.Step contact)
         {
             contact = default;
-            if (!_vehicle.StopsAtWalls) return false;
+            bool woodOnly = !_vehicle.StopsAtWalls;
+            if (woodOnly && !IsRidden) return false;
 
             Vector2 at = _rb != null ? _rb.position : (Vector2)transform.position;
             Vector2 nose = transform.up;
-            if (!VehicleWallContact.TryStep(_vehicle, transform, at, nose, _speed, YawRateDegreesPerSecond,
-                                            envelope.CeilingFor(_speed), deltaTime, out contact)) return false;
+            if (!VehicleWallContact.TryStep(_vehicle, transform, at, nose, travel, speed, yaw,
+                                            envelope.CeilingFor(speed), deltaTime, out contact, woodOnly)) return false;
 
             if (Kind != VehicleKind.AmphibiousVehicle && !StaysDry(at, nose, contact.Shift)) contact = default;
             return true;

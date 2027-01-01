@@ -53,6 +53,9 @@ namespace HiddenHarbours.Boats
                  "one big buy can't stop the clock for days). 0 = this container can't take ice at all.")]
         public int MaxIceUnits = 4;
 
+        [Tooltip("The supply one unit of its ice is: a bag of it is poured in.")]
+        public string IceSupplyId = "supply.ice";
+
         [Min(0f)]
         [Tooltip("Reach from the pictured container at which the deck interact verb can work its lid.")]
         public float LidReachMeters = 1.2f;
@@ -107,6 +110,37 @@ namespace HiddenHarbours.Boats
         [Tooltip("Full, same facings. Empty or a missing facing falls back to the part-full, then the empty picture.")]
         public Sprite[] StandingFullSprites;
 
+        [Header("Standing on her deck, with its lid (the ice box of a small boat)")]
+        [Tooltip("Which way it stands on the deck of a hull that carries it, degrees clockwise from her bow (0 = across her).")]
+        public float AboardBearingDegrees;
+
+        [Tooltip("The pictures aboard, eight facings each, clockwise from north: shut, open and empty, the same on ice, then " +
+                 "for every look few, half, full and brim, each dry and on ice, and last the lid leaning and the lid off. " +
+                 "Written by Hidden Harbours > Art > Build the Ice Box Aboard. Empty = nothing is drawn aboard.")]
+        public Sprite[] AboardSprites = System.Array.Empty<Sprite>();
+
+        [Tooltip("What its catch looks like in it, in the order of the pictures. The look most of the catch has is shown; " +
+                 "a species in no list has the first.")]
+        public AboardLook[] AboardLooks = System.Array.Empty<AboardLook>();
+
+        [Tooltip("For each facing: whether the lid leaning on the bow side is drawn over the box (true) or under it.")]
+        public bool[] LidOverBox = System.Array.Empty<bool>();
+
+        [Tooltip("Half its length and half its width on the deck (m). Nothing is set down in it.")]
+        public Vector2 AboardHalfSizeMeters = new Vector2(0.4f, 0.25f);
+
+        [Min(0f)]
+        [Tooltip("How high the lid lies on it (m).")]
+        public float LidHeightMeters = 0.2f;
+
+        [Min(0f)]
+        [Tooltip("How far from its middle the lid stands when it leans on it (m).")]
+        public float LidLeansMeters = 0.33f;
+
+        [Min(0f)]
+        [Tooltip("How long the lid is on its way between the box and the deck beside it, once the hand has it (s).")]
+        public float LidTravelSeconds = 0.24f;
+
         [Tooltip("Left hand grip, metres from the pivot (x across, y along the ground, z up), for a carrier " +
                  "standing at the +y side and facing it. For the two-hand carry pose when that art lands.")]
         public Vector3 GripLeftMeters;
@@ -120,6 +154,43 @@ namespace HiddenHarbours.Boats
         /// <summary>True when it can be picked up: hands, a capacity and the empty standing pictures.</summary>
         public bool IsLiftable => HandsNeeded > 0 && CarryCapacityUnits > 0
                                   && StandingEmptySprites != null && StandingEmptySprites.Length == StandingFacings;
+
+        /// <summary>The fills each look is drawn in: few, half, full, brim.</summary>
+        public const int AboardFills = 4;
+
+        /// <summary>How many pictures <see cref="AboardSprites"/> must have for its looks.</summary>
+        public int AboardPictureCount => (3 + AboardLooks.Length * AboardFills * 2 + 2) * StandingFacings;
+
+        /// <summary>True when it can be drawn on a deck, whatever is in it.</summary>
+        public bool HasAboardPictures => AboardSprites != null && AboardLooks != null && AboardLooks.Length > 0
+                                         && AboardSprites.Length == AboardPictureCount
+                                         && LidOverBox != null && LidOverBox.Length == StandingFacings;
+
+        /// <summary>The box shut.</summary>
+        public Sprite AboardShut(int facing) => AboardSprites[Facing(facing)];
+
+        /// <summary>The box open: <paramref name="fill"/> 0 = nothing in it, then few, half, full, brim.</summary>
+        public Sprite AboardOpen(int fill, int look, bool ice, int facing)
+        {
+            int state = fill <= 0 ? 1 : 3 + (look * AboardFills + Mathf.Min(fill, AboardFills) - 1) * 2;
+            return AboardSprites[(state + (ice ? 1 : 0)) * StandingFacings + Facing(facing)];
+        }
+
+        /// <summary>The lid leaning against its bow side.</summary>
+        public Sprite LidLeaning(int facing) => AboardSprites[AboardSprites.Length - 2 * StandingFacings + Facing(facing)];
+
+        /// <summary>The lid by itself, lying level.</summary>
+        public Sprite LidOff(int facing) => AboardSprites[AboardSprites.Length - StandingFacings + Facing(facing)];
+
+        private static int Facing(int facing) => ((facing % StandingFacings) + StandingFacings) % StandingFacings;
+
+        /// <summary>Which look a species has in it.</summary>
+        public int LookOf(string speciesId)
+        {
+            for (int i = 0; i < AboardLooks.Length; i++)
+                if (System.Array.IndexOf(AboardLooks[i].SpeciesIds, speciesId) >= 0) return i;
+            return 0;
+        }
 
         /// <summary>True when it takes a catch of <paramref name="speciesId"/>: always with no list, else only the
         /// listed species (ordinal match on the stable id).</summary>
@@ -161,6 +232,16 @@ namespace HiddenHarbours.Boats
         }
 
         private static Sprite At(Sprite[] sprites, int i) => sprites != null && i < sprites.Length ? sprites[i] : null;
+    }
+
+    /// <summary>One look of the catch in a container on deck, and the species that have it.</summary>
+    [System.Serializable]
+    public struct AboardLook
+    {
+        [Tooltip("The name the pictures were drawn under.")]
+        public string Name;
+        [Tooltip("Species ids (fish.*).")]
+        public string[] SpeciesIds;
     }
 
     /// <summary>The three standing pictures of a container lifted by hand.</summary>

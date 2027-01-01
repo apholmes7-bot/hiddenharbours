@@ -102,6 +102,10 @@ namespace HiddenHarbours.Boats
             /// whenever <see cref="BoatVisualDef.HasOarSheets"/> and a controller are both present.</summary>
             public bool SkipOars;
 
+            /// <summary>Draw the oars shipped on a boat with no controller to row her: one of the player's
+            /// boats that is not in use. Default (false) leaves such a boat without them.</summary>
+            public bool OarsAtRest;
+
             /// <summary>
             /// Force a rendering variant regardless of what <see cref="BoatVisualDef.Variant"/> says —
             /// the dev A/B toggle's channel (ADR 0022 phase 4: the lobster boat is the one hull with
@@ -480,7 +484,7 @@ namespace HiddenHarbours.Boats
             if (motorGoesMesh) motorLayer = WireMotorMeshes(root, child, visual, boat);
             else RemoveMotorMeshes(root, child);
 
-            if (!options.SkipOars && boat != null && oarsGoMesh) WireOarMeshes(root, child, visual, boat, motorLayer);
+            if (!options.SkipOars && (boat != null || options.OarsAtRest) && oarsGoMesh) WireOarMeshes(root, child, visual, boat, motorLayer);
             else RemoveOarMeshes(root, child);
 
             // Her helm bar (a jetski's handlebars) installs with no controller too: unmanned, dead ahead.

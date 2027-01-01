@@ -151,6 +151,19 @@ namespace HiddenHarbours.Core
             BoatId = boatId; PricePaid = pricePaid;
             DeliveryBerthId = deliveryBerthId ?? "";
             Counterparty = counterparty;
+            KeepsHerPlace = false;
+        }
+
+        /// <summary>True for a boat bought where she lies while the player has another in use: she is his from
+        /// now on and stays there, and the boat in use does not change.</summary>
+        public readonly bool KeepsHerPlace;
+
+        public BoatPurchased(string boatId, int pricePaid, TradeCounterparty counterparty, bool keepsHerPlace)
+        {
+            BoatId = boatId; PricePaid = pricePaid;
+            DeliveryBerthId = "";
+            Counterparty = counterparty;
+            KeepsHerPlace = keepsHerPlace;
         }
     }
 
@@ -173,9 +186,13 @@ namespace HiddenHarbours.Core
         /// authored framing standing, which is the pre-ruling behaviour.</summary>
         public readonly float HullLengthMeters;
 
+        /// <summary>He is only a passenger on her: the camera frames her, and she is not his boat.</summary>
+        public readonly bool Passenger;
+
         public ActiveBoatChanged(string boatId, float cameraWorldHeightMeters,
-                                 float hullLengthMeters = 0f)
+                                 float hullLengthMeters = 0f, bool passenger = false)
         {
+            Passenger = passenger;
             BoatId = boatId;
             CameraWorldHeightMeters = cameraWorldHeightMeters;
             HullLengthMeters = hullLengthMeters;

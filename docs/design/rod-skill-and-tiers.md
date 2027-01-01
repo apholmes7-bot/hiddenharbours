@@ -110,24 +110,11 @@ written once per landed fish.
 rig names its angler's key (`AnglerKey`, default the local player). There is no single "the
 player" skill.
 
-## Saving (not done: needs the owner's yes)
+## Saving
 
-The skill is **session-only** in this change. It is held per game (bound to the live save
-object, so a load or a new game starts at zero) and never written to the save. With no game at
-all, nothing is earned and every skill reads zero.
-
-No existing saved structure fits without changing its meaning:
-- `SaveData.CaughtSpecies` (the Notebook's catch record) counts every way a catch comes up,
-  traps, pots, longlines and the clam dig included, so a skill derived from it would grow from
-  pot hauls. It is also one record per save, not per player.
-- `SaveData.OnboardingFlags` holds true/false only.
-- `PlayerTraits`, `PlayerNeeds` and `PlayerBody` hold other things.
-
-The smallest save change that would make it last: one list on `SaveData`, the local player's
-skill rows, `List<PlayerSkillDto> PlayerSkills` with `{ string SkillId; int Experience; }`, one row
-`skill.rod_fishing`. Older saves migrate to an empty list (skill zero); the book would read the
-row when it binds to a save and write it on each landed fish, the same way the catch record does.
-It needs the next save version, which only the owner authorises.
+**Done 2026-12-31.** The skill is kept in the save's `PlayerSkills` list (there since v27, so no new save
+version): `RodSkillBook` starts from the player's row and writes it at every gain, and the next save on
+disk carries it. A new game starts at zero; a load goes on where it was.
 
 ## Rods from parts
 
@@ -217,7 +204,7 @@ The fit is keyed by the rod's tool id (`tool.rod_deep`), meaning "this player's 
 game later gives each rod its own identity (a rack already remembers rod instances), the key can
 become the rod's instance id without changing the parts.
 
-Session-only in this change, like the skill: a load or a new game starts with every rod on its
+Session-only for now, unlike the skill: a load or a new game starts with every rod on its
 default fit, and nothing is written to the save.
 
 ### How owned and held things are stored today, and what fitting will need

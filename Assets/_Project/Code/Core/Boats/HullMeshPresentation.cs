@@ -18,6 +18,10 @@ namespace HiddenHarbours.Core
         // Local rig metres to the actual ridden, heaving and rolling picture.
         Transform PosedMesh => null;
 
+        /// <summary>Draw the pose set so far at once, instead of at the renderer's own turn in the frame. A renderer
+        /// with nothing to pose does nothing.</summary>
+        void ApplyPose() { }
+
         /// <summary>Heading in RIG dir units (1 = 45°, fractional allowed — continuous is the point).
         /// Map a compass heading through <see cref="HullMeshMath.HeadingToDirUnits"/>.</summary>
         float HeadingDirUnits { get; set; }
@@ -51,6 +55,10 @@ namespace HiddenHarbours.Core
         /// </summary>
         float RidePixels { get; set; }
 
+        /// <summary>How much of <see cref="HeavePixels"/> is clear air under her (a machine off a jump). The window goes up with
+        /// it as with the ride, but her shadow stays on the ground. 0 for everything that floats or stands.</summary>
+        float AirPixels { get => 0f; set { } }
+
         /// <summary>
         /// <b>The flat sea's cut</b>, metres up from the keel (rig z): the drawer hides her below it.
         /// The flat face draws no water against any hull, so a load that sinks her has nothing to
@@ -59,6 +67,19 @@ namespace HiddenHarbours.Core
         /// byte-identical. Defaulted, so a drawer with no cut, and every test double, need not say so.
         /// </summary>
         float FlatSeaCutMeters { get => 0f; set { } }
+
+        /// <summary>
+        /// <b>A thing standing ashore</b> (a pot stack on a wharf): a spot under it, whose height above the still
+        /// water it stands at in the hulls' depth, as a figure there does. Unset (the default) it stands at the
+        /// still water, and a wave under the planks can draw over it.
+        /// </summary>
+        Vector2? StandsOn { get => null; set { } }
+
+        /// <summary>
+        /// <b>A thing in a figure's hands</b>: the world depth (z) of its foot in that figure's own drawn frame, so
+        /// the two cover each other as they stand. Unset (the default) it takes its depth from its own ground line.
+        /// </summary>
+        float? HeldDepth { get => null; set { } }
 
         /// <summary>True when a hull setup is loaded and the renderer can draw.</summary>
         bool IsConfigured { get; }

@@ -31,6 +31,7 @@ MonoBehaviour:
     Normal: {fileID: 2800000, guid: a9f1d7656de6fcd458df19b5271d0be3, type: 3}
     Light: {fileID: 2800000, guid: 6886f91beb2cdad42a6bd2e0187dd50b, type: 3}
     Detail: {fileID: 2800000, guid: 58a0df8f0a6ab154d96cc958ce0cd5cc, type: 3}
+    Through: {x: 0, y: 0.298039228, z: 0, w: 0.298039228}
   Cells:
   - Stage: 2
     Season: 0

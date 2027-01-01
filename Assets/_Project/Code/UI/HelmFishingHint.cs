@@ -7,6 +7,6 @@ namespace HiddenHarbours.UI
     public static class HelmFishingHint
     {
         public static bool ShouldShow(ControlMode mode, ICarrier hands, string rodId)
-            => mode == ControlMode.Aboard && CarriedItem.InHand(hands, rodId);
+            => mode == ControlMode.Aboard && ToolsOnBack.Carries(hands, rodId);
     }
 }

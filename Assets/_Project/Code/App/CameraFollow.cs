@@ -331,6 +331,7 @@ namespace HiddenHarbours.App
             EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             EventBus.Subscribe<CatchLanded>(OnCatchLanded);        // the feel layer (juice PR 2)
             EventBus.Subscribe<BoatGrounded>(OnBoatGrounded);
+            EventBus.Subscribe<MachineBumped>(OnMachineBumped);
             EventBus.Subscribe<CabinEntered>(OnCabinEntered);
             EventBus.Subscribe<CabinEntryLandingEntered>(OnEntryLandingEntered);
             EventBus.Subscribe<CabinLeft>(OnCabinLeft);
@@ -345,6 +346,7 @@ namespace HiddenHarbours.App
             EventBus.Unsubscribe<TrapHaulStateChanged>(OnTrapHaulStateChanged);
             EventBus.Unsubscribe<CatchLanded>(OnCatchLanded);
             EventBus.Unsubscribe<BoatGrounded>(OnBoatGrounded);
+            EventBus.Unsubscribe<MachineBumped>(OnMachineBumped);
             EventBus.Unsubscribe<CabinEntered>(OnCabinEntered);
             EventBus.Unsubscribe<CabinEntryLandingEntered>(OnEntryLandingEntered);
             EventBus.Unsubscribe<CabinLeft>(OnCabinLeft);
@@ -517,6 +519,15 @@ namespace HiddenHarbours.App
         {
             if (!FeelIsLive || FeelMode == ControlMode.OnFoot) return;
             _feel.OnImpact(e.Severity, FeelSettings);
+        }
+
+        /// <summary>The machine he rides met a tree: a small shake, felt at her wheel and nowhere else. Public for
+        /// EditMode tests.</summary>
+        public void OnMachineBumped(MachineBumped e)
+        {
+            JuiceSettings s = FeelSettings;
+            if (!s.FeelEnabled || _inCabin || FeelMode != ControlMode.Driving) return;
+            _feel.OnImpact(e.Severity, s);
         }
 
         /// <summary>Interior: the layer stands off until she comes back out. Public for EditMode tests.</summary>

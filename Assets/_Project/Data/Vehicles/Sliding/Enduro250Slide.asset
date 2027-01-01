@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a474ed4789234e7aa57b790bbcb2c4ce, type: 3}
+  m_Name: Enduro250Slide
+  m_EditorClassIdentifier: 
+  Id: vehicleslide.enduro_250
+  DisplayName: Dirt bike
+  Vehicle: {fileID: 11400000, guid: b24f10cc5ae419640ac5aaf28a3401da, type: 2}
+  Ground: {fileID: 11400000, guid: a94d3c18e96d4e6995b65b08d2f00b01, type: 2}
+  GripScale: 1.2
+  DegreesPerOverload: 38
+  MaxDegrees: 19
+  StepOutDegreesPerSecond: 75
+  CatchDegreesPerSecond: 110
+  TailShare: 0.7
+  PushWide: 0
+  ScrubMetersPerSecondSquared: 1.2
+  MarkWidening: 3
+  SteersIntoIt: 0.9
+  ThrowFrom: 0.25
+  ThrowEveryMetres: 0.6

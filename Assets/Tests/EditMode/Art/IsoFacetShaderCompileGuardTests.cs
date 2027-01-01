@@ -43,6 +43,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
              "HiddenHarbours/DeckOccludedSprite"),
             ("Assets/_Project/Art/Shaders/HiddenHarboursHullSunShadow.shader",
              "HiddenHarbours/HullSunShadow"),
+            ("Assets/_Project/Art/Shaders/HiddenHarboursInteractAffordance.shader",
+             "HiddenHarbours/InteractAffordance"),
         };
 
         [Test]

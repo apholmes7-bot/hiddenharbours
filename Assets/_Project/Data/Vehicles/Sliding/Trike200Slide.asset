@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a474ed4789234e7aa57b790bbcb2c4ce, type: 3}
+  m_Name: Trike200Slide
+  m_EditorClassIdentifier: 
+  Id: vehicleslide.trike_200
+  DisplayName: Trike
+  Vehicle: {fileID: 11400000, guid: 0455e0e66384423488639b3cac63e9ef, type: 2}
+  Ground: {fileID: 11400000, guid: a94d3c18e96d4e6995b65b08d2f00b01, type: 2}
+  GripScale: 0.53
+  DegreesPerOverload: 20
+  MaxDegrees: 7.5
+  StepOutDegreesPerSecond: 28
+  CatchDegreesPerSecond: 40
+  TailShare: 0.25
+  PushWide: 0.5
+  ScrubMetersPerSecondSquared: 1.8
+  MarkWidening: 2.2
+  SteersIntoIt: 0.9
+  ThrowFrom: 0.25
+  ThrowEveryMetres: 0.6

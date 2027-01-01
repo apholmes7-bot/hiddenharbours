@@ -1,0 +1,11 @@
+HOW THE SEATED RIDER IS MADE TODAY (read at 2cac03534d)
+ 1. The rider is the character's skinned figure playing one state, `drive` (rig 13 poses.js, 6 frames, 170 ms): a helm pose.
+ 2. `drive` sits 0.40 m up and reaches a wheel 0.315 m ahead and 0.255 m above that seat; feet 0.28 m ahead, 0.30 m below.
+ 3. PlayerDrivePresenter plays it on every machine and puts its seat on hers (DriveSeatMath: one offset, no turn).
+ 4. It draws the rider one step over the whole machine, so no part of her covers them, not even the far leg.
+ 5. Steer, slip and pace reach nothing. In the air RiderUpMetres lifts the same picture 0.12 m; it does not tip with her.
+ 6. The machine's picture turns bars and wheels and tips nose up. Lean is there in her renderer (RollDegrees) and never set ashore.
+ 7. Bike:  seat (0, -0.30, 0.94), grips (+-0.33, 0.42, 1.04), pegs (+-0.27, -0.06, 0.42).  x right, y nose, z up, metres.
+ 8. Trike: seat (0, -0.34, 0.76), grips (+-0.31, 0.36, 0.92), pegs (+-0.32, -0.08, 0.34).
+ 9. Quad:  seat (0, -0.30, 0.90), grips (+-0.31, 0.36, 1.04), boards (+-0.33, -0.04, 0.365).
+10. Worst misses, bars straight / full lock: bike hands 0.55 / 0.65 m, feet 0.25; trike 0.50 / 0.59, 0.24; quad 0.47 / 0.60, 0.30. Seat fits.
