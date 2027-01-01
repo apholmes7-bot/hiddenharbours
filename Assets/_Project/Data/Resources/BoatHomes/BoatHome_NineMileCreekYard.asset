@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 997ef0c39625482c8955ec086d2e9a0e, type: 3}
+  m_Name: BoatHome_NineMileCreekYard
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatHomeDef
+  Id: boat_home.nine_mile_creek_yard
+  Hull: {fileID: 0}
+  AlsoHomeOf:
+  - boat.cape_islander
+  - boat.console_skiff
+  - boat.dory_outboard
+  - boat.lobster_boat
+  - boat.lobster_inshore_hardtop_northumberland
+  - boat.lobster_inshore_open_northumberland
+  - boat.lobster_offshore_hardtop_northumberland
+  - boat.lobster_offshore_open_northumberland
+  - boat.lobster_standard_hardtop_northumberland
+  - boat.lobster_standard_open_northumberland
+  - boat.mussel_boat
+  - boat.punt
+  - boat.punt_upgraded
+  - boat.side_dragger
+  - boat.sport_skiff
+  - boat.sport_skiff_mk2
+  - boat.sport_skiff_twin
+  - boat.zodiac_frc
+  - boat.zodiac_hurricane
+  Berth: {fileID: 11400000, guid: d7df9edd66f4409695460772823ab700, type: 2}
+  RegionId: region.nine_mile_creek
+  Position: {x: 0, y: 0}
+  HeadingDegrees: 0
+  LiesHereForSale: 0
+  IsTied: 0
+  TiedTo: {x: 0, y: 0}

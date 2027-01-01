@@ -86,6 +86,15 @@ namespace HiddenHarbours.World
         [Tooltip("SetDown on one of this activity's own Props only: where it is set down, metres from the station (a " +
                  "store's goods go back on their own places and ignore this).")]
         public Vector2 PlaceAt;
+
+        [Tooltip("A small thing in her hand for part of this step (the clam between the hole and the bucket), or none: from " +
+                 "ShownFromSeconds (her hand on it) until ShownUntilSeconds (she lets it go; 0 = the end of the step).")]
+        public Sprite Shown;
+        [Min(0f)] public float ShownFromSeconds;
+        [Min(0f)] public float ShownUntilSeconds;
+
+        [Tooltip("It is in her right hand until this moment of the step, and in her left after it (0 = in her left throughout).")]
+        [Min(0f)] public float ShownPassesAtSeconds;
     }
 
     /// <summary>A piece of dressing an activity brings with it (Junior's clam bucket): its pictures and its place.</summary>
@@ -107,6 +116,12 @@ namespace HiddenHarbours.World
         [Tooltip("Where it rides while carried, from the carrier's feet (metres): x across her body to her right hand, " +
                  "y ahead of her on the ground, z up the screen to her hands.")]
         public Vector3 CarriedOffset;
+
+        [Tooltip("How far above the foot of its picture her hand holds it (metres): a pail's bail.")]
+        [Min(0f)] public float GripAboveFootMetres;
+
+        [Tooltip("On: carried in both hands, between them. Off: in her right hand.")]
+        public bool BothHands;
     }
 
     /// <summary>
@@ -158,6 +173,12 @@ namespace HiddenHarbours.World
                  "sets down) or away from it (a piece the Closing last picks up): 'walk_buckets' for a bucket at her side.")]
         public string CarryWalkState;
 
+        [Tooltip("How long a thing takes to come the last of the way into her hand, or from it onto its place, real seconds.")]
+        [Min(0f)] public float HandOverSeconds = 0.15f;
+
+        [Tooltip("Farther than this from her hand (metres) it is not a hand-over (a clock moved on, a new day): it is there at once.")]
+        [Min(0f)] public float HandOverReachMetres = 0.6f;
+
         /// <summary>A sampled moment: where she is (metres from her station), her facing, whether she walks, and the clip.</summary>
         public struct Sample
         {
@@ -173,6 +194,10 @@ namespace HiddenHarbours.World
             public float Scrub01;
             /// <summary>The tool in her hand, or null.</summary>
             public HeldPropMeshDef HeldProp;
+            /// <summary>The small thing in her hand now, or null.</summary>
+            public Sprite Shown;
+            /// <summary>It is in her right hand.</summary>
+            public bool ShownInRight;
             /// <summary>Which list the step is in (0 opening, 1 loop, 2 closing) and its index there; -1 before any.</summary>
             public int List, Step;
         }
@@ -288,6 +313,8 @@ namespace HiddenHarbours.World
                     s.Step = i;
                     s.State = string.IsNullOrEmpty(step.State) ? null : step.State;
                     s.HeldProp = step.HeldProp;
+                    s.Shown = into >= step.ShownFromSeconds && (step.ShownUntilSeconds <= 0f || into < step.ShownUntilSeconds) ? step.Shown : null;
+                    s.ShownInRight = into < step.ShownPassesAtSeconds;
                     if (step.Walk)
                     {
                         float k = length > 0f ? (float)(into / length) : 1f;

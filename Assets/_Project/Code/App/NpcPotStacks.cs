@@ -326,6 +326,9 @@ namespace HiddenHarbours.App
             float front = float.MaxValue;
             foreach (PotColumn c in cols) front = Mathf.Min(front, at.y + c.BaseLocalMeters.y - c.HalfExtentsMeters.y);
             r.SetSorting(SortingLayer.NameToID("Default"), OrderAt(front));
+            Vector2 middle = Vector2.zero;
+            foreach (PotColumn c in cols) middle += (Vector2)c.BaseLocalMeters / cols.Count;
+            r.StandsOn = at + middle;
             return go;
         }
 

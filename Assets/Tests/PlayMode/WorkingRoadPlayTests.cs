@@ -18,7 +18,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         void Tread(GroundPrintMade mark)
         {
-            if (mark.Kind == GroundPrintKind.TirePair && Mathf.Approximately(mark.GaugeMetres, _tracked.TrackWidthMeters) &&
+            if (mark.Kind == GroundPrintKind.Tire && Mathf.Approximately(mark.GaugeMetres, _tracked.TrackWidthMeters) &&
                 Mathf.Approximately(mark.WidthMetres, _tracked.TireWidthMeters)) _tracks++;
         }
 

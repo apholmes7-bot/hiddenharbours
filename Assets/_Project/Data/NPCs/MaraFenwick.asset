@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Mara Fenwick
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 5ecc431bd88cfd84ebf8c8379b5792fd, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_mara
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: 14036e47ae6ad344ba6f8893f2b776ba, type: 2}
   Gifts:

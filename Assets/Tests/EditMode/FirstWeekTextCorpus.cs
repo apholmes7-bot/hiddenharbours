@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using HiddenHarbours.App.Editor;
+using HiddenHarbours.Core;
 using HiddenHarbours.Economy;
 using HiddenHarbours.World;
 using NUnit.Framework;
@@ -118,6 +119,9 @@ namespace HiddenHarbours.Tests.EditMode
                     if (word != null) corpus.AddAsset(word.objectReferenceValue, "Story gate");
                 }
             }
+
+            foreach (var ferry in All<DemoFerryDef>())
+                if (corpus.InsideIds.Contains(ferry.RegionId)) corpus.AddAsset(ferry, "Story gate");
 
             foreach (var fish in All<HiddenHarbours.Fishing.FishSpeciesDef>())
                 if (corpus.InsideIds.Any(fish.RegionAllowed)) corpus.AddAsset(fish, "Item flavour");

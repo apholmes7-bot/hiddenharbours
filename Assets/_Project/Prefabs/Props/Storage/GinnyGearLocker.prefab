@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2295681974683374916}
   - component: {fileID: 4673724462723122298}
   - component: {fileID: 3064111199399983047}
+  - component: {fileID: 9103221857772621656}
   m_Layer: 0
   m_Name: Art
   m_TagString: Untagged
@@ -27,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 58907804880160676}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.9, z: 0}
-  m_LocalScale: {x: 0.6, y: 1.8, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6364164734926587442}
@@ -82,12 +83,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1202
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 0c1634d5861312443ac89b42a97625b6, type: 3}
-  m_Color: {r: 0.42, g: 0.5, b: 0.46, a: 1}
+  m_Sprite: {fileID: 6280790451302545209, guid: 032c1d0cd48156649ac3eeddf5a4ad5a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.5, y: 0.5}
+  m_Size: {x: 1.8125, y: 2.40625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -110,7 +111,23 @@ MonoBehaviour:
   _orderPerUnit: 4
   _minOrder: 2
   _maxOrder: 2402
-  _pivotYOffset: -0.9
+  _pivotYOffset: 0
+--- !u!114 &9103221857772621656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58907804880160676}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdab80fdb73f0eb459b58773fef7b415, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Player::HiddenHarbours.Player.StowagePicture
+  _shut: {fileID: 6280790451302545209, guid: 032c1d0cd48156649ac3eeddf5a4ad5a, type: 3}
+  _open: {fileID: 5514014716759951535, guid: 7d5a375342f844b4e8c44ff91004fe35, type: 3}
+  _openWithGear: {fileID: -6623407547352324309, guid: bec9d0a71dcd879418049b36c2bb448c, type: 3}
+  _openSeconds: 0.6
 --- !u!1 &546277435343301657
 GameObject:
   m_ObjectHideFlags: 0
@@ -208,3 +225,4 @@ MonoBehaviour:
   _reachMeters: 1.2
   _contexts: 3
   _id: 
+  _picture: {fileID: 9103221857772621656}

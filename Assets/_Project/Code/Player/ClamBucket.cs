@@ -180,7 +180,7 @@ namespace HiddenHarbours.Player
         /// pail is full (P5, a cozy refusal) — vanishing from the resolver would leave the press silent
         /// and the player holding a clam with no idea why nothing happens.</para>
         /// </summary>
-        public bool IsAvailable => HeldCatch() != null && !CarryingAPail();
+        public bool IsAvailable => HeldCatch() is { SpokenFor: false } && !CarryingAPail();
 
         /// <summary>
         /// Is she holding a container of her own? Then this belt pail stands down.

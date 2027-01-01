@@ -340,6 +340,15 @@ namespace HiddenHarbours.Core
         Vector2 WorldPosition { get; }
         float ReachMeters { get; }
         bool IsLive { get; }
+
+        /// <summary>Where the pot with this number (the first is 0) stands or would stand: the foot of its column and the
+        /// pot's own foot, both as drawn. False = this spot cannot say.</summary>
+        bool TryPlace(int index, out Vector2 column, out Vector2 pot, out float heading)
+        {
+            column = pot = WorldPosition;
+            heading = 0f;
+            return false;
+        }
     }
 
     /// <summary>The live stack spots, registered by whoever draws them; read by the hands that stack and take.</summary>

@@ -154,7 +154,11 @@ namespace HiddenHarbours.Tests.EditMode
                     if (now == down[g] || t >= plan.SoldAtSeconds) continue;
                     Assert.That(last.Step, Is.EqualTo(NpcLandingStep.SettingDown), $"crate {g} appeared at the counter with no hand on it");
                     Assert.That(last.Crate, Is.EqualTo(g));
-                    Assert.That((last.Position - plan.CounterPosition).magnitude, Is.LessThan(0.01f));
+                    Assert.That((last.Position - NpcPotLanding.CounterStand(_def, g)).magnitude, Is.LessThan(0.01f));
+                    Vector2 reach = NpcPotLanding.CounterCrate(_def, g) - last.Position;
+                    Assert.That(new Vector2(reach.x, reach.y / IsoGround.GroundDepthScale).magnitude,
+                                Is.EqualTo(_def.CounterCrateOffsetMeters.magnitude).Within(0.01f), "it stands where she put it");
+                    Assert.That(Mathf.DeltaAngle(last.HeadingDegrees, NpcPotLanding.CounterHeading(_def)), Is.EqualTo(0f).Within(0.1f), "she faces it");
                     down[g] = now;
                 }
                 last = m;

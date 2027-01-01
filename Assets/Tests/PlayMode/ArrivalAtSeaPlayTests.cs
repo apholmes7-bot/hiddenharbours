@@ -258,7 +258,30 @@ namespace HiddenHarbours.Tests.PlayMode
                 Step(use: true);
             }
 
-            void Cast(bool lose)
+            // His hand goes there in the game's own time, not in the lesson's.
+            IEnumerator ByHand(ArrivalOpening.LessonStep step)
+            {
+                var hands = GameServices.PlayerTransform.GetComponentInParent<HiddenHarbours.Player.PlayerHandActs>();
+                // The cast before this took no real time here: the arm is still coming up from the thing before.
+                for (float t = 0f; t < 5f && hands.IsReaching; t += Time.unscaledDeltaTime) yield return null;
+                Assert.IsFalse(hands.IsReaching, $"{step}: the hands never came free");
+                Step(use: true);
+                Assert.IsTrue(hands.IsReaching, $"{step}: no hand goes to it");
+                Assert.AreEqual(step, a.Lesson, "nothing moves before the hand is there");
+                string went = "", was = "";
+                int frame = 0;
+                for (float t = 0f; t < 20f && a.Lesson == step; t += Time.unscaledDeltaTime)
+                {
+                    yield return null;
+                    Step();
+                    string now = $"{hands.Run.Now} {hands.Run.Reach.Move} {hands.Run.Reach.Place}, fish in hand {hands.GetComponent<HiddenHarbours.Player.CarryHands>().Slots.FirstOf(HandLoad.Catch) != null}, moved {GameServices.PlayerTransform.parent?.name}, blocked {InteractionGate.IsBlocked}";
+                    if (now != was) went += $"{frame}: {was = now}; ";
+                    frame++;
+                }
+                Assert.AreNotEqual(step, a.Lesson, went);
+            }
+
+            IEnumerator Cast(bool lose)
             {
                 for (int i = 0; i < 300 && a.Line.IsActive; i++) Step();
                 Assert.AreEqual(ArrivalOpening.LessonStep.Fishing, a.Lesson);
@@ -285,13 +308,13 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.AreEqual(ArrivalOpening.LessonStep.Retry, a.Lesson);
                     Assert.Zero(a.OnIce);
                     Read(def.Encouragement);
-                    return;
+                    yield break;
                 }
                 Assert.IsTrue(rested);
                 Assert.AreEqual(ArrivalOpening.LessonStep.Bucket, a.Lesson);
                 Assert.AreEqual(def.LessonFish.Id, a.Line.FishId);
                 int before = a.OnIce;
-                Step(use: true);
+                yield return ByHand(ArrivalOpening.LessonStep.Bucket);
                 Assert.AreEqual(before + 1, a.OnIce);
                 Assert.IsTrue(a.LidClosed);
                 for (int i = 0; i < 300 && a.Lesson == ArrivalOpening.LessonStep.Approach; i++) Step();
@@ -309,16 +332,16 @@ namespace HiddenHarbours.Tests.PlayMode
             var note = Object.FindFirstObjectByType<QuestPanelPresenter>();
             Assert.IsNotNull(note);
             Assert.AreEqual(def.TakeRod, note.Text);
-            Step(use: true);
+            yield return ByHand(ArrivalOpening.LessonStep.Rod);
             if (practice)
             {
-                Cast(true);
-                Cast(false);
+                yield return Cast(true);
+                yield return Cast(false);
                 Step(axis: -1);
                 Step(use: true);
                 for (int i = 0; i < 300 && a.Lesson == ArrivalOpening.LessonStep.Return; i++) Step();
             }
-            Cast(false);
+            yield return Cast(false);
             Step(use: true);
             Read(def.HeadIn.ReplyLines[0]);
             for (int i = 0; i < 600 && a.Teaching; i++) Step();

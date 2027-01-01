@@ -18,13 +18,13 @@ namespace HiddenHarbours.Tests.PlayMode
     /// mended, the cod licence held, a fish kept from the dory and shellfish sold; the clock on the
     /// evening of the seventh day; the gate's own islander (the shipped asset) within reach. He talks
     /// to her: her bubble carries the word, and when he has heard it out the word is in the save. In
-    /// the demo that ends the week: the ending is in the save, the closing card is up over a stopped
+    /// a demo with no ferry that ends the week: the ending is in the save, the closing card is up over a stopped
     /// world, and its one button takes the card down and goes on to the title. In the full game the same word
     /// ends nothing. Walking away from the word leaves it to be heard.
     ///
     /// <para>The save is a fixture in memory. No save file is read or written.</para>
     /// </summary>
-    public class StoryGatePlayTests
+    public partial class StoryGatePlayTests
     {
         const string GatePath = "Assets/_Project/Data/Resources/StoryGates/StPetersWeather.asset";
         const string RulesPath = "Assets/_Project/Data/Resources/IslandWeek.asset";
@@ -115,6 +115,8 @@ namespace HiddenHarbours.Tests.PlayMode
             ShellPause.Reset();
             DemoBuild.Override = true;      // the demo, unless a case says otherwise
             DemoWeek.IsHost = null;
+            DemoWeek.EndSailing();
+            DemoFerry.Load(ScriptableObject.CreateInstance<DemoFerryDef>());    // no ferry, unless a case says she stands
             DemoWeek.Listen();
             StoryGates.ListenForMorning();
             DemoClosingCard.Listen();
@@ -174,6 +176,9 @@ namespace HiddenHarbours.Tests.PlayMode
             DemoClosingCard.CloseIfOpen();
             EventBus.Unsubscribe<DemoEnded>(CountEnded);
             DemoClosingCard.Leave = null;
+            DemoFerry.Load(null);
+            DemoWeek.EndSailing();
+            InteractChooser.Reset();
             DemoBuild.Override = null;
             ShellPause.Reset();
             foreach (Object o in _spawned) if (o != null) Object.Destroy(o);
@@ -315,7 +320,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator InTheDemo_HerEveningWordEndsTheWeek_TheCardComesUp_AndGoesBackToTheTitle()
+        public IEnumerator InTheDemo_WithNoFerry_HerEveningWordEndsTheWeek_TheCardComesUp_AndGoesBackToTheTitle()
         {
             Assert.AreSame(_save, GameServices.Save, "the fixture save, never a file");
             AssertTheWallsStand();

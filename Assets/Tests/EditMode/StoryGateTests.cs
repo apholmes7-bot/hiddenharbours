@@ -430,7 +430,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         [TestCase(false)]
         [TestCase(true)]
-        public void TheDemoEndsAtTheWord_AndSleepDoesNotOpenPassage(bool chosen)
+        public void WithNoFerry_TheDemoEndsAtTheWord_AndSleepDoesNotOpenPassage(bool chosen)
         {
             DemoBuild.Override = true;
             DemoWeek.Listen();
@@ -952,7 +952,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(Mathf.Approximately(_gate.FromHour, _gate.ToHour), "the word has hours");
             Assert.IsTrue(_gate.InHours(Evening));
             Assert.IsFalse(_gate.InHours(Noon));
-            Assert.IsTrue(_gate.EndsDemo, "a demo ends at this word");
+            Assert.IsTrue(_gate.EndsDemo, "a demo with no ferry ends at this word");
             Assert.IsNotNull(_gate.DemoWord, "and has its own word for it");
             CollectionAssert.AreNotEqual(_gate.WordLines(false), _gate.WordLines(true),
                 "the demo's word promises no crossing");

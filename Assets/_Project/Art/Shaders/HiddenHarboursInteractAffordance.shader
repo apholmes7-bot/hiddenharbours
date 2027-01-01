@@ -108,6 +108,11 @@ Shader "HiddenHarbours/InteractAffordance"
                 float  _DstBlend;
             CBUFFER_END
 
+            // What hides the thing hides the light on it: its own ids, per renderer, as on the thing.
+            #include "Include/DeckFront.hlsl"
+            float _HHDeckOccluderId;
+            float _HHDeckOccluderIdTop;
+
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
@@ -133,6 +138,7 @@ Shader "HiddenHarbours/InteractAffordance"
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
                 clip(col.a - _AlphaClip);
+                if (HHHiddenOnDeck(IN.positionCS.xy, _HHDeckOccluderId, _HHDeckOccluderIdTop)) discard;
 
                 half strength = (half)max(_Strength, 0.0);
 

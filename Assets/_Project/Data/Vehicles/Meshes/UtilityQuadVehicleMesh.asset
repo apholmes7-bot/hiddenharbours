@@ -356,6 +356,7 @@ MonoBehaviour:
   WheelRadiusMeters: 0.315
   FrontAxleY: 0.64
   RearAxleY: -0.64
+  TireWidthMeters: 0.22
   HeadLenses:
   - {x: -0.29, y: 0.99, z: 0.59}
   - {x: 0.29, y: 0.99, z: 0.59}

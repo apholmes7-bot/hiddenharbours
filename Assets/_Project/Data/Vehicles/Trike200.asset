@@ -22,6 +22,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d367095667b4405e99218c72d3178d10, type: 2}
   - {fileID: 11400000, guid: b6105f86a1dc4a8486df4f882f5319eb, type: 2}
   - {fileID: 11400000, guid: 54395ff5dcea4e7abec07d975727d2e8, type: 2}
+  RideClips: ride_trike
+  LeanMostDegrees: 0
+  LeanSlidingDegrees: 0
+  LeanDegreesPerSecond: 90
   MassKg: 132
   MaxSpeedMetersPerSecond: 7
   MaxReverseSpeedMetersPerSecond: 2

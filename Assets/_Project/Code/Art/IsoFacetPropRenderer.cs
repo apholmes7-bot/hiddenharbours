@@ -170,7 +170,8 @@ namespace HiddenHarbours.Art
             Teardown(keepSetup: true);
             // The hull this fitting is bolted to — for the dither ORIGIN and the hull id, both of
             // which are facts about the boat rather than about the part. See WriteHullProperties.
-            _hull = GetComponentInParent<IsoFacetHullRenderer>();
+            // A boat can be fitted while she is switched off (bought before the dory is mended), so look there too.
+            _hull = GetComponentInParent<IsoFacetHullRenderer>(true);
             BuildRampTextures(setup);
             BuildMaterial(setup);
             BuildChild(setup);
