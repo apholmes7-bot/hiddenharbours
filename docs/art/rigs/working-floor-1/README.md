@@ -13,7 +13,7 @@ plan is in `docs/design/working-floor-art.md`, the game side's list in `docs/art
 | `01-the-first-line` | the line beside two people, straight and at 45 degrees, at true size, and how belts join |
 | `02-the-pieces` | the six pieces, large, then every piece of the first line at every heading |
 | `03-every-state` | trough, crate, crank, what rides on the belt, and the clipboard on its nail and in the hand |
-| `04-plant-and-works` | both buildings in both lengths, from the front and from behind, being built, inside, at night |
+| `04-plant-and-works` | both buildings in both lengths, from the front and from behind, being built, at night, in the snow. Inside: sheet 10 |
 | `05-power` | generators outside the wall, the town's cable, the motor at work, every part, the dial |
 | `06-marks-and-wear` | Marks 2 and 3 at work, all three Marks side by side, worn, stopped, being mended |
 | `07-running.gif` | the line running |
@@ -31,7 +31,7 @@ node bake.cjs buildings plant12    # one building; also plant16, works20, works2
 node sheets.cjs          # review/, all of them; node sheets.cjs 03 for one, 07 for the moving picture
 node checks.cjs          # seventeen checks, about a minute; or side by side: 1/4, 2/4, 3/4, 4/4
 node checks.cjs spoil    # spoils the work once for each check and shows that it notices
-node checks-buildings.cjs plant12  # ten more checks for a building; with spoil as above
+node checks-buildings.cjs plant12  # eleven more checks for a building; with spoil as above
 ```
 
 ## What is reused
@@ -57,5 +57,6 @@ Those kits are loaded, never changed. New: turning by 45 degrees (the shop fitti
 - `lib/marks.cjs` holds Marks 2 and 3 and wear. Wear is drawn on the machine, then only the pixels it changed are kept.
 - `lib/power.cjs` holds the generator, its pad and can, the cable, motor, switch box and dial.
 - `lib/buildings.cjs` is Plant and Works: one table of sizes, one set of parts. A picture a layer, cut to what it shows. `sprites/buildings/`, `data/building_<key>.json`.
+- `lib/snow.cjs` says where snow lies on Plant and Works and in what order, in the game's own form and by the law of its roofs (`tools/rig-recipes/house-snow.cjs`, and the kit of pull request 2033).
 - `lib/shelter.cjs` is the shelter: one sheet a heading, six layers in a column. `lib/moving.cjs` has the chalk marks, the ghosts and the push places; a ghost is made from the piece's own picture, so it always has its shape.
 - Nothing is random: a repeat run gives the same bytes.

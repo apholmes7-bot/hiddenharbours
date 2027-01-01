@@ -60,7 +60,7 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 - First the crank and its weight. Then a small fuel generator outside the wall, then more of them side by side. On the mainland the town's cable comes to a switch box instead.
 - The generator is a ribbed little engine with a flywheel, a pull cord, a green tank and a rusty pipe. It shakes and puffs. It stands outside because it is loud and smells.
 - A cable on the floor runs to a motor on the crank's own square (kept by the director, 2026-12-31). One sees where the power goes.
-- One plain dial: the pointer climbs as more is needed. At the black bar it is just enough; in the red it is too much, and machines stop (settled by the director, 2026-12-31). It can be read without colour.
+- One plain dial: the pointer climbs as more is needed. At the black bar it is just enough; in the red it is too much, and everything on that supply runs slower, together (settled by the director, 2027-01-01). Nothing stops for it: a red flag always means worn or jammed, never short of power. It can be read without colour.
 
 ## Plant and Works
 
@@ -83,6 +83,7 @@ you wind, comes down while the belt runs, and when it touches the floor the work
 | 5 | Marks 2 and 3, worn, stopped, being mended | drawn, approved by the director on 2026-12-31; the other machines get wear after step 8 |
 | 6 | Power: generator, fuel can, pad, cable, switch box, motor, dial | drawn, approved by the director on 2026-12-31 |
 | 7 | Plant and Works, the two larger buildings | drawn, outside and inside |
-| 8 | Four key scenes | drawn, waiting for the director's eye |
+| 8 | Four key scenes | drawn, approved by the director on 2027-01-01 |
+| after | Snow for the outside of Plant and Works | drawn, waiting for the director's eye |
 
 Steps 1 to 3 are what the demo needs.

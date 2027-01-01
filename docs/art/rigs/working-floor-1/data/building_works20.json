@@ -329,6 +329,16 @@
     "near",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/N_floor_snow.png",
+    "far": "sprites/buildings/works20/N_far_snow.png",
+    "open": "sprites/buildings/works20/N_open_snow.png",
+    "roof": "sprites/buildings/works20/N_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/N_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/N_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/N_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/N_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [304, -133.7],
     "receiving": [236.8, -148.1],
@@ -521,6 +531,16 @@
     "near",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/NE_floor_snow.png",
+    "far": "sprites/buildings/works20/NE_far_snow.png",
+    "open": "sprites/buildings/works20/NE_open_snow.png",
+    "roof": "sprites/buildings/works20/NE_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/NE_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/NE_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/NE_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/NE_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [362.04, 43.63],
     "receiving": [330.36, 2.91],
@@ -713,6 +733,16 @@
     "near",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/E_floor_snow.png",
+    "far": "sprites/buildings/works20/E_far_snow.png",
+    "open": "sprites/buildings/works20/E_open_snow.png",
+    "roof": "sprites/buildings/works20/E_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/E_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/E_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/E_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/E_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [208, 195.41],
     "receiving": [230.4, 152.21],
@@ -893,6 +923,15 @@
     "open",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/SE_floor_snow.png",
+    "open": "sprites/buildings/works20/SE_open_snow.png",
+    "roof": "sprites/buildings/works20/SE_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/SE_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/SE_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/SE_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/SE_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [-67.88, 232.71],
     "receiving": [-4.53, 212.35],
@@ -1101,6 +1140,15 @@
     "open",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/S_floor_snow.png",
+    "open": "sprites/buildings/works20/S_open_snow.png",
+    "roof": "sprites/buildings/works20/S_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/S_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/S_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/S_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/S_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [-304, 133.7],
     "receiving": [-236.8, 148.1],
@@ -1309,6 +1357,15 @@
     "open",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/SW_floor_snow.png",
+    "open": "sprites/buildings/works20/SW_open_snow.png",
+    "roof": "sprites/buildings/works20/SW_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/SW_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/SW_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/SW_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/SW_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [-362.04, -43.63],
     "receiving": [-330.36, -2.91],
@@ -1515,6 +1572,16 @@
     "near",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/W_floor_snow.png",
+    "far": "sprites/buildings/works20/W_far_snow.png",
+    "open": "sprites/buildings/works20/W_open_snow.png",
+    "roof": "sprites/buildings/works20/W_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/W_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/W_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/W_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/W_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [-208, -195.41],
     "receiving": [-230.4, -152.21],
@@ -1693,6 +1760,16 @@
     "near",
     "roof"
    ],
+   "snow": {
+    "floor": "sprites/buildings/works20/NW_floor_snow.png",
+    "far": "sprites/buildings/works20/NW_far_snow.png",
+    "open": "sprites/buildings/works20/NW_open_snow.png",
+    "roof": "sprites/buildings/works20/NW_roof_snow.png",
+    "floorSwept": "sprites/buildings/works20/NW_floor_swept_snow.png",
+    "stage_footing": "sprites/buildings/works20/NW_stage_footing_snow.png",
+    "stage_frame": "sprites/buildings/works20/NW_stage_frame_snow.png",
+    "stage_half": "sprites/buildings/works20/NW_stage_half_snow.png"
+   },
    "fromPivot": {
     "firstSquare": [67.88, -232.71],
     "receiving": [4.53, -212.35],

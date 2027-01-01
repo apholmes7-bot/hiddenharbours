@@ -1,6 +1,6 @@
 # Working floor 1: what the game side has to do
 
-The kit is `docs/art/rigs/working-floor-1/`: 137 sheets in `sprites/`, 356 pictures of the two buildings in `sprites/buildings/`, and every number in `data/`. Made and checked with plain Node.
+The kit is `docs/art/rigs/working-floor-1/`: 137 sheets in `sprites/`, 356 pictures of the two buildings and 244 of their snow in `sprites/buildings/`, and every number in `data/`. Made and checked with plain Node.
 **No game test, no editor and no import has been run.** `NOW.md` puts a plain grey test first; the director approved going on without it on 2026-12-31.
 
 ## The pictures
@@ -286,7 +286,7 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 - **Generator:** `run0` to `run3`, 125 ms, in step with the belts. `points.smoke` is the mouth of its pipe: play `generatorPuff` there, 180 ms a row, then nothing for 360 ms. The puffs are whole pixels and the same in every column. The cable leaves at `points.cable`, at the back.
 - **Pad:** 1 x 2, its back edge against the outside wall. The generator stands on the back square, the front one is for the person. One pad a generator; they join side by side. `oily` for one that has run a while. Draw it as ground, under everything; nothing on it is raised.
 - **Fuel can:** carried by the handle like other goods. `pour` is for the moment of filling.
-- **Too much need:** machines stop, they do not run slower (settled by the director, 2026-12-31). Hold their row as for any stop. Whether all on one supply stop or only some is still open.
+- **Too much need:** nothing stops. Everything on that supply runs slower, together (settled by the director, 2027-01-01). Play the same rows with longer frames and move the goods slower by the same share, so belts and goods stay in step; the generator slows with them. Proposal: speed = supply divided by need, and never under 0.4, so a frame of 125 ms becomes 150 ms at 1.2 and 250 ms at 2. No flag and no rattle: those are for wear and jams only.
 - **Motor:** not in the brief, and kept by the director (2026-12-31). Every line piece is turned by the axle below it, so a cable needs something that turns the axle. It stands on the crank's square, and `power` is the crank's own point. The crank stays the way without fuel.
 - **Cable:** one square a picture, on the floor, drawn as ground; one walks over it and pieces may stand on it. `ends` says which sides each row joins: `straight` W and E, `bend` W and S, `tee` W, E and S, `end` W alone, with its plug. Turn by quarters for the rest. How it passes a wall is the game side's rule; no hole is drawn.
 - **Switch box:** hangs on a wall like `nailWall`, up to 2.75 m, so the wall has to be that high or the bracket stands over its top. `points.townLeft` and `townRight` are where the two wires from the town end; the wires themselves are the game's to draw, two pixels thick. The cable goes on from `points.cable`.
@@ -306,7 +306,14 @@ The belt, the packing machine and the can closer, on the same squares as Mark 1,
 | `works20` | 20 x 14 | 10.5 | 4.6 MB | 9.7 MB | -7.4, -3.7, +7.4 |
 | `works28` | 28 x 14 | 10.5 | 6.5 MB | 15.5 MB | -11.2, -7.4, +11.2 |
 
-Memory is for one standing building at one heading, all its layers, the largest of the four. Packed it is a quarter. The three stages are not in it.
+Memory is for one standing building at one heading, all its layers, the largest of the four. Packed it is a quarter. The three stages are not in it, nor the snow.
+
+**Snow.** `<heading>_<layer>_snow.png` beside its picture, the same size to the pixel, 8 bit grey, in the form of `Resources/HouseSnow`: the low six bits are the cover at which the pixel turns white (0 never), the top two its tone. The names are in the data under `pictures.<heading>.snow`. The game finds a mask by the name of the sprite's own texture, so copy it there under that name, without `_snow`.
+- A layer that has none has no snow: `front` stands under the roof, and so does most of `far`, `near` and `shut`. Nothing indoors ever turns white, also with the roof lifted.
+- `floor_swept` is a second mask for `floor`, with ramp, platform and step cleared. Use it while the building is at work, `floor` when nobody has come. Both are for the same picture.
+- The chimney's top stays bare, as if it is warm. Nothing lit has snow on it.
+- The three stages have theirs; `half` only where there is no roof yet and on the roof that is there.
+- Memory: one byte a pixel, 0.4 to 2.7 MB for one standing building at one heading; load it in winter only. Ground, drifts and falling snow are the game's own.
 
 - **Pictures** are cut to what they show, so each has its own size and pivot. All pivots of a building are the same ground point: the middle of the floor, on its top, 0.3 m above the ground.
 - **Layers:** `floor` (with footing, ramp, platform), `far`, `front`, `near`, `roof`, and the large doors `shut` or `open`. `order` says for every heading what lies on what; it differs when the front looks away. Then people and pieces sort between `far` and `front`.
