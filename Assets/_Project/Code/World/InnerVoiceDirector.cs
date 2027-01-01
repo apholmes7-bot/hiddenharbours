@@ -219,6 +219,18 @@ namespace HiddenHarbours.World
             }
         }
 
+        // Only on a first flooded approach, after the once-only check. A routine can vary
+        // today's stop, and being en route to the slip isn't the same as taking lines.
+        static bool AtSlip(IslandErrandDef job, ISaveService save, IGameClock clock, IEnvironmentService sea)
+        {
+            if (!job.Available(save, clock.DayIndex + 1) || job.Accepted(save) || !job.HighWaterNow(clock, sea))
+                return false;
+            foreach (var speaker in Interactable.Speakers)
+                if (speaker.isActiveAndEnabled && speaker.Npc != null && job.Offer.Matches(speaker, clock.HourOfDay))
+                    return true;
+            return false;
+        }
+
         // ---- speaking -------------------------------------------------------------------------
 
         /// <summary>
@@ -254,6 +266,17 @@ namespace HiddenHarbours.World
                 return false;
             }
 
+            string text = line.TextFor(name);
+            if (line.FloodedErrand != null)
+            {
+                var job = line.FloodedErrand;
+                var clock = GameServices.Clock;
+                var sea = GameServices.Environment;
+                if (!IslandWeekStart.Begun(save) || clock == null || sea == null ||
+                    sea.WaterLevelAt(clock.TotalSeconds) < job.CoveredMetres) return false;
+                if (!AtSlip(job, save, clock, sea)) text = line.Elsewhere;
+            }
+
             _lastSaid[line.Id] = Time.unscaledTime;
             if (remembered) save.SetFlag(flag, true);
 
@@ -261,7 +284,6 @@ namespace HiddenHarbours.World
             // struct field would store a reference that every plain null check downstream sails past.
             // This launders it into a real null (the GameServices.PlayerTransform lesson).
             Transform player = GameServices.PlayerTransform;
-            string text = line.TextFor(name);
             EventBus.Publish(new AmbientSpeechRequested(
                 AmbientSpeechId.Next(),
                 player != null ? player : null,

@@ -16,16 +16,16 @@ namespace HiddenHarbours.Tests.PlayMode
     public sealed partial class FishingAsANewPlayerPlayTests
     {
         private const string Ice = "supply.ice";
-        private Gamepad _pad;   // null: the keyboard
+        private Gamepad _icePad;   // null: the keyboard
 
         private int IceOfHis => SupplyLocker.Count(_save.Current, Ice);
         private CarriableSupplyBag BagHeld => _hands.Slots.Left as CarriableSupplyBag;
 
         private IEnumerator Press(int frames)
         {
-            if (_pad == null) Hold(Key.E); else InputSystem.QueueStateEvent(_pad, new GamepadState(GamepadButton.South));
+            if (_icePad == null) Hold(Key.E); else InputSystem.QueueStateEvent(_icePad, new GamepadState(GamepadButton.South));
             yield return Frames(frames);
-            if (_pad == null) Hold(); else InputSystem.QueueStateEvent(_pad, new GamepadState());
+            if (_icePad == null) Hold(); else InputSystem.QueueStateEvent(_icePad, new GamepadState());
             yield return Frames(2);
         }
 
@@ -38,12 +38,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Say("the list: " + rows);
             for (int i = 0; i < 6 && !InteractChooser.Rows[InteractChooser.Rows.Selected].Label.Contains(words); i++)
             {
-                if (_pad == null) yield return Tap(Key.DownArrow);
+                if (_icePad == null) yield return Tap(Key.DownArrow);
                 else
                 {
-                    InputSystem.QueueStateEvent(_pad, new GamepadState(GamepadButton.DpadDown));
+                    InputSystem.QueueStateEvent(_icePad, new GamepadState(GamepadButton.DpadDown));
                     yield return Frames(2);
-                    InputSystem.QueueStateEvent(_pad, new GamepadState());
+                    InputSystem.QueueStateEvent(_icePad, new GamepadState());
                     yield return Frames(2);
                 }
                 yield return Frames(4);
@@ -59,9 +59,10 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return Begin(onTheSlip: false);
             _close = CloseMeters;
-            _pad = by == "pad" ? InputSystem.AddDevice<Gamepad>() : null;
+            _icePad = by == "pad" ? InputSystem.AddDevice<Gamepad>() : null;
+            _icePad?.MakeCurrent();
             try { yield return TheIce(by); }
-            finally { if (_pad != null) InputSystem.RemoveDevice(_pad); _pad = null; }
+            finally { if (_icePad != null) InputSystem.RemoveDevice(_icePad); _icePad = null; }
         }
 
         private IEnumerator TheIce(string by)

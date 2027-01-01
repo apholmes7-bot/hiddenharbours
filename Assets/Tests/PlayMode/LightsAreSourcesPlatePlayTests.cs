@@ -89,6 +89,25 @@ namespace HiddenHarbours.Tests.PlayMode
         readonly List<(Renderer Renderer, bool Enabled)> _gullRenderers = new();
         readonly List<(SpriteShadow Shadow, bool Enabled)> _gullShadows = new();
 
+        /// <summary>The persistent roots there before the case, which its teardown leaves alone.</summary>
+        readonly List<GameObject> _resident = new List<GameObject>();
+
+        [SetUp]
+        public void RememberTheResidents()
+        {
+            _resident.Clear();
+            _resident.AddRange(PersistentRoots());
+        }
+
+        static List<GameObject> PersistentRoots()
+        {
+            var probe = new GameObject("__ddolProbe");
+            Object.DontDestroyOnLoad(probe);
+            Scene s = probe.scene;
+            Object.DestroyImmediate(probe);
+            return s.IsValid() ? new List<GameObject>(s.GetRootGameObjects()) : new List<GameObject>();
+        }
+
         [UnityTearDown]
         public IEnumerator TearDownRegion()
         {
@@ -122,6 +141,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (s.IsValid() && s != clean && s.name == SceneName)
                     yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(s);
             }
+
+            // St Peters' core outlives its scene (PersistentObject): the roots this case added go too, by
+            // identity, or every later class meets a second game core with its own sea and region loaders.
+            bool ran = false;
+            foreach (GameObject go in PersistentRoots())
+                if (go != null && !_resident.Contains(go)) { Object.DestroyImmediate(go); ran = true; }
+            if (ran) { GameServices.Reset(); ShellFlow.Reset(); InteractionGate.Reset(); }
+            yield return null;
         }
 
         // =============================================================================================

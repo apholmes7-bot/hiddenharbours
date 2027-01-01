@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
+using HiddenHarbours.Tests.Support;
 
 namespace HiddenHarbours.Tests.PlayMode
 {
@@ -20,14 +21,12 @@ namespace HiddenHarbours.Tests.PlayMode
     public class DeckTrayPlayTests
     {
         private readonly List<Object> _spawned = new();
+        private readonly LastingListeners _lasting = new();   // what the launch installed once must still hear afterwards
 
         [SetUp]
         public void SetUp()
         {
-            EventBus.Clear<FishCaught>();
-            EventBus.Clear<CatchSold>();
-            EventBus.Clear<GameLoaded>();
-            EventBus.Clear<BoatPurchased>();
+            _lasting.Take<FishCaught>().Take<CatchSold>().Take<GameLoaded>().Take<BoatPurchased>();
         }
 
         [TearDown]
@@ -35,10 +34,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             foreach (var o in _spawned) if (o != null) Object.Destroy(o);
             _spawned.Clear();
-            EventBus.Clear<FishCaught>();
-            EventBus.Clear<CatchSold>();
-            EventBus.Clear<GameLoaded>();
-            EventBus.Clear<BoatPurchased>();
+            _lasting.PutBack();
         }
 
         private (GameObject boat, ShipHold hold, BoatHullDef hull) MakeBoat(int holdUnits)

@@ -89,7 +89,7 @@ MonoBehaviour:
   _reachMeters: 1.4
   _walkAwaySlackMeters: 0.5
   _sitLabel: Sit down
-  _sitLine: He sits a moment.
+  _sitLine: You sit a moment.
 --- !u!114 &8210519831782915013
 MonoBehaviour:
   m_ObjectHideFlags: 0

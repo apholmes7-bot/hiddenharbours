@@ -1031,7 +1031,7 @@ namespace HiddenHarbours.UI
             _helmFishingHint = MakeLabel(bandRt, "HelmFishingHint", TextAnchor.UpperRight,
                 new Vector2(0.4f, 1f), new Vector2(1f, 1f), 0f, -176f, 16);
             _helmFishingHint.rectTransform.sizeDelta = new Vector2(0f, 28f);
-            _helmFishingHint.text = HudStrings.FishingAtHelm;
+            DeviceNamedText.Bind(_helmFishingHint, HudStrings.FishingAtHelm, HudStrings.PadFishingAtHelm);
             _helmFishingHint.enabled = false;
 
             // VS-19 nav cluster (heading compass + set-&-drift). A sailing read, so it sits BOTTOM-CENTRE

@@ -506,6 +506,18 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Assets/_Project/Data/Boats/HullMeshes/CanoeIsoHullMesh.asset", "hullmesh.canoe_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/CanoeIso.asset" }, new[] { "visual.canoe_iso" },
                 false, "Canoe", extraction: new RigHullExtraction { HullScope = "byId('canoe')" }),
+            // The sailing dinghy: body, mast and centreboard here; her rudder and tiller and her sail are
+            // fittings (HullPropFleet), because both move. Her floor is under the waterline, so her
+            // flotation is on her mesh def, as the canoe's is.
+            new FleetHull("sailingDinghy", "docs/art/rigs/dinghyIsoRig.js", "DinghyIso",
+                "Assets/_Project/Data/Boats/HullMeshes/SailingDinghyIsoHullMesh.asset", "hullmesh.sailing_dinghy_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/SailingDinghyIso.asset" }, new[] { "visual.sailing_dinghy_iso" },
+                false, "Sailing dinghy", extraction: new RigHullExtraction
+                {
+                    HullScope = "byId('sailing_dinghy')",
+                    // projVert: at a quarter turn the bow goes to screen -x (SailingDinghyTests reads it off the rig).
+                    DeclaredAzimuth = AzimuthConvention.CounterClockwise,
+                }),
 
             // ---- new hulls, bake 3: the fishing and service hulls. Each is one hull per rig, scoped to
             // her own id, with her deckhouse door and rooms from her walk. Flotation is her row in the
@@ -582,8 +594,6 @@ namespace HiddenHarbours.Tools.RigBaking
                 // Bake 1 (2026-12-09) moved the lease scow and the paddle craft (kayak) out; bake 2
                 // moved the oyster skiff out after her rig's lining fix; bake 3 moved the purse seiner,
                 // the rescue lifeboat, the scallop dragger and the harbour tug out.
-                ["docs/art/rigs/dinghyIsoRig.js"] = Waits +
-                    "sailing_dinghy (#1775): mesh, visual, deck, sail polar; flotation on her def.",
                 ["docs/art/rigs/bankSchoonerIsoRig.js"] = Waits +
                     "banks_schooner (#1775), scenery: blocked also on the spars ruling (mesh or strip atlas).",
                 ["docs/art/rigs/landingCraftIsoRig.js"] = Waits +

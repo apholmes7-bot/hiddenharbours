@@ -23,6 +23,18 @@ namespace HiddenHarbours.Core
         bool TryGetTillerTargets(out RowingTargets targets);
     }
 
+    /// <summary>
+    /// <b>A helm seat that moves</b>: a dinghy's helm sits on the windward side deck and crosses on a tack,
+    /// so where he sits and which way he faces are this frame's answer, not one number on the hull. Found
+    /// on the boat's own root; a hull without one keeps the seat her visual states. Presentation only.
+    /// </summary>
+    public interface IMovingHelmSeat
+    {
+        /// <summary>The seated figure's floor origin (hull metres) and deck bearing (0 the bow, + toward
+        /// starboard) this frame, or false when the station is not wired.</summary>
+        bool TryGetHelmSeat(out Vector3 floorOriginLocalMeters, out float facingDeckBearingDegrees);
+    }
+
     /// <summary>The pure arithmetic of a tiller station. Static, allocation-free, deterministic.</summary>
     public static class TillerStationMath
     {

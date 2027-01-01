@@ -196,6 +196,18 @@ namespace HiddenHarbours.Core
         bool AheadOfSea { get; set; }
     }
 
+    /// <summary>
+    /// <b>A fitting big enough to throw a shadow of its own.</b> Optional beside <see cref="IHullPropRenderer"/>:
+    /// a hull's sun shadow is thrown by her baked body alone, which is right for an oar and wrong for a sail.
+    /// A fitting that asks for it is thrown onto the water with her, by the same sun and in the same shade.
+    /// </summary>
+    public interface ISunShadowFitting
+    {
+        /// <summary>True: the fitting's mesh is thrown with the hull's. False (the default): it throws nothing,
+        /// as every other fitting.</summary>
+        bool CastsSunShadow { get; set; }
+    }
+
     /// <summary>Installs / removes the Art-side mesh-hull renderer on a host GameObject.</summary>
     public interface IHullMeshPresentationService
     {

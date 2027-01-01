@@ -46,7 +46,7 @@ namespace HiddenHarbours.Player
         {
             if (_toldOfFishActs) return;
             _toldOfFishActs = true;
-            EventBus.Publish(new DevNotice(CarriableCatch.HoldForMoreLine));
+            EventBus.Publish(new DevNotice(KeyNames.Pick(CarriableCatch.HoldForMoreLine, CarriableCatch.PadHoldForMoreLine)));
         }
 
         private const string LooseCatchPrefix = "catch.loose.";

@@ -176,6 +176,8 @@ namespace HiddenHarbours.Tests.EditMode
             "visual.sea_kayak_iso",
             "visual.oyster_skiff_iso",
             "visual.canoe_iso",
+            // Her rudder and tiller and her sail are fittings on the same pose (SailingDinghyTests).
+            "visual.sailing_dinghy_iso",
             "visual.purse_seiner_iso",
             "visual.coast_guard_lifeboat_iso",
             "visual.scallop_dragger_iso",

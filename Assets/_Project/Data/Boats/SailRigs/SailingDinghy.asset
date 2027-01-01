@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf1f465d4c5669549afeedd703dd4c83, type: 3}
+  m_Name: SailingDinghy
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.SailRigDef
+  Id: sailrig.sailing_dinghy
+  SailMesh: {fileID: 11400000, guid: 1961fd0e4e54d3e4dad85025d68430d3, type: 2}
+  MastY: 1.3
+  GooseneckAft: 0.044999957
+  GooseneckZ: 1.2
+  MastDeckZ: 0.63857144
+  BoomLength: 2.75
+  BoomRadius: 0.034
+  TackAboveBoom: 0.05
+  LuffLength: 4.78
+  FootLength: 2.6
+  HeadWidth: 0.1
+  RoachDepth: 0.2
+  SheetBlock: {x: 0, y: 0.04, z: 0.43}
+  SeamHeights:
+  - 0.125
+  - 0.375
+  - 0.5
+  - 0.625
+  SeamHalfHeight: 0.006
+  ReefHeight: 0.24
+  ReefHalfHeight: 0.012
+  BattenHeights:
+  - 0.33
+  - 0.56
+  - 0.72
+  BattenHalfHeight: 0.008
+  BattenInner: 0.52
+  TillerRoot: {x: 0, y: -2.135, z: 0.61}
+  TillerLength: 1.1
+  TillerRise: 0.05
+  ExtensionLength: 0.75
+  ExtensionReach: {x: 0.75, y: 0.45, z: 0.1}
+  IronsBoomDegrees: 6
+  HeelMaxDegrees: 20
+  HeelUnmannedMaxDegrees: 6
+  HeelPerKnotSquared: 0.08
+  WakesLikeARowedBoat: 1
+  BoomDegreesPerSecond: 150
+  FillSeconds: 0.35
+  HeelSeconds: 0.8
+  HoistSeconds: 2.2
+  FlutterSeconds: 0.9
+  CrossSeconds: 0.9
+  CrossPastWindDegrees: 12
+  CrossCrouchMeters: 0.16

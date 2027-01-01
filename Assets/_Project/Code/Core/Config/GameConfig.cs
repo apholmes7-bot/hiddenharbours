@@ -396,6 +396,45 @@ namespace HiddenHarbours.Core
         [Tooltip("Gamepad only: seconds between rows once a held stick or d-pad is running on.")]
         [Range(0.05f, 0.5f)] public float InteractChooserRepeatIntervalSeconds = DefaultInteractChooserRepeatIntervalSeconds;
 
+        // ---- the gamepad (its dead zones and tap and hold times are in HiddenHarbours.inputactions) ----
+
+        /// <summary>How far from the angler the right stick at full tilt puts the hand on the rod, metres, when
+        /// no config is wired. The flick-cast's full wind-back, so a full pull is a full cast.</summary>
+        public const float DefaultPadRodReachMetres = 4f;
+        [Header("Gamepad")]
+        [Tooltip("Right stick at full tilt: how far from the angler the hand on the rod is, metres. The same as " +
+                 "the flick-cast's Full Range Wind Back means a full pull is a full cast.")]
+        [Min(0.1f)] public float PadRodReachMetres = DefaultPadRodReachMetres;
+
+        /// <summary>How long the rod takes to swing through when the button is let go with the stick still
+        /// drawn back, when no config is wired.</summary>
+        public const float DefaultPadRodSwingSeconds = 0.14f;
+        [Tooltip("Letting go with the right stick still drawn back casts: seconds the rod takes to swing through.")]
+        [Range(0.02f, 0.6f)] public float PadRodSwingSeconds = DefaultPadRodSwingSeconds;
+
+        /// <summary>The least draw of the right stick that casts (0..1), when no config is wired.</summary>
+        public const float DefaultPadRodLeastDraw = 0.3f;
+        [Tooltip("The least draw of the right stick that casts when the button is let go (0..1 of full tilt).")]
+        [Range(0.05f, 0.9f)] public float PadRodLeastDraw = DefaultPadRodLeastDraw;
+
+        /// <summary>How far the left trigger is pulled before it is the brake and not an easing off.</summary>
+        public const float DefaultPadFirmBrakePull = 0.5f;
+        [Tooltip("Riding and driving: how far the left trigger is pulled (0..1) before it is the brake. Less " +
+                 "than this eases the machine down on the engine.")]
+        [Range(0.05f, 1f)] public float PadFirmBrakePull = DefaultPadFirmBrakePull;
+
+        /// <summary>Below this speed ahead, metres per second, the left trigger backs up and no longer brakes.</summary>
+        public const float DefaultPadReverseBelowSpeed = 0.3f;
+        [Tooltip("Riding and driving: rolling ahead slower than this (metres per second), the left trigger backs " +
+                 "the machine up.")]
+        [Min(0f)] public float PadReverseBelowSpeed = DefaultPadReverseBelowSpeed;
+
+        /// <summary>How far the mouse moves in one frame, pixels, before the prompts name keys again.</summary>
+        public const float DefaultMouseWakePixels = 6f;
+        [Tooltip("After a gamepad was used: how far the mouse moves in one frame (pixels) before the prompts name " +
+                 "keys again. Above zero so a bumped desk changes nothing.")]
+        [Min(0f)] public float MouseWakePixels = DefaultMouseWakePixels;
+
         /// <summary>How long the folded TASKS chip signals a new or finished task, when no config is
         /// wired (owner ask 2026-11-16).</summary>
         public const float DefaultTasksChipSignalSeconds = 2.4f;
@@ -488,12 +527,13 @@ namespace HiddenHarbours.Core
                  "not to her root, so a long hull is boardable from her own stern. Ships at the 3.5 m " +
                  "the switcher carried as a serialized field until 2026-09-03.")]
         [Min(0.1f)] public float BoardReachMetres = 3.5f;
-        [Tooltip("How near his boat the player comes, in metres from her outline, before her helm is made " +
-                 "ready, so that it is there when he takes the wheel. Only the one boat's is ever held.")]
-        [Min(0f)] public float HelmReadyMetres = 10f;
+        [Tooltip("How near his boat the player comes, in metres along the ground to her outline, before her helm " +
+                 "is made ready, so that it is there when he takes the wheel. Allow for a run: he can board some " +
+                 "metres before he is beside her. Only the one boat's is ever held.")]
+        [Min(0f)] public float HelmReadyMetres = 16f;
         [Tooltip("How far off his boat he walks before her helm is let go again. More than the distance " +
                  "above, so walking to and fro by her berth does not load it over and over.")]
-        [Min(0f)] public float HelmLetGoMetres = 14f;
+        [Min(0f)] public float HelmLetGoMetres = 20f;
         [Tooltip("How far a registered standing surface (a wharf deck) may be from the hull's WALKABLE " +
                  "deck edge and still be somewhere you can step ashore onto, in metres. ⚠ It must span " +
                  "more than the fendering gap: a hull's walkable strip is set in from her rail, so the " +

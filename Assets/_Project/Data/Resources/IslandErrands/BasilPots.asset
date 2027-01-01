@@ -23,3 +23,8 @@ MonoBehaviour:
     UntilHour: 11.5
   Invitation: "First fish over the rail, was it? I've two lobster pots here for you. Ask me for work and we'll put that dory to it."
   Arrangement: {fileID: 11400000, guid: e98150f344cf4ad2ad52194572258338, type: 2}
+  Pot: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}
+  ToSet: "Set {0} pots. Bait with herring."
+  LastToSet: "Set 1 pot. Bait with herring."
+  CheckAt: "Set {0}, check {1}"
+  CheckNow: "Set {0}. Check now."

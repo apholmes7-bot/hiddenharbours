@@ -21,6 +21,7 @@ namespace HiddenHarbours.UI
         /// be told what to press instead, and cannot discover it by trying.
         /// </summary>
         public const string Hint = KeyNames.WalkUpDown + KeyNames.Says + "choose" + KeyNames.Gap + KeyNames.Interact + KeyNames.Says + "wear" + KeyNames.Gap + KeyNames.Back + KeyNames.Says + "leave it";
+        public const string PadHint = KeyNames.UpDown + KeyNames.Says + "choose" + KeyNames.Gap + KeyNames.PadConfirm + KeyNames.Says + "wear" + KeyNames.Gap + KeyNames.PadBack + KeyNames.Says + "leave it";
 
         /// <summary>Marks the row the player is already wearing, so the list says which one is yours
         /// without relying on the cursor being parked there (the cursor moves; this does not). A word-free

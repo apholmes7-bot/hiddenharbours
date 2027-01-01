@@ -109,6 +109,7 @@ namespace HiddenHarbours.UI
         public const string QuitToTitle    = "Quit to title";
         public const string QuitToDesktop  = "Quit to desktop";
         public const string PauseHint      = KeyNames.Back + KeyNames.Says + "carry on" + KeyNames.Gap + "the tide is stopped while you're here";
+        public const string PadPauseHint   = KeyNames.PadBack + KeyNames.Says + "carry on" + KeyNames.Gap + "the tide is stopped while you're here";
 
         /// <summary>Said under the two Quit lines, because both of them save and a player should know
         /// that before they pick one.</summary>
@@ -132,6 +133,7 @@ namespace HiddenHarbours.UI
         public const string TasksNoteHidden  = "Hidden";
         public const string Back             = "Back";
         public const string SettingsHint    = KeyNames.LeftRight + KeyNames.Says + "set a level" + KeyNames.Gap + KeyNames.Back + KeyNames.Says + "go back";
+        public const string PadSettingsHint = KeyNames.LeftRight + KeyNames.Says + "set a level" + KeyNames.Gap + KeyNames.PadBack + KeyNames.Says + "go back";
 
         /// <summary>Shown in place of the faders when no audio director is running (EditMode, a stripped
         /// build). An honest "there is nothing to move here" beats four sliders that do nothing.</summary>

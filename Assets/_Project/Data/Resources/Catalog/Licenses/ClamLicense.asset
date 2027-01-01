@@ -22,7 +22,7 @@ MonoBehaviour:
   FeeRecoveryGrantFlag: ginny_fronted_clam_fee
   FeeRecoveryUsedFlag: ginny_clam_fee_recovered
   FeeRecoverySellerId: seller.leblancs
-  FeeRecoveryNote: 'Ginny: "Pay what you have, child. I''ll cover this one licence."'
+  FeeRecoveryNote: 'Ginny: "Pay what you have. I''ll cover this one licence."'
   PermittedSpeciesIds:
   - fish.soft_shell_clam
   - fish.blue_mussel

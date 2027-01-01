@@ -487,6 +487,11 @@ namespace HiddenHarbours.Boats
             if (visual.HasHelmBarMesh()) WireHelmBar(root, child, visual, boat);
             else RemoveHelmBar(root, child);
 
+            // Her drawn sail, after the helm bar whose angle its tiller extension follows. No controller
+            // needed: a boat nobody sails shows it rolled on the boom.
+            if (visual.SailRig != null && visual.SailRig.IsUsable()) WireSail(root, child, visual, boat, driver);
+            else RemoveSail(root, child);
+
             // The hull rides the SAME shared wave field as every sprite hull — the presenter's
             // continuous-rock capability just stops the phase being quantised to frames.
             BoatWaveMotion wave = null;
@@ -731,6 +736,45 @@ namespace HiddenHarbours.Boats
             if (child != null) HullMeshPresentation.Service?.DetachProp(child.gameObject, HelmBarChildName);
         }
 
+        /// <summary>The slot the drawn sail hangs in.</summary>
+        public const string SailChildName = "Sail";
+
+        private static void WireSail(GameObject root, Transform child, BoatVisualDef visual, BoatController boat,
+                                     MeshHullDriver driver)
+        {
+            // Her own copy of the fitting: the sail's shape is laid per boat, never into the shared asset.
+            HullPropMeshDef own = SailMeshLayer.MakeOwnFitting(visual.SailRig);
+            IHullPropRenderer sail = HullMeshPresentation.Service?.AttachProp(child.gameObject, own, SailChildName);
+            var layer = root.GetComponent<SailMeshLayer>();
+            if (layer == null) layer = root.AddComponent<SailMeshLayer>();
+            layer.Configure(visual.SailRig, own, sail, boat, driver);
+            if (sail == null)
+            {
+                Debug.LogError($"[BoatHullSkinner] Visual '{visual.Id}' names a sail that could not be attached " +
+                               "(the presentation service refused it). She is drawn without it.");
+                RemoveSail(root, child);
+                return;
+            }
+            var station = root.GetComponent<SailTillerStation>();
+            if (!visual.Tiller.Enabled)
+            {
+                if (station != null) DestroyComponent(station);
+                return;
+            }
+            if (station == null) station = root.AddComponent<SailTillerStation>();
+            station.Configure(layer, boat, in visual.Tiller);
+        }
+
+        /// <summary>A hull with no drawn sail must not keep the previous hull's.</summary>
+        private static void RemoveSail(GameObject root, Transform child)
+        {
+            var station = root != null ? root.GetComponent<SailTillerStation>() : null;
+            if (station != null) DestroyComponent(station);
+            var layer = root != null ? root.GetComponent<SailMeshLayer>() : null;
+            if (layer != null) DestroyComponent(layer);
+            if (child != null) HullMeshPresentation.Service?.DetachProp(child.gameObject, SailChildName);
+        }
+
         /// <summary>A hull that wears no mesh outboard must not keep the previous hull's.</summary>
         private static void RemoveMotorMeshes(GameObject root, Transform child)
         {
@@ -751,6 +795,7 @@ namespace HiddenHarbours.Boats
             RemoveOarMeshes(root, child);
             RemoveMotorMeshes(root, child);
             RemoveHelmBar(root, child);
+            RemoveSail(root, child);
             // A hull leaving the mesh path takes EVERY fitting with her, including any slot this
             // build does not know the name of.
             if (child != null) HullMeshPresentation.Service?.DetachProps(child.gameObject);

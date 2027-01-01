@@ -84,6 +84,16 @@ namespace HiddenHarbours.Boats
         private float _stormExtraRollDegrees;
         private float _stormExtraPitchDegrees;
 
+        // The lean a drawn sail gives her (SailMeshLayer), on its own channel: VisualTiltDegrees is the
+        // wave motion's and is rewritten each frame. 0 for every hull with no drawn sail.
+        private float _sailHeelDegrees;
+
+        /// <summary>The heel her sail is drawn at, degrees, + leaning to starboard.</summary>
+        public float SailHeelDegrees => _sailHeelDegrees;
+
+        /// <summary>Lean her under sail. Added to the wave's roll, so she and her rider heel together.</summary>
+        public void SetSailHeel(float degrees) => _sailHeelDegrees = degrees;
+
         // Her trim (owner 2026-09-21): where the target comes from (the BoatController on this same
         // root, found at Configure), the eased angle actually drawn, the rest serial last seen, and
         // the game-clock time of the last ease. Visual state only — recomputed, never saved.
@@ -363,6 +373,7 @@ namespace HiddenHarbours.Boats
             _stormAmplitudeScale = 1f;
             _stormExtraRollDegrees = 0f;
             _stormExtraPitchDegrees = 0f;
+            _sailHeelDegrees = 0f;
             // A re-skinned hull starts level and re-finds her trim source (the skinner's apply is a
             // hull swap, never a per-frame call).
             _trimSource = GetComponent<IHullTrimSource>();
@@ -547,6 +558,7 @@ namespace HiddenHarbours.Boats
             _drawnRideMeters = rideMeters;
 
             _appliedRollDegrees = roll + VisualTiltDegrees + _stormExtraRollDegrees;
+            if (_sailHeelDegrees != 0f) _appliedRollDegrees += _sailHeelDegrees;
             _appliedPitchDegrees = pitch + _stormExtraPitchDegrees;
             // (5) Her TRIM, on the same pitch channel (see the class doc). Added only when non-zero, so
             // a boat that is not trimming draws the pre-trim float bit for bit.

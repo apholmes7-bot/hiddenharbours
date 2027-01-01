@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.ginny_pending_morning
   FirstLines:
-  - "Get some sleep, child. Mind the tide when you go."
+  - "Get some sleep. Mind the tide when you go."
   RepeatLines: []
   ConditionalFlag:
   ConditionalLines: []

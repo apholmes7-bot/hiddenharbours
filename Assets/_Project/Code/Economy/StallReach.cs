@@ -33,6 +33,9 @@ namespace HiddenHarbours.Economy
         [Tooltip("How close the on-foot player must be to the stall to interact (metres).")]
         [SerializeField] private float _range = StallGate.DefaultRange;
 
+        /// <summary>How close he must stand (metres).</summary>
+        public float Range => _range;
+
         private Transform _cachedPlayer;
         private bool _onFoot = true;   // the greybox starts on foot
         private bool _subscribed;

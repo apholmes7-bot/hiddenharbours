@@ -16,7 +16,9 @@ namespace HiddenHarbours.Core
     /// </summary>
     public interface IRowedHull
     {
-        /// <summary>True while she is driven by oars: oars fitted and wired, and no engine running.</summary>
+        /// <summary>True while she is driven by oars: oars fitted and wired, and no engine running. A small open
+        /// boat under sail may answer true as well (her rig's data decides): she has no engine either, and at a
+        /// rowed boat's size and speed she leaves a rowed boat's wake.</summary>
         bool IsRowed { get; }
     }
 }

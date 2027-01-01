@@ -794,8 +794,24 @@ namespace HiddenHarbours.Player
             if (tiller && skin.KeptOffTheTiller) return false;
             state = key;
             floorOrigin = tiller ? visual.Tiller.FloorOriginLocalMeters : visual.SeatedHelmFloorOrigin;
+            if (tiller && MovingSeat(out Vector3 movedFloor, out _)) floorOrigin = movedFloor;
             return true;
         }
+
+        /// <summary>Where the helm sits this frame on a hull whose seat moves with the tack (a dinghy);
+        /// false on every other. Looked up when the hull's visual changes, never per frame.</summary>
+        private bool MovingSeat(out Vector3 floorOrigin, out float bearing)
+        {
+            floorOrigin = default;
+            bearing = 0f;
+            if (_boat == null || _boat.Hull == null || _boat.Hull.Visual == null || _boat.Hull.Visual.SailRig == null)
+                return false;
+            if (_movingSeat == null || (_movingSeat is Object seat && seat == null))
+                _movingSeat = _boat.GetComponent<IMovingHelmSeat>();
+            return _movingSeat != null && _movingSeat.TryGetHelmSeat(out floorOrigin, out bearing);
+        }
+
+        private IMovingHelmSeat _movingSeat;
 
         public string SeatedHelmStateKey => TrySeatedHelm(out string state, out _) ? state : null;
 
@@ -1428,6 +1444,7 @@ namespace HiddenHarbours.Player
         private float PilotDeckBearingForMode()
         {
             BoatVisualDef visual = _boat != null && _boat.Hull != null ? _boat.Hull.Visual : null;
+            if (MovingSeat(out _, out float moved)) return moved;
             return visual != null ? visual.PilotDeckBearingDegrees(_boat.Hull.Propulsion) : BoatVisualDef.HelmPilotDeckBearingDegrees;
         }
 
@@ -1556,6 +1573,7 @@ namespace HiddenHarbours.Player
             _tide = _boatRoot.GetComponent<IHullTideRide>();
             _wave = _boatRoot.GetComponent<BoatWaveMotion>();
             _boat = _boatRoot.GetComponent<BoatController>();
+            _movingSeat = null;
             _hull = BoatHullPresenterHost.Resolve(_boatRoot.gameObject);
         }
     }

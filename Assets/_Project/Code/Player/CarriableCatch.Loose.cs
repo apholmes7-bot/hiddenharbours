@@ -142,6 +142,9 @@ namespace HiddenHarbours.Player
 
         internal const string HoldForMoreLine = "Hold " + KeyNames.Interact + " for other choices.";
 
+        /// <summary>The same with a gamepad in hand.</summary>
+        internal const string PadHoldForMoreLine = "Hold " + KeyNames.PadConfirm + " for other choices.";
+
         [Tooltip("How long (s) it has been in his hand before he is told, once, that holding the key offers more.")]
         [SerializeField, Min(0f)] private float _tellAfterSeconds = 1f;
 

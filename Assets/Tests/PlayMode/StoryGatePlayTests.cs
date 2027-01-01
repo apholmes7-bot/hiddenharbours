@@ -272,23 +272,28 @@ namespace HiddenHarbours.Tests.PlayMode
             string note = director.GateNote();
             var rows = QuestPanelLayout.Rows(note);
             foreach (var job in Resources.LoadAll<IslandErrandDef>("IslandErrands"))
-                Assert.AreEqual(!job.NeedsLanding, rows.Contains(job.OfferNote));
+                Assert.AreEqual(!job.NeedsLanding && !job.HighWaterOnly, rows.Contains(job.OfferNote),
+                    job.Id + " at 19:00, after the slip shift");
             Assert.IsTrue(_gate.TryNote(_rules.FishFromDoryTextKey, out var fish));
             StringAssert.Contains(fish.TaskNote, string.Join(" ", rows));
             yield return null;
         }
 
         [UnityTest]
-        public IEnumerator IgnoreAllThreeOffers_AndStillHearHerWordOnDaySeven()
+        public IEnumerator IgnoreAllFourOffers_AndStillHearHerWordOnDaySeven()
         {
             var director = Spawn("Tasks").AddComponent<OnboardingDirector>();
             var jobs = Resources.LoadAll<IslandErrandDef>("IslandErrands");
-            Assert.AreEqual(3, jobs.Length);
+            Assert.AreEqual(4, jobs.Length);
             foreach (int day in new[] { 5, 6 })
             {
                 _clock.Day = day - 1;
                 string note = director.GateNote();
-                foreach (var job in jobs) StringAssert.Contains(job.OfferNote, note);
+                foreach (var job in jobs)
+                {
+                    if (job.HighWaterOnly) StringAssert.DoesNotContain(job.OfferNote, note);
+                    else StringAssert.Contains(job.OfferNote, note);
+                }
                 Assert.IsFalse(DemoWeek.Ended);
                 yield return null;
             }

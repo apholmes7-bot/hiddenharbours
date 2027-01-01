@@ -27,6 +27,6 @@ MonoBehaviour:
   - NpcId: npc.eileen_doiron
     Line: 'I''ve told you what I know. The children may know more.'
   - NpcId: npc.aunt_ginny
-    Line: 'That''s my lot, child. Ask about.'
+    Line: 'That''s my lot. Ask about.'
   - NpcId: npc.rose_macisaac
     Line: 'I''ve nothing more for you, dear. Knock again if you''re short.'

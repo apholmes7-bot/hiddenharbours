@@ -223,13 +223,16 @@ namespace HiddenHarbours.Art
             // ⭐ ONE PLACE, so the input-intents lane (ADR 0043) can lift it. When WalkIntents grows a lamp
             // press this is the only block that changes; ReadLampKey already holds the rule.
             var kb = Keyboard.current;
-            if (headlampHis && _headlamp != null && kb != null)
+            if (headlampHis && _headlamp != null)
             {
-                var key = kb[ToggleKey];
-                if (key.wasPressedThisFrame) _pressedAt = Time.unscaledTime;
+                var key = kb?[ToggleKey];
+                bool pressed = (key != null && key.wasPressedThisFrame) || PadInput.Pressed(PadAct.Lamp);
+                bool down = (key != null && key.isPressed) || PadInput.Held(PadAct.Lamp);
+                bool up = (key != null && key.wasReleasedThisFrame) || PadInput.Released(PadAct.Lamp);
+                if (pressed) _pressedAt = Time.unscaledTime;
                 float hold = GameServices.Config != null
                     ? GameServices.Config.WalkerHeadlampHoldSeconds : GameConfig.DefaultWalkerHeadlampHoldSeconds;
-                Apply(_headlamp, ReadLampKey(key.wasPressedThisFrame, key.isPressed, key.wasReleasedThisFrame,
+                Apply(_headlamp, ReadLampKey(pressed, down, up,
                                              Time.unscaledTime - _pressedAt, hold, _headlamp.IsWorn, ref _pressAnswered));
             }
             else _pressAnswered = true;   // a press that leaves his feet is spent, not carried aboard

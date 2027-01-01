@@ -59,7 +59,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private int _filmFrame, _filmTick;
         private FishingState _rod;
         private int _caught, _sentBack;
-        private bool _autoBindWas;
+        private bool _autoBindWas, _bedAnsweredWas;
         private static string _ownSave;   // the file this class made for itself, when it was given none
         // The canvases that live on between cases, as they were before a picture was taken of them.
         private Camera _words;
@@ -116,6 +116,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) _out = null;
             if (!string.IsNullOrEmpty(_out)) Directory.CreateDirectory(_out);
             _autoBindWas = NpcPotBoats.AutoBind;
+            _bedAnsweredWas = RestSaveResponder.Installed;
             // Never the player's own file: with no redirect given, this class makes its own.
             if (SaveStore.ActivePath == SaveStore.DefaultPath)
             {
@@ -141,6 +142,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             Time.captureDeltaTime = 0f;
             NpcPotBoats.AutoBind = _autoBindWas;
+            if (!_bedAnsweredWas) RestSaveResponder.Uninstall();
             CastActionClaim.Reset();
             EventBus.Unsubscribe<DevNotice>(OnNotice);
             EventBus.Unsubscribe<InnerVoiceCue>(OnVoice);
@@ -167,6 +169,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_wordsRt != null) { _wordsRt.Release(); Object.Destroy(_wordsRt); _wordsRt = null; }
             if (_rt != null) { _rt.Release(); Object.Destroy(_rt); _rt = null; }
             _cam = null; _player = null; _switcher = null; _hands = null;
+            PutThePadAway();
             InputSystem.RemoveDevice(_keys);
             InputSystem.RemoveDevice(_mouse);
             InputSystem.settings = _savedSettings;
@@ -569,11 +572,15 @@ namespace HiddenHarbours.Tests.PlayMode
 
         // ---- the hands on the keys --------------------------------------------------------------------
 
-        private void Hold(params Key[] held) =>
+        private void Hold(params Key[] held)
+        {
+            if (_onPad) { PadKeys(held); return; }   // the same journey with a gamepad: see the Pad half
             InputSystem.QueueStateEvent(_keys, held.Length == 0 ? new KeyboardState() : new KeyboardState(held));
+        }
 
         private void Point(Vector2 world, bool pressed)
         {
+            if (_onPad) { PadRod(world, pressed); return; }
             Vector2 screen = Camera.main.WorldToScreenPoint(world);
             InputSystem.QueueStateEvent(_mouse, new MouseState { position = screen }.WithButton(MouseButton.Left, pressed));
         }
@@ -619,6 +626,8 @@ namespace HiddenHarbours.Tests.PlayMode
             LicenseService licences = Object.FindFirstObjectByType<LicenseService>();
             if (licences == null) licences = new GameObject("Licences").AddComponent<LicenseService>();
             licences.Register();
+            licences.ReloadFromSave();   // a new player holds none, whatever an earlier case was granted
+            RestSaveResponder.Install();   // the bed is answered, even if an earlier class took that away
             ShellFlow.Reset();
             InteractionGate.Reset();
             EventBus.Publish(new GameLoaded());
@@ -639,6 +648,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Hold();
             yield return null;
             if (!lands) Assert.Ignore("SKIPPED: this editor drops the test keyboard's state, so nothing here would be a key press.");
+            if (_wantsPad) TakeThePad();
         }
 
         private IEnumerator TakeTheCamera()

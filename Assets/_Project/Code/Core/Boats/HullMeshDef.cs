@@ -331,6 +331,10 @@ namespace HiddenHarbours.Core
         [Tooltip("Require sternway over ground for a bow trail. A following tide alone cannot reverse the wake.")]
         public bool WakeRequiresGroundMotion;
 
+        [Tooltip("Half the width of the foam trail she leaves, metres, where her own half-beam lays too narrow a " +
+                 "band for the water to draw. 0 = WatertightHalfBeamMeters, as every hull that names none.")]
+        [Min(0f)] public float WakeTrailHalfWidthMeters;
+
         [Tooltip("THE LAMPS THIS HULL CARRIES (ADR 0016) — her navigation lights and her cabin " +
                  "glow, each at a point in her OWN rig metres (+x starboard, +y bow, +z up from " +
                  "the keel: the frame the deck polygons, the fitting pivots and the interior shell " +

@@ -181,7 +181,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
 
             Assert.IsTrue(card.enabled, "landing a fish should show the catch card");
-            Assert.AreEqual("Atlantic Cod — 3.4 kg — ₲48!", card.text,
+            Assert.AreEqual("Atlantic Cod — 3.4 kg\nBase value ₲48!", card.text,
                 "the card celebrates the fish name, weight and value");
         }
 

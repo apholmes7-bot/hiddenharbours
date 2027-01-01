@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using HiddenHarbours.Core;
+using HiddenHarbours.Tests.Support;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Economy;
 using HiddenHarbours.Player;
@@ -37,6 +38,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private const string CodLicense = "license.cod";
 
         private readonly List<Object> _spawned = new();
+        private readonly LastingListeners _lasting = new();   // what the launch installed once must still hear afterwards
         private string _saveDir;
 
         /// <summary>An in-memory ISaveService: holds the blob the grant flows mutate; persists on demand to a
@@ -57,11 +59,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [SetUp]
         public void SetUp()
         {
-            EventBus.Clear<BoatPurchased>();
-            EventBus.Clear<ActiveBoatChanged>();
-            EventBus.Clear<ControlModeChanged>();
-            EventBus.Clear<GameLoaded>();
-            EventBus.Clear<MoneyChanged>();
+            _lasting.Take<BoatPurchased>().Take<ActiveBoatChanged>().Take<ControlModeChanged>().Take<GameLoaded>().Take<MoneyChanged>();
             GameServices.Reset();
             _saveDir = Path.Combine(Path.GetTempPath(), "hh_save_restore_play");
             Directory.CreateDirectory(_saveDir);
@@ -70,11 +68,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
-            EventBus.Clear<BoatPurchased>();
-            EventBus.Clear<ActiveBoatChanged>();
-            EventBus.Clear<ControlModeChanged>();
-            EventBus.Clear<GameLoaded>();
-            EventBus.Clear<MoneyChanged>();
+            _lasting.PutBack();
             GameServices.Reset();
             foreach (var o in _spawned)
                 if (o != null) Object.Destroy(o);

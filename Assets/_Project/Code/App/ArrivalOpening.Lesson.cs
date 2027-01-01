@@ -149,13 +149,29 @@ namespace HiddenHarbours.App
             if (_characterCreatorOpen || ShellFlow.WorldInputBlocked) return;
             var kb = Keyboard.current;
             var mouse = Mouse.current;
-            bool use = kb != null && kb.eKey.wasPressedThisFrame;
+            bool use = (kb != null && kb.eKey.wasPressedThisFrame)
+                       || PadInput.Pressed(_talk != null && _talk.IsShowing ? PadAct.Advance : PadAct.Interact);
             bool held = (kb != null && kb.spaceKey.isPressed) || (mouse != null && mouse.leftButton.isPressed);
             int axis = kb == null ? 0 : (kb.downArrowKey.isPressed || kb.sKey.isPressed ? -1 :
                                            kb.upArrowKey.isPressed || kb.wKey.isPressed ? 1 : 0);
+            if (axis == 0) axis = PadInput.MenuStep;
             if (_lens == null || !_lens.isActiveAndEnabled) _lens = Camera.main;
             bool valid = mouse != null && _lens != null;
             Vector2 pointer = valid ? (Vector2)_lens.ScreenToWorldPoint(mouse.position.ReadValue()) : default;
+            GameConfig config = GameServices.Config;
+            bool padHeld = PadInput.Held(PadAct.Work);
+            Vector2 angler = _player != null ? (Vector2)_player.position : default;
+            Vector2 rod = _padRod.Tick(Time.deltaTime, PadInput.Aim, Line.Phase == FishingPhase.WindBack, angler,
+                config != null ? config.PadRodReachMetres : GameConfig.DefaultPadRodReachMetres,
+                config != null ? config.PadRodSwingSeconds : GameConfig.DefaultPadRodSwingSeconds,
+                config != null ? config.PadRodLeastDraw : GameConfig.DefaultPadRodLeastDraw, ref padHeld);
+            if (PadInput.Device != null && (padHeld || ActiveControlDevice.Current == ControlDevice.Gamepad))
+            {
+                pointer = rod;
+                valid = _player != null;
+            }
+            held |= padHeld;
+            Hint(_hintKeys, _hintPad);   // the device may have changed since the line was said
             TickLesson(Time.deltaTime, use, axis, held, pointer, valid);
         }
 
@@ -288,19 +304,20 @@ namespace HiddenHarbours.App
             var state = Line;
             if (state.IsFightPhase)
             {
-                Hint(state.Tension01 >= d.RestAtTension ? d.Rest : d.Pull);
+                if (state.Tension01 >= d.RestAtTension) Hint(d.Rest, d.PadRest);
+                else Hint(d.Pull, d.PadPull);
                 return;
             }
             switch (state.Phase)
             {
-                case FishingPhase.Idle: Hint(d.Cast); break;
-                case FishingPhase.WindBack: Hint(d.WindBack); break;
-                case FishingPhase.Bite: Hint(d.Strike); break;
+                case FishingPhase.Idle: Hint(d.Cast, d.PadCast); break;
+                case FishingPhase.WindBack: Hint(d.WindBack, d.PadWindBack); break;
+                case FishingPhase.Bite: Hint(d.Strike, d.PadStrike); break;
                 case FishingPhase.Landed:
                     if (_pail.UsedUnits == 0) goto case FishingPhase.NoBite;
                     Lesson = LessonStep.Bucket;
                     _bucket.sprite = d.FishBucket;
-                    Hint(d.Stow);
+                    Hint(d.Stow, d.PadStow);
                     break;
                 case FishingPhase.NoBite:
                 case FishingPhase.Snapped:
@@ -311,8 +328,22 @@ namespace HiddenHarbours.App
             }
         }
 
+        PadRodPointer _padRod;
+        string _hintKeys, _hintPad;
+
+        /// <summary>A line that names a control: the words for the device in use.</summary>
+        void Hint(string keys, string pad)
+        {
+            string text = string.IsNullOrEmpty(pad) ? keys : KeyNames.Pick(keys, pad);
+            if (text != null || _hint != null) Hint(text);
+            _hintKeys = keys;
+            _hintPad = pad;
+        }
+
         void Hint(string text)
         {
+            _hintKeys = text;
+            _hintPad = null;
             if (text == _hint) return;
             _hint = text;
             EventBus.Publish(new ArrivalLessonHint(_player, text));
@@ -330,13 +361,13 @@ namespace HiddenHarbours.App
         void TakeRodNext()
         {
             Lesson = LessonStep.Rod;
-            Hint(_seaOpening.TakeRod);
+            Hint(_seaOpening.TakeRod, _seaOpening.PadTakeRod);
         }
 
         void FishAgain()
         {
             Lesson = LessonStep.Fishing;
-            Hint(_seaOpening.Cast);
+            Hint(_seaOpening.Cast, _seaOpening.PadCast);
         }
 
         void OnLessonAnswer(DialogueOptionPicked answer)

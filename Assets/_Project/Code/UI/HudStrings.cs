@@ -43,6 +43,7 @@ namespace HiddenHarbours.UI
 
         /// <summary>A control hint, not an unearned instrument readout.</summary>
         public const string FishingAtHelm = "No fishing at the helm — " + KeyNames.Interact + " to the deck.";
+        public const string PadFishingAtHelm = "No fishing at the helm — " + KeyNames.PadConfirm + " to the deck.";
 
         public const string Unknown   = "--";
         public const string Booting   = "";   // empty = HUD shows nothing until services are up
@@ -92,6 +93,7 @@ namespace HiddenHarbours.UI
         // 2026-08-20 (the table moved to Tab that day and this line was left behind). Pinned to the
         // shipped binding by TidePanelKeyTests, so a rebind cannot leave it stale again unnoticed.
         public const string TideTableCloseHint    = KeyNames.Back + " or " + KeyNames.TideTable + KeyNames.Says + "close. Time is stopped.";
+        public const string PadTideTableCloseHint = KeyNames.PadBack + KeyNames.Says + "close. Time is stopped.";
         public const string TideTableNoTurnsToday = "(no turn this day)";
         public const string TideTableNoTurn       = "No turn found within a tidal period.";
         public const string TideTableUnavailable  = "No tide to read here yet.";
