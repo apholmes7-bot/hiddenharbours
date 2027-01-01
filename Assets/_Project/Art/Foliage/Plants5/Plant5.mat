@@ -42,9 +42,6 @@ Material:
     m_Ints: []
     m_Floats:
     - _Bounce: 0.12
-    - _FootDirSoftness: 0.2
-    - _FootRadius: 0.7
-    - _FootStrength: 0.3
     - _SkyAmount: 0.8
     - _SunAmount: 1.1
     - _Sway: 0.16

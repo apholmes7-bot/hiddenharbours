@@ -20,6 +20,42 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public class CliffFaceMixTests
     {
+        [Test]
+        public void CoastArt_IsDrawnOneTexelPerPixel()
+        {
+            var mix = UnityEditor.AssetDatabase.LoadAssetAtPath<CliffFaceMixDef>(
+                "Assets/_Project/Data/Resources/CliffFaceMixes/CliffFaceMix_StPeters.asset");
+            Assert.AreEqual(1, mix.BaseFaceTexelScale);
+        }
+
+        /// <summary>The faces of the drawn coast hold one texel a pixel. A mix that steps over every second row of them shows half
+        /// a drawing, so whoever wears them wears them at scale 1; the faces kept from before are coarse and are stepped.</summary>
+        [Test]
+        public void EveryMixThatWearsTheDrawnFaces_ShowsThemWhole()
+        {
+            const string kept = HiddenHarbours.Art.Editor.TerrainArrayAssets.ShoreV1Dir + "/";
+            var drawn = new Regex("^Assets/_Project/Art/Terrain/(Cliffs/Faces/(Sandstone|Till)_|CliffStyles/Coursed/)");
+            var face = new Regex(@"Unlit: \{fileID: -?\d+, guid: ([0-9a-f]{32})");
+            int whole = 0;
+            foreach (string path in AssetDatabase.FindAssets("t:CliffFaceMixDef").Select(AssetDatabase.GUIDToAssetPath))
+            {
+                var mix = AssetDatabase.LoadAssetAtPath<CliffFaceMixDef>(path);
+                var worn = new HashSet<string>(face.Matches(System.IO.File.ReadAllText($"Assets/_Project/Scenes/{mix.SceneName}.unity"))
+                    .Cast<Match>().Select(m => AssetDatabase.GUIDToAssetPath(m.Groups[1].Value)));
+                foreach (CliffFaceSkinDef skin in new[] { mix.BaseSkin, mix.VariantSkin })
+                    if (skin != null && skin.FaceStyle != null)
+                        worn.UnionWith(AssetDatabase.GetDependencies(AssetDatabase.GetAssetPath(skin.FaceStyle), false));
+                bool isDrawn = worn.Any(p => drawn.IsMatch(p)), isKept = worn.Any(p => p.StartsWith(kept));
+                Assert.AreEqual(CliffFaceMixDef.FilePrefix + mix.SceneName, mix.name, "a mix is found by its file name");
+                Assert.IsTrue(isDrawn || isKept, path + ": no face found on its walls");
+                Assert.IsFalse(isDrawn && isKept, path + ": half of its walls wear the drawn faces and half the old ones");
+                if (!isDrawn) continue;
+                Assert.AreEqual(1f, mix.BaseFaceTexelScale, path);
+                whole++;
+            }
+            Assert.Greater(whole, 0);
+        }
+
         const string SkinsFolder = "Assets/_Project/Data/Terrain/CliffSkins";
         const string StPetersMixId = "cliffmix.st_peters";
         const string StPetersScene = "StPeters";

@@ -13,38 +13,39 @@ MonoBehaviour:
   m_Name: Wall_081
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_081
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_082
   Rock: sandstone
   Class: 3
   Aspect: S
-  Batter: ramp
+  Batter: steep
   Brow:
-  - {x: 181.3306, y: 40.040417}
-  - {x: 181.47728, y: 39.75496}
-  - {x: 181.69432, y: 39.73569}
-  - {x: 181.92372, y: 39.749317}
+  - {x: 187.4084, y: 42.15231}
+  - {x: 187.17587, y: 42.06335}
+  - {x: 186.94574, y: 41.985443}
+  - {x: 186.70993, y: 41.895023}
   Toe:
-  - {x: 179.2928, y: 36.25394}
-  - {x: 179.88559, y: 35.760403}
-  - {x: 180.9572, y: 35.2458}
-  - {x: 181.98961, y: 34.749752}
+  - {x: 187.96176, y: 40.928223}
+  - {x: 187.71303, y: 40.829323}
+  - {x: 187.43076, y: 40.760998}
+  - {x: 187.14032, y: 40.699387}
   DropMetres:
-  - 6.7300425
-  - 6.8607373
-  - 7.158148
-  - 7.369696
+  - 10.523003
+  - 10.532378
+  - 10.551981
+  - 10.568686
   ToeElevations:
-  - 4.1266723
-  - 3.9192011
-  - 3.7761066
-  - 3.6291902
+  - 0.4771498
+  - 0.46777466
+  - 0.44817153
+  - 0.43146664
+  TextureBrow: []
   Stations:
-  - 70
-  - 71
-  - 72
-  - 73
+  - 150
+  - 151
+  - 152
+  - 153
   BrowFrom:
   - 1
   - 1
@@ -57,9 +58,9 @@ MonoBehaviour:
   - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'S ramp: the worn S ramp face beyond its range (it carries drop 2.85-5.00 m, batter 56.6-69.1 deg, worn by 053-055)'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 70 to 73; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 150 to 153 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

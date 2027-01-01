@@ -263,12 +263,20 @@ namespace HiddenHarbours.World
             if (_plan.Falls != null)
                 foreach (var f in _plan.Falls)
                     if (f != null && ReferenceEquals(f.Stream, st)) reach = new FallShape(f);
+            // Where the file's own bed drops over a bank the water falls (a drawn piece shows it); none stands on the face.
+            bool Falls(double u)
+            {
+                for (int k = 1; k < z.Length; k++)
+                    if (u > knots[k - 1] && u < knots[k]) return z[k - 1] - z[k] > Rules.StreamFalls * (knots[k] - knots[k - 1]);
+                return false;
+            }
             int m = g.R.Length;
             var zb = new double[m];
             for (int j = 0; j < m; j++)
             {
                 double x = g.R[j].X, y = g.R[j].Y;
                 if (j > 0 && reach != null && reach.InBox(x, y) && y < reach.ChuteTo) { zb[j] = double.NaN; continue; }   // the fall's own water
+                if (Falls(g.S[j])) { zb[j] = double.NaN; continue; }
                 double e = _g.Sample(G, x, y);
                 double body = BodyAt(x, y);
                 if (!double.IsNaN(body)) e = Math.Max(e, body - depth);

@@ -49,7 +49,7 @@ namespace HiddenHarbours.Tests.EditMode
             string path = ScenesRoot + scene + ".unity";
             string yaml = File.ReadAllText(path);
 
-            TerrainArrayAssets.RelightSet set = TerrainArrayAssets.LoadRelightRequired();
+            TerrainArrayAssets.RelightSet set = TerrainArrayAssets.LoadRelightRequired(TerrainArrayAssets.RelightRecipeFor(scene));
             var want = new[] { Identity(set.Normal), Identity(set.Light), Identity(set.Detail), Identity(set.Ramp) };
             List<string> faults = LineFaults(yaml, surfaceId, want);
             Assert.IsEmpty(faults, path + ": the region would draw unrelit.\n  " + string.Join("\n  ", faults));

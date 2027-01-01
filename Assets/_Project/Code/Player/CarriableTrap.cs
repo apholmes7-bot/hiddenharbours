@@ -102,6 +102,16 @@ namespace HiddenHarbours.Player
             _along.SetActive(!across);
         }
 
+        /// <summary>His hands have it, or its place has: it is drawn from its own foot, with no lift, at the depth
+        /// (world z) of that foot in the figure's own frame.</summary>
+        internal void StandOnItsFoot(float depth)
+        {
+            if (!HasMesh) return;
+            _across.transform.localPosition = _along.transform.localPosition = Vector3.zero;
+            if (_acrossRenderer != null) _acrossRenderer.HeldDepth = depth;
+            if (_alongRenderer != null) _alongRenderer.HeldDepth = depth;
+        }
+
         /// <summary>
         /// Raise the pot to his chest. The hands pose a held thing at their own pin: between his hands when the mesh
         /// figure draws him (already chest high, no lift), else at the held offset by his feet; the pot's foot is
@@ -109,6 +119,8 @@ namespace HiddenHarbours.Player
         /// </summary>
         private void LiftToChest()
         {
+            if (_acrossRenderer != null) _acrossRenderer.HeldDepth = null;
+            if (_alongRenderer != null) _alongRenderer.HeldDepth = null;
             float above = transform.parent != null ? transform.localPosition.y : 0f;
             float lift = Mathf.Max(0f, _chestLift - Mathf.Max(0f, above));
             var p = new Vector3(0f, lift, 0f);

@@ -44,7 +44,7 @@
     tan: { rock: 'sandstone', tier: -.9, seed: 69, lo: -2, hi: -1, crown: -1, lit: 3 },
     soil: { rock: 'till', tier: .1, seed: 97, lo: -1, hi: 1, crown: 1, lit: 4 },
   };
-  const DEFAULTS = { skin: 'red', slab: .22, tall: 4, reach: .62, crack: .5, half: .62, loose: 3, mass: 5.4, seed: 1100 };
+  const DEFAULTS = { skin: 'red', slab: .22, tall: 4, reach: .62, crack: .5, half: .62, loose: 3, mass: 5.4, layers: .86, seed: 1100 };
   const ASP = ['W', 'SW', 'S', 'SE', 'E'];
 
   /* ------------------------------------------------------------------------------------------ the shapes
@@ -331,8 +331,45 @@
       for (let x = 5; x < w + 4; x++) put(wy(foot) * n + wx(x0 + x), UNDER, tier - 1, 1, .05, .3, .34, under.depth);
       got++;
     }
+    laminae(pl, { tr, bd, ac, kind }, o);
     crumbs({ n, m, tr, bd, ac, nx, ny, cv, ht, kind, wx, wy });
     return { tr, bd, ac, nx, ny, cv, ht, kind };
+  }
+
+  /* THE LAYERS. Thin crisp lines inside the thick beds, as the old faces had, drawn INTO the blocks. A lamina keeps its
+     place in its bed, between the bed's own top and foot line, so it steps wherever they step. Every block carries it a
+     pixel or two higher or lower than the next, stops it short of an edge, or goes without: the block is still the
+     first thing seen. Most are one row of shade, some have one lit row under them, and one bed in three has a grey-green
+     seam two rows thick. Nothing is drawn over a ledge top, an undercut or a crack, and no run is shorter than ten pixels. */
+  function laminae(pl, r, o) {
+    if (!o.layers) return;
+    const { n, m, id, blocks, lines, wx, wy, S, sk } = pl, { tr, bd, ac, kind } = r;
+    /* a cut piece has no bed lines of its own: there a lamina is measured down its block */
+    const near = !!pl.near, row = (k, x) => k < BEDS.length ? BEDS[k].y + lines[k][x] : m + lines[0][x], most = near ? Math.max(0, ...blocks.map(b => b.k + 1)) : BEDS.length;
+    for (let k = 0; k < most; k++) {
+      if (!near && !BEDS[k].main) continue;
+      let h = 0; if (near) { for (const b of blocks) if (b.k === k) h = Math.max(h, b.y1 - b.y0); if (h < 22) continue; } else h = (k + 1 < BEDS.length ? BEDS[k + 1].y : H0) - BEDS[k].y;
+      const T = S + 1300 + k * 53, at = [];
+      for (let y = 7 + FL(hash2(0, 1, T) * 5), q = 0; y < h - 5; q++) { at.push(y / h); y += hash2(q, 2, T) < .38 ? 3 + FL(hash2(q, 3, T) * 2) : 8 + FL(hash2(q, 3, T) * 9); }
+      const seam = k % 3 === 0 ? 1 + FL(hash2(1, 4, T) * Math.max(1, at.length - 2)) : -1;
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i]; if (b.k !== k || b.kind === SLOT || b.w < 12) continue;
+        const bare = hash2(1, 51, b.s) > o.layers; let slip = RD((hash2(2, 51, b.s) - .5) * 4);
+        at.forEach((v, q) => {
+          const silt = q === seam; if (bare && !silt || hash2(q, 52, b.s) > (b.kind === RIGHT ? .5 : silt ? .78 : .8)) return;
+          const full = hash2(q, 53, b.s) < .5, len = full ? b.w + 26 : Math.max(12, RD(b.w * (.4 + .4 * hash2(q, 54, b.s)))), x0 = full ? b.xa - 13 : hash2(q, 55, b.s) < .5 ? b.xa - 13 : b.xa + b.w + 13 - len - 13;
+          const jogAt = 11 + FL(hash2(q, 56, b.s) * 20), jog = hash2(q, 57, b.s) < .5 ? 1 : -1, lit = !silt && b.kind !== RIGHT && hash2(q, 58, b.s) < .42;
+          const cells = [];
+          for (let d = 0; d < len; d++) { const X = wx(x0 + d), y = (near ? RD(b.y0 + v * (b.y1 - b.y0)) : RD(row(k, X) + v * (row(k + 1, X) - row(k, X)))) + slip + (d > jogAt ? jog : 0), p = wy(y) * n + X; const good = id[p] === i && (near || y > 3 && y < m - 5) && (kind[p] === 0 || kind[p] === HALF); cells.push(good ? [X, y] : null); }
+          for (let d = 0; d < cells.length;) { if (!cells[d]) { d++; continue; } let e = d; while (e < cells.length && cells[e]) e++;
+            if (e - d >= 10) for (let g = d; g < e; g++) { const [X, y] = cells[g];
+              const mark = (yy, t, c, a) => { const p = wy(yy) * n + X; if (id[p] !== i || kind[p] !== 0 && kind[p] !== HALF) return; tr[p] = clamp(t, -3, 2); bd[p] = c; ac[p] = a; };
+              if (silt) { mark(y, b.tier, b.kind === RIGHT ? 1 : 3, 1); mark(y + 1, b.tier, b.kind === RIGHT ? 0 : 2, 1); mark(y + 2, b.tier, b.kind === RIGHT ? 0 : 1, 0); }
+              else { mark(y, b.tier, Math.max(0, b.band - 1), 0); if (lit) mark(y + 1, b.tier, Math.min(4, b.band + 1), 0); } }
+            d = e; }
+        });
+      }
+    }
   }
 
   /* no crumbs: a patch of tone smaller than nine pixels takes the look of the largest thing it touches */
@@ -346,6 +383,29 @@
     for (const [c, nb] of all) { let best = null; for (const e of nb.values()) if (!best || e[0] > best[0]) best = e; if (!best) continue; const j = best[1]; for (const i of c) { tr[i] = tr[j]; bd[i] = bd[j]; nx[i] = nx[j]; ny[i] = ny[j]; cv[i] = cv[j]; ht[i] = ht[j]; kind[i] = kind[j]; ac[i] = ac[j]; } }
   }
 
+  /* WHERE SNOW LIES. Snow is short solid caps on real shelves: a shelf is a run of texels that look up, at least `least`
+     wide. A cap is two to four rows deep, rounded off at both ends, 7 to 26 pixels long, and stops before the shelf does.
+     The mask's third channel says it: 255 a cap, anything lower no cap. */
+  function snowCaps(n, m, up, solid, seed, wrap, least) {
+    const cap = new Uint8Array(n * m), w = (x) => wrap ? ((x % n) + n) % n : x, at = (x, y) => (wrap || x >= 0 && x < n) && y >= 0 && y < m && up(y * n + w(x)), used = new Uint8Array(n * m); least = least || 7;
+    for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) {
+      if (used[y * n + x] || !at(x, y) || at(x, y - 1) || wrap && x === 0 && at(-1, y)) continue;
+      /* the top edge of the shelf, followed sideways while it steps by no more than two rows */
+      const run = [[x, y]]; let cy = y;
+      for (let X = x + 1; X < x + n; X++) { if (!wrap && X >= n) break; let f = null; for (const d of [0, -1, 1, -2, 2]) if (at(X, cy + d) && !at(X, cy + d - 1)) { f = cy + d; break; } if (f === null || used[f * n + w(X)]) break; run.push([X, f]); cy = f; }
+      for (const [X, Y] of run) used[Y * n + w(X)] = 1;
+      if (run.length < least) continue;
+      for (let i = 1 + FL(hash2(x, y, seed) * 4), q = 0; i < run.length - 5; q++) {
+        const len = Math.min(run.length - 1 - i, 7 + FL(hash2(x + q, y, seed + 1) * 20)); if (len < 6) break;
+        const deep = 2 + FL(hash2(x + q, y, seed + 2) * 2.4);
+        for (let d = 0; d < len; d++) { const [X, Y] = run[i + d], e = Math.min(d, len - 1 - d), h = e < 1 ? 1 : e < 3 ? Math.min(2, deep) : deep; for (let k = 0; k < h; k++) { const p = (Y + k) * n + w(X); if (Y + k < m && solid(p)) cap[p] = 1; } }
+        i += len + 4 + FL(hash2(x + q, y, seed + 3) * 11);
+      }
+    }
+    return cap;
+  }
+  C.snowCaps = snowCaps;
+
   C.STONE = { BEDS, SKINS, DEFAULTS, ASP, bedLines, planes, makePlan, toneFace, crumbs, jag, KIND: { TOP, UNDER, SIDE, EDGE, CRACK, HALF, LOOSE }, PLANE: { SLOT, FRONT, LEFT, RIGHT } };
 
   /* ----------------------------------------------------------------------------------------- the painter */
@@ -357,7 +417,7 @@
       const mf = PF.formField(R, n, m).mb;
       const soil = SKINS[o.skin].rock === 'till';
       const pl = soil ? C.SOIL.soilPlan({ n, m, aspect, seed: o.seed }) : makePlan({ n, m, aspect, skin: o.skin, seed: o.seed, slab: o.slab, tall: o.tall, reach: o.reach, form: (x, y) => mf[y * n + x] });
-      const f = soil ? C.SOIL.soilFace(pl) : toneFace(pl, { crack: o.crack, half: o.half, loose: o.loose, mass: o.mass, ledge: 1 + PF.SL.tf * .9 });
+      const f = soil ? C.SOIL.soilFace(pl) : toneFace(pl, { crack: o.crack, half: o.half, loose: o.loose, mass: o.mass, layers: o.layers, ledge: 1 + PF.SL.tf * .9 });
       const ACC = [pal.rock, pal.silt, pal.moss, pal.dust, pal.peb, pal.turf, pal.grit];
       for (let i = 0; i < n * m; i++) t.set(i % n, FL(i / n), ACC[f.ac[i]], f.bd[i], f.ht[i], 1);
       t.coast11 = { f, pl, pal: new Uint8Array(t.pal), band: new Int8Array(t.band), h: new Float32Array(t.h) };
@@ -390,7 +450,12 @@
     return b;
   }
   if (!PF.channels.coast11) {
-    const kit = PF.channels, wrapped = function (b, opt) { return kit.call(PF, finish(b), opt); };
+    const kit = PF.channels, wrapped = function (b, opt) {
+      const ch = kit.call(PF, finish(b), opt), pl = b.tile.coast11; if (!pl) return ch;
+      const N = b.n * b.m, cap = snowCaps(b.n, b.m, i => pl.f.ny[i] < -.25, i => pl.f.kind[i] !== UNDER, pl.pl.S || 0, true, 9);
+      for (let i = 0; i < N; i++) ch._mask[i * 4 + 2] = cap[i] ? 255 : Math.min(ch._mask[i * 4 + 2], 240);
+      return ch;
+    };
     wrapped.coast11 = true; wrapped.kit = kit; PF.channels = wrapped;
   }
 

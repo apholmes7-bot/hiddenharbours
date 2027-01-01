@@ -130,7 +130,9 @@ namespace HiddenHarbours.Tests.EditMode
             var proof = LandingDockEvidence.Load();
             // Re-pinned for the dredged lane south of the wharf (ground.stp_lane_pocket): 1,618 texels inside its
             // rectangle went deeper, none outside it changed and none was raised. Re-pinned again when the dory's
-            // berth moved to the extension head: her old pocket's 274 texels went back to the ground without it.
+            // berth moved to the extension head: her old pocket's 274 texels went back to the ground without it. And for
+            // the south cliff's fill (ground.stp_south_cliff_fill): 24 texels raised, none of them near the wharf.
+            // And for the ways under the light's head (ground.stp_head_foot_way): 377 texels raised, 48 m and more from it.
             Assert.That(count, Is.EqualTo(proof.expectedOutsideTexels));
             Assert.That(LandingDockEvidence.Sha(outside.ToArray()), Is.EqualTo(proof.outsidePocketTexelsSha256));
         }

@@ -1027,8 +1027,12 @@ namespace HiddenHarbours.App.Editor
             return $"{KitStem(def)}_c{Int(col)}_r{Int(row)}";
         }
 
+        /// <summary>The sheet a Def's cell is cut from. Nine Mile Creek wears the rocks it was painted with
+        /// (<see cref="HiddenHarbours.Art.Editor.TerrainArrayAssets.ShoreV1Dir"/>), as its cliffs do; St Peters the kit's.</summary>
         public static string RockPxSheetPath(ShoreRockDef def)
         {
+            if (def.Id != null && def.Id.StartsWith(NineMileCreekShorePainter.RockIdPrefix, StringComparison.Ordinal))
+                return $"{HiddenHarbours.Art.Editor.TerrainArrayAssets.ShoreV1Dir}/Rocks/{KitStem(def)}.png";
             try { return RockPxCatalog.SheetPath(def.Form, def.Stone, def.Dress, RockPxCatalog.Channel.Albedo); }
             catch (ArgumentException e) { throw new Refusal($"{def.Id}: {e.Message}"); }
         }

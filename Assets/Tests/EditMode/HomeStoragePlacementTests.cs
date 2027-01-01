@@ -141,6 +141,40 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>Each is drawn as big as the plan says it is: a picture is not one metre across by itself.</summary>
+        [Test]
+        public void EachRackIsDrawnAsWideAsItsFootprint()
+        {
+            foreach (Row row in Placed())
+            {
+                var art = Spawn(HomeStoragePlacement.PrefabFor(row)).GetComponentInChildren<SpriteRenderer>();
+                Vector2 plan = HomeStoragePlan.Footprint(row.Kind);
+                if (row.Kind == HomeStoragePlan.Kind.GearLocker)
+                {
+                    // Its cell has room for the open door: the cabinet itself is drawn 0.60 by 0.60 by 1.80.
+                    Assert.AreEqual(Vector3.one, art.transform.lossyScale, "at the size it was drawn");
+                    Assert.AreEqual(32f, art.sprite.pixelsPerUnit);
+                    Assert.AreEqual("GearLocker_shut_4", art.sprite.name, "shut, its door to the room");
+                }
+                else Assert.AreEqual(plan.x, art.bounds.size.x, 0.01f, row.StorageId);
+            }
+        }
+
+        [Test]
+        public void TheLockersDoorOpensForTheHand_OnWhatIsInIt_AndItShutsAgain()
+        {
+            var door = Spawn(HomeStoragePlacement.GinnyGearLockerPrefab).GetComponentInChildren<StowagePicture>();
+            var art = door.GetComponent<SpriteRenderer>();
+            Sprite shut = art.sprite;
+            door.Open(true);
+            Assert.AreEqual("GearLocker_openFull_4", art.sprite.name);
+            door.Open(false);
+            Assert.AreEqual("GearLocker_open_4", art.sprite.name);
+            door.Shut();
+            Assert.AreSame(shut, art.sprite);
+            Assert.IsFalse(door.IsOpen);
+        }
+
         // ---- the capacities and the gate are the Def's ------------------------------------------------------
 
         [Test]

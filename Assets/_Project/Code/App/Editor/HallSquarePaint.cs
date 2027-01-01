@@ -71,6 +71,7 @@ namespace HiddenHarbours.App.Editor
                     weight[i] = 0;
                 }
             }
+            DirtTrackPaint.Lay(grid,zone,weight);
             return TerrainPlanMaps.Splat(grid,zone,weight);
         }
 

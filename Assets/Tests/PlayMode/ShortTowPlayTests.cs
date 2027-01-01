@@ -32,7 +32,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         void Tread(GroundPrintMade e)
         {
-            if (e.Kind == GroundPrintKind.TirePair && Mathf.Approximately(e.GaugeMetres, 2.094f)) _prints++;
+            if (e.Kind == GroundPrintKind.Tire && Mathf.Approximately(e.GaugeMetres, 2.094f)) _prints++;
         }
 
         IEnumerator Frame(string name)

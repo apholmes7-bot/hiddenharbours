@@ -41,7 +41,8 @@ namespace HiddenHarbours.App.Editor
         // The buyer's scheduled pickup has a controller but is never on loan.
         internal static string[] PickupFields(string rowId, string vehicle) => rowId == BuyerRunRowId
             ? new[] { "  _vehicle: " + vehicle, "  _drivable: 1" }
-            : new[] { "  _vehicle: " + vehicle, "  _drivable: 1", "  _lent: 1" };
+            : new[] { "  _vehicle: " + vehicle, "  _drivable: 1", "  _lent: 1",
+                      "  _instanceId: " + rowId, "  _region: region.nine_mile_creek" };   // she stays where she was left
 
         public const string RecordPath = "Assets/_Project/Data/KeyScenes/KeyScene_nmc_wharf.owners.json";
         public const string KeyScenePath = "Assets/_Project/Data/KeyScenes/KeyScene_nmc_wharf.asset";

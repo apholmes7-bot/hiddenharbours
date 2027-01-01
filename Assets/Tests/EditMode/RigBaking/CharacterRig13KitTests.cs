@@ -74,11 +74,13 @@ namespace HiddenHarbours.Tests.RigBaking
         public void AddOns_LoadBeforePoses_AndUnusedSetsStayOut()
         {
             Assert.IsTrue(Host13.EvaluateBool("typeof CharacterIso13.dressForWeather==='function'"));
-            Assert.AreEqual(61, Host13.EvaluateNumber("CharacterIso13.LIFE.names().length"));
+            Assert.AreEqual(21, Host13.EvaluateNumber("CharacterIso13.RIDE.names().length"), "seven for each of three machines");
+            Assert.AreEqual(61 + 21, Host13.EvaluateNumber("CharacterIso13.LIFE.names().length"));
             var clips = CharacterSkinExtractor.ClipNames9(Host13);
             CollectionAssert.Contains(clips, "carryBucketWalk");
             CollectionAssert.DoesNotContain(clips, "crewSet");
             CollectionAssert.DoesNotContain(clips, "danceHoldLead");
+            CollectionAssert.DoesNotContain(clips, "ride_bike_sit", "only the player's figures carry the rider's clips");
         }
 
         [Test]

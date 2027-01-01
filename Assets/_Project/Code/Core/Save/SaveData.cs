@@ -532,8 +532,8 @@ namespace HiddenHarbours.Core
 
         /// <summary>
         /// <b>Each player's experience in each skill</b>, one row per player and skill (the rod-fishing skill
-        /// first). The level is worked out from it, never saved. Added in v27 as <b>data only</b>
-        /// (<see cref="PlayerSkillRows"/>). Older saves start with none: every skill at zero.
+        /// first). The level is worked out from it, never saved. Added in v27 (<see cref="PlayerSkillRows"/>);
+        /// the rod-fishing skill's row is kept by <see cref="RodSkillBook"/>. Older saves start with none: every skill at zero.
         /// </summary>
         public List<PlayerSkillDto> PlayerSkills = new();
 

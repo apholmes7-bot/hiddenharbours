@@ -260,10 +260,16 @@ namespace HiddenHarbours.App.Editor
                 $"{folder}/Toe_{CliffCatalog.ToeName(aspect, CliffCatalog.BaseStep, feature)}.png");
         }
 
-        static Texture2D LoadFace(string rock, string aspect, int catalogBatter, string channel) =>
-            AssetDatabase.LoadAssetAtPath<Texture2D>(
-                $"{CliffBaker.SubFolder(CliffCatalog.BakeRoot, CliffAssetKind.Face)}/" +
-                $"{CliffCatalog.FaceName(rock, aspect, catalogBatter, CliffCatalog.BaseStep, channel)}.png");
+        /// <summary>The creek wears the faces it was built with (<see cref="HiddenHarbours.Art.Editor.TerrainArrayAssets.ShoreV1Dir"/>);
+        /// a face not kept there comes from the kit.</summary>
+        static Texture2D LoadFace(string rock, string aspect, int catalogBatter, string channel)
+        {
+            string file = $"{CliffCatalog.FaceName(rock, aspect, catalogBatter, CliffCatalog.BaseStep, channel)}.png";
+            var kept = AssetDatabase.LoadAssetAtPath<Texture2D>(
+                $"{HiddenHarbours.Art.Editor.TerrainArrayAssets.ShoreV1Dir}/Faces/{file}");
+            return kept != null ? kept : AssetDatabase.LoadAssetAtPath<Texture2D>(
+                $"{CliffBaker.SubFolder(CliffCatalog.BakeRoot, CliffAssetKind.Face)}/{file}");
+        }
     }
 }
 #endif
