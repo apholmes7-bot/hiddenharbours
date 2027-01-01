@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: cliffmix.nine_mile_creek
   SceneName: NineMileCreek
   BaseSkin: {fileID: 11400000, guid: 8f38a1d1045e409789c7ffefbff06940, type: 2}
-  VariantSkin: {fileID: 11400000, guid: f3028f8aa3c24d2cb2c11afe9b18a5e1, type: 2}
+  VariantSkin: {fileID: 11400000, guid: 200e921d2177e5caa3eb6a7ec51a1d0c, type: 2}
   VariantShare: 0.5
   RunMetres: 10
   BlendMetres: 6

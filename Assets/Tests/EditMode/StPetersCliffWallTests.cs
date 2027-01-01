@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using NUnit.Framework;
 using UnityEngine;
@@ -47,9 +48,14 @@ namespace HiddenHarbours.Tests.EditMode
         /// §4.3; Phase A2's report §2): main's ends that stay (000 k0, 022 k13 | 023 k0, 078 k4), 032's cut
         /// (153, its k19 | 154, its k21) and the main beach's two ends (043 k2 | 056 k5). At St Peters' 1 m cut four
         /// of those stations stand in pieces split from their walls, under new ids: 000 k0 in 189, 023 k0 in 221,
-        /// 153 k19 in 269 and 078 k4 in 265.</summary>
-        static readonly string[] RunStarts = { "189", "221", "154", "056" };
-        static readonly string[] RunEnds = { "022", "269", "043", "265" };
+        /// 153 k19 in 269 and 078 k4 in 265. The light's head is one run more, from 146 in the bay to 079 at the neck.</summary>
+        static readonly string[] RunStarts = { "189", "221", "154", "056", "146" };
+        static readonly string[] RunEnds = { "022", "269", "043", "265", "079" };
+
+        /// <summary>The light's head stands on a headland of the ground file's, off the island's own round shore: what is
+        /// measured against that shore's bearings leaves it out.</summary>
+        static bool OnTheHead(StPetersCliffWalls.SceneWall w) =>
+            string.CompareOrdinal(w.RealId, "079") >= 0 && string.CompareOrdinal(w.RealId, "146") <= 0;
 
         [OneTimeSetUp]
         public void ReadTheScenesWalls()
@@ -98,7 +104,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(_chunks.Count, 0, "no wall at all stands on a coast that is 40% rock");
 
             float wallMetres = 0f;
-            foreach (StPetersCliffWalls.Chunk c in _chunks)
+            foreach (StPetersCliffWalls.Chunk c in _walls.Where(w => !OnTheHead(w)).Select(w => w.AsChunk()))
                 for (int i = 1; i < c.Samples.Count; i++)
                     wallMetres += Vector2.Distance(c.Samples[i - 1].BrowPlan, c.Samples[i].BrowPlan);
 
@@ -222,7 +228,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             float worst = 0f;
             Vector2 worstAt = Vector2.zero;
-            foreach (StPetersCliffWalls.Chunk c in _chunks)
+            foreach (StPetersCliffWalls.Chunk c in _walls.Where(w => !OnTheHead(w)).Select(w => w.AsChunk()))
             {
                 foreach (CliffWallSample s in c.Samples)
                 {

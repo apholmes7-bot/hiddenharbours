@@ -182,8 +182,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Measure(StPetersCliffWalls.LoadDefs(), StPetersTerrainPlan.LoadPlan().WallToeSpanMetres,
                     out int open, out List<(Vector2 From, float Gap)> bridges);
-            // Eight run ends: the East Ledges slit's two sides are bridged, the other six taper.
-            Assert.AreEqual(6, open, "St Peters open run ends.");
+            // Ten run ends: the East Ledges slit's two sides are bridged, the other eight taper or meet a bank (the light's
+            // head, one run, has the last two).
+            Assert.AreEqual(8, open, "St Peters open run ends.");
             Assert.AreEqual(1, bridges.Count, "St Peters slits: " + string.Join(", ", bridges));
             Assert.AreEqual(124.2f, bridges[0].From.x, 0.5f, "the bridged slit should be the East Ledges one near x 124.");
             Assert.Less(bridges[0].Gap, 1f);

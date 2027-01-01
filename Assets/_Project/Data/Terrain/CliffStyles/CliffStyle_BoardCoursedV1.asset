@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22f6cf33433a43beb9e6718b5a900aa8, type: 3}
+  m_Name: CliffStyle_BoardCoursedV1
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.CliffFaceStyleDef
+  Id: cliffstyle.board_coursed_v1
+  Rock: sandstone
+  PainterScriptPath: docs/art/rigs/px-cliff-styles/pxCliffCoursed.js
+  OutputFolder: Assets/_Project/Art/Terrain/ShoreV1/Coursed
+  FilePrefix: SandstoneCoursed
+  TexelPixels: 1
+  CourseTexels: {x: 8, y: 14}
+  PaleShare: 0.15
+  PaleTexels: {x: 4, y: 6}
+  JointSpacingTexels: {x: 56, y: 120}
+  JointCut: 0.45
+  BedStep: 0.12
+  BedSegmentTexels: 96
+  ProudShare: 0.1
+  ProudRelief: 0.8
+  LipShare: 0.35
+  SpeckShare: 0.05
+  SunkShare: 0.05
+  StainShare: 0.3
+  TickShare: 0.025
+  PartingShare: 0.2
+  ChipPitchTexels: 24
+  PaleTone: 4
+  SiltBeds: {x: 1, y: 2}
+  SiltTexels: {x: 8, y: 10}
+  SiltTone: 2
+  RecessShare: 0.35
+  SpallShare: 0.22
+  SpallCells: {x: 10, y: 8}
+  Fissures: 8
+  FissureTexels: {x: 28, y: 88}
+  BedJag: 0.3
+  MottleShare: 0.35
+  MottleCells: {x: 12, y: 9}
+  Faces:
+  - Base: {fileID: 2800000, guid: 1f2c45adb0c0c36c4eeb9026fdf30435, type: 3}
+    Index: {fileID: 2800000, guid: 3600323ba9d90d6557d5ba03555390c3, type: 3}
+    Normal: {fileID: 2800000, guid: cfeac12eee379cea181ca607b687e0e1, type: 3}
+    Mask: {fileID: 2800000, guid: 9c064c14406831a0cbbacc9b4f60f29f, type: 3}
+  - Base: {fileID: 2800000, guid: b9739bf8d5f52e79f79300257e498bdd, type: 3}
+    Index: {fileID: 2800000, guid: 8cbbb40c9fa8c27444a2b820b6c4f48e, type: 3}
+    Normal: {fileID: 2800000, guid: 7db9f12d9ade5dc8aab351eb601759e6, type: 3}
+    Mask: {fileID: 2800000, guid: f7b2b8a2ce558e6c010199039b8fcc5e, type: 3}
+  - Base: {fileID: 2800000, guid: b6caa60924c82fa9a0ff79474d59a5b5, type: 3}
+    Index: {fileID: 2800000, guid: 8fd2c3ff99b745a8f98dbf25fbf2f298, type: 3}
+    Normal: {fileID: 2800000, guid: 83ccae52e7e0acb9b173d03bc4fbe3a6, type: 3}
+    Mask: {fileID: 2800000, guid: b94b9422d42e8f8dcd7ee19808552285, type: 3}
+  - Base: {fileID: 2800000, guid: c7f266eeba6fff91bca44ae1c31436bd, type: 3}
+    Index: {fileID: 2800000, guid: 820b56343a89822a7dceb72f69340f60, type: 3}
+    Normal: {fileID: 2800000, guid: b2cbece43e8bfe61fc9cddaec32a4238, type: 3}
+    Mask: {fileID: 2800000, guid: 6dbeb1262f823af38cc712c22ef655dd, type: 3}
+  - Base: {fileID: 2800000, guid: 9d62f0a359437f7edc69e84cf93f5c19, type: 3}
+    Index: {fileID: 2800000, guid: a3831b0c407084574fd3d0633f4bddbd, type: 3}
+    Normal: {fileID: 2800000, guid: 47240f1198ce4e5daeda1de2a9e6befd, type: 3}
+    Mask: {fileID: 2800000, guid: 4682076443e701a3dfb8e489adc7d363, type: 3}
+  - Base: {fileID: 2800000, guid: 1683f7bb24a59dba632ffa9d191ecbf8, type: 3}
+    Index: {fileID: 2800000, guid: 402453da27679c2bc34171049dae0499, type: 3}
+    Normal: {fileID: 2800000, guid: e892f1458afa46c3b34b8c53a3fd8e50, type: 3}
+    Mask: {fileID: 2800000, guid: 7141cd629965789014ce847ac5f58faf, type: 3}
+  - Base: {fileID: 2800000, guid: ecd3cecbe65157faccf35cba2cf30be8, type: 3}
+    Index: {fileID: 2800000, guid: 0c91efcfc008f3b2982fc1fc1798fa9a, type: 3}
+    Normal: {fileID: 2800000, guid: 980b7079258583ecd13ff58fc2e44188, type: 3}
+    Mask: {fileID: 2800000, guid: 63e28af8b7a1e818ac03515ba3aea745, type: 3}
+  - Base: {fileID: 2800000, guid: 4d8e2830e33a956836637a052fb5dd0a, type: 3}
+    Index: {fileID: 2800000, guid: b24267de786b02521747d94ab3f89777, type: 3}
+    Normal: {fileID: 2800000, guid: 376f5f40b4b1668c9deb51b2192cd046, type: 3}
+    Mask: {fileID: 2800000, guid: b81b25fb07b831a69277490651321b57, type: 3}
+  - Base: {fileID: 2800000, guid: c1f41d270b0efe4e4986ad05ae8ed3d2, type: 3}
+    Index: {fileID: 2800000, guid: c968ea795e3552da186a8bfa1a37b5b1, type: 3}
+    Normal: {fileID: 2800000, guid: bb691e1d94c7aba49ada52e2d38dabff, type: 3}
+    Mask: {fileID: 2800000, guid: 1987311dfbe10e90db42e5a20e999173, type: 3}
+  - Base: {fileID: 2800000, guid: eaa056375c67cfc9747cea9f339528a1, type: 3}
+    Index: {fileID: 2800000, guid: cf7f2051976b7b82a32bc9ba204a0bbe, type: 3}
+    Normal: {fileID: 2800000, guid: 9f30d2022a8bb0bd7b630877eaf50468, type: 3}
+    Mask: {fileID: 2800000, guid: 781c024bc6736544b9b18fad008fe12c, type: 3}
+  - Base: {fileID: 2800000, guid: f3ccc14c9c78e173945ac338bee838df, type: 3}
+    Index: {fileID: 2800000, guid: bdf3b114013c045bc0eec30a6202af5c, type: 3}
+    Normal: {fileID: 2800000, guid: 2bb0cf21c8ee0ef5c02a13f07286d19b, type: 3}
+    Mask: {fileID: 2800000, guid: dfd3d6eb3c08e8822348137ed06fa73c, type: 3}
+  - Base: {fileID: 2800000, guid: 806eda78cf7a58eb5a09a42b951a2d58, type: 3}
+    Index: {fileID: 2800000, guid: 44fba0fe9afc15d757e92ab757973ac2, type: 3}
+    Normal: {fileID: 2800000, guid: 6af6acc6db7d5dcfe88ba758f36b4875, type: 3}
+    Mask: {fileID: 2800000, guid: a0c5bbbbd8ff31982af21c30a846f271, type: 3}
+  - Base: {fileID: 2800000, guid: 33a4e183dd92a664d6c91a5c5dc9a822, type: 3}
+    Index: {fileID: 2800000, guid: 63d406bc7d076e3d886b67eddfd2c204, type: 3}
+    Normal: {fileID: 2800000, guid: 2025be98f3ece47dbe64552b107ac64a, type: 3}
+    Mask: {fileID: 2800000, guid: 8a94eecf02ef8b896ac3c92718dc5a0a, type: 3}
+  - Base: {fileID: 2800000, guid: 2d7282cff4e82215d1e4de4e0951164d, type: 3}
+    Index: {fileID: 2800000, guid: 4693606b7c72e9f26583703d8e6663d4, type: 3}
+    Normal: {fileID: 2800000, guid: c1f2a2576753e13c2f67c99dfd0cefd8, type: 3}
+    Mask: {fileID: 2800000, guid: 9fa6d665b86211d231e4887367e8e7d0, type: 3}
+  - Base: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Index: {fileID: 2800000, guid: be26a61c1b590013eef57e54b4135aeb, type: 3}
+    Normal: {fileID: 2800000, guid: 18a85a87cb349642b65f643a0fd6c22c, type: 3}
+    Mask: {fileID: 2800000, guid: c469d0a7e99a5eaa865b77106c191877, type: 3}
+  Why: 'The St Peters key-scene boards'' cliff FORM (terrain pass 9 west and east
+    ledges, the south arm, the lighthouse point): regular stacked courses of near-equal
+    height with a crisp dark bed line under each and a lit lip on top, thin pale
+    grey-green interbeds every few courses, long slabs cut by staggered vertical
+    joints, and whole blocks standing proud or sitting back so the light facets the
+    wall block by block. Our shipped sandstone is warped, gated beds with plucked
+    sockets; this is the same rock, aspect and batter drawn the boards'' way, through
+    the kit''s own form, tiers and palette rows.'

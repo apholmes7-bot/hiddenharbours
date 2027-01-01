@@ -12,6 +12,11 @@ namespace HiddenHarbours.Art.Editor
     {
         public const string DetailRecipePath = TerrainTexArrayBuilder.TexDir + "/TerrainDetail256.hhterrain";
         public const string RelightRecipePath = TerrainTexArrayBuilder.TexDir + "/TerrainRelight.hhterrain";
+        /// <summary>The shore floors, cliff faces and shore rocks as they were before St Peters' coast was drawn again. Every
+        /// other region still wears them.</summary>
+        public const string ShoreV1Dir = TerrainTexArrayBuilder.TexDir + "/ShoreV1";
+        public static string DetailRecipeFor(string scene) => scene == "StPeters" ? DetailRecipePath : ShoreV1Dir + "/TerrainDetail256.hhterrain";
+        public static string RelightRecipeFor(string scene) => scene == "StPeters" ? RelightRecipePath : ShoreV1Dir + "/TerrainRelight.hhterrain";
         public const string DetailName = "TerrainDetail256";
         public const string RampName = "TerrainRelightRamp";
         // AddObjectToAsset identifiers. Unity renames the main object to the recipe filename.

@@ -18,7 +18,7 @@ MonoBehaviour:
   MeanHigh: 1.595
   MeanLow: -1.595
   Turf: -1
-  Scarp: 1
+  Scarp: -1
   Wrack: 1
   WrackAcrossMetres: 0.8
   WrackCoverage: 0.24

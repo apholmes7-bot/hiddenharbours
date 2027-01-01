@@ -25,6 +25,34 @@ namespace HiddenHarbours.Tests.RigBaking
                 .Select(g => AssetDatabase.LoadAssetAtPath<CliffFaceStyleDef>(AssetDatabase.GUIDToAssetPath(g)))
                 .FirstOrDefault(s => s != null && s.Id == "cliffstyle.board_coursed");
 
+        [TestCase("sandstone", "Sandstone")]
+        [TestCase("till", "Till")]
+        public void AllBaseFaces_UseTheOnePixelPainter(string rock, string prefix)
+        {
+            var style = ScriptableObject.CreateInstance<CliffFaceStyleDef>();
+            try
+            {
+                style.Rock = rock;
+                style.PainterScriptPath = CliffBaker.CoastPainter(rock);
+                style.OutputFolder = CliffCatalog.BakeRoot + "/Faces";
+                style.FilePrefix = prefix;
+                style.TexelPixels = 1;
+                using var host = CliffFaceStyleBaker.CreateHost(style);
+                foreach (int batter in CliffBaker.DefaultBatters)
+                foreach (string aspect in CliffCatalog.Aspects)
+                {
+                    CliffFaceStyleBaker.Render(host, style, aspect, CliffCatalog.Batters[batter], out int w, out int h);
+                    foreach (string channel in CliffCatalog.PxLiveChannels)
+                    {
+                        string path = CliffFaceStyleBaker.FacePath(style, aspect, batter, channel);
+                        Assert.IsTrue(CliffFaceStyleBaker.MatchesCommitted(path,
+                            CliffFaceStyleBaker.Channel(host, channel), w, h), path);
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(style); }
+        }
+
         [TestCase("S", 0)]
         [TestCase("E", 2)]
         public void ACommittedStyleFace_IsWhatItsDefBakesTo(string aspect, int batter)

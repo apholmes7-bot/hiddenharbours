@@ -46,6 +46,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Art.PlantSpeciesDef", new[] { "plant", "shoreplant" } },
             { "HiddenHarbours.Art.SeaweedDef", new[] { "decor" } },
             { "HiddenHarbours.Art.SetPieceDef", new[] { "harbour", "prop", "station", "structure" } },
+            { "HiddenHarbours.Art.ShoreBanksDef", new[] { "shorebanks" } },
             { "HiddenHarbours.Art.ShorePlantDef", new[] { "shoreplant" } },
             { "HiddenHarbours.Art.StationPieceDef", new[] { "station" } },
             { "HiddenHarbours.Art.StringLightsDef", new[] { "lights" } },
