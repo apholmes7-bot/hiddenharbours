@@ -820,8 +820,9 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_close > 0f)
             {
                 if (snaps) snap.enabled = false;
+                Transform of = _filmOf != null ? _filmOf : _player;
                 _cam.orthographicSize = _close * 0.5f;
-                _cam.transform.position = new Vector3(_player.position.x, _player.position.y + _close * 0.2f, eye.z);
+                _cam.transform.position = new Vector3(of.position.x, of.position.y + _close * 0.2f, eye.z);
             }
             SortingGroup.UpdateAllSortingGroups();   // the engine does this after LateUpdate, just before the game draws
             _cam.Render();   // an unattended editor draws no frames of its own

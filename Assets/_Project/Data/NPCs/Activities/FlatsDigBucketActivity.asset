@@ -29,6 +29,10 @@ MonoBehaviour:
     Action: 2
     ActAtSeconds: 0.42
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "carries it down to his digging spot"
     Walk: 1
     At: {x: 0, y: 0}
@@ -42,6 +46,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "sets it down beside him"
     Walk: 0
     At: {x: 0, y: 0}
@@ -55,6 +63,10 @@ MonoBehaviour:
     Action: 4
     ActAtSeconds: 0.44
     PlaceAt: {x: 0.15, y: -0.55}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   Loop:
   - Note: "digs (seven turns of the shovel)"
     Walk: 0
@@ -69,6 +81,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "stoops and lifts a clam out of the hole"
     Walk: 0
     At: {x: 0, y: 0}
@@ -82,6 +98,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: -1326868942, guid: 41ebc4a4146cf7c4ea4338238b7925e7, type: 3}
+    ShownFromSeconds: 0.91
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 1.64
   - Note: "turns and puts it in the bucket beside him"
     Walk: 0
     At: {x: 0, y: 0}
@@ -95,6 +115,10 @@ MonoBehaviour:
     Action: 6
     ActAtSeconds: 0.5
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: -1326868942, guid: 41ebc4a4146cf7c4ea4338238b7925e7, type: 3}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0.5
+    ShownPassesAtSeconds: 0
   Closing:
   - Note: "digs on until his hour (takes up the slack)"
     Walk: 0
@@ -109,6 +133,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "his hour: picks up the bucket of clams"
     Walk: 0
     At: {x: 0, y: 0}
@@ -122,6 +150,10 @@ MonoBehaviour:
     Action: 2
     ActAtSeconds: 0.42
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "walks away up the sand with it to his barrel"
     Walk: 1
     At: {x: 1, y: -2.5}
@@ -135,6 +167,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "tips the clams into the barrel"
     Walk: 0
     At: {x: 1, y: -2.5}
@@ -148,6 +184,10 @@ MonoBehaviour:
     Action: 7
     ActAtSeconds: 0.4
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "sets the bucket down by the barrel for next time"
     Walk: 0
     At: {x: 1, y: -2.5}
@@ -161,6 +201,10 @@ MonoBehaviour:
     Action: 4
     ActAtSeconds: 0.44
     PlaceAt: {x: 1, y: -2.95}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   StoreFrontId: 
   TurnsToOpen: 0
   Props:
@@ -174,4 +218,6 @@ MonoBehaviour:
     FillsPerPicture: 8
     At: {x: 1, y: -2.95}
     CarriedOffset: {x: 0.22, y: 0, z: 0.22}
+    GripAboveFootMetres: 0.375
+    BothHands: 0
   CarryWalkState: walk_buckets

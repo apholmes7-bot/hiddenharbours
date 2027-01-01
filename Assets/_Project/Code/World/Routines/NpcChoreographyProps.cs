@@ -23,9 +23,17 @@ namespace HiddenHarbours.World
         private readonly List<string> _ids = new List<string>();
         private readonly List<SpriteRenderer> _pictures = new List<SpriteRenderer>();
         private Material _material;
+        private CarriedByHand _hands;
+        private SpriteRenderer _small;   // what she has in her hand for a moment (a clam)
 
         /// <summary>The pictures, one per prop of today (for tests and plates).</summary>
         public IReadOnlyList<SpriteRenderer> Pictures => _pictures;
+
+        /// <summary>The small thing in her hand (for tests and plates), or null before the first.</summary>
+        public SpriteRenderer Small => _small;
+
+        /// <summary>Her hands as drawn (for tests and plates), or null while she has none.</summary>
+        public CarriedByHand Hands => _hands;
 
         private void Awake()
         {
@@ -38,10 +46,12 @@ namespace HiddenHarbours.World
         {
             for (int i = 0; i < _pictures.Count; i++)
                 if (_pictures[i] != null) _pictures[i].gameObject.SetActive(false);
+            if (_small != null) _small.gameObject.SetActive(false);
         }
 
         private void OnDestroy()
         {
+            if (_small != null) Destroy(_small.gameObject);
             for (int i = 0; i < _pictures.Count; i++)
                 if (_pictures[i] != null) Destroy(_pictures[i].gameObject);
             _pictures.Clear();
@@ -65,7 +75,7 @@ namespace HiddenHarbours.World
                                                 out int fills, out Vector2 home, out ChoreoProp prop);
                 bool show = where == ChoreoPieceWhere.AtHome || (where == ChoreoPieceWhere.InHands && seen);
                 if (picture.gameObject.activeSelf != show) picture.gameObject.SetActive(show);
-                if (!show) continue;
+                if (!show) { _hands?.Away(i); continue; }
                 Sprite[] sprites = prop.SpritesByFill;
                 if (sprites != null && sprites.Length > 0)
                 {
@@ -73,10 +83,57 @@ namespace HiddenHarbours.World
                     if (picture.sprite != sprites[step]) picture.sprite = sprites[step];
                 }
                 if (where == ChoreoPieceWhere.InHands)
+                {
                     CarriedDressing.Place(picture, transform, _carrierSprite, pose.HeadingDegrees, prop.CarriedOffset);
+                    _hands?.Carry(i, picture, prop.BothHands, false, prop.GripAboveFootMetres, pose.HeadingDegrees);
+                }
                 else
+                {
                     CarriedDressing.Stand(picture, home);
+                    _hands?.Stand(i, picture);
+                }
             }
+            ShowSmall(plan, in pose, clock.HourOfDay, secondsPerGameHour, seen);
+        }
+
+        // The clam between the hole and the bucket: in the hand that has no shovel, and nowhere else.
+        private void ShowSmall(RoutinePlan plan, in RoutinePose pose, float hour, float secondsPerGameHour, bool seen)
+        {
+            Sprite what = null;
+            bool right = false;
+            if (seen && _hands != null && !pose.Walking && plan.DoingAt(pose.BlockIndex) is NpcChoreographyActivityDef work)
+            {
+                NpcChoreographyActivityDef.Window(plan, pose.BlockIndex, hour, secondsPerGameHour, out double since, out double window);
+                if (work.TrySampleAt(since, window, plan.WalkSpeedMetresPerSecond, 0d, out NpcChoreographyActivityDef.Sample now))
+                {
+                    what = now.Shown;
+                    right = now.ShownInRight;
+                }
+            }
+            if (_small == null)
+            {
+                if (what == null) return;
+                _small = Picture("in hand");
+            }
+            if (_small.gameObject.activeSelf != (what != null)) _small.gameObject.SetActive(what != null);
+            if (what == null) { _hands.Away(SmallSlot); return; }
+            if (_small.sprite != what) _small.sprite = what;
+            _small.transform.position = transform.position;
+            _hands.Carry(SmallSlot, _small, false, !right, 0f, pose.HeadingDegrees);
+        }
+
+        private const int SmallSlot = 15;   // past any day's props
+
+        private SpriteRenderer Picture(string called)
+        {
+            var go = new GameObject(called);
+            // Beside her in the scene (not under her: a bucket left on the sand stays when she walks off).
+            go.transform.SetParent(transform.parent, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            if (_material != null) sr.sharedMaterial = _material;
+            if (_carrierSprite != null) sr.sortingLayerID = _carrierSprite.sortingLayerID;
+            go.SetActive(false);
+            return sr;
         }
 
         private void Rebuild(RoutinePlan plan)
@@ -92,19 +149,10 @@ namespace HiddenHarbours.World
                     string id = acted.Props[p].Id;
                     if (string.IsNullOrEmpty(id) || _ids.Contains(id)) continue;
                     _ids.Add(id);
+                    _hands ??= CarriedByHand.For(this, _carrierSprite, acted.HandOverSeconds, acted.HandOverReachMetres);
                 }
             }
-            while (_pictures.Count < _ids.Count)
-            {
-                var go = new GameObject("prop");
-                // Beside her in the scene (not under her: a bucket left on the sand stays when she walks off).
-                go.transform.SetParent(transform.parent, false);
-                var sr = go.AddComponent<SpriteRenderer>();
-                if (_material != null) sr.sharedMaterial = _material;
-                if (_carrierSprite != null) sr.sortingLayerID = _carrierSprite.sortingLayerID;
-                go.SetActive(false);
-                _pictures.Add(sr);
-            }
+            while (_pictures.Count < _ids.Count) _pictures.Add(Picture("prop"));
             for (int i = 0; i < _pictures.Count; i++)
             {
                 if (_pictures[i] == null) continue;

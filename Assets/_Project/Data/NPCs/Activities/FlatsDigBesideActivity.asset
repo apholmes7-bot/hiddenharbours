@@ -29,6 +29,10 @@ MonoBehaviour:
     Action: 4
     ActAtSeconds: 0.44
     PlaceAt: {x: 0.35, y: -0.45}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   Loop:
   - Note: "digs, looking out past his son to the bar (six turns of the shovel)"
     Walk: 0
@@ -43,6 +47,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "stoops and lifts a clam out of the hole"
     Walk: 0
     At: {x: 0, y: 0}
@@ -56,6 +64,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: -1326868942, guid: 41ebc4a4146cf7c4ea4338238b7925e7, type: 3}
+    ShownFromSeconds: 0.91
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 1.64
   - Note: "turns and puts it in his own bucket at his side"
     Walk: 0
     At: {x: 0, y: 0}
@@ -69,6 +81,10 @@ MonoBehaviour:
     Action: 6
     ActAtSeconds: 0.5
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: -1326868942, guid: 41ebc4a4146cf7c4ea4338238b7925e7, type: 3}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0.5
+    ShownPassesAtSeconds: 0
   Closing:
   - Note: "digs on until he has to go up for the supper (takes up the slack)"
     Walk: 0
@@ -83,6 +99,10 @@ MonoBehaviour:
     Action: 0
     ActAtSeconds: 0
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   - Note: "picks up his bucket of clams and sets off home with it"
     Walk: 0
     At: {x: 0, y: 0}
@@ -96,6 +116,10 @@ MonoBehaviour:
     Action: 2
     ActAtSeconds: 0.42
     PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
   StoreFrontId:
   TurnsToOpen: 0
   Props:
@@ -109,4 +133,6 @@ MonoBehaviour:
     FillsPerPicture: 8
     At: {x: 0.35, y: -0.45}
     CarriedOffset: {x: 0.22, y: 0, z: 0.22}
+    GripAboveFootMetres: 0.375
+    BothHands: 0
   CarryWalkState: walk_buckets
