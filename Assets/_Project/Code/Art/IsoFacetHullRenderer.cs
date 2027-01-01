@@ -631,6 +631,24 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// The id (over 255) a figure standing on this deck at <paramref name="viewDepth"/> draws with: the band of
+        /// where her FEET are, for all of her, so what stands on the deck behind her is hidden by her and what stands
+        /// in front of her, or is in her own hands, never is. The base id when nothing is behind her.
+        /// </summary>
+        internal float FigureId(float viewDepth)
+        {
+            int n = 0;
+            if (_foreHullId != 0)
+                for (int i = 0; i < DeckOccupantSlots; i++)
+                    if (_deckSlots[i].Active) _activeDepths[n++] = _deckSlots[i].ViewDepth;
+            int band = DeckOccupantPartition.Band(viewDepth + SameSpotMetres, _activeDepths, n);
+            return (band > 0 ? _foreHullId + band - 1 : HullId) / 255f;
+        }
+
+        // Nearer than this in depth is the same place: her own slot, and what lies at her feet.
+        private const float SameSpotMetres = 0.05f;
+
+        /// <summary>
         /// The id an occludable sprite should be told to discard against for the SINGLE-OCCUPANT
         /// shim (<see cref="SetDeckOccupant(Vector3, bool)"/>) — 0 whenever nothing is being split.
         /// Pair it with <see cref="ForeHullIdTop"/>; anything carrying more than one occupant should

@@ -101,6 +101,23 @@ Shader "HiddenHarbours/DeckOccludedSprite"
             // alpha 0 and matches nothing.
             Texture2D<float4> _HHHullScreenTex;
 
+            // The figures are drawn at art-pixel size in a picture of their own (IsoFacetFigureTarget), so whoever
+            // stands in front of this sprite is there and not in the hulls' picture. A zero map: not drawn so.
+            Texture2D<float4> _HHFigureScreenTex;
+            float4 _HHFigurePixelMap;
+
+            float HHFrontAlpha(float2 pos)
+            {
+                float hull = _HHHullScreenTex.Load(int3(int2(pos), 0)).a;
+                if (_HHFigurePixelMap.w < 0.5) return hull;
+                int2 t = int2(floor((pos - _HHFigurePixelMap.xy) * _HHFigurePixelMap.z));
+                uint w, h;
+                _HHFigureScreenTex.GetDimensions(w, h);
+                if (any(t < 0) || t.x >= (int)w || t.y >= (int)h) return hull;
+                float figure = _HHFigureScreenTex.Load(int3(t, 0)).a;
+                return figure >= 0.5 / 255.0 ? figure : hull;
+            }
+
             // NOTE: Do not ifdef the properties here as SRP batcher can not handle different layouts.
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
@@ -135,7 +152,7 @@ Shader "HiddenHarbours/DeckOccludedSprite"
                 // another boat, and a fisher must never be cut out by a hull she is not standing on.
                 if (_HHDeckOccluderId > 0.0)
                 {
-                    float hullAlpha = _HHHullScreenTex.Load(int3(int2(input.positionCS.xy), 0)).a;
+                    float hullAlpha = HHFrontAlpha(input.positionCS.xy);
                     float id = hullAlpha * 255.0;
                     if (id > _HHDeckOccluderId * 255.0 - 0.5 &&
                         id < _HHDeckOccluderIdTop * 255.0 + 0.5) discard;
