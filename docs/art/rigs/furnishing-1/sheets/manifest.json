@@ -274,19 +274,19 @@
    "name": "Lamp on the table",
    "cell": [
     58,
-    45
+    46
    ],
    "pivot": [
     29,
-    61
+    62
    ],
    "pivotUnity": [
     0.5,
-    -0.355556
+    -0.347826
    ],
    "sheet": [
     232,
-    90
+    92
    ],
    "states": {
     "found": {
@@ -318,8 +318,8 @@
      "emit": "DressLamp_rose_lit_emit.png"
     }
    },
-   "bytesOneState": 83520,
-   "bytesAllStates": 751680
+   "bytesOneState": 85376,
+   "bytesAllStates": 768384
   },
   "bench": {
    "name": "Bench cushions",
@@ -527,6 +527,970 @@
    },
    "bytesOneState": 107136,
    "bytesAllStates": 321408
+  }
+ },
+ "inHand": {
+  "bed_patch": {
+   "name": "In the hand: bed_patch",
+   "cell": [
+    22,
+    19
+   ],
+   "pivot": [
+    11,
+    12
+   ],
+   "pivotUnity": [
+    0.5,
+    0.368421
+   ],
+   "sheet": [
+    88,
+    38
+   ],
+   "states": {
+    "bed_patch": {
+     "colour": "Loose_bed_patch.png"
+    }
+   },
+   "bytesOneState": 13376,
+   "bytesAllStates": 13376
+  },
+  "bed_wool": {
+   "name": "In the hand: bed_wool",
+   "cell": [
+    22,
+    19
+   ],
+   "pivot": [
+    11,
+    12
+   ],
+   "pivotUnity": [
+    0.5,
+    0.368421
+   ],
+   "sheet": [
+    88,
+    38
+   ],
+   "states": {
+    "bed_wool": {
+     "colour": "Loose_bed_wool.png"
+    }
+   },
+   "bytesOneState": 13376,
+   "bytesAllStates": 13376
+  },
+  "bed_star": {
+   "name": "In the hand: bed_star",
+   "cell": [
+    22,
+    19
+   ],
+   "pivot": [
+    11,
+    12
+   ],
+   "pivotUnity": [
+    0.5,
+    0.368421
+   ],
+   "sheet": [
+    88,
+    38
+   ],
+   "states": {
+    "bed_star": {
+     "colour": "Loose_bed_star.png"
+    }
+   },
+   "bytesOneState": 13376,
+   "bytesAllStates": 13376
+  },
+  "bed_rose": {
+   "name": "In the hand: bed_rose",
+   "cell": [
+    22,
+    19
+   ],
+   "pivot": [
+    11,
+    12
+   ],
+   "pivotUnity": [
+    0.5,
+    0.368421
+   ],
+   "sheet": [
+    88,
+    38
+   ],
+   "states": {
+    "bed_rose": {
+     "colour": "Loose_bed_rose.png"
+    }
+   },
+   "bytesOneState": 13376,
+   "bytesAllStates": 13376
+  },
+  "curtains_ochre": {
+   "name": "In the hand: curtains_ochre",
+   "cell": [
+    18,
+    15
+   ],
+   "pivot": [
+    9,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4
+   ],
+   "sheet": [
+    72,
+    30
+   ],
+   "states": {
+    "curtains_ochre": {
+     "colour": "Loose_curtains_ochre.png"
+    }
+   },
+   "bytesOneState": 8640,
+   "bytesAllStates": 8640
+  },
+  "curtains_gingham": {
+   "name": "In the hand: curtains_gingham",
+   "cell": [
+    18,
+    15
+   ],
+   "pivot": [
+    9,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4
+   ],
+   "sheet": [
+    72,
+    30
+   ],
+   "states": {
+    "curtains_gingham": {
+     "colour": "Loose_curtains_gingham.png"
+    }
+   },
+   "bytesOneState": 8640,
+   "bytesAllStates": 8640
+  },
+  "curtains_sea": {
+   "name": "In the hand: curtains_sea",
+   "cell": [
+    18,
+    15
+   ],
+   "pivot": [
+    9,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4
+   ],
+   "sheet": [
+    72,
+    30
+   ],
+   "states": {
+    "curtains_sea": {
+     "colour": "Loose_curtains_sea.png"
+    }
+   },
+   "bytesOneState": 8640,
+   "bytesAllStates": 8640
+  },
+  "rug_rag": {
+   "name": "In the hand: rug_rag",
+   "cell": [
+    28,
+    25
+   ],
+   "pivot": [
+    14,
+    15
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4
+   ],
+   "sheet": [
+    112,
+    50
+   ],
+   "states": {
+    "rug_rag": {
+     "colour": "Loose_rug_rag.png"
+    }
+   },
+   "bytesOneState": 22400,
+   "bytesAllStates": 22400
+  },
+  "rug_boat": {
+   "name": "In the hand: rug_boat",
+   "cell": [
+    28,
+    25
+   ],
+   "pivot": [
+    14,
+    15
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4
+   ],
+   "sheet": [
+    112,
+    50
+   ],
+   "states": {
+    "rug_boat": {
+     "colour": "Loose_rug_boat.png"
+    }
+   },
+   "bytesOneState": 22400,
+   "bytesAllStates": 22400
+  },
+  "rug_braided": {
+   "name": "In the hand: rug_braided",
+   "cell": [
+    28,
+    24
+   ],
+   "pivot": [
+    14,
+    15
+   ],
+   "pivotUnity": [
+    0.5,
+    0.375
+   ],
+   "sheet": [
+    112,
+    48
+   ],
+   "states": {
+    "rug_braided": {
+     "colour": "Loose_rug_braided.png"
+    }
+   },
+   "bytesOneState": 21504,
+   "bytesAllStates": 21504
+  },
+  "cloth_stripe": {
+   "name": "In the hand: cloth_stripe",
+   "cell": [
+    16,
+    14
+   ],
+   "pivot": [
+    8,
+    8
+   ],
+   "pivotUnity": [
+    0.5,
+    0.428571
+   ],
+   "sheet": [
+    64,
+    28
+   ],
+   "states": {
+    "cloth_stripe": {
+     "colour": "Loose_cloth_stripe.png"
+    }
+   },
+   "bytesOneState": 7168,
+   "bytesAllStates": 7168
+  },
+  "cloth_oil": {
+   "name": "In the hand: cloth_oil",
+   "cell": [
+    22,
+    17
+   ],
+   "pivot": [
+    11,
+    10
+   ],
+   "pivotUnity": [
+    0.5,
+    0.411765
+   ],
+   "sheet": [
+    88,
+    34
+   ],
+   "states": {
+    "cloth_oil": {
+     "colour": "Loose_cloth_oil.png"
+    }
+   },
+   "bytesOneState": 11968,
+   "bytesAllStates": 11968
+  },
+  "cloth_sail": {
+   "name": "In the hand: cloth_sail",
+   "cell": [
+    16,
+    14
+   ],
+   "pivot": [
+    8,
+    8
+   ],
+   "pivotUnity": [
+    0.5,
+    0.428571
+   ],
+   "sheet": [
+    64,
+    28
+   ],
+   "states": {
+    "cloth_sail": {
+     "colour": "Loose_cloth_sail.png"
+    }
+   },
+   "bytesOneState": 7168,
+   "bytesAllStates": 7168
+  },
+  "lamp_green": {
+   "name": "In the hand: lamp_green",
+   "cell": [
+    16,
+    14
+   ],
+   "pivot": [
+    8,
+    11
+   ],
+   "pivotUnity": [
+    0.5,
+    0.214286
+   ],
+   "sheet": [
+    64,
+    28
+   ],
+   "states": {
+    "lamp_green": {
+     "colour": "Loose_lamp_green.png"
+    }
+   },
+   "bytesOneState": 7168,
+   "bytesAllStates": 7168
+  },
+  "lamp_ship": {
+   "name": "In the hand: lamp_ship",
+   "cell": [
+    14,
+    18
+   ],
+   "pivot": [
+    7,
+    14
+   ],
+   "pivotUnity": [
+    0.5,
+    0.222222
+   ],
+   "sheet": [
+    56,
+    36
+   ],
+   "states": {
+    "lamp_ship": {
+     "colour": "Loose_lamp_ship.png"
+    }
+   },
+   "bytesOneState": 8064,
+   "bytesAllStates": 8064
+  },
+  "lamp_rose": {
+   "name": "In the hand: lamp_rose",
+   "cell": [
+    10,
+    16
+   ],
+   "pivot": [
+    5,
+    13
+   ],
+   "pivotUnity": [
+    0.5,
+    0.1875
+   ],
+   "sheet": [
+    40,
+    32
+   ],
+   "states": {
+    "lamp_rose": {
+     "colour": "Loose_lamp_rose.png"
+    }
+   },
+   "bytesOneState": 5120,
+   "bytesAllStates": 5120
+  },
+  "bench_red": {
+   "name": "In the hand: bench_red",
+   "cell": [
+    20,
+    21
+   ],
+   "pivot": [
+    10,
+    14
+   ],
+   "pivotUnity": [
+    0.5,
+    0.333333
+   ],
+   "sheet": [
+    80,
+    42
+   ],
+   "states": {
+    "bench_red": {
+     "colour": "Loose_bench_red.png"
+    }
+   },
+   "bytesOneState": 13440,
+   "bytesAllStates": 13440
+  },
+  "bench_ticking": {
+   "name": "In the hand: bench_ticking",
+   "cell": [
+    20,
+    21
+   ],
+   "pivot": [
+    10,
+    14
+   ],
+   "pivotUnity": [
+    0.5,
+    0.333333
+   ],
+   "sheet": [
+    80,
+    42
+   ],
+   "states": {
+    "bench_ticking": {
+     "colour": "Loose_bench_ticking.png"
+    }
+   },
+   "bytesOneState": 13440,
+   "bytesAllStates": 13440
+  },
+  "bench_patch": {
+   "name": "In the hand: bench_patch",
+   "cell": [
+    20,
+    21
+   ],
+   "pivot": [
+    10,
+    14
+   ],
+   "pivotUnity": [
+    0.5,
+    0.333333
+   ],
+   "sheet": [
+    80,
+    42
+   ],
+   "states": {
+    "bench_patch": {
+     "colour": "Loose_bench_patch.png"
+    }
+   },
+   "bytesOneState": 13440,
+   "bytesAllStates": 13440
+  },
+  "shelf_books": {
+   "name": "In the hand: shelf_books",
+   "cell": [
+    16,
+    15
+   ],
+   "pivot": [
+    8,
+    10
+   ],
+   "pivotUnity": [
+    0.5,
+    0.333333
+   ],
+   "sheet": [
+    64,
+    30
+   ],
+   "states": {
+    "shelf_books": {
+     "colour": "Loose_shelf_books.png"
+    }
+   },
+   "bytesOneState": 7680,
+   "bytesAllStates": 7680
+  },
+  "shelf_floats": {
+   "name": "In the hand: shelf_floats",
+   "cell": [
+    18,
+    17
+   ],
+   "pivot": [
+    9,
+    11
+   ],
+   "pivotUnity": [
+    0.5,
+    0.352941
+   ],
+   "sheet": [
+    72,
+    34
+   ],
+   "states": {
+    "shelf_floats": {
+     "colour": "Loose_shelf_floats.png"
+    }
+   },
+   "bytesOneState": 9792,
+   "bytesAllStates": 9792
+  },
+  "shelf_tins": {
+   "name": "In the hand: shelf_tins",
+   "cell": [
+    18,
+    17
+   ],
+   "pivot": [
+    9,
+    11
+   ],
+   "pivotUnity": [
+    0.5,
+    0.352941
+   ],
+   "sheet": [
+    72,
+    34
+   ],
+   "states": {
+    "shelf_tins": {
+     "colour": "Loose_shelf_tins.png"
+    }
+   },
+   "bytesOneState": 9792,
+   "bytesAllStates": 9792
+  },
+  "shelf_boat": {
+   "name": "In the hand: shelf_boat",
+   "cell": [
+    18,
+    17
+   ],
+   "pivot": [
+    9,
+    13
+   ],
+   "pivotUnity": [
+    0.5,
+    0.235294
+   ],
+   "sheet": [
+    72,
+    34
+   ],
+   "states": {
+    "shelf_boat": {
+     "colour": "Loose_shelf_boat.png"
+    }
+   },
+   "bytesOneState": 9792,
+   "bytesAllStates": 9792
+  },
+  "picture_dory": {
+   "name": "In the hand: picture_dory",
+   "cell": [
+    20,
+    23
+   ],
+   "pivot": [
+    10,
+    16
+   ],
+   "pivotUnity": [
+    0.5,
+    0.304348
+   ],
+   "sheet": [
+    80,
+    46
+   ],
+   "states": {
+    "picture_dory": {
+     "colour": "Loose_picture_dory.png"
+    }
+   },
+   "bytesOneState": 14720,
+   "bytesAllStates": 14720
+  },
+  "picture_chart": {
+   "name": "In the hand: picture_chart",
+   "cell": [
+    20,
+    23
+   ],
+   "pivot": [
+    10,
+    16
+   ],
+   "pivotUnity": [
+    0.5,
+    0.304348
+   ],
+   "sheet": [
+    80,
+    46
+   ],
+   "states": {
+    "picture_chart": {
+     "colour": "Loose_picture_chart.png"
+    }
+   },
+   "bytesOneState": 14720,
+   "bytesAllStates": 14720
+  },
+  "picture_cod": {
+   "name": "In the hand: picture_cod",
+   "cell": [
+    20,
+    23
+   ],
+   "pivot": [
+    10,
+    16
+   ],
+   "pivotUnity": [
+    0.5,
+    0.304348
+   ],
+   "sheet": [
+    80,
+    46
+   ],
+   "states": {
+    "picture_cod": {
+     "colour": "Loose_picture_cod.png"
+    }
+   },
+   "bytesOneState": 14720,
+   "bytesAllStates": 14720
+  },
+  "counter_sea": {
+   "name": "In the hand: counter_sea",
+   "cell": [
+    10,
+    12
+   ],
+   "pivot": [
+    5,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.25
+   ],
+   "sheet": [
+    40,
+    24
+   ],
+   "states": {
+    "counter_sea": {
+     "colour": "Loose_counter_sea.png"
+    }
+   },
+   "bytesOneState": 3840,
+   "bytesAllStates": 3840
+  },
+  "counter_red": {
+   "name": "In the hand: counter_red",
+   "cell": [
+    10,
+    12
+   ],
+   "pivot": [
+    5,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.25
+   ],
+   "sheet": [
+    40,
+    24
+   ],
+   "states": {
+    "counter_red": {
+     "colour": "Loose_counter_red.png"
+    }
+   },
+   "bytesOneState": 3840,
+   "bytesAllStates": 3840
+  },
+  "counter_navy": {
+   "name": "In the hand: counter_navy",
+   "cell": [
+    10,
+    12
+   ],
+   "pivot": [
+    5,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.25
+   ],
+   "sheet": [
+    40,
+    24
+   ],
+   "states": {
+    "counter_navy": {
+     "colour": "Loose_counter_navy.png"
+    }
+   },
+   "bytesOneState": 3840,
+   "bytesAllStates": 3840
+  },
+  "counter_butter": {
+   "name": "In the hand: counter_butter",
+   "cell": [
+    10,
+    12
+   ],
+   "pivot": [
+    5,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.25
+   ],
+   "sheet": [
+    40,
+    24
+   ],
+   "states": {
+    "counter_butter": {
+     "colour": "Loose_counter_butter.png"
+    }
+   },
+   "bytesOneState": 3840,
+   "bytesAllStates": 3840
+  },
+  "door_plant": {
+   "name": "In the hand: door_plant",
+   "cell": [
+    12,
+    25
+   ],
+   "pivot": [
+    6,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.12
+   ],
+   "sheet": [
+    48,
+    50
+   ],
+   "states": {
+    "door_plant": {
+     "colour": "Loose_door_plant.png"
+    }
+   },
+   "bytesOneState": 9600,
+   "bytesAllStates": 9600
+  },
+  "door_oilskin": {
+   "name": "In the hand: door_oilskin",
+   "cell": [
+    20,
+    18
+   ],
+   "pivot": [
+    10,
+    11
+   ],
+   "pivotUnity": [
+    0.5,
+    0.388889
+   ],
+   "sheet": [
+    80,
+    36
+   ],
+   "states": {
+    "door_oilskin": {
+     "colour": "Loose_door_oilskin.png"
+    }
+   },
+   "bytesOneState": 11520,
+   "bytesAllStates": 11520
+  },
+  "door_crock": {
+   "name": "In the hand: door_crock",
+   "cell": [
+    10,
+    26
+   ],
+   "pivot": [
+    5,
+    23
+   ],
+   "pivotUnity": [
+    0.5,
+    0.115385
+   ],
+   "sheet": [
+    40,
+    52
+   ],
+   "states": {
+    "door_crock": {
+     "colour": "Loose_door_crock.png"
+    }
+   },
+   "bytesOneState": 8320,
+   "bytesAllStates": 8320
+  },
+  "boards": {
+   "name": "In the hand: boards",
+   "cell": [
+    32,
+    26
+   ],
+   "pivot": [
+    16,
+    15
+   ],
+   "pivotUnity": [
+    0.5,
+    0.423077
+   ],
+   "sheet": [
+    128,
+    52
+   ],
+   "states": {
+    "boards": {
+     "colour": "Loose_boards.png"
+    }
+   },
+   "bytesOneState": 26624,
+   "bytesAllStates": 26624
+  },
+  "mattress": {
+   "name": "In the hand: mattress",
+   "cell": [
+    26,
+    24
+   ],
+   "pivot": [
+    13,
+    16
+   ],
+   "pivotUnity": [
+    0.5,
+    0.333333
+   ],
+   "sheet": [
+    104,
+    48
+   ],
+   "states": {
+    "mattress": {
+     "colour": "Loose_mattress.png"
+    }
+   },
+   "bytesOneState": 19968,
+   "bytesAllStates": 19968
+  },
+  "flatpack": {
+   "name": "In the hand: flatpack",
+   "cell": [
+    28,
+    24
+   ],
+   "pivot": [
+    14,
+    15
+   ],
+   "pivotUnity": [
+    0.5,
+    0.375
+   ],
+   "sheet": [
+    112,
+    48
+   ],
+   "states": {
+    "flatpack": {
+     "colour": "Loose_flatpack.png"
+    }
+   },
+   "bytesOneState": 21504,
+   "bytesAllStates": 21504
+  },
+  "handCart": {
+   "name": "In the hand: handCart",
+   "cell": [
+    44,
+    48
+   ],
+   "pivot": [
+    22,
+    37
+   ],
+   "pivotUnity": [
+    0.5,
+    0.229167
+   ],
+   "sheet": [
+    176,
+    96
+   ],
+   "states": {
+    "cart": {
+     "colour": "Hand_cart.png"
+    }
+   },
+   "bytesOneState": 67584,
+   "bytesAllStates": 67584
   }
  }
 }
