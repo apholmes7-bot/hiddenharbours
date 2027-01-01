@@ -18,6 +18,9 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Long bench | Room for one more. | 12 | small | Paul the carpenter | 2 x 1 | one sits on it | both arms |
 | Three-legged stool | Never wobbles. It cannot. | 5 | small | Paul the carpenter | 1 x 1 | one sits on it | both arms |
 | Small chair | For small visitors and large plants. | 5 | small | a neighbour, second-hand | 1 x 1 | looks | both arms |
+| Worn chair | One leg is in a splint. It bears you no grudge. | 4 | small | a neighbour, second-hand | 1 x 1 | one sits on it | both arms |
+| Pine chair | A chair, and nothing but a chair. | 10 | small | Paul the carpenter | 1 x 1 | one sits on it | both arms |
+| Handsome chair | You sit up straighter in it. | 22 | middling | Paul the carpenter | 1 x 1 | one sits on it | both arms |
 
 ## Tables
 
@@ -29,6 +32,9 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Drop-leaf table | Folds small when the company goes. | 20 | middling | Paul the carpenter | 1 x 1 | looks | both arms |
 | Little side table | For a cup, a lamp, or both. | 9 | small | Paul the carpenter | 1 x 1 | looks | both arms |
 | Card table | There is a hand laid. Leave it. | 16 | middling | a neighbour, second-hand | 1 x 1 | looks | both arms |
+| Worn table | The ring is from somebody's teapot. | 8 | small | a neighbour, second-hand | 1 x 1 | looks | both arms |
+| Pine table | Flat on top. Paul will not promise more. | 20 | middling | Paul the carpenter | 1 x 1 | looks | both arms |
+| Handsome table | Nobody dares put a wet cup on it. | 46 | dear | Paul the carpenter | 1 x 1 | looks | both arms |
 
 ## Sleeping
 
@@ -40,6 +46,9 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Double wooden bed | Built in the room, if the door is narrow. | 62 | dear | Paul the carpenter | 2 x 2 | one sleeps in it | two trips |
 | Bunk | Built like one aboard, but it stays level. | 30 | middling | Paul the carpenter | 2 x 1 | one sleeps in it | two trips |
 | Cot | The sides let down without a sound. | 26 | middling | Paul the carpenter | 1 x 2 | looks | both arms |
+| Worn bed | The middle knows where you belong. | 14 | middling | a neighbour, second-hand | 1 x 2 | one sleeps in it | two trips |
+| Pine bed | Smells of the shop for the first month. | 36 | dear | Paul the carpenter | 1 x 2 | one sleeps in it | two trips |
+| Handsome bed | Four brass knobs and a very good opinion of itself. | 84 | dear | Paul the carpenter | 1 x 2 | one sleeps in it | two trips |
 
 ## Kitchen and bath
 
@@ -53,6 +62,13 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Enamel range | Bread in the oven, mitts on the rail. | 80 | dear | store catalogue, next morning | 1 x 1 | cooks | hand cart |
 | Two-lid stove | Small, black and never in a hurry. | 40 | dear | a neighbour, second-hand | 1 x 1 | cooks | hand cart |
 | Wash tub and board | Monday, in tin. | 8 | small | a neighbour, second-hand | 1 x 1 | water to wash | both arms |
+| Bath on feet | Long enough to forget the tide. | 65 | dear | store catalogue, next morning | 2 x 1 | one washes in it | hand cart |
+| Water closet | The end of cold walks at night. | 48 | dear | store catalogue, next morning | 1 x 1 | what it says | hand cart |
+| Basin on a stand | For hands, faces and one sock. | 24 | middling | Paul the carpenter | 1 x 1 | water to wash | hand cart |
+| Shower | Rain, but warm, and when you say so. | 58 | dear | store catalogue, next morning | 1 x 1 | one washes in it | hand cart |
+| Small fridge | Hums one note, all night. | 60 | dear | store catalogue, next morning | 1 x 1 | keeps food fresh | hand cart |
+| Chest freezer | Last week's luck, kept for a poor one. | 72 | dear | store catalogue, next morning | 2 x 1 | keeps food fresh | hand cart |
+| Washer with a wringer | Mind your fingers, and your buttons. | 46 | dear | a neighbour, second-hand | 1 x 1 | water to wash | hand cart |
 
 ## Cupboards and desks
 
@@ -75,6 +91,9 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Bread table | Floured since before you came. | 18 | middling | Paul the carpenter | 1 x 1 | looks | both arms |
 | Kitchen cupboard | A board on top, and a muddle below. | 30 | middling | Paul the carpenter | 2 x 1 | holds things | hand cart |
 | Work bench | Every dent had a reason. | 26 | middling | Paul the carpenter | 2 x 1 | looks | hand cart |
+| Worn dresser | One door short, and two plates long. | 20 | middling | a neighbour, second-hand | 2 x 1 | holds things | hand cart |
+| Pine dresser | Three drawers, two doors, eight plates. | 52 | dear | Paul the carpenter | 2 x 1 | holds things | hand cart |
+| Handsome dresser | The room has to live up to it. | 110 | dear | Paul the carpenter | 2 x 1 | holds things | hand cart |
 
 ## Lamps
 

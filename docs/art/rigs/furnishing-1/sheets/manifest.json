@@ -5022,6 +5022,750 @@
    },
    "bytesOneState": 51072,
    "bytesAllStates": 51072
+  },
+  "bath": {
+   "name": "In a house",
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    50,
+    46
+   ],
+   "pivot": [
+    25,
+    33
+   ],
+   "pivotUnity": [
+    0.5,
+    0.282609
+   ],
+   "sheet": [
+    200,
+    92
+   ],
+   "states": {
+    "white_dry": {
+     "colour": "House_bath_white_dry.png"
+    },
+    "white_full": {
+     "colour": "House_bath_white_full.png"
+    },
+    "white_running": {
+     "colour": "House_bath_white_running.png"
+    },
+    "white_suds": {
+     "colour": "House_bath_white_suds.png"
+    },
+    "white_near": {
+     "colour": "House_bath_white_near.png"
+    },
+    "green_dry": {
+     "colour": "House_bath_green_dry.png"
+    },
+    "green_full": {
+     "colour": "House_bath_green_full.png"
+    },
+    "green_running": {
+     "colour": "House_bath_green_running.png"
+    },
+    "green_suds": {
+     "colour": "House_bath_green_suds.png"
+    },
+    "green_near": {
+     "colour": "House_bath_green_near.png"
+    },
+    "blue_dry": {
+     "colour": "House_bath_blue_dry.png"
+    },
+    "blue_full": {
+     "colour": "House_bath_blue_full.png"
+    },
+    "blue_running": {
+     "colour": "House_bath_blue_running.png"
+    },
+    "blue_suds": {
+     "colour": "House_bath_blue_suds.png"
+    },
+    "blue_near": {
+     "colour": "House_bath_blue_near.png"
+    }
+   },
+   "bytesOneState": 73600,
+   "bytesAllStates": 1104000
+  },
+  "waterCloset": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    28,
+    38
+   ],
+   "pivot": [
+    14,
+    32
+   ],
+   "pivotUnity": [
+    0.5,
+    0.157895
+   ],
+   "sheet": [
+    112,
+    76
+   ],
+   "states": {
+    "oak_shut": {
+     "colour": "House_waterCloset_oak_shut.png"
+    },
+    "oak_open": {
+     "colour": "House_waterCloset_oak_open.png"
+    },
+    "oak_flush": {
+     "colour": "House_waterCloset_oak_flush.png"
+    },
+    "white_shut": {
+     "colour": "House_waterCloset_white_shut.png"
+    },
+    "white_open": {
+     "colour": "House_waterCloset_white_open.png"
+    },
+    "white_flush": {
+     "colour": "House_waterCloset_white_flush.png"
+    }
+   },
+   "bytesOneState": 34048,
+   "bytesAllStates": 204288
+  },
+  "basin": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    32,
+    41
+   ],
+   "pivot": [
+    16,
+    31
+   ],
+   "pivotUnity": [
+    0.5,
+    0.243902
+   ],
+   "sheet": [
+    128,
+    82
+   ],
+   "states": {
+    "walnut_dry": {
+     "colour": "House_basin_walnut_dry.png"
+    },
+    "walnut_full": {
+     "colour": "House_basin_walnut_full.png"
+    },
+    "walnut_running": {
+     "colour": "House_basin_walnut_running.png"
+    },
+    "sage_dry": {
+     "colour": "House_basin_sage_dry.png"
+    },
+    "sage_full": {
+     "colour": "House_basin_sage_full.png"
+    },
+    "sage_running": {
+     "colour": "House_basin_sage_running.png"
+    },
+    "white_dry": {
+     "colour": "House_basin_white_dry.png"
+    },
+    "white_full": {
+     "colour": "House_basin_white_full.png"
+    },
+    "white_running": {
+     "colour": "House_basin_white_running.png"
+    }
+   },
+   "bytesOneState": 41984,
+   "bytesAllStates": 377856
+  },
+  "shower": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    44,
+    74
+   ],
+   "pivot": [
+    22,
+    60
+   ],
+   "pivotUnity": [
+    0.5,
+    0.189189
+   ],
+   "sheet": [
+    176,
+    148
+   ],
+   "states": {
+    "blue_open": {
+     "colour": "House_shower_blue_open.png"
+    },
+    "blue_drawn": {
+     "colour": "House_shower_blue_drawn.png"
+    },
+    "blue_running": {
+     "colour": "House_shower_blue_running.png"
+    },
+    "blue_near": {
+     "colour": "House_shower_blue_near.png"
+    },
+    "green_open": {
+     "colour": "House_shower_green_open.png"
+    },
+    "green_drawn": {
+     "colour": "House_shower_green_drawn.png"
+    },
+    "green_running": {
+     "colour": "House_shower_green_running.png"
+    },
+    "green_near": {
+     "colour": "House_shower_green_near.png"
+    }
+   },
+   "bytesOneState": 104192,
+   "bytesAllStates": 833536
+  },
+  "fridgeSmall": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    58,
+    65
+   ],
+   "pivot": [
+    29,
+    49
+   ],
+   "pivotUnity": [
+    0.5,
+    0.246154
+   ],
+   "sheet": [
+    232,
+    130
+   ],
+   "states": {
+    "cream_shut": {
+     "colour": "House_fridgeSmall_cream_shut.png"
+    },
+    "cream_open": {
+     "colour": "House_fridgeSmall_cream_open.png"
+    },
+    "white_shut": {
+     "colour": "House_fridgeSmall_white_shut.png"
+    },
+    "white_open": {
+     "colour": "House_fridgeSmall_white_open.png"
+    },
+    "mint_shut": {
+     "colour": "House_fridgeSmall_mint_shut.png"
+    },
+    "mint_open": {
+     "colour": "House_fridgeSmall_mint_open.png"
+    }
+   },
+   "bytesOneState": 120640,
+   "bytesAllStates": 723840
+  },
+  "chestFreezer": {
+   "name": "In a house",
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    50,
+    67
+   ],
+   "pivot": [
+    25,
+    53
+   ],
+   "pivotUnity": [
+    0.5,
+    0.208955
+   ],
+   "sheet": [
+    200,
+    134
+   ],
+   "states": {
+    "white_shut": {
+     "colour": "House_chestFreezer_white_shut.png"
+    },
+    "white_open": {
+     "colour": "House_chestFreezer_white_open.png"
+    },
+    "white_open_full": {
+     "colour": "House_chestFreezer_white_open_full.png"
+    },
+    "mint_shut": {
+     "colour": "House_chestFreezer_mint_shut.png"
+    },
+    "mint_open": {
+     "colour": "House_chestFreezer_mint_open.png"
+    },
+    "mint_open_full": {
+     "colour": "House_chestFreezer_mint_open_full.png"
+    }
+   },
+   "bytesOneState": 107200,
+   "bytesAllStates": 643200
+  },
+  "washer": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    30,
+    49
+   ],
+   "pivot": [
+    15,
+    40
+   ],
+   "pivotUnity": [
+    0.5,
+    0.183673
+   ],
+   "sheet": [
+    120,
+    98
+   ],
+   "states": {
+    "cream_still": {
+     "colour": "House_washer_cream_still.png"
+    },
+    "cream_full": {
+     "colour": "House_washer_cream_full.png"
+    },
+    "cream_running_a": {
+     "colour": "House_washer_cream_running_a.png"
+    },
+    "cream_running_b": {
+     "colour": "House_washer_cream_running_b.png"
+    },
+    "cream_wringing": {
+     "colour": "House_washer_cream_wringing.png"
+    },
+    "blue_still": {
+     "colour": "House_washer_blue_still.png"
+    },
+    "blue_full": {
+     "colour": "House_washer_blue_full.png"
+    },
+    "blue_running_a": {
+     "colour": "House_washer_blue_running_a.png"
+    },
+    "blue_running_b": {
+     "colour": "House_washer_blue_running_b.png"
+    },
+    "blue_wringing": {
+     "colour": "House_washer_blue_wringing.png"
+    },
+    "white_still": {
+     "colour": "House_washer_white_still.png"
+    },
+    "white_full": {
+     "colour": "House_washer_white_full.png"
+    },
+    "white_running_a": {
+     "colour": "House_washer_white_running_a.png"
+    },
+    "white_running_b": {
+     "colour": "House_washer_white_running_b.png"
+    },
+    "white_wringing": {
+     "colour": "House_washer_white_wringing.png"
+    }
+   },
+   "bytesOneState": 47040,
+   "bytesAllStates": 705600
+  },
+  "chair_worn": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    22,
+    36
+   ],
+   "pivot": [
+    11,
+    29
+   ],
+   "pivotUnity": [
+    0.5,
+    0.194444
+   ],
+   "sheet": [
+    88,
+    72
+   ],
+   "states": {
+    "worn": {
+     "colour": "House_chair_worn.png"
+    }
+   },
+   "bytesOneState": 25344,
+   "bytesAllStates": 25344
+  },
+  "chair_plain": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    22,
+    36
+   ],
+   "pivot": [
+    11,
+    29
+   ],
+   "pivotUnity": [
+    0.5,
+    0.194444
+   ],
+   "sheet": [
+    88,
+    72
+   ],
+   "states": {
+    "plain": {
+     "colour": "House_chair_plain.png"
+    }
+   },
+   "bytesOneState": 25344,
+   "bytesAllStates": 25344
+  },
+  "chair_handsome": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    22,
+    39
+   ],
+   "pivot": [
+    11,
+    32
+   ],
+   "pivotUnity": [
+    0.5,
+    0.179487
+   ],
+   "sheet": [
+    88,
+    78
+   ],
+   "states": {
+    "handsome": {
+     "colour": "House_chair_handsome.png"
+    }
+   },
+   "bytesOneState": 27456,
+   "bytesAllStates": 27456
+  },
+  "table_worn": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    42,
+    45
+   ],
+   "pivot": [
+    21,
+    32
+   ],
+   "pivotUnity": [
+    0.5,
+    0.288889
+   ],
+   "sheet": [
+    168,
+    90
+   ],
+   "states": {
+    "worn": {
+     "colour": "House_table_worn.png"
+    }
+   },
+   "bytesOneState": 60480,
+   "bytesAllStates": 60480
+  },
+  "table_plain": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    42,
+    45
+   ],
+   "pivot": [
+    21,
+    32
+   ],
+   "pivotUnity": [
+    0.5,
+    0.288889
+   ],
+   "sheet": [
+    168,
+    90
+   ],
+   "states": {
+    "plain": {
+     "colour": "House_table_plain.png"
+    }
+   },
+   "bytesOneState": 60480,
+   "bytesAllStates": 60480
+  },
+  "table_handsome": {
+   "name": "In a house",
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    42,
+    45
+   ],
+   "pivot": [
+    21,
+    32
+   ],
+   "pivotUnity": [
+    0.5,
+    0.288889
+   ],
+   "sheet": [
+    168,
+    90
+   ],
+   "states": {
+    "handsome": {
+     "colour": "House_table_handsome.png"
+    }
+   },
+   "bytesOneState": 60480,
+   "bytesAllStates": 60480
+  },
+  "bed_worn": {
+   "name": "In a house",
+   "squares": [
+    1,
+    2
+   ],
+   "cell": [
+    72,
+    67
+   ],
+   "pivot": [
+    36,
+    43
+   ],
+   "pivotUnity": [
+    0.5,
+    0.358209
+   ],
+   "sheet": [
+    288,
+    134
+   ],
+   "states": {
+    "worn": {
+     "colour": "House_bed_worn.png"
+    }
+   },
+   "bytesOneState": 154368,
+   "bytesAllStates": 154368
+  },
+  "bed_plain": {
+   "name": "In a house",
+   "squares": [
+    1,
+    2
+   ],
+   "cell": [
+    72,
+    69
+   ],
+   "pivot": [
+    36,
+    45
+   ],
+   "pivotUnity": [
+    0.5,
+    0.347826
+   ],
+   "sheet": [
+    288,
+    138
+   ],
+   "states": {
+    "plain": {
+     "colour": "House_bed_plain.png"
+    }
+   },
+   "bytesOneState": 158976,
+   "bytesAllStates": 158976
+  },
+  "bed_handsome": {
+   "name": "In a house",
+   "squares": [
+    1,
+    2
+   ],
+   "cell": [
+    74,
+    75
+   ],
+   "pivot": [
+    37,
+    51
+   ],
+   "pivotUnity": [
+    0.5,
+    0.32
+   ],
+   "sheet": [
+    296,
+    150
+   ],
+   "states": {
+    "handsome": {
+     "colour": "House_bed_handsome.png"
+    }
+   },
+   "bytesOneState": 177600,
+   "bytesAllStates": 177600
+  },
+  "dresser_worn": {
+   "name": "In a house",
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    44,
+    69
+   ],
+   "pivot": [
+    22,
+    55
+   ],
+   "pivotUnity": [
+    0.5,
+    0.202899
+   ],
+   "sheet": [
+    176,
+    138
+   ],
+   "states": {
+    "worn": {
+     "colour": "House_dresser_worn.png"
+    }
+   },
+   "bytesOneState": 97152,
+   "bytesAllStates": 97152
+  },
+  "dresser_plain": {
+   "name": "In a house",
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    44,
+    75
+   ],
+   "pivot": [
+    22,
+    61
+   ],
+   "pivotUnity": [
+    0.5,
+    0.186667
+   ],
+   "sheet": [
+    176,
+    150
+   ],
+   "states": {
+    "plain": {
+     "colour": "House_dresser_plain.png"
+    }
+   },
+   "bytesOneState": 105600,
+   "bytesAllStates": 105600
+  },
+  "dresser_handsome": {
+   "name": "In a house",
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    44,
+    77
+   ],
+   "pivot": [
+    22,
+    63
+   ],
+   "pivotUnity": [
+    0.5,
+    0.181818
+   ],
+   "sheet": [
+    176,
+    154
+   ],
+   "states": {
+    "handsome": {
+     "colour": "House_dresser_handsome.png"
+    }
+   },
+   "bytesOneState": 108416,
+   "bytesAllStates": 108416
   }
  }
 }
