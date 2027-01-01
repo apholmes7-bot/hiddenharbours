@@ -42,6 +42,11 @@ namespace HiddenHarbours.Boats
     /// as a grey rectangle over the water, over the rower's legs or above his head as the boat turned
     /// (the reason the larger hulls were already left without a container). The tray comes back the
     /// moment its painted states are authored.</para>
+    ///
+    /// <para><b>The ice box.</b> A container with pictures aboard (<see cref="DeckContainerDef.AboardSprites"/>) is
+    /// stood on her deck by her <see cref="DeckSetDownHost"/>, exactly like a bucket set down there: it turns, rocks
+    /// and is hidden with her. Open, it shows what is in it and its lid leans on it; shut, the lid is on it
+    /// (<see cref="DeckIceBox"/>, which asks for a re-read when lid or ice change).</para>
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class DeckContainerPresenter : MonoBehaviour
@@ -164,7 +169,11 @@ namespace HiddenHarbours.Boats
             // drawn heading (snapped for a sprite compass, continuous for a mesh hull), the sprite
             // held screen-upright — the deck-walk convention. Read through the live host so a hull
             // swapped under us (the dev picker) is never read through a stale presenter.
-            _renderer.transform.position = OnHerDeck();
+            if (_standing == null)
+            {
+                _renderer.transform.position = OnHerDeck();
+            }
+            else MoveLid();
             if (_renderer.transform.rotation != Quaternion.identity)
                 _renderer.transform.rotation = Quaternion.identity;
 
@@ -178,11 +187,18 @@ namespace HiddenHarbours.Boats
         // Her pictured deck, turned as she is drawn.
         private Vector3 OnHerDeck()
         {
-            var host = GetComponent<BoatHullPresenterHost>();
-            var presenter = (host != null && host.Presenter != null) ? host.Presenter : _hull;
-            float heading = DrawnHull.HeadingOf(presenter, DirectionalBoatSprite.HeadingDegreesFromBow(transform.up));
+            float heading = DrawnHull.HeadingOf(Shown(), DirectionalBoatSprite.HeadingDegreesFromBow(transform.up));
             return DrawnHull.RootOf(transform) + DeckOffsetToWorld(_lastHull.DeckContainerOffset, heading);
         }
+
+        // What she is drawn by right now.
+        private IBoatHullPresenter Shown()
+        {
+            if (_shownBy == null) _shownBy = GetComponent<BoatHullPresenterHost>();
+            return _shownBy != null && _shownBy.Presenter != null ? _shownBy.Presenter : _hull;
+        }
+
+        private BoatHullPresenterHost _shownBy;
 
         // ---- the fill read (event-time only) ----------------------------------------------------
 
@@ -193,6 +209,7 @@ namespace HiddenHarbours.Boats
             BoatHullDef hull = _hold != null ? _hold.Hull : null;
             _lastHull = hull;
             DeckContainerDef def = hull != null ? hull.DeckContainer : null;
+            if (Stand(hull, def)) return;
             if (def == null)
             {
                 if (_renderer != null) _renderer.enabled = false;   // no container on this hull → no prop
@@ -212,6 +229,144 @@ namespace HiddenHarbours.Boats
             UpdateSpoilTint();
         }
 
+        // Her container as a thing that stands on her deck, its lid on it or leaning on it.
+        private sealed class Standing : IDeckSetDownItem
+        {
+            public DeckContainerDef Def;
+            public SpriteRenderer Picture, Lid;
+            public Vector2 Spot;
+            public int Fill, Look;
+            public bool Ice;
+            public bool Shut;          // where the lid is, or is on its way to
+            public bool Aft => Frame >= 3 && Frame <= 5;   // it leans on the side away from the eye: aft when her bow is to us
+            public float Under = 1f;   // 0 as it leaves, 1 there
+            public int Frame { get; private set; }
+
+            public string DefId => Def.Id;
+            public bool IsCarriable => false;
+            public Transform Transform => Picture != null ? Picture.transform : null;
+            public int BakedFacings => DeckContainerDef.StandingFacings;
+            public SpriteRenderer DeckRenderer => Picture;
+            public void OnSetDownOnDeck(IDeckSetDown deck) { }
+            public void OnLifted(ICarrier carrier) { }
+            public void OnPlaced() { }
+            public void RideSortingBand(int sortingLayerId, int sortingOrder) { }
+            public void ShowDeckHeading(float compassDegrees)
+                => ShowFacing(Mathf.RoundToInt(compassDegrees * DeckContainerDef.StandingFacings / 360f));
+
+            public void ShowFacing(int facing)
+            {
+                Frame = ((facing % DeckContainerDef.StandingFacings) + DeckContainerDef.StandingFacings) % DeckContainerDef.StandingFacings;
+                Show();
+            }
+
+            public void Show()
+            {
+                bool there = Under >= 1f;
+                Put(Picture, Shut && there ? Def.AboardShut(Frame) : Def.AboardOpen(Fill, Look, Ice, Frame));
+                bool lid = !(Shut && there);
+                if (Lid.enabled != lid) Lid.enabled = lid;
+                if (!lid) return;
+                int side = Aft ? (Frame + DeckContainerDef.StandingFacings / 2) % DeckContainerDef.StandingFacings : Frame;
+                Put(Lid, there ? Def.LidLeaning(side) : Def.LidOff(Frame));
+                int order = Picture.sortingOrder + (!there || Def.LidOverBox[side] ? 1 : -1);
+                if (Lid.sortingOrder != order) Lid.sortingOrder = order;
+            }
+
+            // How far the lid is from lying on the box: 0 on it, 1 beside it.
+            public float Off => Shut ? 1f - Under : Under;
+
+            private static void Put(SpriteRenderer r, Sprite s) { if (r.sprite != s) r.sprite = s; }
+        }
+
+        private Standing _standing;
+        private SpriteRenderer _lid;
+        private DeckIceBox _iceBox;
+        private int[] _perLook;
+
+        /// <summary>Where the lid is drawn, for the hand that goes to it: on the box, or beside it.</summary>
+        public Vector3 LidWorldPosition
+            => _standing == null || (_standing.Shut && _standing.Under >= 1f) ? ContainerWorldPosition
+               : _renderer.transform.position + LidOffset(1f, 0f);
+
+        // The lid's middle from the box's foot, as she is drawn: `off` of the way beside it, `high` metres up.
+        private Vector3 LidOffset(float off, float high)
+        {
+            IBoatHullPresenter presenter = Shown();
+            float heading = DrawnHull.HeadingOf(presenter, DirectionalBoatSprite.HeadingDegreesFromBow(transform.up));
+            float beside = _standing.Def.LidLeansMeters * off * (_standing.Aft ? -1f : 1f);
+            return DeckAreaMath.DeckToWorld(new Vector2(0f, beside), high, heading + _standing.Def.AboardBearingDegrees,
+                                            presenter != null ? presenter.BakeElevationDegrees : DeckAreaMath.PlanViewElevationDegrees);
+        }
+
+        // The lid on its way: up off the box, over, and down beside it; or back.
+        private void MoveLid()
+        {
+            if (_standing.Under >= 1f) return;
+            _standing.Under = Mathf.Min(1f, _standing.Under + Time.deltaTime / Mathf.Max(0.001f, _standing.Def.LidTravelSeconds));
+            float off = _standing.Off;
+            _lid.transform.localPosition = _standing.Under >= 1f ? Vector3.zero
+                                           : LidOffset(off, _standing.Def.LidHeightMeters * (1f - off * off));
+            _standing.Show();
+        }
+
+        // True when she carries a container that is drawn standing on her deck.
+        private bool Stand(BoatHullDef hull, DeckContainerDef def)
+        {
+            var deck = GetComponent<DeckSetDownHost>();
+            bool stands = def != null && def.HasAboardPictures && (def.FillSprites == null || def.FillSprites.Length == 0);
+            if (_standing != null && (!stands || _standing.Def != def || _standing.Spot != hull.DeckContainerOffset))
+            {
+                if (deck != null) deck.RemoveFixture();
+                _standing = null;
+                if (_renderer != null) _renderer.enabled = false;
+                if (_lid != null) _lid.enabled = false;
+            }
+            if (!stands) return false;
+            EnsureRenderer();
+            _renderer.enabled = true;
+            if (_iceBox == null) _iceBox = GetComponent<DeckIceBox>();
+            bool shut = _iceBox != null && _iceBox.LidOn;
+            bool first = _standing == null;
+            if (first)
+            {
+                if (_lid == null)
+                {
+                    _lid = new GameObject("Lid").AddComponent<SpriteRenderer>();
+                    _lid.transform.SetParent(_renderer.transform, false);
+                }
+                _lid.transform.localPosition = Vector3.zero;
+                _standing = new Standing { Def = def, Picture = _renderer, Lid = _lid, Spot = hull.DeckContainerOffset, Shut = shut };
+            }
+            else if (_standing.Shut != shut)
+            {
+                _standing.Shut = shut;
+                _standing.Under = 1f - _standing.Under;   // turned round on its way, it goes back from where it is
+                if (_standing.Under >= 1f) _standing.Under = 0f;
+            }
+            _standing.Ice = _iceBox != null && _iceBox.ProtectionActive;
+            _standing.Fill = FillStateIndex(_hold.UsedUnits, _hold.CapacityUnits, DeckContainerDef.AboardFills + 1);
+            _standing.Look = LookOfTheCatch(def);
+            _standing.Show();
+            if (first)
+                (deck != null ? deck : DeckSetDownHost.EnsureOn(gameObject))
+                    .StandFixture(_standing, hull.DeckContainerOffset, def.AboardBearingDegrees, def.AboardHalfSizeMeters, _lid);
+            UpdateSpoilTint();
+            return true;
+        }
+
+        // The look most of what is in it has; the earlier one of two alike.
+        private int LookOfTheCatch(DeckContainerDef def)
+        {
+            if (_perLook == null || _perLook.Length != def.AboardLooks.Length) _perLook = new int[def.AboardLooks.Length];
+            System.Array.Clear(_perLook, 0, _perLook.Length);
+            var items = _hold.Items;
+            int best = 0;
+            for (int i = 0; i < items.Count; i++) _perLook[def.LookOf(items[i].SpeciesId)]++;
+            for (int i = 1; i < _perLook.Length; i++) if (_perLook[i] > _perLook[best]) best = i;
+            return best;
+        }
+
         /// <summary>Tint the tray by the worst item's settled spoil (white when empty/fresh). Reads
         /// through the Core maths only; no allocation on the warm path.</summary>
         private void UpdateSpoilTint()
@@ -227,6 +382,7 @@ namespace HiddenHarbours.Boats
                 if (sp > worst) worst = sp;
             }
             Color tint = RotTint.Uniform(worst);
+            if (_standing != null && _standing.Shut) tint = Color.white;   // nothing of the catch is seen
             if (_renderer.color != tint) _renderer.color = tint;
         }
 

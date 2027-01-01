@@ -408,6 +408,46 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(0, CarriedItemRows.OnDeck(live, DeckKey).Count, "gone from the deck when lifted");
         }
 
+        /// <summary>The ice box has a new place in her. What an older save has in it is still in it, and a bucket the
+        /// save has standing there comes out beside it, with its catch; whichever of the two is there first.</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void An_older_save_keeps_what_is_in_the_ice_box_and_what_stood_where_it_now_stands(bool boxFirst)
+        {
+            World old = Build();
+            Assert.IsTrue(old.Pail.TryAdd(Clam(Fresh(0.05f, 60d))));
+            old.Hands.TryPickUp(old.Pail);
+            Assert.AreEqual(CarryRefusal.None, old.Hands.TryPlaceOnDeck(old.Pail, old.Deck, new Vector3(0.1f, -0.2f, 0.5f), 0f));
+            SaveData save = SaveMigration.NewGame();
+            HoldCatchCodec.Capture(new List<CatchItem> { Clam(Fresh(0.10f, 100d)), Clam(Fresh(0.35f, 200d)) },
+                                   save.BoatHoldCatch ??= new List<HeldCatchDto>());
+            save = Save(old, save);
+
+            ThrowTheWorldAway();
+            World w = Build();
+            GameServices.Save = new FakeSave(save);
+            var dory = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var hold = w.Boat.AddComponent<ShipHold>();
+            if (!boxFirst) w.Deck.RestoreFromSave(save);
+            Call(hold, "OnGameLoaded", new GameLoaded());
+            hold.SetHull(dory);
+            var presenter = w.Boat.AddComponent<DeckContainerPresenter>();
+            Call(presenter, "Awake");
+            presenter.Refresh();
+            if (boxFirst) w.Deck.RestoreFromSave(save);
+
+            Assert.AreEqual(2, hold.UsedUnits, "what lay in the box lies in it");
+            Assert.AreEqual(0.35f, hold.Items[1].Freshness.SpoilAccrued, 1e-4f, "as fresh as it was");
+            Assert.IsTrue(w.Deck.Holds(w.Pail));
+            Assert.AreEqual(1, w.Pail.UsedUnits, "with its catch");
+            Assert.IsTrue(w.Deck.TryGetSpot(w.Pail, out Vector3 at));
+            Assert.AreEqual(0.1f, at.x, 1e-4f);
+            Assert.GreaterOrEqual(Mathf.Abs(at.y - dory.DeckContainerOffset.y), dory.DeckContainer.AboardHalfSizeMeters.y + 0.1f, "beside the box, not in it");
+        }
+
+        private static void Call(object on, string method, params object[] with)
+            => on.GetType().GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(on, with);
+
         // ---- one thing, one place ----------------------------------------------------------------------
 
         [Test]

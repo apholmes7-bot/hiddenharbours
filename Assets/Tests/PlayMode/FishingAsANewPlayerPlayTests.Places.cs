@@ -135,7 +135,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return BoardHer();
             HiddenHarbours.Boats.DeckIceBox box = _player.GetComponentInParent<HiddenHarbours.Boats.DeckIceBox>();
             Assert.IsNotNull(box);
-            // It stands aft on her starboard side: he goes to it.
+            // It stands across her between the thwarts: he stands forward of it.
             Vector2 stands = box.GetComponent<HiddenHarbours.Boats.ShipHold>().Hull.DeckContainerOffset;
             // Beside the tiller the key means the tiller, so he stands forward of it.
             for (float ahead = 0.5f; ahead < 1.3f; ahead += 0.1f)

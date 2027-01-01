@@ -105,7 +105,9 @@ namespace HiddenHarbours.Boats
         {
             reach = default;
             if (actor.Context != InteractContext.OnDeck || !IsAvailable || (action > 0 && !ActionAvailable(action))) return false;
-            reach = new HandReach(action > 0 || _lidOn ? HandMove.Take : HandMove.Put, HandPlace.Handle, WorldPosition);
+            // The lid where it is: on the box, or leaning on its side.
+            Vector2 at = action > 0 || _presenter == null ? WorldPosition : (Vector2)_presenter.LidWorldPosition;
+            reach = new HandReach(action > 0 || _lidOn ? HandMove.Take : HandMove.Put, HandPlace.Handle, at);
             return true;
         }
 
@@ -128,8 +130,7 @@ namespace HiddenHarbours.Boats
                 return;
             }
             _hold.TryRemoveAt(last);
-            if (_presenter == null) _presenter = GetComponent<DeckContainerPresenter>();
-            if (_presenter != null) _presenter.Refresh();
+            ShowIt();
             EventBus.Publish(new DevNotice($"You lift the {item.DisplayName} out."));
         }
 
@@ -198,6 +199,7 @@ namespace HiddenHarbours.Boats
             remaining = System.Math.Min(cap, remaining + units * perUnit);
             _protectionEndsAt = spoil.NowGameSeconds + remaining;
             ReMode(StorageMode.Iced);
+            ShowIt();
             return true;
         }
 
@@ -217,6 +219,13 @@ namespace HiddenHarbours.Boats
                 _protectionEndsAt = spoil.NowGameSeconds + remaining;
             }
             _lidOn = on;
+            ShowIt();
+        }
+
+        private void ShowIt()
+        {
+            if (_presenter == null) _presenter = GetComponent<DeckContainerPresenter>();
+            if (_presenter != null) _presenter.Refresh();
         }
 
         // ---- the two item rewrites (settle first, always — time already spent is banked) ----------
@@ -245,6 +254,7 @@ namespace HiddenHarbours.Boats
         {
             double endedAt = _protectionEndsAt;
             _protectionEndsAt = 0d;
+            ShowIt();
             if (_hold == null || _hold.UsedUnits == 0) return;
 
             var items = _hold.Items;
