@@ -25,6 +25,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private GamepadState _now;
         private InputSettings _was, _test;
         private string _path, _previousPath, _hint;
+        private bool _intoHisBucket;
         private SaveService _save;
 
         [UnitySetUp]
@@ -47,6 +48,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _pad.MakeCurrent();
             _now = default;
             _hint = null;
+            _intoHisBucket = false;
             EventBus.Subscribe<ArrivalLessonHint>(OnHint);
             yield return null;
         }
@@ -160,6 +162,15 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return LessonToTheIce(byKey: true);
         }
 
+        /// <summary>However the fish came into the player's own bucket, the lesson has it out again and onto the ice.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator TheLessonsFish_OutOfHisOwnBucketAgain()
+        {
+            _intoHisBucket = true;
+            yield return LessonToTheIce(byKey: false);
+            Assert.IsFalse(_intoHisBucket, "the fish was put in his bucket on the way");
+        }
+
         private IEnumerator PressE()
         {
             _keys ??= InputSystem.AddDevice<Keyboard>();
@@ -214,6 +225,11 @@ namespace HiddenHarbours.Tests.PlayMode
                    && sea.Lesson != ArrivalOpening.LessonStep.None)
             {
                 frame++;
+                if (_intoHisBucket && GameServices.CatchHands is HiddenHarbours.Player.CarryHands hands && hands.TryPeekHand(out _))
+                {
+                    _intoHisBucket = false;
+                    Assert.IsTrue(hands.TryGiveCatchTo(hands.GetComponent<HiddenHarbours.Player.ClamBucket>()), "into his own bucket");
+                }
                 sawRod |= _hint != null && _hint.Contains("Press A to take");
                 sawCast |= _hint != null && _hint.Contains("Hold RT");
                 sawStow |= _hint != null && _hint.Contains("Press A to put");

@@ -125,7 +125,11 @@ namespace HiddenHarbours.Player
 
         private bool Dug => _item.Category == FishCategory.Shellfish || _item.Category == FishCategory.Tidepool;
 
-        public bool IsAvailable => _hasItem && HasCarrier && (_onGround || !Dug || RoomOnHim == null);
+        /// <summary>It is on its way somewhere by a step that goes on by itself (the captain's lesson: onto the ice).
+        /// Until it is there no press takes it, sets it down or puts it in his own bucket.</summary>
+        public bool SpokenFor { get; set; }
+
+        public bool IsAvailable => !SpokenFor && _hasItem && HasCarrier && (_onGround || !Dug || RoomOnHim == null);
 
         public int Priority => _onGround ? CarryRung.Loose(_hands, this)
             : (RoomOnHim != null ? InteractPriority.CatchInHand : InteractPriority.Held + 1);

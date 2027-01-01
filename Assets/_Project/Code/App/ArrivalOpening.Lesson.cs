@@ -61,6 +61,7 @@ namespace HiddenHarbours.App
         CarryHands _hands;
         PlayerHandActs _acts;
         LessonStep _triedFor;
+        CatchItem _lessonFish;
         CarriableTool _loan;
         SpriteRenderer _bucket, _tub, _rack;
         Rigidbody2D _lying;
@@ -235,6 +236,7 @@ namespace HiddenHarbours.App
                     }
                     else if (_hands != null && _hands.Slots.FirstOf(HandLoad.Catch) is CarriableCatch fish)
                         ByHand(new HandReach(HandMove.Put, HandPlace.Ground, _tub.transform.position, fish), FishOnIce);
+                    else if (_acts == null || !_acts.IsReaching) TakeBackFromHisBucket();
                     break;
                 case LessonStep.Approach:
                     if (!Reached(d.BesidePassenger, dt)) return;
@@ -271,10 +273,29 @@ namespace HiddenHarbours.App
             CatchItem fish = _pail.Items[0];
             _pail.Clear();
             _bucket.sprite = _seaOpening.EmptyBucket;
+            _lessonFish = fish;
+            IntoHisHand(in fish);
+        }
+
+        // From here it goes on the ice by itself: a second press of the same key must not put it anywhere else.
+        void IntoHisHand(in CatchItem fish)
+        {
             if (_hands == null || !_hands.TryReceiveCatch(in fish)) OnIceNow(in fish);
-            // As with the rod, the captain's word is the only one about it: a second press of the same key would
-            // put it in his own bucket, and the lesson would wait for it for ever.
-            else if (_hands.Slots.FirstOf(HandLoad.Catch) is CarriableCatch held) Interactables.Unregister(held);
+            else if (_hands.Slots.FirstOf(HandLoad.Catch) is CarriableCatch held) held.SpokenFor = true;
+        }
+
+        // However it came into his own bucket, the lesson has it back out of there rather than wait for it for ever.
+        void TakeBackFromHisBucket()
+        {
+            var bucket = _player.GetComponentInParent<ClamBucket>();
+            if (bucket == null) return;
+            for (int i = bucket.Items.Count - 1; i >= 0; i--)
+            {
+                CatchItem fish = bucket.Items[i];
+                if (fish.SpeciesId != _lessonFish.SpeciesId || fish.WeightKg != _lessonFish.WeightKg || !bucket.TryRemoveAt(i)) continue;
+                IntoHisHand(in fish);
+                return;
+            }
         }
 
         void FishOnIce(in InteractActor _)
