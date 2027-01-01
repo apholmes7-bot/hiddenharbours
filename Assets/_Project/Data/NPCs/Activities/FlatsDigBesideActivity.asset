@@ -20,14 +20,14 @@ MonoBehaviour:
     Walk: 0
     At: {x: 0, y: 0}
     FacingDegrees: 145
-    Seconds: 0.88
-    State: place
-    ClipSeconds: 0.88
+    Seconds: 1.28
+    State: twoHandSet
+    ClipSeconds: 1.28
     Stretch: 0
     HeldProp: {fileID: 0}
     Piece: prop.farmhouse_clam_bucket
     Action: 4
-    ActAtSeconds: 0.44
+    ActAtSeconds: 0.64
     PlaceAt: {x: 0.35, y: -0.45}
     Shown: {fileID: 0}
     ShownFromSeconds: 0
@@ -136,3 +136,4 @@ MonoBehaviour:
     GripAboveFootMetres: 0.375
     BothHands: 0
   CarryWalkState: walk_buckets
+  HandOverReachMetres: 1

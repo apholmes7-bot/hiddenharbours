@@ -70,7 +70,8 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>The picture stands on its own place this frame (already put there).</summary>
-        public void Stand(int slot, SpriteRenderer picture)
+        /// <returns>False while it is still on its way there from a hand.</returns>
+        public bool Stand(int slot, SpriteRenderer picture)
         {
             Thing t = At(slot, picture);
             Turned(ref t, false);
@@ -78,6 +79,7 @@ namespace HiddenHarbours.World
             Move(ref t, picture.transform.position);
             t.Known = true;
             _things[slot] = t;
+            return t.Toward <= 0f;
         }
 
         /// <summary>It is not drawn this frame.</summary>
@@ -97,7 +99,9 @@ namespace HiddenHarbours.World
                 if (!t.Carried || t.Picture == null) continue;
                 Vector3 grip = t.BothHands ? (left + right) * 0.5f : t.Left ? left : right;
                 Vector2 at = figure.MultiplyPoint3x4(grip);
-                Move(ref t, at + Vector2.down * t.GripAboveFoot);
+                // Its foot goes no lower than the ground under her hands, however low she bends with it.
+                float above = at.y - figure.MultiplyPoint3x4(new Vector3(grip.x, grip.y, 0f)).y;
+                Move(ref t, at + Vector2.down * Mathf.Min(t.GripAboveFoot, Mathf.Max(0f, above)));
                 if (_body != null) t.Picture.sortingOrder = _body.sortingOrder + (Nearer(figure, grip, body, t.HeadingDegrees) ? 1 : -1);
                 t.Carried = false;   // until her work says so again
                 _things[i] = t;

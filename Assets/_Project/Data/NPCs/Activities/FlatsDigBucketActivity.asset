@@ -54,14 +54,14 @@ MonoBehaviour:
     Walk: 0
     At: {x: 0, y: 0}
     FacingDegrees: 180
-    Seconds: 0.88
-    State: place
-    ClipSeconds: 0.88
+    Seconds: 1.28
+    State: twoHandSet
+    ClipSeconds: 1.28
     Stretch: 0
     HeldProp: {fileID: 0}
     Piece: prop.clam_bucket
     Action: 4
-    ActAtSeconds: 0.44
+    ActAtSeconds: 0.64
     PlaceAt: {x: 0.15, y: -0.55}
     Shown: {fileID: 0}
     ShownFromSeconds: 0
@@ -192,14 +192,14 @@ MonoBehaviour:
     Walk: 0
     At: {x: 1, y: -2.5}
     FacingDegrees: 180
-    Seconds: 0.88
-    State: place
-    ClipSeconds: 0.88
+    Seconds: 1.28
+    State: twoHandSet
+    ClipSeconds: 1.28
     Stretch: 0
     HeldProp: {fileID: 0}
     Piece: prop.clam_bucket
     Action: 4
-    ActAtSeconds: 0.44
+    ActAtSeconds: 0.64
     PlaceAt: {x: 1, y: -2.95}
     Shown: {fileID: 0}
     ShownFromSeconds: 0
@@ -221,3 +221,4 @@ MonoBehaviour:
     GripAboveFootMetres: 0.375
     BothHands: 0
   CarryWalkState: walk_buckets
+  HandOverReachMetres: 1

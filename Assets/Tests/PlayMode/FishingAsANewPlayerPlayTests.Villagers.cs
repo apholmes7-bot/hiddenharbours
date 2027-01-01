@@ -37,6 +37,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var was = new System.Collections.Generic.Dictionary<SpriteRenderer, Vector2>();
             var order = new System.Collections.Generic.Dictionary<SpriteRenderer, float>();
             float worst = 0f;
+            string worstAt = "";
+            Vector2 left = default, right = default;
             Vector2 stood = who.transform.position;
             _filmOf = who.transform;
             _close = CloseMeters;
@@ -45,6 +47,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _runner.Watch = () =>
             {
                 Vector2 feet = who.transform.position;
+                Vector2 wasLeft = left, wasRight = right;
+                if (hands() != null) { left = hands().LeftHand; right = hands().RightHand; }
                 foreach (SpriteRenderer t in things())
                 {
                     if (t == null) continue;
@@ -55,7 +59,10 @@ namespace HiddenHarbours.Tests.PlayMode
                     {
                         float step = Vector2.Distance(now, then) - Vector2.Distance(feet, stood);
                         if (step > 0.02f && hands() != null) Say($"  {frame} {t.name}: moves {now - then}, now {now - feet} from her feet; hands {hands().LeftHand - feet} {hands().RightHand - feet}");
-                        if (step > worst) worst = step;
+                        // Gone along with the hands that have it, whichever way they turned, it made no step of its own.
+                        float Beside(Vector2 hand, Vector2 before) => Vector2.Distance(now - hand, then - before);
+                        step = Mathf.Min(step, Mathf.Min(Beside((left + right) * 0.5f, (wasLeft + wasRight) * 0.5f), Mathf.Min(Beside(left, wasLeft), Beside(right, wasRight))));
+                        if (step > worst) { worst = step; worstAt = $"{t.name} in {frame}"; }
                     }
                     was[t] = now;
                 }
@@ -67,7 +74,7 @@ namespace HiddenHarbours.Tests.PlayMode
             StopFilm();
             _filmOf = null;
             _close = 0f;
-            Say($"{film}: {frame} frames, the longest step a thing made of its own {worst:0.00} m");
+            Say($"{film}: {frame} frames, the longest step a thing made of its own {worst:0.00} m ({worstAt})");
             Assert.LessOrEqual(worst, most, film + ": something leapt");
         }
 

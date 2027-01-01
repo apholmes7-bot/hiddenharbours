@@ -115,11 +115,31 @@ namespace HiddenHarbours.World
                 if (what == null) return;
                 _small = Picture("in hand");
             }
+            if (what == null && seen && _small.gameObject.activeSelf && Below(_small.transform.position) is { } into)
+            {
+                // Let go over the bucket: it is seen to drop in.
+                _small.transform.position = into;
+                if (!_hands.Stand(SmallSlot, _small)) return;
+            }
             if (_small.gameObject.activeSelf != (what != null)) _small.gameObject.SetActive(what != null);
             if (what == null) { _hands.Away(SmallSlot); return; }
             if (_small.sprite != what) _small.sprite = what;
             _small.transform.position = transform.position;
             _hands.Carry(SmallSlot, _small, false, !right, 0f, pose.HeadingDegrees);
+        }
+
+        // The mouth of the nearest of his own things that stands there.
+        private Vector3? Below(Vector3 hand)
+        {
+            Vector3? nearest = null;
+            for (int i = 0; i < _ids.Count; i++)
+            {
+                if (_pictures[i] == null || !_pictures[i].gameObject.activeSelf) continue;
+                Vector3 mouth = _pictures[i].bounds.center;
+                mouth.z = hand.z;
+                if (nearest is not { } n || (mouth - hand).sqrMagnitude < (n - hand).sqrMagnitude) nearest = mouth;
+            }
+            return nearest;
         }
 
         private const int SmallSlot = 15;   // past any day's props
