@@ -170,9 +170,9 @@ namespace HiddenHarbours.Core
         public float BoreHardReadStep;
 
         [Tooltip("The steady edge on flat beds (seabed slope, metres per metre). The beach swash puts each " +
-                 "stretch of shore a little out of step with the next, keyed to the shore's direction. A " +
-                 "near-flat bed has no real direction, so that offset turned to speckle and the drawn edge " +
-                 "drew nested rings (the marbling). The offset now fades out below this slope, from a quarter " +
+                 "stretch of shore a little out of step with the next. On a near-flat bed a few centimetres " +
+                 "of level are metres of ground, so places out of step drew the edge in nested rings " +
+                 "(the marbling). The offset fades out below this slope, from a quarter " +
                  "of it to it, so on a flat the edge runs in and out as one line. 0 = off (the previous look).")]
         public float SwashSteadyEdgeSlope;
 
@@ -256,7 +256,7 @@ namespace HiddenHarbours.Core
             WashLipAgeFloor = 0.4f,
             WashLipBackwashAge = 0.5f,
             WashLipWidthVary = 0.75f,
-            WashLipStillFresh = 0.75f,
+            WashLipStillFresh = 0.25f,
             RunUpCoefficient = 1f,
             RunUpCapMeters = 0.35f,
         };
@@ -975,9 +975,9 @@ namespace HiddenHarbours.Core
 
         /// <summary>
         /// <b>The steady edge</b>: how much of the beach swash's along-shore offset a bed of this slope keeps.
-        /// 1 at or above <paramref name="steadySlope"/>, 0 at or below a quarter of it, smooth between. The
-        /// offset is keyed to the shore's direction, which a near-flat bed cannot give, so there it is faded
-        /// out and the edge moves as one line. <paramref name="steadySlope"/> at or below 0 returns 1 (the
+        /// 1 at or above <paramref name="steadySlope"/>, 0 at or below a quarter of it, smooth between. On a
+        /// near-flat bed a little level is metres of ground, so places out of step would cut the edge into rings;
+        /// there the offset is faded out and the edge moves as one line. <paramref name="steadySlope"/> at or below 0 returns 1 (the
         /// previous look). Twin of the water shader's <c>SwashDesyncKeep</c>
         /// (<see cref="BreakerSettings.SwashSteadyEdgeSlope"/>).
         /// </summary>

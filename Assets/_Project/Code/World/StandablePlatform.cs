@@ -30,7 +30,7 @@ namespace HiddenHarbours.World
     /// implementation, not a change to the contract — see <see cref="IStandableSurface"/>.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class StandablePlatform : MonoBehaviour, IStandableSurface, IStandableOutline, IReflectedUnderside
+    public sealed class StandablePlatform : MonoBehaviour, IStandableSurface, IStandableOutline, IReflectedUnderside, IStruckDeck
     {
         [Header("Identity")]
         [Tooltip("Stable id of the structure (e.g. 'wharf.st_peters') — diagnostics only; never a lookup key.")]
@@ -91,6 +91,17 @@ namespace HiddenHarbours.World
             _footprint = worldFootprint;
             _deckElevation = deckElevation;
         }
+
+        // ---- where a sea breaks on it (IStruckDeck, presentation only) ---------------------------------
+
+        public Rect Extent => _footprint;
+
+        /// <summary>A pier on piles is told by its underside, or by a pile row measured for it.</summary>
+        public bool OnPiles => _underside != null || GameServices.Splash.HasPiles(_id);
+
+        public float DrawnEdgeY(Vector2 edge) => edge.y + (_drawnLiftedByDeck ? StandableOutline.Lift(_deckElevation) : 0f);
+
+        public float DrawnWaterY(Vector2 edge, float level) => DrawnEdgeY(edge) + TidalRide.ScreenRise(level, _deckElevation);
 
         private void OnEnable() => StandableSurfaces.Register(this);
 

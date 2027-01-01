@@ -152,6 +152,51 @@ namespace HiddenHarbours.Art
             return Mathf.Floor(Mathf.Clamp01(v) * bands + 0.5f) / bands;
         }
 
+        /// <summary>Two opposite pairs on a regular hexagon must stand above spring high water.
+        /// Mirrors CreekBanks. A missing height map or a probe ring beyond the map cannot qualify.</summary>
+        public static bool CreekBanks(Vector2 p, Rect map, float reach, float bankLevel,
+                                      System.Func<Vector2, float> elevation)
+        {
+            if (elevation == null || reach <= 0f || bankLevel <= 0f) return false;
+            Vector2 local = p - map.min;
+            Vector2 margin = Vector2.Min(local, map.size - local);
+            if (margin.x < reach || margin.y < reach) return false;
+            var a = new Vector2(reach, 0f);
+            var b = new Vector2(0.5f, Mathf.Sqrt(3f) * 0.5f) * reach;
+            var c = new Vector2(-b.x, b.y);
+            bool x = Mathf.Min(elevation(p + a), elevation(p - a)) > bankLevel;
+            bool y = Mathf.Min(elevation(p + b), elevation(p - b)) > bankLevel;
+            bool z = Mathf.Min(elevation(p + c), elevation(p - c)) > bankLevel;
+            return (x && y) || (x && z) || (y && z);
+        }
+
+        // Pond-only callers leave the tidal branch off.
+        public static Vector2 PondDepthNeighbour(float depth01, float chosen, float bands, float window,
+                                                float seaReach, float strength)
+            => DepthBandNeighbour(depth01, chosen, bands, window, seaReach, strength, 0f);
+
+        /// <summary>
+        /// The adjacent depth ramp stop (x) and its RGB weight (y) before the seabed composite.
+        /// The chosen stop comes from WhitecapSalienceMath.BandValue01. Count the 4x4 Bayer
+        /// thresholds strictly below its edge fraction so both colours approach the same mean.
+        /// Twin of DepthBandNeighbour. For positive sea reach the caller must discard the weight
+        /// unless CreekBanks passes. Transmission and the depth key stay untouched.
+        /// </summary>
+        public static Vector2 DepthBandNeighbour(float depth01, float chosen, float bands, float window,
+                                                float seaReach, float pondStrength, float creekStrength)
+        {
+            float strength = seaReach > 0f ? creekStrength : pondStrength;
+            if (strength <= 0f || bands < 1f || window <= 0f) return new Vector2(chosen, 0f);
+            float x = Mathf.Clamp01(depth01) * bands;
+            float lo = Mathf.Floor(x);
+            float win = Mathf.Clamp(window, 1e-3f, 1f);
+            float e = Mathf.Clamp01(((x - lo) - (0.5f - 0.5f * win)) / win);
+            float upper = Mathf.Ceil(e * 16f - 0.5f) / 16f;
+            if (upper <= 0f || upper >= 1f) return new Vector2(chosen, 0f);
+            bool high = chosen * bands > lo + 0.5f;
+            return new Vector2((lo + (high ? 0f : 1f)) / bands, (high ? 1f - upper : upper) * Mathf.Clamp01(strength));
+        }
+
         /// <summary>
         /// The twin of the water shader's <c>UnderWaterPropTransmission</c>, the column's ONE named exception
         /// (2026-11-17, the kelp beds): where a prop under the water (the weed) covers the bed, the column's own

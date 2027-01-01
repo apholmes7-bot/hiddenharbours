@@ -396,7 +396,9 @@ namespace HiddenHarbours.Core
             float wavelength = HullWaveMath.Wavelength(speed, lengthMetres, in hs);
             float lifetime = HullWaveMath.KeptLifetime(HullWaveMath.Lifetime(lengthMetres, in hs), speed,
                                                        wavelength, budget, in hs);
-            float crest = HullWaveMath.CrestHeight(speed, lengthMetres, in hs) * Mathf.Max(share, 0f);
+            // A motored hull's V is raised at harbour speed (HullWaveSettings.MotorVSlowCrestMetres).
+            float crest = (motor ? HullWaveMath.MotorCrestHeight(speed, lengthMetres, in hs)
+                                 : HullWaveMath.CrestHeight(speed, lengthMetres, in hs)) * Mathf.Max(share, 0f);
             float interval = HullWaveMath.DepositInterval(speed, wavelength, lifetime, budget,
                                                           hs.SpacingWavelengths);
             int laid = 0;

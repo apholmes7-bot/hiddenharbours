@@ -57,7 +57,7 @@ namespace HiddenHarbours.Boats
     /// same property block, rebuilt only when the sprite changes: no new material, texture or keyword.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class BuoyWaveVisual : MonoBehaviour
+    public sealed class BuoyWaveVisual : MonoBehaviour, IStruckFloat
     {
         /// <summary>How a crest bigger than the swamp threshold reads (see the class doc).</summary>
         public enum SwampMode
@@ -367,12 +367,30 @@ namespace HiddenHarbours.Boats
         {
             _hasLastTime = false;     // fresh dt baseline — never ease across a disabled gap
             _animator.Reset();        // snap to the live weather on wake, don't chase a stale sea
+            StruckFloats.Register(this);
             if (_instanceMaterial != null && _renderer != null)
                 _renderer.sharedMaterial = _instanceMaterial;
         }
 
+        /// <summary>Where a sea breaks on it (<see cref="IStruckFloat"/>): its own waterline as it is drawn now.</summary>
+        public bool TryGetWaterline(out Vector2 drawnAt, out float radius, out float sortY)
+        {
+            drawnAt = default;
+            radius = 0f;
+            sortY = transform.position.y;
+            if (_renderer == null || !_renderer.enabled || _renderer.sprite == null || VanishAlpha < 0.5f) return false;
+            Bounds drawn = _renderer.bounds;
+            // A big mark whose art names no waterline is nearly as wide there as it is drawn.
+            radius = _waterlineRadiusMeters > 0f ? _waterlineRadiusMeters : Mathf.Max(UsualRadiusMetres, drawn.extents.x * 0.8f);
+            drawnAt = new Vector2(drawn.center.x, drawn.min.y + drawn.size.y * Mathf.Clamp01(WaterlineFrac));
+            return true;
+        }
+
+        private const float UsualRadiusMetres = 0.16f;   // a pot buoy whose art names none
+
         private void OnDisable()
         {
+            StruckFloats.Unregister(this);
             RestoreVisual();
             // Put the original material + colour back so a disabled buoy leaves its sprite untouched. A
             // PAINTED float keeps its instance (dry: RestoreVisual zeroed the waterline, which is the

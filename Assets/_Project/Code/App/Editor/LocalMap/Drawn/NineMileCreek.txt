@@ -1,5 +1,5 @@
 height of the ground faa8046b6ea5a1ea
-paint of the ground f6db6ea0186b37e5
+paint of the ground 981c863211ffb091
 Footpath 10 dm wide: -143,-153 -143,-154 -142,-155 -142,-155
 Footpath 10 dm wide: -144,-155 -147,-156
 Footpath 10 dm wide: -165,-158 -166,-160

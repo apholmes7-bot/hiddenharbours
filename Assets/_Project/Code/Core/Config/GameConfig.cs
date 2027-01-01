@@ -2187,6 +2187,12 @@ namespace HiddenHarbours.Core
                  "Read through GameServices.GaleLook.")]
         public GaleLookSettings GaleLook = GaleLookSettings.Default;
 
+        [Header("A sea breaking on what stands in the water (the look, not the sea)")]
+        [Tooltip("How high a sea is thrown up wharves, piles, rocks, buoys and hulls by the wind and the wave there, " +
+                 "and where the piles stand. Only what is thrown higher than an edge comes over it. Pictures only. " +
+                 "Read through GameServices.Splash.")]
+        public SplashSettings Splash = SplashSettings.Default;
+
         public float SecondsPerHour => SecondsPerDay / 24f;
         public float SecondsPerWeek => SecondsPerDay * DaysPerWeek;
         public float SecondsPerSeason => SecondsPerDay * DaysPerSeason;

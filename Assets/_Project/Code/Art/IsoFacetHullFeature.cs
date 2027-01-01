@@ -373,6 +373,8 @@ namespace HiddenHarbours.Art
             // ADR 0023 phase 2: the displaced water surface's off-screen pass (the water shader's
             // "HHWaterDisplaced" pass). Drawn against the SAME private depth buffer as the hulls.
             private static readonly ShaderTagId s_WaterTag = new ShaderTagId("HHWater");
+            // Its ground point, lift, depth and steps alone, for the sea shaded once per screen pixel.
+            private static readonly ShaderTagId s_WaterGroundTag = new ShaderTagId("HHWaterGround");
             // The per-face interior mask's guard pass (ADR 0023) — the facet shader's second pass.
             private static readonly ShaderTagId s_GuardTag = new ShaderTagId("HHHullGuard");
             // ADR 0027 #8: object reflections. The tag says "this renderer KNOWS how to draw a
@@ -510,6 +512,7 @@ namespace HiddenHarbours.Art
                 public bool ReadIsA = true;
                 public Vector2 Origin;          // cell-snapped window corner (world m)
                 public Vector2 DriftResidual;   // sub-cell drift banked for a later whole-cell step
+                public Vector2Int Drifted;      // whole cells drifted in all, round again after 64 m
                 public bool Primed;
                 public readonly FoamHistoryInitialization Initialization = new FoamHistoryInitialization();
                 public bool NeedsClear => !Initialization.Ready;
@@ -611,6 +614,41 @@ namespace HiddenHarbours.Art
                         : ""));
             }
 
+            private class WaterGroundPassData
+            {
+                public RendererListHandle Renderers;
+            }
+
+            // The displaced mesh once, cheaply: where each screen pixel of the sea lies. Its own depth; the
+            // shared hull depth is written with the colour, and only where the sea is really drawn.
+            static void RecordWaterGround(RenderGraph renderGraph, UniversalRenderingData renderingData, Camera cam, int w, int h,
+                out TextureHandle ground, out TextureHandle steps)
+            {
+                static TextureHandle Make(RenderGraph g, string name, int w, int h, Color clear)
+                    => g.CreateTexture(new TextureDesc(w, h)
+                    {
+                        name = name, format = GraphicsFormat.R32G32B32A32_SFloat, clearBuffer = true, clearColor = clear,
+                        filterMode = FilterMode.Point, msaaSamples = MSAASamples.None,
+                    });
+                ground = Make(renderGraph, "_HHWaterGround", w, h, new Color(0, 0, 0, -1));
+                steps = Make(renderGraph, "_HHWaterSteps", w, h, Color.clear);
+                TextureHandle depth = renderGraph.CreateTexture(new TextureDesc(w, h)
+                {
+                    name = "_HHWaterGroundZ", format = GraphicsFormat.None,
+                    depthBufferBits = DepthBits.Depth32, clearBuffer = true, msaaSamples = MSAASamples.None,
+                });
+                using var builder = renderGraph.AddRasterRenderPass<WaterGroundPassData>("HH Water Ground", out WaterGroundPassData passData);
+                var sorting = new SortingSettings(cam) { criteria = SortingCriteria.None };
+                var drawing = new DrawingSettings(s_WaterGroundTag, sorting) { perObjectData = PerObjectData.None };
+                var filtering = new FilteringSettings(RenderQueueRange.all, -1, DisplacedWaterRegistry.RenderingLayer);
+                passData.Renderers = renderGraph.CreateRendererList(new RendererListParams(renderingData.cullResults, drawing, filtering));
+                builder.UseRendererList(passData.Renderers);
+                builder.SetRenderAttachment(ground, 0);
+                builder.SetRenderAttachment(steps, 1);
+                builder.SetRenderAttachmentDepth(depth);
+                builder.SetRenderFunc(static (WaterGroundPassData data, RasterGraphContext ctx) => ctx.cmd.DrawRendererList(data.Renderers));
+            }
+
             public HullPass(TargetAllocator allocator = null)
             {
                 _allocateTarget = allocator ?? AllocateTarget;
@@ -624,11 +662,71 @@ namespace HiddenHarbours.Art
                 public RendererListHandle DeckRenderers;
             }
 
+            private static readonly int WaterStride = Shader.PropertyToID("_HHWaterStride");
+            private static readonly int WaterCells = Shader.PropertyToID("_HHWaterCells");
+            private static readonly int WaterOnce = Shader.PropertyToID("_HHWaterOnce");
+            private static readonly int WaterGround = Shader.PropertyToID("_HHWaterGround");
+            private static readonly int WaterSteps = Shader.PropertyToID("_HHWaterSteps");
+            static Mesh s_ScreenTriangle;
+
+            // Positions alone, like the sea's chunks, so the shared pass meets one vertex layout.
+            static Mesh ScreenTriangle
+            {
+                get
+                {
+                    if (s_ScreenTriangle) return s_ScreenTriangle;
+                    s_ScreenTriangle = new Mesh { name = "HHWaterScreenTriangle", hideFlags = HideFlags.HideAndDontSave };
+                    s_ScreenTriangle.SetVertices(new[] { new Vector3(-1f, -1f), new Vector3(3f, -1f), new Vector3(-1f, 3f) });
+                    s_ScreenTriangle.SetTriangles(new[] { 0, 1, 2 }, 0, false);
+                    return s_ScreenTriangle;
+                }
+            }
+
             private class WaterPassData
             {
+                public int Stride;
+                public TextureHandle Cells, Fallback;
+                public TextureHandle Ground, Steps;
+                public DisplacedWaterSurface Once;
+                public int OncePass;
+                public float MetresAcross;
                 public RendererListHandle Renderers;
                 public TextureHandle ClearReflection;
                 public bool ClipTerrain;
+            }
+
+            // The globals belong to this draw only, including on an early exit.
+            // Scope disposal runs after coverage and the terrain clip have been published.
+            private readonly struct WaterCellScope : System.IDisposable
+            {
+                readonly RasterCommandBuffer _cmd;
+                readonly WaterPassData _data;
+
+                public WaterCellScope(RasterCommandBuffer cmd, WaterPassData data)
+                {
+                    _cmd = cmd;
+                    _data = data;
+                    if (data.Stride != 0) cmd.SetGlobalFloat(WaterStride, data.Stride);
+                    if (data.Cells.IsValid()) cmd.SetGlobalTexture(WaterCells, data.Cells);
+                    if (data.Ground.IsValid()) cmd.SetGlobalTexture(WaterGround, data.Ground);
+                    if (data.Steps.IsValid())
+                    {
+                        cmd.SetGlobalTexture(WaterSteps, data.Steps);
+                        cmd.SetGlobalFloat(WaterOnce, data.MetresAcross);
+                    }
+                }
+
+                public void Dispose()
+                {
+                    if (_data.Cells.IsValid()) _cmd.SetGlobalTexture(WaterCells, _data.Fallback);
+                    if (_data.Stride != 0) _cmd.SetGlobalFloat(WaterStride, 0f);
+                    if (_data.Ground.IsValid()) _cmd.SetGlobalTexture(WaterGround, _data.Fallback);
+                    if (_data.Steps.IsValid())
+                    {
+                        _cmd.SetGlobalTexture(WaterSteps, _data.Fallback);
+                        _cmd.SetGlobalFloat(WaterOnce, 0f);
+                    }
+                }
             }
 
             private class GuardPassData
@@ -917,6 +1015,8 @@ namespace HiddenHarbours.Art
                     }
                     else driftCells = FoamTransport.DriftCells(state.TransportRoute, ref state.DriftResidual,
                         FoamInjectionRegistry.DriftVelocity, state.Transport != null ? state.Transport.UniformVelocity : Vector2.zero, dt);
+                    const int Round = 64 * (int)FoamBuffer.CellsPerUnit;
+                    state.Drifted = new Vector2Int((state.Drifted.x + driftCells.x) % Round, (state.Drifted.y + driftCells.y) % Round);
                     // Before the first frame there is no previous window to move content between.
                     Vector2Int sourceOffset = state.Primed
                         ? FoamBuffer.SourceOffsetCells(state.Origin, newOrigin, driftCells)
@@ -1071,6 +1171,7 @@ namespace HiddenHarbours.Art
                     // window belongs to the camera, not to any one water renderer. z = extent > 0 is
                     // also the "published at all" flag the water shader tests before sampling.
                     Shader.SetGlobalVector(FoamShaderIds.BufferWorld, foamWorld);
+                    Shader.SetGlobalVector(FoamShaderIds.Drifted, (Vector2)state.Drifted / FoamBuffer.CellsPerUnit + state.DriftResidual);
                     FoamInjectionRegistry.NotePublished();
                     state.ReadIsA = !state.ReadIsA;   // ping-pong for the next frame
                 }
@@ -1261,9 +1362,71 @@ namespace HiddenHarbours.Art
                     // recorded (an invalid handle) with the master at 0 or no live curl.
                     TextureHandle curlMask = CurlingBreakerPasses.RecordMask(renderGraph, w, h, profilingSampler);
 
-                    using (var builder = renderGraph.AddRasterRenderPass<WaterPassData>(
-                               "HH Displaced Water", out WaterPassData passData, profilingSampler))
+                    // Only the colour calculation is shared. Re-rasterize the displaced mesh at
+                    // full size for the guard and the private depth shared by hulls and curls.
+                    var cam = cameraData.camera;
+                    bool straightOn = cam.orthographic && cam.transform.rotation == Quaternion.identity;
+                    int stride = straightOn
+                        ? WaterArtCell.RenderStride(w, h, cam.orthographicSize, DisplacedWaterRegistry.SingleSurfacePpu)
+                        : 1;
+                    // No cells to share: the mesh gives each pixel its place, and the sea is shaded once over
+                    // the screen instead of once for every triangle that touches a 2x2 block of it.
+                    DisplacedWaterSurface once = straightOn && stride == 1 && DisplacedWaterRegistry.ShadeOnce
+                        ? DisplacedWaterRegistry.SingleSurface : null;
+                    int shadePass = -1, resolvePass = -1;
+                    if (once && once.ShownMaterial)
                     {
+                        shadePass = once.ShownMaterial.FindPass("HHWaterDisplaced");
+                        resolvePass = once.ShownMaterial.FindPass("HHWaterResolve");
+                    }
+                    if (shadePass < 0 || resolvePass < 0
+                        || !SystemInfo.IsFormatSupported(GraphicsFormat.R32G32B32A32_SFloat, GraphicsFormatUsage.Render)) once = null;
+                    DisplacedWaterRegistry.ShadedOnce = once;
+                    TextureHandle ground = default, steps = default;
+                    if (once) RecordWaterGround(renderGraph, renderingData, cam, w, h, out ground, out steps);
+
+                    TextureHandle cells = default, cellDepth = default;
+                    bool twoStages = stride > 1 || once;
+                    if (twoStages)
+                    {
+                        cells = renderGraph.CreateTexture(new TextureDesc(w / stride, h / stride)
+                        {
+                            name = "_HHWaterCells", format = GraphicsFormat.R16G16B16A16_SFloat,
+                            clearBuffer = true, clearColor = new Color(0, 0, 0, -1),
+                            filterMode = FilterMode.Point, msaaSamples = MSAASamples.None,
+                        });
+                        cellDepth = renderGraph.CreateTexture(new TextureDesc(w / stride, h / stride)
+                        {
+                            name = "_HHWaterCellZ", format = GraphicsFormat.None,
+                            depthBufferBits = DepthBits.Depth32, clearBuffer = true, msaaSamples = MSAASamples.None,
+                        });
+                    }
+
+                    for (int stage = twoStages ? 0 : 1; stage <= 1; stage++)
+                    using (var builder = renderGraph.AddRasterRenderPass<WaterPassData>(
+                               stage == 0 ? once ? "HH Water Once" : "HH Water Art Cells" : "HH Displaced Water",
+                               out WaterPassData passData, profilingSampler))
+                    {
+                        bool shadeCells = stage == 0;
+                        passData.Stride = stride == 1 ? 0 : shadeCells ? stride : -stride;
+                        passData.Cells = shadeCells ? default : cells;
+                        passData.Once = once;
+                        passData.OncePass = shadeCells ? shadePass : resolvePass;
+                        passData.Ground = ground;
+                        passData.Steps = shadeCells ? steps : default;
+                        passData.MetresAcross = 2f / (cam.projectionMatrix.m00 * w);
+                        if (twoStages) builder.AllowGlobalStateModification(true);
+                        if (passData.Cells.IsValid() || once)
+                        {
+                            passData.Fallback = renderGraph.defaultResources.blackTexture;
+                            builder.UseTexture(passData.Fallback, AccessFlags.Read);
+                        }
+                        if (passData.Cells.IsValid()) builder.UseTexture(cells, AccessFlags.Read);
+                        if (once)
+                        {
+                            builder.UseTexture(ground, AccessFlags.Read);
+                            if (shadeCells) builder.UseTexture(steps, AccessFlags.Read);
+                        }
                         var sorting = new SortingSettings(cameraData.camera) { criteria = SortingCriteria.None };
                         var drawing = new DrawingSettings(s_WaterTag, sorting) { perObjectData = PerObjectData.None };
                         // Membership is the EXPLICIT rendering-layer bit, not the shader tag alone:
@@ -1283,8 +1446,13 @@ namespace HiddenHarbours.Art
                         }
                         // W4-4a: the pass raises the ground's clip flag, a global, once its coverage
                         // is drawn (AddRenderPasses lowered it for this camera).
-                        passData.ClipTerrain = ClipTerrain;
-                        if (ClipTerrain) builder.AllowGlobalStateModification(true);
+                        if (shadeCells)
+                            passData.ClipTerrain = false;
+                        else
+                        {
+                            passData.ClipTerrain = ClipTerrain;
+                            if (ClipTerrain) builder.AllowGlobalStateModification(true);
+                        }
                         if (reflectTex.IsValid()) builder.UseTexture(reflectTex, AccessFlags.Read);
                         if (foamTex.IsValid()) builder.UseTexture(foamTex, AccessFlags.Read);
                         // W4-4c: the sea reads the props under it; declaring the read puts their pass first.
@@ -1297,17 +1465,25 @@ namespace HiddenHarbours.Art
                         // accident of the order these using-blocks happen to be written in.
                         if (drawGuard)
                             builder.UseTexture(guardTex, AccessFlags.Read);
-                        builder.SetRenderAttachment(waterTex, 0);
-                        builder.SetRenderAttachmentDepth(depthBuf);
+                        builder.SetRenderAttachment(shadeCells ? cells : waterTex, 0);
+                        builder.SetRenderAttachmentDepth(shadeCells ? cellDepth : depthBuf);
                         // The consumer is the in-scene WaterOverlay quad, whose read the graph
                         // cannot see — never cull, and publish the result.
                         builder.AllowPassCulling(false);
-                        builder.SetGlobalTextureAfterPass(waterTex, IsoFacetShaderIds.WaterScreenTex);
+                        if (!shadeCells) builder.SetGlobalTextureAfterPass(waterTex, IsoFacetShaderIds.WaterScreenTex);
                         builder.SetRenderFunc((WaterPassData data, RasterGraphContext ctx) =>
                         {
                             if (data.ClearReflection.IsValid())
                                 ctx.cmd.SetGlobalTexture(ReflectionShaderIds.ReflectTex, data.ClearReflection);
-                            ctx.cmd.DrawRendererList(data.Renderers);
+                            using var cellsScope = new WaterCellScope(ctx.cmd, data);
+                            if (data.Once)
+                            {
+                                var block = ctx.renderGraphPool.GetTempMaterialPropertyBlock();
+                                data.Once.ReadShownBlock(block);
+                                ctx.cmd.DrawMesh(ScreenTriangle, Matrix4x4.identity, data.Once.ShownMaterial, 0, data.OncePass, block);
+                            }
+                            else
+                                ctx.cmd.DrawRendererList(data.Renderers);
                             // The ground draws after this pass (BeforeRenderingSprites on the lowest
                             // layer), so from here to the end of this camera it reads this coverage.
                             if (data.ClipTerrain)

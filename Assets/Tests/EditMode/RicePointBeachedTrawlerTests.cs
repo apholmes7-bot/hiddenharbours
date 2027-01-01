@@ -26,6 +26,10 @@ namespace HiddenHarbours.Tests.EditMode
         static float LowestTide(LandScenePlanDef plan) => plan.Region.TideMeanLevel - plan.Region.TideAmplitude;
         static float HighestTide(LandScenePlanDef plan) => plan.Region.TideMeanLevel + plan.Region.TideAmplitude;
 
+        // The harbour opened here stays open for every class after this one otherwise, its sea with it.
+        [OneTimeTearDown]
+        public void CloseTheHarbour() => EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
         [Test]
         public void ThereIsOneWreckAtRicePoint_WithAStableId_AndSheIsTheOldLayoutSternTrawler()
         {

@@ -38,6 +38,17 @@ namespace HiddenHarbours.Art
         /// <summary>How many consumers hold the globals right now (diagnostics and tests).</summary>
         public static int HolderCount => s_Holders.Count;
 
+        internal static WaterSurface LatestSurface
+        {
+            get
+            {
+                for (int i = s_Holders.Count - 1; i >= 0; --i)
+                    if (s_Holders[i] is WaterSurface surface && surface != null && surface.isActiveAndEnabled)
+                        return surface;
+                return null;
+            }
+        }
+
         /// <summary>
         /// Start holding the globals (a consumer's <c>OnEnable</c>): publish the registered still water now
         /// and follow it until <see cref="Release"/>. Null and double holds are no-ops.

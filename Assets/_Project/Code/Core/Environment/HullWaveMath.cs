@@ -130,6 +130,53 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
+        /// A hull under motor or sail: <see cref="CrestHeight"/>, raised at harbour speed to at least
+        /// <c>MotorVSlowCrestMetres · √x</c>, where <c>x = (speed − MinSpeed) / (MotorVSlowFullSpeed − MinSpeed)</c>
+        /// clamped to 0..1, so she reads from her first way and rises steadily into her own crest. Exactly 0 at
+        /// or below <c>MinSpeed</c>, never
+        /// falls as she speeds up (both terms rise), and equals <see cref="CrestHeight"/> wherever her own crest
+        /// is the higher, so her V at speed is unchanged. Capped at <c>MaxHeightMetres</c>.
+        /// </summary>
+        public static float MotorCrestHeight(float speed, float lengthMetres, in HullWaveSettings s)
+        {
+            float h = CrestHeight(speed, lengthMetres, in s);
+            if (s.MotorVSlowCrestMetres <= 0f || speed <= s.MinSpeed || lengthMetres <= 0f ||
+                s.HeightPerMetreLength <= 0f) return h;
+            float span = Mathf.Max(s.MotorVSlowFullSpeed - s.MinSpeed, 0.05f);
+            float x = Mathf.Clamp01((speed - s.MinSpeed) / span);
+            // Never above her own full crest (HeightPerMetreLength · L), so a short hull's wake at speed is
+            // her own too.
+            float most = Mathf.Min(s.MotorVSlowCrestMetres, s.HeightPerMetreLength * lengthMetres);
+            float floor = most * Mathf.Sqrt(x);
+            return Mathf.Min(Mathf.Max(h, floor), Mathf.Max(s.MaxHeightMetres, 0f));
+        }
+
+        /// <summary>
+        /// A hull under motor or sail: her trail's lay rate (0..1), <paramref name="rate01"/>, raised at harbour
+        /// speed to at least <c>MotorVSlowTrail · e(speed / MotorVSlowTrailFullSpeed)</c> with cubic easing
+        /// <c>e(x) = 1 − (1 − x)³</c>. 0 at rest, never falls as she speeds up, and with <c>MotorVSlowTrail</c> no
+        /// higher than the full speed over the wake knee the rate at and above that speed is
+        /// <paramref name="rate01"/> unchanged.
+        /// </summary>
+        public static float MotorSlowTrail01(float rate01, float speed, in HullWaveSettings s)
+        {
+            if (!s.Enabled || s.MotorVSlowTrail <= 0f || speed <= 0f) return rate01;
+            float x = Mathf.Clamp01(speed / Mathf.Max(s.MotorVSlowTrailFullSpeed, 0.1f));
+            return Mathf.Max(rate01, Mathf.Clamp01(s.MotorVSlowTrail) * x * (3f - x * (3f - x)));
+        }
+
+        /// <summary>At low speed consecutive deposits overlap almost completely. Keep the prop wash
+        /// narrow, with its area proportional to speed up to the trail knee. Below the wave onset
+        /// blend back to the normal radius for stationary heave.</summary>
+        public static float MotorTrailRadius(float radius, float speed, in HullWaveSettings s)
+        {
+            if (!s.Enabled || s.MotorVSlowTrail <= 0f || speed <= 0f || speed >= s.MotorVSlowTrailFullSpeed)
+                return radius;
+            float width = Mathf.Sqrt(speed / s.MotorVSlowTrailFullSpeed);
+            return radius * Mathf.Lerp(1f, width, Mathf.InverseLerp(0f, s.MinSpeed, speed));
+        }
+
+        /// <summary>
         /// The dials a hull of <paramref name="lengthMetres"/> lays her waves with: <paramref name="s"/>, with
         /// <c>SpacingWavelengths</c> replaced by <c>SmallHullSpacingWavelengths</c> for a hull no longer than
         /// <c>SmallHullLengthMetres</c> (when that dial is above 0). Otherwise <paramref name="s"/> unchanged.
@@ -152,6 +199,7 @@ namespace HiddenHarbours.Core
         {
             HullWaveSettings e = s;
             e.SmallHullLengthMetres = 0f;
+            if (s.MotorVWavelengthPerMetreLength > 0f) e.MaxWavelengthPerMetreLength = s.MotorVWavelengthPerMetreLength;
             return e;
         }
 
@@ -465,6 +513,31 @@ namespace HiddenHarbours.Core
         /// The trail foam's fan dial while hull waves are on: 0 when <c>RetireFoamFan</c> is set (the
         /// waves draw the V now, and the fan's widening foam hid it), else <paramref name="fanFraction"/>.
         /// </summary>
+        public static float FoamFanFraction(float fanFraction, bool motored, in HullWaveSettings s)
+        {
+            return s.Enabled && motored && s.MotorVTrailFan > 0f ? s.MotorVTrailFan : FoamFanFraction(fanFraction, in s);
+        }
+
+        /// <summary>
+        /// What a motored hull's stern lays on the water in a step of <paramref name="metres"/>, so that the
+        /// middle of her trail comes to <c>MotorVTrailCover · rate</c> whatever her speed: a capsule of
+        /// <paramref name="radius"/> with a soft outer half covers a spot for 1.5 radii of way.
+        /// </summary>
+        public static float MotorTrailDeposit(float rate01, float metres, float radius, in HullWaveSettings s)
+        {
+            return Mathf.Clamp01(s.MotorVTrailCover) * Mathf.Clamp01(rate01) * Mathf.Max(metres, 0f) / (1.5f * Mathf.Max(radius, 0.05f));
+        }
+
+        /// <summary>How much foam a hull so long lays astern, as a share of a big motor boat's: <c>MotorVSmallHullTrail</c> up to
+        /// <c>MotorVSmallHullMetres</c>, 1 from a fifth longer on. A dial of 0 counts as 1.</summary>
+        public static float SmallHullTrailShare(float lengthMetres, in HullWaveSettings s)
+        {
+            if (s.MotorVSmallHullTrail <= 0f || s.MotorVSmallHullMetres <= 0f) return 1f;
+            return Mathf.Lerp(Mathf.Clamp01(s.MotorVSmallHullTrail), 1f,
+                              Mathf.InverseLerp(s.MotorVSmallHullMetres, 1.2f * s.MotorVSmallHullMetres, lengthMetres));
+        }
+
+        /// <summary>The fan of a hull that is not under motor: 0 while <c>RetireFoamFan</c> is set.</summary>
         public static float FoamFanFraction(float fanFraction, in HullWaveSettings s)
         {
             return s.Enabled && s.RetireFoamFan ? 0f : fanFraction;

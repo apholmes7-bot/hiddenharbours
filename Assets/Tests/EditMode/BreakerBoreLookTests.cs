@@ -62,6 +62,8 @@ namespace HiddenHarbours.Tests.EditMode
             "_RippleSpeed", "_WhitecapCollapseRate", "_RippleStrength", "_WakeFoamStrength",
         };
 
+        const string BendMaterial = "Assets/_Project/Art/Materials/Water.mat";
+
         static readonly string[] PhaseReaders =
         {
             "_SwellReadStrength", "_SwellFaceShade", "_EnvelopeBandStrength", "_FoamConvergenceStrength",
@@ -632,8 +634,14 @@ namespace HiddenHarbours.Tests.EditMode
             // red shot taken a few frames apart; any live layer between them is measured as "surf". A
             // fixture must own its clock (the #697 lesson), and the precondition below proves it does.
             if (!d.LiveChurn)
+            {
                 foreach (string key in FrozenLayers)
                     block.SetFloat(key, 0f);
+                // The breaker's bent edge changes its shape slowly (its .w, metres a second). The bend stays, its clock stops.
+                Vector4 bend = AssetDatabase.LoadAssetAtPath<Material>(BendMaterial).GetVector("_SurfEdgeBend");
+                bend.w = 0f;
+                block.SetVector("_SurfEdgeBend", bend);
+            }
             // The passthrough arms: the water UNDER the sheet must not read the published phases either
             // (the swell read, the face shade, the envelope bands, the convergence foam, the wind's caps and
             // the glitter all do), or the estimator sees THEIR motion through the sheet's partial cover
@@ -644,6 +652,7 @@ namespace HiddenHarbours.Tests.EditMode
             // The cosmetic swash off: the only thing that may move the drawn edge is the bore's run-up.
             block.SetFloat("_SwashAmplitude", 0f);
             block.SetFloat("_SwashEdgeShift", 0f);
+            block.SetVector("_WashLipLobes", Vector4.zero);
             // The shipped crest boost (1.6) and the 4-band posterize clamp the cover to 1 across most
             // of the zone, which hides every modulation the beat makes; the mechanism arms want cover =
             // alive * beat as a NUMBER, so they shoot at boost 1 and smooth bands.
@@ -660,6 +669,26 @@ namespace HiddenHarbours.Tests.EditMode
             block.SetFloat("_WashLeeShare", d.Surf.HasValue ? 0f : ShippedFloat("_WashLeeShare"));
             block.SetFloat("_SurfThreshold", d.SolidSheet ? 0f : ShippedFloat("_SurfThreshold"));
             block.SetFloat("_SurfThresholdSoft", d.SolidSheet ? 0.001f : ShippedFloat("_SurfThresholdSoft"));
+            // The solid sheet is exactly {alive}: the shore surf's openings (holes on the churn, the beach surf's second
+            // pass) would punch the cover map the mask and the passthrough are scored on, so they are off on that arm.
+            if (d.SolidSheet)
+            {
+                block.SetVector("_SurfShoreOpen", Vector4.zero);
+                block.SetVector("_SurfLipTones", Vector4.zero);
+                block.SetVector("_SurfLipDrain", Vector4.zero);
+                block.SetVector("_SurfLipTravel", Vector4.zero);
+                block.SetVector("_SurfJoin", Vector4.zero);
+                block.SetVector("_SurfOverlap", Vector4.zero);
+                block.SetVector("_SurfContrast", Vector4.zero);
+                block.SetVector("_SurfWeakCrest", Vector4.zero);
+                block.SetVector("_SurfBank", Vector4.zero);
+                block.SetVector("_SurfBankTaper", Vector4.zero);
+                block.SetVector("_WashBend", Vector4.zero);
+                block.SetVector("_WashHighWater", Vector4.zero);
+                block.SetVector("_WashDrainPatches", Vector4.zero);
+                block.SetVector("_WashDrainDetail", Vector4.zero);
+                block.SetVector("_SurfShoreResidue", Vector4.zero);
+            }
             block.SetFloat("_SwellFaceShade", d.FaceShade >= 0f ? d.FaceShade : ShippedFloat("_SwellFaceShade"));
             if (d.FaceShade >= 0f)
             {

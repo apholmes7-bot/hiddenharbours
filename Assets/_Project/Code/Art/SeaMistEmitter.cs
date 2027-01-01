@@ -133,7 +133,8 @@ namespace HiddenHarbours.Art
             }
 
             float intensity = AmbientParticleMath.MistIntensity(
-                visibility, seaState01, _config.BaselineIntensity, _config.FogWeight, _config.SeaStateWeight);
+                visibility, seaState01, _config.BaselineIntensity, _config.FogWeight, _config.SeaStateWeight)
+                * AmbientParticleMath.MistFogGate(visibility, _config.FogVisibility, _config.ClearVisibility);
 
             // Sea mist is drawn over the sea only. The ground and the water level come through Core (the same
             // depth rule the foam and the spray read), so a wisp is never laid on grass, sand or a roof, and one
@@ -155,6 +156,9 @@ namespace HiddenHarbours.Art
             // --- drift + age + render ---
             float dayOpacity = AmbientParticleMath.DayNightOpacity(brightness, _config.NightFade);
             float moon = AmbientParticleMath.MoonlightCatch(brightness, _config.MoonlightCatch);
+            // Every wisp lies along the wind it rides (its own creep when the air is dead), drawn out by Stretch.
+            Quaternion along = Quaternion.Euler(0f, 0f, AmbientParticleMath.MistAlongWindDegrees(wind, _config.BaseDrift));
+            float across = 1f / Mathf.Max(1f, _config.Stretch);
 
             for (int i = 0; i < _pool.Length; i++)
             {
@@ -177,7 +181,8 @@ namespace HiddenHarbours.Art
 
                 var t = sr.transform;
                 t.position = new Vector3(w.Pos.x, w.Pos.y, 0f);
-                t.localScale = new Vector3(w.Size, w.Size, 1f);
+                t.localScale = new Vector3(w.Size, w.Size * across, 1f);
+                t.rotation = along;
                 Color col = _config.Color * tint;        // dim/warm with the day/night look
                 col.a = alpha;
                 sr.color = col;

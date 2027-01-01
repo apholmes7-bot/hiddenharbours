@@ -8,8 +8,8 @@ using UnityEngine;
 namespace HiddenHarbours.Tests.Art.EditMode
 {
     /// <summary>
-    /// Headless guards for the marbled thin edge. On a near-flat bed the beach swash's along-shore offset is
-    /// keyed to a shore direction the bed cannot give, so it turned to speckle, and the drawn edge's hard cut
+    /// Headless guards for the marbled thin edge. On a near-flat bed the beach swash's offset was
+    /// keyed to a shore direction the bed cannot give (it is read at the waterline since), so it turned to speckle, and the drawn edge's hard cut
     /// drew its contours as nested rings of water and sand. The fix is two dials: the offset fades out below a
     /// seabed slope (<see cref="BreakerSettings.SwashSteadyEdgeSlope"/>), and the water thins to a film over the
     /// last few centimetres of level inside the edge (<see cref="BreakerSettings.EdgeWetFilmMeters"/>).
@@ -256,7 +256,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int differ = IndexOf(src, "if (max(max(leeStep.x, leeStep.y), max(leeStep.z, leeStep.w)) > max(_BoreLeeFade.z, 0.0))");
             int env = IndexOf(src, "surfBoreEnv = FetchFactorAt(surfBoreFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));");
             int gate = IndexOf(src, "surfBreaking = SurfBreaking01(surfGateDepth, surfBoreEnv);");
-            int march = IndexOf(src, "SurfMarch(surfEvalXY, surfDir, surfBoreEnv, ageM, travelS);");
+            int march = IndexOf(src, "SurfMarch(surfEvalXY + surfDir * surfStepBendM, surfDir, surfBoreEnv, ageM, travelS);");
             int births = IndexOf(src, "surfFreqScale, surfBoreEnv, surfBoreFactors);");
             int reach = IndexOf(src, "float breakDepth = BreakerDepthAtEnv(_BreakerDepths.xyz, _BreakerDepths.w, surfFetchEnv);");
             // The cost pass: the step only marks the hard read as owed. The read is taken once the gate's depth is

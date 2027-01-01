@@ -269,6 +269,46 @@ namespace HiddenHarbours.Core
                  "much of the wave at a spot is her V, so a rowed hull's rings keep LowLightGain exactly. Noon " +
                  "is untouched either way.")]
         [Range(0f, 6f)] public float MotorVLowLightGain;
+        [Tooltip("A hull under motor or sail at harbour speed: the least crest height (m) her V is raised to by " +
+                 "MotorVSlowFullSpeed, rising as the square root of her way above MinSpeed. Her crest by length and speed alone (HeightPerMetreLength) is only " +
+                 "millimetres on a long hull below about 1.5 m/s, so she crept through the harbour leaving no mark. " +
+                 "Zero at MinSpeed, so she lays nothing at rest; above the speed where her own crest is higher " +
+                 "this does nothing, so her wake at speed is unchanged. 0 = off. A rowed hull is never touched.")]
+        [Range(0f, 0.2f)] public float MotorVSlowCrestMetres;
+        [Tooltip("The speed (m/s) at which MotorVSlowCrestMetres is reached in full; it rises from MinSpeed.")]
+        [Range(0.35f, 4f)] public float MotorVSlowFullSpeed;
+        [Tooltip("A hull under motor or sail at harbour speed: the least rate (0..1, the same scale as speed over " +
+                 "the injector's wake knee) her stern lays its trail at once she makes MotorVSlowTrailFullSpeed, " +
+                 "eased in from rest. Keep it at or below MotorVSlowTrailFullSpeed over the wake knee (3 m/s) so the " +
+                 "trail at speed is unchanged. 0 = off. A rowed hull is never touched.")]
+        [Range(0f, 1f)] public float MotorVSlowTrail;
+        [Tooltip("Speed (m/s) at which the motor trail reaches its full rate and width. Slow prop wash is narrower.")]
+        [Range(0.1f, 4f)] public float MotorVSlowTrailFullSpeed;
+        [Tooltip("A hull under motor or sail: how full the churn right behind her stern is (0..1), laid by the metre " +
+                 "she sails and not by the second, so a fast hull leaves as full a trail as a slow one. In place of " +
+                 "TrailFoamShare and MotorVTrailFoamScale for her trail. 0 = those. A rowed hull is never touched.")]
+        [Range(0f, 1f)] public float MotorVTrailCover;
+        [Tooltip("A hull under motor or sail: how far her trail opens astern, as a share of the Kelvin angle. The " +
+                 "water she throws aside breaks along both edges. 0 = it keeps her width. A rowed hull is never touched.")]
+        [Range(0f, 1f)] public float MotorVTrailFan;
+        [Tooltip("A motor boat no longer than MotorVSmallHullMetres: what her stern lays, as a share of a bigger boat's: the " +
+                 "less, the thinner its flecks lie. At 0.6 it is too thin to break up and lies as a patch. 1 = as a big boat.")]
+        [Range(0.5f, 1f)] public float MotorVSmallHullTrail;
+        [Tooltip("The longest boat that counts as small for MotorVSmallHullTrail, metres.")]
+        [Range(0f, 20f)] public float MotorVSmallHullMetres;
+        [Tooltip("A hull under sail with no engine turning: her trail's width as a share of a motor boat's. She has no " +
+                 "screw, so it is a narrow line of flecks that does not open astern. 1 = as under motor.")]
+        [Range(0.1f, 1f)] public float SailTrailWidth;
+        [Tooltip("A hull under motor or sail: her longest wave per metre of her length, in place of " +
+                 "MaxWavelengthPerMetreLength, so her waves lengthen with her speed. 0 = that one.")]
+        [Range(0f, 1f)] public float MotorVWavelengthPerMetreLength;
+        [Tooltip("A hull under motor or sail: how full the foam is where the waves of her V break. 0 = none.")]
+        [Range(0f, 1f)] public float MotorVCrestFoam;
+        [Tooltip("The height (m) at which a crest of her V breaks in full; from under half of it, a little.")]
+        [Range(0.005f, 0.5f)] public float MotorVCrestFoamMetres;
+        [Tooltip("How much of the boats' older foam breaks up into single flecks of a pixel or two that thin out " +
+                 "and spread, in place of fading as a patch. 0 = it fades as a patch.")]
+        [Range(0f, 1f)] public float FoamFlecks;
 
         public static HullWaveSettings Default => new HullWaveSettings
         {
@@ -352,6 +392,19 @@ namespace HiddenHarbours.Core
             MotorVBowSourceShare = 0.5f,
             MotorVTrailFoamScale = 0.5f,
             MotorVLowLightGain = 0.5f,
+            MotorVSlowCrestMetres = 0.12f,
+            MotorVSlowFullSpeed = 3f,
+            MotorVSlowTrail = 0.5f,
+            MotorVSlowTrailFullSpeed = 1.5f,
+            MotorVTrailCover = 0.8f,
+            MotorVTrailFan = 0.35f,
+            MotorVSmallHullTrail = 0.85f,
+            MotorVSmallHullMetres = 7.5f,
+            SailTrailWidth = 0.35f,
+            MotorVWavelengthPerMetreLength = 0.18f,
+            MotorVCrestFoam = 0.4f,
+            MotorVCrestFoamMetres = 0.03f,
+            FoamFlecks = 1f,
         };
     }
 }

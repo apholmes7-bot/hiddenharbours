@@ -27,6 +27,21 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// </summary>
     public class DisplacedWaterMathTests
     {
+        [TestCase(1920, 1080, 5.625f, 32f, 3)]
+        [TestCase(1920, 1080, 2.8125f, 32f, 6)]
+        [TestCase(1280, 720, 5.625f, 32f, 2)]
+        [TestCase(1921, 1080, 5.625f, 32f, 1)]
+        [TestCase(1920, 1080, 5.6f, 32f, 1)]
+        [TestCase(1920, 1080, 5.625f, 0f, 1)]
+        [TestCase(1680, 1050, 8.203125f, 32f, 1)]   // 525 cells down: an odd count puts the samples on cell edges
+        [TestCase(1600, 900, 3.515625f, 32f, 1)]    // 225 cells down
+        [TestCase(1366, 768, 6f, 32f, 1)]           // 683 cells across
+        [TestCase(2560, 1440, 5.625f, 32f, 4)]
+        public void ShadingSharesOnlyWholeArtCells(int w, int h, float ortho, float ppu, int stride)
+        {
+            Assert.AreEqual(stride, WaterArtCell.RenderStride(w, h, ortho, ppu));
+        }
+
         // ---- the reference sea (the spike's deterministic scenario — mirrors ShoreFadeMathTests)
         private static readonly Vector2 Wind = new Vector2(-5.4f, -9.33f);
         private const float SeaState = 0.75f;

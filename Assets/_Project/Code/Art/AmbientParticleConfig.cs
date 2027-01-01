@@ -18,12 +18,17 @@ namespace HiddenHarbours.Art
         public Vector2 AreaHalfSize;
 
         [Header("Density & spawn")]
-        [Tooltip("Baseline mist intensity on a clear, glassy day (0..1) — the faint ambient shimmer that's always there.")]
+        [Tooltip("Baseline mist intensity (0..1) once the weather allows mist at all: at or above ClearVisibility there is none.")]
         [Range(0f, 1f)] public float BaselineIntensity;
         [Tooltip("How much LOW visibility (fog) thickens the mist (added to baseline).")]
         [Range(0f, 2f)] public float FogWeight;
         [Tooltip("How much HIGHER sea-state (spray kicking up) thickens the mist (added to baseline).")]
         [Range(0f, 2f)] public float SeaStateWeight;
+        [Tooltip("Visibility at or above which there is NO sea mist: a clear day has none, whatever the baseline and the " +
+                 "sea say (the open-sea audit: wisps over a clear sea read as pale lozenges, orange darts at golden hour).")]
+        [Range(0f, 1f)] public float ClearVisibility;
+        [Tooltip("Visibility at or below which the mist is all there (fog, heavy rain); it eases in between the two.")]
+        [Range(0f, 1f)] public float FogVisibility;
 
         [Header("Drift & look")]
         [Tooltip("Metres of downwind drift per unit of the shared 0..1 scene wind — how strongly mist rides the breeze (cohesion with grass/water).")]
@@ -40,6 +45,10 @@ namespace HiddenHarbours.Art
         [Min(0.01f)] public float Size;
         [Tooltip("± deterministic variation in per-wisp size (0..1 fraction).")]
         [Range(0f, 1f)] public float SizeJitter;
+        [Tooltip("How much longer a wisp is along the wind than across it (1 = a round puff). Round puffs read as soft " +
+                 "pale discs on the glass (the open-sea audit's 'lens spots'); drawn out along the wind they read as haze " +
+                 "blowing over the water. The wisp's length is Size; its width is Size / Stretch.")]
+        [Min(1f)] public float Stretch;
         [Tooltip("Mist tint. A soft cool white reads as haze over the water; alpha is driven by life + intensity + day/night.")]
         public Color Color;
         [Tooltip("Peak opacity at full intensity (0..1) before the life envelope + day/night scale it. Keep low — mist is subtle.")]
@@ -60,16 +69,19 @@ namespace HiddenHarbours.Art
             AreaHalfSize      = new Vector2(16f, 10f),
             BaselineIntensity = 0.18f,
             FogWeight         = 0.9f,
-            SeaStateWeight    = 0.6f,
+            SeaStateWeight    = 0.1f,    // was 0.6: a clear moderate blow laid a dozen pale discs over the open sea
+            ClearVisibility   = 0.7f,    // a clear day (St Peters 0.86..1) has no mist at all
+            FogVisibility     = 0.45f,   // fog (0.38) and heavy rain (0.40) have all of it
             WindResponse      = 1.6f,
             BaseDrift         = new Vector2(0.05f, 0.02f),
             Lifetime          = 7f,
             FadeIn            = 0.35f,
             FadeOut           = 0.45f,
-            Size              = 3.2f,
+            Size              = 6f,      // was 3.2: in fog a wisp is a wide bank of haze, not a puff
             SizeJitter        = 0.4f,
+            Stretch           = 2f,      // was 5: drawn out 5:1 a wisp read as a lozenge
             Color             = new Color(0.86f, 0.92f, 0.97f, 1f),
-            MaxAlpha          = 0.22f,
+            MaxAlpha          = 0.16f,   // was 0.22: a wider wisp at the same alpha whitens the fog
             ShoreFadeMetres   = 0.5f,
             NightFade         = 0.55f,
             MoonlightCatch    = 0.12f,
@@ -383,7 +395,7 @@ namespace HiddenHarbours.Art
             VisFull           = 0.40f,   // murk gate fully open once visibility falls to 0.40
             SeaOnset          = 0.30f,   // near-glass (sea <= 0.30) → no rain even in murk
             FallSpeed         = 14f,
-            WindResponse      = 0.35f,
+            WindResponse      = 0.9f,    // was 0.35: a gale's streaks read as straight needles; now they lean with it
             Length            = 0.9f,
             Size              = 0.06f,
             Lifetime          = 1.6f,

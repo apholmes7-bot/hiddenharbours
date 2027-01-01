@@ -264,7 +264,13 @@ Material:
     - _PaletteNightFloor: 0
     - _RainIntensity: 0
     - _RainRingDensity: 0.35
+    - _RainRingSeaBoost: 0.25
     - _RainRingScale: 6
+    - _RainRingSpan: 3
+    - _RainRingAspect: 0.53
+    - _RainRingGlint: 0.22
+    - _RainRingTones: 4
+    - _RainRingArcSpread: 1
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.6
     m_Colors:

@@ -125,6 +125,26 @@ namespace HiddenHarbours.Core
                && TryGetDeckElevationNow(worldPos + Vector2.down * DrawnLiftNow(worldPos), out float shown)
                && Mathf.Abs(here - shown) <= SameFloorMetres;
 
+        /// <summary>The deck a sea would break on at a point: the highest there, and of two as high the one whose
+        /// edge is drawn highest (a wall's narrow footing lies inside its own quay). Null deck: one that does not
+        /// tell where it is drawn. Presentation only.</summary>
+        public static bool TryGetStruckDeckNow(Vector2 worldPos, out IStruckDeck deck, out float deckElevation)
+        {
+            deck = null;
+            deckElevation = 0f;
+            bool found = false;
+            for (int i = 0; i < Surfaces.Count; i++)
+            {
+                if (Surfaces[i] == null || !Surfaces[i].TryGetDeckElevation(worldPos, out float high)) continue;
+                var told = Surfaces[i] as IStruckDeck;
+                bool better = !found || high > deckElevation + 0.05f
+                    || (high > deckElevation - 0.05f && told != null && (deck == null || told.DrawnEdgeY(worldPos) > deck.DrawnEdgeY(worldPos)));
+                if (!better) continue;
+                found = true; deck = told; deckElevation = high;
+            }
+            return found;
+        }
+
         // ---- the composition ------------------------------------------------------------------
 
         /// <summary>
