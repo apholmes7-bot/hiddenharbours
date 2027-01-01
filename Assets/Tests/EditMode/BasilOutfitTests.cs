@@ -33,7 +33,8 @@ namespace HiddenHarbours.Tests.EditMode
             "drive_helm_bowrider", "drive_helm_express_cruiser", "drive_helm_go_fast", "astride_helm_jet_ski", "row_oars",
         };
 
-        // The player's reaches, until the villagers have them: only he picks things up and sets them down so far.
+        // Only the player reaches for things this way: what villagers lift and set down they do in movements of their own.
+        // Held to it by NoVillagerReachesAsThePlayerDoes.
         static readonly string[] PlayerReachStates =
         {
             "pickAcross_L", "pickAcross_R", "pickGround_L", "pickGround_R",
@@ -157,34 +158,128 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreNotEqual("charskin.basil", hector.Build.Visual.Skin.Id);
         }
 
-        /// <summary>The two movements a villager's skin may lack for good: no villager's data asks for them, and nobody but
+        /// <summary>The two movements a villager's skin may lack for good: no villager's work asks for them, and nobody but
         /// the player has the hands that do. When either changes, the skins need them and the list goes.</summary>
         [Test]
         public void NoVillagerPutsAToolOnTheirBack()
         {
             CollectionAssert.AreEqual(new[] { "pickBack_L", "pickBack_R" }, PlayerBackStates);
+            AssertOnlyThePlayerDoes(PlayerBackStates);
+        }
+
+        /// <summary>As above, for the eight reaches to a thing.</summary>
+        [Test]
+        public void NoVillagerReachesAsThePlayerDoes()
+        {
+            CollectionAssert.AreEqual(new[]
+            {
+                "pickAcross_L", "pickAcross_R", "pickGround_L", "pickGround_R",
+                "pickHandle_L", "pickHandle_R", "pickWaist_L", "pickWaist_R",
+            }, PlayerReachStates);
+            AssertOnlyThePlayerDoes(PlayerReachStates);
+        }
+
+        /// <summary>The check above sees a villager's act that is spoilt, and says which act and whose.</summary>
+        [Test]
+        public void ASpoiltVillagerAct_IsFound_WithItsNameAndThePersons()
+        {
+            var act = AssetDatabase.LoadAssetAtPath<NpcChoreographyActivityDef>("Assets/_Project/Data/NPCs/Activities/FlatsDigBesideActivity.asset");
+            Assert.IsNotNull(act);
+            Assert.IsNull(Asks("whole", EditorJsonUtility.ToJson(act), PlayerReachStates, () => WhoDoes(act)));
+            NpcChoreographyActivityDef spoilt = UnityEngine.Object.Instantiate(act);
+            RoutineDef day = UnityEngine.ScriptableObject.CreateInstance<RoutineDef>();
+            try
+            {
+                string json = EditorJsonUtility.ToJson(act);
+                Assert.IsTrue(json.Contains("\"lift\""), "the act to spoil has changed");
+                EditorJsonUtility.FromJsonOverwrite(json.Replace("\"lift\"", "\"pickHandle_R\""), spoilt);
+                day.Npc = Npc("BasilSamson");
+                day.Entries = new[] { new RoutineEntry { Doing = spoilt } };
+                string said = Asks(spoilt.Id, EditorJsonUtility.ToJson(spoilt), PlayerReachStates, () => WhoDoes(spoilt, day));
+                Assert.IsNotNull(said, "a spoilt act goes by unseen");
+                StringAssert.Contains("pickHandle_R", said);
+                StringAssert.Contains("npc_activity.flats_dig_beside", said);
+                StringAssert.Contains(day.Npc.Id, said);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(spoilt);
+                UnityEngine.Object.DestroyImmediate(day);
+            }
+        }
+
+        // Every asset, prefab and scene of the game and its code. Only the skins that hold these movements and the table of
+        // the player's own hand acts may name them.
+        static void AssertOnlyThePlayerDoes(string[] states)
+        {
             CollectionAssert.AreEqual(new[] { "HiddenHarbours.Player.PlayerHandActs" },
                 TypeCache.GetTypesDerivedFrom<IHandFigure>().Where(t => !t.FullName.Contains(".Tests.")).Select(t => t.FullName).ToArray(),
-                "another body reaches by the hand acts: it may put a tool on its back");
+                "another body reaches by the hand acts: its skin may need the player's movements");
 
-            int read = 0;
-            var asks = new List<string>();
-            foreach (Type type in TypeCache.GetTypesDerivedFrom<UnityEngine.ScriptableObject>()
-                         .Where(t => !t.IsAbstract && t.Assembly == typeof(NpcActivityDef).Assembly))
-            foreach (string guid in AssetDatabase.FindAssets("t:" + type.Name))
+            string hands = ScriptGuid("CarryHands"), villager = ScriptGuid("VillagerRoutine");
+            var wrong = new List<string>();
+            int acts = 0, scenes = 0;
+            foreach (string path in Directory.EnumerateFiles("Assets/_Project", "*.*", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/')))
             {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-                var asset = AssetDatabase.LoadAssetAtPath<UnityEngine.ScriptableObject>(path);
-                if (asset == null || asset.GetType() != type) continue;
-                if (asset is NpcActivityDef) read++;
-                using var data = new SerializedObject(asset);
-                SerializedProperty p = data.GetIterator();
-                while (p.Next(true))
-                    if (p.propertyType == SerializedPropertyType.String && Array.IndexOf(PlayerBackStates, p.stringValue) >= 0)
-                        asks.Add($"{path} {p.propertyPath}: {p.stringValue}");
+                string kind = Path.GetExtension(path);
+                if (kind != ".asset" && kind != ".prefab" && kind != ".unity" && kind != ".cs") continue;
+                if (kind == ".asset")
+                {
+                    Type type = AssetDatabase.GetMainAssetTypeAtPath(path);
+                    if (type == typeof(CharacterSkinDef) || type == typeof(HandActDef)) continue;
+                    if (type != null && typeof(NpcActivityDef).IsAssignableFrom(type)) acts++;
+                }
+                string text = File.ReadAllText(path);
+                string asks = Asks(path, text, states, () => WhoDoes(AssetDatabase.LoadMainAssetAtPath(path)));
+                if (asks != null) wrong.Add(asks);
+                if (kind != ".prefab" && kind != ".unity") continue;
+                if (kind == ".unity") scenes++;
+                var theirs = new HashSet<string>(Carriers(text, villager));
+                if (theirs.Count > 0 && Carriers(text, hands).Any(theirs.Contains)) wrong.Add($"{path}: a villager has the player's hands");
             }
-            Assert.Greater(read, 20, "the villagers' work was not found");
-            CollectionAssert.IsEmpty(asks, "a villager's work asks for a movement their skins lack");
+            Assert.Greater(acts, 20, "the villagers' work was not found");
+            Assert.Greater(scenes, 5, "the places were not found");
+            CollectionAssert.IsEmpty(wrong, "a villager is asked for a movement their skin lacks");
+        }
+
+        // Null when none of the states is named in it; otherwise which, in what, and whose it is.
+        static string Asks(string what, string text, string[] states, Func<string> who)
+        {
+            string[] named = text.Contains("pick") ? states.Where(s => Regex.IsMatch(text, $@"\b{s}\b")).ToArray() : Array.Empty<string>();
+            return named.Length == 0 ? null : $"{what}, {who()}: {string.Join(", ", named)}";
+        }
+
+        static string WhoDoes(UnityEngine.Object act, params RoutineDef[] more)
+        {
+            if (act == null) return "code";
+            string path = AssetDatabase.GetAssetPath(act);
+            string[] people = AssetDatabase.FindAssets("t:RoutineDef").Select(AssetDatabase.GUIDToAssetPath)
+                .Where(r => path != "" && AssetDatabase.GetDependencies(r, true).Contains(path))
+                .Select(AssetDatabase.LoadAssetAtPath<RoutineDef>)
+                .Concat(more.Where(r => r.Entries.Any(e => e.Doing == act)))
+                .Select(r => r.Npc != null ? r.Npc.Id : r.Id).Distinct().ToArray();
+            string id = act is NpcActivityDef its ? its.Id : act.name;
+            return $"{id}, done by {(people.Length > 0 ? string.Join(" and ", people) : "nobody's day")}";
+        }
+
+        static string ScriptGuid(string type)
+        {
+            string guid = AssetDatabase.FindAssets($"t:MonoScript {type}")
+                .FirstOrDefault(g => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)) == type);
+            Assert.IsNotNull(guid, type);
+            return guid;
+        }
+
+        // The objects in a scene or prefab that have this component.
+        static IEnumerable<string> Carriers(string yaml, string scriptGuid)
+        {
+            for (int at = yaml.IndexOf(scriptGuid, StringComparison.Ordinal); at >= 0; at = yaml.IndexOf(scriptGuid, at + 1, StringComparison.Ordinal))
+            {
+                int line = yaml.LastIndexOf('\n', at), its = yaml.LastIndexOf("m_GameObject: {fileID: ", at, StringComparison.Ordinal);
+                if (its < 0 || yaml.IndexOf("m_Script:", line + 1, StringComparison.Ordinal) > at) continue;
+                its += "m_GameObject: {fileID: ".Length;
+                yield return yaml.Substring(its, yaml.IndexOf('}', its) - its);
+            }
         }
 
         // Compare working states separately from personal fidgets and player-only boat poses.
