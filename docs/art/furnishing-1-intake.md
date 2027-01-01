@@ -36,8 +36,8 @@ Uncompressed. One dressed camper needs the bare room and ten layers: about 2.6 M
 - `CamperRoom_warm` is no longer needed once this is in. Its white walls, kettle, bread board and navy chest are not among the ten places.
 
 ## The list (`data/camper-pieces.json`)
-36 pieces: id, name, words, price, what it sells back for, from whom, place, picture, how it is carried, the picture in the hand, and its `twin`: the home furniture piece that can stand for it in a house.
-**Names, words and prices are proposals.** They are written from one table in `lists.cjs`.
+36 pieces: id, name, words, price, what it sells back for, from whom, place, picture, how it is carried, the picture in the hand, and `comesAlong`: whether it goes to a house too.
+Names, words and prices were agreed to build with on 1 January 2027. They are written from one table in `lists.cjs`.
 - `from`: `store` (catalogue, there the next morning), `carpenter` (Paul), `neighbour` (second-hand, now and then), `found` (in the camper from the start; costs and sells for nothing).
 - Paint is used up, so it sells for nothing. Everything else sells for half, rounded down, at least 1.
 - Only the lamp does anything: it gives light. The rest is for looks.
@@ -58,7 +58,7 @@ Every piece in the hand is a picture of its own, `Loose_*`, eight headings, pivo
 **Missing movements:** a walk that pushes a cart (the two-handed walk stands in, and its hands are a little low), setting something on a table rather than the floor, hanging something on a wall, and spreading a cloth or cover. `reach` and `place` can stand in for the last three.
 
 ## Pieces for a house (`data/house-pieces.json`, pictures `House_*`)
-123 pieces for sale and 36 that are not, with the reason. Tried in the Cottage of the building maker's twelve: nothing in the way, every piece reached on foot.
+126 pieces for sale and 37 that are not, with the reason. Tried in the Cottage of the building maker's twelve: nothing in the way, every piece reached on foot.
 
 | Field | What it says |
 |---|---|
@@ -85,11 +85,11 @@ Every piece in the hand is a picture of its own, `Loose_*`, eight headings, pivo
 - **Memory:** 22 MB with every colour and state; a middle-sized piece in one colour at all eight headings is about 0.05 MB. Load only what stands in the house.
 
 ## The catalogue (`Catalogue.png`)
-144 pictures of 96 x 96, twelve across; `manifest.json` gives each id its cell. A thing is drawn at one, two or three whole times its size (`times`). Prices are not on the pictures.
+143 pictures of 96 x 96, twelve across; `manifest.json` gives each id its cell. A thing is drawn at one, two or three whole times its size (`times`). Prices are not on the pictures.
 
 ## Not checked, and stand-ins
 - Nothing has been tried in the game. Sorting, light and ground on the sheets are stand-ins.
-- The two finishes `plain` and the kit's own pine pieces overlap. They can all be sold, or the plain ones can take the kit's place.
+- The pine chair, table, bed and dresser stand in for the furniture kit's own pine ones, which are not sold. The kit's painted chairs and dressers and its tables with a cloth stay.
 - `lib/buildingMaker.js`, `kit.cjs`, `camper.cjs`, `room.cjs`, `scene.cjs` and `plants.cjs` are copies from open pull requests and can go once those are in main.
 
 ## Wanted outside these folders

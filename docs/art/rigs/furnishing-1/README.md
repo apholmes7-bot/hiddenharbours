@@ -12,7 +12,7 @@ Furniture, decoration and appliances the player buys, carries home and sets down
 | `review/05-the-whole-list.png` | a house of the building maker, furnished, from two sides; every piece by itself |
 | `review/06-kitchen-and-bath.png` | bath, water closet, basin, shower, small fridge, chest freezer, washer, in every state and in use |
 | `review/07-worn-plain-handsome.png` | chair, table, bed and dresser in three finishes |
-| `review/08-the-catalogue.png` | 144 pictures of one size |
+| `review/08-the-catalogue.png` | 143 pictures of one size |
 | `review/09-a-week-in-the-camper.png` | the player's window: the first day, the fourth day, the seventh evening |
 | `review/10-a-parcel-and-a-house.png` | the player's window: a parcel in the morning, moving into a house |
 
@@ -51,7 +51,7 @@ Ten fixed places, each with three or four choices. Every choice is a picture of 
 |---|---|
 | `a-place-of-your-own-1` (pull request 2046, still open) | the camper and its inside. `lib/kit.cjs`, `lib/camper.cjs`, `lib/room.cjs` and `lib/scene.cjs` are unchanged copies, because that work is not in main yet. Once it is, they can go and `lib/dress.cjs` can read the originals |
 | `st-peters-village-1` | the builder, the light and the lettering |
-| `home-furniture-1` | 92 of the pieces for a house, its own drawings with a new pivot; and the subjects of the camper's boat rug, braided rug, pictures and coat hook |
+| `home-furniture-1` | 91 of the pieces for a house, its own drawings with a new pivot; and the subjects of the camper's boat rug, braided rug, pictures and coat hook |
 | `appliance-kit` | the footprints of bath, water closet, basin, shower, fridge and freezer. The drawings are new |
 | `building-maker-1` (pull request 2045, still open) | the trial house. `lib/buildingMaker.js` is an unchanged copy |
 | `plants-land-6` | grass and bushes in the key scenes (`lib/plants.cjs`, an unchanged copy from 2046) |

@@ -1,5 +1,5 @@
 {
- "note": "Names, words and prices are proposals. Coins. Measures in metres from the middle of the squares: along the arrow, toward the back wall, up. Squares are named on the piece as its arrow points RIGHT and its front looks down: Along from the first square, Side toward the front. Looks is on the same drawing: Up is toward the back.",
+ "note": "Coins. Measures in metres from the middle of the squares: along the arrow, toward the back wall, up. Squares are named on the piece as its arrow points RIGHT and its front looks down: Along from the first square, Side toward the front. Looks is on the same drawing: Up is toward the back.",
  "priceClasses": {
   "small": "3 to 12",
   "middling": "13 to 35",
@@ -488,11 +488,11 @@
    ]
   },
   {
-   "id": "furnishing.kitchen_chair",
-   "name": "Kitchen chair",
+   "id": "furnishing.painted_kitchen_chair",
+   "name": "Painted kitchen chair",
    "words": "Four legs, all the same length. Paul checks.",
-   "price": 9,
-   "sells": 4,
+   "price": 11,
+   "sells": 5,
    "class": "small",
    "from": "carpenter",
    "does": "sit",
@@ -566,7 +566,6 @@
     ]
    ],
    "pictures": [
-    "House_kitchenChair_oak.png",
     "House_kitchenChair_green.png",
     "House_kitchenChair_blue.png",
     "House_kitchenChair_cream.png",
@@ -820,11 +819,11 @@
    ]
   },
   {
-   "id": "furnishing.square_table",
-   "name": "Square table",
+   "id": "furnishing.table_with_a_cloth",
+   "name": "Table with a cloth",
    "words": "Seats four, if they like each other.",
-   "price": 18,
-   "sells": 9,
+   "price": 24,
+   "sells": 12,
    "class": "middling",
    "from": "carpenter",
    "does": "looks",
@@ -892,7 +891,6 @@
    },
    "pictures": [
     "House_tableSquare_cloth.png",
-    "House_tableSquare_bare.png",
     "House_tableSquare_oil.png"
    ]
   },
@@ -2318,83 +2316,6 @@
    ]
   },
   {
-   "id": "furnishing.single_wooden_bed",
-   "name": "Single wooden bed",
-   "words": "Pegged, not nailed.",
-   "price": 38,
-   "sells": 19,
-   "class": "dear",
-   "from": "carpenter",
-   "does": "sleep",
-   "carried": "trips",
-   "trips": 2,
-   "squares": {
-    "length": 1,
-    "depth": 2
-   },
-   "pass": "Blocks",
-   "standsOn": "floor",
-   "layer": "floor",
-   "wallOnly": false,
-   "size": [
-    1,
-    2.04,
-    1.06
-   ],
-   "fromMiddle": [
-    0,
-    -0.1
-   ],
-   "free": [
-    {
-     "Use": "Work",
-     "Along": -1,
-     "Side": 0,
-     "AnyOf": 1,
-     "Looks": "Right",
-     "Foot": 0
-    },
-    {
-     "Use": "Work",
-     "Along": 1,
-     "Side": 0,
-     "AnyOf": 1,
-     "Looks": "Left",
-     "Foot": 0
-    },
-    {
-     "Use": "Work",
-     "Along": -1,
-     "Side": 1,
-     "AnyOf": 1,
-     "Looks": "Right",
-     "Foot": 0
-    },
-    {
-     "Use": "Work",
-     "Along": 1,
-     "Side": 1,
-     "AnyOf": 1,
-     "Looks": "Left",
-     "Foot": 0
-    }
-   ],
-   "lieAt": [
-    0,
-    -0.1,
-    0.55
-   ],
-   "pictures": [
-    "House_bedWoodSingle_patch.png",
-    "House_bedWoodSingle_stripe.png",
-    "House_bedWoodSingle_star.png",
-    "House_bedWoodSingle_wool.png",
-    "House_bedWoodSingle_rose.png",
-    "House_bedWoodSingle_grey.png",
-    "House_bedWoodSingle_white.png"
-   ]
-  },
-  {
    "id": "furnishing.double_wooden_bed",
    "name": "Double wooden bed",
    "words": "Built in the room, if the door is narrow.",
@@ -2856,11 +2777,11 @@
    ]
   },
   {
-   "id": "furnishing.plate_dresser",
-   "name": "Dresser with plates",
+   "id": "furnishing.painted_dresser",
+   "name": "Painted dresser",
    "words": "The good plates. Look, do not touch.",
-   "price": 54,
-   "sells": 27,
+   "price": 56,
+   "sells": 28,
    "class": "dear",
    "from": "carpenter",
    "does": "store",
@@ -2903,8 +2824,7 @@
    ],
    "pictures": [
     "House_plateDresser_green.png",
-    "House_plateDresser_cream.png",
-    "House_plateDresser_pine.png"
+    "House_plateDresser_cream.png"
    ]
   },
   {
@@ -4777,6 +4697,132 @@
    "lit": "House_camper_lamp_rose_lit.png"
   },
   {
+   "id": "furnishing.shelf_of_books",
+   "name": "A few good books",
+   "words": "One of them has the ending torn out.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.6,
+    0.16,
+    0.27
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_books.png"
+   ]
+  },
+  {
+   "id": "furnishing.glass_floats",
+   "name": "Glass floats and a shell",
+   "words": "They came ashore by themselves.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.6,
+    0.2,
+    0.2
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_floats.png"
+   ]
+  },
+  {
+   "id": "furnishing.tea_tins_and_jars",
+   "name": "Tea tins and jars",
+   "words": "Two hold tea. The rest hold string.",
+   "price": 3,
+   "sells": 1,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.6,
+    0.16,
+    0.25
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_tins.png"
+   ]
+  },
+  {
+   "id": "furnishing.model_schooner",
+   "name": "Model schooner",
+   "words": "Paul rigged her himself, every line.",
+   "price": 26,
+   "sells": 13,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.5,
+    0.12,
+    0.45
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_boat.png"
+   ]
+  },
+  {
    "id": "furnishing.picture_yellow_dory",
    "name": "Picture of a yellow dory",
    "words": "Flat calm. It must have been painted quickly.",
@@ -6615,6 +6661,16 @@
     0.594,
     0.12,
     1.867
+   ]
+  },
+  {
+   "piece": "bedWoodSingle",
+   "name": "Wooden bed, single",
+   "why": "the pine bed takes its place",
+   "size": [
+    1,
+    2.04,
+    1.06
    ]
   }
  ]

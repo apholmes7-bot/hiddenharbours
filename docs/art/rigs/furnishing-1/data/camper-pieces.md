@@ -1,6 +1,6 @@
 # The camper's pieces, in words
 
-Names, words and prices are **proposals**. Written by `lists.cjs` from the same table as `camper-pieces.json`.
+Agreed to build with on 1 January 2027. Written by `lists.cjs` from the same table as `camper-pieces.json`.
 
 An ordinary player ended the first week with about 75 coins when it was last measured. Dressing all ten places costs 48 coins at the cheapest. One thing is worth saving for: the model schooner.
 A piece sells back for half, rounded down, at least 1. Paint is used up and does not.

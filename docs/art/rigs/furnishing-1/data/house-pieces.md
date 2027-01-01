@@ -1,6 +1,6 @@
 # The whole list, in words
 
-Names, words and prices are **proposals**. Written by `lists.cjs` from the same table as `house-pieces.json`. Everything sells back for half, rounded down.
+Agreed to build with on 1 January 2027. Written by `lists.cjs` from the same table as `house-pieces.json`. Everything sells back for half, rounded down.
 
 Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 
@@ -14,7 +14,7 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Daybed | For five minutes. Everybody says five minutes. | 38 | dear | Paul the carpenter | 2 x 1 | one sleeps in it | two trips |
 | Armchair | Once down, you stay down. | 34 | middling | store catalogue, next morning | 1 x 1 | one sits on it | hand cart |
 | Rocking chair | Goes nowhere, and takes its time. | 24 | middling | Paul the carpenter | 1 x 1 | one sits on it | both arms |
-| Kitchen chair | Four legs, all the same length. Paul checks. | 9 | small | Paul the carpenter | 1 x 1 | one sits on it | both arms |
+| Painted kitchen chair | Four legs, all the same length. Paul checks. | 11 | small | Paul the carpenter | 1 x 1 | one sits on it | both arms |
 | Long bench | Room for one more. | 12 | small | Paul the carpenter | 2 x 1 | one sits on it | both arms |
 | Three-legged stool | Never wobbles. It cannot. | 5 | small | Paul the carpenter | 1 x 1 | one sits on it | both arms |
 | Small chair | For small visitors and large plants. | 5 | small | a neighbour, second-hand | 1 x 1 | looks | both arms |
@@ -26,7 +26,7 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 
 | Name | Words | Price | Class | From | Squares | Does | Carried |
 |---|---|---|---|---|---|---|---|
-| Square table | Seats four, if they like each other. | 18 | middling | Paul the carpenter | 1 x 1 | looks | both arms |
+| Table with a cloth | Seats four, if they like each other. | 24 | middling | Paul the carpenter | 1 x 1 | looks | both arms |
 | Round table | Nobody sits at the head of it. | 26 | middling | Paul the carpenter | 1 x 1 | looks | hand cart |
 | Family table | Long enough for everybody's elbows. | 40 | dear | Paul the carpenter | 2 x 1 | looks | hand cart |
 | Drop-leaf table | Folds small when the company goes. | 20 | middling | Paul the carpenter | 1 x 1 | looks | both arms |
@@ -42,7 +42,6 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 |---|---|---|---|---|---|---|---|
 | Single iron bed | Creaks a little, like a good boat. | 34 | middling | store catalogue, next morning | 1 x 2 | one sleeps in it | two trips |
 | Double iron bed | Brass knobs, all four of them. | 56 | dear | store catalogue, next morning | 2 x 2 | one sleeps in it | two trips |
-| Single wooden bed | Pegged, not nailed. | 38 | dear | Paul the carpenter | 1 x 2 | one sleeps in it | two trips |
 | Double wooden bed | Built in the room, if the door is narrow. | 62 | dear | Paul the carpenter | 2 x 2 | one sleeps in it | two trips |
 | Bunk | Built like one aboard, but it stays level. | 30 | middling | Paul the carpenter | 2 x 1 | one sleeps in it | two trips |
 | Cot | The sides let down without a sound. | 26 | middling | Paul the carpenter | 1 x 2 | looks | both arms |
@@ -86,7 +85,7 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Chest of drawers | The third drawer needs a word from you. | 32 | middling | Paul the carpenter | 1 x 1 | holds things | hand cart |
 | Wardrobe | Smells of cedar and old Sundays. | 52 | dear | Paul the carpenter | 1 x 1 | holds things | hand cart |
 | Blanket box | Sit on it, and nobody can take the blankets. | 20 | middling | Paul the carpenter | 1 x 1 | holds things | both arms |
-| Dresser with plates | The good plates. Look, do not touch. | 54 | dear | Paul the carpenter | 2 x 1 | holds things | hand cart |
+| Painted dresser | The good plates. Look, do not touch. | 56 | dear | Paul the carpenter | 2 x 1 | holds things | hand cart |
 | Preserve shelves | Last summer, in rows. | 24 | middling | Paul the carpenter | 1 x 1 | looks | hand cart |
 | Bread table | Floured since before you came. | 18 | middling | Paul the carpenter | 1 x 1 | looks | both arms |
 | Kitchen cupboard | A board on top, and a muddle below. | 30 | middling | Paul the carpenter | 2 x 1 | holds things | hand cart |
@@ -169,6 +168,10 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | Lamp with a green shade | Makes any letter look important. | 12 | small | store catalogue, next morning | on a top | gives light | one hand |
 | Ship's lantern | It has been out in worse than this. | 9 | small | a neighbour, second-hand | on a top | gives light | one hand |
 | Rose glass lamp | Everybody looks well by it. | 8 | small | store catalogue, next morning | on a top | gives light | one hand |
+| A few good books | One of them has the ending torn out. | 5 | small | a neighbour, second-hand | on a top | looks | both hands |
+| Glass floats and a shell | They came ashore by themselves. | 4 | small | a neighbour, second-hand | on a top | looks | both arms |
+| Tea tins and jars | Two hold tea. The rest hold string. | 3 | small | store catalogue, next morning | on a top | looks | both arms |
+| Model schooner | Paul rigged her himself, every line. | 26 | middling | Paul the carpenter | on a top | looks | both hands |
 | Potted geranium | Forgives being forgotten. | 4 | small | store catalogue, next morning | 1 x 1 | looks | both hands |
 | Crock with stick and brolly | The brolly is for show. The wind sees to that. | 5 | small | a neighbour, second-hand | 1 x 1 | looks | both hands |
 
@@ -212,3 +215,4 @@ Price classes: small 3 to 12, middling 13 to 35, dear 36 and more coins.
 | A child’s drawing | somebody's own, never sold |
 | Picture: a yellow dory | the camper's picture of the same thing is the one sold |
 | Picture: a fish, stuffed or drawn | the camper's picture of the same thing is the one sold |
+| Wooden bed, single | the pine bed takes its place |

@@ -16,9 +16,9 @@ bed cover, curtains, rug, table cloth, lamp on the table, bench cushions, what s
 - **Worn, plain, handsome:** the same four things in three finishes, so a cheap start and a dear wish look different at a glance.
 - **What works:** a stove cooks, an ice box, fridge or freezer keeps food fresh, a chest or cupboard stores, a lamp gives light. Everything else is for looks, and nothing needed is locked behind it.
 - **Bath and kitchen** are bought and placed like furniture, against a wall. There are no pipes to lay.
-- **From the camper to the house:** rug, lamp, picture, plant and hooks come along. Bed cover, counter front and bench cushions stay.
+- **From the camper to the house:** rug, lamp, picture, plant, hooks and what stands on the shelf come along. Bed cover, counter front and bench cushions stay.
 - Anything sells back for half.
 
-Lists in words: [the camper's pieces](../art/rigs/furnishing-1/data/camper-pieces.md), [the whole list](../art/rigs/furnishing-1/data/house-pieces.md). All names, words and prices are proposals.
+Lists in words: [the camper's pieces](../art/rigs/furnishing-1/data/camper-pieces.md), [the whole list](../art/rigs/furnishing-1/data/house-pieces.md). Agreed to build with on 1 January 2027; prices may still change once the week is played.
 
 Pictures: [`docs/art/rigs/furnishing-1/`](../art/rigs/furnishing-1/README.md). Game side: [`docs/art/furnishing-1-intake.md`](../art/furnishing-1-intake.md).

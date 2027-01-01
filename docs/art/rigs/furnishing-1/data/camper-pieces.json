@@ -1,5 +1,5 @@
 {
- "note": "Names, words and prices are proposals. Coins. place: one of the ten fixed places in the camper; picture: the sheet in ../sheets/. Paint is used up, so it does not sell back.",
+ "note": "Coins. place: one of the ten fixed places in the camper; picture: the sheet in ../sheets/. Paint is used up, so it does not sell back.",
  "places": {
   "bed": "Bed cover",
   "curtains": "Curtains",
@@ -27,7 +27,7 @@
    "inHand": "Loose_bed_patch.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.grey_wool_blanket",
@@ -43,7 +43,7 @@
    "inHand": "Loose_bed_wool.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.star_quilt",
@@ -59,7 +59,7 @@
    "inHand": "Loose_bed_star.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.daisy_quilt",
@@ -75,7 +75,7 @@
    "inHand": "Loose_bed_rose.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.ochre_curtains",
@@ -91,7 +91,7 @@
    "inHand": "Loose_curtains_ochre.png",
    "blocks": false,
    "does": "looks",
-   "twin": "curtains"
+   "comesAlong": false
   },
   {
    "id": "furnishing.red_check_curtains",
@@ -107,7 +107,7 @@
    "inHand": "Loose_curtains_gingham.png",
    "blocks": false,
    "does": "looks",
-   "twin": "curtainsCafe"
+   "comesAlong": false
   },
   {
    "id": "furnishing.sea_blue_curtains",
@@ -123,7 +123,7 @@
    "inHand": "Loose_curtains_sea.png",
    "blocks": false,
    "does": "looks",
-   "twin": "curtains"
+   "comesAlong": false
   },
   {
    "id": "furnishing.rag_rug",
@@ -139,7 +139,7 @@
    "inHand": "Loose_rug_rag.png",
    "blocks": false,
    "does": "looks",
-   "twin": "rugWoven"
+   "comesAlong": true
   },
   {
    "id": "furnishing.boat_rug",
@@ -155,7 +155,7 @@
    "inHand": "Loose_rug_boat.png",
    "blocks": false,
    "does": "looks",
-   "twin": "rugHooked"
+   "comesAlong": true
   },
   {
    "id": "furnishing.braided_rug",
@@ -171,7 +171,7 @@
    "inHand": "Loose_rug_braided.png",
    "blocks": false,
    "does": "looks",
-   "twin": "rugBraided"
+   "comesAlong": true
   },
   {
    "id": "furnishing.striped_tablecloth",
@@ -187,7 +187,7 @@
    "inHand": "Loose_cloth_stripe.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.checked_oilcloth",
@@ -203,7 +203,7 @@
    "inHand": "Loose_cloth_oil.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.sailcloth_table_cover",
@@ -219,7 +219,7 @@
    "inHand": "Loose_cloth_sail.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.green_shade_lamp",
@@ -235,7 +235,7 @@
    "inHand": "Loose_lamp_green.png",
    "blocks": false,
    "does": "light",
-   "twin": "tableLamp"
+   "comesAlong": true
   },
   {
    "id": "furnishing.ships_lantern",
@@ -251,7 +251,7 @@
    "inHand": "Loose_lamp_ship.png",
    "blocks": false,
    "does": "light",
-   "twin": null
+   "comesAlong": true
   },
   {
    "id": "furnishing.rose_glass_lamp",
@@ -267,7 +267,7 @@
    "inHand": "Loose_lamp_rose.png",
    "blocks": false,
    "does": "light",
-   "twin": "oilLamp"
+   "comesAlong": true
   },
   {
    "id": "furnishing.red_bench_cushions",
@@ -283,7 +283,7 @@
    "inHand": "Loose_bench_red.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.ticking_bench_cushions",
@@ -299,7 +299,7 @@
    "inHand": "Loose_bench_ticking.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.patched_bench_cushions",
@@ -315,7 +315,7 @@
    "inHand": "Loose_bench_patch.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.shelf_of_books",
@@ -331,7 +331,7 @@
    "inHand": "Loose_shelf_books.png",
    "blocks": false,
    "does": "looks",
-   "twin": "wallShelf"
+   "comesAlong": true
   },
   {
    "id": "furnishing.glass_floats",
@@ -347,7 +347,7 @@
    "inHand": "Loose_shelf_floats.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": true
   },
   {
    "id": "furnishing.tea_tins_and_jars",
@@ -363,7 +363,7 @@
    "inHand": "Loose_shelf_tins.png",
    "blocks": false,
    "does": "looks",
-   "twin": "wallShelf"
+   "comesAlong": true
   },
   {
    "id": "furnishing.model_schooner",
@@ -379,7 +379,7 @@
    "inHand": "Loose_shelf_boat.png",
    "blocks": false,
    "does": "looks",
-   "twin": "wallShelf"
+   "comesAlong": true
   },
   {
    "id": "furnishing.picture_yellow_dory",
@@ -395,7 +395,7 @@
    "inHand": "Loose_picture_dory.png",
    "blocks": false,
    "does": "looks",
-   "twin": "pic_dory"
+   "comesAlong": true
   },
   {
    "id": "furnishing.framed_chart",
@@ -411,7 +411,7 @@
    "inHand": "Loose_picture_chart.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": true
   },
   {
    "id": "furnishing.picture_cod",
@@ -427,7 +427,7 @@
    "inHand": "Loose_picture_cod.png",
    "blocks": false,
    "does": "looks",
-   "twin": "pic_codfish"
+   "comesAlong": true
   },
   {
    "id": "furnishing.paint_sea_green",
@@ -443,7 +443,7 @@
    "inHand": "Loose_counter_sea.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.paint_barn_red",
@@ -459,7 +459,7 @@
    "inHand": "Loose_counter_red.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.paint_navy_blue",
@@ -475,7 +475,7 @@
    "inHand": "Loose_counter_navy.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.paint_butter_yellow",
@@ -491,7 +491,7 @@
    "inHand": "Loose_counter_butter.png",
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.pot_plant_by_door",
@@ -507,7 +507,7 @@
    "inHand": "Loose_door_plant.png",
    "blocks": true,
    "does": "looks",
-   "twin": "potPlant"
+   "comesAlong": true
   },
   {
    "id": "furnishing.oilskin_on_hook",
@@ -523,7 +523,7 @@
    "inHand": "Loose_door_oilskin.png",
    "blocks": true,
    "does": "looks",
-   "twin": "coatHooks"
+   "comesAlong": true
   },
   {
    "id": "furnishing.crock_of_sticks",
@@ -539,7 +539,7 @@
    "inHand": "Loose_door_crock.png",
    "blocks": true,
    "does": "looks",
-   "twin": "umbrellaCrock"
+   "comesAlong": true
   },
   {
    "id": "furnishing.straw_pillow",
@@ -555,7 +555,7 @@
    "inHand": null,
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.straw_bench_cushions",
@@ -571,7 +571,7 @@
    "inHand": null,
    "blocks": false,
    "does": "looks",
-   "twin": null
+   "comesAlong": false
   },
   {
    "id": "furnishing.old_brass_lamp",
@@ -587,7 +587,7 @@
    "inHand": null,
    "blocks": false,
    "does": "light",
-   "twin": null
+   "comesAlong": false
   }
  ]
 }
