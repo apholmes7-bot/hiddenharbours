@@ -102,11 +102,13 @@ namespace HiddenHarbours.Tests.PlayMode
             const float noon = 13f;   // high clear noon → firm shadow (default sunrise 6 / sunset 20)
 
             float clear = PublishStrengthForWeather(noon, visibility: 1f, seaState: SeaState.Glass);
+            float cloudy = PublishStrengthForWeather(noon, visibility: 0.5f, seaState: SeaState.Glass);
             float storm = PublishStrengthForWeather(noon, visibility: 0f, seaState: SeaState.Storm);
 
             Assert.Greater(clear, 0.9f, "a high clear noon publishes a firm shadow strength");
-            Assert.Less(storm, clear, "a storm/fog at noon publishes a WEAKER shadow strength (the weather hook is live)");
-            Assert.Greater(storm, 0f, "weather alone never fully erases the shadow at the default OvercastFadesShadow");
+            Assert.Less(cloudy, clear, "cloud at noon publishes a WEAKER shadow strength (the weather hook is live)");
+            Assert.Greater(cloudy, 0f, "and does not erase it");
+            Assert.AreEqual(0f, storm, 0.02f, "a black storm sky casts no sun shadow at all");
         }
 
         [Test]

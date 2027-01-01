@@ -339,7 +339,7 @@ namespace HiddenHarbours.Core
         /// <summary>
         /// Every player's rod-fishing skill (owner ruling 2026-11-25): effective rod numbers = the held
         /// rod + the angler's own skill. Fishing reads and feeds it by player key, never a single "the
-        /// player" (co-op). Never null: a default session-only <see cref="RodSkillBook"/> is made on first
+        /// player" (co-op). Never null: a default <see cref="RodSkillBook"/>, kept in the save, is made on first
         /// read; a test assigns its own. Cleared by <see cref="Reset"/>.
         /// FLAG lead-architect: new Core contract (rod skill).
         /// </summary>

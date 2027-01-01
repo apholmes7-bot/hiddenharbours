@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 571f29e974fb481baf2cf16d82555bb3, type: 3}
+  m_Name: BoatForSale_SailingDinghy
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.BoatForSaleDef
+  Id: boat_sale.sailing_dinghy
+  BoatId: boat.sailing_dinghy
+  DisplayName: Sailing dinghy
+  BoughtAs: her
+  SellerNpcId: npc.rene_chiasson
+  Price: 480
+  RegionId: region.st_peters
+  SignAt: {x: 196.2, y: -4.9}
+  Sign: {fileID: -7236366155237428130, guid: 7446a5bced7ec09de20fa3d4e02b1081, type: 3}
+  SignText: 'Sailing dinghy, {price}. Ask Rene.'
+  ReachMeters: 2.5

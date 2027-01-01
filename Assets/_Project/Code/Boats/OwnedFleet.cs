@@ -140,7 +140,18 @@ namespace HiddenHarbours.Boats
         {
             // The travel code handles a delivery as one operation, even if this
             // boat is inactive in another region. Never try to fit her at the old berth.
-            if (string.IsNullOrEmpty(e.DeliveryBerthId)) ApplyPurchase(e.BoatId);
+            if (string.IsNullOrEmpty(e.DeliveryBerthId) && !e.KeepsHerPlace) ApplyPurchase(e.BoatId);
+        }
+
+        /// <summary>A bought hull is about to take the place, and the hold, of the boat in use. That must be the boat he
+        /// sailed last, and not one he only stands beside: whoever keeps his boats apart sees to it here.</summary>
+        public event System.Action BeforeAPurchase;
+
+        /// <summary>As <see cref="ApplyPurchase"/>, for one that is laid at a berth of her own.</summary>
+        public BoatHullDef ApplyDeliveredPurchase(string boatId)
+        {
+            if (FindHull(boatId) != null) BeforeAPurchase?.Invoke();
+            return ApplyDelivery(boatId);
         }
 
         /// <summary>Put a bought hull on this boat where she lies. The travel code calls it for a boat hidden
@@ -148,6 +159,7 @@ namespace HiddenHarbours.Boats
         public BoatHullDef ApplyPurchase(string boatId)
         {
             var hull = FindHull(boatId);
+            if (hull != null) BeforeAPurchase?.Invoke();
             ApplyHull(hull);
             return hull;
         }
@@ -245,6 +257,12 @@ namespace HiddenHarbours.Boats
         }
 
         /// <summary>Find a hull in the registry by its stable Id. No DisplayName/name special-casing.</summary>
+        /// <summary>The hull of a boat he can own, by her id; null when the fleet has none.</summary>
+        public BoatHullDef HullById(string boatId) => FindHull(boatId);
+
+        /// <summary>Every hull this fleet can put on, the ones sold in place of another included.</summary>
+        public System.Collections.Generic.IEnumerable<BoatHullDef> KnownHulls => RegisteredHulls();
+
         private BoatHullDef FindHull(string boatId)
         {
             if (string.IsNullOrEmpty(boatId)) return null;

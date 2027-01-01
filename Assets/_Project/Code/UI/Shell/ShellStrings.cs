@@ -131,6 +131,10 @@ namespace HiddenHarbours.UI
         public const string TasksNoteShown   = "Shown";
         public const string TasksNoteChip    = "Chip";
         public const string TasksNoteHidden  = "Hidden";
+        public const string FlashesLabel     = "Lightning flashes";
+        public const string FlashesFull      = "Full";
+        public const string FlashesSoft      = "Soft";
+        public const string FlashesOff       = "Off";
         public const string Back             = "Back";
         public const string SettingsHint    = KeyNames.LeftRight + KeyNames.Says + "set a level" + KeyNames.Gap + KeyNames.Back + KeyNames.Says + "go back";
         public const string PadSettingsHint = KeyNames.LeftRight + KeyNames.Says + "set a level" + KeyNames.Gap + KeyNames.PadBack + KeyNames.Says + "go back";
@@ -169,6 +173,10 @@ namespace HiddenHarbours.UI
                 default: return TasksNoteShown;
             }
         }
+
+        /// <summary>The word for how lightning's flashes are drawn: the value half of the Lightning flashes row.</summary>
+        public static string FlashesWord(StormFlashes flashes)
+            => flashes == StormFlashes.Off ? FlashesOff : flashes == StormFlashes.Soft ? FlashesSoft : FlashesFull;
 
         // ── The demo's closing card ─────────────────────────────────────────────────────────────
         // Shown once, when the island week ends in a demo. PROPOSED wording, the owner's to change.

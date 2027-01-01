@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efab124ae75a48b393ee812718ed22c5, type: 3}
+  m_Name: RainLanding
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.RainLandingDef
+  Id: rain_landing.st_peters
+  FillSeconds: 150
+  DrySeconds: 700
+  PuddleMetres: 2.6
+  PuddleHalfLength: {x: 0.34, y: 0.74}
+  PuddleShare: 0.62
+  PuddleSky: {r: 0.5, g: 0.6, b: 0.66, a: 0.38}
+  Eaves:
+  - House: {fileID: -1937753246, guid: 0276f0a8c99a94d41850a0166cef6fec, type: 3}
+    From: {x: 72, y: 181}
+    To: {x: 383, y: 181}
+    Fall: 116
+  - House: {fileID: 1903890560, guid: b47fa55a0cd2e85488f8e7f198028f24, type: 3}
+    From: {x: 96, y: 120}
+    To: {x: 180, y: 120}
+    Fall: 102
+  - House: {fileID: 1903890560, guid: b47fa55a0cd2e85488f8e7f198028f24, type: 3}
+    From: {x: 238, y: 120}
+    To: {x: 320, y: 120}
+    Fall: 102
+  - House: {fileID: -461057709, guid: b47fa55a0cd2e85488f8e7f198028f24, type: 3}
+    From: {x: 34, y: 246}
+    To: {x: 222, y: 127}
+    Fall: 118
+  - House: {fileID: -1954092359, guid: 7926d6bbefe494b4a9316d3fd7ff97ec, type: 3}
+    From: {x: 96, y: 112}
+    To: {x: 174, y: 112}
+    Fall: 92
+  - House: {fileID: -1954092359, guid: 7926d6bbefe494b4a9316d3fd7ff97ec, type: 3}
+    From: {x: 230, y: 112}
+    To: {x: 308, y: 112}
+    Fall: 92
+  - House: {fileID: 795394115, guid: 539fac5a1c397564a80c15d47ba4103b, type: 3}
+    From: {x: 152, y: 100}
+    To: {x: 404, y: 100}
+    Fall: 34
+  DripsPerMetre: 2.2
+  DripOnSeconds: 45
+  MostDrips: 64
+  SplashesPerSecond: 160
+  MostSplashes: 48
+  HardZones:
+  - dirt
+  - path
+  - road
+  - mud
+  Drop: {r: 0.78, g: 0.86, b: 0.92, a: 0.75}

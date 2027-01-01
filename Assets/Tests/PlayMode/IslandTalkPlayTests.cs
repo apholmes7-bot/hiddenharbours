@@ -18,7 +18,7 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
-    /// The neighbours in the running game: walk up to seven of them at seven moments of the first week, press, and read
+    /// The neighbours in the running game: walk up to seven of them at seven moments, two of them in a later week's fog, press, and read
     /// what they say; then stand by while Junior and Eileen talk of the tide. With a graphics device each bubble is
     /// photographed too, first with the old greeting and then with the day's line.
     /// </summary>
@@ -40,13 +40,13 @@ namespace HiddenHarbours.Tests.PlayMode
             public void Save() { }
         }
 
-        struct Case { public string Picture, Line; public int Day; public float Hour; public bool OwnWind, AfterHint; }
+        struct Case { public string Picture, Line; public int Day; public float Hour; public bool OwnWind, AfterHint, InFog; }
 
         static readonly Case[] Cases =
         {
-            new Case { Picture = "2-fog-tuesday", Line = "alban.tuesday", Day = 1, Hour = 12.6f },
+            new Case { Picture = "2-fog-tuesday", Line = "alban.tuesday", Day = 1, Hour = 12.6f, InFog = true },
             new Case { Picture = "1-low-tide-monday", Line = "junior.monday", Day = 0, Hour = 8.25f },
-            new Case { Picture = "3-fog-indoors-tuesday", Line = "rose.tuesday", Day = 1, Hour = 14.6f },
+            new Case { Picture = "3-fog-indoors-tuesday", Line = "rose.tuesday", Day = 1, Hour = 14.6f, InFog = true },
             new Case { Picture = "4-drying-day-friday", Line = "dougie.friday", Day = 4, Hour = 11f },
             new Case { Picture = "5-wind-coming-saturday", Line = "alban.blow_coming", Day = 5, Hour = 19f, OwnWind = true },
             new Case { Picture = "8-ginny-wednesday", Line = "ginny.wednesday", Day = 2, Hour = 10f, AfterHint = true },
@@ -158,6 +158,19 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsFalse(presenter.IsShowing, "the talk never ended");
         }
 
+        /// <summary>The first such weekday after the first week with fog at that hour, in the first game that has one.</summary>
+        int InAGameWithFogOn(int weekday, float hour)
+        {
+            float perDay = _clock.Config.SecondsPerDay;
+            for (int game = 0, drawn = 1000; game < 40; game++)
+            {
+                _save.Current.WorldSeed = _env.FairSeed(drawn += 19937);
+                for (int day = 7 + weekday; day < 2 * _clock.Config.DaysPerSeason; day += 7)
+                    if (_env.VisibilityAt((day + hour / 24.0) * perDay) < NeighbourTalk.Settings.FogBelow) return day;
+            }
+            throw new AssertionException($"no fog on weekday {weekday} at {hour} in forty games");
+        }
+
         static NeighbourTalkDef WhoSays(string lineId, out string text)
         {
             foreach (NeighbourTalkDef t in NeighbourTalk.People)
@@ -176,7 +189,8 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 WindField.SetValue(_env, c.OwnWind ? own : _windBefore);
                 NeighbourTalkDef def = WhoSays(c.Line, out string expected);
-                yield return Say(c.Picture, c.Day, c.Hour, def, said =>
+                int day = c.InFog ? InAGameWithFogOn(c.Day, c.Hour) : c.Day;
+                yield return Say(c.Picture, day, c.Hour, def, said =>
                 {
                     CollectionAssert.Contains(said, expected, c.Line);
                     if (!c.AfterHint) return;
@@ -184,6 +198,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.AreEqual(StoryGateTalkKind.Hint, gate.Kind, "her gate is open to her from the first day");
                     Assert.AreEqual(said.IndexOf(expected) - 1, said.IndexOf(gate.Lines[0]), "the first thing still to do, then the day");
                 });
+                _save.Current.WorldSeed = WorldSeeds.Authored;
             }
             WindField.SetValue(_env, _windBefore);
 

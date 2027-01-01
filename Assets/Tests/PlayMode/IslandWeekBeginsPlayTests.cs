@@ -169,8 +169,9 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (CampaignBarrierDef wall in Walls().Where(w => w.RegionId == Region))
                 Assert.IsTrue(CampaignBarrierDirector.Stands(wall), wall.Id);
             _weather.Step();
-            Assert.IsNotNull(_weather.Standing, "a wall stands where he is");
-            Assert.IsTrue(LocalWeather.Active, "and its weather is laid over the look");
+            Assert.IsNotNull(_weather.StandingFog, "the fog bank stands round the island");
+            Assert.IsTrue(LocalWeather.Fog.Showing, "and it is drawn");
+            Assert.AreEqual(0f, _weather.Close01, "and on foot it closes on nobody");
         }
 
         void AssertNoWeek()

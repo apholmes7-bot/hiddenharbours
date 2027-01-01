@@ -38,6 +38,8 @@ namespace HiddenHarbours.Boats
             _massIsAssumption = massIsAssumption;
             _stowage = pot != null ? pot.StowageFor(deck) : null;
             _columns = _stowage != null ? DeckPotPacker.Pack(deck, _stowage, pot) : new List<PotColumn>();
+            _step = pot != null ? pot.StepMeters : 0f;
+            _placeIndex = -1;
             DeckLoadAboardSource.Mount(gameObject, hull);
             if (enabled && gameObject.activeInHierarchy) PotStackSpots.Register(this);
         }
@@ -52,6 +54,35 @@ namespace HiddenHarbours.Boats
         public Vector2 WorldPosition => transform.position;
         public float ReachMeters => _reach;
         public bool IsLive => this != null && enabled && gameObject.activeInHierarchy && !string.IsNullOrEmpty(_spotId) && _columns.Count > 0;
+
+        private int _placeIndex = -1, _placeColumn, _placeTier;
+
+        public bool TryPlace(int index, out Vector2 column, out Vector2 pot, out float heading)
+        {
+            column = pot = WorldPosition;
+            heading = 0f;
+            if (index < 0 || index >= Capacity || _stowage == null) return false;
+            if (index != _placeIndex)   // the packer allocates: once for each pot asked about
+            {
+                int[] without = DeckPotPacker.Fill(_columns, _stowage.HaulerLocalMeters, index);
+                int[] with = DeckPotPacker.Fill(_columns, _stowage.HaulerLocalMeters, index + 1);
+                _placeColumn = 0;
+                for (int i = 0; i < with.Length; i++) if (with[i] != without[i]) _placeColumn = i;
+                _placeTier = without[_placeColumn];
+                _placeIndex = index;
+            }
+            PotColumn c = _columns[_placeColumn];
+            if (_presenters == null) _presenters = GetComponent<BoatHullPresenterHost>();
+            heading = DrawnHull.HeadingOf(_presenters != null ? _presenters.Presenter : null, DirectionalBoatSprite.HeadingDegreesFromBow(transform.up));
+            Vector2 plan = DeckContainerPresenter.DeckOffsetToWorld(c.BaseLocalMeters, heading);
+            column = DrawnHull.RootOf(transform) + ForkMath.ProjectRigOffset(plan, c.BaseLocalMeters.z, IsoGround.CameraElevationDegrees);
+            pot = column + Vector2.up * (_placeTier * _step * IsoGround.HeightScale);
+            if (c.AlongHull) heading += 90f;   // held, its length lies across him
+            return true;
+        }
+
+        private BoatHullPresenterHost _presenters;
+        private float _step;
 
         // ---- IDeckLoad ----------------------------------------------------------------------------------
         public int PotsAboard => IsLive ? Mathf.Min(PlayerPotStacks.State.CountAt(_spotId), Capacity) : 0;
@@ -79,6 +110,7 @@ namespace HiddenHarbours.Boats
             _tiers = pot != null ? Mathf.Max(1, pot.ShoreTiers) : 1;
             transform.position = new Vector3(entry.Corner.x, entry.Corner.y, 0f);
             _middle = Middle(pot);
+            _pot = pot;
             if (enabled && gameObject.activeInHierarchy) PotStackSpots.Register(this);
         }
 
@@ -95,6 +127,24 @@ namespace HiddenHarbours.Boats
             float along = Mathf.Max(1, _entry.StacksPerRow) * (Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + gap);
             float inland = Mathf.Max(1, _entry.Rows) * (Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + gap);
             return _entry.Corner + 0.5f * (ax * along + ay * inland);
+        }
+
+        private PotStackDef _pot;
+
+        public bool TryPlace(int index, out Vector2 column, out Vector2 pot, out float heading)
+        {
+            column = pot = _middle;
+            heading = 90f;   // their length runs north and south
+            if (_pot == null || index < 0 || index >= Capacity) return false;
+            int stack = index / _tiers, row = stack / Mathf.Max(1, _entry.StacksPerRow), col = stack % Mathf.Max(1, _entry.StacksPerRow);
+            Vector2 plan = new Vector2(_pot.FootprintMeters.y, _pot.FootprintMeters.x);
+            Vector2 ax = _entry.RowRunsToward.normalized, ay = _entry.RowsStepToward.normalized;
+            const float gap = PotStackDef.BlockCellGapMeters;
+            Vector2 at = ax * ((col + 0.5f) * (Mathf.Abs(ax.x) * plan.x + Mathf.Abs(ax.y) * plan.y + gap))
+                       + ay * ((row + 0.5f) * (Mathf.Abs(ay.x) * plan.x + Mathf.Abs(ay.y) * plan.y + gap));
+            column = _entry.Corner + ForkMath.ProjectRigOffset(at, 0f, IsoGround.CameraElevationDegrees);
+            pot = column + Vector2.up * (index % _tiers * _pot.StepMeters * IsoGround.HeightScale);
+            return true;
         }
 
         public string SpotId => _entry.SpotId ?? "";

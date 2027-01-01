@@ -1053,12 +1053,16 @@ namespace HiddenHarbours.Art
 
         /// <summary>The share of a place's birds that sits (<see cref="GullSchedule.SettledShare"/>): the
         /// fine-day share, raised toward the fog's as the air thickens and toward the gale's as the wind
-        /// rises.</summary>
+        /// rises. A storm that is only laid over the picture (Core's LocalWeather) brings them down like any
+        /// other.</summary>
         private double SettledShare()
         {
             GullScheduleInputs now = _roster.NowInputs;
+            double storm = now.Storm;
+            if (LocalWeather.Active && GameServices.Environment != null)
+                storm = Math.Max(storm, LocalWeather.Shade(GameServices.Environment.Sample()).SeaState01);
             return GullSchedule.SettledShare(_tuning, _config.SettledFraction, _config.FogSettledFraction,
-                                             _config.GaleSettledFraction, now.Storm, now.Visibility);
+                                             _config.GaleSettledFraction, storm, now.Visibility);
         }
 
         // ── the splash the fish hear ────────────────────────────────────────────────────────────────

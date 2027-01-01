@@ -39,7 +39,7 @@ namespace HiddenHarbours.Art
         public float ValueAt(double gameTimeSeconds)
         {
             if (_visibility == null || _wind == null) return 0f;
-            return AmbientParticleMath.RainIntensity(_visibility.VisibilityAt(gameTimeSeconds),
+            return AmbientParticleMath.RainIntensity(_visibility.AirClarityAt(gameTimeSeconds),
                 _wind.WaveWindAt(gameTimeSeconds).SeaState01,
                 _baseline, _seaStateWeight, _visOnset, _visFull, _seaOnset);
         }

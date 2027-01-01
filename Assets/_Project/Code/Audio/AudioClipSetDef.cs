@@ -250,6 +250,10 @@ namespace HiddenHarbours.Audio
         [Tooltip("How the two rain beds are heard. The public set's values are the ones played.")]
         public RainAudioTuning Rain = new RainAudioTuning();
 
+        [Header("Director — thunder (after the lightning, by its distance)")]
+        [Tooltip("The thunder's takes and how it is heard. No takes: silent. The public set's values are the ones played.")]
+        public ThunderAudioTuning Thunder = new ThunderAudioTuning();
+
         [Header("Director — the hearth (a venue's fire, inside only, while the evening is on)")]
         [Tooltip("Where the fire is and how it is heard. The public set's values are the ones played.")]
         public HearthAudioTuning Hearth = new HearthAudioTuning();

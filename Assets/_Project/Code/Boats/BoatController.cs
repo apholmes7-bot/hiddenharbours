@@ -16,7 +16,7 @@ namespace HiddenHarbours.Boats
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(CapsuleCollider2D))]   // hull collider: bumps shore + dock pilings (cozy, no damage)
     [RequireComponent(typeof(BoatMooring))]         // the rope/mooring (tie-up vs drift) rides on every boat
-    public class BoatController : MonoBehaviour, IHullTrimSource, IHullAfloat
+    public class BoatController : MonoBehaviour, IHullTrimSource, IHullAfloat, IHullTurnedHome
     {
         /// <summary>Astern thrust as a fraction of ahead, like a real prop pushes backward weaker (~40%).</summary>
         public const float DefaultAsternFactor = 0.4f;
@@ -844,6 +844,23 @@ namespace HiddenHarbours.Boats
         /// Her drawn trim goes level AT ONCE with her way (a teleport arrives level).
         /// </summary>
         public void Stop() => Stop(levelAtOnce: true);
+
+        // ==== turned home in the fog (IHullTurnedHome) ======================================================
+
+        /// <inheritdoc/>
+        public bool LyingToAnchor => TryGetComponent(out BoatAnchor anchor) && anchor.IsHolding;
+
+        /// <inheritdoc/>
+        public float OffWindDegrees => _hull != null && _hull.HasSailPlan ? _hull.NoGoTrueWindDeg : 0f;
+
+        /// <inheritdoc/>
+        public void TakenInHand() => Autopilot.Disengage(AutopilotDisengage.LeftHelm);
+
+        /// <inheritdoc/>
+        public void HandedBack()
+        {
+            if (_throttle < 0f) _throttle = 0f;
+        }
 
         /// <summary>
         /// <see cref="Stop()"/>, saying how her drawn trim goes level. The physics is the same either way:

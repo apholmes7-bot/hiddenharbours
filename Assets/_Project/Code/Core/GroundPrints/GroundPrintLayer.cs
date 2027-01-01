@@ -47,11 +47,26 @@ namespace HiddenHarbours.Core
         private readonly GroundPrintRing _ring;
         private int _sweepCursor;
 
+        /// <summary>Where a wheel's newest mark is, so it can grow in its place.</summary>
+        private struct Trail { public int Slot; public Vector2 Tip; public float TipRise, TipWidth, TipAlong; public bool Broken; }
+        private readonly System.Collections.Generic.Dictionary<int, Trail> _trails = new System.Collections.Generic.Dictionary<int, Trail>(64);
+        private readonly int[] _changed = new int[Kept];
+        private const int Kept = 256;
+
+        /// <summary>Slots written since <see cref="TakeChanges"/>; more than fit = look at them all.</summary>
+        public int ChangedCount { get; private set; }
+        public bool ChangedOverflow => ChangedCount > Kept;
+        public int ChangedKept => Kept;
+        public int ChangedSlot(int index) => _changed[index];
+        public void TakeChanges() => ChangedCount = 0;
+
+        private void Changed(int slot) { if (ChangedCount < Kept) _changed[ChangedCount] = slot; ChangedCount++; }
+
         public GroundPrintLayer(int capacity) { _ring = new GroundPrintRing(capacity); }
 
         public GroundPrintRing Ring => _ring;
 
-        public void Clear() { _ring.Clear(); _sweepCursor = 0; }
+        public void Clear() { _ring.Clear(); _sweepCursor = 0; _trails.Clear(); ChangedCount = 0; }
 
         /// <summary>Put a signal's mark(s) on the ring. Returns how many were kept (0, 1, or 2 for a tyre pair).</summary>
         public int Accept(in GroundPrintMade m, IGroundPrintGround ground)
@@ -61,7 +76,47 @@ namespace HiddenHarbours.Core
                 Vector2 right = new Vector2(m.Heading.y, -m.Heading.x) * (m.GaugeMetres * 0.5f);
                 return AcceptOne(m.Position - right, m, ground) + AcceptOne(m.Position + right, m, ground);
             }
-            return AcceptOne(m.Position, m, ground);
+            return m.Kind == GroundPrintKind.Tire ? AcceptWheel(m, ground) : AcceptOne(m.Position, m, ground);
+        }
+
+        /// <summary>A wheel's mark, new or grown. Where the ground stops taking prints (boards, rock, water) the mark stops at the
+        /// tyre's last good place; where it changes (dirt to grass) a new one is begun there.</summary>
+        private int AcceptWheel(in GroundPrintMade m, IGroundPrintGround ground)
+        {
+            bool known = _trails.TryGetValue(m.TrailId, out Trail trail);
+            GroundSurface surface = ground.SurfaceAt(m.To);
+            if (surface == GroundSurface.None || ground.IsWashed(m.To, m.GameTime))
+            {
+                trail.Broken = true;
+                _trails[m.TrailId] = trail;
+                return 0;
+            }
+            var print = new GroundPrint
+            {
+                Position = m.Position, Heading = m.Heading, LengthMetres = m.LengthMetres, WidthMetres = m.WidthMetres,
+                Kind = m.Kind, Surface = surface, MadeAt = m.GameTime, TrailId = m.TrailId, Torn = m.Torn,
+                From = m.From, To = m.To, RiseFrom = m.RiseFromMetres, RiseTo = m.RiseToMetres, WidthFrom = m.WidthFromMetres, Along = m.AlongMetres,
+            };
+            bool there = known && !trail.Broken && _ring[trail.Slot].Alive && _ring[trail.Slot].TrailId == m.TrailId;
+            bool same = there && m.Grows && _ring[trail.Slot].Surface == surface;
+            if (same) Start(ref print, _ring[trail.Slot].From, _ring[trail.Slot].RiseFrom, _ring[trail.Slot].WidthFrom, _ring[trail.Slot].Along);
+            else if (known && trail.Broken) Start(ref print, m.To, m.RiseToMetres, m.WidthMetres, m.AlongMetres + m.LengthMetres);
+            else if (known && m.Grows) Start(ref print, trail.Tip, trail.TipRise, trail.TipWidth, trail.TipAlong);
+            if (same) { _ring[trail.Slot] = print; _ring[trail.Slot].Alive = true; }
+            else trail.Slot = _ring.Add(print);
+            Changed(trail.Slot);
+            trail.Tip = m.To; trail.TipRise = m.RiseToMetres; trail.TipWidth = m.WidthMetres;
+            trail.TipAlong = print.Along + print.LengthMetres; trail.Broken = false;
+            _trails[m.TrailId] = trail;
+            return 1;
+        }
+
+        private static void Start(ref GroundPrint print, Vector2 from, float rise, float width, float along)
+        {
+            Vector2 way = print.To - from;
+            print.From = from; print.RiseFrom = rise; print.WidthFrom = width; print.Along = along;
+            print.LengthMetres = way.magnitude; print.Position = (from + print.To) * 0.5f;
+            if (print.LengthMetres > 0f) print.Heading = way / print.LengthMetres;
         }
 
         private int AcceptOne(Vector2 at, in GroundPrintMade m, IGroundPrintGround ground)
@@ -69,7 +124,7 @@ namespace HiddenHarbours.Core
             GroundSurface surface = ground.SurfaceAt(at);
             if (surface == GroundSurface.None) return 0;
             if (ground.IsWashed(at, m.GameTime)) return 0;   // wading: the water takes no print
-            _ring.Add(new GroundPrint
+            Changed(_ring.Add(new GroundPrint
             {
                 Position = at,
                 Heading = m.Heading,
@@ -78,7 +133,7 @@ namespace HiddenHarbours.Core
                 Kind = m.Kind,
                 Surface = surface,
                 MadeAt = m.GameTime,
-            });
+            }));
             return 1;
         }
 
@@ -100,6 +155,7 @@ namespace HiddenHarbours.Core
                     (GroundPrintMath.IsGone(p.MadeAt, now, lifetimeSeconds) || ground.IsWashed(p.Position, now)))
                 {
                     p.Alive = false;
+                    Changed(_sweepCursor);
                     killed++;
                 }
                 _sweepCursor++;

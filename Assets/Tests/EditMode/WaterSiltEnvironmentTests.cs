@@ -80,7 +80,7 @@ namespace HiddenHarbours.Tests.EditMode
             Wet(_env);
             float[] d = RingDials();
             EnvironmentSample now = _env.Sample();
-            float rings = AmbientParticleMath.RainIntensity(now.Visibility, now.SeaState01, d[0], d[1], d[2], d[3], d[4]);
+            float rings = AmbientParticleMath.RainIntensity(now.AirClarity, now.SeaState01, d[0], d[1], d[2], d[3], d[4]);
             Assert.Greater(rings, 0f, "precondition: the rings are raining now");
             var rain = new WaterRainSignal();
             rain.Bind(_env, _env, d[0], d[1], d[2], d[3], d[4]);

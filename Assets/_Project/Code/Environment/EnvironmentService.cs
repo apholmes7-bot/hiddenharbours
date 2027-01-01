@@ -166,7 +166,7 @@ namespace HiddenHarbours.Environment
             Vector2 current = CurrentModel.SampleCurrent(
                 t, WeatherSeeds, _config.SecondsPerHour, _channelAxis, _currentFactor, rate, _activeCurrentProfile);
 
-            return new EnvironmentSample(wind, current, tide, sea, vis, sea01);
+            return new EnvironmentSample(wind, current, tide, sea, vis, sea01, WeatherModel.AirClarity(t, WeatherSeeds, _config));
         }
 
         /// <summary>A named region's own wind, whichever region the player stands in: the joined asset where it
@@ -196,6 +196,10 @@ namespace HiddenHarbours.Environment
 #endif
             return new WaveWindSample(wind, WeatherModel.SeaState01(wind.magnitude));
         }
+
+        /// <summary>The air the rain is made of at any time: a water type's silt reads the rains past by it.</summary>
+        public float AirClarityAt(double gameTimeSeconds) =>
+            _config == null ? 1f : WeatherModel.AirClarity(gameTimeSeconds, WeatherSeeds, _config);
 
         /// <summary>Past visibility for a water type's silt (ADR 0027 #7). The same <see cref="WeatherModel"/>
         /// fog law <see cref="Sample"/> reads, asked at any time; fog stays the pure sim (the dev storm

@@ -936,7 +936,7 @@ namespace HiddenHarbours.Art
             // colour (so it stays out of MoodFloatNames - no double-drive). _Chop == SeaState01 today but is a
             // distinct retunable knob, so we pass s.SeaState01 directly, not the pushed _Chop. Visual only.
             float rainIntensity = AmbientParticleMath.RainIntensity(
-                s.Visibility, s.SeaState01, _rainBaselineIntensity, _rainSeaStateWeight,
+                s.AirClarity, s.SeaState01, _rainBaselineIntensity, _rainSeaStateWeight,
                 _rainVisOnset, _rainVisFull, _rainSeaOnset);
             rainIntensity = LocalWeather.Rain(rainIntensity);   // and a local squall's own rain, as the drops do
             _mpb.SetFloat(IdRainIntensity, rainIntensity);

@@ -32,7 +32,7 @@ namespace HiddenHarbours.Player
     /// board reach, that press boards instead. Step a metre off the boat and the spot is yours again.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class WetBucketPoint : MonoBehaviour, IInteractable
+    public sealed class WetBucketPoint : MonoBehaviour, IInteractable, IHandAct
     {
         [Tooltip("Stable id — the art highlight matches on it, and it is the resolver's last tie-break. " +
                  "Must be unique among live interactables (a second seawater spot needs its own).")]
@@ -45,8 +45,6 @@ namespace HiddenHarbours.Player
         [Tooltip("Require the player to be FACING the spot. Off (the pre-verb behaviour): being in reach " +
                  "is enough, which is right for something you operate by standing at it.")]
         [SerializeField] private bool _requiresFacing;
-
-        private ClamBucket _bucket;
 
         // ---- the interact seam (M2-39) -------------------------------------------------------
 
@@ -85,17 +83,49 @@ namespace HiddenHarbours.Player
         public string VerbLabel => "Use the seawater";
 
         /// <inheritdoc/>
-        public void Interact(in InteractActor actor) => Toggle();
+        public void Interact(in InteractActor actor) => Toggle(BucketOf(actor));
+
+        /// <summary>His hand to the barrel when the press will change anything; otherwise it only says why not.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            if (!WouldChange(BucketOf(actor), out StorageMode target)) return false;
+            // To the rim on his side of it: a barrel is stood at, not in.
+            Vector2 rim = Vector2.MoveTowards(WorldPosition, actor.Position, _rimMeters);
+            reach = new HandReach(target == StorageMode.Live ? HandMove.Take : HandMove.Put, HandPlace.Waist, rim, comesUp: true);
+            return true;
+        }
+
+        [Tooltip("From the middle of the barrel to its rim (m), where his hand goes.")]
+        [SerializeField, Min(0f)] private float _rimMeters = 0.4f;
+
+        private static bool WouldChange(ClamBucket bucket, out StorageMode target)
+        {
+            target = StorageMode.Ambient;
+            if (bucket == null) return false;
+            bool wet = false;
+            for (int i = 0; i < bucket.Items.Count; i++)
+            {
+                CatchItem it = bucket.Items[i];
+                if (it.Category != FishCategory.Shellfish) continue;
+                if (it.Freshness.Mode == StorageMode.Ambient) { target = StorageMode.Live; return true; }
+                wet |= it.Freshness.Mode == StorageMode.Live;
+            }
+            return wet;
+        }
+
+        // The clams are on the body whose hands these are.
+        private static ClamBucket BucketOf(in InteractActor actor)
+            => HandActs.HandsOf(actor) is Component his && his.TryGetComponent(out ClamBucket bucket) ? bucket : null;
 
         private void OnEnable() => Interactables.Register(this);
         private void OnDisable() => Interactables.Unregister(this);
 
         /// <summary>Wet the shellfish (Live) or tip the water out (Ambient) — whichever applies.
         /// Public so tests drive it without input.</summary>
-        public void Toggle()
+        public void Toggle(ClamBucket bucket)
         {
-            _bucket ??= FindAnyObjectByType<ClamBucket>();
-            if (_bucket == null || _bucket.UsedUnits == 0)
+            if (bucket == null || bucket.UsedUnits == 0)
             {
                 EventBus.Publish(new DevNotice("Nothing in the bucket to keep."));
                 return;
@@ -103,7 +133,7 @@ namespace HiddenHarbours.Player
 
             // Wet if ANY shellfish is still dry (ambient); otherwise tip the water out.
             bool anyDryShellfish = false;
-            var items = _bucket.Items;
+            var items = bucket.Items;
             for (int i = 0; i < items.Count; i++)
                 if (items[i].Category == FishCategory.Shellfish &&
                     items[i].Freshness.Mode == StorageMode.Ambient) { anyDryShellfish = true; break; }
@@ -137,8 +167,8 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            _bucket.Clear();
-            for (int i = 0; i < next.Count; i++) _bucket.TryAdd(next[i]);
+            bucket.Clear();
+            for (int i = 0; i < next.Count; i++) bucket.TryAdd(next[i]);
 
             EventBus.Publish(new DevNotice(target == StorageMode.Live
                 ? $"You wet the bucket — {changed} shellfish will keep alive."

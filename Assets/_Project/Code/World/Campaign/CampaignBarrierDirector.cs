@@ -21,7 +21,7 @@ namespace HiddenHarbours.World
     /// <para>Self-installing and scene-free, like the other World directors. With no save service
     /// (a fixture, the shell) every wall is down.</para>
     /// </summary>
-    public sealed class CampaignBarrierDirector : MonoBehaviour
+    public sealed partial class CampaignBarrierDirector : MonoBehaviour
     {
         /// <summary>The Resources folder every wall asset lives in.</summary>
         public const string ResourcesFolder = "CampaignBarriers";
@@ -79,6 +79,8 @@ namespace HiddenHarbours.World
             if (Instance == null) Instance = this;
             if (_walls.Length == 0)
                 Take(Resources.LoadAll<CampaignBarrierDef>(ResourcesFolder));
+            _fogs = Resources.LoadAll<FogBankDef>(ResourcesFolder);
+            _clearings = Resources.LoadAll<WeatherClearingDef>(ResourcesFolder);
         }
 
         /// <summary>Put the walls in id order, so which wall is walked first never depends on how the
@@ -102,7 +104,14 @@ namespace HiddenHarbours.World
             if (Instance == this) Instance = null;
         }
 
-        private void OnDisable() => Release();
+        private void OnEnable() => EventBus.Subscribe<WeatherClearingRequested>(OnClearingRequested);
+
+        private void OnDisable()
+        {
+            EventBus.Unsubscribe<WeatherClearingRequested>(OnClearingRequested);
+            EndClearing(false);
+            Release();
+        }
 
         /// <summary>Replace the walls (fixtures). The committed set comes from Resources.</summary>
         public void LoadWalls(params CampaignBarrierDef[] walls)
@@ -131,6 +140,8 @@ namespace HiddenHarbours.World
         public void Step()
         {
             CampaignBarrierDef first = FindStanding();
+            WatchTheGate(first);
+            if (StepClearing()) return;
             Transform at = null;
             Component hull = null;
             if (first != null)
@@ -150,6 +161,15 @@ namespace HiddenHarbours.World
             }
             Rigidbody2D body = hull != null && _body != null && _body.bodyType == RigidbodyType2D.Dynamic
                 ? _body : null;
+            FogBankDef fog = FogHere(GameServices.CurrentRegionId);
+            if (fog != null)
+            {
+                Standing = first;
+                StepFog(fog, at, hull, body, Time.fixedDeltaTime);
+                _shading = true;
+                return;
+            }
+            if (_fogDrawn) { ReleaseFog(); LocalWeather.Clear(); }
             Vector2 velocity = body != null ? body.linearVelocity : Vector2.zero;
 
             // A region may stand several walls (an island ringed on every side). Each one pushes on its
@@ -224,13 +244,18 @@ namespace HiddenHarbours.World
                 if (!string.IsNullOrEmpty(wall.Line) && now >= _nextLineAt[wallIndex])
                 {
                     _nextLineAt[wallIndex] = now + wall.LineCooldownSeconds;
-                    LinesSpoken++;
-                    EventBus.Publish(new AmbientSpeechRequested(
-                        AmbientSpeechId.Next(), at, new Vector3(0f, BubbleHeightMetres, 0f),
-                        speakerId: null, speakerName: null, line: wall.Line, voiceId: null,
-                        kind: AmbientSpeechKind.InnerVoice));
+                    Think(at, wall.Line);
                 }
             }
+        }
+
+        private void Think(Transform at, string line)
+        {
+            LinesSpoken++;
+            EventBus.Publish(new AmbientSpeechRequested(
+                AmbientSpeechId.Next(), at, new Vector3(0f, BubbleHeightMetres, 0f),
+                speakerId: null, speakerName: null, line: line, voiceId: null,
+                kind: AmbientSpeechKind.InnerVoice));
         }
 
         private CampaignBarrierDef FindStanding()
@@ -250,6 +275,7 @@ namespace HiddenHarbours.World
         {
             if (_shading) LocalWeather.Clear();
             _shading = false;
+            ReleaseFog();
             Standing = null;
             Storm01 = 0f;
             Look01 = 0f;

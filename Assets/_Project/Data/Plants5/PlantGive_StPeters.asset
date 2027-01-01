@@ -1,0 +1,205 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de92573f5b33781814463291e80ba2bf, type: 3}
+  m_Name: PlantGive_StPeters
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PlantGiveDef
+  Id: plant_give.st_peters
+  FullSpeed: 6
+  SpeedCurve: 0.8
+  PersonWeight: 0.6
+  MachineWeight: 1
+  FootHalfWidth: 0.2
+  PersonHeight: 1.7
+  Reach: 0.45
+  ReachAtSpeed: 0.75
+  Parting: 0.55
+  CoversPersonTo: 0.9
+  CoversMachineTo: 0.6
+  RaggedEdge: 0.15
+  PersonPressShare: 0.4
+  PersonPressSeconds: 1.6
+  MachinePressSeconds: 6
+  PatchColumns: 4
+  WorkRadius: 22
+  SceneBushes:
+  - BeakedHazelnut
+  - Meadowsweet
+  SceneBushLean: 5
+  SlowEaseSeconds: 0.35
+  Kinds:
+  - Name: Tall flowers
+    Species:
+    - Lupin
+    - Fireweed
+    - Goldenrod
+    - QueenAnne
+    - BlueFlag
+    Swing: 0.55
+    Period: 1.15
+    Settle: 1
+    Nod: 0.15
+    Press: 0.65
+    PressTime: 1
+    SlowsOnFoot: 0.12
+    SlowsMachines: 0.07
+    LeavesPerMetre: 0
+  - Name: Low flowers
+    Species:
+    - OxeyeDaisy
+    - Buttercup
+    - LadySlipper
+    Swing: 0.55
+    Period: 1.15
+    Settle: 1
+    Nod: 0.15
+    Press: 0.65
+    PressTime: 1
+    SlowsOnFoot: 0
+    SlowsMachines: 0
+    LeavesPerMetre: 0
+  - Name: Ferns
+    Species:
+    - OstrichFern
+    - Bracken
+    - SweetFern
+    Swing: 0.32
+    Period: 0.8
+    Settle: 0.55
+    Nod: 0.8
+    Press: 0.6
+    PressTime: 1
+    SlowsOnFoot: 0.13
+    SlowsMachines: 0.08
+    LeavesPerMetre: 0
+  - Name: Low grass
+    Species:
+    - MeadowGrass
+    - BlackRush
+    - SaltmeadowHay
+    Swing: 0.28
+    Period: 0.45
+    Settle: 0.35
+    Nod: 0.1
+    Press: 0.7
+    PressTime: 1.3
+    SlowsOnFoot: 0
+    SlowsMachines: 0
+    LeavesPerMetre: 0
+  - Name: Tall grass and reeds
+    Species:
+    - Timothy
+    - SoftRush
+    - TussockSedge
+    - Threesquare
+    - MarramGrass
+    - Cordgrass
+    - Cattail
+    Swing: 0.28
+    Period: 0.45
+    Settle: 0.35
+    Nod: 0.1
+    Press: 0.7
+    PressTime: 1.3
+    SlowsOnFoot: 0.12
+    SlowsMachines: 0.07
+    LeavesPerMetre: 0
+  - Name: Ground cover
+    Species:
+    - Bunchberry
+    - BogCranberry
+    - LowbushBlueberry
+    - CommonJuniper
+    - MarshMarigold
+    - BeachPea
+    - Glasswort
+    Swing: 0.06
+    Period: 0.35
+    Settle: 0.25
+    Nod: 0.3
+    Press: 0.35
+    PressTime: 0.7
+    SlowsOnFoot: 0
+    SlowsMachines: 0
+    LeavesPerMetre: 0
+  - Name: Low bushes
+    Species:
+    - SheepLaurel
+    - Rhodora
+    - BlackHuckleberry
+    - Leatherleaf
+    - SweetGale
+    - Meadowsweet
+    - Steeplebush
+    Swing: 0.18
+    Period: 0.5
+    Settle: 0.4
+    Nod: 0.3
+    Press: 0.45
+    PressTime: 0.7
+    SlowsOnFoot: 0.15
+    SlowsMachines: 0.1
+    LeavesPerMetre: 0
+  - Name: Rose and berry bushes
+    Species:
+    - WildRose
+    - Raspberry
+    - Bayberry
+    Swing: 0.16
+    Period: 0.26
+    Settle: 0.45
+    Nod: 0.25
+    Press: 0.15
+    PressTime: 0.6
+    SlowsOnFoot: 0.38
+    SlowsMachines: 0.36
+    LeavesPerMetre: 3
+  - Name: Tall bushes
+    Species:
+    - BeakedHazelnut
+    - PussyWillow
+    - RedElderberry
+    - RedOsierDogwood
+    - Serviceberry
+    - SpeckledAlder
+    - StaghornSumac
+    - WildRaisin
+    - WinterberryHolly
+    Swing: 0.18
+    Period: 0.34
+    Settle: 0.5
+    Nod: 0.2
+    Press: 0.08
+    PressTime: 0.6
+    SlowsOnFoot: 0.45
+    SlowsMachines: 0.42
+    LeavesPerMetre: 4
+  Trunks:
+  - Picture: RedSpruce_mature
+    HalfWidth: 0.2
+  - Picture: BlackSpruce_mature
+    HalfWidth: 0.11
+  - Picture: BalsamFir_mature
+    HalfWidth: 0.17
+  - Picture: WhitePine_mature
+    HalfWidth: 0.36
+  - Picture: WhiteCedar_mature
+    HalfWidth: 0.19
+  - Picture: Tamarack_mature
+    HalfWidth: 0.17
+  - Picture: WhiteBirch_mature
+    HalfWidth: 0.16
+  - Picture: RedMaple_mature
+    HalfWidth: 0.23
+  - Picture: RedOak_mature
+    HalfWidth: 0.33
+  - Picture: TremblingAspen_mature
+    HalfWidth: 0.14

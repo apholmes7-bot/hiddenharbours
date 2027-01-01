@@ -11,7 +11,7 @@ namespace HiddenHarbours.Art
     /// enough for a 0.28 m boot at the game's pixel density would cost megabytes of texture memory per
     /// region (St Peters is ~760 x 520 m), would need a render-to-texture pass per print, and could not
     /// age each print on its own clock. A fixed ring of quads costs four vertices a print
-    /// (<see cref="GroundPrintSettings.Capacity"/> 2048 = 8192 vertices, ~200 KB), one tiny generated
+    /// (<see cref="GroundPrintSettings.Capacity"/> 8192 = 32768 vertices, ~800 KB), one tiny generated
     /// texture, one draw call, and fades for free because strength is a function of the clock.
     /// Mobile-safe: no RT, no instancing requirement, no per-frame allocation.</para>
     ///
@@ -34,15 +34,23 @@ namespace HiddenHarbours.Art
         private Material _material;
         private Texture2D _texture;
         private MeshRenderer _renderer;
-        private Vector3[] _vertices;
-        private Color32[] _colours;
-        private Vector2[] _uvs;
+        private Corner[] _corners;
+        private Bounds _drawn;
+        private bool _anyDrawn;
         private string _regionId;
-        private bool _dirty;
+        private int _redrawAt;   // the slow tick's pass over the whole layer, so far
         private float _nextSlowTick;
         private float _shapeHalfTexel;
         private bool _linearColourSpace;
         private int _atlasColumns = 1;
+
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        private struct Corner
+        {
+            public Vector3 At; public Color32 Colour; public Vector2 Uv;
+            public Corner(Vector2 at, Color32 colour, Vector2 uv) { At = at; Colour = colour; Uv = uv; }
+        }
+        private const MeshUpdateFlags NoChecks = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices;
 
         /// <summary>The live host, or null until the first print is kept.</summary>
         public static GroundPrintRenderer Instance => s_instance;
@@ -94,9 +102,8 @@ namespace HiddenHarbours.Art
 
             int capacity = Mathf.Max(1, s.Capacity);
             _layer = new GroundPrintLayer(capacity);
-            _vertices = new Vector3[capacity * 4];
-            _colours = new Color32[capacity * 4];
-            _uvs = new Vector2[capacity * 4];
+            _corners = new Corner[capacity * 4];
+            _redrawAt = capacity;
             var indices = new int[capacity * 6];
             for (int q = 0; q < capacity; q++)
             {
@@ -108,9 +115,10 @@ namespace HiddenHarbours.Art
             _mesh = new Mesh { name = "GroundPrints", hideFlags = HideFlags.DontSave };
             _mesh.indexFormat = capacity * 4 > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16;
             _mesh.MarkDynamic();
-            _mesh.SetVertices(_vertices);
-            _mesh.SetColors(_colours);
-            _mesh.SetUVs(0, _uvs);
+            _mesh.SetVertexBufferParams(capacity * 4, new VertexAttributeDescriptor(VertexAttribute.Position),
+                new VertexAttributeDescriptor(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4),
+                new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2));
+            Upload(0, capacity);
             _mesh.SetIndices(indices, MeshTopology.Triangles, 0, false);
 
             // One atlas column per ground style (its breakup baked in), read once here: an edit to a
@@ -136,7 +144,7 @@ namespace HiddenHarbours.Art
         private void Accept(in GroundPrintMade m)
         {
             CheckRegion();
-            if (_layer.Accept(m, s_ground) > 0) _dirty = true;
+            _layer.Accept(m, s_ground);
         }
 
         private void CheckRegion()
@@ -145,7 +153,10 @@ namespace HiddenHarbours.Art
             if (string.Equals(region, _regionId, System.StringComparison.Ordinal)) return;
             _regionId = region;
             _layer.Clear();
-            _dirty = true;
+            System.Array.Clear(_corners, 0, _corners.Length);
+            Upload(0, _layer.Ring.Capacity);
+            _redrawAt = _layer.Ring.Capacity;
+            _anyDrawn = false;
         }
 
         private void LateUpdate()
@@ -163,84 +174,101 @@ namespace HiddenHarbours.Art
                 _nextSlowTick = Time.unscaledTime + s.SlowTickRealSeconds;
                 CheckRegion();
                 _layer.Sweep(now, lifetime, s_ground, s.TideChecksPerTick);
-                _dirty = true;   // the fade steps are re-read from the clock
+                if (_redrawAt >= _layer.Ring.Capacity) _redrawAt = 0;   // the fade steps are re-read from the clock
             }
-            if (_dirty)
+
+            // What was laid, grown or washed away since the last frame, at once; the fade of all the rest a slice at a time.
+            float pixel = GameServices.WorldUnitsPerRenderedPixel;
+            if (_layer.ChangedOverflow) _redrawAt = 0;
+            for (int i = 0, n = Mathf.Min(_layer.ChangedCount, _layer.ChangedKept); i < n; i++)
             {
-                _dirty = false;
-                Rebuild(now, lifetime, s);
+                int slot = _layer.ChangedSlot(i);
+                Redraw(slot, now, lifetime, pixel, s);
+                Upload(slot, 1);
             }
+            bool changed = _layer.ChangedCount > 0;
+            _layer.TakeChanges();
+            if (_redrawAt < _layer.Ring.Written)
+            {
+                int first = _redrawAt, last = Mathf.Min(_layer.Ring.Written, first + Mathf.Max(1, s.RedrawnPerFrame));
+                for (int slot = first; slot < last; slot++) Redraw(slot, now, lifetime, pixel, s);
+                Upload(first, last - first);
+                _redrawAt = last;
+            }
+            else _redrawAt = _layer.Ring.Capacity;
+            if (changed) _mesh.bounds = _drawn;
         }
 
-        private void Rebuild(double now, double lifetime, in GroundPrintSettings s)
+        private void Redraw(int slot, double now, double lifetime, float pixel, in GroundPrintSettings s)
         {
             GroundPrintRing ring = _layer.Ring;
-            float pixel = GameServices.WorldUnitsPerRenderedPixel;
-            int written = ring.Written;
-            for (int q = 0; q < ring.Capacity; q++)
+            int v = slot * 4;
+            ref GroundPrint p = ref ring[slot];
+            float strength = 0f;
+            GroundPrintSurfaceStyle style = default;
+            int column = 0;
+            if (slot < ring.Written && p.Alive && s.TryGetStyle(p.Surface, out style, out column))
+                strength = GroundPrintMath.StyledStrength(p.MadeAt, now, lifetime, s.FadeExponent, s.FadeSteps, style.StartStrengthFor(p.Kind));
+            if (strength <= 0f)
             {
-                int v = q * 4;
-                if (q >= written) { Collapse(v); continue; }
-                ref GroundPrint p = ref ring[q];
-                if (!p.Alive || !s.TryGetStyle(p.Surface, out GroundPrintSurfaceStyle style, out int column))
-                {
-                    Collapse(v);
-                    continue;
-                }
-                float strength = GroundPrintMath.StyledStrength(p.MadeAt, now, lifetime, s.FadeExponent,
-                                                                s.FadeSteps, style.StartStrengthFor(p.Kind));
-                if (strength <= 0f)
-                {
-                    Collapse(v);
-                    continue;
-                }
-                WriteQuad(v, p, strength, style.TintFor(p.Kind), Mathf.Min(column, _atlasColumns - 1), pixel, s);
+                for (int k = 0; k < 4; k++) _corners[v + k] = default;
+                return;
             }
-            _mesh.SetVertices(_vertices);
-            _mesh.SetColors(_colours);
-            _mesh.SetUVs(0, _uvs);
-            _mesh.RecalculateBounds();
-        }
-
-        private void Collapse(int v)
-        {
-            for (int k = 0; k < 4; k++) { _vertices[v + k] = Vector3.zero; _colours[v + k] = default; }
+            WriteQuad(v, p, strength, style.TintFor(p.Kind), Mathf.Min(column, _atlasColumns - 1), pixel, s);
         }
 
         private void WriteQuad(int v, in GroundPrint p, float strength, Color tint, int column, float pixel, in GroundPrintSettings s)
         {
-            Vector2 f = GroundPrintMath.SnapHeading(p.Heading, s.HeadingSteps);
-            Vector2 r = new Vector2(f.y, -f.x);
-            Vector2 c = GroundPrintMath.SnapToPixel(p.Position, pixel);
-            Vector2 along = f * (p.LengthMetres * 0.5f);
-            Vector2 across = r * (p.WidthMetres * 0.5f);
-            _vertices[v] = c - along - across;
-            _vertices[v + 1] = c + along - across;
-            _vertices[v + 2] = c + along + across;
-            _vertices[v + 3] = c - along + across;
-
-            // The tint is sRGB data; a raw mesh's vertex colour is not converted for a linear project.
-            var colour = (Color32)GroundPrintMath.InkColour(tint, strength, _linearColourSpace);
-            for (int k = 0; k < 4; k++) _colours[v + k] = colour;
-
-            // This ground's atlas column: boot in its left half, tread in its right half.
-            float colW = 1f / _atlasColumns, colU = column * colW;
-            float u0, u1, v1;
-            if (p.Kind == GroundPrintKind.TirePair)
+            bool wheel = p.Kind == GroundPrintKind.Tire;
+            Vector2 from, to, acrossFrom, acrossTo;
+            if (wheel)
             {
-                u0 = colU + colW * 0.5f + _shapeHalfTexel; u1 = colU + colW - _shapeHalfTexel;
-                v1 = s.TreadRepeatMetres > 0f ? p.LengthMetres / s.TreadRepeatMetres : 1f;
+                // Drawn from place to place, not on the pixel grid: the pieces of one trail meet, and the last one meets the tyre.
+                Vector2 r = new Vector2(p.Heading.y, -p.Heading.x);
+                from = p.From + Vector2.up * p.RiseFrom; to = p.To + Vector2.up * p.RiseTo;
+                acrossFrom = r * (p.WidthFrom * 0.5f); acrossTo = r * (p.WidthMetres * 0.5f);
             }
             else
             {
-                u0 = colU + _shapeHalfTexel; u1 = colU + colW * 0.5f - _shapeHalfTexel; v1 = 1f;
-                if (p.Kind == GroundPrintKind.FootLeft) { float t = u0; u0 = u1; u1 = t; }   // mirror the left boot
+                Vector2 f = GroundPrintMath.SnapHeading(p.Heading, s.HeadingSteps);
+                Vector2 c = GroundPrintMath.SnapToPixel(p.Position, pixel);
+                Vector2 along = f * (p.LengthMetres * 0.5f);
+                from = c - along; to = c + along;
+                acrossFrom = acrossTo = new Vector2(f.y, -f.x) * (p.WidthMetres * 0.5f);
             }
-            _uvs[v] = new Vector2(u0, 0f);
-            _uvs[v + 1] = new Vector2(u0, v1);
-            _uvs[v + 2] = new Vector2(u1, v1);
-            _uvs[v + 3] = new Vector2(u1, 0f);
+
+            // The tint is sRGB data; a raw mesh's vertex colour is not converted for a linear project.
+            var colour = (Color32)GroundPrintMath.InkColour(tint, strength, _linearColourSpace);
+
+            // This ground's atlas column: boot in its left half, tread in its right half; in the second set of columns the
+            // narrow knobbly tyre and the scraping one.
+            float colW = 0.5f / _atlasColumns, colU = column * colW, v0 = 0f, v1 = 1f;
+            bool right = p.Kind == GroundPrintKind.TirePair;
+            if (wheel)
+            {
+                bool knobby = !p.Torn && p.WidthMetres <= s.KnobbyTireMetres;
+                right = !knobby;
+                if (knobby || p.Torn) colU += 0.5f;
+            }
+            float u0 = colU + (right ? colW * 0.5f : 0f) + _shapeHalfTexel, u1 = colU + (right ? colW : colW * 0.5f) - _shapeHalfTexel;
+            if (GroundPrintSurfaceStyle.IsTire(p.Kind) && s.TreadRepeatMetres > 0f)
+            {
+                v0 = wheel ? Mathf.Repeat(p.Along, s.TreadRepeatMetres) / s.TreadRepeatMetres : 0f;
+                v1 = v0 + p.LengthMetres / s.TreadRepeatMetres;
+            }
+            if (p.Kind == GroundPrintKind.FootLeft) { float t = u0; u0 = u1; u1 = t; }   // mirror the left boot
+            _corners[v] = new Corner(from - acrossFrom, colour, new Vector2(u0, v0));
+            _corners[v + 1] = new Corner(to - acrossTo, colour, new Vector2(u0, v1));
+            _corners[v + 2] = new Corner(to + acrossTo, colour, new Vector2(u1, v1));
+            _corners[v + 3] = new Corner(from + acrossFrom, colour, new Vector2(u1, v0));
+            Vector2 middle = (from + to) * 0.5f;
+            float reach = p.LengthMetres + p.WidthMetres + p.WidthFrom;
+            var box = new Bounds(middle, new Vector3(reach, reach, 0f));
+            if (_anyDrawn) _drawn.Encapsulate(box); else { _drawn = box; _anyDrawn = true; }
         }
+
+        private void Upload(int firstSlot, int slots) =>
+            _mesh.SetVertexBufferData(_corners, firstSlot * 4, firstSlot * 4, slots * 4, 0, NoChecks);
 
         private void OnDestroy()
         {

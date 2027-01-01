@@ -13,7 +13,14 @@ namespace HiddenHarbours.Core
         public readonly Vector2 CurrentVector;  // tidal current "set", m/s
         public readonly float   TideHeight;     // metres relative to chart datum
         public readonly SeaState SeaState;      // STEPPED canon scale — gameplay gates + the HUD readout
-        public readonly float   Visibility;     // 0 (thick fog) .. 1 (clear)
+        public readonly float   Visibility;     // 0 (thick fog) .. 1 (clear): how far he can see
+
+        /// <summary>How clear the air is that makes the cloud, the rain and the thunder, 0 (thick) .. 1 (clear). Not how
+        /// far he can see: thick air is a haze at most, and fog comes by <see cref="FogDaySettings"/>.</summary>
+        public readonly float AirClarity;
+
+        /// <summary>What dims the sky and hides the sun: the thick air, or the fog.</summary>
+        public float SkyClarity => Mathf.Min(AirClarity, Visibility);
 
         /// <summary>
         /// The CONTINUOUS sea-state axis, 0 (glass) .. 1 (storm) — the smooth counterpart of
@@ -28,12 +35,20 @@ namespace HiddenHarbours.Core
         public EnvironmentSample(Vector2 windVector, Vector2 currentVector,
                                  float tideHeight, SeaState seaState, float visibility,
                                  float seaState01)
+            : this(windVector, currentVector, tideHeight, seaState, visibility, seaState01, visibility)
+        {
+        }
+
+        public EnvironmentSample(Vector2 windVector, Vector2 currentVector,
+                                 float tideHeight, SeaState seaState, float visibility,
+                                 float seaState01, float airClarity)
         {
             WindVector = windVector;
             CurrentVector = currentVector;
             TideHeight = tideHeight;
             SeaState = seaState;
             Visibility = visibility;
+            AirClarity = airClarity;
             SeaState01 = Mathf.Clamp01(seaState01);
         }
 

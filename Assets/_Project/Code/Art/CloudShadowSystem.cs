@@ -140,7 +140,7 @@ namespace HiddenHarbours.Art
             if (wind == null) { _heldWind.Wind = weather.WindVector; wind = _heldWind; }
             double seconds = clock.TotalSeconds;
             float cover = CloudShadowMath.Cover(_def, environment.WorldSeed, seconds,
-                CloudShadowMath.Overcast(weather.Visibility, weather.SeaState01, _day));
+                CloudShadowMath.Overcast(weather.SkyClarity, weather.SeaState01, _day));
             Prepare(camera, new CloudShadowFrame(environment.WorldSeed, seconds, wind, cover, Shader.GetGlobalFloat(SunElevationId)));
         }
 

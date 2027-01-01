@@ -181,7 +181,7 @@ namespace HiddenHarbours.Art
             if (env != null)
             {
                 EnvironmentSample s = env.Sample();
-                visibility = s.Visibility;
+                visibility = s.SkyClarity;   // cloud dims the day, and so does fog
                 seaState01 = s.SeaState01;
             }
 
@@ -216,8 +216,9 @@ namespace HiddenHarbours.Art
             // Live cast-shadow strength: the sun being up folded with the live weather (overcast/storm
             // fades it). Computed here — where the real weather already is — and published as a global so
             // SpriteShadow gets a true weather source without each caster re-reading the sim (rule 4/7).
-            float weatherDim     = DayNightMath.WeatherDim(visibility, seaState01, _profile);
-            float shadowStrength = DayNightMath.ShadowStrength(hour, sunrise, sunset, weatherDim, overcastFades);
+            // The cloud is the one he SEES, so a storm drawn over the region (LocalWeather) hides the sun too.
+            float sunCover       = env != null ? CloudShadowMath.SunCover(env.Sample(), LocalWeather.Squall, _profile) : 0f;
+            float shadowStrength = DayNightMath.ShadowStrength(hour, sunrise, sunset, sunCover, overcastFades);
 
             // --- push the globals (read by the overlay + the water specular + the projected shadows) ---
             Shader.SetGlobalColor(IdDayNightTint, tint);

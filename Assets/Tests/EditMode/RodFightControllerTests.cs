@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Core;
@@ -628,6 +629,59 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(first.experience, first.landed * RodSkillMath.ExperienceFor(0f, def));
             Assert.LessOrEqual(first.experience, first.landed * RodSkillMath.ExperienceFor(1f, def));
         }
+
+        /// <summary>The whole way: a fish landed by the controller, the game's own skill book, the save service's file.</summary>
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ALandedFish_TeachesTheAngler_AndHeKnowsItAfterContinue(bool v2)
+        {
+            string path = Path.Combine(Path.GetTempPath(), "hh_landed_skill_" + System.Guid.NewGuid().ToString("N"), "fixture.json");
+            ISaveService before = GameServices.Save;
+            var host = new GameObject("Save");
+            _spawned.Add(host);
+            host.SetActive(false);      // so Awake cannot open the player's own file
+            try
+            {
+                var save = host.AddComponent<SaveService>();
+                save.Open(path);
+                GameServices.Save = save;
+                GameServices.RodSkills = null;      // the game's own, made on first read
+                Assert.AreEqual(0, Experience, "a new game starts at zero");
+
+                var hold = new FakeHold { Capacity = 10000 };
+                var c = MakeController(hold, new[] { MakeFish("fish.skill_saved", v2 ? MakeRodFight(RodFightMovement.Darter) : null) }, 8123);
+                c.ConfigureRod(AuthoredRod("Rod"));
+                for (int tick = 0; tick < 12000 && hold.UsedUnits < 2; tick++)
+                {
+                    if (c.Phase == FishingPhase.Idle) { FlickGestures.Flick(c); continue; }
+                    var state = c.State;
+                    c.Tick(0.05f, state.Phase == FishingPhase.Fighting
+                        ? state.Tension01 < 0.5f
+                        : state.IsFightPhase && state.SlackWindowOpen && state.Tension01 < 0.6f);
+                }
+                Assert.AreEqual(2, hold.UsedUnits, "premise: two fish landed");
+                int learned = Experience;
+                Assert.Greater(learned, 0);
+                save.Save();
+
+                save.Open(path + ".other");
+                Assert.AreEqual(0, Experience, "another game has its own");
+
+                save.Open(path);                    // the program started again
+                GameServices.RodSkills = null;
+                Assert.IsTrue(save.LoadedExistingSave);
+                Assert.AreEqual(learned, Experience);
+            }
+            finally
+            {
+                GameServices.Save = before;
+                GameServices.RodSkills = null;
+                string dir = Path.GetDirectoryName(path);
+                if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            }
+        }
+
+        private static int Experience => GameServices.RodSkills.For(RodSkillBook.LocalPlayerKey).Experience;
 
     }
 }

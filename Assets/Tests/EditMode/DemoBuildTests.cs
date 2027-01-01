@@ -93,6 +93,10 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Assets/_Project/Art/Boats/CapeIslanderIsoRock1.png", false)]
         [TestCase("Assets/_Project/Art/Boats/PuntIso.png", false)]
         [TestCase("Assets/_Project/Data/Boats/Dory.asset", false)]
+        [TestCase("Assets/_Project/Data/Boats/SailingDinghy.asset", false)]
+        [TestCase("Assets/_Project/Data/Boats/Visuals/SailingDinghyIso.asset", false)]
+        [TestCase("Assets/_Project/Data/Boats/HullMeshes/SailingDinghyIsoHullMesh.asset", false)]
+        [TestCase("Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcProp_ForSaleSign.png", false)]
         public void PackedDemoChecksActualAssetPaths(string path, bool excluded)
         {
             Type policy = Type.GetType("HiddenHarbours.Tools.Editor.DemoPayload, HiddenHarbours.Tools.Editor", true);

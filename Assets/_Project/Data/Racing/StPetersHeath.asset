@@ -1,0 +1,408 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 095b2e22e53f45dd857c2685ea53d4e6, type: 3}
+  m_Name: StPetersHeath
+  m_EditorClassIdentifier: 
+  Id: dirtloop.st_peters_heath
+  DisplayName: Heath loop
+  RegionId: region.st_peters
+  StartPlace: {x: 3.02, y: -9.41}
+  StartForward: {x: 0.9975, y: 0.0711}
+  StartRadiusMetres: 3.5
+  StartFacingDegrees: 60
+  StartSpeedMetresPerSecond: 4
+  CountdownSeconds: 3
+  ShowWithinMetres: 45
+  Gates:
+  - Middle: {x: 30.41, y: -17.71}
+    Forward: {x: 0.8966, y: -0.4429}
+    WidthMetres: 6
+  - Middle: {x: 51.69, y: -14.62}
+    Forward: {x: 0.9861, y: 0.1661}
+    WidthMetres: 7.4
+  - Middle: {x: 71.91, y: -21.85}
+    Forward: {x: 0.5051, y: -0.8630}
+    WidthMetres: 6.6
+  - Middle: {x: 82.16, y: -42.41}
+    Forward: {x: 0.7153, y: -0.6988}
+    WidthMetres: 6.2
+  - Middle: {x: 93.95, y: -59.22}
+    Forward: {x: -0.7563, y: -0.6543}
+    WidthMetres: 7.6
+  - Middle: {x: 71.38, y: -61.88}
+    Forward: {x: -0.9636, y: 0.2672}
+    WidthMetres: 7.6
+  - Middle: {x: 50.64, y: -53.62}
+    Forward: {x: -0.9996, y: -0.0273}
+    WidthMetres: 6
+  - Middle: {x: 29.45, y: -49.11}
+    Forward: {x: -0.5180, y: 0.8554}
+    WidthMetres: 6.8
+  - Middle: {x: 9.51, y: -45.73}
+    Forward: {x: -0.8254, y: -0.5646}
+    WidthMetres: 6.4
+  - Middle: {x: -11.39, y: -42.06}
+    Forward: {x: -0.8571, y: 0.5152}
+    WidthMetres: 7.6
+  - Middle: {x: -30.40, y: -28.84}
+    Forward: {x: -0.8204, y: 0.5717}
+    WidthMetres: 6.5
+  - Middle: {x: -21.67, y: -24.10}
+    Forward: {x: 0.7800, y: -0.6257}
+    WidthMetres: 7.6
+  - Middle: {x: -3.53, y: -22.83}
+    Forward: {x: 0.2544, y: 0.9671}
+    WidthMetres: 7.3
+  - Middle: {x: 9.00, y: -9.50}
+    Forward: {x: 0.9949, y: -0.1011}
+    WidthMetres: 7.6
+  MissedGateSeconds: 8
+  MissReachMetres: 14
+  SkipAhead: 2
+  StraightHalfWidth: 2.5
+  BendHalfWidth: 3.5
+  BendRadiusMetres: 9
+  Stretches:
+  - Name: 'Start'
+    FromMetres: 313.3
+    ToMetres: 333.3
+    HalfWidth: 3.5
+  - Name: 'Between the pines'
+    FromMetres: 23
+    ToMetres: 33
+    HalfWidth: 2.5
+  - Name: 'Narrow: the corner above the cliff'
+    FromMetres: 101
+    ToMetres: 111
+    HalfWidth: 2
+  - Name: 'Cliff ramp'
+    FromMetres: 122
+    ToMetres: 147.6
+    HalfWidth: 3.5
+  - Name: 'Narrow: by the brook'
+    FromMetres: 170
+    ToMetres: 181.5
+    HalfWidth: 2
+  - Name: 'Long jump'
+    FromMetres: 221
+    ToMetres: 248.5
+    HalfWidth: 3.5
+  - Name: 'Hairpin ramp'
+    FromMetres: 270.5
+    ToMetres: 296
+    HalfWidth: 3.5
+  Setbacks:
+  - Name: WhiteCedar_0
+    From: {x: 50.476, y: -55.245}
+    To: {x: 50.7, y: -60.6}
+  - Name: BlackSpruce_2
+    From: {x: 45.145, y: -55.996}
+    To: {x: 44.1, y: -61}
+  - Name: BalsamFir_2
+    From: {x: 46.853, y: -51.990}
+    To: {x: 47.1, y: -49.8}
+  - Name: BlackSpruce_0
+    From: {x: 57.871, y: -55.855}
+    To: {x: 56.5, y: -60.5}
+  - Name: RedSpruce_2
+    From: {x: 38.680, y: -51.714}
+    To: {x: 39.7, y: -50.3}
+  - Name: RedSpruce_2
+    From: {x: 50.632, y: -52.344}
+    To: {x: 50.8, y: -49.3}
+  - Name: RedSpruce_2
+    From: {x: 53.467, y: -51.102}
+    To: {x: 53.7, y: -48.9}
+  - Name: Meadowsweet_2
+    From: {x: 47.437, y: -54.588}
+    To: {x: 47.6, y: -57.6}
+  - Name: Meadowsweet_1
+    From: {x: 52.209, y: -55.548}
+    To: {x: 52, y: -57.7}
+  - Name: WhitePine_1
+    From: {x: 34.888, y: -15.826}
+    To: {x: 36, y: -13.6}
+  - Name: WhitePine_2
+    From: {x: 27.846, y: -20.395}
+    To: {x: 23.5, y: -32.3}
+  Mounds:
+  - Name: Row bump
+    AtMetres: 80
+    UpMetres: 1.2
+    TopMetres: 0
+    DownMetres: 1.2
+    HeightMetres: 0.14
+    Lip: 0
+  - Name: Row bump
+    AtMetres: 83.2
+    UpMetres: 1.2
+    TopMetres: 0
+    DownMetres: 1.2
+    HeightMetres: 0.14
+    Lip: 0
+  - Name: Row bump
+    AtMetres: 86.4
+    UpMetres: 1.2
+    TopMetres: 0
+    DownMetres: 1.2
+    HeightMetres: 0.14
+    Lip: 0
+  - Name: Row bump
+    AtMetres: 89.6
+    UpMetres: 1.2
+    TopMetres: 0
+    DownMetres: 1.2
+    HeightMetres: 0.14
+    Lip: 0
+  - Name: Row bump
+    AtMetres: 92.8
+    UpMetres: 1.2
+    TopMetres: 0
+    DownMetres: 1.2
+    HeightMetres: 0.14
+    Lip: 0
+  - Name: Cliff ramp
+    AtMetres: 132
+    UpMetres: 3
+    TopMetres: 0
+    DownMetres: 2.6
+    HeightMetres: 0.7
+    Lip: 1
+  - Name: Long jump
+    AtMetres: 231
+    UpMetres: 4.5
+    TopMetres: 0
+    DownMetres: 3
+    HeightMetres: 1.1
+    Lip: 1
+  - Name: Hairpin ramp
+    AtMetres: 280.5
+    UpMetres: 3
+    TopMetres: 0
+    DownMetres: 2.6
+    HeightMetres: 0.7
+    Lip: 1
+  MoundTones:
+  - {r: 0.408, g: 0.306, b: 0.220, a: 1}
+  - {r: 0.518, g: 0.392, b: 0.278, a: 1}
+  - {r: 0.627, g: 0.478, b: 0.337, a: 1}
+  - {r: 0.706, g: 0.553, b: 0.400, a: 1}
+  - {r: 0.784, g: 0.639, b: 0.478, a: 1}
+  ShadeMetres: 1.7
+  ShadeTint: {r: 0.05, g: 0.05, b: 0.08, a: 0.3}
+  ShadeShrinkPerMetre: 0.45
+  Walls:
+    Stand: 1
+    OffMetres: 0.5
+    BalesBelowRadiusMetres: 22
+    BaleMetres: {x: 1.1, y: 0.55, z: 0.5}
+    BoardMetres: 2
+    BoardHeights: {x: 0.28, y: 0.5, z: 0.72}
+    BaleTop: {r: 0.871, g: 0.745, b: 0.431, a: 1}
+    BaleSide: {r: 0.698, g: 0.549, b: 0.275, a: 1}
+    Stake: {r: 0.471, g: 0.361, b: 0.259, a: 1}
+    Boards:
+    - {r: 0.839, g: 0.808, b: 0.737, a: 1}
+    - {r: 0.690, g: 0.282, b: 0.220, a: 1}
+    GapMetres: 6
+    GapOnTheLeft: 1
+    SpreadMetresPerSecond: 75
+    RaiseSeconds: 0.35
+    StayAfterSeconds: 5
+    Feel:
+      Cost: 0.55
+      Bounce: 0.4
+      MostBounceMetresPerSecond: 2
+      Seconds: 0.25
+      TurnDegreesPerSecond: 260
+      RoomMetres: 0.4
+  Stake: {fileID: 71313727725812472, guid: aa8a9994db9da7fbf8ccc937738b3810, type: 3}
+  StakeMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  NextTint: {r: 1, g: 1, b: 1, a: 1}
+  OtherTint: {r: 0.62, g: 0.62, b: 0.66, a: 1}
+  FlagSizeMetres: {x: 0.9, y: 0.55}
+  FlagTopMetres: 2.1
+  NextFlag: {r: 1, g: 0.45, b: 0.05, a: 1}
+  OtherFlag: {r: 0.85, g: 0.85, b: 0.78, a: 1}
+  Markers:
+  - {x: 98.60, y: -59.75}
+  - {x: 88.29, y: -65.75}
+  - {x: 41.76, y: -57.95}
+  - {x: -7.77, y: -48.59}
+  - {x: -37.92, y: -25.85}
+  Boards:
+  - VehicleId: vehicle.utility_quad
+    Times:
+    - Name: Easy
+      Seconds: 80
+    - Name: Fair
+      Seconds: 57
+    - Name: Quick
+      Seconds: 45
+  - VehicleId: vehicle.trike_200
+    Times:
+    - Name: Easy
+      Seconds: 95
+    - Name: Fair
+      Seconds: 69
+    - Name: Quick
+      Seconds: 54
+  - VehicleId: vehicle.enduro_250
+    Times:
+    - Name: Easy
+      Seconds: 65
+    - Name: Fair
+      Seconds: 45
+    - Name: Quick
+      Seconds: 38
+  RidingLine:
+  - {x: 3.02, y: -9.41}
+  - {x: 5.51, y: -9.26}
+  - {x: 8.00, y: -9.41}
+  - {x: 10.49, y: -9.68}
+  - {x: 12.95, y: -10.12}
+  - {x: 15.38, y: -10.69}
+  - {x: 17.79, y: -11.38}
+  - {x: 20.15, y: -12.18}
+  - {x: 22.46, y: -13.15}
+  - {x: 24.65, y: -14.35}
+  - {x: 26.79, y: -15.65}
+  - {x: 28.93, y: -16.93}
+  - {x: 31.15, y: -18.07}
+  - {x: 33.42, y: -19.12}
+  - {x: 35.73, y: -20.07}
+  - {x: 38.19, y: -20.48}
+  - {x: 40.57, y: -19.85}
+  - {x: 42.73, y: -18.59}
+  - {x: 44.88, y: -17.32}
+  - {x: 47.15, y: -16.27}
+  - {x: 49.44, y: -15.28}
+  - {x: 51.84, y: -14.60}
+  - {x: 54.31, y: -14.76}
+  - {x: 56.58, y: -15.79}
+  - {x: 58.80, y: -16.94}
+  - {x: 61.21, y: -17.49}
+  - {x: 63.68, y: -17.19}
+  - {x: 66.15, y: -16.83}
+  - {x: 68.47, y: -17.59}
+  - {x: 70.22, y: -19.35}
+  - {x: 71.63, y: -21.41}
+  - {x: 72.81, y: -23.61}
+  - {x: 73.70, y: -25.95}
+  - {x: 74.49, y: -28.32}
+  - {x: 75.36, y: -30.66}
+  - {x: 76.34, y: -32.96}
+  - {x: 77.34, y: -35.26}
+  - {x: 78.44, y: -37.50}
+  - {x: 79.75, y: -39.63}
+  - {x: 81.33, y: -41.56}
+  - {x: 83.12, y: -43.30}
+  - {x: 85.01, y: -44.94}
+  - {x: 86.94, y: -46.53}
+  - {x: 88.92, y: -48.05}
+  - {x: 91.03, y: -49.39}
+  - {x: 93.05, y: -50.87}
+  - {x: 94.44, y: -52.92}
+  - {x: 95.18, y: -55.29}
+  - {x: 95.05, y: -57.76}
+  - {x: 93.42, y: -59.57}
+  - {x: 91.20, y: -60.72}
+  - {x: 88.84, y: -61.53}
+  - {x: 86.38, y: -61.94}
+  - {x: 83.88, y: -62.02}
+  - {x: 81.38, y: -62.00}
+  - {x: 78.89, y: -62.04}
+  - {x: 76.39, y: -62.18}
+  - {x: 73.89, y: -62.24}
+  - {x: 71.42, y: -61.89}
+  - {x: 69.12, y: -60.94}
+  - {x: 67.04, y: -59.55}
+  - {x: 65.05, y: -58.05}
+  - {x: 62.97, y: -56.66}
+  - {x: 60.86, y: -55.31}
+  - {x: 58.71, y: -54.05}
+  - {x: 56.33, y: -53.34}
+  - {x: 53.84, y: -53.38}
+  - {x: 51.35, y: -53.60}
+  - {x: 48.85, y: -53.64}
+  - {x: 46.35, y: -53.67}
+  - {x: 43.85, y: -53.77}
+  - {x: 41.36, y: -53.97}
+  - {x: 38.86, y: -54.03}
+  - {x: 36.37, y: -53.83}
+  - {x: 33.93, y: -53.34}
+  - {x: 31.71, y: -52.23}
+  - {x: 30.14, y: -50.31}
+  - {x: 28.85, y: -48.17}
+  - {x: 27.23, y: -46.28}
+  - {x: 25.26, y: -44.74}
+  - {x: 23.15, y: -43.40}
+  - {x: 20.83, y: -42.51}
+  - {x: 18.35, y: -42.29}
+  - {x: 15.92, y: -42.84}
+  - {x: 13.57, y: -43.68}
+  - {x: 11.27, y: -44.66}
+  - {x: 9.15, y: -45.98}
+  - {x: 7.09, y: -47.40}
+  - {x: 4.82, y: -48.41}
+  - {x: 2.35, y: -48.50}
+  - {x: -0.05, y: -47.83}
+  - {x: -2.34, y: -46.82}
+  - {x: -4.57, y: -45.70}
+  - {x: -6.82, y: -44.59}
+  - {x: -9.03, y: -43.43}
+  - {x: -11.19, y: -42.17}
+  - {x: -13.32, y: -40.87}
+  - {x: -15.43, y: -39.52}
+  - {x: -17.52, y: -38.15}
+  - {x: -19.59, y: -36.75}
+  - {x: -21.63, y: -35.31}
+  - {x: -23.64, y: -33.82}
+  - {x: -25.63, y: -32.31}
+  - {x: -27.62, y: -30.79}
+  - {x: -29.65, y: -29.34}
+  - {x: -31.69, y: -27.90}
+  - {x: -33.32, y: -26.03}
+  - {x: -34.24, y: -23.75}
+  - {x: -33.67, y: -21.48}
+  - {x: -31.79, y: -19.90}
+  - {x: -29.39, y: -19.60}
+  - {x: -27.00, y: -20.32}
+  - {x: -24.81, y: -21.50}
+  - {x: -22.87, y: -23.09}
+  - {x: -20.93, y: -24.66}
+  - {x: -18.92, y: -26.15}
+  - {x: -16.89, y: -27.61}
+  - {x: -14.68, y: -28.75}
+  - {x: -12.25, y: -29.32}
+  - {x: -9.76, y: -29.36}
+  - {x: -7.36, y: -28.74}
+  - {x: -5.53, y: -27.10}
+  - {x: -4.28, y: -24.94}
+  - {x: -3.46, y: -22.58}
+  - {x: -3.29, y: -20.11}
+  - {x: -3.76, y: -17.65}
+  - {x: -3.82, y: -15.17}
+  - {x: -2.66, y: -12.99}
+  - {x: -0.95, y: -11.17}
+  - {x: 1.17, y: -9.88}
+  - {x: 3.59, y: -9.32}
+  - {x: 6.09, y: -9.29}
+  - {x: 8.58, y: -9.46}
+  - {x: 11.06, y: -9.77}
+  - {x: 13.52, y: -10.24}
+  - {x: 15.95, y: -10.84}
+  - {x: 18.34, y: -11.55}
+  - {x: 20.70, y: -12.39}
+  - {x: 22.97, y: -13.42}
+  - {x: 25.15, y: -14.65}
+  - {x: 27.28, y: -15.95}

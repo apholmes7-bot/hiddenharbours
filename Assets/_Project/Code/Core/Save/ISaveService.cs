@@ -64,6 +64,23 @@ namespace HiddenHarbours.Core
         void BeginNewGame() { }
     }
 
+    public static class SaveServiceSales
+    {
+        /// <summary>Run <paramref name="sale"/> and write all it changed in one file at its end. Once the money is
+        /// paid and the thing is his, a file that cannot be written does not undo it: that is logged, and the next
+        /// write has it. True when the sale says it was made.</summary>
+        public static bool InOneWrite(this ISaveService save, System.Func<bool> sale)
+        {
+            System.IDisposable write = save?.DeferWrites();
+            try { return sale(); }
+            finally
+            {
+                try { write?.Dispose(); }
+                catch (System.Exception failed) { UnityEngine.Debug.LogException(failed); }
+            }
+        }
+    }
+
     internal sealed class ImmediateSaveScope : System.IDisposable
     {
         internal static readonly ImmediateSaveScope Instance = new ImmediateSaveScope();

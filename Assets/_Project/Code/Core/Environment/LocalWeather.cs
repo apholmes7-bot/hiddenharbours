@@ -75,6 +75,7 @@ namespace HiddenHarbours.Core
     {
         private static LocalWeatherShade _shade;
         private static LocalSquall _squall;
+        private static LocalFog _fog;
         private static bool _shadesSurface;
         private static int _surfaceEdition;
         private static readonly ShadedWaveWind Waves = new ShadedWaveWind();
@@ -99,11 +100,17 @@ namespace HiddenHarbours.Core
             TakeSurface(shadesSurface && shade.Strength01 > 0f);
         }
 
-        /// <summary>Clear the shade and the squall together.</summary>
+        /// <summary>The bank of fog in force: nothing when none is set.</summary>
+        public static LocalFog Fog => _fog;
+
+        public static void SetFog(in LocalFog fog) => _fog = fog;
+
+        /// <summary>Clear the shade, the squall and the fog together.</summary>
         public static void Clear()
         {
             _shade = default;
             _squall = default;
+            _fog = default;
             TakeSurface(false);
         }
 
@@ -168,7 +175,8 @@ namespace HiddenHarbours.Core
                 sim.TideHeight,
                 sim.SeaState,
                 Mathf.Lerp(sim.Visibility, Mathf.Min(sim.Visibility, _shade.Visibility), k),
-                Mathf.Lerp(sim.SeaState01, Mathf.Max(sim.SeaState01, _shade.SeaState01), k));
+                Mathf.Lerp(sim.SeaState01, Mathf.Max(sim.SeaState01, _shade.SeaState01), k),
+                Mathf.Lerp(sim.AirClarity, Mathf.Min(sim.AirClarity, _shade.Visibility), k));
         }
 
         /// <summary>The wind the wave field is built from, with the local effect laid over every tap.</summary>

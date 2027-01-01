@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace HiddenHarbours.Core
 {
     /// <summary>
@@ -145,6 +147,24 @@ namespace HiddenHarbours.Core
                 case StoveOil: return "stove oil";
                 default: return string.IsNullOrEmpty(grade) ? "fuel" : grade;
             }
+        }
+    }
+
+    /// <summary>The can somebody has in hand.</summary>
+    public static class FuelInHand
+    {
+        /// <summary>The first thing in <paramref name="hands"/> that holds fuel, right hand before left.</summary>
+        public static bool TryFind(ICarrier hands, out ICarriable can, out IFuelVessel vessel)
+        {
+            CarriedItem.Both(hands, out ICarriable right, out ICarriable left);
+            return Is(can = right, out vessel) || Is(can = left, out vessel);
+        }
+
+        private static bool Is(ICarriable held, out IFuelVessel vessel)
+        {
+            Transform t = held?.Transform;
+            vessel = t != null ? t.GetComponent<IFuelVessel>() : null;
+            return vessel != null;
         }
     }
 }

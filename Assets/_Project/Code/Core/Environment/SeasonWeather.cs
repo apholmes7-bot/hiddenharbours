@@ -12,7 +12,7 @@ namespace HiddenHarbours.Core
         [Range(0f, 3f)] public float Wind;
         [Tooltip("Multiplies the storms that pass over. 1 = as the region's wind profile has them.")]
         [Range(0f, 3f)] public float Storm;
-        [Tooltip("Added to the fog tendency. Above 0 = foggier, and wetter with it: rain needs thick air and wind.")]
+        [Tooltip("Added to the thick air. Above 0 = cloudier and wetter: rain needs thick air and wind. Foggy days are counted in Fog Days.")]
         [Range(-0.5f, 0.5f)] public float Fog;
         [Tooltip("A new game must hold at least one gale in this season; else another seed is drawn.")]
         public bool MustBlow;

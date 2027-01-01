@@ -191,8 +191,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 double t = hour * Hour;
                 Assert.AreEqual(WeatherModel.SampleWind(t, WorldSeeds.Authored, Hour, law), world.WaveWindAt(t).Wind, "hour " + hour);
-                WeatherModel.Sample(t, WorldSeeds.Authored, Config(), law, out _, out _, out float view);
-                Assert.AreEqual(view, world.VisibilityAt(t));
+                Assert.AreEqual(WeatherModel.AirClarity(t, WorldSeeds.Authored, Config()), world.AirClarityAt(t), "the air rain is made of, hour " + hour);
             }
         }
 

@@ -18,9 +18,10 @@ namespace HiddenHarbours.Boats
     /// boat's lights through <see cref="ICabinLightsOutlet"/>, and publishes
     /// <see cref="CabinLightSwitchThrown"/> once. A rebuilt cabin hands it over again.</para>
     ///
-    /// <para><b>Not saved.</b> No save row fits a per-boat setting today, and the save format does not
-    /// change here, so a loaded game starts every boat on <see cref="CabinLightSwitchSetting.Auto"/>:
-    /// the automatic rule the lights had before the switch existed.</para>
+    /// <para><b>Saved, for the player's boats.</b> The board on the hull of his fleet writes a press into the
+    /// save by boat (<see cref="BoatLightsRows"/>, ADR 0072) and reads it back after a load. Any other
+    /// boat's board, and a boat whose switch he never pressed, starts on
+    /// <see cref="CabinLightSwitchSetting.Auto"/>.</para>
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CabinLightSwitchboard : MonoBehaviour
@@ -61,8 +62,7 @@ namespace HiddenHarbours.Boats
             {
                 if (_boatKey.Length > 0) _byBoat[_boatKey] = _setting;
                 _boatKey = key;
-                _setting = _byBoat.TryGetValue(key, out CabinLightSwitchSetting kept)
-                    ? kept : CabinLightSwitchSetting.Auto;
+                _setting = Kept(key);
             }
             if (!_outletInjected) _outlet = null;   // the lights may have been rebuilt with the hull
             Push();
@@ -80,6 +80,7 @@ namespace HiddenHarbours.Boats
             bool litKnown = outlet != null && outlet.TryReadLit(out lit);
             _setting = CabinLightSwitchRule.Toggled(_setting, litKnown, lit);
             if (_boatKey.Length > 0) _byBoat[_boatKey] = _setting;
+            if (IsHis) BoatLightsRows.Write(GameServices.Save?.Current, _boatKey, (int)_setting);
             outlet?.Apply(_setting);
 
             bool on = _setting == CabinLightSwitchSetting.On;
@@ -92,7 +93,28 @@ namespace HiddenHarbours.Boats
         {
             string key = boatKey ?? "";
             if (string.Equals(key, _boatKey, System.StringComparison.Ordinal)) return _setting;
-            return _byBoat.TryGetValue(key, out CabinLightSwitchSetting kept) ? kept : CabinLightSwitchSetting.Auto;
+            return Kept(key);
+        }
+
+        private CabinLightSwitchSetting Kept(string key)
+        {
+            if (_byBoat.TryGetValue(key, out CabinLightSwitchSetting kept)) return kept;
+            return IsHis ? (CabinLightSwitchSetting)BoatLightsRows.Of(GameServices.Save?.Current, key) : CabinLightSwitchSetting.Auto;
+        }
+
+        // The hull his fleet wears. A skipper's boat of the same kind has the same key, and is not his.
+        private bool IsHis => TryGetComponent(out OwnedFleet _);
+
+        private void OnEnable() => EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+        private void OnDisable() => EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+
+        /// <summary>Another game: what was pressed in the last one is forgotten and the save's settings hold. Public so
+        /// a test can drive it through the same path the bus uses.</summary>
+        public void OnGameLoaded(GameLoaded _)
+        {
+            _byBoat.Clear();
+            _setting = Kept(_boatKey);
+            Push();
         }
 
         private ICabinLightsOutlet Outlet

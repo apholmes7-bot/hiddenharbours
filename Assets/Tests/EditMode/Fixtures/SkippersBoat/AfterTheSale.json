@@ -1,0 +1,207 @@
+{
+    "SchemaVersion": 35,
+    "WorldSeed": 12345,
+    "GameTimeSeconds": 450.8545258017257,
+    "Money": 4920,
+    "DayIndex": 0,
+    "OwnedBoats": [
+        "boat.cape_islander",
+        "boat.dory"
+    ],
+    "ActiveHullId": "boat.dory",
+    "OnboardingFlags": [
+        {
+            "Key": "st_peters.dory_on_slip",
+            "Value": false
+        },
+        {
+            "Key": "st_peters_starting_gear_granted",
+            "Value": true
+        },
+        {
+            "Key": "trap_starting_bait_granted",
+            "Value": true
+        },
+        {
+            "Key": "ginny_fronted_clam_fee",
+            "Value": true
+        },
+        {
+            "Key": "pot_starter_kit_granted",
+            "Value": true
+        },
+        {
+            "Key": "arrived_st_peters",
+            "Value": true
+        },
+        {
+            "Key": "bought_damaged_dory",
+            "Value": true
+        }
+    ],
+    "OwnedLicenses": [],
+    "RepairedBoats": [
+        "boat.dory"
+    ],
+    "OwnedGear": [
+        "gear.shovel",
+        "gear.bucket"
+    ],
+    "PlacedTraps": [],
+    "BaitStock": [
+        {
+            "BaitId": "bait.herring",
+            "Count": 6
+        },
+        {
+            "BaitId": "bait.fish_scrap",
+            "Count": 6
+        }
+    ],
+    "PotStock": [
+        {
+            "TrapDefId": "trap.crab",
+            "Count": 1
+        }
+    ],
+    "PlacedLonglines": [],
+    "TubStock": [],
+    "BoatHoldCatch": [],
+    "BucketCatch": [],
+    "FreezerCatch": [],
+    "SupplyStock": [],
+    "HullInstruments": [],
+    "HullSounderPrefs": [],
+    "HullFuel": [
+        {
+            "HullId": "boat.cape_islander",
+            "Litres": 89.99764251708985
+        }
+    ],
+    "NavWaypoints": [],
+    "NavRoute": [],
+    "NavTrack": [],
+    "PlayerNotes": [],
+    "WornOutfitId": "",
+    "HullChartplotterPrefs": [],
+    "HullRadarPrefs": [],
+    "RestRegion": "",
+    "RestPosX": 0.0,
+    "RestPosY": 0.0,
+    "RestLevel": 0,
+    "RestBedId": "",
+    "RestWokeAtSeconds": 0.0,
+    "RestAboard": false,
+    "RestBoatHullId": "",
+    "RestBoatRegion": "",
+    "RestBoatPosX": 0.0,
+    "RestBoatPosY": 0.0,
+    "RestBoatRotation": 0.0,
+    "PlayerRecipe": {
+        "SchemaVersion": 1,
+        "BuildId": "",
+        "FitId": "",
+        "Shape": "",
+        "Age": "",
+        "Height": "",
+        "Weight": "",
+        "Head": "",
+        "Skin": "",
+        "Hair": "",
+        "HairStyle": "",
+        "Beard": "",
+        "Eyes": "",
+        "EyeShape": "",
+        "Garment": "",
+        "Outfit": "",
+        "Shirt": "",
+        "Hat": "",
+        "HatCol": "",
+        "ApronCol": "",
+        "Bottom": "",
+        "Sex": "",
+        "Frame": ""
+    },
+    "PlayerName": "",
+    "SpentClamHoles": [],
+    "PlayerTraits": [],
+    "PlayerNeeds": {
+        "Hunger": {
+            "Level": 0.0,
+            "SinceGameSeconds": -1.0
+        },
+        "Tiredness": {
+            "Level": 0.0,
+            "SinceGameSeconds": -1.0
+        }
+    },
+    "PlayerBody": {
+        "Frame": -1.0,
+        "HeightScale": -1.0,
+        "ShapeChosen": false,
+        "MassKg": -1.0,
+        "MassSinceGameSeconds": 450.8545258017257,
+        "StomachMeals": 0.0,
+        "StomachSinceGameSeconds": -1.0,
+        "Grip": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Back": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Legs": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Cardio": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        }
+    },
+    "Messes": [],
+    "NextMessSerial": 0,
+    "PlayerCleanliness": {
+        "Dirt": 0.0,
+        "SinceGameSeconds": -1.0,
+        "Activity": 0,
+        "WashStationId": "",
+        "StretchSinceGameSeconds": -1.0
+    },
+    "KitchenStores": [],
+    "CaughtSpecies": [],
+    "NpcGiftDays": [],
+    "CookJobs": [],
+    "HullLoranWaypoints": [],
+    "StoredContainers": [],
+    "StorePurchases": [],
+    "SpecialOrders": [],
+    "NextSpecialOrderNumber": 1,
+    "ShoppingBags": [],
+    "PlayerClothing": [],
+    "ClothingRackSales": [],
+    "PlayerSkills": [],
+    "RodFittings": [],
+    "Photos": [],
+    "RelationshipPairs": [],
+    "HeldItems": [],
+    "DeckItems": [],
+    "PickingBeds": [],
+    "Pallets": [],
+    "PotStacks": [],
+    "RoadVehicles": [],
+    "GroundItems": []
+}

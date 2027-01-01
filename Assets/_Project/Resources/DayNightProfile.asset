@@ -136,7 +136,7 @@ MonoBehaviour:
   _seaStateDimStart: 0.6
   _weatherDimMax: 0.6
   _overcastTint: {r: 0.5, g: 0.55, b: 0.62, a: 1}
-  _overcastFadesShadow: 0.85
+  _overcastFadesShadow: 1
   _moonlightTint: {r: 0.62, g: 0.7, b: 0.9, a: 1}
   _moonlightLiftMax: 0.45
   _lampsOffDarkness: 0.4

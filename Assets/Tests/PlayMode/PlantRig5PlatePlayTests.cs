@@ -127,7 +127,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(memory.bytes, Is.GreaterThan(0));
 
             var material = new Material(AssetDatabase.LoadAssetAtPath<Material>(ArtPath + "/Plant5.mat"));
-            material.SetFloat("_Sway", 0); material.SetFloat("_FootStrength", 0);
+            material.SetFloat("_Sway", 0);
             ShaderUtil.CompilePass(material, 0, true);
             Assert.That(ShaderUtil.ShaderHasError(material.shader), Is.False);
             var profile = AssetDatabase.LoadAssetAtPath<DayNightProfile>("Assets/_Project/Resources/DayNightProfile.asset");
@@ -264,7 +264,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Directory.CreateDirectory(OutPath);
             var defs = Defs();
             var material = new Material(AssetDatabase.LoadAssetAtPath<Material>(ArtPath + "/Plant5.mat"));
-            material.SetFloat("_Sway", 0); material.SetFloat("_FootStrength", 0);
+            material.SetFloat("_Sway", 0);
             ShaderUtil.CompilePass(material, 0, true);
             Assert.That(ShaderUtil.ShaderHasError(material.shader), Is.False);
             var profile = AssetDatabase.LoadAssetAtPath<DayNightProfile>("Assets/_Project/Resources/DayNightProfile.asset");
