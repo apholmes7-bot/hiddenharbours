@@ -262,11 +262,23 @@ namespace HiddenHarbours.Tests.PlayMode
             IEnumerator ByHand(ArrivalOpening.LessonStep step)
             {
                 var hands = GameServices.PlayerTransform.GetComponentInParent<HiddenHarbours.Player.PlayerHandActs>();
+                // The cast before this took no real time here: the arm is still coming up from the thing before.
+                for (float t = 0f; t < 5f && hands.IsReaching; t += Time.unscaledDeltaTime) yield return null;
+                Assert.IsFalse(hands.IsReaching, $"{step}: the hands never came free");
                 Step(use: true);
                 Assert.IsTrue(hands.IsReaching, $"{step}: no hand goes to it");
                 Assert.AreEqual(step, a.Lesson, "nothing moves before the hand is there");
-                for (float t = 0f; t < 20f && a.Lesson == step; t += Time.unscaledDeltaTime) yield return null;
-                Assert.AreNotEqual(step, a.Lesson);
+                string went = "", was = "";
+                int frame = 0;
+                for (float t = 0f; t < 20f && a.Lesson == step; t += Time.unscaledDeltaTime)
+                {
+                    yield return null;
+                    Step();
+                    string now = $"{hands.Run.Now} {hands.Run.Reach.Move} {hands.Run.Reach.Place}, fish in hand {hands.GetComponent<HiddenHarbours.Player.CarryHands>().Slots.FirstOf(HandLoad.Catch) != null}, moved {GameServices.PlayerTransform.parent?.name}, blocked {InteractionGate.IsBlocked}";
+                    if (now != was) went += $"{frame}: {was = now}; ";
+                    frame++;
+                }
+                Assert.AreNotEqual(step, a.Lesson, went);
             }
 
             IEnumerator Cast(bool lose)

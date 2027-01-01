@@ -61,7 +61,6 @@ namespace HiddenHarbours.App
         CarryHands _hands;
         PlayerHandActs _acts;
         LessonStep _triedFor;
-        CarriableCatch _fishInHand;
         CarriableTool _loan;
         SpriteRenderer _bucket, _tub, _rack;
         Rigidbody2D _lying;
@@ -234,7 +233,7 @@ namespace HiddenHarbours.App
                     {
                         if (use) ByHand(new HandReach(HandMove.Take, HandPlace.Ground, _bucket.transform.position, needsHand: true), FishInHand);
                     }
-                    else if (_fishInHand is CarriableCatch fish && (use || !_acts.IsReaching))
+                    else if (_hands != null && _hands.Slots.FirstOf(HandLoad.Catch) is CarriableCatch fish)
                         ByHand(new HandReach(HandMove.Put, HandPlace.Ground, _tub.transform.position, fish), FishOnIce);
                     break;
                 case LessonStep.Approach:
@@ -272,8 +271,7 @@ namespace HiddenHarbours.App
             CatchItem fish = _pail.Items[0];
             _pail.Clear();
             _bucket.sprite = _seaOpening.EmptyBucket;
-            if (_hands != null && _hands.TryReceiveCatch(in fish)) _fishInHand = _hands.GetComponentInChildren<CarriableCatch>();
-            else OnIceNow(in fish);
+            if (_hands == null || !_hands.TryReceiveCatch(in fish)) OnIceNow(in fish);
         }
 
         void FishOnIce(in InteractActor _)
@@ -284,7 +282,6 @@ namespace HiddenHarbours.App
 
         void OnIceNow(in CatchItem fish)
         {
-            _fishInHand = null;
             var spoil = SpoilContext.Capture();
             _ice.Add(fish.WithFreshness(Freshness.WithMode(fish.Freshness, spoil.NowGameSeconds,
                 fish.SpoilPerDay, spoil.SecondsPerDay, spoil.Policy, StorageMode.Iced)));
