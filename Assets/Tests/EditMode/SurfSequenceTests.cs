@@ -867,7 +867,8 @@ namespace HiddenHarbours.Tests.EditMode
                 // sweep from _HHSurfDepositSweep (0 = as before, bit-exact), outside both twins; the pinned source includes it.
                 // Approved calmer St Peters swell (fix/harbour-shelters-swell), same input edits as Water.
                 // Previous full shader SHA256: 354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0
-                Is.EqualTo("5bc0af6b77292472a12c2cdef2fef4384de5ab19518f51ca2aa34747a32d00f1"));
+                // The wave block copied from Water keeps its four loops as [loop], as Water does; the same sums, no setting moved.
+                Is.EqualTo("c144b0f30e74f2ab2d63f2fd9908e34b638fd4e196669cbc9e2e5b3d8242ad29"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
                 // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
                 // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.
