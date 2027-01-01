@@ -174,6 +174,94 @@ namespace HiddenHarbours.Tests.PlayMode
             AssertWhereLeft(left, "saved while away, then loaded");
         }
 
+        /// <summary>The amphibian quit afloat: nobody is aboard after a load and nobody can walk to her, so she is home
+        /// again. Walking out of the region and back leaves her where she lies, and so does a load when he can get to
+        /// her at low water.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator TheOtterLeftInDeepWater_IsHomeAfterALoad_AndStaysWhereHeCanReachHer()
+        {
+            const string Otter = "OtterAtTheRamp", Creek = "NineMileCreek";
+            yield return Enter(Creek, newGame: true);
+            Pose home = PoseOf(Otter);
+            TideProfile tide = GameServices.Environment.ActiveTideProfile;
+            float lowest = tide.MeanLevel - Mathf.Abs(tide.Amplitude), swim = GameServices.Config.SwimLimit;
+            Assert.Greater(Mathf.Abs(tide.Amplitude), 0f, "premise: the creek has its tide");
+            // Shallowest and deepest water within four metres, at the lowest tide.
+            (float, float) Water(Vector2 at)
+            {
+                float least = float.MaxValue, most = float.MinValue;
+                for (float x = -4f; x <= 4f; x += 0.5f)
+                    for (float y = -4f; y <= 4f; y += 0.5f)
+                    {
+                        Vector2 p = at + new Vector2(x, y);
+                        float depth = lowest - StandableSurfaces.StandingElevationNow(GameServices.TidalTerrain.ElevationAt(p), p);
+                        least = Mathf.Min(least, depth);
+                        most = Mathf.Max(most, depth);
+                    }
+                return (least, most);
+            }
+            Vector2 Nearest(System.Func<float, float, bool> fits, string what)
+            {
+                for (float r = 10f; r < 400f; r += 4f)
+                    for (int k = 0; k < 48; k++)
+                    {
+                        float a = k * Mathf.PI / 24f;
+                        Vector2 p = home.At + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                        var (least, most) = Water(p);
+                        if (!fits(least, most)) continue;
+                        TestContext.WriteLine($"{what}: {p}, {r:0} m off, {least:0.0} to {most:0.0} m of water at the lowest tide");
+                        return p;
+                    }
+                Assert.Fail("premise: there is no " + what + " near the landing");
+                return default;
+            }
+            Vector2 deep = Nearest((least, most) => least > swim + 0.3f, "deep water");
+            Vector2 near = Nearest((least, most) => least > 0.2f && most < swim - 0.3f, "water he can swim at low tide");
+
+            void Put(Vector2 at)
+            {
+                ParkedVehicle otter = Machine(Otter);
+                var body = otter.GetComponent<Rigidbody2D>();
+                otter.transform.position = new Vector3(at.x, at.y, otter.transform.position.z);
+                body.position = at;
+                Physics2D.SyncTransforms();
+            }
+            IEnumerator Settle() { for (int i = 0; i < 5; i++) { yield return new WaitForFixedUpdate(); yield return null; } }
+
+            if (Object.FindFirstObjectByType<RegionTravelCoordinator>() == null)
+            {
+                _travel = new GameObject("Travel");
+                Object.DontDestroyOnLoad(_travel);
+                _travel.AddComponent<RegionTravelCoordinator>();
+            }
+            Put(deep);
+            Scene here = SceneManager.GetActiveScene();
+            Scene away = SceneManager.CreateScene(AwayScene + "Otter");
+            SceneManager.SetActiveScene(away);
+            yield return null;
+            Assert.IsFalse(Machine(Otter).gameObject.activeInHierarchy, "premise: the region is switched off");
+            SceneManager.SetActiveScene(here);
+            yield return Settle();
+            Assert.Less(Vector2.Distance(PoseOf(Otter).At, deep), 1f, "walked back: she lies where she lay");
+            yield return SceneSettle.Unload(away);
+
+            _save.Save();
+            yield return Leave();
+            yield return Enter(Creek, newGame: false);
+            yield return Settle();
+            Pose now = PoseOf(Otter);
+            TestContext.WriteLine($"loaded: {Vector2.Distance(now.At, home.At):0.000} m from home, {Vector2.Distance(now.At, deep):0.0} m from the deep");
+            Assert.Less(Vector2.Distance(now.At, home.At), 0.1f, "she is where nobody can get to her");
+            Assert.Less(Mathf.Abs(Mathf.DeltaAngle(now.Turn, home.Turn)), 2f);
+
+            Put(near);
+            _save.Save();
+            yield return Leave();
+            yield return Enter(Creek, newGame: false);
+            yield return Settle();
+            Assert.Less(Vector2.Distance(PoseOf(Otter).At, near), 1f, "he can get to her there at low water, so there she stays");
+        }
+
         /// <summary>A region switched off after another game took the save's place writes nothing into that game.</summary>
         [UnityTest, Timeout(300000)]
         public IEnumerator AnotherGame_IsNotGivenThisOnesParking()

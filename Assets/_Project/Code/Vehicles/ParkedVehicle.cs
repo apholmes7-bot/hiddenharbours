@@ -1,3 +1,4 @@
+using System.Collections;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -194,7 +195,8 @@ namespace HiddenHarbours.Vehicles
             }
             EventBus.Subscribe<GameLoaded>(RestorePose);
             EventBus.Subscribe<SaveSnapshotting>(WritePose);
-            if (GameServices.Save?.Current != null) RestorePose(default);
+            SaveData game = GameServices.Save?.Current;
+            if (game != null) Place(fromASave: !ReferenceEquals(_posedFrom, game));
         }
 
         private void StopKeeping()
@@ -216,13 +218,25 @@ namespace HiddenHarbours.Vehicles
             if (world != null && world.WorldSeed != _paintSeed && NeedsWorldSeed(_vehicle, _paint)) Skin();
         }
 
-        private void RestorePose(GameLoaded _)
+        private void RestorePose(GameLoaded _) => Place(fromASave: true);
+
+        /// <summary>Put her where the game has her. <paramref name="fromASave"/>: this game is being read, and not
+        /// only walked back into; then she is also asked whether anybody can get to her.</summary>
+        private void Place(bool fromASave)
         {
             _posedFrom = GameServices.Save?.Current;
             var row = RoadVehicleRows.Find(_posedFrom, _instanceId);
             bool here = row != null && row.Region == _region;
             Vector3 at = here ? new Vector3(row.X, row.Y, _home.z) : _home;
             Quaternion angle = here ? Quaternion.Euler(0, 0, row.Bearing) : _homeRotation;
+            StandAt(at, angle);
+            if (here) Controller.ComeInside(_region);   // an older save can hold her past an edge, out of anyone's reach
+            _askReach = here && (fromASave || _askReach);
+            if (_askReach && Application.isPlaying) StartCoroutine(HomeIfOutOfReach());
+        }
+
+        private void StandAt(Vector3 at, Quaternion angle)
+        {
             transform.SetPositionAndRotation(at, angle);
             Controller.SetVehicle(_vehicle);
             var body = GetComponent<Rigidbody2D>();
@@ -230,7 +244,53 @@ namespace HiddenHarbours.Vehicles
             body.rotation = angle.eulerAngles.z;
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0;
-            if (here) Controller.ComeInside(_region);   // an older save can hold her past an edge, out of anyone's reach
+        }
+
+        private bool _askReach;
+
+        /// <summary>A machine that swims, left afloat when the game was quit, lies where nobody can walk to her and
+        /// nobody is aboard any more: she stands at home again. Asked once the region's ground is there and she has
+        /// been brought inside the edge.</summary>
+        private IEnumerator HomeIfOutOfReach()
+        {
+            yield return new WaitForFixedUpdate();
+            if (!_askReach) yield break;
+            _askReach = false;
+            if (!CanBeReachedAtLowWater()) StandAt(_home, _homeRotation);
+        }
+
+        /// <summary>Can anybody stand within reach of one of her doors, at the lowest water the region's tide gives?</summary>
+        private bool CanBeReachedAtLowWater()
+        {
+            ITidalTerrain ground = GameServices.TidalTerrain;
+            IEnvironmentService sea = GameServices.Environment;
+            GameConfig config = GameServices.Config;
+            if (ground == null || sea == null || config == null || Door == null) return true;
+            TideProfile tide = sea.ActiveTideProfile;
+            float lowest = tide.MeanLevel - Mathf.Abs(tide.Amplitude);
+
+            bool OnFootAt(Vector2 at)
+            {
+                IStillWater pond = GameServices.StillWater;
+                float water = pond != null ? StillWaterLevels.Compose(lowest, pond.StillLevelAt(at)) : lowest;
+                float depth = TidalExposure.WaterDepth(water, StandableSurfaces.StandingElevationNow(ground.ElevationAt(at), at));
+                return TidalExposure.IsOnFootTraversable(TidalExposure.BandForDepth(depth, config.WadeDepth, config.SwimLimit));
+            }
+
+            bool OnFootNear(Vector2 door)
+            {
+                if (OnFootAt(door)) return true;
+                const int turns = 16;
+                for (int ring = 1; ring <= 2; ring++)
+                    for (int k = 0; k < turns; k++)
+                    {
+                        float a = k * Mathf.PI * 2f / turns, r = Door.ReachMeters * ring / 2f;
+                        if (OnFootAt(door + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r)) return true;
+                    }
+                return false;
+            }
+
+            return OnFootNear(Door.DoorWorldPosition) || (Door.HasAltDoor && OnFootNear(Door.AltDoorWorldPosition));
         }
 
         internal void WritePose(SaveSnapshotting _)
