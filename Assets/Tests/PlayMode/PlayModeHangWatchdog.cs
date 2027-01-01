@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -60,6 +61,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const string CurrentFile = "playmode-current-test.txt";
         const string HangFile = "playmode-hang.txt";
         const string JournalFile = "playmode-events.tsv";
+        /// <summary>Every fixture the test assemblies hold, before any filter. tools/ci/playmode_halves.py reads it.</summary>
+        const string KnownFile = "playmode-known.tsv";
         static DateTime _deadlineUtc = DateTime.MaxValue;
 
         /// <summary>How long the editor's crash handler gets to print the stopped main thread's native stack.</summary>
@@ -110,6 +113,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             // isPlaying: the callback is an assembly attribute, and only a PlayMode run is in play mode.
             if (!Armed || !Application.isPlaying) return;
+            // The framework hands over the whole loaded tree here. -testFilter is applied after this call.
+            TryWrite(KnownFile, KnownFixtures(testsToRun));
             Watch.RunStarted(DateTime.UtcNow);
             EnsureThread();
         }
@@ -152,6 +157,30 @@ namespace HiddenHarbours.Tests.PlayMode
                 File.AppendAllText(Path.Combine(Dir, JournalFile), row);
             }
             catch (Exception) { /* Diagnostics must not change a case outcome. */ }
+        }
+
+        /// <summary>One "fixture, tab, number of cases" row per fixture under <paramref name="root"/>, skipped and
+        /// explicit ones too. Keyed by the fixture, not by ITest.ClassName, which names the base class of an
+        /// inherited test.</summary>
+        internal static string KnownFixtures(ITest root)
+        {
+            var counts = new SortedDictionary<string, int>(StringComparer.Ordinal);
+            CountCases(root, "(no fixture)", counts);
+            var rows = new System.Text.StringBuilder();
+            foreach (KeyValuePair<string, int> entry in counts) rows.Append(entry.Key).Append('\t').Append(entry.Value).Append('\n');
+            return rows.ToString();
+        }
+
+        static void CountCases(ITest test, string fixture, IDictionary<string, int> counts)
+        {
+            if (!test.IsSuite)
+            {
+                counts.TryGetValue(fixture, out int before);
+                counts[fixture] = before + 1;
+                return;
+            }
+            if (test is NUnit.Framework.Internal.TestFixture) fixture = test.FullName;
+            foreach (ITest child in test.Tests) CountCases(child, fixture, counts);
         }
 
         /// <summary>The test's own [Timeout], or its fixture's, in ms; 0 when neither declares one.</summary>

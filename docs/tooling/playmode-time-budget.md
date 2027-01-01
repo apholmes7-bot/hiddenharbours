@@ -7,16 +7,12 @@ the report was interrupted or unavailable. Only playmode-budget.txt proves
 the soft deadline fired. A playmode-hang.txt verdict identifies the stalled
 test or gap. Otherwise compare Actions clocks and editor logs as below.
 
-* A UTC deadline set just before PlayMode gives it 215 minutes, 43 min
-  (25%) above the slowest whole online run, 172 minutes in run 51804655567.
-  It was 175 until 2026-12-25, when run 51817234349 was cut with nothing red.
-  The existing watchdog checks it while armed. Its per-test hang check
-  takes precedence. The 220-minute step covers stalls outside play mode.
-* EditMode gets 90 minutes (previously only the job cap, 53.9 observed
-  in run 47405812355). The 355-minute job, five short of the hosted runner's own limit, allows 25 for setup, 5 for gdb,
-  both test caps and 30 for everything else. Healthy runs pay only elapsed
-  time. A progressing PlayMode run can use 45 extra machine minutes before
-  the soft stop or 50 at the hard stop. The worst job ceiling rises by 120.
+* A UTC deadline set just before each PlayMode half gives it 170 minutes, about
+  50% above its expected length. The existing watchdog checks it while armed. Its
+  per-test hang check takes precedence. The 175-minute step covers stalls outside
+  play mode.
+* EditMode gets 120 minutes, 15 above the slowest seen. Each job's own limit is the
+  sum of its parts: 25 for setup, 5 for gdb, the tests, and 30 for everything else.
 * The watchdog closes each event in playmode-events.tsv on disk. After the
   step, playmode_cut.py writes playmode-cut.txt and playmode-partial.xml
   before the always() upload if the report is missing or unfinished, the
@@ -25,9 +21,41 @@ test or gap. Otherwise compare Actions clocks and editor logs as below.
   The full XML gate remains authoritative even for a closed but corrupt file.
   No recovery step can guarantee upload after runner loss, job cancellation
   or a failed artifact service. The reserve reduces exposure to that limit.
-* Keep serial execution pending the license concurrency and coverage trials
-  in [the parallel jobs proposal](ci-parallel-jobs-proposal.md). Recheck
-  step durations on Linux before the slow tail reaches 150 minutes.
+
+## The two halves
+
+Since 2027-01-01 EditMode, PlayMode A and PlayMode B are three jobs side by side.
+`tools/ci/playmode_halves.py` holds the division: half b is every class of the
+namespace `HiddenHarbours.Tests.PlayMode` whose name starts with F to R, half a is
+everything else. No class is listed anywhere, so a new one always has a half.
+Each half keeps the order the whole suite had, with one seam: in half a the
+classes at S follow those at E. In half b the first class at F opens the run.
+
+Sums of test times, in minutes. The third column is the cut run plus, from the
+good run, the tests it never reached.
+
+| | Good run 53019086483 | Run 53131252566, cut at 215 | The same, whole |
+| --- | ---: | ---: | ---: |
+| Half a | 105.0 | 103.9 | 108.4 |
+| Half b | 89.1 | 109.6 | 109.6 |
+| EditMode step | 89.7 | 104.7 | 104.7 |
+
+The two longest classes are apart: DoryAtSeaLevelPlayTests (42) in a and
+FishingAsANewPlayerPlayTests (42) in b. Around the tests a job spends 5 to 7
+minutes on setup, about 3 on import and up to 3 on writing the report, so each
+half should take about 120 minutes and EditMode about 110. When a half nears
+150, move the letters or add a third half.
+
+Both filters are exclusions on purpose. A filter that includes names also wakes
+the matching `[Explicit]` tests. An exclusion leaves them skipped.
+
+Before any filter is applied the watchdog writes every fixture the assemblies hold,
+with its number of tests, to playmode-known.tsv. The last job compares that list
+with what ran. It goes by the enclosing fixture, because the `classname` of an
+inherited test in the report is its base class.
+
+In the merged `test-results` artifact each playmode-* file carries its half:
+playmode-a-results.xml, playmode-b-events.tsv, and so on.
 
 ## Verification on the larger suite
 
