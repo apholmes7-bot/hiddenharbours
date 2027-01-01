@@ -183,7 +183,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             AssertEveryOverlayStandsClear("the band", toast, note, popup);
             Assert.Greater(toast.Lift, 0f, "a band raises the floor the toast stands on");
-            Assert.Greater(popup.Panel.anchoredPosition.y, InteractPopupLayout.PanelAnchoredPosition().y,
+            Assert.Greater(popup.Panel.anchoredPosition.y, InteractPopupLayout.PanelAnchoredPosition(HudScreen.Width, HudScreen.Height).y,
                            "…and the popup's");
             Assert.Greater(NoteRect(note).anchoredPosition.y, QuestPanelLayout.AnchoredPosition(note.Fit).y,
                            "…and the note's");
