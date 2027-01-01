@@ -1,0 +1,6677 @@
+{
+ "note": "Coins. Measures in metres from the middle of the squares: along the arrow, toward the back wall, up. Squares are named on the piece as its arrow points RIGHT and its front looks down: Along from the first square, Side toward the front. Looks is on the same drawing: Up is toward the back.",
+ "priceClasses": {
+  "small": "3 to 12",
+  "middling": "13 to 35",
+  "dear": "36 and more"
+ },
+ "pieces": [
+  {
+   "id": "furnishing.good_sofa",
+   "name": "Good sofa",
+   "words": "For company, or for falling asleep on.",
+   "price": 75,
+   "sells": 37,
+   "class": "dear",
+   "from": "store",
+   "does": "sit",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.9,
+    0.84,
+    0.98
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Seat",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "sitAt": [
+    [
+     -0.45,
+     -0.1,
+     0.44
+    ],
+    [
+     0.45,
+     -0.1,
+     0.44
+    ]
+   ],
+   "pictures": [
+    "House_sofaCamel_teal.png",
+    "House_sofaCamel_rose.png"
+   ]
+  },
+  {
+   "id": "furnishing.mended_sofa",
+   "name": "Mended sofa",
+   "words": "It remembers everybody who sat here.",
+   "price": 28,
+   "sells": 14,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "sit",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.96,
+    0.9,
+    0.8
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Seat",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "sitAt": [
+    [
+     -0.45,
+     -0.1,
+     0.42
+    ],
+    [
+     0.45,
+     -0.1,
+     0.42
+    ]
+   ],
+   "lieAt": [
+    0,
+    -0.08,
+    0.44
+   ],
+   "pictures": [
+    "House_sofaMended_brown.png",
+    "House_sofaMended_green.png"
+   ]
+  },
+  {
+   "id": "furnishing.settle",
+   "name": "High-backed settle",
+   "words": "Keeps the draught where it belongs.",
+   "price": 42,
+   "sells": 21,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "sit",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.7,
+    0.56,
+    1.3
+   ],
+   "fromMiddle": [
+    0,
+    0.07
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Seat",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "sitAt": [
+    [
+     -0.4,
+     0.02,
+     0.44
+    ],
+    [
+     0.4,
+     0.02,
+     0.44
+    ]
+   ],
+   "pictures": [
+    "House_settle_oak.png",
+    "House_settle_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.daybed",
+   "name": "Daybed",
+   "words": "For five minutes. Everybody says five minutes.",
+   "price": 38,
+   "sells": 19,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.96,
+    0.84,
+    0.78
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "sitAt": [
+    [
+     -0.4,
+     -0.1,
+     0.48
+    ]
+   ],
+   "lieAt": [
+    0,
+    0,
+    0.5
+   ],
+   "pictures": [
+    "House_daybed_stripe.png",
+    "House_daybed_wool.png"
+   ]
+  },
+  {
+   "id": "furnishing.armchair",
+   "name": "Armchair",
+   "words": "Once down, you stay down.",
+   "price": 34,
+   "sells": 17,
+   "class": "middling",
+   "from": "store",
+   "does": "sit",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.84,
+    0.84,
+    0.96
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "sitAt": [
+    [
+     0,
+     -0.08,
+     0.44
+    ]
+   ],
+   "pictures": [
+    "House_armchair_rust.png",
+    "House_armchair_moss.png",
+    "House_armchair_navy.png",
+    "House_armchair_rose.png"
+   ]
+  },
+  {
+   "id": "furnishing.rocking_chair",
+   "name": "Rocking chair",
+   "words": "Goes nowhere, and takes its time.",
+   "price": 24,
+   "sells": 12,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "sit",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.64,
+    0.9,
+    1.12
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "sitAt": [
+    [
+     0,
+     -0.05,
+     0.42
+    ]
+   ],
+   "pictures": [
+    "House_rockingChair_walnut.png",
+    "House_rockingChair_green.png",
+    "House_rockingChair_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.painted_kitchen_chair",
+   "name": "Painted kitchen chair",
+   "words": "Four legs, all the same length. Paul checks.",
+   "price": 11,
+   "sells": 5,
+   "class": "small",
+   "from": "carpenter",
+   "does": "sit",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.44,
+    0.44,
+    0.9
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "small": true,
+   "sitAt": [
+    [
+     0,
+     0,
+     0.45
+    ]
+   ],
+   "pictures": [
+    "House_kitchenChair_green.png",
+    "House_kitchenChair_blue.png",
+    "House_kitchenChair_cream.png",
+    "House_kitchenChair_red.png"
+   ]
+  },
+  {
+   "id": "furnishing.long_bench",
+   "name": "Long bench",
+   "words": "Room for one more.",
+   "price": 12,
+   "sells": 6,
+   "class": "small",
+   "from": "carpenter",
+   "does": "sit",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.6,
+    0.32,
+    0.45
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Seat",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "sitAt": [
+    [
+     -0.45,
+     0,
+     0.45
+    ],
+    [
+     0.45,
+     0,
+     0.45
+    ]
+   ],
+   "pictures": [
+    "House_bench_pine.png",
+    "House_bench_grey.png"
+   ]
+  },
+  {
+   "id": "furnishing.three_legged_stool",
+   "name": "Three-legged stool",
+   "words": "Never wobbles. It cannot.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "carpenter",
+   "does": "sit",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.34,
+    0.34,
+    0.42
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "small": true,
+   "sitAt": [
+    [
+     0,
+     0,
+     0.42
+    ]
+   ],
+   "pictures": [
+    "House_stool_pine.png",
+    "House_stool_red.png"
+   ]
+  },
+  {
+   "id": "furnishing.small_chair",
+   "name": "Small chair",
+   "words": "For small visitors and large plants.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.32,
+    0.32,
+    0.6
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "small": true,
+   "sitAt": [
+    [
+     0,
+     0,
+     0.28
+    ]
+   ],
+   "pictures": [
+    "House_childChair_red.png",
+    "House_childChair_yellow.png"
+   ]
+  },
+  {
+   "id": "furnishing.table_with_a_cloth",
+   "name": "Table with a cloth",
+   "words": "Seats four, if they like each other.",
+   "price": 24,
+   "sells": 12,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.9,
+    0.9,
+    0.75
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.75,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_tableSquare_cloth.png",
+    "House_tableSquare_oil.png"
+   ]
+  },
+  {
+   "id": "furnishing.round_table",
+   "name": "Round table",
+   "words": "Nobody sits at the head of it.",
+   "price": 26,
+   "sells": 13,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.1,
+    1.1,
+    0.75
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.75,
+    "places": [
+     [
+      -0.25,
+      0
+     ],
+     [
+      0.25,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_tableRound_walnut.png",
+    "House_tableRound_oak.png",
+    "House_tableRound_laid.png"
+   ]
+  },
+  {
+   "id": "furnishing.family_table",
+   "name": "Family table",
+   "words": "Long enough for everybody's elbows.",
+   "price": 40,
+   "sells": 20,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.9,
+    0.84,
+    0.76
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 2,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.76,
+    "places": [
+     [
+      -0.5,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_tableFarm_pine.png",
+    "House_tableFarm_laid.png",
+    "House_tableFarm_dark.png"
+   ]
+  },
+  {
+   "id": "furnishing.drop_leaf_table",
+   "name": "Drop-leaf table",
+   "words": "Folds small when the company goes.",
+   "price": 20,
+   "sells": 10,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.84,
+    0.56,
+    0.74
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.74,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_dropLeaf_oak.png",
+    "House_dropLeaf_green.png"
+   ]
+  },
+  {
+   "id": "furnishing.side_table",
+   "name": "Little side table",
+   "words": "For a cup, a lamp, or both.",
+   "price": 9,
+   "sells": 4,
+   "class": "small",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.48,
+    0.48,
+    0.58
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.58,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "small": true,
+   "pictures": [
+    "House_sideTable_walnut.png",
+    "House_sideTable_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.bookcase",
+   "name": "Bookcase",
+   "words": "It came full. That was the bargain.",
+   "price": 36,
+   "sells": 18,
+   "class": "dear",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.2,
+    0.32,
+    1.72
+   ],
+   "fromMiddle": [
+    0,
+    0.19
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_bookcase_white.png",
+    "House_bookcase_walnut.png"
+   ]
+  },
+  {
+   "id": "furnishing.low_bookshelf",
+   "name": "Low bookshelf",
+   "words": "Books below, treasures on top.",
+   "price": 18,
+   "sells": 9,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.9,
+    0.3,
+    0.84
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.84,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_bookShelfLow_blue.png",
+    "House_bookShelfLow_pine.png"
+   ]
+  },
+  {
+   "id": "furnishing.writing_desk",
+   "name": "Writing desk",
+   "words": "The pigeonholes are for other people's bills.",
+   "price": 44,
+   "sells": 22,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.1,
+    0.6,
+    1.22
+   ],
+   "fromMiddle": [
+    0,
+    0.05
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "top": {
+    "height": 0.76,
+    "places": [
+     [
+      -0.25,
+      -0.05
+     ],
+     [
+      0.25,
+      -0.05
+     ]
+    ]
+   },
+   "pictures": [
+    "House_writingDesk_oak.png",
+    "House_writingDesk_green.png"
+   ]
+  },
+  {
+   "id": "furnishing.treadle_sewing_machine",
+   "name": "Treadle sewing machine",
+   "words": "Mends sails, and knows it.",
+   "price": 38,
+   "sells": 19,
+   "class": "dear",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.9,
+    0.48,
+    1.04
+   ],
+   "fromMiddle": [
+    0,
+    0.11
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_sewingMachine_red.png",
+    "House_sewingMachine_sky.png"
+   ]
+  },
+  {
+   "id": "furnishing.wireless_set",
+   "name": "Wireless set",
+   "words": "Mostly weather, and sometimes a waltz.",
+   "price": 32,
+   "sells": 16,
+   "class": "middling",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.6,
+    0.36,
+    1
+   ],
+   "fromMiddle": [
+    0,
+    0.17
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_radio_walnut.png",
+    "House_radio_cream.png"
+   ]
+  },
+  {
+   "id": "furnishing.standing_clock",
+   "name": "Standing clock",
+   "words": "Right twice a day, and proud of it.",
+   "price": 48,
+   "sells": 24,
+   "class": "dear",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.48,
+    0.3,
+    2.05
+   ],
+   "fromMiddle": [
+    0,
+    0.2
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_longClock_walnut.png",
+    "House_longClock_oak.png"
+   ]
+  },
+  {
+   "id": "furnishing.parlour_organ",
+   "name": "Parlour organ",
+   "words": "Two keys stick. Play round them.",
+   "price": 60,
+   "sells": 30,
+   "class": "dear",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.24,
+    0.6,
+    1.42
+   ],
+   "fromMiddle": [
+    0,
+    0.05
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_organ_walnut.png"
+   ]
+  },
+  {
+   "id": "furnishing.parlour_stove",
+   "name": "Parlour stove",
+   "words": "Warms the knees first.",
+   "price": 46,
+   "sells": 23,
+   "class": "dear",
+   "from": "store",
+   "does": "cook",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.6,
+    0.56,
+    0.95
+   ],
+   "fromMiddle": [
+    0,
+    0.07
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_parlourStove_iron.png",
+    "House_parlourStove_green.png"
+   ]
+  },
+  {
+   "id": "furnishing.standing_lamp",
+   "name": "Standing lamp",
+   "words": "A small sun on a stick.",
+   "price": 16,
+   "sells": 8,
+   "class": "middling",
+   "from": "store",
+   "does": "light",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.4,
+    0.4,
+    1.55
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "lamp": [
+    0,
+    0,
+    1.36
+   ],
+   "pictures": [
+    "House_floorLamp_green.png",
+    "House_floorLamp_rose.png"
+   ],
+   "lit": "House_floorLamp_lit.png"
+  },
+  {
+   "id": "furnishing.oil_lamp",
+   "name": "Oil lamp",
+   "words": "Trim the wick and mind the chimney.",
+   "price": 7,
+   "sells": 3,
+   "class": "small",
+   "from": "store",
+   "does": "light",
+   "carried": "close",
+   "trips": 1,
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.18,
+    0.18,
+    0.42
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    0.26
+   ],
+   "pictures": [
+    "House_oilLamp_blue.png",
+    "House_oilLamp_red.png"
+   ],
+   "lit": "House_oilLamp_lit.png"
+  },
+  {
+   "id": "furnishing.table_lamp",
+   "name": "Table lamp",
+   "words": "For one more page.",
+   "price": 9,
+   "sells": 4,
+   "class": "small",
+   "from": "store",
+   "does": "light",
+   "carried": "close",
+   "trips": 1,
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.26,
+    0.26,
+    0.48
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    0.36
+   ],
+   "pictures": [
+    "House_tableLamp_cream.png",
+    "House_tableLamp_rose.png"
+   ],
+   "lit": "House_tableLamp_lit.png"
+  },
+  {
+   "id": "furnishing.lamp_over_the_table",
+   "name": "Lamp over the table",
+   "words": "Supper looks better under it.",
+   "price": 14,
+   "sells": 7,
+   "class": "middling",
+   "from": "store",
+   "does": "light",
+   "carried": "arms",
+   "trips": 1,
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "ceiling",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.4,
+    0.4,
+    2.3
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    1.08
+   ],
+   "pictures": [
+    "House_hangingLamp_green.png",
+    "House_hangingLamp_white.png"
+   ],
+   "lit": "House_hangingLamp_lit.png"
+  },
+  {
+   "id": "furnishing.woven_rug",
+   "name": "Woven rug",
+   "words": "Somebody counted every thread.",
+   "price": 24,
+   "sells": 12,
+   "class": "middling",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 2
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    1.9,
+    1.3,
+    0.01
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_rugWoven_red.png",
+    "House_rugWoven_blue.png",
+    "House_rugWoven_moss.png"
+   ]
+  },
+  {
+   "id": "furnishing.hooked_rug_large",
+   "name": "Large hooked rug",
+   "words": "Nobody has the heart to wipe a boot on it.",
+   "price": 20,
+   "sells": 10,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    1.4,
+    1,
+    0.01
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_rugHooked_boat.png",
+    "House_rugHooked_night.png"
+   ]
+  },
+  {
+   "id": "furnishing.oval_rug",
+   "name": "Oval rug",
+   "words": "Old coats, going round in company.",
+   "price": 16,
+   "sells": 8,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    1.7,
+    1.1,
+    0.01
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_rugBraided_warm.png",
+    "House_rugBraided_cool.png",
+    "House_rugBraided_moss.png"
+   ]
+  },
+  {
+   "id": "furnishing.hall_runner",
+   "name": "Runner",
+   "words": "Tells people which way to walk.",
+   "price": 14,
+   "sells": 7,
+   "class": "middling",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 3
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    0.64,
+    2.2,
+    0.01
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_hallRunner_red.png",
+    "House_hallRunner_blue.png",
+    "House_hallRunner_green.png"
+   ]
+  },
+  {
+   "id": "furnishing.rope_mat",
+   "name": "Rope mat",
+   "words": "It was a mooring line once.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    0.9,
+    0.56,
+    0.01
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_doorMat_rope.png"
+   ]
+  },
+  {
+   "id": "furnishing.leafy_pot_plant",
+   "name": "Leafy pot plant",
+   "words": "It likes you. It is only shy.",
+   "price": 6,
+   "sells": 3,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.36,
+    0.36,
+    0.75
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_potPlant_green.png",
+    "House_potPlant_bloom.png"
+   ]
+  },
+  {
+   "id": "furnishing.plant_stand",
+   "name": "Plant stand",
+   "words": "Three shelves of green.",
+   "price": 18,
+   "sells": 9,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.9,
+    0.5,
+    1.15
+   ],
+   "fromMiddle": [
+    0,
+    0.1
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_plantStand_white.png",
+    "House_plantStand_green.png"
+   ]
+  },
+  {
+   "id": "furnishing.jug_of_flowers",
+   "name": "Jug of flowers",
+   "words": "From the lane, with permission.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.2,
+    0.2,
+    0.36
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_vaseFlowers_mixed.png",
+    "House_vaseFlowers_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.basket_of_wool",
+   "name": "Basket of wool",
+   "words": "Enough for one sleeve.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.44,
+    0.36,
+    0.38
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_woolBasket_mixed.png"
+   ]
+  },
+  {
+   "id": "furnishing.toy_box",
+   "name": "Toy box",
+   "words": "Something in it still squeaks.",
+   "price": 12,
+   "sells": 6,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.76,
+    0.54,
+    0.66
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_toyBox_red.png",
+    "House_toyBox_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.dogs_bed",
+   "name": "Dog's bed",
+   "words": "Dog not included.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    0.84,
+    0.6,
+    0.2
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lieAt": [
+    0,
+    0,
+    0.1
+   ],
+   "pictures": [
+    "House_dogBed_plaid.png",
+    "House_dogBed_sack.png"
+   ]
+  },
+  {
+   "id": "furnishing.single_iron_bed",
+   "name": "Single iron bed",
+   "words": "Creaks a little, like a good boat.",
+   "price": 34,
+   "sells": 17,
+   "class": "middling",
+   "from": "store",
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "squares": {
+    "length": 1,
+    "depth": 2
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.96,
+    2,
+    1.05
+   ],
+   "fromMiddle": [
+    0,
+    -0.1
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "lieAt": [
+    0,
+    -0.1,
+    0.55
+   ],
+   "pictures": [
+    "House_bedIronSingle_patch.png",
+    "House_bedIronSingle_stripe.png",
+    "House_bedIronSingle_star.png",
+    "House_bedIronSingle_wool.png",
+    "House_bedIronSingle_rose.png",
+    "House_bedIronSingle_grey.png",
+    "House_bedIronSingle_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.double_iron_bed",
+   "name": "Double iron bed",
+   "words": "Brass knobs, all four of them.",
+   "price": 56,
+   "sells": 28,
+   "class": "dear",
+   "from": "store",
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "squares": {
+    "length": 2,
+    "depth": 2
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.44,
+    2.06,
+    1.05
+   ],
+   "fromMiddle": [
+    0,
+    -0.1
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 2,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 2,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "lieAt": [
+    0,
+    -0.1,
+    0.55
+   ],
+   "pictures": [
+    "House_bedIronDouble_patch.png",
+    "House_bedIronDouble_stripe.png",
+    "House_bedIronDouble_star.png",
+    "House_bedIronDouble_wool.png",
+    "House_bedIronDouble_rose.png",
+    "House_bedIronDouble_grey.png",
+    "House_bedIronDouble_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.double_wooden_bed",
+   "name": "Double wooden bed",
+   "words": "Built in the room, if the door is narrow.",
+   "price": 62,
+   "sells": 31,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "squares": {
+    "length": 2,
+    "depth": 2
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.5,
+    2.1,
+    1.06
+   ],
+   "fromMiddle": [
+    0,
+    -0.1
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 2,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 2,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "lieAt": [
+    0,
+    -0.1,
+    0.55
+   ],
+   "pictures": [
+    "House_bedWoodDouble_patch.png",
+    "House_bedWoodDouble_stripe.png",
+    "House_bedWoodDouble_star.png",
+    "House_bedWoodDouble_wool.png",
+    "House_bedWoodDouble_rose.png",
+    "House_bedWoodDouble_grey.png",
+    "House_bedWoodDouble_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.bunk",
+   "name": "Bunk",
+   "words": "Built like one aboard, but it stays level.",
+   "price": 30,
+   "sells": 15,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    2.04,
+    0.84,
+    0.86
+   ],
+   "fromMiddle": [
+    0,
+    -0.07
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.17999999999999994
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.17999999999999994
+    }
+   ],
+   "lieAt": [
+    0,
+    -0.07,
+    0.6
+   ],
+   "pictures": [
+    "House_bunk_wool.png",
+    "House_bunk_navy.png"
+   ]
+  },
+  {
+   "id": "furnishing.cot",
+   "name": "Cot",
+   "words": "The sides let down without a sound.",
+   "price": 26,
+   "sells": 13,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 2
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.72,
+    1.36,
+    0.86
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "lieAt": [
+    0,
+    0,
+    0.45
+   ],
+   "pictures": [
+    "House_cot_white.png",
+    "House_cot_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.bedside_table",
+   "name": "Bedside table",
+   "words": "Holds a lamp, a book and a glass of water.",
+   "price": 9,
+   "sells": 4,
+   "class": "small",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.44,
+    0.4,
+    0.62
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.62,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "small": true,
+   "pictures": [
+    "House_nightTable_walnut.png",
+    "House_nightTable_white.png",
+    "House_nightTable_crate.png"
+   ]
+  },
+  {
+   "id": "furnishing.chest_of_drawers",
+   "name": "Chest of drawers",
+   "words": "The third drawer needs a word from you.",
+   "price": 32,
+   "sells": 16,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "store",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.96,
+    0.48,
+    0.94
+   ],
+   "fromMiddle": [
+    0,
+    0.11
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "top": {
+    "height": 0.94,
+    "places": [
+     [
+      0,
+      0.11
+     ]
+    ]
+   },
+   "pictures": [
+    "House_chestDrawers_pine.png",
+    "House_chestDrawers_blue.png",
+    "House_chestDrawers_cream.png",
+    "House_chestDrawers_walnut.png"
+   ]
+  },
+  {
+   "id": "furnishing.wardrobe",
+   "name": "Wardrobe",
+   "words": "Smells of cedar and old Sundays.",
+   "price": 52,
+   "sells": 26,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "store",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.04,
+    0.56,
+    1.95
+   ],
+   "fromMiddle": [
+    0,
+    0.07
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_wardrobe_blue.png",
+    "House_wardrobe_pine.png",
+    "House_wardrobe_walnut.png",
+    "House_wardrobe_mirror.png"
+   ]
+  },
+  {
+   "id": "furnishing.blanket_box",
+   "name": "Blanket box",
+   "words": "Sit on it, and nobody can take the blankets.",
+   "price": 20,
+   "sells": 10,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "store",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1,
+    0.48,
+    0.5
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.5,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "sitAt": [
+    [
+     0,
+     0,
+     0.5
+    ]
+   ],
+   "pictures": [
+    "House_blanketBox_green.png",
+    "House_blanketBox_pine.png",
+    "House_blanketBox_red.png"
+   ]
+  },
+  {
+   "id": "furnishing.washstand",
+   "name": "Washstand",
+   "words": "Cold water, and no argument.",
+   "price": 22,
+   "sells": 11,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "wash",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.76,
+    0.44,
+    1.1
+   ],
+   "fromMiddle": [
+    0,
+    0.13
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_washstand_white.png",
+    "House_washstand_pine.png"
+   ]
+  },
+  {
+   "id": "furnishing.painted_dresser",
+   "name": "Painted dresser",
+   "words": "The good plates. Look, do not touch.",
+   "price": 56,
+   "sells": 28,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "store",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.24,
+    0.48,
+    1.98
+   ],
+   "fromMiddle": [
+    0,
+    0.11
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_plateDresser_green.png",
+    "House_plateDresser_cream.png"
+   ]
+  },
+  {
+   "id": "furnishing.preserve_shelves",
+   "name": "Preserve shelves",
+   "words": "Last summer, in rows.",
+   "price": 24,
+   "sells": 12,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1,
+    0.34,
+    1.75
+   ],
+   "fromMiddle": [
+    0,
+    0.18
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_jarShelf_full.png",
+    "House_jarShelf_low.png"
+   ]
+  },
+  {
+   "id": "furnishing.bread_table",
+   "name": "Bread table",
+   "words": "Floured since before you came.",
+   "price": 18,
+   "sells": 9,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1,
+    0.6,
+    0.92
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "top": {
+    "height": 0.78,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_breadTable_pine.png",
+    "House_breadTable_green.png"
+   ]
+  },
+  {
+   "id": "furnishing.flour_bin",
+   "name": "Flour bin",
+   "words": "The lid keeps out everything but the cook.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.48,
+    0.44,
+    0.72
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_flourBin_cream.png",
+    "House_flourBin_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.kitchen_cupboard",
+   "name": "Kitchen cupboard",
+   "words": "A board on top, and a muddle below.",
+   "price": 30,
+   "sells": 15,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "store",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.2,
+    0.54,
+    0.92
+   ],
+   "fromMiddle": [
+    0,
+    0.08
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "top": {
+    "height": 0.88,
+    "places": [
+     [
+      -0.25,
+      0.08
+     ],
+     [
+      0.25,
+      0.08
+     ]
+    ]
+   },
+   "pictures": [
+    "House_kitchenDresserLow_white.png",
+    "House_kitchenDresserLow_blue.png",
+    "House_kitchenDresserLow_sage.png",
+    "House_kitchenDresserLow_red.png"
+   ]
+  },
+  {
+   "id": "furnishing.ice_box",
+   "name": "Ice box",
+   "words": "A block on top, and the milk thanks you.",
+   "price": 36,
+   "sells": 18,
+   "class": "dear",
+   "from": "store",
+   "does": "fresh",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.64,
+    0.54,
+    1.2
+   ],
+   "fromMiddle": [
+    0,
+    0.08
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_icebox_oak.png",
+    "House_icebox_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.deep_white_sink",
+   "name": "Deep white sink",
+   "words": "Deep enough for a cod.",
+   "price": 34,
+   "sells": 17,
+   "class": "middling",
+   "from": "store",
+   "does": "wash",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1,
+    0.6,
+    1.17
+   ],
+   "fromMiddle": [
+    0,
+    0.05
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_sinkApron_blue.png",
+    "House_sinkApron_red.png",
+    "House_sinkApron_sage.png"
+   ]
+  },
+  {
+   "id": "furnishing.sink_with_hand_pump",
+   "name": "Zinc sink with a hand pump",
+   "words": "Ten strokes, then water.",
+   "price": 26,
+   "sells": 13,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "wash",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1,
+    0.6,
+    1.17
+   ],
+   "fromMiddle": [
+    0,
+    0.05
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_sinkPump_green.png",
+    "House_sinkPump_grey.png",
+    "House_sinkPump_red.png"
+   ]
+  },
+  {
+   "id": "furnishing.enamel_range",
+   "name": "Enamel range",
+   "words": "Bread in the oven, mitts on the rail.",
+   "price": 80,
+   "sells": 40,
+   "class": "dear",
+   "from": "store",
+   "does": "cook",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.74,
+    0.58,
+    2.065
+   ],
+   "fromMiddle": [
+    0,
+    0.06
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_stoveEnamel_cream.png",
+    "House_stoveEnamel_green.png",
+    "House_stoveEnamel_white.png"
+   ]
+  },
+  {
+   "id": "furnishing.two_lid_stove",
+   "name": "Two-lid stove",
+   "words": "Small, black and never in a hurry.",
+   "price": 40,
+   "sells": 20,
+   "class": "dear",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "cook",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.74,
+    0.58,
+    2.065
+   ],
+   "fromMiddle": [
+    0,
+    0.06
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "pictures": [
+    "House_stoveLittle_iron.png",
+    "House_stoveLittle_kettle.png"
+   ]
+  },
+  {
+   "id": "furnishing.boot_tray",
+   "name": "Boot tray",
+   "words": "Where the beach stops.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "StepOver",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.84,
+    0.36,
+    0.36
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_bootTray_two.png",
+    "House_bootTray_small.png",
+    "House_bootTray_one.png"
+   ]
+  },
+  {
+   "id": "furnishing.large_crock_of_sticks",
+   "name": "Large crock of sticks",
+   "words": "Other people's, most of them.",
+   "price": 6,
+   "sells": 3,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.3,
+    0.3,
+    0.95
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_umbrellaCrock_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.broom_and_pan",
+   "name": "Broom and pan",
+   "words": "It does not work by itself.",
+   "price": 3,
+   "sells": 1,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.4,
+    0.24,
+    1.35
+   ],
+   "fromMiddle": [
+    0,
+    0.23
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_broom_corn.png"
+   ]
+  },
+  {
+   "id": "furnishing.clothes_horse",
+   "name": "Clothes horse",
+   "words": "For the days the line is no use.",
+   "price": 7,
+   "sells": 3,
+   "class": "small",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.1,
+    0.52,
+    1.1
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_clothesHorse_family.png",
+    "House_clothesHorse_work.png"
+   ]
+  },
+  {
+   "id": "furnishing.wash_tub_and_board",
+   "name": "Wash tub and board",
+   "words": "Monday, in tin.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "wash",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.64,
+    0.56,
+    0.66
+   ],
+   "fromMiddle": [
+    0,
+    0.07
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_washTub_tin.png"
+   ]
+  },
+  {
+   "id": "furnishing.folding_screen",
+   "name": "Folding screen",
+   "words": "Something to be behind.",
+   "price": 18,
+   "sells": 9,
+   "class": "middling",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1.5,
+    0.28,
+    1.6
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_screen_sky.png",
+    "House_screen_rose.png"
+   ]
+  },
+  {
+   "id": "furnishing.picture_islet",
+   "name": "Picture of an islet",
+   "words": "Nobody agrees which one it is.",
+   "price": 6,
+   "sells": 3,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.563,
+    0.12,
+    1.908
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_pic_islet_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.picture_red_boat",
+   "name": "Picture of a red boat",
+   "words": "Going out or coming in. You decide.",
+   "price": 7,
+   "sells": 3,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.625,
+    0.12,
+    1.949
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_pic_trawl_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.picture_flowers",
+   "name": "Picture of flowers",
+   "words": "The only ones the salt never got.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.344,
+    0.12,
+    2.03
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_pic_flowers_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.looking_glass",
+   "name": "Looking glass",
+   "words": "Honest before breakfast.",
+   "price": 10,
+   "sells": 5,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.38,
+    0.12,
+    1.85
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_mirror_gilt.png",
+    "House_mirror_white.png",
+    "House_mirror_driftwood.png"
+   ]
+  },
+  {
+   "id": "furnishing.shelf_of_odds_and_ends",
+   "name": "Shelf of odds and ends",
+   "words": "All of it is from somewhere.",
+   "price": 11,
+   "sells": 5,
+   "class": "small",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.8,
+    0.12,
+    1.75
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_wallShelf_boats.png",
+    "House_wallShelf_books.png",
+    "House_wallShelf_tins.png",
+    "House_wallShelf_medicine.png"
+   ]
+  },
+  {
+   "id": "furnishing.row_of_coat_hooks",
+   "name": "Row of coat hooks",
+   "words": "One each, and one for a visitor.",
+   "price": 6,
+   "sells": 3,
+   "class": "small",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.95,
+    0.12,
+    1.7
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_coatHooks_oilskins.png",
+    "House_coatHooks_family.png",
+    "House_coatHooks_coat.png",
+    "House_coatHooks_lone.png"
+   ]
+  },
+  {
+   "id": "furnishing.shelf_clock",
+   "name": "Shelf clock",
+   "words": "Ticks loudest when it rains.",
+   "price": 14,
+   "sells": 7,
+   "class": "middling",
+   "from": "store",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.34,
+    0.12,
+    1.95
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_wallClock_oak.png",
+    "House_wallClock_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.calendar",
+   "name": "Calendar",
+   "words": "A boat for every month.",
+   "price": 3,
+   "sells": 1,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.28,
+    0.12,
+    1.8
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_calendar_boat.png"
+   ]
+  },
+  {
+   "id": "furnishing.row_of_mugs",
+   "name": "A row of mugs",
+   "words": "The chipped one is the good one.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.8,
+    0.12,
+    1.62
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_mugRow_five.png",
+    "House_mugRow_two.png"
+   ]
+  },
+  {
+   "id": "furnishing.pans_on_hooks",
+   "name": "Pans on hooks",
+   "words": "They sing a little when the wind is up.",
+   "price": 9,
+   "sells": 4,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.8,
+    0.12,
+    1.7
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_panRow_iron.png",
+    "House_panRow_copper.png"
+   ]
+  },
+  {
+   "id": "furnishing.barometer",
+   "name": "Barometer",
+   "words": "Tap it. Everybody does.",
+   "price": 20,
+   "sells": 10,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.24,
+    0.12,
+    1.9
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_barometer_walnut.png"
+   ]
+  },
+  {
+   "id": "furnishing.net_and_floats",
+   "name": "Net and glass floats",
+   "words": "Caught nothing since it came indoors.",
+   "price": 6,
+   "sells": 3,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.9,
+    0.12,
+    1.8
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_netFloats_green.png",
+    "House_netFloats_cork.png"
+   ]
+  },
+  {
+   "id": "furnishing.crocheted_hanging",
+   "name": "Crocheted hanging",
+   "words": "One winter, one hook.",
+   "price": 7,
+   "sells": 3,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.5,
+    0.12,
+    1.8
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_crochet_cream.png",
+    "House_crochet_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.pair_of_oars",
+   "name": "A pair of oars",
+   "words": "They have earned the rest.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    1.7,
+    0.12,
+    1.85
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_oars_red.png",
+    "House_oars_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.sash_curtains",
+   "name": "Curtains for a sash window",
+   "words": "Shut them, and the fog stays out.",
+   "price": 7,
+   "sells": 3,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "atWindow": true,
+   "size": [
+    1.1,
+    0.12,
+    2.3
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_curtains_red.png",
+    "House_curtains_linen.png",
+    "House_curtains_sage.png",
+    "House_curtains_blue.png",
+    "House_curtains_butter.png",
+    "House_curtains_rose.png",
+    "House_curtains_plaid.png"
+   ]
+  },
+  {
+   "id": "furnishing.half_curtains",
+   "name": "Half curtains",
+   "words": "You see who comes. They see only curtain.",
+   "price": 6,
+   "sells": 3,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "atWindow": true,
+   "size": [
+    1,
+    0.12,
+    2.3
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_curtainsCafe_red.png",
+    "House_curtainsCafe_linen.png",
+    "House_curtainsCafe_sage.png",
+    "House_curtainsCafe_blue.png",
+    "House_curtainsCafe_butter.png",
+    "House_curtainsCafe_rose.png",
+    "House_curtainsCafe_plaid.png"
+   ]
+  },
+  {
+   "id": "furnishing.fiddle_on_its_nail",
+   "name": "Fiddle on its nail",
+   "words": "In tune, near enough.",
+   "price": 24,
+   "sells": 12,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.3,
+    0.12,
+    1.75
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_fiddle_amber.png"
+   ]
+  },
+  {
+   "id": "furnishing.work_bench",
+   "name": "Work bench",
+   "words": "Every dent had a reason.",
+   "price": 26,
+   "sells": 13,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.6,
+    0.64,
+    0.92
+   ],
+   "fromMiddle": [
+    0,
+    0.03
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0.3
+    }
+   ],
+   "top": {
+    "height": 0.88,
+    "places": [
+     [
+      -0.5,
+      0.03
+     ],
+     [
+      0,
+      0.03
+     ],
+     [
+      0.5,
+      0.03
+     ]
+    ]
+   },
+   "pictures": [
+    "House_workBench_boat.png",
+    "House_workBench_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.tool_board",
+   "name": "Tool board",
+   "words": "The outlines show what has been lent.",
+   "price": 16,
+   "sells": 8,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    1.1,
+    0.12,
+    1.8
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_toolBoard_full.png"
+   ]
+  },
+  {
+   "id": "furnishing.painted_buoys",
+   "name": "Painted buoys on a line",
+   "words": "Somebody's colours, and now yours.",
+   "price": 9,
+   "sells": 4,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    1,
+    0.12,
+    1.7
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_buoyString_own.png",
+    "House_buoyString_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.barrel_of_rope",
+   "name": "Barrel of rope",
+   "words": "You never have the right length.",
+   "price": 10,
+   "sells": 5,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.52,
+    0.52,
+    0.82
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_barrelRope_oak.png"
+   ]
+  },
+  {
+   "id": "furnishing.card_table",
+   "name": "Card table",
+   "words": "There is a hand laid. Leave it.",
+   "price": 16,
+   "sells": 8,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.84,
+    0.84,
+    0.72
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.72,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_cardTable_baize.png"
+   ]
+  },
+  {
+   "id": "furnishing.globe",
+   "name": "Globe on a stand",
+   "words": "Put your finger on home.",
+   "price": 22,
+   "sells": 11,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.4,
+    0.4,
+    1.05
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_globe_blue.png"
+   ]
+  },
+  {
+   "id": "furnishing.tree_in_a_bucket",
+   "name": "Tree in a bucket",
+   "words": "Drops its needles on the sixth of January.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "store",
+   "season": "December",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.84,
+    0.84,
+    1.85
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    1.1
+   ],
+   "pictures": [
+    "House_festiveTree_dressed.png"
+   ]
+  },
+  {
+   "id": "furnishing.fir_garland",
+   "name": "Fir garland",
+   "words": "The room smells of woods for a week.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "store",
+   "season": "December",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    1.4,
+    0.12,
+    2.3
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_garlandWall_fir.png"
+   ]
+  },
+  {
+   "id": "furnishing.stockings",
+   "name": "Stockings",
+   "words": "Hang them up. You never know.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "season": "December",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.9,
+    0.12,
+    1.6
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_stockings_four.png",
+    "House_stockings_one.png"
+   ]
+  },
+  {
+   "id": "furnishing.window_candle",
+   "name": "Candle for a sill",
+   "words": "So they find the door.",
+   "price": 3,
+   "sells": 1,
+   "class": "small",
+   "from": "store",
+   "season": "December",
+   "does": "light",
+   "carried": "close",
+   "trips": 1,
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.16,
+    0.12,
+    0.3
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    0.26
+   ],
+   "pictures": [
+    "House_windowCandle_out.png"
+   ],
+   "lit": "House_windowCandle_lit.png"
+  },
+  {
+   "id": "furnishing.rag_rug",
+   "name": "Rag rug",
+   "words": "Nothing in it was ever new.",
+   "price": 6,
+   "sells": 3,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "rug",
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    1.34,
+    0.74,
+    0.02
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_rug_rag.png"
+   ]
+  },
+  {
+   "id": "furnishing.boat_rug",
+   "name": "Hooked rug with a boat",
+   "words": "She sails whichever way you walk.",
+   "price": 11,
+   "sells": 5,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "rug",
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    1.34,
+    0.74,
+    0.02
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_rug_boat.png"
+   ]
+  },
+  {
+   "id": "furnishing.braided_rug",
+   "name": "Braided rug",
+   "words": "Round and round, and kind to cold feet.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "rug",
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "floor",
+   "layer": "rug",
+   "wallOnly": false,
+   "size": [
+    1.34,
+    0.74,
+    0.02
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_rug_braided.png"
+   ]
+  },
+  {
+   "id": "furnishing.green_shade_lamp",
+   "name": "Lamp with a green shade",
+   "words": "Makes any letter look important.",
+   "price": 12,
+   "sells": 6,
+   "class": "small",
+   "from": "store",
+   "does": "light",
+   "carried": "hand",
+   "trips": 1,
+   "alsoInCamper": "lamp",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    0.25
+   ],
+   "pictures": [
+    "House_camper_lamp_green.png"
+   ],
+   "lit": "House_camper_lamp_green_lit.png"
+  },
+  {
+   "id": "furnishing.ships_lantern",
+   "name": "Ship's lantern",
+   "words": "It has been out in worse than this.",
+   "price": 9,
+   "sells": 4,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "light",
+   "carried": "hand",
+   "trips": 1,
+   "alsoInCamper": "lamp",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    0.25
+   ],
+   "pictures": [
+    "House_camper_lamp_ship.png"
+   ],
+   "lit": "House_camper_lamp_ship_lit.png"
+  },
+  {
+   "id": "furnishing.rose_glass_lamp",
+   "name": "Rose glass lamp",
+   "words": "Everybody looks well by it.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "store",
+   "does": "light",
+   "carried": "hand",
+   "trips": 1,
+   "alsoInCamper": "lamp",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.3,
+    0.3,
+    0.5
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "lamp": [
+    0,
+    0,
+    0.25
+   ],
+   "pictures": [
+    "House_camper_lamp_rose.png"
+   ],
+   "lit": "House_camper_lamp_rose_lit.png"
+  },
+  {
+   "id": "furnishing.shelf_of_books",
+   "name": "A few good books",
+   "words": "One of them has the ending torn out.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.6,
+    0.16,
+    0.27
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_books.png"
+   ]
+  },
+  {
+   "id": "furnishing.glass_floats",
+   "name": "Glass floats and a shell",
+   "words": "They came ashore by themselves.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.6,
+    0.2,
+    0.2
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_floats.png"
+   ]
+  },
+  {
+   "id": "furnishing.tea_tins_and_jars",
+   "name": "Tea tins and jars",
+   "words": "Two hold tea. The rest hold string.",
+   "price": 3,
+   "sells": 1,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.6,
+    0.16,
+    0.25
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_tins.png"
+   ]
+  },
+  {
+   "id": "furnishing.model_schooner",
+   "name": "Model schooner",
+   "words": "Paul rigged her himself, every line.",
+   "price": 26,
+   "sells": 13,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "alsoInCamper": "shelf",
+   "squares": null,
+   "pass": "Open",
+   "standsOn": "top",
+   "layer": "top",
+   "wallOnly": false,
+   "size": [
+    0.5,
+    0.12,
+    0.45
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_shelf_boat.png"
+   ]
+  },
+  {
+   "id": "furnishing.picture_yellow_dory",
+   "name": "Picture of a yellow dory",
+   "words": "Flat calm. It must have been painted quickly.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "picture",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.56,
+    0.05,
+    1.81
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_picture_dory.png"
+   ]
+  },
+  {
+   "id": "furnishing.framed_chart",
+   "name": "Framed chart",
+   "words": "The red mark is not explained.",
+   "price": 7,
+   "sells": 3,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "picture",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.56,
+    0.05,
+    1.81
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_picture_chart.png"
+   ]
+  },
+  {
+   "id": "furnishing.picture_cod",
+   "name": "Picture of a cod",
+   "words": "Life size, says the painter.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "picture",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.56,
+    0.05,
+    1.81
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_picture_cod.png"
+   ]
+  },
+  {
+   "id": "furnishing.pot_plant_by_door",
+   "name": "Potted geranium",
+   "words": "Forgives being forgotten.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "alsoInCamper": "door",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.32,
+    0.32,
+    0.8
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_camper_door_plant.png"
+   ]
+  },
+  {
+   "id": "furnishing.crock_of_sticks",
+   "name": "Crock with stick and brolly",
+   "words": "The brolly is for show. The wind sees to that.",
+   "price": 5,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "close",
+   "trips": 1,
+   "alsoInCamper": "door",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.24,
+    0.24,
+    0.85
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [],
+   "small": true,
+   "pictures": [
+    "House_camper_door_crock.png"
+   ]
+  },
+  {
+   "id": "furnishing.oilskin_on_hook",
+   "name": "Oilskin, hook and boots",
+   "words": "Ready before the weather is.",
+   "price": 9,
+   "sells": 4,
+   "class": "small",
+   "from": "store",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "alsoInCamper": "door",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Open",
+   "standsOn": "wall",
+   "layer": "wall",
+   "wallOnly": true,
+   "size": [
+    0.4,
+    0.32,
+    1.7
+   ],
+   "fromMiddle": [
+    0,
+    0.37
+   ],
+   "free": [],
+   "pictures": [
+    "House_camper_door_oilskin.png"
+   ]
+  },
+  {
+   "id": "furnishing.bath_on_feet",
+   "name": "Bath on feet",
+   "words": "Long enough to forget the tide.",
+   "price": 65,
+   "sells": 32,
+   "class": "dear",
+   "from": "store",
+   "does": "bath",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.6,
+    0.78,
+    0.9
+   ],
+   "fromMiddle": [
+    0,
+    -0.04
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "states": [
+    "dry",
+    "full",
+    "running",
+    "suds",
+    "near"
+   ],
+   "colours": [
+    "white",
+    "green",
+    "blue"
+   ],
+   "lieAt": [
+    -0.26,
+    -0.04,
+    0.24
+   ],
+   "pictures": [
+    "House_bath_white_dry.png",
+    "House_bath_white_full.png",
+    "House_bath_white_running.png",
+    "House_bath_white_suds.png",
+    "House_bath_white_near.png",
+    "House_bath_green_dry.png",
+    "House_bath_green_full.png",
+    "House_bath_green_running.png",
+    "House_bath_green_suds.png",
+    "House_bath_green_near.png",
+    "House_bath_blue_dry.png",
+    "House_bath_blue_full.png",
+    "House_bath_blue_running.png",
+    "House_bath_blue_suds.png",
+    "House_bath_blue_near.png"
+   ]
+  },
+  {
+   "id": "furnishing.water_closet",
+   "name": "Water closet",
+   "words": "The end of cold walks at night.",
+   "price": 48,
+   "sells": 24,
+   "class": "dear",
+   "from": "store",
+   "does": "wc",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.46,
+    0.7,
+    0.96
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "states": [
+    "shut",
+    "open",
+    "flush"
+   ],
+   "colours": [
+    "oak",
+    "white"
+   ],
+   "sitAt": [
+    [
+     0,
+     -0.14,
+     0.43
+    ]
+   ],
+   "pictures": [
+    "House_waterCloset_oak_shut.png",
+    "House_waterCloset_oak_open.png",
+    "House_waterCloset_oak_flush.png",
+    "House_waterCloset_white_shut.png",
+    "House_waterCloset_white_open.png",
+    "House_waterCloset_white_flush.png"
+   ]
+  },
+  {
+   "id": "furnishing.basin_on_a_stand",
+   "name": "Basin on a stand",
+   "words": "For hands, faces and one sock.",
+   "price": 24,
+   "sells": 12,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "wash",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.58,
+    0.44,
+    1.02
+   ],
+   "fromMiddle": [
+    0,
+    0.13
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "states": [
+    "dry",
+    "full",
+    "running"
+   ],
+   "colours": [
+    "walnut",
+    "sage",
+    "white"
+   ],
+   "pictures": [
+    "House_basin_walnut_dry.png",
+    "House_basin_walnut_full.png",
+    "House_basin_walnut_running.png",
+    "House_basin_sage_dry.png",
+    "House_basin_sage_full.png",
+    "House_basin_sage_running.png",
+    "House_basin_white_dry.png",
+    "House_basin_white_full.png",
+    "House_basin_white_running.png"
+   ]
+  },
+  {
+   "id": "furnishing.shower",
+   "name": "Shower",
+   "words": "Rain, but warm, and when you say so.",
+   "price": 58,
+   "sells": 29,
+   "class": "dear",
+   "from": "store",
+   "does": "bath",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.85,
+    0.85,
+    2.06
+   ],
+   "fromMiddle": [
+    0,
+    -0.075
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "states": [
+    "open",
+    "drawn",
+    "running",
+    "near"
+   ],
+   "colours": [
+    "blue",
+    "green"
+   ],
+   "standIn": [
+    0,
+    -0.095,
+    0.06
+   ],
+   "pictures": [
+    "House_shower_blue_open.png",
+    "House_shower_blue_drawn.png",
+    "House_shower_blue_running.png",
+    "House_shower_blue_near.png",
+    "House_shower_green_open.png",
+    "House_shower_green_drawn.png",
+    "House_shower_green_running.png",
+    "House_shower_green_near.png"
+   ]
+  },
+  {
+   "id": "furnishing.small_fridge",
+   "name": "Small fridge",
+   "words": "Hums one note, all night.",
+   "price": 60,
+   "sells": 30,
+   "class": "dear",
+   "from": "store",
+   "does": "fresh",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.7,
+    0.68,
+    1.3
+   ],
+   "fromMiddle": [
+    0,
+    0.01
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "states": [
+    "shut",
+    "open"
+   ],
+   "colours": [
+    "cream",
+    "white",
+    "mint"
+   ],
+   "pictures": [
+    "House_fridgeSmall_cream_shut.png",
+    "House_fridgeSmall_cream_open.png",
+    "House_fridgeSmall_white_shut.png",
+    "House_fridgeSmall_white_open.png",
+    "House_fridgeSmall_mint_shut.png",
+    "House_fridgeSmall_mint_open.png"
+   ]
+  },
+  {
+   "id": "furnishing.chest_freezer",
+   "name": "Chest freezer",
+   "words": "Last week's luck, kept for a poor one.",
+   "price": 72,
+   "sells": 36,
+   "class": "dear",
+   "from": "store",
+   "does": "fresh",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.3,
+    0.76,
+    0.95
+   ],
+   "fromMiddle": [
+    0,
+    -0.03
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "states": [
+    "shut",
+    "open",
+    "open_full"
+   ],
+   "colours": [
+    "white",
+    "mint"
+   ],
+   "pictures": [
+    "House_chestFreezer_white_shut.png",
+    "House_chestFreezer_white_open.png",
+    "House_chestFreezer_white_open_full.png",
+    "House_chestFreezer_mint_shut.png",
+    "House_chestFreezer_mint_open.png",
+    "House_chestFreezer_mint_open_full.png"
+   ]
+  },
+  {
+   "id": "furnishing.washer_with_a_wringer",
+   "name": "Washer with a wringer",
+   "words": "Mind your fingers, and your buttons.",
+   "price": 46,
+   "sells": 23,
+   "class": "dear",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "wash",
+   "carried": "cart",
+   "trips": 1,
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    0.66,
+    0.62,
+    1.25
+   ],
+   "fromMiddle": [
+    0,
+    0.04
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 0,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "states": [
+    "still",
+    "full",
+    "running_a",
+    "running_b",
+    "wringing"
+   ],
+   "colours": [
+    "cream",
+    "blue",
+    "white"
+   ],
+   "pictures": [
+    "House_washer_cream_still.png",
+    "House_washer_cream_full.png",
+    "House_washer_cream_running_a.png",
+    "House_washer_cream_running_b.png",
+    "House_washer_cream_wringing.png",
+    "House_washer_blue_still.png",
+    "House_washer_blue_full.png",
+    "House_washer_blue_running_a.png",
+    "House_washer_blue_running_b.png",
+    "House_washer_blue_wringing.png",
+    "House_washer_white_still.png",
+    "House_washer_white_full.png",
+    "House_washer_white_running_a.png",
+    "House_washer_white_running_b.png",
+    "House_washer_white_wringing.png"
+   ]
+  },
+  {
+   "id": "furnishing.worn_chair",
+   "name": "Worn chair",
+   "words": "One leg is in a splint. It bears you no grudge.",
+   "price": 4,
+   "sells": 2,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "sit",
+   "carried": "arms",
+   "trips": 1,
+   "finish": "worn",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.44,
+    0.44,
+    1
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "small": true,
+   "pictures": [
+    "House_chair_worn.png"
+   ]
+  },
+  {
+   "id": "furnishing.pine_chair",
+   "name": "Pine chair",
+   "words": "A chair, and nothing but a chair.",
+   "price": 10,
+   "sells": 5,
+   "class": "small",
+   "from": "carpenter",
+   "does": "sit",
+   "carried": "arms",
+   "trips": 1,
+   "finish": "plain",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.44,
+    0.44,
+    1
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "small": true,
+   "pictures": [
+    "House_chair_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.handsome_chair",
+   "name": "Handsome chair",
+   "words": "You sit up straighter in it.",
+   "price": 22,
+   "sells": 11,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "sit",
+   "carried": "arms",
+   "trips": 1,
+   "finish": "handsome",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Squeeze",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.44,
+    0.44,
+    1
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Seat",
+     "Along": 0,
+     "Side": 0,
+     "AnyOf": 0,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    }
+   ],
+   "small": true,
+   "pictures": [
+    "House_chair_handsome.png"
+   ]
+  },
+  {
+   "id": "furnishing.worn_table",
+   "name": "Worn table",
+   "words": "The ring is from somebody's teapot.",
+   "price": 8,
+   "sells": 4,
+   "class": "small",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "finish": "worn",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.9,
+    0.9,
+    0.76
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.745,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_table_worn.png"
+   ]
+  },
+  {
+   "id": "furnishing.pine_table",
+   "name": "Pine table",
+   "words": "Flat on top. Paul will not promise more.",
+   "price": 20,
+   "sells": 10,
+   "class": "middling",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "finish": "plain",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.9,
+    0.9,
+    0.76
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.745,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_table_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.handsome_table",
+   "name": "Handsome table",
+   "words": "Nobody dares put a wet cup on it.",
+   "price": 46,
+   "sells": 23,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "looks",
+   "carried": "arms",
+   "trips": 1,
+   "finish": "handsome",
+   "squares": {
+    "length": 1,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    0.9,
+    0.9,
+    0.76
+   ],
+   "fromMiddle": [
+    0,
+    0
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": -1,
+     "AnyOf": 1,
+     "Looks": "Down",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "top": {
+    "height": 0.745,
+    "places": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "pictures": [
+    "House_table_handsome.png"
+   ]
+  },
+  {
+   "id": "furnishing.worn_bed",
+   "name": "Worn bed",
+   "words": "The middle knows where you belong.",
+   "price": 14,
+   "sells": 7,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "finish": "worn",
+   "squares": {
+    "length": 1,
+    "depth": 2
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1,
+    2.04,
+    1.25
+   ],
+   "fromMiddle": [
+    0,
+    -0.1
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_bed_worn.png"
+   ]
+  },
+  {
+   "id": "furnishing.pine_bed",
+   "name": "Pine bed",
+   "words": "Smells of the shop for the first month.",
+   "price": 36,
+   "sells": 18,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "finish": "plain",
+   "squares": {
+    "length": 1,
+    "depth": 2
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1,
+    2.04,
+    1.25
+   ],
+   "fromMiddle": [
+    0,
+    -0.1
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_bed_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.handsome_bed",
+   "name": "Handsome bed",
+   "words": "Four brass knobs and a very good opinion of itself.",
+   "price": 84,
+   "sells": 42,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "sleep",
+   "carried": "trips",
+   "trips": 2,
+   "finish": "handsome",
+   "squares": {
+    "length": 1,
+    "depth": 2
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": false,
+   "size": [
+    1,
+    2.04,
+    1.25
+   ],
+   "fromMiddle": [
+    0,
+    -0.1
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 0,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": -1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Right",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Left",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_bed_handsome.png"
+   ]
+  },
+  {
+   "id": "furnishing.worn_dresser",
+   "name": "Worn dresser",
+   "words": "One door short, and two plates long.",
+   "price": 20,
+   "sells": 10,
+   "class": "middling",
+   "from": "neighbour",
+   "secondHand": true,
+   "does": "store",
+   "carried": "cart",
+   "trips": 1,
+   "finish": "worn",
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.24,
+    0.48,
+    2
+   ],
+   "fromMiddle": [
+    0,
+    0.11
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_dresser_worn.png"
+   ]
+  },
+  {
+   "id": "furnishing.pine_dresser",
+   "name": "Pine dresser",
+   "words": "Three drawers, two doors, eight plates.",
+   "price": 52,
+   "sells": 26,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "store",
+   "carried": "cart",
+   "trips": 1,
+   "finish": "plain",
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.24,
+    0.48,
+    2
+   ],
+   "fromMiddle": [
+    0,
+    0.11
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_dresser_plain.png"
+   ]
+  },
+  {
+   "id": "furnishing.handsome_dresser",
+   "name": "Handsome dresser",
+   "words": "The room has to live up to it.",
+   "price": 110,
+   "sells": 55,
+   "class": "dear",
+   "from": "carpenter",
+   "does": "store",
+   "carried": "cart",
+   "trips": 1,
+   "finish": "handsome",
+   "squares": {
+    "length": 2,
+    "depth": 1
+   },
+   "pass": "Blocks",
+   "standsOn": "floor",
+   "layer": "floor",
+   "wallOnly": true,
+   "size": [
+    1.24,
+    0.48,
+    2
+   ],
+   "fromMiddle": [
+    0,
+    0.11
+   ],
+   "free": [
+    {
+     "Use": "Work",
+     "Along": 0,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    },
+    {
+     "Use": "Work",
+     "Along": 1,
+     "Side": 1,
+     "AnyOf": 1,
+     "Looks": "Up",
+     "Foot": 0
+    }
+   ],
+   "pictures": [
+    "House_dresser_handsome.png"
+   ]
+  }
+ ],
+ "notForSale": [
+  {
+   "piece": "teacherDesk",
+   "name": "Teacher’s desk",
+   "why": "school",
+   "size": [
+    1.4,
+    0.7,
+    0.98
+   ]
+  },
+  {
+   "piece": "pupilDesk",
+   "name": "Pupils’ double desk",
+   "why": "school",
+   "size": [
+    1.1,
+    0.84,
+    0.78
+   ]
+  },
+  {
+   "piece": "blackboard",
+   "name": "Blackboard",
+   "why": "school",
+   "size": [
+    1.5,
+    0.12,
+    1.95
+   ]
+  },
+  {
+   "piece": "wallMap",
+   "name": "Map, no names on it",
+   "why": "school",
+   "size": [
+    1.1,
+    0.12,
+    1.85
+   ]
+  },
+  {
+   "piece": "mapRack",
+   "name": "Rack of rolled maps",
+   "why": "school",
+   "size": [
+    0.56,
+    0.36,
+    1.1
+   ]
+  },
+  {
+   "piece": "bookPress",
+   "name": "Book press",
+   "why": "school",
+   "size": [
+    1,
+    0.4,
+    1.6
+   ]
+  },
+  {
+   "piece": "chartStand",
+   "name": "Eye chart on its stand",
+   "why": "surgery",
+   "size": [
+    0.48,
+    0.32,
+    1.65
+   ]
+  },
+  {
+   "piece": "nurseCabinet",
+   "name": "Glass-fronted cabinet",
+   "why": "surgery",
+   "size": [
+    0.84,
+    0.4,
+    1.75
+   ]
+  },
+  {
+   "piece": "couch",
+   "name": "Examination couch",
+   "why": "surgery",
+   "size": [
+    1.84,
+    0.68,
+    0.92
+   ]
+  },
+  {
+   "piece": "scales",
+   "name": "Standing scales",
+   "why": "surgery",
+   "size": [
+    0.4,
+    0.56,
+    1.42
+   ]
+  },
+  {
+   "piece": "nurseDesk",
+   "name": "Surgery desk",
+   "why": "surgery",
+   "size": [
+    1,
+    0.56,
+    0.86
+   ]
+  },
+  {
+   "piece": "curtainsTall",
+   "name": "Curtains, the hall’s tall sash",
+   "why": "hall",
+   "size": [
+    1.3,
+    0.12,
+    3.1
+   ]
+  },
+  {
+   "piece": "hallChair",
+   "name": "Hall chair",
+   "why": "hall",
+   "size": [
+    0.44,
+    0.44,
+    0.86
+   ]
+  },
+  {
+   "piece": "chairStack",
+   "name": "Folded chairs in a stack",
+   "why": "hall",
+   "size": [
+    0.48,
+    0.84,
+    1
+   ]
+  },
+  {
+   "piece": "trestle",
+   "name": "Trestle table",
+   "why": "hall",
+   "size": [
+    2.2,
+    0.76,
+    0.76
+   ]
+  },
+  {
+   "piece": "trestleFolded",
+   "name": "Trestle tops, stacked",
+   "why": "hall",
+   "size": [
+    2.2,
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "piece": "lectern",
+   "name": "Lectern",
+   "why": "hall",
+   "size": [
+    0.56,
+    0.44,
+    1.2
+   ]
+  },
+  {
+   "piece": "urn",
+   "name": "Tea urn",
+   "why": "hall",
+   "size": [
+    0.34,
+    0.34,
+    0.56
+   ]
+  },
+  {
+   "piece": "cupTray",
+   "name": "Tray of cups",
+   "why": "hall",
+   "size": [
+    0.52,
+    0.34,
+    0.14
+   ]
+  },
+  {
+   "piece": "bunting",
+   "name": "Bunting",
+   "why": "hall",
+   "size": [
+    2.2,
+    0.12,
+    2.35
+   ]
+  },
+  {
+   "piece": "noticeBoard",
+   "name": "Notice board",
+   "why": "hall",
+   "size": [
+    1,
+    0.12,
+    1.75
+   ]
+  },
+  {
+   "piece": "hatCounter",
+   "name": "Serving counter",
+   "why": "hall",
+   "size": [
+    2,
+    0.6,
+    0.95
+   ]
+  },
+  {
+   "piece": "stackStove",
+   "name": "Big hall stove",
+   "why": "hall",
+   "size": [
+    0.84,
+    0.72,
+    1.2
+   ]
+  },
+  {
+   "piece": "garlandRail",
+   "name": "Garland for a stair rail",
+   "why": "hall",
+   "size": [
+    0.12,
+    2,
+    0.2
+   ]
+  },
+  {
+   "piece": "netFrame",
+   "name": "Net-mending frame",
+   "why": "a trade's own gear",
+   "size": [
+    1.6,
+    0.56,
+    1.6
+   ]
+  },
+  {
+   "piece": "trapHalf",
+   "name": "Half-built trap",
+   "why": "a trade's own gear",
+   "size": [
+    0.9,
+    0.54,
+    0.5
+   ]
+  },
+  {
+   "piece": "trapStack",
+   "name": "Two finished traps",
+   "why": "a trade's own gear",
+   "size": [
+    0.9,
+    0.54,
+    0.95
+   ]
+  },
+  {
+   "piece": "boatRibs",
+   "name": "Skiff on the stocks",
+   "why": "a trade's own gear",
+   "size": [
+    1.4,
+    3.2,
+    0.95
+   ]
+  },
+  {
+   "piece": "fishCrates",
+   "name": "Stacked fish boxes",
+   "why": "a trade's own gear",
+   "size": [
+    0.8,
+    0.54,
+    0.72
+   ]
+  },
+  {
+   "piece": "oilDrum",
+   "name": "Oil drum on a cradle",
+   "why": "a trade's own gear",
+   "size": [
+    0.9,
+    0.64,
+    0.92
+   ]
+  },
+  {
+   "piece": "iceBlocks",
+   "name": "Ice in sawdust",
+   "why": "a trade's own gear",
+   "size": [
+    1.5,
+    0.9,
+    0.95
+   ]
+  },
+  {
+   "piece": "potatoBin",
+   "name": "Potato bin",
+   "why": "a trade's own gear",
+   "size": [
+    1.1,
+    0.64,
+    0.7
+   ]
+  },
+  {
+   "piece": "pic_couple",
+   "name": "Picture: a wedding pair",
+   "why": "somebody's own, never sold",
+   "size": [
+    0.375,
+    0.12,
+    2.03
+   ]
+  },
+  {
+   "piece": "pic_child",
+   "name": "A child’s drawing",
+   "why": "somebody's own, never sold",
+   "size": [
+    0.375,
+    0.12,
+    1.949
+   ]
+  },
+  {
+   "piece": "pic_dory",
+   "name": "Picture: a yellow dory",
+   "why": "the camper's picture of the same thing is the one sold",
+   "size": [
+    0.5,
+    0.12,
+    1.908
+   ]
+  },
+  {
+   "piece": "pic_codfish",
+   "name": "Picture: a fish, stuffed or drawn",
+   "why": "the camper's picture of the same thing is the one sold",
+   "size": [
+    0.594,
+    0.12,
+    1.867
+   ]
+  },
+  {
+   "piece": "bedWoodSingle",
+   "name": "Wooden bed, single",
+   "why": "the pine bed takes its place",
+   "size": [
+    1,
+    2.04,
+    1.06
+   ]
+  }
+ ]
+}
