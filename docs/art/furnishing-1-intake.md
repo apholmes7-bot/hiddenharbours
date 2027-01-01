@@ -82,7 +82,7 @@ Every piece in the hand is a picture of its own, `Loose_*`, eight headings, pivo
 - **From behind** a thing on a wall is an empty picture. A wall lifted away takes what hangs on it along.
 - **Long beds** reach 15 cm past their squares at the foot, because the wall takes 13 cm at the head.
 - **A fridge door** swings 0.6 m into the free square before it.
-- **Memory:** 22 MB with every colour and state; a middle-sized piece in one colour at all eight headings is about 0.05 MB. Load only what stands in the house.
+- **Memory:** 21 MB with every colour and state; a middle-sized piece in one colour at all eight headings is about 0.05 MB. Load only what stands in the house.
 
 ## The catalogue (`Catalogue.png`)
 143 pictures of 96 x 96, twelve across; `manifest.json` gives each id its cell. A thing is drawn at one, two or three whole times its size (`times`). Prices are not on the pictures.
