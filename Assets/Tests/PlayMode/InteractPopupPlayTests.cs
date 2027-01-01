@@ -333,7 +333,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return null;
             Assert.IsNotNull(_popup.Panel, "the panel is built in Awake, not on first offer");
-            Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition(), _popup.Panel.anchoredPosition);
+            Assert.AreEqual(InteractPopupLayout.PanelAnchoredPosition(HudScreen.Width, HudScreen.Height), _popup.Panel.anchoredPosition);
             Assert.AreEqual(InteractPopupLayout.PanelSize(), _popup.Panel.sizeDelta);
             Assert.IsNotNull(_popup.CanvasObject);
         }
