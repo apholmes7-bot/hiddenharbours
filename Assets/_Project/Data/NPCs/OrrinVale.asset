@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Orrin Vale
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 9d0881d7098e00047b7d2279d75b8e4a, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_orrin
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: ba433ba5d1da4d24786b586e1a54285c, type: 2}
   Gifts:

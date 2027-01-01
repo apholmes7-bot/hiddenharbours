@@ -65,14 +65,15 @@ namespace HiddenHarbours.World
         /// inside the gate's window; with the facts but not the hour, a line to come back; before that,
         /// one line about the FIRST missing fact (the reading's own order), so asking twice gives the
         /// same answer while nothing has changed. After the word the full game adds the authored
-        /// reminder until passage opens; the demo uses its own line instead.
+        /// reminder until passage opens; the demo uses its own line instead. Where the ferry stands
+        /// (<paramref name="ferry"/>, the demo only) the word tells of her and the line after it is hers.
         /// </summary>
         public static StoryGateTalk Talk(StoryGateDef gate, IFlagStore flags, in IslandWeekSnapshot facts,
-                                         float hourOfDay, bool demo)
+                                         float hourOfDay, bool demo, DemoFerryDef ferry = null)
         {
             if (IsGiven(gate, flags))
             {
-                if (demo) return Added(gate, gate.DemoAfterLine);
+                if (demo) return Added(gate, ferry != null ? ferry.AfterWordLine : gate.DemoAfterLine);
                 if (!string.IsNullOrWhiteSpace(gate.PendingUntilFlag) && !flags.Get(gate.PendingUntilFlag))
                 {
                     string[] lines = gate.PendingDialogue != null ? gate.PendingDialogue.FirstLines : null;
@@ -88,6 +89,7 @@ namespace HiddenHarbours.World
                 if (!gate.InHours(hourOfDay)) return Added(gate, gate.OutsideHoursLine);
                 string[] word = gate.WordLines(demo);
                 // A gate with nothing to say stays shut: the flag is only ever set by a word he heard.
+                if (word != null && ferry != null) word = With(word, ferry.WordLine);
                 return word == null ? StoryGateTalk.Normal : new StoryGateTalk(StoryGateTalkKind.Word, word, gate);
             }
 
@@ -108,6 +110,14 @@ namespace HiddenHarbours.World
             return TryFirstMissing(gate, in facts, out StoryGateNote note) && !string.IsNullOrWhiteSpace(note.TaskNote)
                 ? note.TaskNote
                 : null;
+        }
+
+        private static string[] With(string[] lines, string last)
+        {
+            var all = new string[lines.Length + 1];
+            System.Array.Copy(lines, all, lines.Length);
+            all[lines.Length] = last;
+            return all;
         }
 
         private static StoryGateTalk Added(StoryGateDef gate, string line)
@@ -146,7 +156,22 @@ namespace HiddenHarbours.World
         private static void ResetStatics()
         {
             _gates = null;
+            _afterHeardDay = NoDay;
             ListenForMorning();
+        }
+
+        // The day her line after the word was last heard, where the ferry stands: once a day is enough. Like
+        // everything neighbours say, it is not saved.
+        private const int NoDay = int.MinValue;
+        private static int _afterHeardDay = NoDay;
+        private static void OnLoaded(GameLoaded _) => _afterHeardDay = NoDay;
+        private static int Today => GameServices.Clock?.DayIndex ?? 0;
+
+        /// <summary>The player heard this talk to its end.</summary>
+        public static void Heard(in StoryGateTalk talk)
+        {
+            if (DemoFerry.Stands && talk.Kind == StoryGateTalkKind.Hint && talk.Lines.Length == 1 &&
+                talk.Lines[0] == DemoFerry.Def.AfterWordLine) _afterHeardDay = Today;
         }
 
         /// <summary>Listen once, including after a bus reset. No player state is kept here.</summary>
@@ -154,9 +179,12 @@ namespace HiddenHarbours.World
         {
             EventBus.Unsubscribe<SleepReachedMorning>(OnMorning);
             EventBus.Subscribe<SleepReachedMorning>(OnMorning);
+            EventBus.Unsubscribe<GameLoaded>(OnLoaded);
+            EventBus.Subscribe<GameLoaded>(OnLoaded);
         }
 
-        /// <summary>Only the host changes shared passage flags. The demo still ends at the word.</summary>
+        /// <summary>Only the host changes shared passage flags. In the demo no morning opens anything: the
+        /// sea edges stay shut for as long as it goes on.</summary>
         private static void OnMorning(SleepReachedMorning morning)
         {
             if (DemoBuild.Enabled || (DemoWeek.IsHost != null && !DemoWeek.IsHost())) return;
@@ -206,6 +234,17 @@ namespace HiddenHarbours.World
             return null;
         }
 
+        /// <summary>The gate whose word is given, in a demo that goes on after it (the ferry stands), or null.
+        /// What it leaves behind is the everyday part of the note and the bedtime book.</summary>
+        public static StoryGateDef FirstGiven(IFlagStore flags)
+        {
+            if (!DemoFerry.Stands) return null;
+            IReadOnlyList<StoryGateDef> all = All;
+            for (int i = 0; i < all.Count; i++)
+                if (StoryGate.IsGiven(all[i], flags)) return all[i];
+            return null;
+        }
+
         /// <summary>What a Talk with <paramref name="npcId"/> is, right now. The first of their gates
         /// with anything to say answers.</summary>
         public static StoryGateTalk TalkWith(string npcId, IFlagStore flags)
@@ -216,7 +255,9 @@ namespace HiddenHarbours.World
             {
                 StoryGateDef gate = all[i];
                 if (gate == null || gate.NpcId != npcId) continue;
-                if (!StoryGate.IsLive(gate, flags) && !StoryGate.IsGiven(gate, flags)) continue;
+                bool given = StoryGate.IsGiven(gate, flags);
+                if (!given && !StoryGate.IsLive(gate, flags)) continue;
+                if (given && DemoFerry.Stands && _afterHeardDay == Today) continue;
                 StoryGateTalk talk = Now(gate, flags);
                 if (talk.Kind != StoryGateTalkKind.Normal) return talk;
             }
@@ -254,7 +295,7 @@ namespace HiddenHarbours.World
         private static StoryGateTalk Now(StoryGateDef gate, IFlagStore flags)
         {
             IslandWeekSnapshot facts = ReadFacts(out float hour);
-            return StoryGate.Talk(gate, flags, in facts, hour, DemoBuild.Enabled);
+            return StoryGate.Talk(gate, flags, in facts, hour, DemoBuild.Enabled, DemoFerry.Stands ? DemoFerry.Def : null);
         }
 
         private static IslandWeekSnapshot ReadFacts(out float hourOfDay)

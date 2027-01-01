@@ -75,6 +75,7 @@ namespace HiddenHarbours.Core
             if (clock != null) clock.IsPaused = true;
 
             Phase = ShellPhase.Title;
+            DemoWeek.EndSailing();              // at the title writes are refused anyway (WritesAllowed)
             EventBus.Publish(new ShellPhaseChanged(ShellPhase.Title));
         }
 
@@ -169,6 +170,7 @@ namespace HiddenHarbours.Core
             Phase = ShellPhase.Playing;
             ShellPause.Reset();
             SleepFlow.Reset();
+            DemoWeek.EndSailing();
         }
     }
 }

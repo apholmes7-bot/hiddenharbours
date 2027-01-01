@@ -9,6 +9,8 @@ namespace HiddenHarbours.Core
         FootLeft = 0,
         FootRight = 1,
         TirePair = 2,
+        /// <summary>One wheel's own mark; the newest piece grows with the wheel.</summary>
+        Tire = 3,
     }
 
     /// <summary>
@@ -65,11 +67,13 @@ namespace HiddenHarbours.Core
         [Tooltip("Share of a tyre mark's inside pixels left out, 0..1 (0 = solid).")]
         [Range(0f, 1f)] public float TireInteriorBreakup;
 
+        public static bool IsTire(GroundPrintKind kind) => kind == GroundPrintKind.TirePair || kind == GroundPrintKind.Tire;
+
         /// <summary>The ink of a print of <paramref name="kind"/>: the boot's or the tyre's.</summary>
-        public Color TintFor(GroundPrintKind kind) => kind == GroundPrintKind.TirePair ? TireTint : Tint;
+        public Color TintFor(GroundPrintKind kind) => IsTire(kind) ? TireTint : Tint;
 
         /// <summary>The fresh strength of a print of <paramref name="kind"/>.</summary>
-        public float StartStrengthFor(GroundPrintKind kind) => kind == GroundPrintKind.TirePair ? TireStartStrength : StartStrength;
+        public float StartStrengthFor(GroundPrintKind kind) => IsTire(kind) ? TireStartStrength : StartStrength;
     }
 
     /// <summary>One terrain zone (a TerrainPlan ground name such as <c>sand</c>) and the print surface
@@ -129,6 +133,20 @@ namespace HiddenHarbours.Core
         [Tooltip("Length of one repeat of the tread pattern along a tyre mark, metres.")]
         [Min(0.01f)] public float TreadRepeatMetres;
 
+        [Tooltip("A wheel's newest piece of mark is drawn on to the tyre once it has rolled this far, metres. Under " +
+                 "5 cm the eye sees no gap; 0 = every frame.")]
+        [Min(0f)] public float TireStepMetres;
+
+        [Tooltip("A wheel's mark starts a new piece when the way it rolls has turned this far, degrees: smoother bends, more marks.")]
+        [Range(1f, 45f)] public float TireBendDegrees;
+
+        [Tooltip("Tyres up to this wide are drawn with a solid middle and knobs at the sides: at a few pixels wide the " +
+                 "wide tread would fall apart into dashes, metres.")]
+        [Min(0f)] public float KnobbyTireMetres;
+
+        [Tooltip("A mark is torn (long scrapes instead of tread) from this share of the machine's furthest slide.")]
+        [Range(0f, 1f)] public float TornFromSlide;
+
         [Header("Movement")]
         [Tooltip("A jump further than this between two updates is a teleport (a door, a region load, a " +
                  "boarding): the trail restarts there instead of drawing a line across the map, metres.")]
@@ -148,6 +166,9 @@ namespace HiddenHarbours.Core
         [Tooltip("How often (REAL seconds) the fade is redrawn and the tide is checked. The fade is a pure " +
                  "function of the clock, so a slower tick only makes the steps land a little later.")]
         [Min(0.02f)] public float SlowTickRealSeconds;
+
+        [Tooltip("How many marks have their fade redrawn in one frame of that tick, so a full layer is spread over frames.")]
+        [Min(1)] public int RedrawnPerFrame;
 
         [Tooltip("How many prints the tide check looks at per slow tick (round robin).")]
         [Min(1)] public int TideChecksPerTick;
@@ -185,12 +206,17 @@ namespace HiddenHarbours.Core
             TireSegmentMetres = 0.5f,
             DefaultTireWidthMetres = 0.22f,
             TreadRepeatMetres = 0.25f,
+            TireStepMetres = 0.02f,
+            TireBendDegrees = 8f,
+            KnobbyTireMetres = 0.16f,
+            TornFromSlide = 0.35f,
             TeleportMetres = 3f,
             MaxPrintsPerUpdate = 8,
-            Capacity = 2048,
+            Capacity = 8192,
             HeadingSteps = 16,
             SlowTickRealSeconds = 0.5f,
-            TideChecksPerTick = 256,
+            RedrawnPerFrame = 512,
+            TideChecksPerTick = 1024,
             SortingOrder = -9,
             ShapeTexturePixels = 8,
             Surfaces = new[]

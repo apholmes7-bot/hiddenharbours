@@ -131,6 +131,10 @@ namespace HiddenHarbours.Fishing
         /// <summary>The world seed the trap was placed under (the seed identity).</summary>
         public int WorldSeed { get; }
 
+        /// <summary>Where she was set, and the day she was hauled: what may be kept follows from both.</summary>
+        public string RegionId { get; }
+        public SeasonDate HaulDate { get; }
+
         /// <summary>True once the emptied pot has been re-baited (the bait was consumed from stock).</summary>
         public bool Baited { get; private set; }
 
@@ -171,6 +175,8 @@ namespace HiddenHarbours.Fishing
             InstanceId = instanceId;
             PlacementGameTimeSeconds = placementGameTimeSeconds;
             WorldSeed = worldSeed;
+            RegionId = regionId;
+            HaulDate = haulDate;
 
             int n = catchItems != null ? catchItems.Count : 0;
             _animals = new List<Animal>(n);
@@ -240,6 +246,62 @@ namespace HiddenHarbours.Fishing
                 }
                 _animals.Add(a);
             }
+        }
+
+        // ---- the save (ADR 0072) ------------------------------------------------------------------
+
+        /// <summary>Her row for the save, on <paramref name="boatId"/>'s deck.</summary>
+        public DeckPotDto ToRow(string boatId)
+        {
+            var row = new DeckPotDto
+            {
+                BoatId = boatId, TrapDefId = Trap != null ? Trap.Id : "", InstanceId = InstanceId,
+                PlacedAtGameSeconds = PlacementGameTimeSeconds, RegionId = RegionId ?? "",
+                HauledSeason = (int)HaulDate.Season, HauledDayOfSeason = HaulDate.DayOfSeason,
+                HauledDaysPerSeason = HaulDate.IsKnown ? HaulDate.DaysPerSeason : 0,
+                Baited = Baited, BaitId = LoadedBait != null ? LoadedBait.Id : "",
+            };
+            foreach (Animal a in _animals)
+                row.Animals.Add(new DeckPotAnimalDto
+                {
+                    SpeciesId = a.Item.SpeciesId, WeightKg = a.Item.WeightKg, Fate = (int)a.Fate,
+                    GrabAttempts = a.GrabAttempts, DeckSlot = a.DeckSlot,
+                });
+            return row;
+        }
+
+        /// <summary>The pot a row tells of, each animal where he had got to with it. An animal of a kind the game no
+        /// longer has counts as gone back; the others keep their numbers, and so their sizes.</summary>
+        public static DeckPot FromRow(DeckPotDto row, TrapDef trap, BaitDef bait, int worldSeed)
+        {
+            var items = new List<CatchItem>(row.Animals.Count);
+            foreach (DeckPotAnimalDto r in row.Animals)
+            {
+                FishSpeciesDef kind = r != null ? FishSpeciesRegistry.Get(r.SpeciesId) : null;
+                items.Add(kind == null
+                    ? new CatchItem(r != null ? r.SpeciesId : "", "", default, 0f, 0, 0f)
+                    : new CatchItem(kind.Id, kind.DisplayName, kind.Category, r.WeightKg, kind.BaseValue,
+                                    kind.SupplyElasticity, kind.SpoilPerDay, default));
+            }
+            SeasonDate hauled = row.HauledDaysPerSeason > 0
+                ? new SeasonDate((Season)row.HauledSeason, row.HauledDayOfSeason, row.HauledDaysPerSeason) : default;
+            // What he held no licence for went back at the haul, and is saved as gone back.
+            var pot = new DeckPot(trap, trap.DeckWork, row.InstanceId, row.PlacedAtGameSeconds, worldSeed, items,
+                                  row.RegionId, hauled, playerLicences: false);
+            for (int i = 0; i < items.Count; i++)
+            {
+                Animal a = pot._animals[i];
+                DeckPotAnimalDto r = row.Animals[i];
+                if (r == null || items[i].DisplayName.Length == 0) { a.Fate = DeckAnimalFate.Returned; continue; }
+                a.Fate = r.Fate >= (int)DeckAnimalFate.InPot && r.Fate <= (int)DeckAnimalFate.Returned
+                    ? (DeckAnimalFate)r.Fate : DeckAnimalFate.InPot;
+                a.GrabAttempts = r.GrabAttempts;
+                if (a.Fate != DeckAnimalFate.OnDeck) continue;
+                if (!a.Keeper) { a.Fate = DeckAnimalFate.InPot; continue; }   // the rules changed since: he sorts it again
+                a.DeckSlot = r.DeckSlot >= 0 ? r.DeckSlot : pot.FreeSlot();
+            }
+            if (row.Baited) pot.MarkBaited(bait);
+            return pot;
         }
 
         // ---- counts / lookups (no LINQ — rule 7 discipline even off the hot path) ----------------

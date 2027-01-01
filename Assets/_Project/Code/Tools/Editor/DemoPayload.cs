@@ -13,9 +13,9 @@ namespace HiddenHarbours.Tools.Editor
     {
         const string Project = "Assets/_Project/";
 
-        // Player, island outboard offer, opening voyage, ambient fleet and Monique's working boat.
+        // Player, island outboard offer, opening voyage, ambient fleet, Monique's working boat and the dinghy at the slip.
         static readonly string[] Fleet =
-            { "Dory", "DoryOutboard", "CapeIslander", "Punt", "LobsterInshoreHardtopNorthumberland" };
+            { "Dory", "DoryOutboard", "CapeIslander", "Punt", "LobsterInshoreHardtopNorthumberland", "SailingDinghy" };
 
         // St Peters has serialized edge targets and visiting villagers. These are data, never scenes.
         static readonly HashSet<string> BoundaryData = new(StringComparer.Ordinal)
@@ -24,7 +24,9 @@ namespace HiddenHarbours.Tools.Editor
             "Data/Regions/WestWater.asset",
             "Data/Wind/Wind_NineMileCreek.asset",
             "Data/Regions/Crossings/StPetersNineMileCreekBar.asset",
-            "Data/Regions/Passages/NineMileCreekStPetersEvening.asset"
+            "Data/Regions/Passages/NineMileCreekStPetersEvening.asset",
+            // The one for-sale sign there is, drawn for the mainland first; it stands beside the dinghy too.
+            "Art/Sprites/Buildings/NineMileCreek/NmcProp_ForSaleSign.png"
         };
 
         static readonly string[] OtherRegions =

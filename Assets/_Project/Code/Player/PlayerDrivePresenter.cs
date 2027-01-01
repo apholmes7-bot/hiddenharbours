@@ -158,6 +158,7 @@ namespace HiddenHarbours.Player
             if (_showing && ReferenceEquals(_seat, seat)) return true;   // same machine — leave the clip running
 
             Stop();                                   // a DIFFERENT machine: start her cleanly on that one
+            _leaving = null;
             _seat = seat;
 
             if (!ClipPlayer.Play(CharacterClip.Drive, HeadingDegrees()))
@@ -167,6 +168,7 @@ namespace HiddenHarbours.Player
             }
 
             _showing = true;
+            MountUp();
             SeatDriver();                                  // seated on the first frame, not the second
             SortDriver();
             return true;
@@ -176,16 +178,17 @@ namespace HiddenHarbours.Player
         // fisher stuck on a driving frame. Visibility is not this component's to put back — the switcher
         // decided it and re-decides it at the next transition, and grabbing the flag here to "tidy up"
         // would make this the second owner of it, which is the one thing the arrangement above avoids.
-        private void OnDisable() => Stop();
+        private void OnDisable() { Stop(); _leaving = null; }
 
         /// <summary>State the facing BEFORE the clip player picks its cell (execution order 0 runs its
         /// LateUpdate before this component's). Physics has already run for the frame, so the machine's
         /// heading here is the same one her own picture is being drawn at.</summary>
         private void Update()
         {
-            if (!_showing) return;
+            if (!_showing) { StepOff(); return; }
             if (!Alive()) { Stop(); return; }
             ClipPlayer.SetHeading(HeadingDegrees());
+            if (_ridden != null) _ride.Step(_ridden.Riding, _ridden.HardestPace, Time.deltaTime);
         }
 
         /// <summary>Seat her, AFTER <c>ControlSwitcher.LateUpdate</c> has put the driver on the machine's
@@ -226,6 +229,14 @@ namespace HiddenHarbours.Player
         /// across untouched — the iso sort band lives there.</summary>
         private void SeatDriver()
         {
+            // Drawn on the machine's own picture, he needs no seat of his own: his ground is hers, a hand to her left, so
+            // that left is the nearer way off, where the clip steps down.
+            if (RidesAstride)
+            {
+                Vector3 at = _seat.Root.TransformPoint(new Vector3(-LeftOfHerMiddleMetres, 0f, 0f));
+                transform.position = new Vector3(at.x, at.y, transform.position.z);
+                return;
+            }
             transform.position = DriveSeatMath.SeatPivotWorld(
                 _seat.DriverSeatWorldPosition, _seat.DriverSeatHeightMeters,
                 _mounts.DriveSeatZ, transform.position.z);
@@ -236,11 +247,86 @@ namespace HiddenHarbours.Player
         /// fake-null and a destroyed truck reads as a live seat right up until the next dereference
         /// throws. The switcher notices the same death in its own Update and hands control back; this
         /// guard is what keeps the one frame in between from being an exception.</summary>
+        // ---- sat astride (quad, trike, dirt bike): her own clips, on her own picture -----------------
+
+        private readonly RiderPose _ride = new RiderPose();
+        private IRiddenMachine _ridden;
+        private DeckRiderMeshPresenter _mesh;
+        private CharacterSkinDef _askedSkin;
+        private string _askedClips;
+        private bool _carriesRide;
+        private int _onFrames;
+
+        private Transform _leaving;
+        private Vector2 _leftAt;
+        private bool _leftKnown;
+        // Getting on is drawn from her left, where the clip stands; from the right he is simply on.
+        private const float FromLeftMetres = 0.4f, LeftOfHerMiddleMetres = 0.08f;
+        private const float StillSpeed = 0.3f, StillMetres = 0.02f, BesideMetres = 1.6f;
+
+        /// <summary>He sits astride her in the clips made for her, so her parts cover him and his palms are on her grips.
+        /// False on any other machine, and on a skin that has no such clips: he keeps the seated drive pose.</summary>
+        public bool RidesAstride => _showing && _ridden != null && Carries(_ridden.RideClips);
+
+        /// <summary>The rider's pose, for tests and plates.</summary>
+        public RiderPose Ride => _ride;
+
+        /// <summary>The clip and frame he is drawn at on <paramref name="machine"/>'s picture; false when he is not drawn there.</summary>
+        public bool TryRidePose(out Transform machine, out string key, out int frame)
+        {
+            machine = RidesAstride ? _seat.Root : _showing ? null : _leaving;
+            key = _ride.Key;
+            frame = _ride.Frame;
+            return machine != null && (_showing || StandsBesideHer());
+        }
+
+        private bool Carries(string clips)
+        {
+            if (string.IsNullOrEmpty(clips)) return false;
+            if (_mesh == null && !TryGetComponent(out _mesh)) return false;
+            CharacterSkinDef skin = _mesh.EffectiveSkin;
+            if (!ReferenceEquals(skin, _askedSkin) || !ReferenceEquals(clips, _askedClips))
+            {
+                _askedSkin = skin;
+                _askedClips = clips;
+                _carriesRide = RiderPose.CarriedBy(skin, clips, out _onFrames);
+            }
+            return _carriesRide;
+        }
+
+        private void MountUp()
+        {
+            _ridden = _seat.Root.GetComponent<IRiddenMachine>();
+            if (_ridden == null || !Carries(_ridden.RideClips)) return;
+            bool fromLeft = _seat.Root.InverseTransformPoint(transform.position).x < -FromLeftMetres;
+            _ride.Mount(_ridden.RideClips, fromLeft ? _onFrames : 0);
+        }
+
+        // Off her again: drawn while he stands where she let him down, on her left. A step anywhere, and he is walking.
+        private void StepOff()
+        {
+            if (_leaving == null) return;
+            if (!StandsBesideHer() || !_ride.StepOff(_onFrames, Time.deltaTime)) _leaving = null;
+        }
+
+        private bool StandsBesideHer()
+        {
+            if (_leaving == null || _ridden == null || Mathf.Abs(_ridden.Riding.Speed) > StillSpeed) return false;
+            Vector2 here = transform.position, beside = _leaving.InverseTransformPoint(here);
+            // Asked once before he is put down beside her: he is still over the saddle then, and that is no place to measure from.
+            if (beside.x > -FromLeftMetres || beside.sqrMagnitude > BesideMetres * BesideMetres) return false;
+            if (!_leftKnown) { _leftKnown = true; _leftAt = here; }
+            return (here - _leftAt).sqrMagnitude < StillMetres * StillMetres;
+        }
+
         private bool Alive() => _seat != null && _seat.IsAlive && _seat.Root != null;
 
         /// <summary>Hand the renderer back and forget the machine (idempotent).</summary>
         private void Stop()
         {
+            _leaving = RidesAstride && Alive() ? _seat.Root : _leaving;
+            _leftKnown = _showing ? false : _leftKnown;
+            if (_leaving == null) _ridden = null;
             _seat = null;
             _machinePicture = null;
             if (!_showing) return;

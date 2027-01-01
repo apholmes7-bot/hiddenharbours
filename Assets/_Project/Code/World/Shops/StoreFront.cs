@@ -48,6 +48,11 @@ namespace HiddenHarbours.World
         private readonly List<int> _byHandOrder = new List<int>();
         private readonly List<Vector3> _byHandCarry = new List<Vector3>();
         private readonly List<bool> _byHandActed = new List<bool>();
+        private readonly List<float> _byHandGrip = new List<float>();
+        private CarriedByHand _hands;   // the keeper's own, from the first piece she takes hold of
+
+        /// <summary>The keeper's hands, once she has taken hold of a piece (for tests and plates).</summary>
+        public CarriedByHand KeepersHands => _hands;
 
         /// <summary>The front's definition.</summary>
         public StoreFrontDef Def => _def;
@@ -102,6 +107,7 @@ namespace HiddenHarbours.World
                     _byHandOrder.Add(piece.SortingOrder);
                     _byHandCarry.Add(piece.CarriedOffset);
                     _byHandActed.Add(false);
+                    _byHandGrip.Add(piece.GripAboveFootMetres);
                 }
                 if (piece.HideWhileInside) _onWall.Add(go);
                 if (piece.Glows)
@@ -363,6 +369,7 @@ namespace HiddenHarbours.World
                     acted = work;
                     walkSpeed = plan.WalkSpeedMetresPerSecond;
                     if (_keeperSprite == null) _keeper.TryGetComponent(out _keeperSprite);
+                    _hands ??= CarriedByHand.For(_keeper, _keeperSprite, work.HandOverSeconds, work.HandOverReachMetres);
                 }
             }
             for (int i = 0; i < _byHand.Count; i++)
@@ -376,6 +383,7 @@ namespace HiddenHarbours.World
                 {
                     if (!_byHandActed[i]) continue;
                     _byHandActed[i] = false;
+                    _hands?.Away(i);
                     Home(i);
                     ShowAsDecided(piece);
                     continue;
@@ -384,10 +392,16 @@ namespace HiddenHarbours.World
                 bool show = where == ChoreoPieceWhere.AtHome
                             || (where == ChoreoPieceWhere.InHands && _keeperSprite != null && _keeperSprite.enabled);
                 if (piece.activeSelf != show) piece.SetActive(show);
-                if (!show) continue;
-                if (where == ChoreoPieceWhere.AtHome) Home(i);
-                else if (piece.TryGetComponent(out SpriteRenderer sr))
-                    CarriedDressing.Place(sr, _keeper.transform, _keeperSprite, _keeper.Pose.HeadingDegrees, _byHandCarry[i]);
+                if (!show) { _hands?.Away(i); continue; }
+                if (!piece.TryGetComponent(out SpriteRenderer sr)) continue;
+                if (where == ChoreoPieceWhere.AtHome)
+                {
+                    Home(i);
+                    _hands?.Stand(i, sr);
+                    continue;
+                }
+                CarriedDressing.Place(sr, _keeper.transform, _keeperSprite, _keeper.Pose.HeadingDegrees, _byHandCarry[i]);
+                _hands?.Carry(i, sr, true, false, _byHandGrip[i], _keeper.Pose.HeadingDegrees);
             }
         }
 

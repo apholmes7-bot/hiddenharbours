@@ -26,7 +26,14 @@ namespace HiddenHarbours.App
         public void Bind(IHold hold) => _hold = hold;
 
         // Lazily resolve the one persistent ShipHold if nobody bound us (e.g. standalone scene review).
-        private IHold Resolve() => _hold ??= FindAnyObjectByType<ShipHold>();
+        private IHold Resolve()
+        {
+            // Two boats at one wharf: a buyer is shown the catch of the one he came in, not of the one he stands beside.
+            if (_hold is ShipHold bound && bound.SailedLast != null) return bound.SailedLast;
+            if (_hold != null) return _hold;
+            ShipHold any = FindAnyObjectByType<ShipHold>();
+            return _hold = any != null && any.LaidUp ? any.InUse : any;   // never the hold of a boat he is not using
+        }
 
         public int CapacityUnits => Resolve()?.CapacityUnits ?? 0;
         public int UsedUnits => Resolve()?.UsedUnits ?? 0;

@@ -53,18 +53,20 @@ namespace HiddenHarbours.World
         {
             SlipBoatSaleResult would = Peek(sale, save, wallet);
             if (would != SlipBoatSaleResult.Bought) return would;
-            if (!wallet.TrySpend(sale.Price)) return SlipBoatSaleResult.TooDear;
 
             // One file write for the whole sale: the purse, the owned list and the purchase record.
-            using (save.DeferWrites())
+            bool sold = save.InOneWrite(() =>
             {
+                if (!wallet.TrySpend(sale.Price)) return false;
                 var owned = save.Current.OwnedBoats ??= new System.Collections.Generic.List<string>();
                 if (!owned.Contains(sale.BoatId)) owned.Add(sale.BoatId);
                 EventBus.Publish(new BoatPurchased(sale.BoatId, sale.Price,
-                    new TradeCounterparty(sale.SellerNpcId, sale.Id, null)));
+                    new TradeCounterparty(sale.SellerNpcId, sale.Id, null),
+                    keepsHerPlace: SlipDoryStory.HasAnotherInUse(save.Current, sale.BoatId)));
                 save.Save();
-            }
-            return SlipBoatSaleResult.Bought;
+                return true;
+            });
+            return sold ? SlipBoatSaleResult.Bought : SlipBoatSaleResult.TooDear;
         }
 
         /// <summary>The thought that goes with a result, price written in; null for a press that says

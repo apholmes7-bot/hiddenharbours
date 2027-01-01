@@ -521,6 +521,7 @@ namespace HiddenHarbours.Art
                 return;
             }
             PlaceLoad(load, _figure);
+            TellHands(character.FigureHands, _figure);
             // Her footfalls, on the frames this figure plants a foot (the sheet is hidden, so it publishes none).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
                        aboard: true, character.GetEntityId().GetHashCode());
@@ -750,6 +751,7 @@ namespace HiddenHarbours.Art
                 if (shift < 0f) mesh.transform.position += Vector3.forward * shift;
             }
             PlaceLoad(load, _ashoreFigure);
+            TellHands(character.FigureHands, _ashoreFigure);
             AshoreYawDegrees = yaw;
             if (working && stateKey == "dig" && _workProp != null)
             {
@@ -1263,6 +1265,17 @@ namespace HiddenHarbours.Art
         {
             if (o == null) return;
             if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
+        }
+
+        static void TellHands(IFigureHands hands, IsoCharacterFigureRenderer figure)
+        {
+            if (hands == null || figure.FacetTransform == null) return;
+            var row = hands.Sockets;
+            var skin = figure.SkinDef;
+            if (figure.TryBonePoint(skin.IndexOfBone(row.SocketLeft), out var left)
+                && figure.TryBonePoint(skin.IndexOfBone(row.SocketRight), out var right)
+                && figure.TryBonePoint(skin.IndexOfBone(row.BodyBone), out var body))
+                hands.HandsAt(figure.FacetTransform.localToWorldMatrix, left, right, body);
         }
 
         static void PlaceLoad(IFigureLoad load, IsoCharacterFigureRenderer figure)

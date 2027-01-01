@@ -1,0 +1,6 @@
+{
+    "name": "DirtLoopTestProgram",
+    "references": ["HiddenHarbours.Core", "HiddenHarbours.Vehicles", "HiddenHarbours.App", "HiddenHarbours.Art", "HiddenHarbours.UI", "HiddenHarbours.Player",
+        "Unity.InputSystem", "UnityEngine.UI"],
+    "autoReferenced": false
+}

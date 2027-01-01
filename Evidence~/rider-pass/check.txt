@@ -1,0 +1,20 @@
+ok   the machine numbers are atvIsoRig.js's: worst 0.7 mm
+today bike: hands 546 mm (17.5 px) bars straight, 645 mm (20.6 px) at full lock; feet 253 mm (8.1 px); seat 0
+ok   new bike: every grown body, every frame: hands 0 mm (0.0 px) , feet 7 mm (0.2 px)
+     children: boy hands 0 mm feet 0 mm; girl hands 0 mm feet 0 mm; paperboy hands 0 mm feet 0 mm
+today trike: hands 498 mm (15.9 px) bars straight, 587 mm (18.8 px) at full lock; feet 240 mm (7.7 px); seat 0
+ok   new trike: every grown body, every frame: hands 0 mm (0.0 px) , feet 8 mm (0.2 px)
+     children: boy hands 0 mm feet 0 mm; girl hands 0 mm feet 0 mm; paperboy hands 0 mm feet 0 mm
+today quad: hands 471 mm (15.1 px) bars straight, 597 mm (19.1 px) at full lock; feet 298 mm (9.5 px); seat 0
+ok   new quad: every grown body, every frame: hands 0 mm (0.0 px) , feet 18 mm (0.6 px)
+     children: boy hands 0 mm feet 0 mm; girl hands 0 mm feet 0 mm; paperboy hands 0 mm feet 0 mm
+ok   getting on the bike, every grown body: no joint goes further than 0.146 m in a frame (deckboss f21)
+ok   a jump on the bike, from the seat and back, every body: no joint goes further than 0.087 m in a frame (harbourmaster f8)
+steps bike (m, furthest a joint goes in one frame): sit 0.01, bend 0.05, slide 0.12, pace 0.11, back 0.09, air 0.08, on 0.14; on ends on sit f0: 0.0000
+ok   getting on the trike, every grown body: no joint goes further than 0.148 m in a frame (packer f10)
+ok   a jump on the trike, from the seat and back, every body: no joint goes further than 0.144 m in a frame (deckboss f2)
+steps trike (m, furthest a joint goes in one frame): sit 0.01, bend 0.12, slide 0.15, pace 0.11, back 0.08, air 0.12, on 0.15; on ends on sit f0: 0.0000
+ok   getting on the quad, every grown body: no joint goes further than 0.149 m in a frame (packer f9)
+ok   a jump on the quad, from the seat and back, every body: no joint goes further than 0.125 m in a frame (deckboss f4)
+steps quad (m, furthest a joint goes in one frame): sit 0.01, bend 0.12, slide 0.15, pace 0.11, back 0.08, air 0.11, on 0.15; on ends on sit f0: 0.0000
+234 frames, 21 clips; 0.175 MB a skin (28 bones of 28 bytes)

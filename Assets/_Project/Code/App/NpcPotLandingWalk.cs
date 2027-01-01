@@ -70,6 +70,8 @@ namespace HiddenHarbours.App
         public Vector2 Position => _figure.position;
         /// <summary>The crate in her hands ashore; disabled when her hands are empty.</summary>
         public SpriteRenderer InHands => _inHands;
+        /// <summary>Between her hands as last drawn with a crate.</summary>
+        public Vector2 HandsAt => _load.Hands;
         public SpriteRenderer AtLadderTop { get; }
         /// <summary>The ashore figure's renderer (its order is the one the crate keys off).</summary>
         public SpriteRenderer Body => _body;
@@ -139,18 +141,16 @@ namespace HiddenHarbours.App
 
             int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
             _atCounter = new SpriteRenderer[grades];
-            Vector2 counter = def.LandingRoute != null && def.LandingRoute.Length > 0
-                ? def.LandingRoute[def.LandingRoute.Length - 1]
-                : def.BerthPosition;
             for (int g = 0; g < grades; g++)
             {
                 var crate = new GameObject("CrateAtCounter" + g);
                 crate.transform.SetParent(_root.transform, worldPositionStays: true);
-                Vector2 at = counter + def.CounterCrateOffsetMeters
-                             + Vector2.right * ((g - (grades - 1) * 0.5f) * def.CounterCrateSpacingMeters);
+                // The crate she held, as she left it: its size, its side to the camera and its place.
+                Vector2 at = def.LandingRoute != null && def.LandingRoute.Length > 0 ? NpcPotLanding.CounterCrate(def, g) : def.BerthPosition;
                 crate.transform.position = new Vector3(at.x, at.y, z);
                 var r = crate.AddComponent<SpriteRenderer>();
-                r.sprite = def.LandingCrateSprite;
+                r.sprite = NpcPotDeck.CrateFacing(def, NpcPotLanding.CounterHeading(def));
+                crate.transform.localScale = waiting.transform.localScale;
                 r.sortingOrder = OrderAt(at.y);
                 r.enabled = false;
                 _atCounter[g] = r;

@@ -82,6 +82,11 @@ namespace HiddenHarbours.Core
         }
     }
 
-    /// <summary>Reserved for a future ending presentation. No gameplay path publishes this yet.</summary>
-    public readonly struct DemoEnded { }
+    /// <summary>The demo has ended (<see cref="DemoWeek"/>). Heard by whoever shows the ending.</summary>
+    public readonly struct DemoEnded
+    {
+        /// <summary>True when it ended by going aboard the ferry; false when it ended at the word.</summary>
+        public readonly bool Sailed;
+        public DemoEnded(bool sailed) { Sailed = sailed; }
+    }
 }

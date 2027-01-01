@@ -68,6 +68,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
                     ShaderUtil.GetShaderMessages(mat.shader));
             }
 
+            // A bush somebody goes through is drawn by this variant, which no saved material carries.
+            var leaning = new Material(AssetDatabase.LoadAssetAtPath<Material>(ShrubMaterialPath));
+            leaning.EnableKeyword("_PLANT_GIVE");
+            for (int pass = 0; pass < leaning.passCount; pass++) ShaderUtil.CompilePass(leaning, pass, true);
+            CollectMessages(errors, warnings, "a leaning bush", DescribeKeywords(leaning), ShaderUtil.GetShaderMessages(shader));
+            Object.DestroyImmediate(leaning);
+
             if (warnings.Length > 0)
                 Debug.Log("[LitSpriteShaderCompileGuard] Non-fatal shader warnings:\n" + warnings);
 

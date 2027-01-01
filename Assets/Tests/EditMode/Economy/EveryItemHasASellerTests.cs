@@ -161,7 +161,7 @@ namespace HiddenHarbours.Tests.Economy
             ["boat.yacht_tender"] = "needs shop: a pleasure-boat dealer",
             ["boat.sport_fisher_convertible"] = "needs shop: a pleasure-boat dealer",
             ["boat.sport_fisher_skybridge"] = "needs shop: a pleasure-boat dealer",
-            ["boat.sailing_dinghy"] = "needs shop: a pleasure-boat dealer (offer not placed yet; the development picker only)",
+            ["boat.sailing_dinghy"] = "sold where she lies, off no shop's list: BoatForSaleDef boat_sale.sailing_dinghy, by Rene at St Peters",
             ["boat.sloop_30"] = "needs shop: a pleasure-boat dealer",
             ["boat.sloop_88"] = "needs shop: a yacht broker",
             ["boat.motor_yacht_84"] = "needs shop: a yacht broker",

@@ -11,8 +11,8 @@ namespace HiddenHarbours.Player
     /// the kind, the placed thing's authored id (<see cref="ISavedCarriable.SaveInstanceId"/>) and what is in it
     /// (a pail's catch, a can's litres). A landed catch in the hand has no placed twin, so its row carries the
     /// catch itself and no id. The shopping bag keeps its own rows (<see cref="ShoppingBagContents"/>) and is
-    /// not written here; neither is a thing with no authored id (it could not be found again). The tool tucked
-    /// under his arm while both hands are full is written as lying at his feet (<see cref="WriteGround"/>).</para>
+    /// not written here; neither is a thing with no authored id (it could not be found again). The rod or
+    /// shovel on his back is a row with no hand.</para>
     ///
     /// <para><b>Put back</b> on <see cref="GameLoaded"/>: each row goes into the hand it was in. A placed thing
     /// is found by its id among the loaded ones (<see cref="SavedCarriables"/>) and lifted from its scene spot,
@@ -50,7 +50,11 @@ namespace HiddenHarbours.Player
             EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshottingWriteHeld);
         }
 
-        private void OnGameLoadedRestoreHeld(GameLoaded _) => RestoreHeld(GameServices.Save?.Current);
+        private void OnGameLoadedRestoreHeld(GameLoaded _)
+        {
+            if (_slots.Left is CarriableSupplyBag bag) Forget(bag);   // one of his supplies: it is among them again
+            RestoreHeld(GameServices.Save?.Current);
+        }
 
         private void OnSaveSnapshottingWriteHeld(SaveSnapshotting _)
         {
@@ -76,10 +80,16 @@ namespace HiddenHarbours.Player
                 taken |= AddRow(rows, _slots.Right, CarryHandSide.Right);
                 taken |= AddRow(rows, _slots.Left, CarryHandSide.Left);
             }
+            AddBackRow(rows);
             int used = HandsInUse();
             for (int i = 0; i < _waitingHeld.Count; i++)
             {
                 int bits = CarriedItemRows.HandBits(_waitingHeld[i].Hand);
+                if (CarriedItemRows.IsOnBack(_waitingHeld[i]))
+                {
+                    if (Slung == null) rows.Add(Copy(_waitingHeld[i]));
+                    continue;
+                }
                 if (bits == 0 || (bits & (taken | used)) != 0)
                 {
                     // No hand for it now: it will be at its scene spot, and its catch is filed under its own id,
@@ -92,6 +102,16 @@ namespace HiddenHarbours.Player
                 rows.Add(Copy(_waitingHeld[i]));
             }
             CarriedItemRows.WriteHeld(save, SaveKey, rows);
+        }
+
+        // On his back: a row with no hand.
+        private void AddBackRow(List<HeldItemDto> rows)
+        {
+            if (Slung is not ISavedCarriable tool || string.IsNullOrEmpty(tool.SaveInstanceId)) return;
+            var row = new HeldItemDto { Hand = (int)CarryHandSide.None, KindId = tool.DefId ?? "", InstanceId = tool.SaveInstanceId };
+            if (!CarriedItemRows.IsOnBack(row)) return;   // WriteBackToolAshore, or the deck, has it
+            tool.SaveContents(row.Catch, out row.Litres);
+            rows.Add(row);
         }
 
         private static int AddRow(List<HeldItemDto> rows, ICarriable thing, CarryHandSide side)
@@ -168,6 +188,7 @@ namespace HiddenHarbours.Player
             }
             thing.LoadContents(row.Catch, row.Litres);
             if (side != CarryHandSide.None) LiftRestored(thing, side);
+            else if (CarriedItemRows.IsOnBack(row)) SlingRestored(thing);
             return true;
         }
 
@@ -186,6 +207,18 @@ namespace HiddenHarbours.Player
             thing.Transform.SetParent(transform, worldPositionStays: false);
             ApplyCarriedPose();
             return true;
+        }
+
+        // The back taken since: it stays where it is.
+        private void SlingRestored(ISavedCarriable tool)
+        {
+            if (Slung != null) return;
+            _slungParent = tool.Transform.parent;
+            tool.OnLifted(this);
+            tool.Transform.SetParent(transform, worldPositionStays: false);
+            _slung = tool;
+            _tuckedForCatch = false;
+            tool.Transform.gameObject.SetActive(false);
         }
 
         /// <summary>A landed catch back in the saved hand, rebuilt from its row with its freshness exact.

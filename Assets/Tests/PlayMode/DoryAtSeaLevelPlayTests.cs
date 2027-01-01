@@ -32,6 +32,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// transforms and renderer bounds, so the assertions need no graphics device. Pictures are written only
     /// by the explicit cases, and only when <c>HH_DORY_LEVEL_PLATES</c> names a folder.</para>
     /// </summary>
+    [CheckPlayModeState]
     public partial class DoryAtSeaLevelPlayTests
     {
         private const string StPeters = "StPeters", NineMileCreek = "NineMileCreek";
@@ -71,6 +72,9 @@ namespace HiddenHarbours.Tests.PlayMode
         private ControlSwitcher _switcher;
         private GameObject _dory;
         private Transform _player;
+        private float _captureBefore;
+        /// <summary>This case waits on the real clock (see <see cref="Stepped"/>).</summary>
+        private bool _realClock;
 
         /// <summary>The region's own weather with the water held at one level, flat and without a stream.</summary>
         private sealed class HeldWater : IEnvironmentService
@@ -92,6 +96,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            _captureBefore = Time.captureDeltaTime;
+            _realClock = false;
             _resident.Clear();
             _resident.AddRange(PersistentRoots());
             _plates = System.Environment.GetEnvironmentVariable("HH_DORY_LEVEL_PLATES");
@@ -102,6 +108,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            Time.captureDeltaTime = _captureBefore;   // a case that failed inside a stepped wait left it set
             Time.timeScale = 1f;
             if (_cam != null) _cam.targetTexture = null;
             if (_rt != null) { _rt.Release(); Object.Destroy(_rt); _rt = null; }
@@ -209,6 +216,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(2_400_000)]
         public IEnumerator AtThreePlaces_InTwoHulls_HullFoamWakeAndRiderStandAtOneHeight()
         {
+            _realClock = true;   // stepped, one reading of the rider fell 0.07 m outside what the real clock gives
             yield return Begin();
             var failures = new List<string>();
             yield return BoardAtThePier();
@@ -298,9 +306,9 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             if (_switcher.Mode == wanted) yield break;
             _switcher.BeginInteract();
-            float until = Time.realtimeSinceStartup + 30f;
-            while (_switcher.Mode != wanted && Time.realtimeSinceStartup < until &&
-                   (_switcher.IsBoardingMove || Time.realtimeSinceStartup < until - 27f)) yield return null;
+            float until = Time.time + 30f;
+            yield return Stepped(() => _switcher.Mode != wanted && Time.time < until &&
+                   (_switcher.IsBoardingMove || Time.time < until - 27f));
             yield return Frames(10);
         }
         /// <summary>Swap her for another hull on the same object, as a purchase does: feel, hold, picture, framing.</summary>
@@ -526,6 +534,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 $"{_dory.GetComponent<HullTideRide>().BakedWaterlineElevation:0.000}");
         }
 
+        /// <summary>Waits out a boarding move or a ride with the clock stepped, one physics step a frame, as fast as
+        /// the machine can run them. Only the wait is stepped: the frames that settle and the frames that are
+        /// measured (<see cref="WatchHer"/>, the gale, the wake) keep the real clock and its uneven frames.</summary>
+        private IEnumerator Stepped(System.Func<bool> waiting)
+        {
+            float before = Time.captureDeltaTime;
+            if (!_realClock) Time.captureDeltaTime = Time.fixedDeltaTime;
+            try { while (waiting()) yield return null; }
+            finally { Time.captureDeltaTime = before; }
+        }
+
         private static IEnumerator Frames(int n) { for (int i = 0; i < n; i++) yield return null; }
 
         /// <summary>Hold the water, and give the picture its frames to take it.</summary>
@@ -643,8 +662,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return StandAtThePierHead();
             Assert.IsTrue(_switcher.BoardableNow(), "the dory must be boardable from the pier head");
             Assert.IsTrue(_switcher.BeginInteract(), "the interact key's entry must start the boarding");
-            float until = Time.realtimeSinceStartup + 60f;
-            while (_switcher.Mode != ControlMode.OnDeck && Time.realtimeSinceStartup < until) yield return null;
+            float until = Time.time + 60f;
+            yield return Stepped(() => _switcher.Mode != ControlMode.OnDeck && Time.time < until);
             Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode, "one press stands him on her deck");
             yield return Frames(60);
         }

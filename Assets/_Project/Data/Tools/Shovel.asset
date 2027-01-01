@@ -25,11 +25,11 @@ MonoBehaviour:
   HeldMeshMountBone: tool_R
   CarriedPitchDeg: -72
   CarriedYawDeg: 0
-  StowOnBack: 0
-  StowWhileSwimming: 0
+  StowOnBack: 1
+  StowWhileSwimming: 1
   StowMountBone: back
   StowGripAlongMetres: -0.4
-  StowStandOffMetres: 0
+  StowStandOffMetres: 0.03
   CarriedInHandClips:
   - idle
   - walk

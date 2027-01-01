@@ -28,7 +28,7 @@ namespace HiddenHarbours.Player
     }
 
     [DisallowMultipleComponent]
-    public sealed class PotStackHands : MonoBehaviour, IInteractable, IMultiActionInteractable
+    public sealed class PotStackHands : MonoBehaviour, IInteractable, IMultiActionInteractable, IHandAct
     {
         public const string StackLabel = "Stack the pot";
         public const string TakeLabel = "Take a pot";
@@ -120,7 +120,8 @@ namespace HiddenHarbours.Player
             CarryHands hands = Hands;
             if (hands == null) return false;
             HandSlots slots = hands.Slots;
-            return slots == null ? !hands.IsCarrying : slots.CanTake(HandLoad.Container, true) == HandSlotRefusal.None;
+            return slots == null ? !hands.IsCarrying : slots.CanTake(HandLoad.Container, true) == HandSlotRefusal.None
+                                                       || hands.GivesWayTo(HandLoad.Container, true) != null;
         }
 
         /// <summary>
@@ -173,6 +174,39 @@ namespace HiddenHarbours.Player
         public string ActionLabel(int index) => LabelOf(ActionAt(index));
         public bool ActionAvailable(int index) => ActionAt(index) != Act.None;
         public void Interact(in InteractActor actor, int index) => Do(ActionAt(index));
+
+        /// <summary>One pot's place on a stack, while his arms are at it.</summary>
+        private sealed class Place : IStandingPlace
+        {
+            public IPotStackSpot Spot;
+            public int Index;
+            public bool TryStand(out Vector2 drawn, out float heading)
+            {
+                drawn = default; heading = 0f;
+                return Spot is { IsLive: true } && Spot.TryPlace(Index, out _, out drawn, out heading);
+            }
+        }
+
+        private readonly Place _place = new Place();
+
+        /// <summary>Up to the stack with both arms: the pot goes from them onto it, or off it into them. The bottom ones
+        /// he bends to; the others are at his chest. One out of the locker is seen only once it stands there.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            Act a = ActionAt(Mathf.Max(0, action));
+            IPotStackSpot spot = Spot;
+            if (a == Act.None || spot == null) return false;
+            int count = PlayerPotStacks.State.CountAt(spot.SpotId);
+            _place.Spot = spot;
+            _place.Index = a == Act.Take ? count - 1 : count;
+            if (!spot.TryPlace(_place.Index, out Vector2 column, out Vector2 pot, out _)) return false;
+            HandPlace place = pot.y - column.y < 0.01f ? HandPlace.Ground : HandPlace.Waist;
+            if (a == Act.BringOut) reach = new HandReach(HandMove.Put, place, column, comesUp: true);
+            else reach = new HandReach(a == Act.Take ? HandMove.Take : HandMove.Put, place, column, a == Act.Stack ? Carried : null,
+                                       bothArms: true, stands: _place);
+            return true;
+        }
 
         private static string LabelOf(Act a) => a switch
         {

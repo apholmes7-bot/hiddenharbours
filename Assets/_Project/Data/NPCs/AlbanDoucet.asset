@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Alban Doucet
   Kind: 0
   Dialogue: {fileID: 11400000, guid: de52e906790b0e44af8f9a52272e0714, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_alban
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: e9947671edf61bb2afb6284eebb90dbd, type: 2}
   Gifts:

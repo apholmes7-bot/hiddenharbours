@@ -150,6 +150,9 @@ namespace HiddenHarbours.Core
         // Bound once. A figure reports its solved sockets after posing, before sorting.
         public IFigureLoad FigureLoad { get; set; }
 
+        /// <summary>Who is told where the figure's hands are drawn (what her work carries), or null.</summary>
+        public IFigureHands FigureHands { get; set; }
+
         /// <summary>
         /// The SMOOTHED speed (m/s) this skin is animating to — the same value
         /// <see cref="IsoCharacterMath.GaitFor"/> is asked with, after the damping in

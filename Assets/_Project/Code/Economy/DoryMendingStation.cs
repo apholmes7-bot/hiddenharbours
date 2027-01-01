@@ -48,7 +48,7 @@ namespace HiddenHarbours.Economy
     /// <para><b>No allocation per frame.</b> The verb is composed when the state changes. The update reads
     /// one key and one distance while a job is being worked, and nothing otherwise.</para>
     /// </summary>
-    public sealed class DoryMendingStation : MonoBehaviour, IInteractable
+    public sealed class DoryMendingStation : MonoBehaviour, IInteractable, IHandAct
     {
         [Tooltip("The station: its mending sequence, tuning, words and launch berth.")]
         [SerializeField] private DoryMendingStationDef _station;
@@ -110,7 +110,7 @@ namespace HiddenHarbours.Economy
             SetRegistered(false);
         }
 
-        // A load is a new game in the session's eyes: unfinished time is dropped, goods stay his.
+        // A load is a new game in the session's eyes: it reads the minutes worked from that save, goods stay his.
         private void OnGameLoaded(GameLoaded e) { DropSession(); Refresh(); }
         private void OnBoatPurchased(BoatPurchased e) => Refresh();
         private void OnLaunched(SlipDoryLaunched e) { DropSession(); Refresh(); }
@@ -274,7 +274,9 @@ namespace HiddenHarbours.Economy
             using (save.DeferWrites())
             {
                 result = SlipDoryStory.TryLaunch(save, _station.Mending.BoatId, SlipDoryStory.HostHere);
-                if (result == SlipDoryLaunchResult.Launched)
+                // With another boat in use he keeps that one: this one is simply at her berth from now on.
+                if (result == SlipDoryLaunchResult.Launched
+                    && !SlipDoryStory.HasAnotherInUse(save.Current, _station.Mending.BoatId))
                     GameServices.Whereabouts?.RestoreBoat(new Whereabouts(
                         _station.LaunchRegionId, _station.LaunchBerth, _station.LaunchHeadingDegrees));
             }
@@ -338,6 +340,20 @@ namespace HiddenHarbours.Economy
         public InteractContext Contexts => InteractContext.OnFoot;
         public bool RequiresFacing => false;
         public bool IsAvailable => _available;
+
+        /// <summary>He goes to her with what the job takes. Launching her, or a job he cannot start, moves nothing by hand.</summary>
+        bool IHandAct.TryHandReach(in InteractActor actor, int action, out HandReach reach)
+        {
+            reach = default;
+            ISaveService save = GameServices.Save;
+            if (!_available || _working || _station == null || save?.Current == null || IsMended(save.Current, _station.Mending.BoatId)
+                || !EnsureSession(save, HandActs.HandsOf(actor) as IShoppingBagHands)) return false;
+            DoryMendingJobDef job = _session.NextJob;
+            if (job == null || _session.CheckStart(job.Id, _station.Mending.PlaceId) != DoryMendReason.None) return false;   // he is at her
+            reach = new HandReach(HandMove.Put, HandPlace.Handle, WorldPosition);
+            return true;
+        }
+
         public void Interact(in InteractActor actor) => Press(GameServices.PlayerTransform, GameServices.BagHands);
     }
 }
