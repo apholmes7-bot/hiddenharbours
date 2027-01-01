@@ -42,6 +42,12 @@ namespace HiddenHarbours.Core
             [Tooltip("How long (s) a thing that lies on the ground takes to come round and hang from his hand, from the " +
                      "contact on; put down, to go over, up to it. 0 = at once.")]
             [Min(0f)] public float LieSeconds;
+            [Tooltip("How much longer (s) his hand stays on a tool that turns over between his hand and his back: on its way " +
+                     "there before the contact, coming from there after it. The clip waits for it.")]
+            [Min(0f)] public float TurnSeconds;
+            [Tooltip("How long (s) he stays as he is at the contact, while a bag runs empty. He then comes back the way he " +
+                     "went: the clip is played back from there, never on to its end.")]
+            [Min(0f)] public float HoldSeconds;
             [Tooltip("He comes to the thing until his palm would meet it. Off = he only turns to it (a shelf, a rack).")]
             public bool ComesToIt;
         }
@@ -54,10 +60,16 @@ namespace HiddenHarbours.Core
         [Tooltip("The longest he walks up to a thing (s). Something in the way: then he reaches from where he is.")]
         [Min(0f)] public float ComeLimitSeconds = 0.9f;
 
+        [Tooltip("A rod or shovel on his back comes to his hand by itself once both hands have been empty this long (s).")]
+        [Min(0f)] public float BackReturnSeconds = 0.8f;
+
         public bool TryRow(HandPlace place, bool bothHands, out Row row)
         {
             for (int i = 0; Rows != null && i < Rows.Length; i++)
-                if (Rows[i].BothHands == bothHands && (bothHands || Rows[i].Place == place)) { row = Rows[i]; return true; }
+                if (Rows[i].BothHands == bothHands && Rows[i].Place == place) { row = Rows[i]; return true; }
+            // A load for both arms goes up and down in them from any place without a row of its own; emptying one has its own.
+            for (int i = 0; bothHands && place != HandPlace.Pour && Rows != null && i < Rows.Length; i++)
+                if (Rows[i].BothHands && Rows[i].Place != HandPlace.Pour) { row = Rows[i]; return true; }
             row = default;
             return false;
         }

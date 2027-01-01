@@ -640,7 +640,7 @@ namespace HiddenHarbours.App.Editor
                 // what a dory IS. No other hull is touched; the ladder below is measured, never restated.
                 dory.EnginePower = 500f; dory.ForwardDrag = 215f; dory.LateralDrag = 320f; dory.WindExposure = 0.6f;
                 dory.CameraWorldHeightMeters = 14f;
-                ApplyDeckTray(dory);   // small boat → the fish tray (the deck-container ladder, data)
+                ApplyDeckTray(dory, -0.14f);   // small boat → the fish tray (the deck-container ladder, data)
                 EditorUtility.SetDirty(dory);
             }
 
@@ -918,7 +918,7 @@ namespace HiddenHarbours.App.Editor
             h.MaxSafeSeaState = SeaState.Lively;
             h.SeakeepingMassFactor = 1.45f; h.SeakeepingLiveliness = 0.85f; h.SeakeepingDamping = 0.15f;
             h.CameraWorldHeightMeters = 17f;   // a bigger boat → the camera pulls back a touch on the upgrade
-            ApplyDeckTray(h);                  // still a small boat → the fish tray (blue totes are M2 hulls)
+            ApplyDeckTray(h, -1f);                  // still a small boat → the fish tray (blue totes are M2 hulls)
         }
 
         /// <summary>
@@ -1166,12 +1166,12 @@ namespace HiddenHarbours.App.Editor
         }
 
         // The deck-container ladder (owner canon): every small hull the builders generate carries the
-        // committed fish tray, anchored on the starboard quarter of the drawn deck. Values mirror the
-        // committed Dory asset — one place for the builder-generated hulls.
-        static void ApplyDeckTray(BoatHullDef h)
+        // committed fish tray, across her between two thwarts, `along` her keel (the places the hulls' rigs leave free).
+        // Values mirror the committed assets — one place for the builder-generated hulls.
+        static void ApplyDeckTray(BoatHullDef h, float along)
         {
             h.DeckContainer = AssetDatabase.LoadAssetAtPath<DeckContainerDef>(DataBoats + "/Containers/FishTray.asset");
-            h.DeckContainerOffset = new Vector2(0.35f, -0.9f);
+            h.DeckContainerOffset = new Vector2(0f, along);
         }
 
         static T LoadOrCreate<T>(string path, System.Action<T> init = null) where T : ScriptableObject

@@ -72,13 +72,13 @@ namespace HiddenHarbours.Tools.RigBaking
             Module13("keyed", "KEYED.clips.length===20", "CharacterIso13.KEYED.clips", "CharacterIso13.KEYED.clips");
 
         /// <summary>Taking a thing up and putting it down with one hand (<c>character/rig13-pick/</c>,
-        /// <c>CharacterIso13.PICK</c> 1.0.0): to the ground, to a handle at knee height, to the waist and across to
+        /// <c>CharacterIso13.PICK</c> 1.2.0): to the ground, to a handle at knee height, to the waist and across to
         /// the pail in the other hand, for either hand. The game takes all eight; <c>Resources/HandActs</c> says when each meets the
         /// thing.</summary>
         public static readonly CharacterClipAddOn Pick13 = new CharacterClipAddOn(
             "rig13-pick",
             "docs/art/rigs/character/rig13-pick/Art/characterIsoRig13.pick.js",
-            "typeof CharacterIso13.PICK==='object'&&CharacterIso13.PICK!==null&&CharacterIso13.PICK.VERSION==='1.0.0'",
+            "typeof CharacterIso13.PICK==='object'&&CharacterIso13.PICK!==null&&CharacterIso13.PICK.VERSION==='1.2.0'",
             "CharacterIso13.PICK.clips",
             "CharacterIso13.PICK.clips");
 

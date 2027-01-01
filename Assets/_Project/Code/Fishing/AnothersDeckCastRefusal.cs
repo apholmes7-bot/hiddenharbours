@@ -51,7 +51,7 @@ namespace HiddenHarbours.Fishing
             _heldLastTick = held;
             if (!pressed || !enabled || DevFishingInput.LiveCount > 0) return;
             if (InteractionGate.IsBlocked || ShellFlow.WorldInputBlocked || CastActionClaim.IsClaimed) return;
-            if (CarriedItem.InHand(RodToolId) || CarriedRod.TryRead(GameServices.Hands, out _))
+            if (ToolsOnBack.Carries(HandActs.HandsOf(InteractActorProbe.Current), RodToolId) || CarriedItem.InHand(RodToolId) || CarriedRod.TryRead(GameServices.Hands, out _))
                 EventBus.Publish(new DevNotice(DevFishingInput.NoticeCastOnAnothersDeck));
         }
     }

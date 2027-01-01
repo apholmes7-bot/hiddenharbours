@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.Boats;
+using HiddenHarbours.Fishing;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Tests.EditMode
@@ -80,6 +81,42 @@ namespace HiddenHarbours.Tests.EditMode
             return go;
         }
 
+        private sealed class Hull : IBoatHullPresenter
+        {
+            public float Heading;
+            public float Elevation = 40f;
+            public float Roll, Pitch, Heave;
+            public Transform Picture;
+            public IDeckOccupantSlots Slots = NoDeckOccupantSlots.Instance;
+
+            public BoatHullVariant Variant => BoatHullVariant.Mesh;
+            public float DrawnHeadingDegrees() => Heading;
+            public int FacingCellIndex => 0;
+            public int FacingCount => 0;
+            public bool FacingsAreCounterClockwise => false;
+            public float BakeElevationDegrees => Elevation;
+            public float WakeSternOffsetMeters => 0f;
+            public float WatertightHalfBeamMeters => 0f;
+            public float DesignWaterlineMeters => 0f;
+            public bool HasRockGrid => false;
+            public int RockFrame { get; set; }
+            public bool SupportsContinuousRock => true;
+            public void SetRockPhaseDegrees(float phaseDegrees) { }
+            public float VisualTiltDegrees { get; set; }
+            public void SetDisplacedHeaveMeters(float heaveMeters) { }
+            public float DrawnRideMeters => 0f;
+            public float AppliedRollDegrees => Roll;
+            public float AppliedPitchDegrees => Pitch;
+            public float AppliedHeaveMeters => Heave;
+            public void SetDrawnRideMeters(float rideMeters) { }
+            public void SetStormRock(float amplitudeScale, float extraRollDegrees, float extraPitchDegrees) { }
+            public void SetDeckOccupant(Vector3 rigLocalMeters, bool active) { }
+            public float DeckOccluderId => 0f;
+            public IDeckOccupantSlots DeckOccupants => Slots;
+            public Transform Visual => Picture;
+            public IBoatHullAnchors Anchors => null;
+        }
+
         // ---- the pure rule ---------------------------------------------------------------------------
 
         [Test]
@@ -142,6 +179,71 @@ namespace HiddenHarbours.Tests.EditMode
             var sr = tray.GetComponent<SpriteRenderer>();
             Assert.That(sr.enabled, Is.True);
             Assert.That(sr.sprite.name, Is.EqualTo("empty"));
+        }
+
+        /// <summary>The dory's ice box: its pictures aboard. It stands on her deck, turned as she is drawn, shows what is
+        /// in it when it is open, and is not one of the things set down there.</summary>
+        [Test]
+        public void TheDorysIceBox_StandsOnHerDeck_TurnsWithHer_AndShowsWhatIsInIt()
+        {
+            DeckContainerDef box = AssetDatabase.LoadAssetAtPath<BoatHullDef>(DoryPath).DeckContainer;
+            Assert.That(box.HasAboardPictures, Is.True);
+            GameObject boat = BoatWith(box, holdUnits: 6, catches: 0);
+            var host = boat.GetComponent<DeckSetDownHost>();
+            var sr = boat.transform.Find("DeckContainer").GetComponent<SpriteRenderer>();
+            var lid = sr.transform.Find("Lid").GetComponent<SpriteRenderer>();
+            Assert.That(sr.enabled, Is.True);
+            Assert.That(host.Count, Is.Zero, "it is part of her: not set down, not taken up, not saved");
+
+            for (int way = 0; way < 8; way++)
+            {
+                host.Configure(new Hull { Heading = way * 45f }, null);
+                host.Draw();
+                Assert.That(sr.sprite, Is.SameAs(box.AboardOpen(0, 0, false, way)), $"nothing in it, she lies {way * 45}");
+                Assert.That(lid.enabled, Is.True, "its lid beside it");
+                bool aft = way >= 3 && way <= 5;
+                Assert.That(lid.sprite, Is.SameAs(box.LidLeaning(aft ? way + 4 : way)), $"on the side away from us, she lies {way * 45}");
+                Assert.That(lid.sortingOrder > sr.sortingOrder, Is.EqualTo(box.LidOverBox[(aft ? way + 4 : way) % 8]));
+            }
+
+            Assert.That(boat.GetComponent<ShipHold>().TryAdd(Cod()), Is.True);
+            EventBus.Publish(new FishCaught(Cod()));
+            Assert.That(sr.sprite, Is.SameAs(box.AboardOpen(1, box.LookOf("fish.atlantic_cod"), false, 7)), "a fish in it shows");
+        }
+
+        [Test]
+        public void EverySpecies_HasALookInTheIceBox_AndEveryPictureIsThere()
+        {
+            DeckContainerDef box = AssetDatabase.LoadAssetAtPath<BoatHullDef>(DoryPath).DeckContainer;
+            CollectionAssert.AllItemsAreNotNull(box.AboardSprites);
+            CollectionAssert.AllItemsAreUnique(box.AboardSprites);
+            var listed = new HashSet<string>();
+            foreach (AboardLook look in box.AboardLooks)
+                foreach (string id in look.SpeciesIds) Assert.That(listed.Add(id), Is.True, id + " has two looks");
+            foreach (string guid in AssetDatabase.FindAssets("t:FishSpeciesDef", new[] { "Assets/_Project/Data" }))
+            {
+                string id = AssetDatabase.LoadAssetAtPath<FishSpeciesDef>(AssetDatabase.GUIDToAssetPath(guid)).Id;
+                Assert.That(listed.Contains(id), Is.True, id + " has no look in the ice box");
+            }
+        }
+
+        /// <summary>In every hull that carries it the box lies on her floor, clear of the place she is steered from.</summary>
+        [Test]
+        public void TheIceBox_LiesOnTheFloor_OfEveryHullThatCarriesIt()
+        {
+            int hulls = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:BoatHullDef", new[] { BoatsRoot }))
+            {
+                var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (hull.DeckContainer == null || !hull.DeckContainer.HasAboardPictures) continue;
+                hulls++;
+                Assert.That(hull.DeckContainerOffset.x, Is.Zero, $"{hull.Id}: it lies across her, in the middle");
+                float y = hull.DeckContainerOffset.y, half = hull.DeckContainer.AboardHalfSizeMeters.y;
+                (float aft, float fore) = hull.Id.StartsWith("boat.punt") ? (-1.65f, -0.20f) : (-0.61f, 0.34f);   // between two thwarts (the hulls' rigs)
+                Assert.That(y - half, Is.GreaterThanOrEqualTo(aft), hull.Id);
+                Assert.That(y + half, Is.LessThanOrEqualTo(fore), hull.Id);
+            }
+            Assert.That(hulls, Is.EqualTo(4));
         }
 
         // ---- the shipped content ---------------------------------------------------------------------

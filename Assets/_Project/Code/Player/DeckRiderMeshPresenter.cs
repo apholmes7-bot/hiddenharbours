@@ -1089,7 +1089,7 @@ namespace HiddenHarbours.Player
         private void StepTwoHand(ICharacterFigureStand stand)
         {
             CarryNow(out ICarrier hands);   // loads the table once; the same hands the carry stance reads
-            bool held = TwoHandCarryClips.OneThingInBothHands(hands);
+            bool held = TwoHandCarryClips.OneThingInBothHands(hands) && !(_handActs != null && _handActs.SetsDownBoth);
             IsoCharacterSprite character = stand.FigureCharacter;
             // The last of the step that brought him to it is not a step away from it.
             bool moving = character != null && character.Gait != CharacterGait.Idle && !(_handActs != null && _handActs.HasBothHandsOnIt);
@@ -1097,7 +1097,7 @@ namespace HiddenHarbours.Player
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d;
             string lift = _carryPoses != null ? _carryPoses.TwoHandLiftState : null;
             string set = _carryPoses != null ? _carryPoses.TwoHandSetState : null;
-            _twoHand.Step(held, moving, now, OneShotSeconds(skin, lift), OneShotSeconds(skin, set));
+            _twoHand.Step(held, moving || (_handActs != null && _handActs.KeepsUpright), now, OneShotSeconds(skin, lift), OneShotSeconds(skin, set));
         }
 
         /// <summary>

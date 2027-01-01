@@ -40,6 +40,9 @@ namespace HiddenHarbours.Tests.EditMode
             "pickHandle_L", "pickHandle_R", "pickWaist_L", "pickWaist_R",
         };
 
+        // Only the player puts a tool on their back. Held to it by NoVillagerPutsAToolOnTheirBack.
+        static readonly string[] PlayerBackStates = { "pickBack_L", "pickBack_R" };
+
         static NpcDef Npc(string asset)
         {
             var npc = AssetDatabase.LoadAssetAtPath<NpcDef>($"{Npcs}/{asset}.asset");
@@ -154,6 +157,36 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreNotEqual("charskin.basil", hector.Build.Visual.Skin.Id);
         }
 
+        /// <summary>The two movements a villager's skin may lack for good: no villager's data asks for them, and nobody but
+        /// the player has the hands that do. When either changes, the skins need them and the list goes.</summary>
+        [Test]
+        public void NoVillagerPutsAToolOnTheirBack()
+        {
+            CollectionAssert.AreEqual(new[] { "pickBack_L", "pickBack_R" }, PlayerBackStates);
+            CollectionAssert.AreEqual(new[] { "HiddenHarbours.Player.PlayerHandActs" },
+                TypeCache.GetTypesDerivedFrom<IHandFigure>().Where(t => !t.FullName.Contains(".Tests.")).Select(t => t.FullName).ToArray(),
+                "another body reaches by the hand acts: it may put a tool on its back");
+
+            int read = 0;
+            var asks = new List<string>();
+            foreach (Type type in TypeCache.GetTypesDerivedFrom<UnityEngine.ScriptableObject>()
+                         .Where(t => !t.IsAbstract && t.Assembly == typeof(NpcActivityDef).Assembly))
+            foreach (string guid in AssetDatabase.FindAssets("t:" + type.Name))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var asset = AssetDatabase.LoadAssetAtPath<UnityEngine.ScriptableObject>(path);
+                if (asset == null || asset.GetType() != type) continue;
+                if (asset is NpcActivityDef) read++;
+                using var data = new SerializedObject(asset);
+                SerializedProperty p = data.GetIterator();
+                while (p.Next(true))
+                    if (p.propertyType == SerializedPropertyType.String && Array.IndexOf(PlayerBackStates, p.stringValue) >= 0)
+                        asks.Add($"{path} {p.propertyPath}: {p.stringValue}");
+            }
+            Assert.Greater(read, 20, "the villagers' work was not found");
+            CollectionAssert.IsEmpty(asks, "a villager's work asks for a movement their skins lack");
+        }
+
         // Compare working states separately from personal fidgets and player-only boat poses.
         [Test]
         public void BasilsSkin_IsNotTheSkippersAndDrawsTheSameStates()
@@ -174,7 +207,8 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 var missing = other.MeshStates.Except(basil.MeshStates).OrderBy(s => s, StringComparer.Ordinal).ToList();
                 var unexpected = missing.Where(s => Array.IndexOf(PlayerBoatStates, s) < 0
-                                                       && Array.IndexOf(PlayerReachStates, s) < 0 && !idles.Contains(s)).ToList();
+                                                       && Array.IndexOf(PlayerReachStates, s) < 0
+                                                       && Array.IndexOf(PlayerBackStates, s) < 0 && !idles.Contains(s)).ToList();
                 CollectionAssert.IsEmpty(unexpected,
                     $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}");
             }

@@ -142,10 +142,10 @@ namespace HiddenHarbours.World
         // His hand goes to it whenever the press would buy it; a refusal is said at once.
         internal bool TryReachIt(in InteractActor actor, Vector2 shelf, out HandReach reach)
         {
-            reach = new HandReach(HandMove.Take, HandPlace.Waist, shelf);
+            IShoppingBagHands bag = _bag != null ? HandActs.HandsOf(actor) as IShoppingBagHands : null;
+            reach = new HandReach(HandMove.Take, HandPlace.Waist, shelf, needsHand: _needsFreeHand || (bag != null && !bag.HoldsBag));
             if (!_quoted || _soldOut || (GameServices.Wallet != null && GameServices.Wallet.Money < _price)) return false;
             if (_needsFreeHand && !HasFreeHand()) return false;
-            IShoppingBagHands bag = _bag != null ? HandActs.HandsOf(actor) as IShoppingBagHands : null;
             ShoppingBagRefusal room = bag != null ? bag.CanBag(_bag) : ShoppingBagRefusal.None;
             return room != ShoppingBagRefusal.BagFull && room != ShoppingBagRefusal.BagElsewhere && room != ShoppingBagRefusal.HandsFull;
         }
@@ -258,7 +258,8 @@ namespace HiddenHarbours.World
         {
             ICarrier carrier = GameServices.Hands;
             if (carrier == null) return true;
-            if (carrier is IHandsCarrier hands) return hands.Slots.Left == null || hands.Slots.Right == null;
+            if (carrier is IHandsCarrier hands) 
+                return hands.Slots.Left == null || hands.Slots.Right == null || ToolsOnBack.MakesRoom(carrier, HandLoad.Container, false);
             return !carrier.IsCarrying;
         }
     }

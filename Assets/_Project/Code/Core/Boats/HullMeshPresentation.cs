@@ -60,6 +60,19 @@ namespace HiddenHarbours.Core
         /// </summary>
         float FlatSeaCutMeters { get => 0f; set { } }
 
+        /// <summary>
+        /// <b>A thing standing ashore</b> (a pot stack on a wharf): a spot under it, whose height above the still
+        /// water it stands at in the hulls' depth, as a figure there does. Unset (the default) it stands at the
+        /// still water, and a wave under the planks can draw over it.
+        /// </summary>
+        Vector2? StandsOn { get => null; set { } }
+
+        /// <summary>
+        /// <b>A thing in a figure's hands</b>: the world depth (z) of its foot in that figure's own drawn frame, so
+        /// the two cover each other as they stand. Unset (the default) it takes its depth from its own ground line.
+        /// </summary>
+        float? HeldDepth { get => null; set { } }
+
         /// <summary>True when a hull setup is loaded and the renderer can draw.</summary>
         bool IsConfigured { get; }
 

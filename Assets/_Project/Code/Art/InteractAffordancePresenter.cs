@@ -101,6 +101,8 @@ namespace HiddenHarbours.Art
         private MaterialPropertyBlock _mpb;
 
         private static readonly int StrengthId = Shader.PropertyToID("_Strength");
+        private static readonly int OccluderLowId = Shader.PropertyToID("_HHDeckOccluderId");
+        private static readonly int OccluderTopId = Shader.PropertyToID("_HHDeckOccluderIdTop");
 
         // ---- state -------------------------------------------------------------------------------
 
@@ -407,8 +409,18 @@ namespace HiddenHarbours.Art
         /// </summary>
         private void SetStrength(SpriteRenderer renderer, float strength)
         {
+            // Aboard, whoever or whatever stands in front of the thing stands in front of the light on it too.
+            float low = 0f, top = 0f;
+            if (_target != null && _target.HasPropertyBlock())
+            {
+                _target.GetPropertyBlock(_mpb);
+                low = _mpb.GetFloat(OccluderLowId);
+                top = _mpb.GetFloat(OccluderTopId);
+            }
             renderer.GetPropertyBlock(_mpb);
             _mpb.SetFloat(StrengthId, strength);
+            _mpb.SetFloat(OccluderLowId, low);
+            _mpb.SetFloat(OccluderTopId, top);
             renderer.SetPropertyBlock(_mpb);
         }
 
