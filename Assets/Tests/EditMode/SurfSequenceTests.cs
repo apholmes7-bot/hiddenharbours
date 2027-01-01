@@ -930,7 +930,8 @@ namespace HiddenHarbours.Tests.EditMode
                 // The bare film row (feat/water-pass-6-1): LeftFoamDrawn also covers the row where the wet film is under its cut; the pinned source includes it.
                 // The landing breaker (feat/water-pass-6-1): ShoreSurfLipStandM and ShoreSurfLipStand01, and optional inputs on ShoreSurfLipRelease01 and
                 // ShoreSurfSandLip01 that give the older results when left out; twins of drawn foam only, read by tests; the pinned source includes it.
-                Is.EqualTo("2a088ece373bd3c97b9151bf916844ca52bea41c930d90824f688bae18621bd9"));
+            // The surfaces shown now sign on and off, and Newest is the one that came in last (the splashes follow it); nothing it draws or pushes moved; the pinned source includes it.
+                Is.EqualTo("69440d0039a99e4f8e878a80bb3a07cd3ecbdc3d693b47e4db6e10b4fc4104c1"));
         }
 
         static void RequireGpu()
