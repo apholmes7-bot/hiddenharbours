@@ -35,10 +35,10 @@
    "hand": null,
    "lamp": null,
    "largest": [
-    197,
-    148
+    193,
+    146
    ],
-   "bytesOneState": 424596
+   "bytesOneState": 436976
   },
   "boulder": {
    "name": "Boulder",
@@ -703,6 +703,6 @@
  "lot": {
   "columns": 40,
   "rows": 30,
-  "trees": 125
+  "trees": 122
  }
 }

@@ -9,22 +9,22 @@
     2
    ],
    "cell": [
-    216,
-    161
+    208,
+    158
    ],
    "pivot": [
-    108,
-    92
+    104,
+    91
    ],
    "pivotUnity": [
     0.5,
-    0.428571
+    0.424051
    ],
    "columns": 4,
    "headings": 8,
    "sheet": [
-    864,
-    322
+    832,
+    316
    ],
    "states": {
     "green": {
@@ -36,8 +36,8 @@
      "snow": "Windfall_old_snow.png"
     }
    },
-   "bytesAllStates": 2782080,
-   "bytesOneState": 1391040
+   "bytesAllStates": 2629120,
+   "bytesOneState": 1314560
   },
   "boulder": {
    "squares": [

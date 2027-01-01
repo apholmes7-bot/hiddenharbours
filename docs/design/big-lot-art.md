@@ -10,6 +10,11 @@ stand there, and in the end a working yard with a pier long enough for a 12 m bo
 ## Where
 St Peters, the north wood, between Ginny's and the old cannery, 40 x 30 m, long side east to west. The dock points north into the bay.
 
+## Settled by the director
+- The landing stage falls dry at the lowest tides: the player has to watch the water, and the long pier is worth saving for.
+- The board at the front stays empty until its words, and how the lot is bought, are decided.
+- The player chooses where the house stands, anywhere on the squares. The dock stays in its one place, because the depth there has to be right.
+
 ## New pieces
 Sizes, pivots, standing places, what blocks walking and memory are in `pieces.json` and `sheets/manifest.json`. All have eight headings.
 
@@ -43,7 +48,7 @@ kits: trees and plants of pass 6, house, workshop, the dory and the lobster boat
 ## Stand-ins
 - Ground, shore, water, evening light and lamp pools are only there to show the pieces. The floor of the wood (needles, moss) is not a tile for the game.
 - A felled tree with its branches on is a living tree's picture laid down. It has no sheet.
-- The house and the workshop show that the lot has room for them. Which buildings they will be is not decided.
+- The house and the workshop show that the lot has room for them. Where the house stands is the player's choice; which buildings they will be is not decided.
 
 ## Not checked
 - Nothing has been seen in the game. The trees are placed for these pictures; the game's own wood stands differently.
