@@ -65,11 +65,9 @@ namespace HiddenHarbours.Core
 
         public bool TryRow(HandPlace place, bool bothHands, out Row row)
         {
+            bool any = bothHands && place != HandPlace.Pour;   // both arms have one way of their own, but for emptying a load
             for (int i = 0; Rows != null && i < Rows.Length; i++)
-                if (Rows[i].BothHands == bothHands && Rows[i].Place == place) { row = Rows[i]; return true; }
-            // A load for both arms goes up and down in them from any place without a row of its own; emptying one has its own.
-            for (int i = 0; bothHands && place != HandPlace.Pour && Rows != null && i < Rows.Length; i++)
-                if (Rows[i].BothHands && Rows[i].Place != HandPlace.Pour) { row = Rows[i]; return true; }
+                if (Rows[i].BothHands == bothHands && (any || Rows[i].Place == place)) { row = Rows[i]; return true; }
             row = default;
             return false;
         }

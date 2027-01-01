@@ -177,11 +177,6 @@ namespace HiddenHarbours.Tests.EditMode
             }
             Assert.IsTrue(def.TryRow(HandPlace.Ground, true, out HandActDef.Row both));
             Assert.Greater(both.ContactSeconds, 0f, "he comes to a load before he lifts it");
-            Assert.IsTrue(def.TryRow(HandPlace.Waist, true, out HandActDef.Row high));
-            Assert.AreEqual(HandPlace.Waist, high.Place, "a load at his waist is not lifted off the ground");
-            Assert.IsNotEmpty(high.ClipRight, "his arm is seen going to it");
-            Assert.IsTrue(def.TryRow(HandPlace.Handle, true, out HandActDef.Row other));
-            Assert.AreEqual(HandPlace.Ground, other.Place, "with no row for that place, as from the ground");
         }
 
         // ---- before the hand is there, nothing; then the whole of it ------------------------------------
