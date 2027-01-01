@@ -99,6 +99,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Object.keys(CharacterIso13.ANIMS).filter(n=>/^(drive_helm_|astride_helm_|row_oars$)/.test(n))"),
             Module13("dance", "DANCE!=null"),
             Module13("work", "WORK!=null"),
+            // The rider's clips go to the player's figures alone (CharacterSkinAssetBaker.Ride13).
+            Module13("ride", "RIDE!=null"),
             Pick13,
         };
 

@@ -144,11 +144,51 @@ namespace HiddenHarbours.Art
             return phase < 0.3f;
         }
 
-        /// <summary>Build the point-filtered atlas texture from <see cref="Atlas"/> (runtime only).</summary>
+        /// <summary>One repeat of a wheel's other marks: LEFT half a narrow knobbly tyre (a solid middle, knobs left and right in
+        /// turn), RIGHT half a tyre scraping sideways (long uneven streaks, open edges).</summary>
+        public static bool[] WheelMask(int size, int seed)
+        {
+            size = EvenSize(size);
+            int half = size / 2;
+            var mask = new bool[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < half; x++)
+                {
+                    float u = (x + 0.5f) / half, v = (y + 0.5f) / size;
+                    float c = Mathf.Abs(u - 0.5f) * 2f;
+                    mask[y * size + x] = c < KnobbyCore || Mathf.Repeat(v + (u < 0.5f ? 0f : 0.25f), 0.5f) < 0.25f;
+                    mask[y * size + half + x] = Hash01(x, y / 2, seed + 101) >= (c < KnobbyCore ? TornMiddleOpen : TornEdgeOpen);
+                }
+            return mask;
+        }
+
+        private const float KnobbyCore = 0.6f, TornMiddleOpen = 0.12f, TornEdgeOpen = 0.45f;
+
+        /// <summary><see cref="Atlas"/> with as many columns again to its right: each ground's <see cref="WheelMask"/>.</summary>
+        public static bool[] AtlasWithWheels(int size, GroundPrintSurfaceStyle[] styles, out int width)
+        {
+            bool[] atlas = Atlas(size, styles, out int left);
+            size = EvenSize(size);
+            width = left * 2;
+            var all = new bool[width * size];
+            for (int c = 0; c < left / size; c++)
+            {
+                bool[] wheels = WheelMask(size, c);
+                for (int y = 0; y < size; y++)
+                    for (int x = 0; x < size; x++)
+                    {
+                        all[y * width + c * size + x] = atlas[y * left + c * size + x];
+                        all[y * width + left + c * size + x] = wheels[y * size + x];
+                    }
+            }
+            return all;
+        }
+
+        /// <summary>Build the point-filtered atlas texture from <see cref="AtlasWithWheels"/> (runtime only).</summary>
         public static Texture2D BuildTexture(int size, GroundPrintSurfaceStyle[] styles)
         {
             size = EvenSize(size);
-            bool[] mask = Atlas(size, styles, out int width);
+            bool[] mask = AtlasWithWheels(size, styles, out int width);
             var pixels = new Color32[mask.Length];
             for (int i = 0; i < mask.Length; i++) pixels[i] = new Color32(255, 255, 255, mask[i] ? (byte)255 : (byte)0);
             var tex = new Texture2D(width, size, TextureFormat.RGBA32, false)

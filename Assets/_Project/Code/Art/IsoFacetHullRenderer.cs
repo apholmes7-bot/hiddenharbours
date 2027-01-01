@@ -465,6 +465,9 @@ namespace HiddenHarbours.Art
             set { if (!Mathf.Approximately(_ridePixels, value)) _ridePixels = value; }
         }
 
+        /// <summary>Clear air under her: moves the compositing window like the ride, and leaves the shadow where it was.</summary>
+        public float AirPixels { get; set; }
+
         /// <summary>The flat sea's cut, metres up from the keel (the Core seam's <c>FlatSeaCutMeters</c>):
         /// the facet pass discards her below it. Pushed with the per-draw block every frame. Above 0 it
         /// also turns on her instance material's <c>HH_FLAT_SEA_CUT</c> variant (the discard lives only
@@ -1358,7 +1361,7 @@ namespace HiddenHarbours.Art
             // to throw it out of frame). Ride 0 ⇒ localPosition 0 ⇒ byte-identical to before.
             if (_overlayChild != null)
             {
-                Vector3 window = IsoFacetMath.HeaveOffset(_ridePixels, _setup.PxPerMetre);
+                Vector3 window = IsoFacetMath.HeaveOffset(_ridePixels + AirPixels, _setup.PxPerMetre);
                 if (_overlayChild.localPosition != window)
                     _overlayChild.localPosition = window;
             }

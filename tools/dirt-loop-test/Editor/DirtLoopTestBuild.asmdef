@@ -1,0 +1,6 @@
+{
+    "name": "DirtLoopTestBuild",
+    "references": ["DirtLoopTestProgram", "HiddenHarbours.Vehicles"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}

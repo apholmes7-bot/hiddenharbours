@@ -799,6 +799,7 @@ namespace HiddenHarbours.Player
             KeepWaitingHeld();
             KeepGround();
             NoteDryGround();
+            StowForTheRide();
             KeepBack(Time.deltaTime);
             KeepBag();
             PoseSettling();
@@ -892,10 +893,12 @@ namespace HiddenHarbours.Player
             float perMetre = def != null && def.PxPerMetre > 0 ? 1f / def.PxPerMetre : 0f;
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
             var options = new IsoFacetHeldPropMesh.Options { Scale = 1f, LineWidthMeters = width * perMetre };
-            Quaternion swing = on ? PailSwing(row, figure, socketBone) : Quaternion.identity;
+            // On a handlebar it hangs by the machine's own upright: in a bend it leans with her.
+            Quaternion swing = on && !RidesAstride ? PailSwing(row, figure, socketBone) : Quaternion.identity;
             bool drawn = _pailMesh.TryDrawHung(on, def, options, socket, swing, figure);
             bucket.SetDrawnElsewhere(drawn);
             _pailMeshPosed |= drawn;
+            if (drawn) _hungPail = carried;
         }
 
         /// <summary>The row's swing for the frame drawn, from the clip's own socket motion
@@ -1066,7 +1069,7 @@ namespace HiddenHarbours.Player
             StateToolMesh(carried, hand);
             if (_loadsStowed && (carried is CarriableBucket || carried is CarriableCatch || carried is CarriableFuelContainer))
             {
-                HoldOutOfPicture(carried);
+                if (!TryHangPail(carried, hand)) HoldOutOfPicture(carried);
                 return;
             }
             if (carried is CarriableFuelContainer can) can.SetDrawnElsewhere(false);

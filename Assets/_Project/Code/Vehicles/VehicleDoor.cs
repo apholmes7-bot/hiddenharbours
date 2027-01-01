@@ -177,7 +177,17 @@ namespace HiddenHarbours.Vehicles
         /// <inheritdoc/>
         public float DriverSeatHeightMeters
         {
-            get { VehicleMeshDef m = Mesh; return m != null ? m.DriverSeatLocal.z : 0f; }
+            get { VehicleMeshDef m = Mesh; return m != null ? m.DriverSeatLocal.z + LiftMetres : 0f; }
+        }
+
+        // Off a mound she takes her rider up with her, and he stands up a little in the air.
+        private float LiftMetres
+        {
+            get
+            {
+                if (_controller == null) _controller = GetComponent<VehicleController>();
+                return _controller != null ? _controller.HeightMetres + _controller.RiderUpMetres : 0f;
+            }
         }
 
         /// <inheritdoc/>
