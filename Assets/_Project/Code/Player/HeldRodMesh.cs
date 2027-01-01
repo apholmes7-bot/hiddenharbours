@@ -220,34 +220,57 @@ namespace HiddenHarbours.Player
         {
             if (_onBack01 is not { } k || Stowed || !tool.StowOnBack) return _onBack01 != null;
             if (!TryStowedPose(tool, figure, out _, out Quaternion there, out Vector3 behind)) return false;
-            aim = Between(aim, there, _tipLocal, behind, k);
+            // The way round is settled as he starts: how he carries it changes under the turn, and with its tip straight
+            // out in front of him one way round is as near as the other, so asked again it could change sides: a leap.
+            if (!_wasTurned) _way = default;
+            aim = Between(aim, there, _tipLocal, behind, k, ref _way);
             return true;
         }
+
+        private struct Way { public bool Set, Round; public Vector3 Tip; public Quaternion One; public float Roll; }
+
+        private Way _way;
 
         /// <summary>From one aim to the other at an even pace: the tip goes by way of <paramref name="by"/> when that is
         /// nearer than going across, and the tool rolls about itself as it goes. Pure and allocation-free.</summary>
         public static Quaternion Between(Quaternion from, Quaternion to, Vector3 tip, Vector3 by, float k)
         {
+            Way way = default;
+            return Between(from, to, tip, by, k, ref way);
+        }
+
+        private static Quaternion Between(Quaternion from, Quaternion to, Vector3 tip, Vector3 by, float k, ref Way way)
+        {
             Vector3 a = from * tip, b = to * tip;
             if (a.sqrMagnitude < 1e-8f) return Quaternion.Slerp(from, to, k);
             float whole = Vector3.Angle(a, b), first = 0f, second = whole;
-            bool round = whole > StraightAcrossDeg && by.sqrMagnitude > 1e-8f;
-            Quaternion one = Quaternion.identity;
+            if (!way.Set)
+            {
+                way.Round = whole > StraightAcrossDeg && by.sqrMagnitude > 1e-8f;
+                way.Tip = a;
+                way.One = Quaternion.FromToRotation(a, by);
+            }
+            bool round = way.Round;
+            Quaternion one = Quaternion.identity, start = Quaternion.identity;
             Vector3 middle = a;
             if (round)
             {
-                first = Vector3.Angle(a, by);
+                first = Vector3.Angle(way.Tip, by);
                 second = Vector3.Angle(by, b);
-                one = Quaternion.FromToRotation(a, by);
-                middle = by;
+                start = Quaternion.FromToRotation(a, way.Tip);
+                one = way.One * start;
+                middle = one * a;
             }
             Quaternion two = Quaternion.FromToRotation(middle, b);
             float at = k * (first + second);
-            Quaternion swing = at < first ? Quaternion.Slerp(Quaternion.identity, one, at / first)
+            Quaternion swing = at < first ? Quaternion.Slerp(Quaternion.identity, way.One, at / first) * Quaternion.Slerp(Quaternion.identity, start, at / first)
                                           : Quaternion.Slerp(Quaternion.identity, two, second > 0f ? (at - first) / second : 1f) * one;
             (to * Quaternion.Inverse(two * one * from)).ToAngleAxis(out float roll, out Vector3 axis);
             if (roll > 180f) roll -= 360f;
             if (Vector3.Dot(axis, b) < 0f) roll = -roll;
+            if (way.Set) roll = way.Roll + Mathf.DeltaAngle(way.Roll, roll);
+            way.Roll = roll;
+            way.Set = true;
             return Quaternion.AngleAxis(roll * k, swing * a) * swing * from;
         }
 

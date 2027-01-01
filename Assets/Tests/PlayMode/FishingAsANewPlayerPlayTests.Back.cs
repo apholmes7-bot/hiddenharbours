@@ -101,9 +101,13 @@ namespace HiddenHarbours.Tests.PlayMode
         // has it or, once it hangs there, from him.
         private const float FarthestInAFrame = 0.12f;
 
-        /// <summary>His hand turns the tool over on its way to his back and down again: it is never over there at once.</summary>
+        // And the hand itself, on its way round him: one picture of the movement a frame, and no two at once.
+        private const float FarthestOfTheHand = 0.15f;
+
+        /// <summary>His hand turns the tool over on its way to his back and down again: it is never over there at once.
+        /// Alone in his hand; in his right with the bucket in his left; and in his left with the bucket in his right.</summary>
         [UnityTest, Timeout(1_500_000)]
-        public IEnumerator TheHandTurnsTheTool_NoPointOfItLeaps([Values(0, 1)] int which)
+        public IEnumerator TheHandTurnsTheTool_NoPointOfItLeaps([Values(0, 1)] int which, [Values("alone", "bucket after", "bucket before")] string also)
         {
             yield return Begin(onTheSlip: true);
             _long = Thing<CarriableTool>(which == 0 ? RodId : ShovelId);
@@ -112,7 +116,14 @@ namespace HiddenHarbours.Tests.PlayMode
             var acts = _hands.GetComponent<PlayerHandActs>();
             HeldRodMesh Held() => _long.DefId == RodToolId ? fight.MeshRod : _hands.ToolMesh;
             yield return StandAt(OpenLawn + Vector2.left * 6f);
+            var bucket = Thing<CarriableBucket>(BucketId);
+            if (also == "bucket before") yield return PickUp(bucket.Id, bucket.WorldPosition);
             yield return PickUp(_long.Id, _long.WorldPosition);
+            if (also == "bucket after") yield return PickUp(bucket.Id, bucket.WorldPosition);
+            Assert.AreEqual(also != "alone", CarriedItem.IsHeld(_hands, bucket));
+            Say($"{also}: hands {Held()}");
+            var leaps = new System.Collections.Generic.List<string>();
+            var usedHands = new System.Collections.Generic.HashSet<CarryHandSide>();
             Time.captureDeltaTime = 1f / 60f;
             if (_runner == null) _runner = new GameObject("FilmRunner").AddComponent<FilmRunner>();
             for (int way = 0; way < EightWays.Length; way++)
@@ -123,10 +134,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Frames(30);
                 foreach (bool up in new[] { true, false })
                 {
-                    float worst = 0f, turned = 0f;
+                    float worst = 0f, turned = 0f, hand = 0f;
                     int frames = 0;
-                    string worstAt = "", lost = null;
-                    bool had = false;
+                    string worstAt = "", handAt = "", lost = null;
+                    bool had = false, wasActive = false;
+                    CarryHandSide wasHand = CarryHandSide.None;
                     Vector2 wasGrip = default, wasTip = default, wasPalm = default, wasFeet = default, wasLean = default;
                     _runner.Watch = () =>
                     {
@@ -140,9 +152,14 @@ namespace HiddenHarbours.Tests.PlayMode
                         {
                             float Went(Vector2 now, Vector2 then) => Mathf.Min(Vector2.Distance(now - palm, then - wasPalm), Vector2.Distance(now - feet, then - wasFeet));
                             float step = Mathf.Max(Went(grip, wasGrip), Went(tip, wasTip));
-                            if (step > worst) { worst = step; worstAt = $"{acts.Run.Now} {acts.Run.Seconds:0.00} s"; }
+                            if (step > worst) { worst = step; worstAt = $"{acts.Run.Now} {acts.Run.Seconds:0.00} s{(held.Blending ? ", blending" : "")}{(held.Stowed ? ", stowed" : "")}{(held.CarriedInOffHand ? ", other hand" : "")}{(held.PairYawFlipped ? ", turned about" : "")}"; }
                             turned += Vector2.Angle(lean, wasLean);
+                            float went = Vector2.Distance(palm - feet, wasPalm - wasFeet);
+                            if (acts.Run.Active && acts.Run.Hand == wasHand && went > hand) { hand = went; handAt = $"{acts.Run.Now} {acts.Run.Seconds:0.00} s"; }
+                            if (!acts.Run.Active && wasActive && went > hand) { hand = went; handAt = "as it ends"; }
                         }
+                        if (acts.Run.Active) usedHands.Add(acts.Run.Hand);
+                        wasHand = acts.Run.Hand; wasActive = acts.Run.Active;
                         had = true;
                         wasGrip = grip; wasTip = tip; wasPalm = palm; wasFeet = feet; wasLean = lean;
                         frames++;
@@ -155,13 +172,17 @@ namespace HiddenHarbours.Tests.PlayMode
                     }
                     yield return Frames(20);
                     _runner.Watch = null;
-                    string what = $"{_long.DefId}, facing {_hands.DrawnHeadingDegrees:0}, {(up ? "to his back" : "down")}";
-                    Say($"{what}: {frames} frames, farthest in one {worst:0.000} m ({worstAt}), turned {turned:0} degrees in the picture");
+                    string what = $"{_long.DefId}, {also}, facing {_hands.DrawnHeadingDegrees:0}, {(up ? "to his back" : "down")}";
+                    Say($"{what}: {frames} frames, farthest in one {worst:0.000} m ({worstAt}), his hand {hand:0.000} m ({handAt}), turned {turned:0} degrees in the picture");
                     Assert.IsNull(lost, what);
                     Assert.AreEqual(up, ReferenceEquals(_hands.Slung, _long), what);
-                    Assert.LessOrEqual(worst, FarthestInAFrame, $"{what}, {worstAt}");
+                    if (worst > FarthestInAFrame) leaps.Add($"{what}: {worst:0.000} m, {worstAt}");
+                    Assert.LessOrEqual(hand, FarthestOfTheHand, $"{what}, the hand, {handAt}");
                 }
             }
+            Assert.IsEmpty(leaps);
+            Say($"{also}: by the hand {string.Join(", ", usedHands)}");
+            if (also == "bucket before") Assert.IsTrue(usedHands.Contains(CarryHandSide.Left), "his left hand did it too");
         }
 
         /// <summary>On his back with one hand free: the cast press brings it to his hand and casts.</summary>

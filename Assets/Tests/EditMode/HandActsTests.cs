@@ -156,8 +156,33 @@ namespace HiddenHarbours.Tests.EditMode
                     CharacterSkinDef skin = build.Visual.Skin;
                     Assert.IsTrue(skin.TryGetClip(clip, out CharacterSkinDef.SkinClip c), $"{build.Id}: {skin.Id} has no {clip}");
                     Assert.IsTrue(skin.DrawsAsMesh(clip) && c.KeysWellFormed(skin.BoneCount), $"{skin.Id} does not draw {clip}");
-                    Assert.AreEqual(3, Mathf.FloorToInt(row.ContactSeconds / row.LengthSeconds * c.FrameCount + 0.05f),
+                    Assert.AreEqual((c.FrameCount - 1) / 2, Mathf.FloorToInt(row.ContactSeconds / row.LengthSeconds * c.FrameCount + 0.05f),
                         clip + ": the hand is there on the frame the thing changes hands");
+                }
+        }
+
+        // The farthest a hand goes between two pictures of its way round to his back (the longest is a little over 0.6 m).
+        private const float FarthestBetweenPictures = 0.12f;
+
+        /// <summary>Either hand goes round to his back and home again in even steps, on every body: no picture is missing.</summary>
+        [Test]
+        public void The_hand_goes_round_to_his_back_in_small_steps()
+        {
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Back, false, out HandActDef.Row row));
+            foreach (CharacterBuildDef build in CharacterBuilderDef.LoadShipped().Builds)
+                foreach (string clip in new[] { row.ClipRight, row.ClipLeft })
+                {
+                    CharacterSkinDef skin = build.Visual.Skin;
+                    Assert.IsTrue(skin.TryGetClip(clip, out CharacterSkinDef.SkinClip c));
+                    string bone = clip == row.ClipLeft ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
+                    Vector3 was = PalmAt(skin, clip, bone, 0);
+                    for (int f = 1; f < c.FrameCount; f++)
+                    {
+                        Vector3 now = PalmAt(skin, clip, bone, f);
+                        Assert.LessOrEqual(Vector3.Distance(was, now), FarthestBetweenPictures, $"{skin.Id} {clip}, picture {f}");
+                        was = now;
+                    }
+                    Assert.Less(Vector3.Distance(was, PalmAt(skin, clip, bone, 0)), 0.02f, $"{skin.Id} {clip} ends where it began");
                 }
         }
 
@@ -197,11 +222,13 @@ namespace HiddenHarbours.Tests.EditMode
         private const float PalmApartMeters = 0.04f;   // how much higher or lower a hand may hang
         private Matrix4x4[] _world;
 
-        private static Vector3 PalmAtContact(CharacterSkinDef skin, string clipKey, string boneId)
+        private static Vector3 PalmAtContact(CharacterSkinDef skin, string clipKey, string boneId) => PalmAt(skin, clipKey, boneId, 3);
+
+        private static Vector3 PalmAt(CharacterSkinDef skin, string clipKey, string boneId, int frame)
         {
             Assert.IsTrue(skin.TryGetClip(clipKey, out CharacterSkinDef.SkinClip clip), skin.Id + " " + clipKey);
             var world = new Matrix4x4[skin.BoneCount];
-            CharacterSkinPose.ComposeWorld(clip, 3, skin.Bones, world);
+            CharacterSkinPose.ComposeWorld(clip, frame, skin.Bones, world);
             return world[skin.IndexOfBone(boneId)].MultiplyPoint3x4(Vector3.zero);
         }
 
