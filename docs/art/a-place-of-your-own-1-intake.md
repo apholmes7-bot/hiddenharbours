@@ -139,7 +139,14 @@ Empty (`null`) means not set.
 
 ## Not drawn yet
 - The door standing open is in the model (`door: 1`) but has no sheet.
-- Snow on the camper is in its `_snow` sheets, but no winter picture has been looked at yet.
+- The camper `home` states keep their window box in flower under snow. A winter box is not drawn.
+
+## The four key scenes (sheet 05)
+- 25 x 14 m of picture at 32 pixels a metre, made only of the sheets here, the game's own people and the land plants.
+- **Snow:** every piece turns white from its own `_snow` sheet, and it reads well on all of them. Snow on the ground and the winter plants come from the kits already in the game.
+- **Dew** is a stand-in: fish and grass are made one flat step paler, the lightest tones two. No sheet holds it. The game's own wet look can take its place.
+- **The selling table hides its seller:** the awning covers whoever stands behind it, so let the seller stand at its end, as in the picture: 1.45 m west of its middle and 0.35 m in front, facing east.
+- **Lamplight on snow** needs to be weaker and warmer than on grass, or the snow burns out to plain white.
 
 ## Stand-ins in the review sheets
 The strip of sea, the shore stones, the lane, the evening colour, the lamp pools and the smoke are drawn by the sheet, not by the game. The place itself is not a real spot on St Peters.
