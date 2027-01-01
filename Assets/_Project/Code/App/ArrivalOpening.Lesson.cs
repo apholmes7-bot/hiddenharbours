@@ -59,6 +59,9 @@ namespace HiddenHarbours.App
         DialoguePresenter _talk;
         string _hint;
         CarryHands _hands;
+        PlayerHandActs _acts;
+        LessonStep _triedFor;
+        CarriableCatch _fishInHand;
         CarriableTool _loan;
         SpriteRenderer _bucket, _tub, _rack;
         Rigidbody2D _lying;
@@ -71,6 +74,7 @@ namespace HiddenHarbours.App
         {
             if (_seaOpening.LoanRod == null || _seaOpening.LessonFish == null) return;
             _hands = _player.GetComponentInParent<CarryHands>();
+            _acts = _player.GetComponentInParent<PlayerHandActs>();
             _lying = _boat.GetComponent<Rigidbody2D>();
             _free = _lying.constraints;
             _lying.constraints = RigidbodyConstraints2D.FreezeAll;
@@ -186,10 +190,15 @@ namespace HiddenHarbours.App
                         _loan.Configure(d.LoanRod, _rack, null);
                         Interactables.Unregister(_loan);
                     }
-                    if (_hands == null || _hands.TryPickUp(_loan) != CarryRefusal.None) return;
-                    _rack.transform.localScale = Vector3.one;
-                    _rack.enabled = false;
-                    FishAgain();
+                    if (_hands == null) return;
+                    ByHand(new HandReach(HandMove.Take, HandPlace.Waist, _rack.transform.position, _loan, comesUp: true),
+                           (in InteractActor _) =>
+                    {
+                        if (Lesson != LessonStep.Rod || _hands.TryPickUp(_loan) != CarryRefusal.None) return;
+                        _rack.transform.localScale = Vector3.one;
+                        _rack.enabled = false;
+                        FishAgain();
+                    });
                     break;
                 case LessonStep.Fishing:
                     // A fast reader may finish the captain's line before the last result fades.
@@ -204,15 +213,13 @@ namespace HiddenHarbours.App
                     ReadLine();
                     break;
                 case LessonStep.Bucket:
-                    if (!use) return;
-                    var fish = _pail.Items[0];
-                    var spoil = SpoilContext.Capture();
-                    _ice.Add(fish.WithFreshness(Freshness.WithMode(fish.Freshness, spoil.NowGameSeconds,
-                        fish.SpoilPerDay, spoil.SecondsPerDay, spoil.Policy, StorageMode.Iced)));
-                    _pail.Clear();
-                    _bucket.sprite = d.EmptyBucket;
-                    Lesson = LessonStep.Approach;
-                    Hint(d.Iced);
+                    // One press: out of the bucket into his hand, and from his hand into the tub.
+                    if (_pail.UsedUnits > 0)
+                    {
+                        if (use) ByHand(new HandReach(HandMove.Take, HandPlace.Ground, _bucket.transform.position, needsHand: true), FishInHand);
+                    }
+                    else if (_fishInHand is CarriableCatch fish && (use || !_acts.IsReaching))
+                        ByHand(new HandReach(HandMove.Put, HandPlace.Ground, _tub.transform.position, fish), FishOnIce);
                     break;
                 case LessonStep.Approach:
                     if (!Reached(d.BesidePassenger, dt)) return;
@@ -227,6 +234,46 @@ namespace HiddenHarbours.App
                     if (!TryHelmStation(out var helm) || Reached(helm, dt)) EndLesson();
                     break;
             }
+        }
+
+        // His hand goes to it, and only when it is there does the thing move. A place his feet cannot bring him to must
+        // not end the lesson there: after one try that never met it, it is done where he stands.
+        void ByHand(in HandReach reach, HandDeed deed)
+        {
+            if (_acts != null && _acts.IsReaching) return;
+            if (_acts != null && _triedFor != Lesson && _acts.TryReach(in reach, (in InteractActor now) => { _triedFor = LessonStep.None; deed(in now); }))
+            {
+                _triedFor = Lesson;
+                return;
+            }
+            _triedFor = LessonStep.None;
+            deed(default);
+        }
+
+        void FishInHand(in InteractActor _)
+        {
+            if (Lesson != LessonStep.Bucket || _pail.UsedUnits == 0) return;
+            CatchItem fish = _pail.Items[0];
+            _pail.Clear();
+            _bucket.sprite = _seaOpening.EmptyBucket;
+            if (_hands != null && _hands.TryReceiveCatch(in fish)) _fishInHand = _hands.GetComponentInChildren<CarriableCatch>();
+            else OnIceNow(in fish);
+        }
+
+        void FishOnIce(in InteractActor _)
+        {
+            if (Lesson != LessonStep.Bucket || _hands == null || !_hands.TryTakeFromHand(out CatchItem fish)) return;
+            OnIceNow(in fish);
+        }
+
+        void OnIceNow(in CatchItem fish)
+        {
+            _fishInHand = null;
+            var spoil = SpoilContext.Capture();
+            _ice.Add(fish.WithFreshness(Freshness.WithMode(fish.Freshness, spoil.NowGameSeconds,
+                fish.SpoilPerDay, spoil.SecondsPerDay, spoil.Policy, StorageMode.Iced)));
+            Lesson = LessonStep.Approach;
+            Hint(_seaOpening.Iced);
         }
 
         bool Reached(Vector2 target, float dt)
