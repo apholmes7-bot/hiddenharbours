@@ -3,7 +3,7 @@
 #
 #   usage: tools/gauntlet/stamp-base.sh <run-id> <dir>
 #
-# Writes <dir>/editmode-results.xml, <dir>/playmode-results.xml and <dir>/STAMP (sha, run, createdAt,
+# Writes <dir>/editmode-results.xml, <dir>/playmode-a/-b-results.xml and <dir>/STAMP (sha, run, createdAt,
 # totals). pr-gauntlet.sh reads STAMP for --base-sha and for the run-predates-stamp check. Only stamp
 # a run that is on MAIN, completed, success, and that you have authenticated by class against the
 # previous stamp — the stamp is the seat's word that main is green at that sha.
@@ -23,9 +23,16 @@ if [ "$ST" != "completed" ] || [ "$CONC" != "success" ]; then echo "refusing: ru
 mkdir -p "$DIR"
 rm -f "$DIR"/*-results.xml "$DIR"/*.cases "$DIR"/*.classes "$DIR"/*.names
 gh run download "$RUNID" -n test-results -D "$DIR" || exit 1
+# The run's PlayMode reports: one file in runs before 2027-01-01, two halves since. Half a report is no report.
+reports() { # <dir> <mode>
+  if [ "$2" = playmode ] && [ -f "$1/playmode-a-results.xml" ] && [ -f "$1/playmode-b-results.xml" ]; then
+    printf '%s\n' "$1/playmode-a-results.xml" "$1/playmode-b-results.xml"
+  elif [ -f "$1/$2-results.xml" ]; then printf '%s\n' "$1/$2-results.xml"; fi
+}
 for m in editmode playmode; do
-  [ -f "$DIR/$m-results.xml" ] || { echo "no $m-results.xml in the artifact" >&2; exit 1; }
-  grep -oE '<test-case [^>]*>' "$DIR/$m-results.xml" > "$DIR/$m.cases"
+  mapfile -t files < <(reports "$DIR" "$m")
+  [ ${#files[@]} -gt 0 ] || { echo "no complete $m report in the artifact" >&2; exit 1; }
+  grep -ohE '<test-case [^>]*>' "${files[@]}" > "$DIR/$m.cases"
   grep -oE 'classname="[^"]+"' "$DIR/$m.cases" | sed 's/classname=//;s/"//g' | sort | uniq -c | awk '{print $2" "$1}' > "$DIR/$m.classes"
   sed -E 's/.*fullname="([^"]+)".*classname="([^"]+)".*/\2\t\1/' "$DIR/$m.cases" | sort -u > "$DIR/$m.names"
 done
