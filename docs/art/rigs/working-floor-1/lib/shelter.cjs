@@ -1,0 +1,40 @@
+'use strict';
+/* shelter.cjs: the open work shelter in the cannery's yard. 12 x 5 squares of worn plank floor, open along the front, boarded at the back and round the
+   back half of each end, a lean-to roof of the cannery's own rusted tin. Walls and posts stand outside the squares. Origin: the middle of the floor,
+   on its top. The front looks the way the heading says.
+   Layers, back to front: floor | far (behind whoever is inside) | front (posts and low wall stumps between them and us) | near (the wall that hides
+   them, lifts) | roof (lifts). glow is the lit glass alone, for the night. */
+const D = require('./draw.cjs'), { bag, face, box, bar } = D;
+const L = 6, W = 2.5, T = 0.14, ZB = 2.35, ZF = 3.05, STUMP = 0.30, LAYERS = ['floor', 'far', 'front', 'near', 'roof', 'glow'], CELL = { w: 480, h: 420, px: 240, py: 250 };
+const hsh = (i, j, s) => { let n = (i * 73856093) ^ (j * 19349663) ^ ((s || 1) * 83492791); n = (n ^ (n >>> 13)) * 1274126177 | 0; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; }, md = (a, b) => ((a % b) + b) % b;
+const POSTS = [-L - T / 2, -3, 0, 3, L + T / 2], LAMP = { e: 0, n: -W + 0.42, z: 2.12 }, topAt = (n) => ZB + (ZF - ZB) * (W - n) / (2 * W);
+/* the first shed's floor, forty winters older: the same squares with planks turned about, here a plank gone dark, there a new one let in */
+function planks(e, n) { const a = Math.min(11, Math.max(0, Math.floor(e + L))), b = Math.min(4, Math.max(0, Math.floor(n + W))), x = e + L - a, y = n + W - b, odd = (a + b) & 1; if (x < 0.036 || y < 0.05) return ['wfWorn', 1]; const s = odd ? x : y, i = Math.floor(s * 4), k = hsh(a * 4 + i, b, 3); if (md(s, 0.25) < (odd ? 0.036 : 0.05)) return ['wfWorn', 2];
+  if (k > 0.965) return ['wfTimber', 5]; const pn = odd ? b - W + 0.5 : b - W + (i + 0.5) / 4, path = pn > -1.6 && pn < 0.6 ? 1 : 0; return ['wfWorn', (k < 0.10 ? 3 : k > 0.62 ? 5 : 4) + (path && k > 0.35 ? 1 : 0) - (path ? 0 : k > 0.8 ? 1 : 0)]; }
+/* upright boards 0.25 m wide: grey, some with the cannery's red left on them; two are gone */
+const boards = (ax, s, hole) => (e, n, z) => { const u = (ax ? n : e) + 20, i = Math.floor(u / 0.25), k = hsh(i, 7, s); if (hole && hole.includes(i) && z > 0.85 && z < 1.95) return null; if (u - i * 0.25 < (ax ? 0.05 : 0.036)) return -1; return k > 0.80 ? ['wfRedBoard', ax ? 3 : 3] : k < 0.2 ? -1 : k > 0.62 ? 1 : 0; };
+/* corrugated sheets 1 m wide in two courses, each its own age */
+function tin(e, n) { const a = Math.floor(e + 7), b = n > 0.1 ? 1 : 0, k = hsh(a, b, 11), x = md(e, 0.25), y = md(n - 0.1, 3.2); if (y < 0.07) return ['wfRust', 1]; const m = k > 0.86 ? 'wfTin' : k < 0.05 ? 'wfTar' : 'wfRust', t = k > 0.86 ? 3 : 3 + (k > 0.55 ? 1 : 0); return [m, t - (x < 0.1 ? 1 : 0) - (md(e, 1) < 0.036 ? 1 : 0)]; }
+function parts(h) { const G = Object.fromEntries(LAYERS.map((l) => [l, bag()])), near = (e, n) => D.turn(e, n, h)[1] < -0.01;
+  face(G.floor, [[-L, -W, 0], [L, -W, 0], [L, W, 0], [-L, W, 0]], 'wfWorn', { paint: planks }); const o = T + 0.02;
+  for (const [a, b, c, d] of [[-L - o, L + o, -W - o, -W], [-L - o, L + o, W, W + o], [-L - o, -L, -W, W], [L, L + o, -W, W]]) box(G.floor, a, b, c, d, -0.12, 0, 'wfBoard', { bs: { top: -1 } });
+  /* a wall is far or near by the side it stands on. A near one is cut: a stump that stays, the rest lifts */
+  const wall = (e0, e1, n0, n1, ax, s, nr, hole) => { const top = (e, n) => topAt(n) - 0.03, put = (C, z0, z1) => { const p = boards(ax, s, hole), t = (e, n) => z1 == null ? top(e, n) : z1, f = (q, b) => face(C, q.map((v) => [v[0], v[1], v[2] === 0 ? z0 : t(v[0], v[1])]), 'wfBoard', { paint: p, b: b || 0 });
+      f([[e0, n0, 0], [e1, n0, 0], [e1, n0, 1], [e0, n0, 1]]); f([[e1, n1, 0], [e0, n1, 0], [e0, n1, 1], [e1, n1, 1]]); f([[e0, n1, 0], [e0, n0, 0], [e0, n0, 1], [e0, n1, 1]]); f([[e1, n0, 0], [e1, n1, 0], [e1, n1, 1], [e1, n0, 1]]); face(C, [[e0, n0], [e1, n0], [e1, n1], [e0, n1]].map((v) => [...v, t(...v)]), 'wfTimber', { b: 0 }); };
+    if (nr) { put(G.front, 0, STUMP); put(G.near, STUMP, null); } else put(G.far, 0, null); };
+  wall(-L - T, L + T, W + 0.02, W + 0.10, false, 5, near(0, 1), [68, 95]); for (const s of [-1, 1]) wall(s < 0 ? -L - 0.10 : L + 0.02, s < 0 ? -L - 0.02 : L + 0.10, 0, W + 0.02, true, 6 + s, near(s, 0), null);
+  const back = near(0, 1) ? null : G.far; if (back) for (const z of [1.05, 2.12]) box(back, -L, L, W - 0.03, W + 0.02, z, z + 0.09, 'wfTimber', { b: -1 });
+  const open = near(0, -1) ? G.front : G.far; for (const e of POSTS) { box(open, e - T / 2, e + T / 2, -W - T, -W, 0, ZF - 0.1, 'wfTimber'); box(open, e - T / 2 - 0.03, e + T / 2 + 0.03, -W - T - 0.02, -W, 0, 0.16, 'wfBoard', { b: -1 }); }
+  // the lantern: a bracket on the middle post, reaching in over the floor
+  const g = (C, lit) => { const { e, n, z } = LAMP; if (!lit) { bar(C, [e, -W - 0.02, z + 0.42], [e, n - 0.03, z + 0.42], 0.075, 'hfStove', { b: 1 }); bar(C, [e, -W - 0.02, z + 0.12], [e, -W + 0.24, z + 0.40], 0.06, 'hfStove', { b: 1 }); box(C, e - 0.03, e + 0.03, n - 0.03, n + 0.03, z + 0.28, z + 0.42, 'hfStove', { b: 1 }); box(C, e - 0.13, e + 0.13, n - 0.13, n + 0.13, z + 0.22, z + 0.29, 'tvBrass', { b: 0 }); box(C, e - 0.13, e + 0.13, n - 0.13, n + 0.13, z - 0.06, z, 'tvBrass', { b: 0 }); }
+    box(C, e - 0.10, e + 0.10, n - 0.10, n + 0.10, z, z + 0.22, lit ? 'hfLit' : 'tvShade', { b: lit ? 1 : 0, paint: lit ? Object.fromEntries(['s', 'n', 'w', 'e'].map((k) => [k, (a, b, q) => ['hfLit', q - z > 0.05 && q - z < 0.16 ? 5 : 3]])) : undefined }); }; g(open, false); g(G.glow, true);
+  // the roof: rafters, the front beam with its braces, the tin
+  const E = L + 0.42, a = -W - 0.48, b = W + 0.36, z = (n) => topAt(n) + 0.12; for (let e = -6; e <= 6; e += 1.5) bar(G.roof, [e, a + 0.06, z(a) - 0.07], [e, b - 0.06, z(b) - 0.07], 0.1, 'wfTimber'); box(G.roof, -L - T, L + T, -W - T, -W, ZF - 0.1, ZF + 0.06, 'wfTimber'); for (const e of POSTS) for (const s of [-1, 1]) if (Math.abs(e + s * 0.5) < L) bar(G.roof, [e, -W - 0.07, ZF - 0.55], [e + s * 0.5, -W - 0.07, ZF - 0.06], 0.08, 'wfTimber', { b: -1 });
+  const q = [[-E, a], [E, a], [E, b], [-E, b]], top = q.map((v) => [...v, z(v[1]) + 0.05]), low = q.map((v) => [...v, z(v[1])]); face(G.roof, top, 'wfRust', { paint: tin }); for (let i = 0; i < 4; i++) face(G.roof, [low[i], low[(i + 1) % 4], top[(i + 1) % 4], top[i]], 'wfRust', { b: -1 }); return G; }
+/* all layers of one heading on one cell, the cell cut to what they need; the pivot is the same ground point in every one */
+function heading(h) { const G = parts(h), P = LAYERS.map((l) => D.render(G[l], h, CELL)); let a = 1e9, b = -1, c = 1e9, d = -1; for (const im of P) for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) if (im.rgba[(y * im.w + x) * 4 + 3]) { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > d) d = y; }
+  const half = Math.max(CELL.px - a, b + 1 - CELL.px) + 1, w = half * 2, y0 = c - 1, H = d - c + 3, cell = { w, h: H, px: half, py: CELL.py - y0 }; const cut = P.map((im) => { const o = new Uint8Array(w * H * 4); for (let y = 0; y < H; y++) o.set(im.rgba.subarray(((y + y0) * im.w + CELL.px - half) * 4, ((y + y0) * im.w + CELL.px + half) * 4), y * w * 4); return { w, h: H, px: half, py: cell.py, rgba: o }; });
+  return { cell, layers: Object.fromEntries(LAYERS.map((l, i) => [l, cut[i]])), parts: G }; }
+const DATA = { name: 'Open work shelter', squares: [12, 5], height: 3.7, stump: STUMP, posts: POSTS.map((e) => [+e.toFixed(2), -W - T / 2]), postSize: T, blocks: [[-L - T, L + T, W, W + T], [-L - T, -L, 0, W + T], [L, L + T, 0, W + T], ...POSTS.map((e) => [+(e - T / 2).toFixed(2), +(e + T / 2).toFixed(2), -W - T, -W])],
+  ways: 'open along the whole front between the posts, 2.86 m clear, and at both ends of the front half', lamp: Object.assign({ colour: '#ffcf87', reach: 6 }, { e: LAMP.e, n: LAMP.n, z: LAMP.z + 0.11 }), nails: [{ e: 3, n: -W - T, face: 'S', what: 'outside, on a post' }, { e: 4.5, n: W - 0.03, face: 'S', what: 'inside, on the back wall' }] };
+module.exports = { LAYERS, heading, parts, DATA, L, W, CELL };
