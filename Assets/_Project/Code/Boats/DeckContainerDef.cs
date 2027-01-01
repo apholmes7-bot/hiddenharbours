@@ -53,6 +53,9 @@ namespace HiddenHarbours.Boats
                  "one big buy can't stop the clock for days). 0 = this container can't take ice at all.")]
         public int MaxIceUnits = 4;
 
+        [Tooltip("The supply one unit of its ice is: a bag of it is poured in.")]
+        public string IceSupplyId = "supply.ice";
+
         [Min(0f)]
         [Tooltip("Reach from the pictured container at which the deck interact verb can work its lid.")]
         public float LidReachMeters = 1.2f;

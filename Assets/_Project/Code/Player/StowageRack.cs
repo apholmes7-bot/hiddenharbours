@@ -43,7 +43,7 @@ namespace HiddenHarbours.Player
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Stowage Rack")]
-    public sealed class StowageRack : MonoBehaviour, IInteractable, IStorageContainer, IRoomFixtureReach, IHandAct
+    public sealed class StowageRack : MonoBehaviour, IInteractable, IMultiActionInteractable, IStorageContainer, IRoomFixtureReach, IHandAct, IStandingPlace
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("What this rack takes and how many. Null makes the rack inert rather than universal.")]
@@ -409,6 +409,12 @@ namespace HiddenHarbours.Player
             reach = default;
             CarryHands hands = ResolveHands();
             if (hands == null || !CanReach(actor) || !IsOpen) return false;
+            if (action > 0)
+            {
+                if (BagAt(action) == null) return false;
+                reach = new HandReach(HandMove.Take, HandPlace.Waist, WorldPosition, null, comesUp: true, bothArms: true, stands: this);
+                return true;
+            }
             CarriableTool held = Stowable(hands);
             if (hands.Slung != null) return false;   // it comes off his back first, or it is refused in words
             if (held != null ? CanStow(held) != StowRefusal.None
@@ -463,6 +469,65 @@ namespace HiddenHarbours.Player
                 ? $"You take the {ToolName(taken)} from the {rack}."
                 : CarryMath.Message(take)));
         }
+
+        // ---- his supplies by the bag --------------------------------------------------------------------
+
+        /// <summary>Its own act first, then a row for each supply that is here by the bag and that his arms have room for.</summary>
+        public int ActionCount
+        {
+            get
+            {
+                int n = 1;
+                while (BagAt(n) != null) n++;
+                return n;
+            }
+        }
+
+        public string ActionLabel(int index) => index == 0 ? VerbLabel : BagAt(index)?.TakeLabel;
+
+        public bool ActionAvailable(int index) => index == 0 ? IsAvailable : BagAt(index) != null;
+
+        private SupplyBagDef BagAt(int row)
+        {
+            if (_def == null || _def.SupplyBagsOut == null || _def.SupplyBagsOut.Length == 0 || row < 1 || !IsOpen) return null;
+            CarryHands hands = ResolveHands();
+            if (hands == null || (hands.Slots.CanTake(HandLoad.Container, true) != HandSlotRefusal.None
+                                  && hands.GivesWayTo(HandLoad.Container, true) == null)) return null;
+            SaveData save = GameServices.Save?.Current;
+            for (int i = 0; i < _def.SupplyBagsOut.Length; i++)
+            {
+                string id = _def.SupplyBagsOut[i];
+                if (SupplyLocker.Count(save, id) <= SupplyBags.CountOut(id) || SupplyBagDef.Of(id) is not { } bag) continue;
+                if (--row == 0) return bag;
+            }
+            return null;
+        }
+
+        public void Interact(in InteractActor actor, int index)
+        {
+            if (index == 0) { Interact(actor); return; }
+            SupplyBagDef def = CanReach(actor) ? BagAt(index) : null;
+            if (def == null) return;
+            CarriableSupplyBag bag = CarriableSupplyBag.Create(def, WorldPosition);
+            CarryRefusal refusal = ResolveHands().TryPickUp(bag);
+            if (refusal != CarryRefusal.None)
+            {
+                if (Application.isPlaying) Destroy(bag.gameObject); else DestroyImmediate(bag.gameObject);
+                EventBus.Publish(new DevNotice(CarryMath.Message(refusal)));
+                return;
+            }
+            if (_picture != null) _picture.Open(UsedSlots > 0);
+        }
+
+        // Where a bag stands in it: on its floor, a little up from the ground.
+        bool IStandingPlace.TryStand(out Vector2 drawn, out float heading)
+        {
+            drawn = WorldPosition + Vector2.up * BagFloorMeters;
+            heading = 180f;
+            return true;
+        }
+
+        private const float BagFloorMeters = 0.1f;
 
         // ---- registration -------------------------------------------------------------------------------
 

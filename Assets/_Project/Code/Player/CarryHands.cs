@@ -773,6 +773,14 @@ namespace HiddenHarbours.Player
         /// </summary>
         internal bool LetGoOfPot(CarriableTrap pot, Transform holder) => StowInto(pot, holder);
 
+        /// <summary>The bag in his arms has run empty and is no more.</summary>
+        internal void LetGoOfSupplyBag(CarriableSupplyBag bag)
+        {
+            if (_slots.SideOf(bag) == CarryHandSide.None) return;
+            Forget(bag);
+            TakeBackTucked();
+        }
+
         private bool StowInto(ICarriable thing, Transform holder)
         {
             if (holder == null || thing == null || thing.Transform == null) return false;

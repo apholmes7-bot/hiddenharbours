@@ -120,6 +120,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.HullPaintSchemeDef", new[] { "paint" } },
             { "HiddenHarbours.Core.HullPropMeshDef", new[] { "hullprop", "vehicleprop" } },
             { "HiddenHarbours.Core.HandActDef", new[] { "hand_acts" } },
+            { "HiddenHarbours.Core.SupplyBagDef", new[] { "supply_bag" } },
             { "HiddenHarbours.Core.HandShareDef", new[] { "handshare" } },
             { "HiddenHarbours.Core.IdleFidgetDef", new[] { "idle" } },
             { "HiddenHarbours.Core.IdleFidgetLibraryDef", new[] { "idlefidgets" } },

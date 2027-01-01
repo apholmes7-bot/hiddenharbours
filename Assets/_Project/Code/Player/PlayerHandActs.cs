@@ -347,7 +347,7 @@ namespace HiddenHarbours.Player
 
         public bool HasBodyPerformance => _run.Bending && !string.IsNullOrEmpty(_run.ClipKey)
             // Of both arms one goes to it, and then it is in both.
-            && (_run.Hand != CarryHandSide.Both || (_run.Reach.Move == HandMove.Take && _run.Now == HandActRun.Stage.Reaching));
+            && (_run.Hand != CarryHandSide.Both || _run.Reach.Place == HandPlace.Pour || (_run.Reach.Move == HandMove.Take && _run.Now == HandActRun.Stage.Reaching));
 
         /// <summary>He stands at a load for both his arms and is lifting it or setting it down.</summary>
         internal bool HasBothHandsOnIt => _run.Active && _run.Hand == CarryHandSide.Both && _run.Now != HandActRun.Stage.Coming;
@@ -356,7 +356,7 @@ namespace HiddenHarbours.Player
         internal bool SetsDownBoth => _run.Bending && ToAPlace && _run.Reach.Move == HandMove.Put && _run.Reach.Place == HandPlace.Ground;
 
         /// <summary>At chest height a load goes between his arms and its place with no lifting from the ground.</summary>
-        internal bool KeepsUpright => _run.Active && ToAPlace && _run.Reach.Place != HandPlace.Ground;
+        internal bool KeepsUpright => _run.Active && (_run.Reach.Place == HandPlace.Pour || (ToAPlace && _run.Reach.Place != HandPlace.Ground));
 
         private bool ToAPlace => _run.Hand == CarryHandSide.Both && _run.Reach.Stands != null;
 

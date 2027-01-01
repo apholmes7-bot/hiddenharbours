@@ -92,6 +92,19 @@ MonoBehaviour:
     LieSeconds: 0
     TurnSeconds: 0.15
     ComesToIt: 0
+  - Place: 5
+    BothHands: 1
+    ClipRight: twoHandSet
+    ClipLeft: twoHandSet
+    ContactSeconds: 0.64
+    FreeSeconds: 0.72
+    LengthSeconds: 1.28
+    PalmMeters: 0.4
+    PalmTurnDegrees: 0
+    LieSeconds: 0
+    TurnSeconds: 0
+    HoldSeconds: 0.5
+    ComesToIt: 1
   ShiftMeters: 0.45
   ComeLimitSeconds: 0.9
   BackReturnSeconds: 0.8

@@ -20,6 +20,8 @@ namespace HiddenHarbours.Core
         Handle = 3,
         /// <summary>The figure's own back, where a rod or a shovel is slung.</summary>
         Back = 4,
+        /// <summary>Over the rim of an open box, where what both arms hold is emptied into it.</summary>
+        Pour = 5,
     }
 
     /// <summary>Where a load for both arms stands when it is not in them: on a stack, on a truck. In the picture, foot of
@@ -210,8 +212,8 @@ namespace HiddenHarbours.Core
             _clipContact = row.ContactSeconds;
             _clipLength = row.LengthSeconds;
             if (reach.Move == HandMove.Put) _row.ContactSeconds += row.TurnSeconds;
-            _row.FreeSeconds += row.TurnSeconds;
-            _row.LengthSeconds += row.TurnSeconds;
+            _row.FreeSeconds += row.TurnSeconds + row.HoldSeconds;
+            _row.LengthSeconds += row.TurnSeconds + row.HoldSeconds;
             Hand = hand;
             _deed = deed;
             _comeSeconds = 0f;
@@ -284,6 +286,7 @@ namespace HiddenHarbours.Core
         {
             get
             {
+                if (_row.HoldSeconds > 0f) return Seconds <= _clipContact ? Seconds : Mathf.Max(_clipContact, Seconds - _row.HoldSeconds);
                 if (_row.TurnSeconds <= 0f) return Seconds;
                 float contact = _row.ContactSeconds;
                 if (Seconds < contact) return Seconds * _clipContact / contact;

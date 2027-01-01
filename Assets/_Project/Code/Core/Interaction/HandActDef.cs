@@ -45,6 +45,8 @@ namespace HiddenHarbours.Core
             [Tooltip("How much longer (s) his hand stays on a tool that turns over between his hand and his back: on its way " +
                      "there before the contact, coming from there after it. The clip waits for it.")]
             [Min(0f)] public float TurnSeconds;
+            [Tooltip("How long (s) he stays as he is at the contact, before the clip goes on: while a bag runs empty.")]
+            [Min(0f)] public float HoldSeconds;
             [Tooltip("He comes to the thing until his palm would meet it. Off = he only turns to it (a shelf, a rack).")]
             public bool ComesToIt;
         }
@@ -62,8 +64,9 @@ namespace HiddenHarbours.Core
 
         public bool TryRow(HandPlace place, bool bothHands, out Row row)
         {
+            bool any = bothHands && place != HandPlace.Pour;   // both arms have one way of their own, but for emptying a load
             for (int i = 0; Rows != null && i < Rows.Length; i++)
-                if (Rows[i].BothHands == bothHands && (bothHands || Rows[i].Place == place)) { row = Rows[i]; return true; }
+                if (Rows[i].BothHands == bothHands && (any || Rows[i].Place == place)) { row = Rows[i]; return true; }
             row = default;
             return false;
         }

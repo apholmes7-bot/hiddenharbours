@@ -13,6 +13,39 @@ namespace HiddenHarbours.Tests.EditMode
     /// that starts it, with a figure that is nobody in particular.</summary>
     public class HandActsTests
     {
+        [Test]
+        public void EmptyingALoad_HasItsOwnRow_AndHisArmsStayOverItWhileItRunsOut()
+        {
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Ground, true, out HandActDef.Row both));
+            Assert.AreEqual(0f, both.HoldSeconds, "any other load: as it was");
+            Assert.IsTrue(HandActDef.Shipped.TryRow(HandPlace.Pour, true, out HandActDef.Row row));
+            SupplyBagDef ice = SupplyBagDef.Of("supply.ice");
+            Assert.IsNotNull(ice);
+            Assert.AreEqual(ice.TipSeconds, row.HoldSeconds, 1e-4f, "they wait as long as the bag takes");
+            Assert.AreEqual(8, ice.Ways);
+            Assert.AreNotSame(ice.PictureAt(-1f, 2), ice.PictureAt(0f, 2));
+            Assert.IsNull(ice.FallingAt(0f, 2));
+            Assert.IsNotNull(ice.FallingAt(0.25f, 2));
+            Assert.IsNull(ice.FallingAt(0.45f, 2));
+
+            var run = new HandActRun();
+            run.Begin(new HandReach(HandMove.Put, HandPlace.Pour, Vector2.zero, bothArms: true), in row, CarryHandSide.Both, 1f, (in InteractActor _) => { });
+            run.Step(0f, true, false);
+            int met = -1, was = 0;
+            float tips = 0f;
+            while (run.Active)
+            {
+                if (run.Step(0.01f, true, false) != null) met = run.Frame(16);
+                if (!run.Active) break;
+                Assert.GreaterOrEqual(run.Frame(16), was, "the clip runs forward");
+                was = run.Frame(16);
+                if (met >= 0 && was == met) tips += 0.01f;
+            }
+            Assert.GreaterOrEqual(met, 0);
+            Assert.GreaterOrEqual(tips, ice.TipSeconds - 0.02f, "as he was when it began to tip");
+            Assert.AreEqual(15, was, "and to its end");
+        }
+
         /// <summary>A body with no input, no camera and no player in it.</summary>
         private sealed class Somebody : IHandFigure
         {

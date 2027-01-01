@@ -50,7 +50,11 @@ namespace HiddenHarbours.Player
             EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshottingWriteHeld);
         }
 
-        private void OnGameLoadedRestoreHeld(GameLoaded _) => RestoreHeld(GameServices.Save?.Current);
+        private void OnGameLoadedRestoreHeld(GameLoaded _)
+        {
+            if (_slots.Left is CarriableSupplyBag bag) Forget(bag);   // one of his supplies: it is among them again
+            RestoreHeld(GameServices.Save?.Current);
+        }
 
         private void OnSaveSnapshottingWriteHeld(SaveSnapshotting _)
         {

@@ -76,7 +76,7 @@ namespace HiddenHarbours.Boats
         }
 
         public string Id => _interactId ??= $"fixture.ice_box#{GetEntityId()}";
-        public string VerbLabel => _lidOn ? "Open the ice box" : "Close the ice box";
+        public string VerbLabel => BagInArms() is { } bag ? bag.Def.PourLabel : _lidOn ? "Open the ice box" : "Close the ice box";
         public Vector2 WorldPosition
         {
             get
@@ -96,8 +96,27 @@ namespace HiddenHarbours.Boats
 
         // Open the lid first. Only a player standing at this boat's tray can take a fish
         // ashore. The store never reaches into a boat, even if it is tied up nearby.
-        public int ActionCount => !_lidOn && _hold != null && _hold.UsedUnits > 0 ? 2 : 1;
-        public string ActionLabel(int index) => index == 1 ? "Take a fish ashore" : VerbLabel;
+        // With a bag of ice in both arms there is one thing to do here: pour it in. With a bag he owns and has not
+        // brought, the last row says so.
+        public int ActionCount => BagInArms() != null ? 1 : 1 + (FishRow ? 1 : 0) + (OwnsABag ? 1 : 0);
+        public string ActionLabel(int index)
+            => index == 0 ? VerbLabel : IsFishRow(index) ? "Take a fish ashore" : SupplyBagDef.Of(Def.IceSupplyId)?.PourLabel;
+
+        private bool FishRow => !_lidOn && _hold != null && _hold.UsedUnits > 0;
+        private bool IsFishRow(int index) => index == 1 && FishRow;
+        private bool OwnsABag => Def != null && Def.MaxIceUnits > 0 && !IsFull && SupplyBagDef.Of(Def.IceSupplyId) != null
+            && SupplyBags.CountOut(Def.IceSupplyId) == 0 && SupplyLocker.Count(GameServices.Save?.Current, Def.IceSupplyId) > 0;
+        private ISupplyBag BagInArms() => Def != null && Def.MaxIceUnits > 0 ? SupplyBags.InHandsOn(transform, Def.IceSupplyId) : null;
+
+        /// <summary>Not one more hour of ice would go in.</summary>
+        public bool IsFull
+        {
+            get
+            {
+                SpoilContext spoil = SpoilContext.Capture();
+                return Def == null || _protectionEndsAt - spoil.NowGameSeconds >= Def.MaxIceUnits * SecondsPerUnit(Def, _lidOn, spoil.SecondsPerDay) - 1e-6;
+            }
+        }
         public bool ActionAvailable(int index) => index >= 0 && index < ActionCount;
 
         /// <summary>To the lid, or in for a fish.</summary>
@@ -105,6 +124,13 @@ namespace HiddenHarbours.Boats
         {
             reach = default;
             if (actor.Context != InteractContext.OnDeck || !IsAvailable || (action > 0 && !ActionAvailable(action))) return false;
+            if (BagInArms() is { } bag)
+            {
+                if (_lidOn || IsFull) return false;   // refused in words
+                reach = new HandReach(HandMove.Put, HandPlace.Pour, WorldPosition, bag, comesUp: true, bothArms: true);
+                return true;
+            }
+            if (action > 0 && !IsFishRow(action)) return false;
             // The lid where it is: on the box, or leaning on its side.
             Vector2 at = action > 0 || _presenter == null ? WorldPosition : (Vector2)_presenter.LidWorldPosition;
             reach = new HandReach(action > 0 || _lidOn ? HandMove.Take : HandMove.Put, HandPlace.Handle, at);
@@ -114,6 +140,11 @@ namespace HiddenHarbours.Boats
         public void Interact(in InteractActor actor, int index)
         {
             if (index == 0) { Interact(actor); return; }
+            if (ActionAvailable(index) && !IsFishRow(index))
+            {
+                EventBus.Publish(new DevNotice(SupplyBagDef.Of(Def.IceSupplyId).NotWithHimNote));
+                return;
+            }
             if (!ActionAvailable(index) || actor.Context != InteractContext.OnDeck || !IsAvailable ||
                 !_actors.TryResolve(actor, out ActorServices services) ||
                 services.Hands is not IUnloadingHands hands) return;
@@ -138,10 +169,22 @@ namespace HiddenHarbours.Boats
         public void Interact(in InteractActor actor)
         {
             if (actor.Context != InteractContext.OnDeck || !IsAvailable) return;
+            if (BagInArms() is { } bag) { Pour(bag); return; }
             SetLid(!_lidOn);
             EventBus.Publish(new DevNotice(_lidOn
                 ? $"Lid on — the ice keeps longer ({DescribeRemaining()})."
                 : $"Lid off ({DescribeRemaining()})."));
+        }
+
+        // The bag is spent as it tips.
+        private void Pour(ISupplyBag bag)
+        {
+            if (_lidOn) { EventBus.Publish(new DevNotice(bag.Def.LidOnNote)); return; }
+            if (IsFull) { EventBus.Publish(new DevNotice(bag.Def.FullNote)); return; }
+            if (!SupplyLocker.TrySpend(GameServices.Save?.Current, bag.Def.SupplyId)) return;
+            TryAddIce(1);
+            bag.Empty();
+            EventBus.Publish(new DevNotice(bag.Def.PouredNote));
         }
 
         // A catch landed while the ice holds goes straight onto it — otherwise a fresh fish would rot
