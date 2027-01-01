@@ -31,12 +31,22 @@ namespace HiddenHarbours.Art.Editor
 
         internal static string SourcePath(string directory, string name) => directory + "/" + name;
 
-        internal static Texture2DArray PackDetail(string directory, Action<string> dependsOnSource)
+        /// <summary>The file beside the recipe, or, when it has none of its own, the one in <paramref name="rest"/>. Both are watched,
+        /// so adding a file beside the recipe packs again.</summary>
+        static string SourcePath(string directory, string name, string rest, Action<string> dependsOnSource)
+        {
+            string own = SourcePath(directory, name);
+            if (string.IsNullOrEmpty(rest)) return own;
+            dependsOnSource(own);
+            return File.Exists(own) ? own : SourcePath(rest, name);
+        }
+
+        internal static Texture2DArray PackDetail(string directory, Action<string> dependsOnSource, string rest = null)
         {
             var paths = new List<string>();
             foreach (string material in Order256)
             foreach (string step in LadderSteps)
-                paths.Add(SourcePath(directory, material + step + ".png"));
+                paths.Add(SourcePath(directory, material + step + ".png", rest, dependsOnSource));
             // Register all paths, including absent ones, before any validation can refuse the pack.
             foreach (string path in paths) dependsOnSource(path);
             Texture2DArray result = NewArray(TerrainArrayAssets.DetailName, true, false);
@@ -54,9 +64,9 @@ namespace HiddenHarbours.Art.Editor
             }
         }
 
-        internal static Object[] PackRelight(string directory, Action<string> dependsOnSource)
+        internal static Object[] PackRelight(string directory, Action<string> dependsOnSource, string rest = null)
         {
-            string manifestPath = SourcePath(directory, "TerrainRelight.json");
+            string manifestPath = SourcePath(directory, "TerrainRelight.json", rest, dependsOnSource);
             dependsOnSource(manifestPath);
             RelightManifest manifest;
             try { manifest = JsonUtility.FromJson<RelightManifest>(File.ReadAllText(manifestPath)); }
@@ -87,7 +97,7 @@ namespace HiddenHarbours.Art.Editor
                 if (!byName.TryGetValue(Order256[m] + LadderSteps[s], out RelightTile tile)) continue;
                 tiles[m * LadderSteps.Length + s] = tile;
                 foreach (string suffix in RelightMapSuffixes)
-                    paths.Add(SourcePath(directory, tile.name + suffix + ".png"));
+                    paths.Add(SourcePath(directory, tile.name + suffix + ".png", rest, dependsOnSource));
             }
             foreach (string path in paths) dependsOnSource(path);
 
@@ -113,7 +123,7 @@ namespace HiddenHarbours.Art.Editor
                     throw Fault(manifestPath, "'" + Order256[m] + "' has a partial ladder.");
             }
 
-            string seasons = SourcePath(directory, "GroundSeasons.json");
+            string seasons = SourcePath(directory, "GroundSeasons.json", rest, dependsOnSource);
             dependsOnSource(seasons);
             rampPixels = SeasonRows(seasons, tiles, rampPixels);
 
@@ -137,7 +147,7 @@ namespace HiddenHarbours.Art.Editor
                 {
                     RelightTile tile = tiles[slice];
                     Color32[] pixels = tile == null ? blank :
-                        Decode(SourcePath(directory, tile.name + RelightMapSuffixes[a] + ".png"), true);
+                        Decode(SourcePath(directory, tile.name + RelightMapSuffixes[a] + ".png", rest, dependsOnSource), true);
                     ((Texture2DArray)output[a]).SetPixels32(pixels, slice);
                 }
                 for (int a = 0; a < RelightMapSuffixes.Length; a++)

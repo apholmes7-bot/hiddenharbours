@@ -16,17 +16,18 @@
   const w = (v) => ((v % N) + N) % N;
   /* bands dark to light; the class is the pass 9 light's (rock, sand, soil, weed, shell, mud) */
   const R = {
-    ledge: ['#5f5047', '#84705f', '#a68f7b', '#b6a08b', '#c6b29c'], ledge2: ['#5a4d46', '#7c6b5e', '#9b8776', '#aa9684', '#bba896'], ledge3: ['#64564c', '#8b7867', '#afa08e', '#bcae9c', '#cabdab'],
+    ledge: ['#6a4334', '#96654c', '#c08a69', '#cf9d7b', '#deb190'], ledge2: ['#603d30', '#875a45', '#b07c5e', '#bf8d6e', '#cf9f7f'], ledge3: ['#705040', '#a0785a', '#cda17a', '#dab08a', '#e6c19d'],
     gap: ['#33291f', '#463930', '#5b4b3f', '#6b594b', '#7d6a5a'],
     rubA: ['#46342b', '#6d4d3b', '#91684f', '#a97e62', '#be9777'], rubB: ['#4a392d', '#785841', '#a07757', '#b68f6d', '#c9a785'], rubC: ['#3f302a', '#614639', '#80594a', '#986f5b', '#af886f'],
     red: ['#42302a', '#6b4535', '#8f5c45', '#a77258', '#bd8c6e'], tan: ['#4a382e', '#765842', '#9b7657', '#b28c6a', '#c6a481'], grey: ['#46403b', '#6c635a', '#8b8176', '#a2978a', '#b6ac9e'],
-    shelf: ['#4d4a45', '#69655d', '#7f7a70', '#8b867b', '#9a958a'], shelf2: ['#494742', '#636058', '#767268', '#838075', '#929085'],
+    shelf: ['#523a30', '#755141', '#977059', '#a67f67', '#b69078'], shelf2: ['#4b352d', '#694a3c', '#87644f', '#95715b', '#a5816a'],
+    crackweed: ['#2b2a1c', '#3b3a22', '#4e4d2a', '#626133', '#77763f'], pool: ['#2f4248', '#3d565c', '#4f6c70', '#6c898a', '#94aca8'],
     sand: ['#927652', '#b4976d', '#c9ab80', '#d3b78d', '#dfc69f'], sand2: ['#8c714e', '#ae9168', '#c2a479', '#ccb087', '#d8bf98'],
     wetgrit: ['#4a423b', '#5e544b', '#71665b', '#7e7266', '#8d8073'], wetgrit2: ['#463e38', '#584f47', '#695f55', '#766b60', '#85796d'],
     pebGrey: ['#4d4c49', '#6d6c68', '#8b8983', '#a09e97', '#b5b2aa'], pebBrown: ['#54453a', '#776352', '#97826b', '#ad997f', '#c0ae94'], pebRed: ['#4c342b', '#6e4a3b', '#8e6049', '#a5765c', '#b98d73'], pebPale: ['#6b655c', '#928b7e', '#b3ab9c', '#c6bfb0', '#d6d0c2'],
   };
   Object.assign(R, {
-    weedrock: ['#4b423a', '#695c51', '#85766a', '#93847a', '#a3958a'], weedrock2: ['#473e37', '#61554b', '#7a6c61', '#887a70', '#988a80'],
+    weedrock: ['#50382e', '#75523f', '#946c55', '#a27b63', '#b28c74'], weedrock2: ['#4a342b', '#6a4a3a', '#86624d', '#94705a', '#a5816a'],
     mud: ['#332c25', '#463d34', '#594e43', '#655a4e', '#73675a'], mud2: ['#302923', '#40372f', '#51473d', '#5d5348', '#6b6054'],
     kelpA: ['#2a2a1f', '#3d3620', '#524722', '#655729', '#7d6a3a'], kelpB: ['#28281f', '#37311e', '#483d20', '#594b25', '#6d5c33'],
     musA: ['#1c2730', '#28303b', '#363b49', '#49536b', '#66738c'], musB: ['#211f24', '#2f2b30', '#3f3a44', '#524f60', '#6f7082'],
@@ -34,7 +35,7 @@
     eelA: ['#243b28', '#2f4d2c', '#3e6332', '#4f773a', '#66873f'], eelB: ['#333c25', '#454d29', '#56602d', '#676f35', '#7a7f42'], eelsand: ['#77654d', '#92805f', '#a89471', '#b4a07d', '#c2af8c'], eelsand2: ['#726049', '#8a7859', '#9e8b69', '#aa9775', '#b8a583'],
     mossA: ['#2a1c23', '#3e222d', '#542c3a', '#6a3a46', '#815055'], mossB: ['#2e2220', '#432e28', '#583c33', '#6b4c3e', '#806050'],
   });
-  const CLS = { weedrock: 3, weedrock2: 3, mud: 4, mud2: 4, kelpA: 6, kelpB: 6, musA: 7, musB: 7, oysA: 7, oysB: 7, eelA: 6, eelB: 6, eelsand: 2, eelsand2: 2, mossA: 6, mossB: 6, ledge: 3, ledge2: 3, ledge3: 3, gap: 3, rubA: 3, rubB: 3, rubC: 3, red: 3, tan: 3, grey: 3, shelf: 3, shelf2: 3, sand: 2, sand2: 2, wetgrit: 3, wetgrit2: 3, pebGrey: 3, pebBrown: 3, pebRed: 3, pebPale: 3 };
+  const CLS = { crackweed: 6, pool: 4, weedrock: 3, weedrock2: 3, mud: 4, mud2: 4, kelpA: 6, kelpB: 6, musA: 7, musB: 7, oysA: 7, oysB: 7, eelA: 6, eelB: 6, eelsand: 2, eelsand2: 2, mossA: 6, mossB: 6, ledge: 3, ledge2: 3, ledge3: 3, gap: 3, rubA: 3, rubB: 3, rubC: 3, red: 3, tan: 3, grey: 3, shelf: 3, shelf2: 3, sand: 2, sand2: 2, wetgrit: 3, wetgrit2: 3, pebGrey: 3, pebBrown: 3, pebRed: 3, pebPale: 3 };
 
   function sheet() {
     const t = new P.Tile(N, N), slot = {}; t.a.fill(1); t.mark.fill(0);
@@ -75,6 +76,18 @@
         else if ((u !== q && lvl(u) === L || l !== q && lvl(l) === L) && g < o.joint) { bd = 1; h -= .5; } }
       S.put(x, y, name, bd, h);
     }
+    /* the plates part along their joints: a crack two or three texels wide, sand lying in one stretch of it and weed in the next,
+       and here and there it closes. A shaded edge above, so the crack is a cut and not a painted line */
+    if (o.open) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const q = at(x, y); let near = 9; for (const [dx, dy, d] of [[1, 0, 1], [0, 1, 1], [-1, 0, 2], [0, -1, 2], [0, -2, 3]]) if (at(x + dx, y + dy) !== q) near = Math.min(near, d);
+      const wide = noise(x, y, 34, 26, s + 50), what = noise(x, y, 22, 18, s + 51); if (near > (wide > .56 ? 3 : 2) || wide < o.open) continue;
+      const top = at(x, y - 2) !== at(x, y - 1) || at(x, y - 1) !== q; S.put(x, y, what > .54 ? 'sand' : what < .45 ? 'crackweed' : 'gap', what > .54 ? (top && near > 1 ? 1 : 2) : what < .45 ? (hash2(FL(x / 2), FL(y / 2), s + 52) > .6 ? 3 : 2) : 1, -.6);
+    }
+    /* small pools where the sea was left standing: an uneven rim, never a slab's own outline */
+    for (let k = 0; k < (o.pools || 0); k++) { const cx = hash2(k, 1, s + 60) * N, cy = (k + .2 + .6 * hash2(k, 2, s + 60)) * N / o.pools, rx = 13 + 11 * hash2(k, 3, s + 60), ry = rx * (.42 + .16 * hash2(k, 4, s + 60));
+      const inPool = (x, y) => { const dx = x - cx, dy = y - cy; return Math.hypot(dx / rx, dy / ry) + (noise(x, y, 13, 9, s + 61, 2) - .5) * 1.5 < 1; };
+      for (let y = FL(cy - 24); y < cy + 24; y++) for (let x = FL(cx - 40); x < cx + 40; x++) { if (!inPool(x, y)) { if (inPool(x, y - 1)) S.band(x, y, 3); continue; }
+        const edge = !inPool(x, y - 1) || !inPool(x, y - 2), glint = noise(x, y, 18, 4, s + 62, 1) > .66; S.put(x, y, 'pool', edge ? 0 : !inPool(x - 1, y) ? 1 : glint ? 3 : 2, -.8); } }
     /* a few long cracks. Each runs mostly one way in stairs, forks at most once, and stops */
     for (let c = 0; c < o.cracks; c++) {
       let x = FL(hash2(c, 1, s + 40) * N), y = FL(hash2(c, 2, s + 40) * N); const len = 46 + FL(hash2(c, 3, s + 40) * 60), dx = hash2(c, 4, s + 40) < .5 ? 1 : -1, sl = .25 + hash2(c, 5, s + 40) * .5, dy = hash2(c, 6, s + 40) < .75 ? 1 : -1; let e = 0;
@@ -82,8 +95,8 @@
     }
     return m;
   }
-  const LEDGE = [{ cols: 3, rows: 4, merge: .34, levels: 2, rise: 2, joint: .34, cracks: 2 }, { cols: 3, rows: 5, merge: .34, levels: 3, rise: 2, joint: .40, cracks: 3 }, { cols: 4, rows: 6, merge: .30, levels: 4, rise: 2, joint: .5, cracks: 5 }];
-  const SHELF = [{ cols: 2, rows: 3, merge: .4, levels: 2, rise: 1, joint: .30, cracks: 1 }, { cols: 2, rows: 4, merge: .4, levels: 2, rise: 2, joint: .34, cracks: 2 }, { cols: 3, rows: 5, merge: .34, levels: 3, rise: 2, joint: .4, cracks: 3 }];
+  const LEDGE = [{ cols: 4, rows: 5, merge: .30, levels: 2, rise: 2, joint: .7, cracks: 1, open: .46, pools: 0 }, { cols: 4, rows: 6, merge: .30, levels: 3, rise: 2, joint: .8, cracks: 2, open: .42, pools: 0 }, { cols: 5, rows: 7, merge: .28, levels: 4, rise: 2, joint: .85, cracks: 3, open: .38, pools: 2 }];
+  const SHELF = [{ cols: 3, rows: 4, merge: .4, levels: 2, rise: 1, joint: .6, cracks: 1, open: .48, pools: 0 }, { cols: 3, rows: 5, merge: .36, levels: 2, rise: 2, joint: .7, cracks: 1, open: .44, pools: 0 }, { cols: 4, rows: 6, merge: .32, levels: 3, rise: 2, joint: .8, cracks: 2, open: .40, pools: 2 }];
 
   /* ------------------------------------------------------------------------------------------ loose things
      list: [x, foot y, draw(ox, oy)]; every thing is drawn in its nine wrapped places, all of them in order of
@@ -123,8 +136,10 @@
     const S = sheet(), s = 6100 + step * 53, list = [], names = ['pebGrey', 'pebBrown', 'pebGrey', 'pebBrown', 'pebRed', 'pebPale'];
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) S.put(x, y, noise(x, y, 44, 26, s + 1) > .5 ? 'wetgrit' : 'wetgrit2', 2, 0);
     const cell = [7.4, 8.4, 10.6][step], n = FL(N / cell), size = [[4, 6], [5, 9], [7, 13]][step];
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = RD((i + .5 * (j % 2) + (hash2(i, j, s) - .5) * .8) * N / n), y = RD((j + (hash2(i, j, s + 2) - .5) * .8) * N / n), d = noise(x, y, 64, 36, s + 4); if (d < [.51, .47, .42][step]) continue;
-      const ww = size[0] + FL((size[1] - size[0] + 1) * Math.pow(hash2(i, j, s + 5), 1.3) * clamp((d - .4) * 5, .4, 1)); list.push(pebble(S, x, y, ww, Math.max(3, RD(ww * .66)), names[FL(hash2(i, j, s + 6) * names.length)])); }
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = RD((i + .5 * (j % 2) + (hash2(i, j, s) - .5) * .8) * N / n), y = RD((j + (hash2(i, j, s + 2) - .5) * .8) * N / n), d = noise(x, y, 64, 36, s + 4), few = d < [.51, .47, .42][step]; if (few && hash2(i, j, s + 7) < .12) continue;
+      /* stones lie everywhere: where the big ones thin out the beds between are small gravel, never a bare floor */
+      const ww = few ? 3 + FL(hash2(i, j, s + 5) * 4) : size[0] + FL((size[1] - size[0] + 1) * Math.pow(hash2(i, j, s + 5), 1.3) * clamp((d - .4) * 5, .4, 1)); list.push(pebble(S, x, y, ww, Math.max(3, RD(ww * .66)), names[FL(hash2(i, j, s + 6) * names.length)])); }
+    const g = 40; for (let j = 0; j < g; j++) for (let i = 0; i < g; i++) if (hash2(i, j, s + 11) < .5) { const x = RD((i + hash2(i, j, s + 12)) * N / g), y = RD((j + hash2(i, j, s + 13)) * N / g); list.push(pebble(S, x, y, 3, 2, names[FL(hash2(i, j, s + 14) * 5)])); }
     pile(list); return { S, relief: 1.8 };
   }
   function sand(step) {

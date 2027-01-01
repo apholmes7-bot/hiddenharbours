@@ -54,6 +54,12 @@ namespace HiddenHarbours.Tests.EditMode
             "ground.stp_east_deep",
             // the dredged lane south of the wharf, for the island lobster boat and the arrival berth (2026-12-19)
             "ground.stp_lane_pocket",
+            // the few low cells behind the south cliff's brow (2026-12-25)
+            "ground.stp_south_cliff_fill",
+            // the dry ways home along the foot of the light's head (2027-01-01)
+            "ground.stp_head_foot_way",
+            // and the strip behind the top of the bank at the beach's east end
+            "ground.stp_beach_bank_top",
         };
 
         const string Fix4Id = "ground.stp_ne_neck_hollow_fill", CanneryHoldId = "ground.stp_cannery_hold";
@@ -264,7 +270,7 @@ namespace HiddenHarbours.Tests.EditMode
                                 d.Id + "'s samples (row 0 at the box's south edge) are not its ask's hash");
                 patches++;
             }
-            Assert.AreEqual(9, patches, "eight live patches (the lane pocket's among them) and the retained retired fill patch");
+            Assert.AreEqual(12, patches, "eleven live patches (the lane pocket's, the south cliff fill's, the ways under the light's head and the beach bank's top among them) and the retained retired fill patch");
         }
 
         // ---- the import --------------------------------------------------------------------------------------------------

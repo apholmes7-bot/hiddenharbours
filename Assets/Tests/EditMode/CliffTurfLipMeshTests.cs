@@ -188,6 +188,27 @@ namespace HiddenHarbours.Tests
         }
 
         [Test]
+        public void ANeighboursLip_LaidPastTheJoin_KeepsItsOwnPixels()
+        {
+            CliffWallMeshData Lip(int stations) => CliffWallSurface.TurfLipMesh(
+                CliffWallSurface.Unsliced(Wall(stations, 6f)), StripS, Inland, Face, 0f, 12f, (u, t) => 0f, 1f, Vector3.zero,
+                columned: true, stripTexels: new Vector2Int(2048, 96), lineRow: 10);
+            CliffWallMeshData own = Lip(4), next = Lip(3);
+            int verts = own.Verts.Length, tris = own.Tris.Length;
+            CliffWallMeshData both = CliffWallSurface.JoinLips(own, new System.Collections.Generic.List<CliffWallMeshData> { next });
+            Assert.Greater(next.Verts.Length, 0);
+            Assert.AreEqual(verts + next.Verts.Length, both.Verts.Length);
+            Assert.AreEqual(both.Verts.Length, both.Uvs.Length);
+            Assert.AreEqual(both.Verts.Length, both.Colors.Length);
+            Assert.AreEqual(tris + next.Tris.Length, both.Tris.Length);
+            for (int i = 0; i < next.Tris.Length; i++)
+            {
+                Assert.AreEqual(next.Verts[next.Tris[i]], both.Verts[both.Tris[tris + i]], "it moved");
+                Assert.AreEqual(next.Uvs[next.Tris[i]], both.Uvs[both.Tris[tris + i]], "it draws other pixels");
+            }
+        }
+
+        [Test]
         public void StPeters_LaysItsScreenGridWallLipsInColumns()
         {
             CliffFaceMixDef mix = CliffFaceMixDef.ForScene("StPeters");

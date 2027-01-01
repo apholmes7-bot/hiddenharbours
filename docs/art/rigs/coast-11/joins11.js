@@ -242,7 +242,10 @@
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const RIM = P.LIGHT.rim;
   function maps(im, o, foot) {
-    const { n, m, a, f, base, rgb } = im, N = n * m, lut = LUTS()[o.skin], g = () => new Uint8ClampedArray(N * 4), out = { albedo: g(), unlit: g(), mask: g(), normal: g() };
+    const { n, m, a, f, base, rgb } = im, N = n * m, lut = LUTS()[o.skin], g = () => new Uint8ClampedArray(N * 4), out = { albedo: g(), unlit: g(), mask: g(), normal: g() }, bare = o.tide === 'dry' || !o.tide;
+    /* for the game's own cliff shader: index says which row and band of the colour table a texel is (flag 255), or that its colour is
+       given outright (flag 128: grass, wood, trodden earth); relight says how open it is and where snow lies (third channel 255) */
+    const index = bare ? g() : null, relight = bare ? g() : null, cap = bare ? C.snowCaps(n, m, i => a[i] && f.ny[i] < -.25, i => a[i] > 0, o.seed + 5, false, 7) : null;
     if (!lut) throw new Error('coast-11: no colour table for ' + o.skin);
     const wet = o.tide === 'dry' ? -1 : foot - 46, cut = o.tide === 'awash' ? foot - 13 : m;
     for (let i = 0; i < N; i++) {
@@ -255,8 +258,10 @@
       const b3 = nl > .74 ? 1.24 : nl < .40 ? .76 : 1; for (let k = 0; k < 3; k++) { out.albedo[p + k] = c[k]; out.unlit[p + k] = c[k] / b3; }
       out.mask[p] = b3 > 1 ? 224 : b3 < 1 ? 56 : 144; out.mask[p + 1] = RD(clamp(nx * RIM[0] + ny * RIM[1] + nz * RIM[2], 0, 1) * 255); out.mask[p + 2] = RD(clamp((f.ht[i] + 5) / 12, 0, 1) * 255);
       out.normal[p] = RD(127.5 + nx * 127.5); out.normal[p + 1] = RD(127.5 - ny * 127.5); out.normal[p + 2] = RD(127.5 + nz * 127.5);
+      if (bare) { const own = rgb[i] >= 0; index[p] = own ? 0 : base[i] + f.tr[i] + 3; index[p + 1] = own ? 2 : f.bd[i]; index[p + 2] = own ? 128 : 255; relight[p] = 255; relight[p + 1] = out.mask[p + 1]; relight[p + 2] = cap[i] ? 255 : 0; index[p + 3] = relight[p + 3] = 255; }
       out.albedo[p + 3] = out.unlit[p + 3] = out.mask[p + 3] = out.normal[p + 3] = 255;
     }
+    if (bare) Object.assign(out, { index, relight });
     return out;
   }
   let last = {};

@@ -1819,11 +1819,11 @@
   "sourceContracts": [
     {
       "path": "Assets/_Project/Art/Editor/TerrainArrayImporter.cs",
-      "sha256": "66af1e3e01bfc792fe92d5227c2177078805f7d5a4b78c99e4c2d4f3a43e102a"
+      "sha256": "2dbc277f14bf7e1592b1d1522be725fdbfae594d6e25e256faff6ab5977806fd"
     },
     {
       "path": "Assets/_Project/Art/Editor/TerrainTexArrayBuilder.cs",
-      "sha256": "d7dc8f2cd390d0900044a5754158d25cbabd709c70f0e6a8a19b5937ca211cf2"
+      "sha256": "89fcbc542852e11367918d467c80d247e9e68fccfb78fce693df0ea1115fb082"
     },
     {
       "path": "Assets/_Project/Art/Editor/TerrainEdgeArrayImporter.cs",
@@ -1831,7 +1831,7 @@
     },
     {
       "path": "Assets/_Project/Art/Terrain/TerrainRelight.json",
-      "sha256": "4b1a76f37c74c900dda23c1a33cc31e3e55ca7ac6828ebbabba84496d4aa796b"
+      "sha256": "aeb3e99196cb081f0756f05c07a178cd67823bc17c78542cd34a08ceace44efd"
     },
     {
       "path": "Packages/manifest.json",

@@ -21,6 +21,8 @@ namespace HiddenHarbours.Art
 
         /// <summary>The share of the face over the foot also drawn one shade tier down.</summary>
         public readonly float RampDeepShare;
+        /// <summary>Ground texel columns that share one step of the ramp's edge.</summary>
+        public readonly int RampRunTexels;
         /// <summary>Ground texels per buttress across the screen; 0 = none.</summary>
         public readonly int ButtressPitchTexels;
         /// <summary>The shaded side's share of its buttress, min and max.</summary>
@@ -38,8 +40,9 @@ namespace HiddenHarbours.Art
         public CliffHeight(int jointSpacingTexels, int jointRunTexels, float jointRunShare, float jointStepShare,
                            bool jointLitEdge, float rampTopShare, float rampFootShare, float rampJitter,
                            float rampDeepShare, int buttressPitchTexels, Vector2 buttressShadeShare,
-                           int buttressBedTexels, int buttressJogTexels, bool onShearedWalls)
+                           int buttressBedTexels, int buttressJogTexels, bool onShearedWalls, int rampRunTexels = 1)
         {
+            RampRunTexels = Mathf.Max(1, rampRunTexels);
             RampDeepShare = Mathf.Clamp01(rampDeepShare);
             ButtressJogTexels = Mathf.Max(0, buttressJogTexels);
             // A buttress needs room for its shade and a jog's margin either side of it.
@@ -68,7 +71,8 @@ namespace HiddenHarbours.Art
             : new CliffHeight(mix.JointSpacingTexels, mix.JointRunTexels, mix.JointRunShare, mix.JointStepShare,
                               mix.JointLitEdge, mix.FaceRampTopShare, mix.FaceRampFootShare, mix.FaceRampJitter,
                               mix.FaceRampDeepShare, mix.ButtressPitchTexels, mix.ButtressShadeShare,
-                              mix.ButtressBedTexels, mix.ButtressJogTexels, mix.HeightOnShearedWalls);
+                              mix.ButtressBedTexels, mix.ButtressJogTexels, mix.HeightOnShearedWalls,
+                              mix.FaceRampRunTexels);
 
         /// <summary>Whether a wall's face takes the ramp and the buttresses: a face band (never a decal), laid on the
         /// screen grid, or not laid on it where the mix says <see cref="OnShearedWalls"/>. Joints stay screen grid only.</summary>
@@ -83,8 +87,8 @@ namespace HiddenHarbours.Art
         /// <summary>The shader's _Buttress: pitch, shade min, shade max, on.</summary>
         public Vector4 ShaderButtress(bool on) =>
             new Vector4(ButtressPitchTexels, ButtressShadeMin, ButtressShadeMax, on && ButtressOn ? 1f : 0f);
-        /// <summary>The shader's _ButtressB: bed rows, jog, the ramp's deep share, 0.</summary>
-        public Vector4 ShaderButtressB => new Vector4(ButtressBedTexels, ButtressJogTexels, RampDeepShare, 0f);
+        /// <summary>The shader's _ButtressB: bed rows, jog, the ramp's deep share, the columns in one step of its edge.</summary>
+        public Vector4 ShaderButtressB => new Vector4(ButtressBedTexels, ButtressJogTexels, RampDeepShare, RampRunTexels);
     }
 
     /// <summary>
@@ -142,7 +146,7 @@ namespace HiddenHarbours.Art
         public static int RampShift(in CliffHeight h, float faceT, int column)
         {
             if (!h.RampOn) return 0;
-            float wander = (Hash(column, 2f, SaltRamp) - 0.5f) * 2f * h.RampJitter;
+            float wander = (Hash(RampRun(in h, column), 2f, SaltRamp) - 0.5f) * 2f * h.RampJitter;
             if (h.RampTopShare > 0f && faceT < h.RampTopShare + wander) return 1;
             if (h.RampFootShare > 0f && faceT > 1f - h.RampFootShare + wander) return -1;
             return 0;
@@ -153,9 +157,13 @@ namespace HiddenHarbours.Art
         public static int RampDeep(in CliffHeight h, float faceT, int column)
         {
             if (h.RampDeepShare <= 0f) return 0;
-            float wander = (Hash(column, 3f, SaltRamp) - 0.5f) * 2f * h.RampJitter;
+            float wander = (Hash(RampRun(in h, column), 3f, SaltRamp) - 0.5f) * 2f * h.RampJitter;
             return faceT > 1f - h.RampDeepShare + wander ? 1 : 0;
         }
+
+        /// <summary>The run of columns one step of the ramp's edge is held for.</summary>
+        static float RampRun(in CliffHeight h, int column) =>
+            h.RampRunTexels <= 1 ? column : Mathf.FloorToInt(column / (float)h.RampRunTexels);
 
         static int Round(float v) => Mathf.FloorToInt(v + 0.5f);
 
