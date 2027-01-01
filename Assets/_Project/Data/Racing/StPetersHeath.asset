@@ -128,9 +128,6 @@ MonoBehaviour:
   - Name: Meadowsweet_1
     From: {x: 52.209, y: -55.548}
     To: {x: 52, y: -57.7}
-  - Name: FieldRock_bs
-    From: {x: 4.584, y: -45.333}
-    To: {x: 4, y: -43.5}
   - Name: WhitePine_1
     From: {x: 34.888, y: -15.826}
     To: {x: 36, y: -13.6}
