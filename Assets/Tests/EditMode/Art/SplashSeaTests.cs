@@ -79,6 +79,51 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.Greater(most, 0.05f, "the turn makes no difference here: nothing is tested");
         }
 
+        /// <summary>While one region leaves and the next comes in, both their seas are shown: the splashes go by the one that came
+        /// in last, and by the other again only when that one is gone.</summary>
+        [Test]
+        public void OfTwoSeas_TheOneThatCameInLastIsFollowed()
+        {
+            var at = new Vector2(0f, 8f);
+            SplashSea.Bind(null, default, 0f, 40f);
+            GameObject old = null, next = null;
+            try
+            {
+                old = SeaWithAShore(0.3f);
+                SplashSea.Follow();
+                float byTheOld = SplashSea.ShoreAt(at).Turned;
+                Assert.Greater(byTheOld, 0f, "control: the old sea turns its waves here");
+                next = SeaWithAShore(0.9f);
+                Assert.IsTrue(SplashSea.Follow(), "the next region's sea is not taken up");
+                Assert.AreEqual(3f * byTheOld, SplashSea.ShoreAt(at).Turned, 1e-3f);
+                Object.DestroyImmediate(next);
+                Assert.IsTrue(SplashSea.Follow());
+                Assert.AreEqual(byTheOld, SplashSea.ShoreAt(at).Turned, 1e-3f);
+            }
+            finally
+            {
+                if (next != null) Object.DestroyImmediate(next);
+                if (old != null) Object.DestroyImmediate(old);
+            }
+        }
+
+        private GameObject SeaWithAShore(float bend)
+        {
+            var go = new GameObject("sea") { hideFlags = HideFlags.HideAndDontSave };
+            var drawn = go.AddComponent<SpriteRenderer>();
+            go.AddComponent<WaterSurface>();   // it is shown in the editor too, so it is live now
+            var block = new MaterialPropertyBlock();
+            drawn.GetPropertyBlock(block);
+            block.SetTexture("_ShoreWaveTex", _beach);
+            block.SetFloat("_ShoreWaveOn", 1f);
+            block.SetFloat("_ShoreWaveBend", bend);
+            block.SetFloat("_ShoreWaveReach", Reach);
+            block.SetVector("_HeightWorldMin", World.min);
+            block.SetVector("_HeightWorldSize", World.size);
+            drawn.SetPropertyBlock(block);
+            return go;
+        }
+
         [Test]
         public void OffTheMapOfTheShore_NothingTurns()
         {

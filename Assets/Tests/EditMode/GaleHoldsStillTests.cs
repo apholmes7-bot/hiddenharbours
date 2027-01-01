@@ -58,6 +58,14 @@ namespace HiddenHarbours.Tests.EditMode
         private Blow _blow;
         private Quay _quay;
 
+        private List<GameObject> _left;
+
+        [OneTimeSetUp]
+        public void ClearTheScenes() => _left = SeaForSplashes.ClearTheScenes();
+
+        [OneTimeTearDown]
+        public void PutTheScenesBack() => SeaForSplashes.PutBack(_left);
+
         [SetUp]
         public void Wire()
         {
@@ -68,7 +76,13 @@ namespace HiddenHarbours.Tests.EditMode
             GameServices.TidalTerrain = _quay = new Quay();
             ShownRoofedRooms.Clear();
             HullPresences.Clear();   // out of play a destroyed hull does not take herself off
+            _others = StandableSurfaces.Active.ToArray();   // nor does a closed harbour its wharves
+            StandableSurfaces.Clear();
+            StruckFloats.Clear();
+            SeaForSplashes.NoHulls();
         }
+
+        private IStandableSurface[] _others;
 
         [TearDown]
         public void Unwire()
@@ -78,6 +92,9 @@ namespace HiddenHarbours.Tests.EditMode
             HullPresences.Clear();
             ShownRoofedRooms.Clear();
             SeaForSplashes.None();
+            StandableSurfaces.Clear();
+            foreach (IStandableSurface s in _others) StandableSurfaces.Register(s);
+            StruckFloats.Clear();
             GameServices.Reset();
         }
 
@@ -510,12 +527,12 @@ namespace HiddenHarbours.Tests.EditMode
                     bool had = age.TryGetValue(r, out float a);
                     // A step longer than the fastest can go is a new one in its place.
                     bool swapped = had && r.enabled && Vector3.Distance(last[r], r.transform.position) > 0.6f;
-                    if (had && (!r.enabled || swapped)) { flown++; if (a < shortest) { shortest = a; which = $"{r.name}, {(swapped ? "moved" : "hidden")}"; } age.Remove(r); had = false; }
+                    if (had && (!r.enabled || swapped)) { flown++; if (a < shortest) { shortest = a; which = $"{r.name}, {(swapped ? "moved" : "hidden")} at {last[r]}"; } age.Remove(r); had = false; }
                     if (r.enabled) age[r] = had ? a + 1f / 60f : 0f;
                 }
             }
             Assert.Greater(flown, 100, "control: plenty has flown");
-            Assert.Greater(shortest, 0.18f, $"something was gone before its time: {which}");
+            Assert.Greater(shortest, 0.18f, $"something was gone before its time: {which}; {spray.PlaceCount} places, {spray.HullCount} hulls, {spray.RockCount} rocks");
         }
 
         [Test]

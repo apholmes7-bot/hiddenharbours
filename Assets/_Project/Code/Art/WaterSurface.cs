@@ -563,8 +563,16 @@ namespace HiddenHarbours.Art
                 _baseFlow = _renderer.sharedMaterial.GetFloat(IdFlow);
         }
 
+        private static readonly System.Collections.Generic.List<WaterSurface> s_Live = new System.Collections.Generic.List<WaterSurface>();
+
+        /// <summary>The sea that came in last of those shown now, or null: while one region leaves and the next comes in there
+        /// are two, and the next one's is the sea to go by.</summary>
+        internal static WaterSurface Newest => s_Live.Count > 0 ? s_Live[s_Live.Count - 1] : null;
+
         private void OnEnable()
         {
+            s_Live.Remove(this);
+            s_Live.Add(this);
             // Subscribe BEFORE the bake, never after. A terrain that registers between the bake and the
             // subscription would be missed by both, and that half-frame is exactly the window this is
             // here to close — the whole failure is a registration arriving at a moment nobody is looking.
@@ -600,6 +608,7 @@ namespace HiddenHarbours.Art
 
         private void OnDisable()
         {
+            s_Live.Remove(this);
             // A STATIC event: an un-hooked subscriber outlives its own GameObject and re-bakes into a
             // destroyed renderer on the next region hop.
             GameServices.TidalTerrainChanged -= OnTidalTerrainChanged;

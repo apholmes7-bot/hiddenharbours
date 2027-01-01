@@ -17,6 +17,31 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>The game as it is tuned and shipped: its own sea, its own splashes.</summary>
         public static GameConfig Shipped => UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
 
+        /// <summary>Takes what stands in the open scenes out of the picture, so that only the test's own things are struck and only
+        /// its own sea is read: an earlier test may have left a harbour open. Hand the list back to <see cref="PutBack"/>.</summary>
+        public static List<GameObject> ClearTheScenes()
+        {
+            var hidden = new List<GameObject>();
+            for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+            {
+                UnityEngine.SceneManagement.Scene scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
+                if (!scene.isLoaded) continue;
+                foreach (GameObject root in scene.GetRootGameObjects())
+                    if (root.activeSelf) { root.SetActive(false); hidden.Add(root); }
+            }
+            return hidden;
+        }
+
+        /// <summary>Out of play the frame never ends, and with it every hull that was ever laid on the water stays there.</summary>
+        public static void NoHulls() => typeof(HullFootprintRegistry)
+            .GetField("s_Frame", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).SetValue(null, -1);
+
+        public static void PutBack(List<GameObject> hidden)
+        {
+            foreach (GameObject root in hidden) if (root != null) root.SetActive(true);
+            hidden.Clear();
+        }
+
         public static void Run(Vector2 wind, double seconds)
         {
             WaveTrains trains = WaveMath.TrainsFrom(wind, WeatherModel.SeaState01(wind.magnitude), GameServices.WaveField);

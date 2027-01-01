@@ -36,6 +36,19 @@ namespace HiddenHarbours.Tests.PlayMode
             cam.transform.position = new Vector3(pier.xMax - 1f, pier.center.y, cam.transform.position.z);
         }
 
+        private const float RunsHigh = 0.3f;   // metres, as drawn: over this it is a sea, under it a slop
+
+        /// <summary>How high the sea stands at the pier's outer piles now, as it is drawn: read by itself, not from the spray.</summary>
+        private static float DrawnSeaAtThePier()
+        {
+            var pier = HiddenHarbours.App.Editor.StPetersWharf.WholeFootprint();
+            var at = new Vector2(pier.xMax - 3f, pier.yMin - 1f);
+            if (!DisplacedSea.TryGet(out DisplacedSeaState drawn)) return 0f;
+            PackedWaveField field = WaveFieldBridge.ReadPublishedField();
+            float depth = GameServices.Environment.WaterLevelAt(GameServices.Clock.TotalSeconds) - GameServices.TidalTerrain.ElevationAt(at);
+            return ShoreFadeMath.DisplacedHeight(WaveFieldBridge.ShaderTwinSample(at, in field, drawn.FreqScale, GameServices.FetchAt(at)).Height, depth, drawn.ShoreFadeBandMeters, drawn.Exaggeration);
+        }
+
         /// <summary>A scene on its way out can lose the weather before the clock: the fleet that is out, the boats at their
         /// lines, the spray and the smoke wait for it, and nothing throws. An exception in any of them fails this.</summary>
         [UnityTest, Timeout(600000)]
@@ -101,7 +114,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var most = new float[tugs.Length]; var yaw = new float[tugs.Length];
                 var at = tugs.Select(t => (Vector2)t.transform.position).ToArray();
                 var bodies = new float[tugs.Length];
-                int alive = 0, lamps = 0; float dim = 0f, bright = 1f;
+                int alive = 0, lamps = 0, struck = spray.StrikeCount; float dim = 0f, bright = 1f, sea = 0f;
                 float until = Time.time + 12f;
                 while (Time.time < until)
                 {
@@ -117,6 +130,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                 tugs[i].name + " is thrown at what she is tied to");
                     }
                     alive = Mathf.Max(alive, spray.Alive);
+                    sea = Mathf.Max(sea, DrawnSeaAtThePier());
                     lamps = Mathf.Max(lamps, spray.LampCount);
                     for (int i = 0; i < spray.LampCount; i++)
                     {
@@ -126,7 +140,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 float wind = GameServices.Environment.Sample().WindVector.magnitude;
                 float shown = Shader.GetGlobalVector("_WindWorld").z;
-                log.AppendLine($"== hour {hour % 24:0.0} of day {(int)(hour / 24) + 1}: {wind:0.0} m/s, gale {shown:0.00}; most streaks {alive}, lamps by the water {lamps}, light taken {bright:0.00} to {dim:0.00}");
+                log.AppendLine($"== hour {hour % 24:0.0} of day {(int)(hour / 24) + 1}: {wind:0.0} m/s, gale {shown:0.00}; most streaks {alive}, lamps by the water {lamps}, sea at the pier {sea:0.00} m, strikes {spray.StrikeCount - struck}, light taken {bright:0.00} to {dim:0.00}");
                 for (int i = 0; i < tugs.Length; i++)
                     log.AppendLine($"  {tugs[i].name} at {at[i]}: picture thrown {most[i]:0.00} m, head {yaw[i]:0.0} deg; she herself moved {bodies[i]:0.00} m; " +
                         $"{(tugs[i].GetComponent<MooredBoat>() != null ? "neighbour's" : tugs[i].GetComponent<BoatMooring>() != null ? "line " + tugs[i].GetComponent<BoatMooring>().State : "no line")}");
@@ -138,20 +152,30 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.AreEqual((float)warnsAt.Invoke(null, new object[] { wind }), (float)warning.GetValue(sound), 0.1f, "the rising wind is not heard as it blows");
                     Assert.Greater((float)warning.GetValue(sound), 0.5f);
                     Assert.Greater(most.Max(), 0.12f * shown, "no boat stirs at her line");
-                    Assert.Greater(alive, 8, "no spray flies");
+                    // The sea breaks as hard as it runs there, not as hard as it blows: a gale off the land leaves the pier in
+                    // the lee, and what little sea there is throws little.
+                    Assert.Greater(spray.StrikeCount, struck, "no sea breaks on the pier");
+                    if (sea > RunsHigh) Assert.Greater(alive, 8, "no spray flies");
+                    else for (int n = Mathf.Max(struck, spray.StrikeCount - 32); n < spray.StrikeCount; n++)
+                        Assert.Less(spray.StrikeNumber(n).Throw, 2f * RunsHigh, $"a sea of {sea:0.00} m is thrown as high as a big one");
+                    if (hour == winter) Assert.Greater(sea, RunsHigh, "control: this one blows the sea onto the pier");
                     Assert.LessOrEqual(alive, GameServices.Config.GaleLook.StreakCount);
                     Assert.Greater(lamps, 0, "no lamp stands by the water");
                     Assert.Greater(dim - bright, 0.15f * shown, "their light holds steady");
                     for (int i = 0; i < tugs.Length; i++) Assert.LessOrEqual(most[i], GameServices.Config.GaleLook.BoatSurgeMetres + 1e-3f);
-                    IEnvironmentService sea = GameServices.Environment;
+                    IEnvironmentService env = GameServices.Environment;
                     ITidalTerrain ground = GameServices.TidalTerrain;
                     double now = GameServices.Clock.TotalSeconds;
                     Vector2 pierEnd = Camera.main.transform.position;
+                    // It looks through the scenery once after a region comes in, and reads names for that: not what is meant here.
+                    for (int n = 0; n < 60 * 60 && !spray.KnowsTheThings; n++) spray.Tick(1f / 60f);
+                    Assert.IsTrue(spray.KnowsTheThings, "it has looked through the scenery");
                     spray.Tick(1f / 60f);
-                    Debug.Log($"[IslandWind] allocates: the sample {Allocates(() => sea.Sample())}, the level {Allocates(() => sea.WaterLevelAt(now))}, " +
+                    Debug.Log($"[IslandWind] allocates: the sample {Allocates(() => env.Sample())}, the level {Allocates(() => env.WaterLevelAt(now))}, " +
                               $"the ground {Allocates(() => ground.ElevationAt(pierEnd))}, the camera {Allocates(() => AmbientGlobals.ResolveCamera())}, " +
                               $"the config {Allocates(() => { var _ = GameServices.GaleLook; })}, the spray {Allocates(() => spray.Tick(1f / 60f))}");
-                    Assert.That(() => spray.Tick(1f / 60f), Is.Not.AllocatingGCMemory(), "the spray allocates");
+                    // Each step looks somewhere else: one of them alone may find nothing to do.
+                    for (int n = 0; n < 60; n++) Assert.That(() => spray.Tick(1f / 60f), Is.Not.AllocatingGCMemory(), "the spray allocates");
                     foreach (MooredTug t in tugs)
                         Assert.That(() => t.Tick(1f / 60f), Is.Not.AllocatingGCMemory(), "the tug allocates");
                 }

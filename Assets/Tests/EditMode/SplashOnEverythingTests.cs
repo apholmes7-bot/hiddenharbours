@@ -74,6 +74,14 @@ namespace HiddenHarbours.Tests.EditMode
         private IStandableSurface[] _others;
         private Camera[] _eyes;
 
+        private List<GameObject> _left;
+
+        [OneTimeSetUp]
+        public void ClearTheScenes() => _left = SeaForSplashes.ClearTheScenes();
+
+        [OneTimeTearDown]
+        public void PutTheScenesBack() => SeaForSplashes.PutBack(_left);
+
         [SetUp]
         public void Wire()
         {
@@ -630,8 +638,7 @@ namespace HiddenHarbours.Tests.EditMode
         private static void Call(GaleSpray s, string what) => typeof(GaleSpray)
             .GetMethod(what, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(s, null);
 
-        private static void NoHulls() => typeof(HullFootprintRegistry)
-            .GetField("s_Frame", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).SetValue(null, -1);
+        private static void NoHulls() => SeaForSplashes.NoHulls();
 
         private static void PublishNow(Vector2 middle, Vector2 ahead, Vector2 abeam)
         {

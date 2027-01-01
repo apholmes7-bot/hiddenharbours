@@ -65,9 +65,9 @@ namespace HiddenHarbours.Art
             if (s_Held) return false;
             Texture2D was = s_Field;
             float bent = s_Bend, reached = s_Reach;
-            if (s_Surface == null || !s_Surface.isActiveAndEnabled)
+            if (s_Surface == null || s_Surface != WaterSurface.Newest)
             {
-                s_Surface = Object.FindAnyObjectByType<WaterSurface>();
+                s_Surface = WaterSurface.Newest;
                 s_Drawn = s_Surface != null ? s_Surface.GetComponent<Renderer>() : null;
             }
             s_Field = null;

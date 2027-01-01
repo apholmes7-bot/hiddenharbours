@@ -125,7 +125,7 @@ namespace HiddenHarbours.Core
         /// <summary>How far the edge stands above the water: by its height, or by its picture where that is drawn
         /// taller. What is thrown no higher than this never comes over.</summary>
         public static float Freeboard(float deckElevation, float level, float drawnLipY, float drawnWaterY) =>
-            Mathf.Max(0f, deckElevation - level, (drawnLipY - drawnWaterY) / IsoGround.HeightScale);
+            Mathf.Max(Mathf.Max(0f, deckElevation - level), (drawnLipY - drawnWaterY) / IsoGround.HeightScale);   // of three at once it makes an array
     }
 
     /// <summary>

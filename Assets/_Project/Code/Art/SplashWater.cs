@@ -23,6 +23,7 @@ namespace HiddenHarbours.Art
         public const int SmallWide = 64, SmallHigh = 76, LargeWide = 96, LargeHigh = 204, Below = 44;
         private const float Gravity = 191f;          // 7.8 m a second each second, as height is drawn
         private const float RunsDownFrom = 45f, RunsDownTo = 95f;   // pixels a second down a wall
+        private const float Prompt = 0.1f, LateReach = 2.5f;
         private const float LeastReach = 0.9f, Large = 1.7f, FineBelow = 0.8f;    // smaller than that a drop is the wind's
         private const float RingSeconds = 14f;    // longer than any hollow is in coming: the sea ends it, not this
         /// <summary>Nothing, dark, middle, light, and the shade round it.</summary>
@@ -68,6 +69,8 @@ namespace HiddenHarbours.Art
             public float Lean, Slope;
             /// <summary>Something stands behind it that it can run down.</summary>
             public bool RunsDown;
+            /// <summary>It has come up at the thing at all. A sea too small for that may still grow into one that does.</summary>
+            public bool Begun;
             /// <summary>It leaves a ring of foam: not on a thing that sails away from it.</summary>
             public bool Ring;
             /// <summary>The surface breaks along its foot and is left behind: on a thing under way.</summary>
@@ -184,7 +187,10 @@ namespace HiddenHarbours.Art
             ref Body body = ref _bodies[b];
             if (!body.Alive) return false;
             body.Age += dt;
-            bool pushed = body.Push > 0f && body.Reach >= LeastReach;
+            // One that comes up late has to be well over the least, or it stands there from nothing and is gone again at once;
+            // and it starts from the water then, as any other.
+            if (!body.Begun && body.Push > 0f && body.Reach >= (body.Age < Prompt ? LeastReach : LateReach)) { body.Begun = true; if (body.Age >= Prompt) body.Age = dt; }
+            bool pushed = body.Begun && body.Push > 0f && body.Reach >= LeastReach;
             if (!pushed) body.Loose += dt;
             body.Flow += dt * (pushed ? 0.5f * Mathf.Sqrt(2f * Gravity * body.Reach) : -45f);
             if (pushed || body.Stands) Climb(b, ref body, pushed, dt);
