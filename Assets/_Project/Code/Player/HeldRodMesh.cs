@@ -167,6 +167,7 @@ namespace HiddenHarbours.Player
         public bool TryDraw(bool switchOn, ToolDef tool, IsoCharacterFigureRenderer figure, float lineWidthPx,
                             Use use, float deltaSeconds, string carriedMountBone)
         {
+            _drawSeconds = deltaSeconds;
             Refusal r = Resolve(switchOn, tool, figure, use, carriedMountBone, out Vector3 grip, out Quaternion aim);
             if (r == Refusal.None && !EnsureRenderer(figure, lineWidthPx)) r = Refusal.BuildFailed;
             if (r == Refusal.None)
@@ -218,6 +219,7 @@ namespace HiddenHarbours.Player
         // By way of straight out behind him, so that a blade that points at the ground does not go through his body.
         private bool Turned(ToolDef tool, IsoCharacterFigureRenderer figure, ref Quaternion aim)
         {
+            if (Stowed) { _way = default; _carryKept = false; }
             if (_onBack01 is not { } k || Stowed || !tool.StowOnBack) return _onBack01 != null;
             if (!TryStowedPose(tool, figure, out _, out Quaternion there, out Vector3 behind)) return false;
             // The way round is settled as he starts: how he carries it changes under the turn, and with its tip straight
@@ -360,7 +362,7 @@ namespace HiddenHarbours.Player
         public void Hide()
         {
             Drawing = false;
-            _hasLast = _blending = _handOver = _wasTurned = false;
+            _hasLast = _blending = _handOver = _wasTurned = _carryKept = false;
             _carriedInOffHand = false;
             Blending = false;
             if (_renderer != null) _renderer.Hide();
@@ -500,10 +502,29 @@ namespace HiddenHarbours.Player
                 }
                 carriedPitch = ReadablePitch(tool, figure.FacetTransform, _bakedPitch, _bakedYaw, _tipLocal, carriedYaw);
             }
+            if (!aimed) KeepCarry(ref carriedYaw, ref carriedPitch);
             LastCarriedPitch = aimed ? float.NaN : carriedPitch;
             aimLocal = aimed ? HeldPropPose.FromBakedPose(_bakedPitch, _bakedYaw, key.Pitch, key.Yaw)
                              : HeldPropPose.FromBakedPose(_bakedPitch, _bakedYaw, carriedPitch, carriedYaw);
             return Refusal.None;
+        }
+
+        // Which way a tool leans out in a named hand is chosen afresh from where that hand is, in steps. While the hand
+        // takes it to his back or from it, the hand crosses in front of him: it then goes to a new choice, not to it at once.
+        private const float CarryTurnDegreesPerSecond = 240f;
+        private bool _carryKept;
+        private float _keptYaw, _keptPitch, _drawSeconds;
+
+        private void KeepCarry(ref float yaw, ref float pitch)
+        {
+            if (_onBack01 != null && _carryKept)
+            {
+                yaw = Mathf.MoveTowards(_keptYaw, yaw, CarryTurnDegreesPerSecond * _drawSeconds);
+                pitch = Mathf.MoveTowards(_keptPitch, pitch, CarryTurnDegreesPerSecond * _drawSeconds);
+            }
+            _keptYaw = yaw;
+            _keptPitch = pitch;
+            _carryKept = true;
         }
 
         /// <summary>True when the last resolve turned a named-hand carry's yaw over so it leans out on screen
