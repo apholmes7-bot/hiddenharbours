@@ -20,9 +20,9 @@ namespace HiddenHarbours.Art
             ClearTrunks();
             if (Give == null || !Application.isPlaying) return;
             if (s_smooth == null) s_smooth = new PhysicsMaterial2D("Smooth wood") { friction = 0f, bounciness = 0f, hideFlags = HideFlags.DontSave };
-            foreach (var tree in FindObjectsByType<TreeTrunkAnchor>(FindObjectsSortMode.None))
+            foreach (var tree in InThisScene<TreeTrunkAnchor>())
             {
-                if (tree.gameObject.scene != gameObject.scene || !tree.TryGetComponent(out SpriteRenderer sprite) || sprite.sprite == null) continue;
+                if (!tree.TryGetComponent(out SpriteRenderer sprite) || sprite.sprite == null) continue;
                 if (tree.TryGetComponent(out Collider2D own) && !own.isTrigger)
                 {
                     if (own.sharedMaterial == null) own.sharedMaterial = s_smooth;

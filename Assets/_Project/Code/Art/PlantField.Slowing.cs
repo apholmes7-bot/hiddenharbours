@@ -28,9 +28,9 @@ namespace HiddenHarbours.Art
                     Middle = new Vector2(s.X, s.Y + s.Z * HeightProjection + (s.Group != null ? depth * 0.5f : 0f)) });
             }
             if (!Application.isPlaying) return;
-            foreach (var bush in FindObjectsByType<SpriteLightBinder>(FindObjectsSortMode.None))
+            foreach (var bush in InThisScene<SpriteLightBinder>())
             {
-                if (bush.gameObject.scene != gameObject.scene || !bush.TryGetComponent(out SpriteRenderer sprite) || sprite.sprite == null) continue;
+                if (!bush.TryGetComponent(out SpriteRenderer sprite) || sprite.sprite == null) continue;
                 int cut = bush.name.IndexOf('_'); // BeakedHazelnut_2
                 var kind = Give.KindOf(cut > 0 ? bush.name.Substring(0, cut) : bush.name);
                 if (kind == null || !kind.Slows) continue;

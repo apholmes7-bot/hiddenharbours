@@ -21,13 +21,23 @@ namespace HiddenHarbours.Art
         /// <summary>The scene's own bushes that give way.</summary>
         public IEnumerable<SpriteRenderer> SceneBushes { get { foreach (var b in _sceneBushes) yield return b.Sprite; } }
 
+        // What stands in the field's own scene and is switched on; another region's is never looked at.
+        IEnumerable<T> InThisScene<T>() where T : Component
+        {
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+            {
+                if (!root.activeInHierarchy) continue;
+                foreach (T one in root.GetComponentsInChildren<T>()) yield return one;
+            }
+        }
+
         void FindSceneBushes()
         {
             ForgetSceneBushes();
             if (!Application.isPlaying || Give == null || Give.SceneBushes == null || Give.SceneBushes.Length == 0) return;
-            foreach (var binder in FindObjectsByType<SpriteLightBinder>(FindObjectsSortMode.None))
+            foreach (var binder in InThisScene<SpriteLightBinder>())
             {
-                if (binder.gameObject.scene != gameObject.scene || !binder.TryGetComponent(out SpriteRenderer sprite) || sprite.sharedMaterial == null) continue;
+                if (!binder.TryGetComponent(out SpriteRenderer sprite) || sprite.sharedMaterial == null) continue;
                 int cut = binder.name.IndexOf('_'); // BeakedHazelnut_2
                 string key = cut > 0 ? binder.name.Substring(0, cut) : binder.name;
                 var kind = Array.IndexOf(Give.SceneBushes, key) < 0 ? null : Give.KindOf(key);
