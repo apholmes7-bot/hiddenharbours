@@ -9,7 +9,7 @@
 #   usage: tools/gauntlet/pr-gauntlet.sh <pr-number> --base <dir> [options]
 #
 #   --base <dir>        directory holding the STAMPED main run's editmode-results.xml and
-#                       playmode-results.xml (gh run download <run> -n test-results -D <dir>)
+#                       playmode-a/-b-results.xml (gh run download <run> -n test-results -D <dir>)
 #   --base-sha <sha>    the main commit that base was measured on (for the drift warning)
 #   --work <dir>        scratch dir (default: a mktemp dir); the PR's artifact lands in <work>/run
 #   --ack-removed       accept removed test names inside touched classes (after reading them)
@@ -35,8 +35,14 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$PR" ] || { echo "usage: $0 <pr-number> --base <dir> [--base-sha <sha>] [--work <dir>] [--ack-removed] [--merged-ok]" >&2; exit 2; }
-[ -n "$BASE" ] && [ -f "$BASE/editmode-results.xml" ] && [ -f "$BASE/playmode-results.xml" ] \
-  || { echo "--base must hold editmode-results.xml and playmode-results.xml" >&2; exit 2; }
+# The run's PlayMode reports: one file in runs before 2027-01-01, two halves since. Half a report is no report.
+reports() { # <dir> <mode>
+  if [ "$2" = playmode ] && [ -f "$1/playmode-a-results.xml" ] && [ -f "$1/playmode-b-results.xml" ]; then
+    printf '%s\n' "$1/playmode-a-results.xml" "$1/playmode-b-results.xml"
+  elif [ -f "$1/$2-results.xml" ]; then printf '%s\n' "$1/$2-results.xml"; fi
+}
+[ -n "$BASE" ] && [ -n "$(reports "$BASE" editmode)" ] && [ -n "$(reports "$BASE" playmode)" ] \
+  || { echo "--base must hold editmode-results.xml and the PlayMode reports" >&2; exit 2; }
 command -v gh >/dev/null || { echo "gh not on PATH" >&2; exit 2; }
 PY=$(command -v python3 || command -v python) || { echo "python needed for JSON" >&2; exit 2; }
 py() { "$PY" "$@" | tr -d '\r'; }   # Python on Windows prints \r\n even into a pipe; a captured "main\r" is not "main"
@@ -168,9 +174,9 @@ if [ -n "$RUNID" ]; then
   else rm -rf "$RUN"; mkdir -p "$RUN"; gh run download "$RUNID" -n test-results -D "$RUN" >/dev/null 2>&1 || fail "could not download test-results from run $RUNID"; fi
 fi
 cases() { # <dir> <mode> → writes <dir>/<mode>.cases .classes .names
-  local d="$1" m="$2"
-  [ -f "$d/$m-results.xml" ] || { : > "$d/$m.cases"; : > "$d/$m.classes"; : > "$d/$m.names"; return; }
-  [ -s "$d/$m.cases" ] || grep -oE '<test-case [^>]*>' "$d/$m-results.xml" > "$d/$m.cases"
+  local d="$1" m="$2" files; mapfile -t files < <(reports "$d" "$m")
+  [ ${#files[@]} -gt 0 ] || { : > "$d/$m.cases"; : > "$d/$m.classes"; : > "$d/$m.names"; return; }
+  [ -s "$d/$m.cases" ] || grep -ohE '<test-case [^>]*>' "${files[@]}" > "$d/$m.cases"
   [ -s "$d/$m.classes" ] || grep -oE 'classname="[^"]+"' "$d/$m.cases" | sed 's/classname=//;s/"//g' | sort | uniq -c | awk '{print $2" "$1}' > "$d/$m.classes"
   [ -s "$d/$m.names" ] || sed -E 's/.*fullname="([^"]+)".*classname="([^"]+)".*/\2\t\1/' "$d/$m.cases" | sort -u > "$d/$m.names"
 }

@@ -1,6 +1,7 @@
 # Proposal: split the Unity CI critical path
 
-Status: proposal for lead-architect and qa-test. No workflow is changed here.
+Status: the three-job variant was built on 2027-01-01, divided by first letter instead of by the
+manifest below. [The two halves](playmode-time-budget.md#the-two-halves) describes what runs.
 Baseline: `3e7188a426c00dde0b18f94ab9512ea1a2bc0c21`.
 
 ## Evidence and recommendation
