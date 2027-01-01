@@ -162,7 +162,11 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(2, ((IHandsNeeded)pot).HandsNeeded);
             // It lies as it lay until both hands have it; the turning is for a pot in his arms.
             var arms = hands.GetComponent<CarryHands>();
-            for (int i = 0; i < 120 && (i < 2 || arms.TwoHandLoadResting); i++) yield return null;
+            yield return null;
+            yield return null;
+            GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + 5.0);   // the stage holds the clock he lifts by
+            yield return null;
+            yield return null;
             Assert.IsFalse(arms.TwoHandLoadResting, "he has lifted it");
             hands.transform.position = wharf.WorldPosition + new Vector2(1.2f, -2.2f);
             Vector2 me = hands.transform.position;

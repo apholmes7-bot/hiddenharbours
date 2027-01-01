@@ -1620,17 +1620,17 @@ MonoBehaviour:
   _heightTexture: {fileID: 2800000, guid: 17e3ae3656d10f90e104247bdebd77f7, type: 3}
   _heightMin: -13
   _heightMax: 12
-  _detailArray256: {fileID: 2729896900585281598, guid: 9eb63aa02acc68540b3b7a835b4d8d47, type: 3}
+  _detailArray256: {fileID: 2729896900585281598, guid: 9df7595346b23118c2c2240de0985ebb, type: 3}
   _splatA: {fileID: 2800000, guid: 79586f17775f3986290ff6befc0b263d, type: 3}
   _splatB: {fileID: 2800000, guid: 578ea35f702c0d47d59c11d3e290ade0, type: 3}
   _splatC: {fileID: 2800000, guid: 43e4c65f352cabfa7703d81050a0c4d6, type: 3}
   _splatD: {fileID: 2800000, guid: e90c6424590bed42313a196741248ee0, type: 3}
   _splatE: {fileID: 2800000, guid: 724b26d0d61310ef7f1fc4dbff40b2bc, type: 3}
   _splatF: {fileID: 2800000, guid: e6ed09b15eab407a11661aa5cb2463a7, type: 3}
-  _relightNormal: {fileID: -1596345207730608404, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightLight: {fileID: -6137966094195317750, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightDetail: {fileID: -505627373956257286, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightRamp: {fileID: 1993451843571538555, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
+  _relightNormal: {fileID: -1596345207730608404, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightLight: {fileID: -6137966094195317750, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightDetail: {fileID: -505627373956257286, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightRamp: {fileID: 1993451843571538555, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
   _floorPaint: -13
   _floorRipple: -2.2
   _floorSand: 0
@@ -12530,8 +12530,8 @@ MonoBehaviour:
   _lent: 1
   _offerId: 
   _cargoKey: 
-  _instanceId: 
-  _region: 
+  _instanceId: vehicle.finnigans_pickup
+  _region: region.finnigans_landing
   _paint: {fileID: 0}
   _paintKey: 
 --- !u!50 &267226209

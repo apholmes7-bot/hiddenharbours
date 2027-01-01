@@ -264,7 +264,7 @@ namespace HiddenHarbours.Tests.EditMode
             JsonSave save = NewGame();
             HearHerWord(save);
             KeptNightSleep();
-            Assert.IsFalse(save.GetFlag(WeatherTurned), "the demo ends at her word");
+            Assert.IsFalse(save.GetFlag(WeatherTurned), "no morning in the demo opens the sea, however long it goes on");
             Assert.AreEqual(4, Standing(), "the demo's exits stay closed");
         }
     }

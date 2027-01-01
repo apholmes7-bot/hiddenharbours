@@ -11,7 +11,7 @@ namespace HiddenHarbours.Art.Editor
     public sealed class TerrainArrayImporter : ScriptedImporter
     {
         // Increment for packing/decoding/layout semantics, including changes in helper code.
-        public const int Version = 3;
+        public const int Version = 4;
         static readonly string[] CodeDependencies =
         {
             "Assets/_Project/Art/Editor/TerrainArrayImporter.cs",
@@ -20,7 +20,7 @@ namespace HiddenHarbours.Art.Editor
             "Assets/_Project/Code/Art/TerrainSplatSurface.cs",
         };
 
-        [Serializable] class Recipe { public int schemaVersion; public string kind; }
+        [Serializable] class Recipe { public int schemaVersion; public string kind; /* where a file is read from when it does not lie beside the recipe */ public string rest; }
 
         public override void OnImportAsset(AssetImportContext ctx)
         {
@@ -34,8 +34,8 @@ namespace HiddenHarbours.Art.Editor
                     throw new InvalidDataException("expected schemaVersion 1 and kind 'detail' or 'relight'.");
                 string directory = Path.GetDirectoryName(ctx.assetPath).Replace('\\', '/');
                 output = recipe.kind == "detail"
-                    ? new Object[] { TerrainTexArrayBuilder.PackDetail(directory, ctx.DependsOnSourceAsset) }
-                    : TerrainTexArrayBuilder.PackRelight(directory, ctx.DependsOnSourceAsset);
+                    ? new Object[] { TerrainTexArrayBuilder.PackDetail(directory, ctx.DependsOnSourceAsset, recipe.rest) }
+                    : TerrainTexArrayBuilder.PackRelight(directory, ctx.DependsOnSourceAsset, recipe.rest);
                 // Nothing is published until the whole recipe succeeds. Names are stable identifiers.
                 foreach (Object obj in output) ctx.AddObjectToAsset(obj.name, obj);
                 ctx.SetMainObject(output[0]);

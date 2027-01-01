@@ -92,6 +92,9 @@ namespace HiddenHarbours.World
         /// her feet in metres: x to her right, y ahead of her on the ground, z up the screen to her hands. Unused for a
         /// piece nobody carries. Append-only.</summary>
         public Vector3 CarriedOffset;
+
+        /// <summary>How far above the foot of the piece her two hands hold it (metres).</summary>
+        [Min(0f)] public float GripAboveFootMetres;
     }
 
     /// <summary>

@@ -1,3 +1,4 @@
+using System.Collections;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -39,6 +40,7 @@ namespace HiddenHarbours.Vehicles
         private Vector3 _home;
         private Quaternion _homeRotation;
         private bool _hasHome;
+        private SaveData _posedFrom;   // the game she was last put in place from
 
         internal static System.Collections.Generic.IReadOnlyList<ParkedVehicle> Placements => s_enrolled;
         internal RoadBed Bed { get; private set; }
@@ -149,6 +151,21 @@ namespace HiddenHarbours.Vehicles
         }
 
         /// <summary>
+        /// Give her a place in the save: <paramref name="instanceId"/> is her stable world key (append-only, one
+        /// per placement) and <paramref name="region"/> the region she stands in. Never for a machine that runs a
+        /// <see cref="ScheduledTrip"/>, whose place is worked out from the clock.
+        /// </summary>
+        public void ConfigureKeeping(string instanceId, string region)
+        {
+            bool live = Application.isPlaying && isActiveAndEnabled;
+            if (live) StopKeeping();
+            _instanceId = instanceId;
+            _region = region;
+            _hasHome = false;
+            if (live) StartKeeping();
+        }
+
+        /// <summary>
         /// The paint a placement wears: the named one, else a pick from the model's schemes by
         /// (<paramref name="worldSeed"/>, key). Pure, so tests and tools can ask without a scene.
         /// </summary>
@@ -164,6 +181,11 @@ namespace HiddenHarbours.Vehicles
         {
             Skin();
             EventBus.Subscribe<GameLoaded>(RepaintForTheGame);
+            StartKeeping();
+        }
+
+        private void StartKeeping()
+        {
             if (!_drivable || string.IsNullOrEmpty(_instanceId) || string.IsNullOrEmpty(_region)) return;
             if (!_hasHome)
             {
@@ -173,7 +195,19 @@ namespace HiddenHarbours.Vehicles
             }
             EventBus.Subscribe<GameLoaded>(RestorePose);
             EventBus.Subscribe<SaveSnapshotting>(WritePose);
-            if (GameServices.Save?.Current != null) RestorePose(default);
+            SaveData game = GameServices.Save?.Current;
+            if (game != null) Place(fromASave: !ReferenceEquals(_posedFrom, game));
+        }
+
+        private void StopKeeping()
+        {
+            if (!_hasHome) return;
+            // Leaving a region switches its scene off, and she is put back from her row when it is switched on
+            // again: so the row has to hold where she stands now. Only for the game she was placed from: a game
+            // begun or loaded since must not be given another game's parking.
+            if (_posedFrom != null && ReferenceEquals(_posedFrom, GameServices.Save?.Current)) WritePose(default);
+            EventBus.Unsubscribe<GameLoaded>(RestorePose);
+            EventBus.Unsubscribe<SaveSnapshotting>(WritePose);
         }
 
         /// <summary>The world she was painted in at the title may not be the game's: a New Game draws its own
@@ -184,12 +218,25 @@ namespace HiddenHarbours.Vehicles
             if (world != null && world.WorldSeed != _paintSeed && NeedsWorldSeed(_vehicle, _paint)) Skin();
         }
 
-        private void RestorePose(GameLoaded _)
+        private void RestorePose(GameLoaded _) => Place(fromASave: true);
+
+        /// <summary>Put her where the game has her. <paramref name="fromASave"/>: this game is being read, and not
+        /// only walked back into; then she is also asked whether anybody can get to her.</summary>
+        private void Place(bool fromASave)
         {
-            var row = RoadVehicleRows.Find(GameServices.Save?.Current, _instanceId);
+            _posedFrom = GameServices.Save?.Current;
+            var row = RoadVehicleRows.Find(_posedFrom, _instanceId);
             bool here = row != null && row.Region == _region;
             Vector3 at = here ? new Vector3(row.X, row.Y, _home.z) : _home;
             Quaternion angle = here ? Quaternion.Euler(0, 0, row.Bearing) : _homeRotation;
+            StandAt(at, angle);
+            if (here) Controller.ComeInside(_region);   // an older save can hold her past an edge, out of anyone's reach
+            _askReach = here && (fromASave || _askReach);
+            if (_askReach && Application.isPlaying) StartCoroutine(HomeIfOutOfReach());
+        }
+
+        private void StandAt(Vector3 at, Quaternion angle)
+        {
             transform.SetPositionAndRotation(at, angle);
             Controller.SetVehicle(_vehicle);
             var body = GetComponent<Rigidbody2D>();
@@ -197,15 +244,70 @@ namespace HiddenHarbours.Vehicles
             body.rotation = angle.eulerAngles.z;
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0;
-            if (here) Controller.ComeInside(_region);   // an older save can hold her past an edge, out of anyone's reach
+        }
+
+        private bool _askReach;
+
+        /// <summary>A machine that swims, left afloat when the game was quit, lies where nobody can walk to her and
+        /// nobody is aboard any more: she stands at home again. Asked once the region's ground is there and she has
+        /// been brought inside the edge.</summary>
+        private IEnumerator HomeIfOutOfReach()
+        {
+            yield return new WaitForFixedUpdate();
+            if (!_askReach) yield break;
+            _askReach = false;
+            if (!CanBeReachedAtLowWater()) StandAt(_home, _homeRotation);
+        }
+
+        /// <summary>Can anybody stand within reach of one of her doors, at the lowest water the region's tide gives?</summary>
+        private bool CanBeReachedAtLowWater()
+        {
+            ITidalTerrain ground = GameServices.TidalTerrain;
+            IEnvironmentService sea = GameServices.Environment;
+            GameConfig config = GameServices.Config;
+            if (ground == null || sea == null || config == null || Door == null) return true;
+            TideProfile tide = sea.ActiveTideProfile;
+            float lowest = tide.MeanLevel - Mathf.Abs(tide.Amplitude);
+
+            bool OnFootAt(Vector2 at)
+            {
+                IStillWater pond = GameServices.StillWater;
+                float water = pond != null ? StillWaterLevels.Compose(lowest, pond.StillLevelAt(at)) : lowest;
+                float depth = TidalExposure.WaterDepth(water, StandableSurfaces.StandingElevationNow(ground.ElevationAt(at), at));
+                return TidalExposure.IsOnFootTraversable(TidalExposure.BandForDepth(depth, config.WadeDepth, config.SwimLimit));
+            }
+
+            bool OnFootNear(Vector2 door)
+            {
+                if (OnFootAt(door)) return true;
+                const int turns = 16;
+                for (int ring = 1; ring <= 2; ring++)
+                    for (int k = 0; k < turns; k++)
+                    {
+                        float a = k * Mathf.PI * 2f / turns, r = Door.ReachMeters * ring / 2f;
+                        if (OnFootAt(door + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r)) return true;
+                    }
+                return false;
+            }
+
+            return OnFootNear(Door.DoorWorldPosition) || (Door.HasAltDoor && OnFootNear(Door.AltDoorWorldPosition));
         }
 
         internal void WritePose(SaveSnapshotting _)
         {
             if (!_hasHome) return;
             Vector2 at = transform.position;
-            RoadVehicleRows.Write(GameServices.Save?.Current, _instanceId, _region, at.x, at.y, transform.eulerAngles.z);
+            SaveData save = GameServices.Save?.Current;
+            // Never moved: no row, so a placement moved by a later version of the world is still followed.
+            if (AtHome() && RoadVehicleRows.Find(save, _instanceId) == null) return;
+            RoadVehicleRows.Write(save, _instanceId, _region, at.x, at.y, transform.eulerAngles.z);
         }
+
+        private bool AtHome() =>
+            ((Vector2)(transform.position - _home)).sqrMagnitude < HomeToleranceMetres * HomeToleranceMetres
+            && Quaternion.Angle(transform.rotation, _homeRotation) < HomeToleranceDegrees;
+
+        private const float HomeToleranceMetres = 0.01f, HomeToleranceDegrees = 0.1f;
 
         /// <summary>
         /// Install her picture (and her controller, if she is drivable). Idempotent, and safe to
@@ -378,11 +480,7 @@ namespace HiddenHarbours.Vehicles
         private void OnDisable()
         {
             EventBus.Unsubscribe<GameLoaded>(RepaintForTheGame);
-            if (_hasHome)
-            {
-                EventBus.Unsubscribe<GameLoaded>(RestorePose);
-                EventBus.Unsubscribe<SaveSnapshotting>(WritePose);
-            }
+            StopKeeping();
             _seedWait = null;   // Unity stops a disabled behaviour's coroutines; OnEnable starts a fresh wait
             VehicleSkinner.Remove(gameObject);
             _rig = default;

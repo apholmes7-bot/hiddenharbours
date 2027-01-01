@@ -100,6 +100,7 @@ namespace HiddenHarbours.Core
 
             HandSlotRefusal verdict = slots.CanTake(HandSlots.LoadOf(thing), HandSlots.NeedsBothHands(thing));
             return verdict == HandSlotRefusal.None || verdict == HandSlotRefusal.NeedsBothHands
+                   || ToolsOnBack.MakesRoom(hands, HandSlots.LoadOf(thing), HandSlots.NeedsBothHands(thing))
                 ? InteractPriority.Takeable
                 : InteractPriority.Portable;
         }

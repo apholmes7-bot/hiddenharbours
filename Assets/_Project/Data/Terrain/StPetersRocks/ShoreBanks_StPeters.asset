@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78bd3aceb1e89520bd407c723c2e71f1, type: 3}
+  m_Name: ShoreBanks_StPeters
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.ShoreBanksDef
+  Id: shorebanks.st_peters
+  Layout: {fileID: 4900000, guid: 8bea5dab9729aa0c017ba7dda6991f90, type: 3}
+  Pages:
+  - Index: {fileID: 2800000, guid: dc433ed08963f47866b840561b632faa, type: 3}
+    Normal: {fileID: 2800000, guid: 48bb9b1037d89b96c483367766fe2aa8, type: 3}
+    Mask: {fileID: 2800000, guid: 71e6bbfc6b0bf6ea939b9cb8436970a7, type: 3}
+    Colour: {fileID: 2800000, guid: 3155704a1c308d870abd2bccb46b1e59, type: 3}
+  - Index: {fileID: 2800000, guid: 352043598fdf1afdaee2fb59602e475f, type: 3}
+    Normal: {fileID: 2800000, guid: 46e25f447248ad9cb2ae9063850539b8, type: 3}
+    Mask: {fileID: 2800000, guid: 1bd6ceac011f4fe53947f812767ba4d1, type: 3}
+    Colour: {fileID: 2800000, guid: 9c0c2def286042f4fe612d95f02432e6, type: 3}
+  Strips:
+  - Name: RockLip_Away
+    Art: {fileID: 2800000, guid: 3227a208ca773708143677f663909215, type: 3}
+    Texels: {x: 2048, y: 96}
+    LineRow: 26
+  - Name: RockLip_AwayLow
+    Art: {fileID: 2800000, guid: 43bc23b0de83c3a4461020b572022f43, type: 3}
+    Texels: {x: 2048, y: 64}
+    LineRow: 24
+  - Name: TurfLip_Away
+    Art: {fileID: 2800000, guid: c083d40ebe5cd9053942e3dde74a4be2, type: 3}
+    Texels: {x: 2048, y: 96}
+    LineRow: 26
+  - Name: TurfLip_AwayHigh
+    Art: {fileID: 2800000, guid: 122ad6ae0a04c091f66db6fdacc20510, type: 3}
+    Texels: {x: 2048, y: 128}
+    LineRow: 30
+  - Name: TurfLip_AwayLow
+    Art: {fileID: 2800000, guid: baba807164c4f008737e5b0c9d31656a, type: 3}
+    Texels: {x: 2048, y: 64}
+    LineRow: 24
+  - Name: TurfLip_Side
+    Art: {fileID: 2800000, guid: 04fed4f1d1682da6f40f96015b73eb71, type: 3}
+    Texels: {x: 2048, y: 96}
+    LineRow: 26
+  - Name: TurfLip_SideHigh
+    Art: {fileID: 2800000, guid: 5a0ade09d481d86474ce985c5e368165, type: 3}
+    Texels: {x: 2048, y: 128}
+    LineRow: 30
+  - Name: TurfLip_SideLow
+    Art: {fileID: 2800000, guid: 3d4510d326c6bf8e76bc3a0feaf9370b, type: 3}
+    Texels: {x: 2048, y: 64}
+    LineRow: 24
+  RedPalette: {fileID: 2800000, guid: 2d81649f314c8804180926253e3a7152, type: 3}
+  TanPalette: {fileID: 2800000, guid: 9241a58b8f0946dca476a9b6e65aff96, type: 3}
+  FaceMaterial: {fileID: 2100000, guid: c11ff0ace5ba1000000000000000d002, type: 2}
+  LipMaterial: {fileID: 2100000, guid: c11ff0ace5ba1000000000000000d002, type: 2}
+  LeftOut:
+  - the two walls
+  Why: 'The low banks, path steps, brook ledges and turf lips of the redrawn shore. Left out is the pair
+    at the bend of the two walls, which keep their plain bend.'

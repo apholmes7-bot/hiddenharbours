@@ -112,6 +112,40 @@ namespace HiddenHarbours.Tests.PlayMode
                 $"{cam.transform.position}, ortho {cam.orthographicSize:0.00}, aspect {cam.aspect:0.000}.");
         }
 
+        // The row stands in the side lot between the store and the post office (StPetersMachines), noses to the post
+        // office's wall four metres on. A player steers out of there; this rider only knows straight ahead, so she is
+        // turned on her own spot to a way that is open for the whole ride. Down to the street is asked first.
+        static void FaceTheOpenWay(GameObject quad)
+        {
+            const float HalfBody = 0.8f, Beyond = 2f;
+            var body = quad.GetComponent<Rigidbody2D>();
+            var solids = new ContactFilter2D { useTriggers = false };
+            var hits = new List<RaycastHit2D>();
+            string tried = "";
+            foreach (float turn in new[] { 180f, 135f, 225f, 0f, 45f, 315f, 90f, 270f })
+            {
+                Quaternion facing = Quaternion.Euler(0f, 0f, turn);
+                hits.Clear();
+                Physics2D.CircleCast(body.position, HalfBody, facing * Vector2.up, solids, hits, RideMetres + Beyond);
+                hits.RemoveAll(h => h.collider.transform.IsChildOf(quad.transform) || h.collider.GetComponentInParent<PlayerDrivePresenter>() != null);
+                if (hits.Count > 0) { tried += $"\n  {turn}: {hits[0].collider.transform.parent?.name}/{hits[0].collider.name} after {hits[0].distance:0.0} m"; continue; }
+                quad.transform.rotation = facing;
+                body.rotation = turn;
+                Physics2D.SyncTransforms();
+                Debug.Log($"[{PlateDir}] turned to {turn} degrees, open for {RideMetres + Beyond} m");
+                return;
+            }
+            Assert.Fail($"no way out of the side lot is open for {RideMetres + Beyond} m:{tried}");
+        }
+
+        static string Touching(GameObject machine)
+        {
+            var contacts = new List<ContactPoint2D>();
+            machine.GetComponent<Rigidbody2D>().GetContacts(contacts);
+            return contacts.Count == 0 ? "nothing"
+                : $"{contacts[0].collider.transform.parent?.name}/{contacts[0].collider.name} at {contacts[0].point}";
+        }
+
         // =============================================================================================
         //  THE PLATES
         // =============================================================================================
@@ -234,6 +268,9 @@ namespace HiddenHarbours.Tests.PlayMode
                       $"environment={(GameServices.Environment == null ? "NONE" : GameServices.Environment.GetType().Name)}, " +
                       $"clock={(GameServices.Clock == null ? "NONE" : GameServices.Clock.TotalSeconds.ToString("0.0"))}");
 
+            FaceTheOpenWay(quadGo);
+            yield return new WaitForFixedUpdate();
+
             float odometerAt = controller.OdometerMeters;
             _held.Set(1f, 0f, false);
             int steps = 0;
@@ -250,6 +287,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             _held.Set(0f, 0f, false);
             float rode = controller.OdometerMeters - odometerAt;
+            string touched = Touching(quadGo);
 
             // ⭐ SHE IS ON THE SADDLE — the claim the plate makes, asserted against the machine's OWN live
             // seat rather than against her root. Nothing here asks about her HANDS: the drive clip's reach
@@ -291,7 +329,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(rode, Is.GreaterThanOrEqualTo(RideMetres - 0.5f),
                 $"⚠️ SHE DID NOT RIDE. {steps} physics steps at full throttle covered {rode:0.##} m in " +
                 "the COMMITTED St Peters — while the same machine rides 30 m in a fixture-built scene " +
-                "(AtvPlayerRidePlayTests). That difference is the finding, not this fixture: #774 says " +
+                "(AtvPlayerRidePlayTests). She touches: {touched}. That difference is the finding, not this fixture: #774 says " +
                 "the player can ride one, and in the region she is actually in she cannot.");
         }
     }

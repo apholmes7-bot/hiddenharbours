@@ -15,15 +15,17 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
     /// The way into the game with a gamepad and nothing else: the title page, the character and her name, the
-    /// captain's talk, the lesson's rod, a fish, the ice, and home to the wharf. No key and no mouse exists for
-    /// these cases to touch: every press is the virtual pad's.
+    /// captain's talk, the lesson's rod, a fish, the ice, and home to the wharf. No mouse exists for these cases to
+    /// touch, and a key only in the one that says so: every other press is the virtual pad's.
     /// </summary>
     public class GamepadOpeningPlayTests
     {
         private Gamepad _pad;
+        private Keyboard _keys;
         private GamepadState _now;
         private InputSettings _was, _test;
         private string _path, _previousPath, _hint;
+        private bool _intoHisBucket;
         private SaveService _save;
 
         [UnitySetUp]
@@ -46,6 +48,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _pad.MakeCurrent();
             _now = default;
             _hint = null;
+            _intoHisBucket = false;
             EventBus.Subscribe<ArrivalLessonHint>(OnHint);
             yield return null;
         }
@@ -56,6 +59,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.captureDeltaTime = 0f;
             EventBus.Unsubscribe<ArrivalLessonHint>(OnHint);
             InputSystem.RemoveDevice(_pad);
+            if (_keys != null) InputSystem.RemoveDevice(_keys);
+            _keys = null;
             InputSystem.settings = _was;
             Object.Destroy(_test);
             ActiveControlDevice.Reset();
@@ -150,8 +155,59 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(ControlDevice.Gamepad, ActiveControlDevice.Current);
         }
 
+        /// <summary>Whoever goes on pressing E while the fish is in hand still sees it go on the ice.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator TheLessonsFish_WithTheKeyPressedOverAndOver()
+        {
+            yield return LessonToTheIce(byKey: true);
+        }
+
+        /// <summary>However the fish came into the player's own bucket, the lesson has it out again and onto the ice.</summary>
+        [UnityTest, Timeout(300_000)]
+        public IEnumerator TheLessonsFish_OutOfHisOwnBucketAgain()
+        {
+            _intoHisBucket = true;
+            yield return LessonToTheIce(byKey: false);
+            Assert.IsFalse(_intoHisBucket, "the fish was put in his bucket on the way");
+        }
+
+        private IEnumerator PressE()
+        {
+            _keys ??= InputSystem.AddDevice<Keyboard>();
+            InputSystem.QueueStateEvent(_keys, new KeyboardState(Key.E));
+            yield return Frames(2);
+            InputSystem.QueueStateEvent(_keys, new KeyboardState());
+            yield return Frames(3);
+        }
+
         [UnityTest, Timeout(600_000)]
         public IEnumerator TheLessonsFish_AndHomeToTheWharf()
+        {
+            yield return LessonToTheIce(byKey: false);
+
+            float until = Time.time + 900f;
+            var switcher = Object.FindFirstObjectByType<HiddenHarbours.Player.ControlSwitcher>();
+            while (Time.time < until && !(SceneManager.GetActiveScene().name == "StPeters" && !GameServices.OpeningCinematicRunning
+                   && !(ArrivalOpening.SeaJourney != null && ArrivalOpening.SeaJourney.IsAtSea)
+                   && switcher != null && switcher.isActiveAndEnabled && switcher.Mode == ControlMode.OnFoot))
+            {
+                if (SceneManager.GetActiveScene().name == "StPeters") yield return Press(GamepadButton.South);
+                yield return Frames(10);
+                if (switcher == null) switcher = Object.FindFirstObjectByType<HiddenHarbours.Player.ControlSwitcher>();
+            }
+            Assert.AreEqual("StPeters", SceneManager.GetActiveScene().name, "home to St Peters");
+            Assert.IsTrue(switcher != null && switcher.Mode == ControlMode.OnFoot, "and ashore on his own feet");
+            Vector2 at = GameServices.PlayerTransform.position;
+            _now.leftStick = Vector2.down;
+            Send();
+            yield return Frames(45);
+            _now.leftStick = Vector2.zero;
+            Send();
+            Debug.Log($"[pad opening] ashore at {at}, walked to {(Vector2)GameServices.PlayerTransform.position}");
+            Assert.AreEqual(ControlDevice.Gamepad, ActiveControlDevice.Current);
+        }
+
+        private IEnumerator LessonToTheIce(bool byKey)
         {
             yield return TitleToCreator();
             CharacterCreatorOpener.Model.Cancel();   // the character has a case of its own
@@ -169,6 +225,11 @@ namespace HiddenHarbours.Tests.PlayMode
                    && sea.Lesson != ArrivalOpening.LessonStep.None)
             {
                 frame++;
+                if (_intoHisBucket && GameServices.CatchHands is HiddenHarbours.Player.CarryHands hands && hands.TryPeekHand(out _))
+                {
+                    _intoHisBucket = false;
+                    Assert.IsTrue(hands.TryGiveCatchTo(hands.GetComponent<HiddenHarbours.Player.ClamBucket>()), "into his own bucket");
+                }
                 sawRod |= _hint != null && _hint.Contains("Press A to take");
                 sawCast |= _hint != null && _hint.Contains("Hold RT");
                 sawStow |= _hint != null && _hint.Contains("Press A to put");
@@ -204,32 +265,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 else
                 {
                     _now.rightTrigger = 0f;
-                    yield return Press(GamepadButton.South);
+                    if (byKey && sea.Lesson == ArrivalOpening.LessonStep.Bucket) yield return PressE();
+                    else yield return Press(GamepadButton.South);
                 }
             }
             Assert.IsTrue(sawRod && sawCast && sawStow, $"the lesson names the pad's buttons (rod {sawRod}, cast {sawCast}, ice {sawStow}); last: {_hint}");
             Assert.AreEqual(1, sea.OnIce, "one fish on ice");
-
-            until = Time.time + 900f;
-            var switcher = Object.FindFirstObjectByType<HiddenHarbours.Player.ControlSwitcher>();
-            while (Time.time < until && !(SceneManager.GetActiveScene().name == "StPeters" && !GameServices.OpeningCinematicRunning
-                   && !(ArrivalOpening.SeaJourney != null && ArrivalOpening.SeaJourney.IsAtSea)
-                   && switcher != null && switcher.isActiveAndEnabled && switcher.Mode == ControlMode.OnFoot))
-            {
-                if (SceneManager.GetActiveScene().name == "StPeters") yield return Press(GamepadButton.South);
-                yield return Frames(10);
-                if (switcher == null) switcher = Object.FindFirstObjectByType<HiddenHarbours.Player.ControlSwitcher>();
-            }
-            Assert.AreEqual("StPeters", SceneManager.GetActiveScene().name, "home to St Peters");
-            Assert.IsTrue(switcher != null && switcher.Mode == ControlMode.OnFoot, "and ashore on his own feet");
-            Vector2 at = GameServices.PlayerTransform.position;
-            _now.leftStick = Vector2.down;
-            Send();
-            yield return Frames(45);
-            _now.leftStick = Vector2.zero;
-            Send();
-            Debug.Log($"[pad opening] ashore at {at}, walked to {(Vector2)GameServices.PlayerTransform.position}");
-            Assert.AreEqual(ControlDevice.Gamepad, ActiveControlDevice.Current);
         }
     }
 }

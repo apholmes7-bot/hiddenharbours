@@ -13,45 +13,40 @@ MonoBehaviour:
   m_Name: Wall_092
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_092
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_093
   Rock: sandstone
   Class: 3
   Aspect: SE
-  Batter: wall
+  Batter: steep
   Brow:
-  - {x: 187.76364, y: 42.13838}
-  - {x: 187.94743, y: 42.26435}
-  - {x: 188.20682, y: 42.25}
-  - {x: 188.45682, y: 42.25}
-  - {x: 188.70682, y: 42.25}
+  - {x: 193.19727, y: 45.098507}
+  - {x: 192.98853, y: 44.964333}
+  - {x: 192.7602, y: 44.825596}
+  - {x: 192.5581, y: 44.694607}
   Toe:
-  - {x: 188.03969, y: 41.22937}
-  - {x: 188.25594, y: 41.636}
-  - {x: 188.5411, y: 41.751747}
-  - {x: 188.82755, y: 41.716084}
-  - {x: 188.93387, y: 41.74905}
+  - {x: 193.88911, y: 43.61309}
+  - {x: 193.66911, y: 43.50309}
+  - {x: 193.44246, y: 43.422077}
+  - {x: 193.21124, y: 43.31149}
   DropMetres:
-  - 10.369757
-  - 10.365609
-  - 10.31024
-  - 10.377687
-  - 10.388509
+  - 10.544775
+  - 10.52137
+  - 10.46653
+  - 10.424236
   ToeElevations:
-  - 0.5672688
-  - 0.63437593
-  - 0.6897449
-  - 0.62229687
-  - 0.61147606
+  - 0.45537797
+  - 0.4787828
+  - 0.5336229
+  - 0.57591635
+  TextureBrow: []
   Stations:
-  - 103
-  - 104
-  - 105
-  - 106
-  - 107
+  - 124
+  - 125
+  - 126
+  - 127
   BrowFrom:
-  - 1
   - 1
   - 1
   - 1
@@ -61,12 +56,11 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'SE wall: a new face: no St Peters wall wears SE wall'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 103 to 107; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 124 to 127 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

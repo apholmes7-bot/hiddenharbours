@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f01a5341d74ecbb00604414e138017, type: 3}
+  m_Name: IceBag
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.SupplyBagDef
+  Id: supply_bag.ice
+  SupplyId: supply.ice
+  Held:
+  - {fileID: 37975285752607132, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 25561897820836251, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 64781279482567051, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 56850954280182916, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 12426824642385743, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 24643992149129953, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 41776951912162693, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 50252022009089980, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  Tipping:
+  - {fileID: 40059117943155890, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 51448035799970022, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 24580541843457178, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 6864578194669788, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 28215800667186905, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 59106307766579941, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 8714344035363852, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 8638056132793552, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 31255423264368905, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 10146991011699503, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 52507233664416742, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 64966513661157537, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 6333965225126952, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 32177494554619116, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 55819620737765291, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 12280668559966708, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 34500922870463612, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 40899617095434, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 69475806813543531, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 48212328838505300, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 44599600404874725, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 1197509141733533, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 71440832917378212, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 22058431806677665, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 48342987700287706, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 64840020522578285, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 65235326856989238, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 52965672149535199, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 52889882975976946, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 1796958560585022, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 13826452258480477, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 45036759867586915, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  Falling:
+  - {fileID: 16667999349839806, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 46987128922633701, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 39973898461632886, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 11415218953547946, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 23288973851039170, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 38125162845243351, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 68062310213311284, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 27567358207669241, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 63586234219842758, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 41708733412207089, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 21470421665198404, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 60107057519419892, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 13380390771040052, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 9317449673954285, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 40820493052748682, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  - {fileID: 29601637183503621, guid: 4a7ea4e48f6c4f8e80991d4f5cd5c54e, type: 3}
+  TipSeconds: 0.5
+  FallsFromSeconds: 0.125
+  FallsUntilSeconds: 0.375
+  PickUpReachMeters: 1.2
+  TakeLabel: Take out a bag of ice
+  PickUpLabel: Pick up the bag of ice
+  SetDownLabel: Set down the bag of ice
+  PourLabel: Pour in a bag of ice
+  NotWithHimNote: Your ice is in the gear locker. Carry a bag of it here.
+  FullNote: The box is full of ice.
+  LidOnNote: The lid is on. Set the ice down and take it off.
+  PouredNote: You pour the ice in.

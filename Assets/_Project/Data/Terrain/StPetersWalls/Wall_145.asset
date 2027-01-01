@@ -13,58 +13,35 @@ MonoBehaviour:
   m_Name: Wall_145
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_145
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_146
   Rock: sandstone
   Class: 3
   Aspect: E
-  Batter: wall
+  Batter: steep
   Brow:
-  - {x: 217.75, y: 58.850224}
-  - {x: 217.75, y: 59.100224}
-  - {x: 217.75, y: 59.350224}
-  - {x: 217.75, y: 59.600224}
-  - {x: 217.75, y: 59.850224}
-  - {x: 217.75, y: 60.100224}
-  - {x: 217.75, y: 60.350224}
+  - {x: 217.67058, y: 60.099037}
+  - {x: 217.59282, y: 59.85656}
+  - {x: 217.52487, y: 59.615948}
   Toe:
-  - {x: 218.27626, y: 58.690403}
-  - {x: 218.27626, y: 58.940403}
-  - {x: 218.2884, y: 59.237907}
-  - {x: 218.2982, y: 59.555843}
-  - {x: 218.2493, y: 59.876564}
-  - {x: 218.29068, y: 60.20105}
-  - {x: 218.2765, y: 60.509266}
+  - {x: 218.77515, y: 59.76476}
+  - {x: 218.72418, y: 59.51862}
+  - {x: 218.67334, y: 59.272896}
   DropMetres:
-  - 10.349105
-  - 10.341354
-  - 10.335654
-  - 10.273912
-  - 10.162758
-  - 10.119766
-  - 10.146884
+  - 10.465081
+  - 10.459829
+  - 10.452965
   ToeElevations:
-  - 0.6508799
-  - 0.65863043
-  - 0.6643305
-  - 0.72607243
-  - 0.83722645
-  - 0.8802186
-  - 0.8531011
+  - 0.5350713
+  - 0.54032326
+  - 0.54718786
+  TextureBrow: []
   Stations:
-  - 272
-  - 273
-  - 274
-  - 275
-  - 276
-  - 277
-  - 278
+  - 1
+  - 2
+  - 3
   BrowFrom:
-  - 1
-  - 1
-  - 1
-  - 1
   - 1
   - 1
   - 1
@@ -72,15 +49,11 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  - 1
-  - 1
-  - 1
-  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'E wall: a new face: no St Peters wall wears E wall'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 272 to 278; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 1 to 3 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

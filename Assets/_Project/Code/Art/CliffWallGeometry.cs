@@ -306,6 +306,77 @@ namespace HiddenHarbours.Art
             return reach;
         }
 
+        /// <summary>Where pieces stand on a run's two open ends, for one chunk of it. The stop is measured along the brow
+        /// from the open end (<see cref="FromStart"/>, <see cref="FromEnd"/>, NaN where no piece stands there), and so is
+        /// this chunk's own near station (<see cref="StartDistance"/>, <see cref="EndDistance"/>).</summary>
+        public struct RunStops
+        {
+            public float FromStart, StartDistance, FromEnd, EndDistance;
+        }
+
+        public static RunStops NoStops => new RunStops { FromStart = float.NaN, FromEnd = float.NaN };
+
+        /// <summary>A stop belongs to an open end that lies no farther than this (m) along the run from it.</summary>
+        public const float StopReachMetres = 16f;
+
+        /// <summary>A stop lies on the brow line within this (m).</summary>
+        public const float StopOnLineMetres = 0.5f;
+
+        /// <summary>The stops on the open ends of chunk <paramref name="me"/>'s run. Read from the brow lines and the
+        /// list of stops alone, so every chunk of a run agrees.</summary>
+        public static RunStops StopsOf(IReadOnlyList<Vector2[]> brows, int me, IReadOnlyList<Vector2> stops)
+        {
+            RunStops r = NoStops;
+            if (stops == null || stops.Count == 0 || brows == null || me < 0 || me >= brows.Count || !Usable(brows[me])) return r;
+            for (int side = 0; side < 2; side++)
+            {
+                bool start = side == 0;
+                // Out to this side's open end, summing the chunks between.
+                int end = me;
+                float mine = 0f;
+                bool ring = false;
+                for (int guard = 0; guard < brows.Count; guard++)
+                {
+                    int next = start ? JoinedBefore(brows, end) : JoinedAfter(brows, end);
+                    if (next < 0) break;
+                    if (next == me) { ring = true; break; }
+                    mine += BrowLengthMetres(brows[next]);
+                    end = next;
+                }
+                if (ring) continue;
+                // Back in from that end, along the run, looking for a stop on the line.
+                float dist = 0f, found = float.NaN;
+                for (int cur = end, guard = 0; cur >= 0 && guard <= brows.Count && dist < StopReachMetres && float.IsNaN(found); guard++)
+                {
+                    Vector2[] b = brows[cur];
+                    for (int k = 0; k + 1 < b.Length && float.IsNaN(found); k++)
+                    {
+                        int i = start ? k : b.Length - 1 - k, j = start ? k + 1 : b.Length - 2 - k;
+                        Vector2 seg = b[j] - b[i];
+                        float len = seg.magnitude;
+                        foreach (Vector2 p in stops)
+                        {
+                            float u = len > 1e-6f ? Mathf.Clamp01(Vector2.Dot(p - b[i], seg) / (len * len)) : 0f;
+                            if (Vector2.Distance(p, b[i] + seg * u) > StopOnLineMetres) continue;
+                            // The nearest point on the line, not the first that comes close.
+                            bool nearer = k + 2 < b.Length &&
+                                          Vector2.Distance(p, b[start ? k + 2 : b.Length - 3 - k]) < Vector2.Distance(p, b[j]);
+                            if (u >= 1f && nearer) continue;
+                            found = dist + len * u;
+                            break;
+                        }
+                        dist += len;
+                    }
+                    cur = start ? JoinedAfter(brows, cur) : JoinedBefore(brows, cur);
+                    if (cur == end) break;
+                }
+                if (float.IsNaN(found)) continue;
+                if (start) { r.FromStart = found; r.StartDistance = mine; }
+                else { r.FromEnd = found; r.EndDistance = mine; }
+            }
+            return r;
+        }
+
         static bool Usable(Vector2[] brow) => brow != null && brow.Length >= 2;
 
         static float DropAt(IReadOnlyList<float[]> drops, int chunk, int station)
