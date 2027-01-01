@@ -143,7 +143,7 @@ Empty (`null`) means not set.
 
 ## The four key scenes (sheet 05)
 - 25 x 14 m of picture at 32 pixels a metre, made only of the sheets here, the game's own people and the land plants.
-- **Snow:** every piece turns white from its own `_snow` sheet, and it reads well on all of them. Snow on the ground and the winter plants come from the kits already in the game.
+- **Snow:** every piece turns white from its own `_snow` sheet, and it reads well on those in the scene. Only these were looked at, at one heading; the net rail, tool rack, work bench, selling goods and the cleared things were not. Snow on the ground and the winter plants come from the kits already in the game.
 - **Dew** is a stand-in: fish and grass are made one flat step paler, the lightest tones two. No sheet holds it. The game's own wet look can take its place.
 - **The selling table hides its seller:** the awning covers whoever stands behind it, so let the seller stand at its end, as in the picture: 1.45 m west of its middle and 0.35 m in front, facing east.
 - **Lamplight on snow** needs to be weaker and warmer than on grass, or the snow burns out to plain white.
