@@ -1,0 +1,12 @@
+'use strict';
+/* apng.cjs: pictures of one size as one moving PNG, for the review sheets only. A viewer that cannot play it shows the first picture.
+   Up to 256 colours, one byte a pixel; each later frame keeps only the box that changed. */
+const zlib = require('zlib'), T = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc = (b) => { let c = 0xffffffff; for (const v of b) c = T[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const chunk = (t, d) => { const o = Buffer.alloc(12 + d.length); o.writeUInt32BE(d.length, 0); o.write(t, 4, 'latin1'); d.copy(o, 8); o.writeUInt32BE(crc(o.subarray(4, 8 + d.length)), 8 + d.length); return o; }, u32 = (...v) => { const b = Buffer.alloc(v.length * 4); v.forEach((x, i) => b.writeUInt32BE(x, i * 4)); return b; };
+module.exports = (frames, ms) => { const { w, h } = frames[0], pal = new Map(), idx = frames.map((f) => { const p = Buffer.alloc(w * h); for (let i = 0; i < w * h; i++) { const c = f.rgba[i * 4] << 16 | f.rgba[i * 4 + 1] << 8 | f.rgba[i * 4 + 2]; let k = pal.get(c); if (k == null) { k = pal.size; if (k > 255) throw new Error('more than 256 colours'); pal.set(c, k); } p[i] = k; } return p; });
+  const cut = (p, x, y, a, b) => { const o = Buffer.alloc(b * (a + 1)); for (let r = 0; r < b; r++) p.copy(o, r * (a + 1) + 1, (y + r) * w + x, (y + r) * w + x + a); return zlib.deflateSync(o, { level: 9 }); }; let seq = 0;
+  const fc = (a, b, x, y) => { const e = Buffer.alloc(6); e.writeUInt16BE(ms, 0); e.writeUInt16BE(1000, 2); return chunk('fcTL', Buffer.concat([u32(seq++, a, b, x, y), e])); }, P = Buffer.alloc(pal.size * 3); [...pal.keys()].forEach((c, i) => P.writeUIntBE(c, i * 3, 3));
+  const out = [Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', Buffer.concat([u32(w, h), Buffer.from([8, 3, 0, 0, 0])])), chunk('acTL', u32(frames.length, 0)), chunk('PLTE', P), fc(w, h, 0, 0), chunk('IDAT', cut(idx[0], 0, 0, w, h))];
+  for (let k = 1; k < idx.length; k++) { let a = w, b = -1, c = h, d = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (idx[k][y * w + x] !== idx[k - 1][y * w + x]) { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; d = y; } if (b < 0) { a = c = b = d = 0; } out.push(fc(b - a + 1, d - c + 1, a, c), chunk('fdAT', Buffer.concat([u32(seq++), cut(idx[k], a, c, b - a + 1, d - c + 1)]))); }
+  out.push(chunk('IEND', Buffer.alloc(0))); return Buffer.concat(out); };

@@ -1,0 +1,17 @@
+'use strict';
+/* walk.cjs: who can get where in the room. Every solid footprint is a box; a person is a circle of 0.2 m; steps of 0.1 m, slant ones too. */
+const { SF } = require('./room.cjs'), R = 0.2, G = 0.1;
+const boxOf = ([key, e, n, h, o]) => { const f = SF.foot(key, o), M = SF.PIECES[key], a = (h || 0) * Math.PI / 4, w = Math.abs(f[0] * Math.cos(a)) + Math.abs(f[1] * Math.sin(a)), d = Math.abs(f[0] * Math.sin(a)) + Math.abs(f[1] * Math.cos(a)); return { key, solid: M.walk === 'solid' && M.mount === 'ground', b: [e - w / 2, e + w / 2, n - d / 2, n + d / 2] }; };
+const rowsOf = (t) => t.rows.map(([k, e, n, h, o]) => [k, t.e + e, t.n + n, h, o]);
+const solids = (P, tables) => P.FIXED.concat(...tables.map(rowsOf)).map(boxOf).filter((q) => q.solid);
+const hits = (S, e, n, r) => S.find((q) => { const x = Math.max(q.b[0] - e, 0, e - q.b[1]), y = Math.max(q.b[2] - n, 0, n - q.b[3]); return Math.hypot(x, y) < r - 1e-9; });
+/* metres walked from one point to every other: a map, or Infinity where nobody gets */
+function field(S, from, r0) { const R = r0 || 0.2; const W = 60, H = 72, at = (e, n) => [Math.round((e + 2.95) / G), Math.round((n + 3.55) / G)], d = new Float64Array(W * H).fill(Infinity), ok = new Uint8Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const e = -2.95 + i * G, n = -3.55 + j * G; ok[j * W + i] = Math.abs(e) <= 2.95 - R + 1e-9 && Math.abs(n) <= 3.55 - R + 1e-9 && !hits(S, e, n, R) ? 1 : 0; }
+  const [a, b] = at(...from), q = [[0, b * W + a]]; if (!ok[b * W + a]) return () => Infinity; d[b * W + a] = 0; while (q.length) { let m = 0; for (let k = 1; k < q.length; k++) if (q[k][0] < q[m][0]) m = k; const [v, i] = q.splice(m, 1)[0]; if (v > d[i]) continue; const x = i % W, y = i / W | 0; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const X = x + dx, Y = y + dy, k = Y * W + X, t = v + Math.hypot(dx, dy) * G; if ((dx || dy) && X >= 0 && Y >= 0 && X < W && Y < H && ok[k] && t < d[k] - 1e-9) { d[k] = t; q.push([t, k]); } } }
+  /* near: a seat is reached when one stands within reach of it */
+  return (e, n, reach) => { let best = Infinity; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = -2.95 + i * G, y = -3.55 + j * G; if (Math.hypot(x - e, y - n) <= (reach || 0.08) + 1e-9) best = Math.min(best, d[j * W + i]); } return best; }; }
+/* the narrowest place on the best way between two points, in metres: how wide a body still gets through */
+function lane(S, from, to) { let w = 0; for (let r = 0.2; r <= 0.6; r += 0.05) if (field(S, from, r)(to[0], to[1], 0.35) < Infinity) w = 2 * r; return +w.toFixed(1); }
+/* what each square of the floor is used for: row 0 is by the street */
+function squares(P, tables) { const T = tables || Object.values(P.TABLES), S = P.FIXED.map(boxOf).filter((q) => q.solid), o = []; for (let r = 0; r < P.GRID.rows; r++) { o.push([]); for (let c = 0; c < P.GRID.cols; c++) { const [e, n] = P.mid(c, r); let u = 'free'; if (S.some((q) => Math.min(q.b[1], e + 0.5) - Math.max(q.b[0], e - 0.5) > 0.15 && Math.min(q.b[3], n + 0.5) - Math.max(q.b[2], n - 0.5) > 0.15)) u = 'fixed'; for (const t of T) if (Math.abs(e - t.e) < t.squares[0] / 2 && Math.abs(n - t.n) < t.squares[1] / 2) u = u === 'fixed' ? 'clash' : 'table'; if (c === 4 && r === 0) u = u === 'free' ? 'door' : 'clash'; o[r].push(u); } } return o; }
+module.exports = { boxOf, solids, hits, field, lane, squares, R };
