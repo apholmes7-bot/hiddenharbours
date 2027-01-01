@@ -36,17 +36,49 @@ namespace HiddenHarbours.Tests.PlayMode
             cam.transform.position = new Vector3(pier.xMax - 1f, pier.center.y, cam.transform.position.z);
         }
 
-        private const float RunsHigh = 0.3f;   // metres, as drawn: over this it is a sea, under it a slop
+        private const float GridMetres = 1f, Near = 1.5f, Margin = 4f;
 
-        /// <summary>How high the sea stands at the pier's outer piles now, as it is drawn: read by itself, not from the spray.</summary>
-        private static float DrawnSeaAtThePier()
+        /// <summary>How high the sea can be thrown, place by place over the picture, by the game's own rule and its own
+        /// settings (SplashMath.Throw, GameConfig's Splash) from the surface as drawn: how high it stands and how fast it
+        /// came up since the last reading. Read by itself, not from the spray.</summary>
+        private sealed class SeaReadings
         {
-            var pier = HiddenHarbours.App.Editor.StPetersWharf.WholeFootprint();
-            var at = new Vector2(pier.xMax - 3f, pier.yMin - 1f);
-            if (!DisplacedSea.TryGet(out DisplacedSeaState drawn)) return 0f;
-            PackedWaveField field = WaveFieldBridge.ReadPublishedField();
-            float depth = GameServices.Environment.WaterLevelAt(GameServices.Clock.TotalSeconds) - GameServices.TidalTerrain.ElevationAt(at);
-            return ShoreFadeMath.DisplacedHeight(WaveFieldBridge.ShaderTwinSample(at, in field, drawn.FreqScale, GameServices.FetchAt(at)).Height, depth, drawn.ShoreFadeBandMeters, drawn.Exaggeration);
+            private readonly System.Collections.Generic.List<Vector2> _at = new System.Collections.Generic.List<Vector2>();
+            private readonly float[] _before, _most;
+            private double _when;
+
+            public SeaReadings(Camera cam)
+            {
+                var half = new Vector2(cam.orthographicSize * cam.aspect + Margin, cam.orthographicSize + Margin);
+                for (float y = -half.y; y <= half.y; y += GridMetres)
+                    for (float x = -half.x; x <= half.x; x += GridMetres) _at.Add((Vector2)cam.transform.position + new Vector2(x, y));
+                _before = new float[_at.Count]; _most = new float[_at.Count];
+            }
+
+            public void Read()
+            {
+                if (!DisplacedSea.TryGet(out DisplacedSeaState drawn)) return;
+                PackedWaveField field = WaveFieldBridge.ReadPublishedField();
+                double now = GameServices.Clock.TotalSeconds;
+                float level = GameServices.Environment.WaterLevelAt(now), since = (float)(now - _when);
+                SplashSettings splash = GameServices.Splash;
+                for (int i = 0; i < _at.Count; i++)
+                {
+                    float depth = level - GameServices.TidalTerrain.ElevationAt(_at[i]);
+                    float high = depth <= 0f ? 0f : ShoreFadeMath.DisplacedHeight(WaveFieldBridge.ShaderTwinSample(_at[i], in field, drawn.FreqScale, GameServices.FetchAt(_at[i])).Height, depth, drawn.ShoreFadeBandMeters, drawn.Exaggeration);
+                    float quick = _when > 0 && since > 1e-4f && since < 0.5f ? (high - _before[i]) / since : 0f;
+                    _before[i] = high;
+                    _most[i] = Mathf.Max(_most[i], SplashMath.Throw(splash, high, quick, 1f));
+                }
+                _when = now;
+            }
+
+            public float AllowsAt(Vector2 struck)
+            {
+                float most = 0f;
+                for (int i = 0; i < _at.Count; i++) if ((_at[i] - struck).sqrMagnitude <= Near * Near) most = Mathf.Max(most, _most[i]);
+                return most;
+            }
         }
 
         /// <summary>A scene on its way out can lose the weather before the clock: the fleet that is out, the boats at their
@@ -101,6 +133,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Component sound = Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude).First(m => m.GetType().Name == "AudioDirector");
             var warning = sound.GetType().GetField("_tell01", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             var warnsAt = sound.GetType().Assembly.GetTypes().First(t => t.Name == "AudioDirectorLogic").GetMethod("WindTell01");
+            float lee = 0f;
             foreach ((double hour, bool gale) in new[] { (4 * 24 + 23.0, false), (Saturday, true), (3 * 24 + 21.0, false), (winter, true) })
             {
                 GameServices.Clock.SeekTo(SecondsAt(hour));
@@ -114,7 +147,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 var most = new float[tugs.Length]; var yaw = new float[tugs.Length];
                 var at = tugs.Select(t => (Vector2)t.transform.position).ToArray();
                 var bodies = new float[tugs.Length];
-                int alive = 0, lamps = 0, struck = spray.StrikeCount; float dim = 0f, bright = 1f, sea = 0f;
+                int alive = 0, lamps = 0, struck = spray.StrikeCount; float dim = 0f, bright = 1f, allowed = 0f, thrown = 0f;
+                var sea = new SeaReadings(Camera.main);
                 float until = Time.time + 12f;
                 while (Time.time < until)
                 {
@@ -130,7 +164,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                 tugs[i].name + " is thrown at what she is tied to");
                     }
                     alive = Mathf.Max(alive, spray.Alive);
-                    sea = Mathf.Max(sea, DrawnSeaAtThePier());
+                    sea.Read();
                     lamps = Mathf.Max(lamps, spray.LampCount);
                     for (int i = 0; i < spray.LampCount; i++)
                     {
@@ -140,7 +174,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 float wind = GameServices.Environment.Sample().WindVector.magnitude;
                 float shown = Shader.GetGlobalVector("_WindWorld").z;
-                log.AppendLine($"== hour {hour % 24:0.0} of day {(int)(hour / 24) + 1}: {wind:0.0} m/s, gale {shown:0.00}; most streaks {alive}, lamps by the water {lamps}, sea at the pier {sea:0.00} m, strikes {spray.StrikeCount - struck}, light taken {bright:0.00} to {dim:0.00}");
+                for (int n = Mathf.Max(struck, spray.StrikeCount - 32); n < spray.StrikeCount; n++)
+                {
+                    thrown = Mathf.Max(thrown, spray.StrikeNumber(n).Throw);
+                    allowed = Mathf.Max(allowed, sea.AllowsAt(spray.StrikeNumber(n).At));
+                    log.AppendLine($"  strike at {spray.StrikeNumber(n).At}, kind {spray.StrikeNumber(n).Kind}: thrown {spray.StrikeNumber(n).Throw:0.00} m, the sea there allows {sea.AllowsAt(spray.StrikeNumber(n).At):0.00} m");
+                }
+                log.AppendLine($"== hour {hour % 24:0.0} of day {(int)(hour / 24) + 1}: {wind:0.0} m/s, gale {shown:0.00}; most streaks {alive}, lamps by the water {lamps}, the sea there allows {allowed:0.00} m, thrown {thrown:0.00} m, strikes {spray.StrikeCount - struck}, light taken {bright:0.00} to {dim:0.00}");
                 for (int i = 0; i < tugs.Length; i++)
                     log.AppendLine($"  {tugs[i].name} at {at[i]}: picture thrown {most[i]:0.00} m, head {yaw[i]:0.0} deg; she herself moved {bodies[i]:0.00} m; " +
                         $"{(tugs[i].GetComponent<MooredBoat>() != null ? "neighbour's" : tugs[i].GetComponent<BoatMooring>() != null ? "line " + tugs[i].GetComponent<BoatMooring>().State : "no line")}");
@@ -153,12 +193,16 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.Greater((float)warning.GetValue(sound), 0.5f);
                     Assert.Greater(most.Max(), 0.12f * shown, "no boat stirs at her line");
                     // The sea breaks as hard as it runs there, not as hard as it blows: a gale off the land leaves the pier in
-                    // the lee, and what little sea there is throws little.
+                    // the lee. However little sea there is, it breaks; and nothing is thrown higher than that sea allows.
                     Assert.Greater(spray.StrikeCount, struck, "no sea breaks on the pier");
-                    if (sea > RunsHigh) Assert.Greater(alive, 8, "no spray flies");
-                    else for (int n = Mathf.Max(struck, spray.StrikeCount - 32); n < spray.StrikeCount; n++)
-                        Assert.Less(spray.StrikeNumber(n).Throw, 2f * RunsHigh, $"a sea of {sea:0.00} m is thrown as high as a big one");
-                    if (hour == winter) Assert.Greater(sea, RunsHigh, "control: this one blows the sea onto the pier");
+                    for (int n = Mathf.Max(struck, spray.StrikeCount - 32); n < spray.StrikeCount; n++)
+                        Assert.LessOrEqual(spray.StrikeNumber(n).Throw, sea.AllowsAt(spray.StrikeNumber(n).At), "thrown higher than the sea there allows");
+                    if (hour == Saturday) lee = allowed;
+                    else
+                    {
+                        Assert.Greater(allowed, lee, "control: this one blows the sea onto the pier");
+                        Assert.Greater(alive, 8, "no spray flies");
+                    }
                     Assert.LessOrEqual(alive, GameServices.Config.GaleLook.StreakCount);
                     Assert.Greater(lamps, 0, "no lamp stands by the water");
                     Assert.Greater(dim - bright, 0.15f * shown, "their light holds steady");

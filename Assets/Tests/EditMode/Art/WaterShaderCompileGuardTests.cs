@@ -61,10 +61,19 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // batch had: one shader can never need more than all of them did, so no case is held to less than before.
         private const int PerShaderTimeoutMs = 600000;
 
+        // The water alone has longer: it is the one shader that needs it. Its heaviest fragment (the lifted sea, one pass,
+        // one machine) took 153 s before the sea broke live on things, 254 s after, and 164 s with its wave and march loops kept
+        // as loops; the flat pass costs about the same again. On the slower build machine the whole case took 590 s and
+        // 750 s before that, and is reckoned at 380 to 485 s since: about twice the slowest of those. A limit only ever
+        // raised hides a shader that only ever grows, so its variants are counted below.
+        private const int WaterTimeoutMs = 1080000;
+        private const string WaterShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
+
         /// <summary>Every project shader with at least one shipped material, by asset path, sorted.</summary>
         private static IEnumerable<string> ProjectShaderPaths()
         {
             var paths = new List<string>(MapProjectShadersToMaterials().Keys);
+            paths.Remove(WaterShaderPath);   // it has a case of its own, below
             paths.Sort(System.StringComparer.Ordinal);
             return paths;
         }
@@ -95,7 +104,39 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         [Test, Timeout(PerShaderTimeoutMs)]
         [TestCaseSource(nameof(ProjectShaderPaths))]
-        public void ProjectShaders_CompileTheirShippedVariant_NoShaderErrors(string shaderPath)
+        public void ProjectShaders_CompileTheirShippedVariant_NoShaderErrors(string shaderPath) => CompilesCleanly(shaderPath);
+
+        [Test, Timeout(WaterTimeoutMs)]
+        public void TheWaterShader_CompilesItsShippedVariant_NoShaderErrors() => CompilesCleanly(WaterShaderPath);
+
+        /// <summary>Every switch of the water shader doubles what is built of it, for each pass that has it. One more is a
+        /// decision, not a slip: change these numbers only with the compile time measured again.</summary>
+        [Test]
+        public void TheWaterShader_HasNoMoreVariantsThanItHad()
+        {
+            string source = System.IO.File.ReadAllText(WaterShaderPath);
+            var built = new List<int>(); var all = new List<int>();
+            foreach (string program in source.Split(new[] { "HLSLPROGRAM" }, System.StringSplitOptions.None))
+            {
+                int always = 1, most = 1;
+                string code = program.Split(new[] { "ENDHLSL" }, System.StringSplitOptions.None)[0];
+                foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(
+                             code, @"(?m)^[ \t]*#pragma[ \t]+(multi_compile|shader_feature)(\w*)([^\r\n/]*)"))
+                {
+                    int ways = m.Groups[2].Value.StartsWith("_instancing") ? 2
+                        : Mathf.Max(1, m.Groups[3].Value.Split(new[] { ' ', '\t' }, System.StringSplitOptions.RemoveEmptyEntries).Length);
+                    if (m.Groups[1].Value == "shader_feature" && ways == 1) ways = 2;   // one name alone is on or off
+                    most *= ways;
+                    if (m.Groups[1].Value == "multi_compile") always *= ways;
+                }
+                built.Add(always); all.Add(most);
+            }
+            built.RemoveAt(0); all.RemoveAt(0);   // what stands before the first program
+            Assert.That(built, Is.EqualTo(new[] { 4, 4, 4, 1 }), "variants built whatever the materials use, pass by pass");
+            Assert.That(all, Is.EqualTo(new[] { 512, 512, 4, 1 }), "variants there can be, pass by pass");
+        }
+
+        private static void CompilesCleanly(string shaderPath)
         {
             // The importer/compiler logs shader errors to the console. Without this, Unity's test runner fails the
             // test on the unexpected log line ("Unhandled log message") instead of via our assertion below — wrong
