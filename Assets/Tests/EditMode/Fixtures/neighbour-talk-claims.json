@@ -251,6 +251,7 @@
     {"Id":"rene.friday","Day":5,"From":13.25,"To":15.75,"Place":"station.st_peters.slip_head","Must":["wind easy"],"Deed":"","Also":[]},
     {"Id":"rene.sunday","Day":7,"From":13.25,"To":14,"Place":"station.st_peters.slip_head","Must":["low","smaller than Monday","lower next week"],"Deed":"","Also":[]},
     {"Id":"rene.dory_bought","Day":0,"From":0,"To":0,"Place":"","Must":[],"Deed":"neighbour_deed.dory_bought","Also":[]},
+    {"Id":"rene.dinghy_bought","Day":0,"From":0,"To":0,"Place":"","Must":[],"Deed":"neighbour_deed.dinghy_bought","Also":[]},
     {"Id":"rene.plank_hung","Day":0,"From":0,"To":0,"Place":"","Must":[],"Deed":"neighbour_deed.plank_hung","Also":[]},
     {"Id":"rene.seam_caulked","Day":0,"From":0,"To":0,"Place":"","Must":[],"Deed":"neighbour_deed.seam_caulked","Also":[]},
     {"Id":"rene.dory_afloat","Day":0,"From":0,"To":0,"Place":"","Must":[],"Deed":"neighbour_deed.dory_afloat","Also":[]},

@@ -16,7 +16,8 @@ namespace HiddenHarbours.Boats
         private readonly Vector2 _bottom, _top;
 
         public WashboardCrossing(Vector3 sole, Vector3 cap, float waterline, float draft,
-                                 IBoardingLadder ladder, LadderBoardingSettings timing, float shoreSeconds = 0f)
+                                 IBoardingLadder ladder, LadderBoardingSettings timing, float shoreSeconds = 0f,
+                                 float? railDrawnAt = null)
         {
             Sole = sole;
             Cap = cap;
@@ -27,6 +28,13 @@ namespace HiddenHarbours.Boats
                  + LadderBoardingMath.ProjectedSeatOffset(ladder.FaceHeadingDegrees,
                      ladder.StandoffMetres, IsoGround.CameraElevationDegrees);
             _bottom = _top - Vector2.up * LadderBoardingMath.ProjectHeight(Gap, IsoGround.CameraElevationDegrees);
+            // A boat berthed closer under the wharf than the height between them draws hides the foot of the ladder.
+            // The climb then starts at her rail as it is drawn, not behind her at her far side.
+            if (railDrawnAt is float rail && rail > _bottom.y && _top.y > _bottom.y)
+            {
+                _bottom.y = Mathf.Min(rail, _top.y);
+                Loops = Mathf.Max(0.5f, Loops * (_top.y - _bottom.y) / LadderBoardingMath.ProjectHeight(Gap, IsoGround.CameraElevationDegrees));
+            }
             var defaults = LadderBoardingSettings.Default;
             StepSeconds = timing.WashboardStepSeconds > 0 ? timing.WashboardStepSeconds : defaults.WashboardStepSeconds;
             GripSeconds = timing.WashboardGripSeconds > 0 ? timing.WashboardGripSeconds : defaults.WashboardGripSeconds;
@@ -37,7 +45,8 @@ namespace HiddenHarbours.Boats
         }
 
         public static bool TryCreate(BoatVisualDef visual, Vector2 station, float waterline,
-                                     IBoardingLadder ladder, out WashboardCrossing crossing, float shoreSeconds = 0f)
+                                     IBoardingLadder ladder, out WashboardCrossing crossing, float shoreSeconds = 0f,
+                                     Transform drawnHull = null)
         {
             crossing = default;
             if (visual == null || ladder == null || !TryCap(visual.Deck, station, out var cap))
@@ -48,7 +57,8 @@ namespace HiddenHarbours.Boats
             Vector2 deck = visual.Deck.ClampToWalkable(station, ref hint, out float z);
             if (hint < 0) return false;
             crossing = new WashboardCrossing(new Vector3(deck.x, deck.y, z), cap, waterline,
-                visual.ResolveDesignWaterlineMeters(), ladder, GameServices.LadderBoarding, shoreSeconds);
+                visual.ResolveDesignWaterlineMeters(), ladder, GameServices.LadderBoarding, shoreSeconds,
+                drawnHull != null ? drawnHull.TransformPoint(cap).y : (float?)null);
             return true;
         }
 

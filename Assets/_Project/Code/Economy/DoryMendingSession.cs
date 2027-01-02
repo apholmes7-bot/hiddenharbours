@@ -6,8 +6,9 @@ namespace HiddenHarbours.Economy
 {
     /// <summary>Manual work at one slip, bound to one loaded save and one tide profile. No scene
     /// dependencies. The placing interaction calls WorkFor only while he works and disposes this
-    /// session on leaving play, including a reload of the same save. Partial time is then discarded;
-    /// reserved materials remain owned. A replacement session starts the unfinished job afresh.</summary>
+    /// session on leaving play, including a reload of the same save. The minutes already worked stay in
+    /// the save (<see cref="SaveNumberKeys.MendingMinutes"/>) and reserved materials remain owned: a
+    /// replacement session, with the makings in hand again, goes on where the job stood.</summary>
     public sealed class DoryMendingSession : IDisposable
     {
         private readonly DoryMendingDef _def;
@@ -114,13 +115,20 @@ namespace HiddenHarbours.Economy
                     if (!_carry.TryReserve((MendingMaterial[])job.Materials.Clone(), out _reservation))
                     { reason = DoryMendReason.MissingMaterials; return false; }
                     _active = job;
-                    _worked = 0;
+                    _worked = WorkedBefore(job);
                 }
                 _working = true;
                 if (firstStart) EventBus.Publish(new DoryMendingJobStarted(_def.BoatId, _active.Id, _clock.TotalSeconds));
                 return true;
             }
             finally { _busy = false; }
+        }
+
+        /// <summary>The seconds already put into this job in the game being played, never more than it takes.</summary>
+        private double WorkedBefore(DoryMendingJobDef job)
+        {
+            double minutes = SaveNumbers.Get(_data, SaveNumberKeys.MendingMinutes(job.Id), 0d);
+            return Math.Max(0d, Math.Min(minutes, job.WorkGameMinutes)) * (_config.SecondsPerDay / (24.0 * 60.0));
         }
 
         public void Pause() { if (!_busy) _working = false; }
@@ -190,7 +198,11 @@ namespace HiddenHarbours.Economy
                         if (!FinishActiveJob(out done, out repaired))
                         { _working = false; reason = DoryMendReason.MissingMaterials; return false; }
                     }
-                    else if (interrupted) _working = false;
+                    else
+                    {
+                        SaveNumbers.Set(_data, SaveNumberKeys.MendingMinutes(_active.Id), _worked / secondsPerMinute);
+                        if (interrupted) _working = false;
+                    }
                 }
                 if (done != null)
                 {
@@ -310,6 +322,7 @@ namespace HiddenHarbours.Economy
             repaired = final;
             _data.OnboardingFlags = flags;
             if (final) _data.RepairedBoats = boats;
+            SaveNumbers.Remove(_data, SaveNumberKeys.MendingMinutes(done.Id));
             _active = null;
             _worked = 0;
             _working = false;

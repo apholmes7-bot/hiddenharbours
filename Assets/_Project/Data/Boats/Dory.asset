@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatHullDef
   Id: boat.dory
   DisplayName: The Dory
+  PurchaseVariants:
+  - {fileID: 11400000, guid: 4f197fc0a0694e45a34d6b6dcb4cc7b3, type: 2}
   Visual: {fileID: 11400000, guid: e0445924d0f5ab146b4dc99d015bb0e8, type: 2}
   Sprite: {fileID: 0}
   LengthMeters: 4.5

@@ -817,7 +817,7 @@ namespace HiddenHarbours.Art
             ReleaseOwned();
             _setup = setup;
             _paneTags = null;
-            _snowVessel = setup.SnowAtBerth ? GetComponentInParent<IVesselWay>() : null;
+            _snowVessel = setup.SnowAtBerth ? GetComponentInParent<IVesselWay>(true) : null;   // she may be switched off now
             _causticVertices = setup.ReceivesWaterCaustics ? setup.Mesh.vertices : null;
             _footprintRadiusMeters = DisplacedWaterMath.FootprintRadiusMeters(
                 setup.CellW, setup.PxPerMetre);

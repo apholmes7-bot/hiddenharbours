@@ -267,8 +267,13 @@ namespace HiddenHarbours.Core
         [Tooltip("A hull under motor or sail: the low-light lift on her V's waves, in place of LowLightGain " +
                  "(owner 11-22: at sunset the V's waves read as hard light and dark stripes). Blended by how " +
                  "much of the wave at a spot is her V, so a rowed hull's rings keep LowLightGain exactly. Noon " +
-                 "is untouched either way.")]
+                 "is set by MotorVDayGain.")]
         [Range(0f, 6f)] public float MotorVLowLightGain;
+        [Tooltip("A hull under motor or sail: the same lift on her V's waves in full daylight, easing to " +
+                 "MotorVLowLightGain as the light goes. By day the palette flattens their light and dark sides and " +
+                 "only the foam shows; this lays the shade again after it. About 0.4 reads gently, 0.8 reads as " +
+                 "stripes. 0 = off. A rowed hull is never touched.")]
+        [Range(0f, 6f)] public float MotorVDayGain;
         [Tooltip("A hull under motor or sail at harbour speed: the least crest height (m) her V is raised to by " +
                  "MotorVSlowFullSpeed, rising as the square root of her way above MinSpeed. Her crest by length and speed alone (HeightPerMetreLength) is only " +
                  "millimetres on a long hull below about 1.5 m/s, so she crept through the harbour leaving no mark. " +
@@ -392,6 +397,7 @@ namespace HiddenHarbours.Core
             MotorVBowSourceShare = 0.5f,
             MotorVTrailFoamScale = 0.5f,
             MotorVLowLightGain = 0.5f,
+            MotorVDayGain = 0.4f,
             MotorVSlowCrestMetres = 0.12f,
             MotorVSlowFullSpeed = 3f,
             MotorVSlowTrail = 0.5f,

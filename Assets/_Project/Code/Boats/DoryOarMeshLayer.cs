@@ -165,6 +165,16 @@ namespace HiddenHarbours.Boats
             _starSettle = default;
         }
 
+        /// <summary>Nobody has just let go of these oars: they lie at rest from the first frame, with no swing. Laid here and
+        /// not at this layer's own turn in the frame, which may come after the oars are drawn.</summary>
+        public void LieAtRest()
+        {
+            _bothIdleSeconds = float.MaxValue;
+            _portSettle = default;
+            _starSettle = default;
+            Pose(0f);
+        }
+
         // Where the oars lie under power (owner 2026-11-22), and each oar's own oarlock (its fitting's
         // pivot) the stowed placement is measured from. Set through ConfigureStow; unset = shipped in
         // the tholes under power, as before.
@@ -371,7 +381,9 @@ namespace HiddenHarbours.Boats
         /// waves as the owner's approved soft arcs; under motor, as the clean V (owner 11-21).</summary>
         public bool IsRowed => isActiveAndEnabled && IsWired && !MotorIsRunning;
 
-        private void LateUpdate()
+        private void LateUpdate() => Pose(Time.deltaTime);
+
+        private void Pose(float dt)
         {
             if (!IsWired)
             {
@@ -379,7 +391,6 @@ namespace HiddenHarbours.Boats
                 return;
             }
 
-            float dt = Time.deltaTime;
             bool underPower = MotorIsRunning;
 
             // NOBODY AT THE HELM = NOBODY ROWING — the same gate the sprite layer uses, and for the

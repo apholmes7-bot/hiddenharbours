@@ -110,7 +110,7 @@ namespace HiddenHarbours.Economy
             SetRegistered(false);
         }
 
-        // A load is a new game in the session's eyes: unfinished time is dropped, goods stay his.
+        // A load is a new game in the session's eyes: it reads the minutes worked from that save, goods stay his.
         private void OnGameLoaded(GameLoaded e) { DropSession(); Refresh(); }
         private void OnBoatPurchased(BoatPurchased e) => Refresh();
         private void OnLaunched(SlipDoryLaunched e) { DropSession(); Refresh(); }
@@ -274,7 +274,9 @@ namespace HiddenHarbours.Economy
             using (save.DeferWrites())
             {
                 result = SlipDoryStory.TryLaunch(save, _station.Mending.BoatId, SlipDoryStory.HostHere);
-                if (result == SlipDoryLaunchResult.Launched)
+                // With another boat in use he keeps that one: this one is simply at her berth from now on.
+                if (result == SlipDoryLaunchResult.Launched
+                    && !SlipDoryStory.HasAnotherInUse(save.Current, _station.Mending.BoatId))
                     GameServices.Whereabouts?.RestoreBoat(new Whereabouts(
                         _station.LaunchRegionId, _station.LaunchBerth, _station.LaunchHeadingDegrees));
             }

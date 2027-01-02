@@ -16,6 +16,11 @@ namespace HiddenHarbours.Vehicles
         [SerializeField] int _units;
         [SerializeField] float _unitKg;
         [SerializeField] bool _secured;
+        [Tooltip("Stable world key and home region: she stays where she was left. Blank: she starts at her spot.")]
+        [SerializeField] string _instanceId;
+        [SerializeField] string _region;
+        KeptPlace _place;
+        public string InstanceId => _instanceId;
         public TrailerRating Rating => _rating;
         internal VehicleMeshDef Body => _body;
         public BallHitch Owner { get; internal set; }
@@ -26,6 +31,9 @@ namespace HiddenHarbours.Vehicles
             Owner = owner;
             if (_jack != null) _jack.SetGroupTarget("gear", owner == null ? 0 : 1);
         }
+        /// <summary>The jack is where it belongs at once: she was coupled, or not, before he looked.</summary>
+        internal void SettleJack() { if (_jack != null) _jack.Advance(SettleSeconds); }
+        const float SettleSeconds = 600f;
         public Vector2 Socket => transform.TransformPoint(0, _rating.SocketY, 0);
         public float Heading => BoatKinematics.BearingDegrees(transform.up);
 
@@ -33,12 +41,36 @@ namespace HiddenHarbours.Vehicles
         {
             _driver = VehicleSkinner.ApplyTowed(gameObject, _body).Driver;
             _jack = GetComponent<VehicleDoors>();
+            if (KeptPlace.Keeps(_instanceId, _region))
+            {
+                _place ??= new KeptPlace(transform, _instanceId, _region);
+                EventBus.Subscribe<GameLoaded>(RestorePlace);
+                EventBus.Subscribe<SaveSnapshotting>(WritePlace);
+                if (GameServices.Save?.Current != null) _place.Restore();
+            }
             ProjectFrom(transform.up);
             Parked.Add(this);
         }
+
+        void RestorePlace(GameLoaded _)
+        {
+            if (Owner != null) Owner.Park();
+            _place.Restore();
+            ProjectFrom(transform.up);
+            SettleJack();
+        }
+
+        void WritePlace(SaveSnapshotting _) => _place.Write();
+
         void OnDisable()
         {
             Parked.Remove(this);
+            if (_place != null)
+            {
+                _place.WriteOnLeaving();
+                EventBus.Unsubscribe<GameLoaded>(RestorePlace);
+                EventBus.Unsubscribe<SaveSnapshotting>(WritePlace);
+            }
             VehicleSkinner.Remove(gameObject);
             if (Owner != null) Owner.Park();
         }
