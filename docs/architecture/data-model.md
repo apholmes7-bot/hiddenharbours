@@ -611,6 +611,56 @@ per thing set down ashore; no row means the thing is at its scene spot. A hand r
 wins. A container's catch stays in `StoredContainers`, keyed by the same id. The upgrade starts the list empty.
 v34 is kept for the notebook's conversations.
 
+### Save schema v36 (ADR 0072)
+
+`SaveData.BoatPlaces` contains `BoatPlaceDto` rows, one per boat the player owns: `BoatId`; `RegionId`; `X`, `Y` (her
+middle, that region's metres); `Heading` (compass degrees of her bow); `Lies` (0 loose or aground, 1 painter to the
+ground, 2 made fast, 3 at anchor); `BoatCleatId` and `TiedToId` (made fast); `HeldX`, `HeldY` (the far end of the line,
+or the anchor); `LineMetres` (made fast). At most 64 rows. All are written together when he sleeps, and only then; a
+load puts each boat there. No row, or one that cannot be used, means her home place (`BoatHomeDef`). The upgrade makes
+one row, from the boat he last slept aboard, if there was one.
+
+`SaveData.BoatIce` contains `BoatIceDto` rows, one per boat of his with ice in her hold or her lid on: `BoatId`;
+`EndsAtGameSeconds` (the game second the ice gives out, which says how much there is and how far it has melted; 0 for
+none); `LidOn`. Written whenever either changes, as the catch is, not at a rest. No row means no ice and an open box,
+which is how every older save starts. Rows of a boat he does not own are dropped on a load.
+
+`SaveData.DeckPots` contains `DeckPotDto` rows, one per boat of his with a pot being worked on her deck: `BoatId`;
+`TrapDefId`; `InstanceId`, `PlacedAtGameSeconds` and `RegionId` (which pot, when and where she was set); `HauledSeason`,
+`HauledDayOfSeason`, `HauledDaysPerSeason` (the day of the haul; 0 days in a season: not known); `Baited`, `BaitId`; and
+`Animals`, in the order they came up: `SpeciesId`, `WeightKg`, `Fate` (0 in the pot, 1 on the deck, 2 banded, 3 gone
+back), `GrabAttempts`, `DeckSlot`. Written when she comes aboard and before every save, dropped when she leaves the deck. A
+row whose pot is also in `PlacedTraps` is dropped on a load.
+
+`SaveData.BoatLights` contains `BoatLightsDto` rows, one per boat of his whose cabin light switch he has pressed: `BoatId`;
+`Setting` (1 on, 2 off). No row means the lights keep their own rule.
+
+`SaveData.Numbers` contains `SaveNumberDto` rows: `Key`, `Value` (a double), one row per key. Every key belongs to a
+family in [the register](save-number-keys.md); helpers `SaveNumbers` and `SaveNumberKeys`. Repair: drop a row without a
+key or a real value and a repeated key; keep an unknown key. Every older save starts with none. The two boat trailers
+at Nine Mile Creek have rows in `RoadVehicles` under `trailer.*` keys, written as a vehicle's are.
+
+### Save schema v37 (ADR 0073)
+
+One shape for every ground the player lays out: the lot round the camper now; the cafe, the big lot, buildings and
+factory floors later, by new ids only.
+
+`SaveData.PlacedGrounds` contains one `PlacedGroundDto` per ground: `Ground` (its id); `LaidOut` (without it the line only says
+something about the ground, such as that he bought it, and the ground is as it was found); `LastId` (the last number given to a
+thing of this ground, never given again); `LastTime` (the moment it was
+worked up to, in seconds of its own days of 24 hours); `Numbers` and `Words` (by name); `Grass` (text, empty where none
+grows); `Patches` (`Kind`, `Col`, `Row`, `Facing`, `Day`); `Loads` (`Goods`, `Count`, `From`, `Across`, `Down` in squares,
+`Level`, `Held`, `PlayerKey`, and for a thing that is one of its kind `Id`, `Inside` (goods in it), `Numbers`, `Words`). No row means the ground is as it was first found.
+
+`SaveData.PlacedThings` contains one `PlacedThingDto` per thing standing on one: `Ground`, `Kind`, `Id` (empty where only its
+square counts), `Col`, `Row`, `Level`,
+`Facing`, `Goods` (name and count), `Numbers` (name and value; a name may repeat, then the order counts), `Words`.
+
+Goods, numbers and words go by name, and the names are append-only like ids. Rows, goods and names a build does not know
+are kept and written back. A ground is always written whole, in place of all its earlier rows. Repair
+drops a second line for one ground, and a second row only when kind, level, square, heading and id are all alike. The upgrade starts both
+lists empty.
+
 ## 5. ID & naming conventions
 
 - Def id format: `type.snake_case_name` → `fish.atlantic_cod`, `boat.cape_islander`,

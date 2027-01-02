@@ -197,6 +197,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 63481f5c928aa2fd97945c35a51cfae2, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: gisele.dory_bought
     Text: 'A dory! Raymond says you''re brave, and he didn''t mean it kindly.'
     When:

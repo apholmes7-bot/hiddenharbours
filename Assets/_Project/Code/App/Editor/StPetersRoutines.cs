@@ -303,6 +303,7 @@ namespace HiddenHarbours.App.Editor
             var lanes = go.AddComponent<RoutineLanes>();
             lanes.Configure(table.Positions, table.Parents, table.Names,
                             table.ViaStart, table.ViaCount, table.Via);
+            lanes.ConfigureFootpath(LaneGinnyPlot, LaneBigPot, StPetersBigPot.FootpathBends);
 
             string fault = lanes.Validate();
             if (!string.IsNullOrEmpty(fault))
@@ -436,6 +437,16 @@ namespace HiddenHarbours.App.Editor
             Connect(StPetersFamilies.LaneHarbourGable,"lane_harbour_gable",positions[names.IndexOf(StPetersFamilies.LaneHarbourGable)]);
             Connect(StPetersFamilies.LaneWhiteGable,"lane_white_gable",positions[names.IndexOf(StPetersFamilies.LaneWhiteGable)]);
             Connect(StPetersFamilies.LaneWestGarden,"garden_gate",new Vector2(-19,20),new Vector2(-17.5f,20));
+            // --- The Big Pot (2026-12-31): its door yard, up a stride from the road the slip's walk already takes, so the
+            //     slip hangs off it as the flats hang off the tavern: going by, nobody steps up to the door.
+            int slip = names.IndexOf(LaneSlipHead);
+            Vector2[] east = via.GetRange(viaStart[slip], viaCount[slip]).ToArray();
+            int past = System.Array.FindIndex(east, b => b.x < StPetersBigPot.Dooryard.x);
+            Vector2 foot = Vector2.Lerp(east[past - 1], east[past],
+                Mathf.InverseLerp(east[past - 1].x, east[past].x, StPetersBigPot.Dooryard.x));
+            Add(LaneBigPot, StPetersBigPot.Dooryard, RoutineLaneTree.NoParent);
+            Connect(LaneBigPot, LaneGreen, StPetersBigPot.Dooryard, new[] { foot }.Concat(east.Skip(past)).ToArray());
+            Connect(LaneSlipHead, LaneBigPot, positions[slip], east.Take(past).Concat(new[] { foot }).ToArray());
             var compact = new List<Vector2>();
             for (int i=0; i<names.Count; i++)
             {
@@ -744,6 +755,17 @@ namespace HiddenHarbours.App.Editor
                 list.AddRange(StPetersTavern.Stations(tavern));
             else
                 Debug.LogWarning("[StPetersRoutines] no 'tavern' building stands, so its seats are not built.");
+
+            // --- The Big Pot's places, off its drawn room.
+            if (interiors.TryGetValue(StPetersBigPot.ObjectName, out BuildingInterior bigPot) && bigPot != null)
+                foreach (StPetersBigPot.Place p in StPetersBigPot.Places())
+                    list.Add(new RoutineStationEntry
+                    {
+                        Id = p.Id, Position = p.Position, StandHeadingDegrees = p.Heading, Interior = bigPot,
+                        LaneNodeName = LaneBigPot, Why = p.Why, InsideWay = p.Way,
+                    });
+            else
+                Debug.LogWarning("[StPetersRoutines] The Big Pot is not standing, so its places are not built.");
 
             // Ids are the resolver's only handle, so a duplicate is a silent mis-route.
             var duplicates = list.GroupBy(s => s.Id, System.StringComparer.Ordinal)
@@ -1086,6 +1108,7 @@ namespace HiddenHarbours.App.Editor
         public const string LaneGinnyPlot = "yard_ginny_plot";
         public const string LaneFlatsHead = "flats_head";
         public const string LaneSlipHead = "slip_head";
+        public const string LaneBigPot = "yard_big_pot";
         public const string LaneWharfHead = "wharf_head";
 
         /// <summary>A stride in front of the tavern's street door, off the green (owner, 2026-12-03). Derived
@@ -1240,7 +1263,7 @@ namespace HiddenHarbours.App.Editor
             StationFlatsDig,
             StationHomeBasil,
             StationFlatsDigBeside,
-        }.Concat(StPetersFamilies.AllStationIds)
+        }.Concat(StPetersFamilies.AllStationIds).Concat(StPetersBigPot.StationIds)
             .Union(HallSquarePlan.Stations.Select(row => P + row.Get("id").Text)).ToArray();
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
@@ -1249,7 +1272,7 @@ namespace HiddenHarbours.App.Editor
             LaneGreen, LaneStore, LaneSchool, LaneFarmhouse, LanePostOffice,
             LaneSaltbox, LaneSageCottage, LaneCottage, LaneGinnyPlot,
             LaneFlatsHead, LaneSlipHead, LaneWharfHead, LaneTavern,
-            LaneBasilHouse,
+            LaneBasilHouse, LaneBigPot,
         }.Concat(StPetersFamilies.LaneNodeNames)
             .Union(StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters").Tree.Select(n => n.Node)).ToArray();
 

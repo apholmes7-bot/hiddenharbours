@@ -1,0 +1,386 @@
+fileFormatVersion: 2
+guid: 9223a35ac9148a841b694a30b045537e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3067928770465110827
+    second: StonesSmall_gone_0
+  - first:
+      213: -6725471410582558578
+    second: StonesSmall_gone_1
+  - first:
+      213: -1627520679008715058
+    second: StonesSmall_gone_2
+  - first:
+      213: -926923334191875555
+    second: StonesSmall_gone_3
+  - first:
+      213: 3799174368803083717
+    second: StonesSmall_gone_4
+  - first:
+      213: 2970697903819858351
+    second: StonesSmall_gone_5
+  - first:
+      213: 825277146300611616
+    second: StonesSmall_gone_6
+  - first:
+      213: -4854760928644892899
+    second: StonesSmall_gone_7
+  - first:
+      213: -837863824655568662
+    second: StonesSmall_gone_8
+  - first:
+      213: 8265943270010685097
+    second: StonesSmall_gone_9
+  - first:
+      213: -1228269988929895511
+    second: StonesSmall_gone_10
+  - first:
+      213: -6365782177502180545
+    second: StonesSmall_gone_11
+  - first:
+      213: 633205998508390424
+    second: StonesSmall_gone_12
+  - first:
+      213: -2892886433255547660
+    second: StonesSmall_gone_13
+  - first:
+      213: 6413303833130467164
+    second: StonesSmall_gone_14
+  - first:
+      213: -5002951232550572918
+    second: StonesSmall_gone_15
+  - first:
+      213: 4928661365544508785
+    second: StonesSmall_gone_16
+  - first:
+      213: -2338834952648499603
+    second: StonesSmall_gone_17
+  - first:
+      213: -7833370397898166735
+    second: StonesSmall_gone_18
+  - first:
+      213: -693184580389429692
+    second: StonesSmall_gone_19
+  - first:
+      213: -8376827392932501994
+    second: StonesSmall_gone_20
+  - first:
+      213: -4463121437843414692
+    second: StonesSmall_gone_21
+  - first:
+      213: 2123245705610940159
+    second: StonesSmall_gone_22
+  - first:
+      213: -6827613955155727486
+    second: StonesSmall_gone_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StonesSmall_gone_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 27
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b16cf46f8739a20800000000000000
+      internalID: 3067928770465110827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StonesSmall_gone_1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 27
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e886e2992635aa2a0800000000000000
+      internalID: -6725471410582558578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StonesSmall_gone_2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 27
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece351fb092e969e0800000000000000
+      internalID: -1627520679008715058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StonesSmall_gone_3
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 27
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1af87b7328e223f0800000000000000
+      internalID: -926923334191875555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StonesSmall_gone_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5d644a5f069b430800000000000000
+      internalID: 3799174368803083717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StonesSmall_gone_5
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa12e2c010a0a3920800000000000000
+      internalID: 2970697903819858351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StonesSmall_gone_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02cfe7a2139f37b00800000000000000
+      internalID: 825277146300611616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StonesSmall_gone_7
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 34
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0.44444445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17fca238ac60acb0800000000000000
+      internalID: -4854760928644892899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1c698b9cd39c29548a4ca1c9f45adaf1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StonesSmall_gone_0: 3067928770465110827
+      StonesSmall_gone_1: -6725471410582558578
+      StonesSmall_gone_2: -1627520679008715058
+      StonesSmall_gone_3: -926923334191875555
+      StonesSmall_gone_4: 3799174368803083717
+      StonesSmall_gone_5: 2970697903819858351
+      StonesSmall_gone_6: 825277146300611616
+      StonesSmall_gone_7: -4854760928644892899
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

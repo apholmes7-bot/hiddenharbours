@@ -32,4 +32,5 @@ MonoBehaviour:
   LookStepHours: 0.5
   NightFrom: 21
   NightTo: 5
+  SmallTalkAgainAfterDays: 14
   MuddyFrom: 0.5

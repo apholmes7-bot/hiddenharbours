@@ -112,6 +112,7 @@ namespace HiddenHarbours.Core
             _path = path;
             var loaded = SaveStore.Read(_path);                           // null when no save on disk yet
             LoadedExistingSave = loaded != null;
+            SkippersBoatRepair.Apply(loaded);
             if (loaded != null) loaded.WorldSeed = WorldSeeds.OrAuthored(loaded.WorldSeed);
             Current = loaded ?? SaveMigration.NewGame();                  // load on launch (or new game)
             _unreadableOnDisk = loaded == null && File.Exists(_path);
@@ -295,9 +296,20 @@ namespace HiddenHarbours.Core
             _unreadableOnDisk = false;
         }
 
-        private void OnBoatPurchased(BoatPurchased e) => RecordActiveBoat(e.BoatId);
+        private void OnBoatPurchased(BoatPurchased e)
+        {
+            if (!e.KeepsHerPlace) { RecordActiveBoat(e.BoatId); return; }
+            if (string.IsNullOrEmpty(e.BoatId) || Current == null) return;
+            Current.OwnedBoats ??= new System.Collections.Generic.List<string>();
+            if (!Current.OwnedBoats.Contains(e.BoatId)) Current.OwnedBoats.Add(e.BoatId);
+            Save();
+        }
 
-        private void OnActiveBoatChanged(ActiveBoatChanged e) => RecordActiveBoat(e.BoatId);
+        // The skipper's boat that brings him over, or takes him out for a day's work, does not become his.
+        private void OnActiveBoatChanged(ActiveBoatChanged e)
+        {
+            if (!e.Passenger) RecordActiveBoat(e.BoatId);
+        }
 
         /// <summary>Mark <paramref name="hullId"/> owned + active and persist. Idempotent on the list.</summary>
         private void RecordActiveBoat(string hullId)

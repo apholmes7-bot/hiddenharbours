@@ -51,6 +51,10 @@ namespace HiddenHarbours.World
         [Tooltip("Last night ended at this hour of today.")]
         [Range(0f, 12f)] public float NightTo = 5f;
 
+        [Header("Said again")]
+        [Tooltip("Ordinary small talk (NeighbourLine.SmallTalk) may be said again after this many days.")]
+        [Min(1)] public int SmallTalkAgainAfterDays = 14;
+
         [Header("The player")]
         [Tooltip("He is muddy from this much dirt (0 clean, 1 filthy).")]
         [Range(0f, 1f)] public float MuddyFrom = 0.5f;

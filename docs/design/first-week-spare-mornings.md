@@ -11,12 +11,12 @@ Nominal starts from Data/Routines, local hours. Allow for walks, jitter and visi
 |Person|Day and evening|
 |---|---|
 |Rose|07:00 red house step, 08:30 post office, 12:30 store, 14:00 post office, 18:00 green, 21:30 stage, 23:00 home|
-|Dougie|05:45 harbour step, 06:30 wharf stage, 15:45 step, 18:30 inside, 19:15 step, 21:00 inside|
+|Dougie|05:45 harbour step, 07:45 The Big Pot (not Monday), 08:00 wharf stage, 15:45 step, 18:30 inside, 19:15 step, 21:00 inside|
 |Basil|05:00 wharf head, 11:30 slip, 12:30 wharf, 17:30 tavern, 21:30 stage, 23:00 home|
 |Marguerite|07:00 store, 13:00 post office door, 14:30 store, 17:42 green, about 20:28 tavern table, 23:00 home|
 |Eileen|07:30 farmhouse, 08:15 school, 12:15 tavern, 13:15 school, 16:30 flats lookout, 19:45 tavern table, 21:30 stage, 23:00 home|
 |Junior|06:00 step, 06:30 flats, noon store, 14:30 flats, 18:30 green, 20:15 tavern, 21:30 stage, 23:00 home. Wednesday run via bar to Creek 08:30, back at flats head 11:30 and store 13:30.|
-|Ginny|04:30 village, 17:00 garden, 20:00 cottage step, 21:30 stage, 23:00 step|
+|Ginny|Monday 04:30 village, 17:00 garden. Tuesday to Sunday 05:00 The Big Pot (open 07:00 to 15:00), 16:30 garden. Every day 19:45 cottage step, 21:30 stage, 23:00 step|
 
 The Dory & Lantern opens noon to midnight. The nightly 21:30–23:00 set pairs Rose on fiddle and Eileen on whistle with Basil on accordion, Junior on guitar and Ginny on bodhran. Use the table before the set for a reunion.
 

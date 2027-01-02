@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: RainBarrel
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.rain_barrel
+  Kind: 19
+  Name: Rain barrel
+  Length: 1
+  Depth: 1
+  Fixed: 0
+  CostBoards: 3
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 0
+      Side: 1
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: only
+      Cells:
+      - {fileID: -3236073529271638162, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      - {fileID: 1867490427487026712, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      - {fileID: -6664483075119337443, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      - {fileID: -5402951908825514775, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      - {fileID: 8807689152617812056, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      - {fileID: -5920698864577323693, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      - {fileID: 3478995415821419763, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      - {fileID: -5173227591655689523, guid: 466a5f885bfcce14c96738c8f2918eb1, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

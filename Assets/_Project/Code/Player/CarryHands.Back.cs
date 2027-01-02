@@ -99,6 +99,8 @@ namespace HiddenHarbours.Player
             return true;
         }
 
+        private PlayerWorkActs _work;
+
         private void TakeBackTucked()
         {
             if (_tuckedForCatch && !_slots.Holds(HandLoad.Catch)) TakeBackSlung();
@@ -107,7 +109,7 @@ namespace HiddenHarbours.Player
         // Both hands empty for a moment, and he stands: it comes back by itself. Never while things are going up and down.
         private void KeepBack(float seconds)
         {
-            if (Slung == null || !_slots.IsEmpty || ReachesNow || ToolsStowed || InteractionGate.IsBlocked) { _emptySeconds = 0f; return; }
+            if (Slung == null || !_slots.IsEmpty || ReachesNow || (_work != null && _work.IsWorking) || ToolsStowed || InteractionGate.IsBlocked) { _emptySeconds = 0f; return; }
             _emptySeconds += seconds;
             HandActDef def = HandActDef.Shipped;
             if (def != null && _emptySeconds < def.BackReturnSeconds) return;

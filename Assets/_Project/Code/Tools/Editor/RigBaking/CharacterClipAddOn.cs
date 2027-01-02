@@ -97,6 +97,8 @@ namespace HiddenHarbours.Tools.RigBaking
             // General extraction would key all three drive rows as "drive".
             Module13("helm", "HELM!=null",
                 "Object.keys(CharacterIso13.ANIMS).filter(n=>/^(drive_helm_|astride_helm_|row_oars$)/.test(n))"),
+            // Stamped onto the people who serve and eat (CharacterSkinAssetBaker.Cafe.cs), not onto everybody.
+            Module13("cafe", "CAFE.VERSION==='1.0.0'", "CharacterIso13.CAFE.clips"),
             Module13("dance", "DANCE!=null"),
             Module13("work", "WORK!=null"),
             // The rider's clips go to the player's figures alone (CharacterSkinAssetBaker.Ride13).
@@ -105,6 +107,15 @@ namespace HiddenHarbours.Tools.RigBaking
         };
 
         /// <summary>A short name, for messages.</summary>
+        // Work out of doors. Only the player's bodies carry these clips (CharacterSkinAssetBaker.BakeYardWorkPlayerBodiesCli),
+        // so the sets stand apart from Rig13 and no villager is baked with them. They load after Rig13, before the poses.
+        public static readonly CharacterClipAddOn[] YardWork13 =
+        {
+            Module13("ride", "RIDE!=null"),
+            Module13("yard", "YARD.VERSION==='1.1.0'", taken: "['scytheReady','scytheMow','barReady','barLoose','shoveOn','shoveSquare']"),
+            Module13("mill", "MILL.VERSION==='1.0.0'", taken: "['axeReady','axeSwing']"),
+        };
+
         public readonly string Name;
 
         /// <summary>The add-on script, repo-relative.</summary>

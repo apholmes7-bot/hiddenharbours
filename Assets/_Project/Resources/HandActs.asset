@@ -105,6 +105,111 @@ MonoBehaviour:
     TurnSeconds: 0
     HoldSeconds: 0.5
     ComesToIt: 1
+  - Place: 1
+    BothHands: 1
+    Way: bowl.take
+    ClipShowsIt: 1
+    ClipRight: bowlTake
+    ClipLeft: bowlTake
+    ContactSeconds: 0.56
+    FreeSeconds: 1.04
+    LengthSeconds: 1.28
+    PalmMeters: 0.44
+    PalmTurnDegrees: 0
+    LieSeconds: 0.18
+    TurnSeconds: 0
+    HoldSeconds: 0
+    ComesToIt: 1
+  - Place: 1
+    BothHands: 1
+    Way: bowl.set
+    ClipShowsIt: 0
+    ClipRight: dishSet
+    ClipLeft: dishSet
+    ContactSeconds: 0.54
+    FreeSeconds: 0.72
+    LengthSeconds: 1.08
+    PalmMeters: 0.44
+    PalmTurnDegrees: 0
+    LieSeconds: 0.18
+    TurnSeconds: 0
+    HoldSeconds: 0
+    ComesToIt: 1
+  - Place: 1
+    BothHands: 1
+    Way: bowl.set_up
+    ClipShowsIt: 0
+    ClipRight: dishSetCounter
+    ClipLeft: dishSetCounter
+    ContactSeconds: 0.54
+    FreeSeconds: 0.72
+    LengthSeconds: 1.08
+    PalmMeters: 0.44
+    PalmTurnDegrees: 0
+    LieSeconds: 0.18
+    TurnSeconds: 0
+    HoldSeconds: 0
+    ComesToIt: 1
+  - Place: 1
+    BothHands: 1
+    Way: bowl.lift
+    ClipShowsIt: 0
+    ClipRight: dishTake
+    ClipLeft: dishTake
+    ContactSeconds: 0.54
+    FreeSeconds: 0.72
+    LengthSeconds: 1.08
+    PalmMeters: 0.44
+    PalmTurnDegrees: 0
+    LieSeconds: 0.18
+    TurnSeconds: 0
+    HoldSeconds: 0
+    ComesToIt: 1
+  - Place: 1
+    BothHands: 1
+    Way: bowl.ladle
+    ClipShowsIt: 1
+    ClipRight: ladleBowl
+    ClipLeft: ladleBowl
+    ContactSeconds: 1.6
+    FreeSeconds: 2.32
+    LengthSeconds: 2.56
+    PalmMeters: 0.44
+    PalmTurnDegrees: 0
+    LieSeconds: 0.18
+    TurnSeconds: 0
+    HoldSeconds: 0
+    ComesToIt: 1
+  - Place: 1
+    BothHands: 1
+    Way: bowl.wash
+    ClipShowsIt: 1
+    ClipRight: washBowl
+    ClipLeft: washBowl
+    ContactSeconds: 2.16
+    FreeSeconds: 2.32
+    LengthSeconds: 2.56
+    PalmMeters: 0.44
+    PalmTurnDegrees: 0
+    LieSeconds: 0.18
+    TurnSeconds: 0
+    HoldSeconds: 0
+    ComesToIt: 1
+  - Place: 2
+    BothHands: 1
+    Way: bowl.eat
+    ClipShowsIt: 1
+    ClipRight: eatStanding
+    ClipLeft: eatStanding
+    ContactSeconds: 1.54
+    FreeSeconds: 1.54
+    LengthSeconds: 6.38
+    PalmMeters: 0
+    PalmTurnDegrees: 0
+    LieSeconds: 0
+    TurnSeconds: 0
+    HoldSeconds: 0
+    ComesToIt: 0
   ShiftMeters: 0.45
   ComeLimitSeconds: 0.9
   BackReturnSeconds: 0.8

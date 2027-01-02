@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 754b7513a5d7f1a44ab0eef870e8d152, type: 3}
+  m_Name: TheBigPot
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CafeDef
+  Id: cafe.the_big_pot
+  DisplayName: The Big Pot
+  OpensHour: 7
+  ClosesHour: 15
+  ShutDays: 00000000
+  WorkFromHour: 5.42
+  WorkUntilHour: 16.5
+  SmokeFromHour: 5.5
+  SmokeUntilHour: 15
+  CheckRealSeconds: 0.5
+  RoofLiftSeconds: 0.22
+  StreetLiftSeconds: 0.22
+  DoorLampReachMetres: 10
+  DoorLampIntensityScale: 1.7
+  RoomLampReachMetres: 4
+  RoomLampIntensityScale: 0.35
+  GridCorner: {x: -2.35, y: -3.5}
+  SquareMetres: 1
+  Columns: 5
+  Squares: 0100000001000000010000000100000003000000000000000000000000000000000000000000000000000000010000000100000000000000000000000000000001000000010000000000000000000000000000000200000002000000020000000200000000000000000000000000000000000000000000000200000002000000020000000200000002000000
+  Tables:
+  - Id: window
+    Position: {x: -1.35, y: -3}
+    Seats:
+    - FromTable: {x: -0.56, y: 0}
+      HeadingDegrees: 90
+    - FromTable: {x: 0.56, y: 0}
+      HeadingDegrees: 270
+  - Id: door
+    Position: {x: 0.65, y: -3}
+    Seats:
+    - FromTable: {x: -0.56, y: 0}
+      HeadingDegrees: 90
+    - FromTable: {x: 0.56, y: 0}
+      HeadingDegrees: 270
+  - Id: big
+    Position: {x: -0.35, y: -0.5}
+    Seats:
+    - FromTable: {x: -0.68, y: -0.3}
+      HeadingDegrees: 90
+    - FromTable: {x: -0.68, y: 0.3}
+      HeadingDegrees: 90
+    - FromTable: {x: 0.68, y: -0.3}
+      HeadingDegrees: 270
+    - FromTable: {x: 0.68, y: 0.3}
+      HeadingDegrees: 270
+  TableInTheWay:
+    Id: door
+    Position: {x: 1.65, y: -1}
+    Seats:
+    - FromTable: {x: -0.56, y: 0}
+      HeadingDegrees: 90
+    - FromTable: {x: 0.56, y: 0}
+      HeadingDegrees: 270
+  Serving:
+    On: 1
+    Bowls: 4
+    SoupBowls: 40
+    ChowderPrice: 6
+    EatSeconds: 10.82
+    HalfEatenAt01: 0.45
+    EatenAt01: 0.85
+    PayBeforeLeavingSeconds: 4.5
+    SpoonUp:
+      State: spoonUp
+      Seconds: 0.9
+      ContactSeconds: 0
+    Eat:
+      State: eatSeated
+      Seconds: 2.2
+      ContactSeconds: 0
+    Rest:
+      State: soupRest
+      Seconds: 2.42
+      ContactSeconds: 0
+    SpoonDown:
+      State: spoonDown
+      Seconds: 0.9
+      ContactSeconds: 0
+    Pay:
+      State: coinsSeated
+      Seconds: 1.62
+      ContactSeconds: 0.99
+    SpoonfulsToARest: 2
+    KeeperWalkMetresPerSecond: 1.3
+    ServesAfterSeconds: 1.5
+    StepsInBeforeLeavingSeconds: 17
+    ClearsSeconds: 3
+    ClearsForHelpSeconds: 30
+    HelpLastsSeconds: 45
+    BeginsNoLaterSeconds: 25
+    TakeWay: bowl.take
+    LiftWay: bowl.lift
+    SetWay: bowl.set
+    SetUpWay: bowl.set_up
+    LadleWay: bowl.ladle
+    WashWay: bowl.wash
+    EatWay: bowl.eat
+    CoinsTake:
+      State: coinsTake
+      Seconds: 1.62
+      ContactSeconds: 0.63
+    CoinsGive:
+      State: coinsGive
+      Seconds: 1.62
+      ContactSeconds: 0.99
+    HandOverSeconds: 0.18
+    WalkState: walk
+    CarryWalkState: twoHandWalk
+    CarryIdleState: twoHandIdle
+    BowlUnderPalmsMetres: 0.045
+    CarriedAheadUp: {x: 0.34, y: 1.05}
+    ReachMetres: 1.25
+    SetDownAheadMetres: 0.45
+    ComesHomeMetres: 16
+    MealItem: food.chowder
+    MealFromHour: 8.75
+    MealSeconds: 3.63
+    KeeperHome: {x: 0.75, y: 1.55}
+    Lane:
+    - {x: 2.05, y: 1.9}
+    - {x: -1.75, y: 1.9}
+    - {x: -1.75, y: -2}
+    - {x: 1, y: -2}
+    AisleNorth: -2
+    Stack:
+      Stand: {x: 0.02, y: 2.4}
+      HeadingDegrees: 0
+      At: {x: 0.5, y: 3.05}
+      UpMetres: 0.9
+    Pot:
+      Stand: {x: -1.8499999, y: -0.12}
+      HeadingDegrees: 270
+      At: {x: -2.55, y: -0.12}
+      UpMetres: 1.12
+    Till:
+      Stand: {x: 2.05, y: 1.55}
+      HeadingDegrees: 180
+      At: {x: 2.05, y: 1}
+      UpMetres: 1.1
+    Sink:
+      Stand: {x: 0.02, y: 2.4}
+      HeadingDegrees: 0
+      At: {x: 0.19, y: 3.02}
+      UpMetres: 0.9
+    Counter:
+      Stand: {x: 1.25, y: 1.55}
+      HeadingDegrees: 180
+      At: {x: 1.25, y: 1}
+      UpMetres: 0.93
+    BowlFromSeat: 0.42
+    StandFromBowl: 0.62
+    CoinsFromBowl: {x: 0.2, y: -0.02}
+    SpoonFromBowl: {x: 0.2, y: -0.06}
+    TableUpMetres: 0.75
+    SinkAheadMetres: 0.8
+    StackStepMetres: 0.075
+    CleanBowl: {fileID: -1390529927463933043, guid: f33dd82fc5eecfe4b885d552e5453fe3, type: 3}
+    FullBowl: {fileID: -2477532043346581642, guid: c70902dd66aa2864b96352312df8f59d, type: 3}
+    HalfBowl: {fileID: 5705839001584895348, guid: 334becc3101fd9c41a8179bb41f5bb1b, type: 3}
+    EatenBowl: {fileID: -1516598656850425342, guid: 2344dca0f6e9d0e4aa2b16088d453bab, type: 3}
+    Coins: {fileID: -6191683772860120177, guid: 411296bd3e933b54db50ca1cd971108a, type: 3}
+    Spoon: {fileID: -4105901294744421202, guid: 64dcbed942dfd2043b042ec505854412, type: 3}
+    Stacks:
+    - {fileID: -1390529927463933043, guid: f33dd82fc5eecfe4b885d552e5453fe3, type: 3}
+    - {fileID: -5959322191077626732, guid: a28ef518afcd13b4da3587b6cf682db0, type: 3}
+    - {fileID: -2138662727683958703, guid: d5408dfad74152141b60d9baf6638c3b, type: 3}
+    - {fileID: -271466637805407980, guid: f08d794c01799ac46a3119bb87e41859, type: 3}
+    PotLadleOut: {fileID: 4728132931610152834, guid: a84125b2b6e463e4697610920a51c4df, type: 3}
+    SinkClear: {fileID: 6339983226709619931, guid: 10e213ccc7a91164589e88f556503fa5, type: 3}
+  ServingStations:
+    Seats:
+    - station.st_peters.big_pot_window_west
+    - station.st_peters.big_pot_window_east
+    - station.st_peters.big_pot_door_west
+    - station.st_peters.big_pot_door_east
+    - station.st_peters.big_pot_big_west
+    - station.st_peters.big_pot_big_west_back
+    - station.st_peters.big_pot_big_east
+    - station.st_peters.big_pot_big_east_back
+    Keeper: station.st_peters.big_pot_counter
+  Words:
+    TakeBowl: Take a bowl
+    PutBowlBack: Put the bowl back
+    Fill: Fill the bowl
+    PourBack: Pour it back
+    Serve: Set the bowl down
+    TakeCoins: Take the coins
+    PutInTill: Put it in the till
+    Clear: Clear the bowl
+    Wash: Wash the bowl
+    SetDown: Set it down
+    PickUp: Pick it up
+    Eat: Eat
+  Lines:
+    WatchMe: Watch me do this one. Bowl, pot, table. The next one's yours, if you
+      like.
+    WatchMeBeforeHour: 9
+    FirstServed: There. Hot, and not a drop on the floor.
+    KeeperAnswersAfterSeconds: 3.5
+    ServedForHim: I got that one. No harm done.
+    HisMeal: Sit down a minute. Nobody works here on an empty stomach.
+    Guests:
+    - NpcId: npc.paul_landry
+      Text: That'll do me till supper.
+    - NpcId: npc.rene_chiasson
+      Text: Ginny's got you working, eh? Good soup.
+    - NpcId: npc.dougie_macneil
+      Text: Smells better than my boat.
+    - NpcId: npc.theresa_gillis
+      Text: Thank you, dear. Set it right there.
+    - NpcId: npc.angus_gillis
+      Text: Kind of you.

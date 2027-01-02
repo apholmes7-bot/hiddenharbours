@@ -53,6 +53,19 @@ namespace HiddenHarbours.Tests.EditMode
             "ride_trike_air", "ride_trike_back", "ride_trike_bend", "ride_trike_on", "ride_trike_pace", "ride_trike_sit", "ride_trike_slide",
         };
 
+        // Serving at a cafe, and eating a bowl on his feet, is done by the player and by whoever keeps the cafe.
+        // Held to it by NobodyElseServesAtACafe.
+        static readonly string[] CafeServingStates =
+        {
+            "bowlTake", "dishSet", "dishSetCounter", "dishTake", "eatStanding", "ladleBowl", "washBowl",
+        };
+
+        // Only the player works with a long tool in both hands. Held to it by NoVillagerWorksWithThePlayersTools.
+        static readonly string[] PlayerWorkStates =
+        {
+            "axeReady", "axeSwing", "barLoose", "barReady", "scytheMow", "scytheReady", "shoveOn", "shoveSquare",
+        };
+
         static NpcDef Npc(string asset)
         {
             var npc = AssetDatabase.LoadAssetAtPath<NpcDef>($"{Npcs}/{asset}.asset");
@@ -203,6 +216,53 @@ namespace HiddenHarbours.Tests.EditMode
             AssertOnlyThePlayerDoes(PlayerRideStates, "PlayerDrivePresenter");
         }
 
+        /// <summary>As above, for the work with the axe, the bar, the scythe and the shoulder.</summary>
+        [Test]
+        public void NoVillagerWorksWithThePlayersTools()
+        {
+            WorkMoveDef[] moves = AssetDatabase.FindAssets("t:WorkMoveDef").Select(g => AssetDatabase.LoadAssetAtPath<WorkMoveDef>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            CollectionAssert.AreEquivalent(PlayerWorkStates, moves.SelectMany(m => new[] { m.ReadyClip, m.LoopClip }).Distinct(), "the work movements have changed");
+            CollectionAssert.AreEqual(new[] { "HiddenHarbours.Player.PlayerWorkActs" },
+                TypeCache.GetTypesDerivedFrom<IWorkFigure>().Where(t => !t.FullName.Contains(".Tests.")).Select(t => t.FullName).ToArray(),
+                "another body works with the long tools: its skin may need the movements");
+            foreach (var (npc, activity) in CharacterSkinAssetBaker.RoutineActivities())
+                CollectionAssert.IsEmpty(ActivityClips(activity).Intersect(PlayerWorkStates), $"{npc.Id} / {activity.Id} works with the player's tools");
+        }
+
+        /// <summary>As above, for serving at a cafe. Its service moves two bodies, the player's and the one who stands at its
+        /// counter: she needs every movement but his eating, each guest who sits there needs the movements of a meal, and
+        /// Basil is neither. When he becomes one, his skin needs the movements and this says so.</summary>
+        [Test]
+        public void NobodyElseServesAtACafe()
+        {
+            RoutineDef[] days = AssetDatabase.FindAssets("t:RoutineDef", new[] { "Assets/_Project/Data" })
+                .Select(g => AssetDatabase.LoadAssetAtPath<RoutineDef>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            NpcDef[] Who(Func<string, bool> station) => days.Where(d => d.Npc != null && d.Entries
+                .Concat((d.WeeklyDays ?? Array.Empty<RoutineWeeklyDay>()).SelectMany(w => w.Entries)).Any(e => station(e.StationId)))
+                .Select(d => d.Npc).Distinct().ToArray();
+            CafeDef[] cafes = AssetDatabase.FindAssets("t:CafeDef").Select(g => AssetDatabase.LoadAssetAtPath<CafeDef>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            Assert.IsNotEmpty(cafes, "the cafe was not found");
+            foreach (CafeDef cafe in cafes)
+            {
+                NpcDef[] keepers = Who(s => s == cafe.ServingStations.Keeper), guests = Who(s => cafe.ServingStations.Seats.Contains(s));
+                Assert.IsNotEmpty(keepers, cafe.Id + " has nobody at its counter");
+                Assert.IsNotEmpty(guests, cafe.Id + " has no guests");
+                void Draws(NpcDef npc, IEnumerable<string> states)
+                {
+                    CharacterSkinDef skin = npc.Build.Visual.Skin;
+                    CollectionAssert.IsEmpty(states.Where(s => !skin.TryGetClip(s, out _) || !skin.DrawsAsMesh(s)), $"{npc.Id} at {cafe.Id}");
+                }
+                foreach (NpcDef keeper in keepers) Draws(keeper, CafeServingStates.Where(s => s != "eatStanding"));
+                foreach (NpcDef guest in guests) Draws(guest, new[] { "spoonUp", "eatSeated", "soupRest", "spoonDown", "coinsSeated" });
+                CollectionAssert.DoesNotContain(keepers.Concat(guests), Npc("BasilSamson"), "Basil serves or eats at " + cafe.Id);
+            }
+            foreach (var (npc, activity) in CharacterSkinAssetBaker.RoutineActivities())
+                CollectionAssert.IsEmpty(ActivityClips(activity).Intersect(CafeServingStates), $"{npc.Id} / {activity.Id} serves as at a cafe");
+            CollectionAssert.AreEqual(new[] { "HiddenHarbours.Player.PlayerHandActs" },
+                TypeCache.GetTypesDerivedFrom<IHandFigure>().Where(t => !t.FullName.Contains(".Tests.")).Select(t => t.FullName).ToArray(),
+                "another body reaches by the hand acts: its skin may need the player's movements");
+        }
+
         /// <summary>The checks above see a villager's act that is spoilt, and say which act and whose.</summary>
         [TestCase("pickHandle_R")]
         [TestCase("ride_quad_sit")]
@@ -330,6 +390,8 @@ namespace HiddenHarbours.Tests.EditMode
                 var unexpected = missing.Where(s => Array.IndexOf(PlayerBoatStates, s) < 0
                                                        && Array.IndexOf(PlayerReachStates, s) < 0
                                                        && Array.IndexOf(PlayerBackStates, s) < 0
+                                                       && Array.IndexOf(CafeServingStates, s) < 0
+                                                       && Array.IndexOf(PlayerWorkStates, s) < 0
                                                        && Array.IndexOf(PlayerRideStates, s) < 0 && !idles.Contains(s)).ToList();
                 CollectionAssert.IsEmpty(unexpected,
                     $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}");

@@ -142,6 +142,15 @@ namespace HiddenHarbours.Tests.EditMode
             if (value is SaveData owner)
                 foreach (PotStackRecord stack in owner.PotStacks)
                     PotLocker.AddOwned(owner, stack.TrapDefId, stack.Count);
+            // The ice, the pot on deck and the cabin lights are of boats he OWNS (the load repair drops the rows of any
+            // other). The generic fill names boats that are not his; name his instead, one row for each.
+            if (value is SaveData skipper)
+                for (int i = 0; i < skipper.OwnedBoats.Count; i++)
+                {
+                    skipper.BoatIce[i].BoatId = skipper.OwnedBoats[i];
+                    skipper.DeckPots[i].BoatId = skipper.OwnedBoats[i];
+                    skipper.BoatLights[i].BoatId = skipper.OwnedBoats[i];
+                }
             return value;
         }
 

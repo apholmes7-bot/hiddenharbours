@@ -395,6 +395,8 @@ namespace HiddenHarbours.World
             Transform player = ResolvePlayer();
             if (player == null || (_interactables == null && _visitors.Count == 0)) return null;
             Vector2 p = player.position;
+            // A bowl in his hands is set down before a guest, not talked over.
+            if (InteractActorProbe.Has && CafeServing.TakesThePress(InteractActorProbe.Current.At(p))) return null;
             Vector2 facing = InteractActorProbe.Has ? InteractActorProbe.Current.Facing : Vector2.zero;
             float cosHalfArc = InteractArc.CosHalfArc(_facingArcDegrees);
             Interactable best = null;

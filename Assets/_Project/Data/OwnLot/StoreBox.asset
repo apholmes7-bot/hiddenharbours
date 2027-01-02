@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: StoreBox
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.store_box
+  Kind: 13
+  Name: Store box
+  Length: 1
+  Depth: 1
+  Fixed: 0
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 24
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 0
+      Side: 1
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: shut
+      Cells:
+      - {fileID: 7949681814473918807, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      - {fileID: 5637537386918159388, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      - {fileID: 3699672681112304012, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      - {fileID: -2809067618047451466, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      - {fileID: 2137019832936905161, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      - {fileID: 7000371632202491174, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      - {fileID: -6033894752461401325, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      - {fileID: -7186987664079684521, guid: 3a31d8073fccdf140a6504a5cd386e57, type: 3}
+      Shines: {fileID: 0}
+    - Name: low
+      Cells:
+      - {fileID: 1184771046753179410, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      - {fileID: 3544350760908221067, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      - {fileID: 1252517086397363355, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      - {fileID: 1404642443532268157, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      - {fileID: -5435150013423971556, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      - {fileID: 3216545801433531809, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      - {fileID: 8932110888512043187, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      - {fileID: 4476582272639394927, guid: 4304dd306cd215a47a58e01c51b7a0c6, type: 3}
+      Shines: {fileID: 0}
+    - Name: half
+      Cells:
+      - {fileID: -7656083817789571030, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      - {fileID: 5978570444134316992, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      - {fileID: 3417614726102413655, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      - {fileID: 55105341362111691, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      - {fileID: 7717182903184745328, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      - {fileID: -8967509030541712293, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      - {fileID: -5828308456628789036, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      - {fileID: 7123016461165045983, guid: 9a806aa44b4219d4eb3c7b63c52ed1b2, type: 3}
+      Shines: {fileID: 0}
+    - Name: full
+      Cells:
+      - {fileID: 4325346968284505383, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      - {fileID: 5920636651243674400, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      - {fileID: 6801557452778164337, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      - {fileID: -4140696466249121950, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      - {fileID: 152219723475785835, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      - {fileID: 6637115728570583027, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      - {fileID: 1171556690015557952, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      - {fileID: -454395043913131121, guid: 51adf17aea539dc478756ab58c9a3e3a, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

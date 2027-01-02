@@ -1,0 +1,380 @@
+fileFormatVersion: 2
+guid: b7f329b95f6fa284e8fe542860ee78b7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7589257880644239996
+    second: RottenFence_half_0
+  - first:
+      213: 5693536077286668254
+    second: RottenFence_half_1
+  - first:
+      213: -7496182006086878364
+    second: RottenFence_half_2
+  - first:
+      213: -1093494046952452236
+    second: RottenFence_half_3
+  - first:
+      213: -5102781520230280073
+    second: RottenFence_half_4
+  - first:
+      213: 8861017335688820222
+    second: RottenFence_half_5
+  - first:
+      213: 586797245808990941
+    second: RottenFence_half_6
+  - first:
+      213: 4301076688095680582
+    second: RottenFence_half_7
+  - first:
+      213: 5751225312696987461
+    second: RottenFence_half_8
+  - first:
+      213: -4054417934184482433
+    second: RottenFence_half_9
+  - first:
+      213: 3044439059449701903
+    second: RottenFence_half_10
+  - first:
+      213: -5548201398385174426
+    second: RottenFence_half_11
+  - first:
+      213: 3713689766595351835
+    second: RottenFence_half_12
+  - first:
+      213: 4615972325498497050
+    second: RottenFence_half_13
+  - first:
+      213: 180058652422233746
+    second: RottenFence_half_14
+  - first:
+      213: 3797380989165136130
+    second: RottenFence_half_15
+  - first:
+      213: -8052392433379701593
+    second: RottenFence_half_16
+  - first:
+      213: -7461071370528007628
+    second: RottenFence_half_17
+  - first:
+      213: -1640374034311389563
+    second: RottenFence_half_18
+  - first:
+      213: -8381872465900819444
+    second: RottenFence_half_19
+  - first:
+      213: -1046652521854355076
+    second: RottenFence_half_20
+  - first:
+      213: 3557656050013091530
+    second: RottenFence_half_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RottenFence_half_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7242a435d5725960800000000000000
+      internalID: 7589257880644239996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_half_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed7fa8a85e0830f40800000000000000
+      internalID: 5693536077286668254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_half_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b34839e2638f790800000000000000
+      internalID: -7496182006086878364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_half_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f056735f023d0f0800000000000000
+      internalID: -1093494046952452236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_half_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7741f383e374f29b0800000000000000
+      internalID: -5102781520230280073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_half_5
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef57f42b158a8fa70800000000000000
+      internalID: 8861017335688820222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_half_6
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda5f9f6cf8b42800800000000000000
+      internalID: 586797245808990941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_half_7
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64818a1b57e70bb30800000000000000
+      internalID: 4301076688095680582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: af897e32eaa0d894887dddbe35f6730c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RottenFence_half_0: 7589257880644239996
+      RottenFence_half_1: 5693536077286668254
+      RottenFence_half_2: -7496182006086878364
+      RottenFence_half_3: -1093494046952452236
+      RottenFence_half_4: -5102781520230280073
+      RottenFence_half_5: 8861017335688820222
+      RottenFence_half_6: 586797245808990941
+      RottenFence_half_7: 4301076688095680582
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -26,8 +26,12 @@ namespace HiddenHarbours.World
         [Tooltip("Deeds that make the line out of date: once any one of them is done it is not said.")]
         public NeighbourDeedDef[] Unless;
 
-        [Tooltip("It may be said again after this many days. 0 = once is enough. Not saved: a loaded game has forgotten.")]
+        [Tooltip("It may be said again after this many days. 0 = once in the whole game, as for anything tied to one event, " +
+                 "unless it is small talk. The day is kept in the save.")]
         [Min(0)] public int AgainAfterDays;
+
+        [Tooltip("Ordinary small talk, as true another day: with 0 days above it comes back after the settings' number of days.")]
+        public bool SmallTalk;
     }
 
     /// <summary>

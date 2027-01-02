@@ -60993,7 +60993,8 @@ MonoBehaviour:
   - {x: 65.29, y: 26.8}
   - {x: 50.4, y: 11}
   - {x: 46.75, y: 12.85}
-  _nodeParents: ffffffff130000001400000005000000170000001200000016000000000000001b0000000c000000000000000a000000000000000c00000018000000150000001a0000001c0000000000000012000000010000001400000002000000010000000400000018000000190000001a00000016000000120000001d000000190000001f0000001b0000000300000003000000
+  - {x: 70.156, y: 1.2}
+  _nodeParents: ffffffff130000001400000005000000170000001200000016000000000000001b0000000c000000240000000a000000000000000c00000018000000150000001a0000001c0000000000000012000000010000001400000002000000010000000400000018000000190000001a00000016000000120000001d000000190000001f0000001b000000030000000300000000000000
   _nodeNames:
   - green
   - lane_store
@@ -61031,8 +61032,9 @@ MonoBehaviour:
   - yard_nurses_ell
   - yard_root_cellar
   - yard_farmhouse_wash
-  _viaStart: 000000000000000001000000010000000100000001000000010000000200000002000000030000000b00000011000000110000001400000017000000170000001700000017000000180000001800000018000000180000001800000018000000180000001800000018000000180000001800000018000000180000001800000018000000190000001a0000001a000000
-  _viaCount: 000000000100000000000000000000000000000000000000010000000000000001000000080000000600000000000000030000000300000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000010000000000000001000000
+  - yard_big_pot
+  _viaStart: 000000000000000001000000010000000100000001000000010000000200000002000000030000000b00000011000000110000001400000017000000170000001700000017000000180000001800000018000000180000001800000018000000180000001800000018000000180000001800000018000000180000001800000018000000190000001a0000001a0000001b000000
+  _viaCount: 00000000010000000000000000000000000000000000000001000000000000000100000008000000060000000000000003000000030000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000001000000000000000100000002000000
   _via:
   - {x: 0.9, y: 25.4}
   - {x: -17.5, y: 34.5}
@@ -61050,7 +61052,7 @@ MonoBehaviour:
   - {x: 181, y: 3}
   - {x: 143.16467, y: 2.8126361}
   - {x: 95.99209, y: -3.408348}
-  - {x: 49.159676, y: -0.5176468}
+  - {x: 70.156, y: -1.8136315}
   - {x: -7.2499995, y: 3.5433333}
   - {x: -5.5080624, y: 3.4182122}
   - {x: -0.79546535, y: 5.0889683}
@@ -61061,7 +61063,26 @@ MonoBehaviour:
   - {x: 41, y: 39.9}
   - {x: 62, y: 27}
   - {x: 39.2, y: 12.85}
-  - {x: -7.2499995, y: 3.5433333}
+  - {x: 70.156, y: -1.8136315}
+  - {x: 49.159676, y: -0.5176468}
+  _footpathFrom: yard_ginny_plot
+  _footpathTo: yard_big_pot
+  _footpath:
+  - {x: 72.85, y: 26.35}
+  - {x: 72.35, y: 26.1}
+  - {x: 72.05, y: 25.55}
+  - {x: 72.02, y: 24.7}
+  - {x: 72.3, y: 23.6}
+  - {x: 72.45, y: 20.5}
+  - {x: 72.8, y: 16.5}
+  - {x: 73.05, y: 12.5}
+  - {x: 72.8, y: 9}
+  - {x: 72.95, y: 5.5}
+  - {x: 73.1, y: 3}
+  - {x: 73, y: 1.7}
+  - {x: 72.6, y: 0.6}
+  - {x: 71.8, y: -0.35}
+  - {x: 70.156, y: -0.4}
 --- !u!1 &1169405513
 GameObject:
   m_ObjectHideFlags: 0
@@ -70570,6 +70591,7 @@ GameObject:
   - component: {fileID: 518165546}
   - component: {fileID: 2071340022}
   - component: {fileID: 563467952}
+  - component: {fileID: 336296880}
   m_Layer: 0
   m_Name: GeneralStoreCounter
   m_TagString: Untagged
@@ -70796,6 +70818,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.SupplyShop
   _supply: {fileID: 11400000, guid: 8880d541c0fb4e72ab10860cdbcc394b, type: 2}
+  _sellerId: seller.leblancs
+  _walletProvider: {fileID: 1773492499}
+  _onPurchased:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &336296880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384401473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62cc24c4094f4c56b44b99e79a056d73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.SupplyShop
+  _supply: {fileID: 11400000, guid: a0cca94ce6c74704a619098b9b296727, type: 2}
   _sellerId: seller.leblancs
   _walletProvider: {fileID: 1773492499}
   _onPurchased:
@@ -89685,6 +89725,113 @@ MonoBehaviour:
     Interior: {fileID: 0}
     LaneNodeName: lane_hall
     Why: Hall Square supper s 12
+  - Id: station.st_peters.big_pot_range
+    Position: {x: 69.05, y: 6.0723424}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: at the range, the big pot and the oven to mind
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 66.25, y: 3.3083558}
+    - {x: 66.25, y: 5.815227}
+    - {x: 69.05, y: 5.815227}
+  - Id: station.st_peters.big_pot_counter
+    Position: {x: 68.75, y: 5.5902515}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: behind the counter, looking down the room to the door
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 66.25, y: 3.3083558}
+    - {x: 66.25, y: 5.815227}
+    - {x: 68.75, y: 5.815227}
+  - Id: station.st_peters.big_pot_sink
+    Position: {x: 68.02, y: 6.136621}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: at the sink with the day's bowls
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 66.25, y: 3.3083558}
+    - {x: 66.25, y: 5.815227}
+    - {x: 68.02, y: 5.815227}
+  - Id: station.st_peters.big_pot_window_west
+    Position: {x: 66.09, y: 2.665568}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's window table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 66.09, y: 3.3083558}
+  - Id: station.st_peters.big_pot_window_east
+    Position: {x: 67.21, y: 2.665568}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's window table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 67.21, y: 3.3083558}
+  - Id: station.st_peters.big_pot_door_west
+    Position: {x: 68.09, y: 2.665568}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's door table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 68.09, y: 3.3083558}
+  - Id: station.st_peters.big_pot_door_east
+    Position: {x: 69.21, y: 2.665568}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's door table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 69.21, y: 3.3083558}
+  - Id: station.st_peters.big_pot_big_west
+    Position: {x: 66.97, y: 4.079701}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's big table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 66.97, y: 3.3083558}
+  - Id: station.st_peters.big_pot_big_west_back
+    Position: {x: 66.97, y: 4.465373}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's big table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 66.45, y: 3.3083558}
+    - {x: 66.45, y: 4.465373}
+  - Id: station.st_peters.big_pot_big_east
+    Position: {x: 68.33, y: 4.079701}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's big table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 68.33, y: 3.3083558}
+  - Id: station.st_peters.big_pot_big_east_back
+    Position: {x: 68.33, y: 4.465373}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 1890550496}
+    LaneNodeName: yard_big_pot
+    Why: a chair at The Big Pot's big table
+    InsideWay:
+    - {x: 70.16, y: 3.3083558}
+    - {x: 69, y: 3.3083558}
+    - {x: 69, y: 4.465373}
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0
@@ -100415,7 +100562,7 @@ Transform:
   m_GameObject: {fileID: 1953126505}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 66.42915, y: -8.200993, z: 0}
+  m_LocalPosition: {x: 62.92915, y: -8.200993, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -194594,7 +194741,7 @@ Transform:
   m_GameObject: {fileID: 1826570296}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 68, y: 0.3, z: 0}
+  m_LocalPosition: {x: 71.5, y: 0.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -203225,6 +203372,111 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &1230625270
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1807310924}
+    m_Modifications:
+    - target: {fileID: 600708311015165331, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_Name
+      value: big_pot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 68
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.40625
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+--- !u!4 &1934992764 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5340541458588843509, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+  m_PrefabInstance: {fileID: 1230625270}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1890550496 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1302586327899634832, guid: f05335b59ee0e8b4abce931c9abe17a6, type: 3}
+  m_PrefabInstance: {fileID: 1230625270}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da83cde81fa407ebce1a31687d6c87a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.BuildingInterior
+--- !u!1 &383372285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1807310924}
+  m_Layer: 0
+  m_Name: StPetersBigPot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1807310924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383372285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1934992764}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -203301,3 +203553,4 @@ SceneRoots:
   - {fileID: 1642620282}
   - {fileID: 1009737347}
   - {fileID: 1581242685}
+  - {fileID: 1807310924}

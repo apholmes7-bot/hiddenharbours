@@ -182,10 +182,13 @@ namespace HiddenHarbours.Tests.Audio
         private const int PastTheBarMs = 400;       // a frame that ends this long after a bar line
         private const float ListenSeconds = 1.5f;
         private const float HeardVolume = 0.01f;
+        private const float ShortStep = 1f / 60f;   // a player told its frames are short keeps its lead short, and misses again
 
-        /// <summary>Plays frames for <paramref name="seconds"/>; in each, whatever is heard sits on the clock.</summary>
+        /// <summary>Plays frames for <paramref name="seconds"/>; in each, whatever is heard sits on the clock.
+        /// A tune that comes in at full has its level before its start time (<paramref name="startsAt"/>), and its waiting
+        /// position moves when the start is scheduled again: it is heard, and judged, from that time on.</summary>
         private IEnumerator Listen(AudioSource[] src, ScoreThemeDef def, System.Action tick, float seconds, string when,
-                                   System.Func<bool> done = null)
+                                   System.Func<bool> done = null, System.Func<double> startsAt = null)
         {
             int heard = 0;
             double worst = 0;
@@ -197,7 +200,8 @@ namespace HiddenHarbours.Tests.Audio
                 for (int i = 0; i < src.Length; i++)
                 {
                     int now = src[i].timeSamples;
-                    if (src[i].isPlaying && src[i].volume > HeardVolume && _lastSamples[i] != 0 && now != _lastSamples[i])
+                    bool begun = startsAt == null || AudioSettings.dspTime >= startsAt();
+                    if (begun && src[i].isPlaying && src[i].volume > HeardVolume && _lastSamples[i] != 0 && now != _lastSamples[i])
                     {
                         heard++;
                         worst = System.Math.Max(worst, OffClock(src[i], def));
@@ -279,7 +283,41 @@ namespace HiddenHarbours.Tests.Audio
         }
 
         [UnityTest]
-        public IEnumerator AHandOver_ALongFrameMisses_WaitsForALaterBar_WithNoGap()
+        public IEnumerator AStart_MissedThreeTimesRunning_IsHeardOnTheClockAllTheSame([Values("music.light_station", "music.sea")] string id)
+        {
+            var def = Copy(id);
+            var src = Sources(id == "music.sea" ? def.Mixes.Length : 2);
+            yield return NeedsAnAudioOutput();
+            _lastSamples = new int[0];
+            var sea = id == "music.sea" ? new SeaThemePlayer(def, Voices(src)) : null;
+            var place = sea == null ? new RegionThemePlayer(def, new AudioSourceThemeVoice(src[0]), new AudioSourceThemeVoice(src[1])) : null;
+            double Entry() => sea != null ? sea.EntryDsp : place.EntryDsp;
+            void Tick()
+            {
+                if (sea != null)
+                    sea.Tick(new SeaThemeFrame { Wanted = true, SeaState01 = 0.05f, DspNow = AudioSettings.dspTime, DeltaSeconds = ShortStep, MusicBus = 1f });
+                else
+                {
+                    var frame = Frame(def, true, 0);
+                    frame.DeltaSeconds = ShortStep;
+                    place.Tick(frame);
+                }
+            }
+            double missed = 0;
+            for (int i = 0; i < 3; i++)
+            {
+                Tick();
+                Assert.That(Entry(), Is.GreaterThan(missed), "scheduled again");
+                missed = Entry();
+                LongFramePast(missed);
+                yield return null;
+            }
+            yield return Listen(src, def, Tick, ListenSeconds, "after three missed starts");
+            Assert.That(Entry(), Is.GreaterThan(missed), "scheduled again");
+        }
+
+        [UnityTest]
+        public IEnumerator AHandOver_ALongFrameMisses_WaitsForALaterBar_WithNoGap([Values(1, 2, 3)] int misses)
         {
             var home = Copy("music.home");
             var light = Copy("music.light_station");
@@ -296,6 +334,7 @@ namespace HiddenHarbours.Tests.Audio
             void Both(bool first)
             {
                 var frame = Frame(light, true, 0);
+                frame.DeltaSeconds = ShortStep;
                 if (first) frame.HandOver = new ThemeHandOver { EnterAtBar = true, EnterAtFull = true };
                 bool playing = incoming.Playing;
                 incoming.Tick(frame);
@@ -306,6 +345,15 @@ namespace HiddenHarbours.Tests.Audio
             }
             Both(true);
             double missed = hold;
+            for (int i = 1; i < misses; i++)
+            {
+                LongFramePast(missed);
+                yield return null;
+                Both(false);
+                Assert.That(hold, Is.GreaterThan(missed), "a later bar line");
+                Assert.That(was[0].isPlaying && was[0].volume > full * 0.9f, Is.True, "the tune giving way plays on to the bar line");
+                missed = hold;
+            }
             LongFramePast(missed);
             yield return null;
             _lastSamples = new int[0];
@@ -314,7 +362,7 @@ namespace HiddenHarbours.Tests.Audio
                 Both(false);
                 if (AudioSettings.dspTime < hold)
                     Assert.That(was[0].isPlaying && was[0].volume > full * 0.9f, Is.True, "the tune giving way plays on to the bar line");
-            }, SwitchBudgetSeconds, "taking over", () => AudioSettings.dspTime > hold + 1.0);
+            }, SwitchBudgetSeconds, "taking over", () => AudioSettings.dspTime > hold + 1.0, () => incoming.EntryDsp);
             Assert.That(hold, Is.GreaterThan(missed), "a later bar line");
             Assert.That(outgoing.Playing, Is.False, "the tune giving way is gone");
         }

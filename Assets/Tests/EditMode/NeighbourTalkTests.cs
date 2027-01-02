@@ -161,13 +161,47 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("once", Said(who));
             _memory.Say("p1", "ann.once", _clock.Day);
             Assert.AreEqual("(greeting)", Said(who));
-            Assert.IsTrue(_memory.MaySay("p2", who.Lines[1], _clock.Day), "another player has not heard it");
+            Assert.IsTrue(_memory.MaySay("p2", who.Lines[1], _clock.Day, 14), "another player has not heard it");
             _clock.Day += 7;
             Assert.AreEqual("weekly", Said(who));
             _memory.Say("p1", "ann.weekly", _clock.Day);
             Assert.AreEqual("(greeting)", Said(who), "once is once");
             _memory.BindTo(new object());
-            Assert.IsTrue(_memory.MaySay("p1", who.Lines[1], _clock.Day), "another save has heard nothing");
+            Assert.IsTrue(_memory.MaySay("p1", who.Lines[1], _clock.Day, 14), "another save has heard nothing");
+        }
+
+        /// <summary>On the people of the game: what is true any day comes round again, what was about one event does not.</summary>
+        [Test]
+        public void SmallTalk_ComesBackAfterAFortnight_AndWhatWasSaidOfOneEventDoesNot()
+        {
+            NeighbourTalk.Use(null, null);
+            int after = NeighbourTalk.Settings.SmallTalkAgainAfterDays;
+            Assert.AreEqual(14, after);
+            NeighbourLine Of(string id) => NeighbourTalk.People.SelectMany(p => p.Lines).Single(l => l.Id == id);
+            NeighbourLine hens = Of("raymond.photo_taken"), dory = Of("raymond.dory_bought"), weekly = Of("ginny.tuesday");
+            foreach (NeighbourLine line in new[] { hens, dory, weekly }) _memory.Say("p1", line.Id, 3);
+
+            Assert.IsFalse(_memory.MaySay("p1", hens, 3 + after - 1, after));
+            Assert.IsTrue(_memory.MaySay("p1", hens, 3 + after, after), "he may ask after the hens again");
+            Assert.IsFalse(_memory.MaySay("p1", dory, 400, after), "the dory is bought once");
+            Assert.IsTrue(_memory.MaySay("p1", weekly, 10, after), "a line with its own number keeps it");
+            foreach (NeighbourLine line in NeighbourTalk.People.SelectMany(p => p.Lines))
+                Assert.IsFalse(line.SmallTalk && line.AgainAfterDays > 0, line.Id + ": two numbers for one line");
+        }
+
+        /// <summary>And the choosing asks the settings, not a number of its own.</summary>
+        [Test]
+        public void TheSettings_SayWhenSmallTalkComesBack()
+        {
+            NeighbourLine small = Line("small");
+            small.SmallTalk = true;
+            NeighbourTalkDef who = Talk(_npc, small);
+            _set.SmallTalkAgainAfterDays = 5;
+            _memory.Say("p1", "ann.small", _clock.Day);
+            _clock.Day += 4;
+            Assert.AreEqual("(greeting)", Said(who));
+            _clock.Day += 1;
+            Assert.AreEqual("small", Said(who));
         }
 
         // ---- what a line may ask --------------------------------------------------------------------
@@ -412,7 +446,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 NeighbourLine line = who.Lines[i];
                 Assert.That(() => { so = now.Fits(line.When); }, Is.Not.AllocatingGCMemory(), "asking the moment, line " + i);
-                Assert.That(() => { so = _memory.MaySay(player, line, 2); }, Is.Not.AllocatingGCMemory(), "asking the memory");
+                Assert.That(() => { so = _memory.MaySay(player, line, 2, 14); }, Is.Not.AllocatingGCMemory(), "asking the memory");
             }
             Assert.That(() => { so = NeighbourTalk.IsTheirTurn(deed, ann, 1, 2); }, Is.Not.AllocatingGCMemory(), "whose turn");
             Assert.That(() => { so = deed.IsDone(_save, _save, ann, 0, PerDay, 0.5f); }, Is.Not.AllocatingGCMemory(), "is it done");

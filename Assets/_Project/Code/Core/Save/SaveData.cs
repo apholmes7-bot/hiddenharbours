@@ -633,6 +633,31 @@ namespace HiddenHarbours.Core
         /// <summary>v35. Things set down ashore away from their scene spot (<see cref="GroundItemRows"/>). No row
         /// means the thing stands where its scene placed it.</summary>
         public List<GroundItemDto> GroundItems = new();
+
+        /// <summary>v36. Where each of his boats lay when he last slept (<see cref="BoatPlaceRows"/>). No row means
+        /// she is at her home place.</summary>
+        public List<BoatPlaceDto> BoatPlaces = new();
+
+        /// <summary>v36. The ice in each of his boats' holds (<see cref="BoatIceRows"/>). No row means none.</summary>
+        public List<BoatIceDto> BoatIce = new();
+
+        /// <summary>v36. The pot being worked on each of his boats' decks (<see cref="DeckPotRows"/>). No row means none.</summary>
+        public List<DeckPotDto> DeckPots = new();
+
+        /// <summary>v36. What the switch of each boat's cabin lights is set to (<see cref="BoatLightsRows"/>). No row
+        /// means he never touched it.</summary>
+        public List<BoatLightsDto> BoatLights = new();
+
+        /// <summary>v36. Small numbers under registered keys (<see cref="SaveNumbers"/>, <see cref="SaveNumberKeys"/>). No
+        /// row means what the game did before that number was kept. A key this build does not know stays.</summary>
+        public List<SaveNumberDto> Numbers = new();
+
+        /// <summary>v37. The grounds the player has laid out (<see cref="PlacedGroundRows"/>). No line means a ground is
+        /// as it was first found.</summary>
+        public List<PlacedGroundDto> PlacedGrounds = new();
+
+        /// <summary>v37. What stands on them.</summary>
+        public List<PlacedThingDto> PlacedThings = new();
     }
 
     /// <summary>

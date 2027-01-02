@@ -225,7 +225,7 @@ namespace HiddenHarbours.Boats
             return IntersectsDeck(region, outline);
         }
 
-        internal bool IntersectsDeck(string region, in HullFootprint outline)
+        public bool IntersectsDeck(string region, in HullFootprint outline)
         {
             // A hull exactly on the fender line can lose a few float ulps in world coordinates.
             const float tolerance = 1e-4f;
@@ -255,6 +255,14 @@ namespace HiddenHarbours.Boats
             if (slot == null || !slot.HasDrawnWall || !slot.Fits(hull)) return;
             boat.position += (Vector3)slot.FenderOffset(HullFootprint.FromBowDirection(boat.position, boat.up,
                 hull.LengthMeters, HullPresence.HalfBeamOf(hull)));
+        }
+
+        /// <summary>Is this point in the solid of a wharf? No boat's middle can be.</summary>
+        public bool InsideAWharf(string region, Vector2 at)
+        {
+            foreach (var slot in Slots)
+                if (slot.RegionId == region && slot.Deck.width > 0 && slot.Deck.Contains(at)) return true;
+            return false;
         }
 
         public bool FitAtMark(Transform boat, BoatHullDef hull, bool canDecline, string region)

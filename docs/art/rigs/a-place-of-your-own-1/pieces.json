@@ -1,0 +1,2782 @@
+{
+ "units": "metres on the piece's own floor: e east, n north, z up, from the middle of its squares, show face south. px and py: the pivot inside the picture, from its top left. Bytes: the colour picture held uncompressed, one state, all its headings",
+ "pieces": {
+  "camper": {
+   "name": "The old camper",
+   "squares": [
+    6,
+    2
+   ],
+   "height": 3.13,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -2.67,
+     1.67,
+     -1,
+     1
+    ],
+    [
+     1.67,
+     2.95,
+     -0.15,
+     0.15
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 1,
+   "stand": {
+    "door": {
+     "at": [
+      -0.32,
+      -1.95
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": [
+    -0.86,
+    -1.2,
+    1.82
+   ],
+   "smoke": [
+    -1.5,
+    0.42,
+    3.15
+   ],
+   "pictureFront": {
+    "w": 182,
+    "h": 115,
+    "px": 87,
+    "py": 85
+   },
+   "largest": [
+    182,
+    176
+   ],
+   "bytesOneState": 562136
+  },
+  "fishRack": {
+   "name": "Fish drying rack",
+   "squares": [
+    3,
+    1
+   ],
+   "height": 0.95,
+   "headings": 8,
+   "states": [
+    "empty",
+    "fresh",
+    "half",
+    "dry"
+   ],
+   "blocks": [
+    [
+     -1.44,
+     1.44,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.86
+   },
+   "hand": [
+    0,
+    -0.46,
+    0.84
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 96,
+    "h": 42,
+    "px": 48,
+    "py": 32
+   },
+   "largest": [
+    96,
+    83
+   ],
+   "bytesOneState": 167264
+  },
+  "bed": {
+   "name": "Garden bed",
+   "squares": [
+    3,
+    1
+   ],
+   "height": 0.55,
+   "headings": 8,
+   "states": [
+    "bare",
+    "sown",
+    "s1",
+    "s2",
+    "s3",
+    "ripe"
+   ],
+   "blocks": [
+    [
+     -1.44,
+     1.44,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "end": {
+     "at": [
+      1.85,
+      0
+     ],
+     "face": "w"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 96,
+    "h": 26,
+    "px": 48,
+    "py": 15
+   },
+   "largest": [
+    96,
+    67
+   ],
+   "bytesOneState": 132400
+  },
+  "washing": {
+   "name": "Washing line",
+   "squares": [
+    3,
+    1
+   ],
+   "height": 1.95,
+   "headings": 8,
+   "states": [
+    "bare",
+    "hung"
+   ],
+   "blocks": [
+    [
+     -1.45,
+     -1.3,
+     -0.1,
+     0.1
+    ],
+    [
+     1.3,
+     1.45,
+     -0.1,
+     0.1
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.6
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     0
+    ],
+    "z": 1.7
+   },
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 92,
+    "h": 55,
+    "px": 46,
+    "py": 53
+   },
+   "largest": [
+    92,
+    107
+   ],
+   "bytesOneState": 178352
+  },
+  "woodPile": {
+   "name": "Wood pile",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.05,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -0.94,
+     0.94,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.6
+   },
+   "hand": [
+    0,
+    -0.3,
+    0.6
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 64,
+    "h": 39,
+    "px": 32,
+    "py": 33
+   },
+   "largest": [
+    64,
+    67
+   ],
+   "bytesOneState": 90224
+  },
+  "chopBlock": {
+   "name": "Chopping block",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.95,
+   "headings": 8,
+   "states": [
+    "axe in it",
+    "billet",
+    "split"
+   ],
+   "blocks": [
+    [
+     -0.3,
+     0.3,
+     -0.3,
+     0.3
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "south": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "west": {
+     "at": [
+      -0.85,
+      0
+     ],
+     "face": "e"
+    },
+    "north": {
+     "at": [
+      0,
+      0.85
+     ],
+     "face": "s"
+    },
+    "east": {
+     "at": [
+      0.85,
+      0
+     ],
+     "face": "w"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0,
+    -0.1,
+    0.45
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 35,
+    "h": 39,
+    "px": 17,
+    "py": 30
+   },
+   "largest": [
+    37,
+    49
+   ],
+   "bytesOneState": 40464
+  },
+  "workBench": {
+   "name": "Work bench",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 0.98,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.94,
+     0.94,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.4
+    ],
+    "z": 0.9
+   },
+   "hand": [
+    0,
+    -0.34,
+    0.86
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 62,
+    "h": 38,
+    "px": 31,
+    "py": 30
+   },
+   "largest": [
+    62,
+    60
+   ],
+   "bytesOneState": 89928
+  },
+  "crateBarrel": {
+   "name": "Crate and barrel",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.8,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.44,
+     0.44,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.5
+   },
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 30,
+    "h": 37,
+    "px": 15,
+    "py": 28
+   },
+   "largest": [
+    38,
+    43
+   ],
+   "bytesOneState": 32624
+  },
+  "rainBarrel": {
+   "name": "Rain barrel",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.95,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.32,
+     0.32,
+     -0.32,
+     0.32
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0,
+    -0.3,
+    0.9
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 22,
+    "h": 35,
+    "px": 11,
+    "py": 29
+   },
+   "largest": [
+    26,
+    38
+   ],
+   "bytesOneState": 28128
+  },
+  "pots": {
+   "name": "Pot stack",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.25,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.94,
+     0.94,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 58,
+    "h": 46,
+    "px": 29,
+    "py": 36
+   },
+   "largest": [
+    58,
+    58
+   ],
+   "bytesOneState": 82480
+  },
+  "netRail": {
+   "name": "Net drying rail",
+   "squares": [
+    3,
+    1
+   ],
+   "height": 1.5,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -1.42,
+     1.42,
+     -0.34,
+     0.34
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 94,
+    "h": 45,
+    "px": 47,
+    "py": 37
+   },
+   "largest": [
+    94,
+    94
+   ],
+   "bytesOneState": 155352
+  },
+  "henHouse": {
+   "name": "Hen house",
+   "squares": [
+    2,
+    2
+   ],
+   "height": 1.45,
+   "headings": 8,
+   "states": [
+    "none",
+    "eggs"
+   ],
+   "blocks": [
+    [
+     -0.98,
+     0.66,
+     0,
+     0.9
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0.75,
+      -0.9
+     ],
+     "face": "n"
+    },
+    "eggs": {
+     "at": [
+      -1.3,
+      0.45
+     ],
+     "face": "e"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    -0.85,
+    0.45,
+    0.6
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 59,
+    "h": 75,
+    "px": 31,
+    "py": 57
+   },
+   "largest": [
+    71,
+    81
+   ],
+   "bytesOneState": 136712
+  },
+  "hen": {
+   "name": "A hen",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.5,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 10,
+    "h": 17,
+    "px": 5,
+    "py": 16
+   },
+   "largest": [
+    17,
+    18
+   ],
+   "bytesOneState": 7360
+  },
+  "fireRing": {
+   "name": "Fire ring",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.85,
+   "headings": 1,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.44,
+     0.44,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": [
+    0,
+    0,
+    0.4
+   ],
+   "pictureFront": {
+    "w": 33,
+    "h": 26,
+    "px": 16,
+    "py": 15
+   },
+   "largest": [
+    33,
+    26
+   ],
+   "bytesOneState": 3432
+  },
+  "tableBench": {
+   "name": "Bench and table",
+   "squares": [
+    2,
+    2
+   ],
+   "height": 0.75,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.8,
+     0.8,
+     -0.34,
+     0.34
+    ],
+    [
+     -0.75,
+     0.75,
+     -0.9,
+     -0.62
+    ],
+    [
+     -0.75,
+     0.75,
+     0.62,
+     0.9
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "seatS": {
+     "at": [
+      0,
+      -0.76
+     ],
+     "face": "n",
+     "z": 0.44,
+     "sit": 1
+    },
+    "seatN": {
+     "at": [
+      0,
+      0.76
+     ],
+     "face": "s",
+     "z": 0.44,
+     "sit": 1
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 58,
+    "h": 50,
+    "px": 29,
+    "py": 31
+   },
+   "largest": [
+    78,
+    60
+   ],
+   "bytesOneState": 122416
+  },
+  "pathStones": {
+   "name": "Path stones",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.05,
+   "headings": 8,
+   "states": [
+    "a",
+    "b",
+    "c"
+   ],
+   "blocks": [],
+   "floor": true,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 29,
+    "h": 20,
+    "px": 15,
+    "py": 10
+   },
+   "largest": [
+    32,
+    23
+   ],
+   "bytesOneState": 19940
+  },
+  "fence": {
+   "name": "Fence, straight",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1,
+   "headings": 8,
+   "states": [
+    "new",
+    "worn",
+    "old"
+   ],
+   "blocks": [
+    [
+     -0.5,
+     0.5,
+     -0.1,
+     0.1
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 34,
+    "h": 29,
+    "px": 17,
+    "py": 28
+   },
+   "largest": [
+    34,
+    41
+   ],
+   "bytesOneState": 24832
+  },
+  "fenceCorner": {
+   "name": "Fence, corner",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1,
+   "headings": 8,
+   "states": [
+    "new",
+    "worn",
+    "old"
+   ],
+   "blocks": [
+    [
+     -0.1,
+     0.5,
+     -0.1,
+     0.1
+    ],
+    [
+     -0.1,
+     0.1,
+     -0.1,
+     0.5
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 20,
+    "h": 34,
+    "px": 3,
+    "py": 32
+   },
+   "largest": [
+    24,
+    36
+   ],
+   "bytesOneState": 22592
+  },
+  "fenceEnd": {
+   "name": "Fence, end",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1,
+   "headings": 8,
+   "states": [
+    "new",
+    "worn",
+    "old"
+   ],
+   "blocks": [
+    [
+     -0.5,
+     0.1,
+     -0.1,
+     0.1
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 20,
+    "h": 30,
+    "px": 17,
+    "py": 28
+   },
+   "largest": [
+    20,
+    36
+   ],
+   "bytesOneState": 15568
+  },
+  "gate": {
+   "name": "Gate",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.2,
+   "headings": 8,
+   "states": [
+    "shut",
+    "open"
+   ],
+   "blocks": [
+    [
+     -1,
+     -0.78,
+     -0.1,
+     0.1
+    ],
+    [
+     0.78,
+     1,
+     -0.1,
+     0.1
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 1.15,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.8
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0.5,
+    0,
+    0.75
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 68,
+    "h": 36,
+    "px": 34,
+    "py": 33
+   },
+   "largest": [
+    68,
+    72
+   ],
+   "bytesOneState": 80640
+  },
+  "lampPost": {
+   "name": "Lamp post",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 2.3,
+   "headings": 8,
+   "states": [
+    "out",
+    "lit"
+   ],
+   "blocks": [
+    [
+     -0.12,
+     0.12,
+     -0.12,
+     0.12
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "south": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "west": {
+     "at": [
+      -0.85,
+      0
+     ],
+     "face": "e"
+    },
+    "north": {
+     "at": [
+      0,
+      0.85
+     ],
+     "face": "s"
+    },
+    "east": {
+     "at": [
+      0.85,
+      0
+     ],
+     "face": "w"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0.3,
+    0,
+    1.72
+   ],
+   "lamp": [
+    0.3,
+    0,
+    1.78
+   ],
+   "smoke": null,
+   "pictureFront": {
+    "w": 20,
+    "h": 60,
+    "px": 6,
+    "py": 56
+   },
+   "largest": [
+    20,
+    65
+   ],
+   "bytesOneState": 34448
+  },
+  "stall": {
+   "name": "Selling table",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.85,
+   "headings": 8,
+   "states": [
+    "bare",
+    "set out"
+   ],
+   "blocks": [
+    [
+     -0.94,
+     0.94,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "buyer": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "seller": {
+     "at": [
+      0,
+      0.85
+     ],
+     "face": "s"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0.5,
+    -0.35,
+    0.8
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 62,
+    "h": 64,
+    "px": 31,
+    "py": 56
+   },
+   "largest": [
+    64,
+    85
+   ],
+   "bytesOneState": 128904
+  },
+  "toolRack": {
+   "name": "Tool rack",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.94,
+     0.94,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.4
+    ],
+    "z": 1
+   },
+   "hand": [
+    0,
+    -0.05,
+    1
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 62,
+    "h": 45,
+    "px": 31,
+    "py": 42
+   },
+   "largest": [
+    62,
+    77
+   ],
+   "bytesOneState": 94336
+  },
+  "boatTrestle": {
+   "name": "Boat trestle",
+   "squares": [
+    4,
+    2
+   ],
+   "height": 1.1,
+   "headings": 8,
+   "states": [
+    "empty",
+    "boat"
+   ],
+   "blocks": [
+    [
+     -1.94,
+     1.94,
+     -0.94,
+     0.94
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0,
+    -0.7,
+    0.7
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 76,
+    "h": 46,
+    "px": 38,
+    "py": 31
+   },
+   "largest": [
+    84,
+    68
+   ],
+   "bytesOneState": 142400
+  },
+  "flowerTub": {
+   "name": "Tub of flowers",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.75,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.32,
+     0.32,
+     -0.32,
+     0.32
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 22,
+    "h": 29,
+    "px": 11,
+    "py": 22
+   },
+   "largest": [
+    23,
+    30
+   ],
+   "bytesOneState": 20204
+  },
+  "stoneHeap": {
+   "name": "Heap of cleared stones",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.4,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -0.44,
+     0.44,
+     -0.44,
+     0.44
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 31,
+    "h": 23,
+    "px": 16,
+    "py": 14
+   },
+   "largest": [
+    32,
+    25
+   ],
+   "bytesOneState": 22376
+  },
+  "shedSmall": {
+   "name": "The small shed",
+   "squares": [
+    5,
+    4
+   ],
+   "height": 3.15,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -2.12,
+     2.12,
+     -1.42,
+     1.7
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "door": {
+     "at": [
+      0.62,
+      -1.75
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": [
+    -0.2,
+    -1.6,
+    1.85
+   ],
+   "smoke": null,
+   "pictureFront": {
+    "w": 150,
+    "h": 129,
+    "px": 75,
+    "py": 90
+   },
+   "largest": [
+    188,
+    170
+   ],
+   "bytesOneState": 821720
+  },
+  "stubble": {
+   "name": "Cut stubble",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.15,
+   "headings": 1,
+   "states": [
+    "a",
+    "b",
+    "c"
+   ],
+   "blocks": [],
+   "floor": true,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 33,
+    "h": 21,
+    "px": 17,
+    "py": 12
+   },
+   "largest": [
+    33,
+    21
+   ],
+   "bytesOneState": 2772
+  },
+  "stump": {
+   "name": "Stump",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.55,
+   "headings": 8,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": null,
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "east": {
+     "at": [
+      0.85,
+      0
+     ],
+     "face": "w"
+    },
+    "west": {
+     "at": [
+      -0.85,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 31,
+    "h": 26,
+    "px": 16,
+    "py": 16
+   },
+   "largest": [
+    32,
+    27
+   ],
+   "bytesOneState": 26128
+  },
+  "stoneBig": {
+   "name": "Large stone",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.5,
+   "headings": 8,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": null,
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "east": {
+     "at": [
+      0.85,
+      0
+     ],
+     "face": "w"
+    },
+    "west": {
+     "at": [
+      -0.85,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 31,
+    "h": 27,
+    "px": 15,
+    "py": 18
+   },
+   "largest": [
+    34,
+    32
+   ],
+   "bytesOneState": 26692
+  },
+  "stoneSmall": {
+   "name": "Small stones",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.2,
+   "headings": 8,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": null,
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "east": {
+     "at": [
+      0.85,
+      0
+     ],
+     "face": "w"
+    },
+    "west": {
+     "at": [
+      -0.85,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 26,
+    "h": 17,
+    "px": 13,
+    "py": 9
+   },
+   "largest": [
+    26,
+    21
+   ],
+   "bytesOneState": 13460
+  },
+  "rottenFence": {
+   "name": "Rotten fence",
+   "squares": [
+    3,
+    1
+   ],
+   "height": 0.95,
+   "headings": 8,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": null,
+   "floor": false,
+   "reachesOver": 0.1,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 93,
+    "h": 32,
+    "px": 46,
+    "py": 26
+   },
+   "largest": [
+    93,
+    82
+   ],
+   "bytesOneState": 103732
+  },
+  "oldNet": {
+   "name": "Old rope and net",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 0.45,
+   "headings": 8,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": null,
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 57,
+    "h": 20,
+    "px": 27,
+    "py": 13
+   },
+   "largest": [
+    57,
+    41
+   ],
+   "bytesOneState": 41000
+  },
+  "rustBarrel": {
+   "name": "Rusted barrel",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.8,
+   "headings": 8,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": null,
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "east": {
+     "at": [
+      0.85,
+      0
+     ],
+     "face": "w"
+    },
+    "west": {
+     "at": [
+      -0.85,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 31,
+    "h": 21,
+    "px": 16,
+    "py": 17
+   },
+   "largest": [
+    32,
+    31
+   ],
+   "bytesOneState": 25880
+  },
+  "mower": {
+   "name": "Push mower",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1,
+   "headings": 8,
+   "states": [
+    "mended",
+    "rusty"
+   ],
+   "blocks": [
+    [
+     -0.4,
+     0.4,
+     -0.5,
+     0.1
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0.1,
+   "stand": {
+    "push": {
+     "at": [
+      0,
+      0.95
+     ],
+     "face": "s"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0,
+    0.52,
+    0.98
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 28,
+    "h": 46,
+    "px": 14,
+    "py": 38
+   },
+   "largest": [
+    41,
+    49
+   ],
+   "bytesOneState": 42744
+  },
+  "scythe": {
+   "name": "Old scythe",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.8,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0.2,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    0.1,
+    0.06,
+    0.8
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 29,
+    "h": 56,
+    "px": 19,
+    "py": 52
+   },
+   "largest": [
+    31,
+    56
+   ],
+   "bytesOneState": 39332
+  },
+  "sawBuck": {
+   "name": "Saw buck",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.05,
+   "headings": 8,
+   "states": [
+    "empty",
+    "stem",
+    "sawn"
+   ],
+   "blocks": [
+    [
+     -0.95,
+     0.95,
+     -0.4,
+     0.4
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0.15,
+   "stand": {
+    "stand": {
+     "at": [
+      0.1,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     0
+    ],
+    "z": 0.72
+   },
+   "hand": [
+    0.2,
+    -0.05,
+    0.8
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 36,
+    "h": 39,
+    "px": 17,
+    "py": 30
+   },
+   "largest": [
+    44,
+    49
+   ],
+   "bytesOneState": 55696
+  },
+  "string": {
+   "name": "String",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 34,
+    "h": 4,
+    "px": 17,
+    "py": 12
+   },
+   "largest": [
+    34,
+    24
+   ],
+   "bytesOneState": 9344
+  },
+  "stringStake": {
+   "name": "String at a stake",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 34,
+    "h": 18,
+    "px": 17,
+    "py": 16
+   },
+   "largest": [
+    34,
+    24
+   ],
+   "bytesOneState": 14400
+  },
+  "stringCorner": {
+   "name": "String at a corner stake",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 20,
+    "h": 24,
+    "px": 3,
+    "py": 22
+   },
+   "largest": [
+    26,
+    24
+   ],
+   "bytesOneState": 13632
+  },
+  "stringEnd": {
+   "name": "String, end stake",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {},
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 23,
+    "h": 18,
+    "px": 17,
+    "py": 16
+   },
+   "largest": [
+    23,
+    24
+   ],
+   "bytesOneState": 9936
+  },
+  "camperRoom": {
+   "name": "Inside the old camper",
+   "squares": [
+    6,
+    2
+   ],
+   "height": 2.4,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -2.44,
+     -1.7,
+     -0.9,
+     0.9
+    ],
+    [
+     -1.69,
+     -1.15,
+     0.18,
+     0.9
+    ],
+    [
+     -1.1,
+     0.22,
+     0.4,
+     0.9
+    ],
+    [
+     0.42,
+     1.04,
+     -0.32,
+     0.32
+    ],
+    [
+     0.36,
+     1.14,
+     0.5,
+     0.9
+    ],
+    [
+     0.36,
+     1.14,
+     -0.9,
+     -0.5
+    ],
+    [
+     1.14,
+     1.48,
+     -0.8,
+     0.8
+    ],
+    [
+     -1.6,
+     -0.98,
+     -0.9,
+     -0.52
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "door": {
+     "at": [
+      -0.32,
+      -0.5
+     ],
+     "face": "n"
+    },
+    "bed": {
+     "at": [
+      -1.52,
+      0
+     ],
+     "face": "w"
+    },
+    "stove": {
+     "at": [
+      -1.42,
+      0.02
+     ],
+     "face": "n"
+    },
+    "sink": {
+     "at": [
+      -0.34,
+      0.12
+     ],
+     "face": "n"
+    },
+    "table": {
+     "at": [
+      0.22,
+      0
+     ],
+     "face": "e"
+    },
+    "chest": {
+     "at": [
+      -1.29,
+      -0.22
+     ],
+     "face": "s"
+    }
+   },
+   "goodsInOut": null,
+   "hand": [
+    -0.6,
+    -0.86,
+    1.3
+   ],
+   "lamp": [
+    0.76,
+    0.15,
+    1.58
+   ],
+   "smoke": null,
+   "floorHeight": 0.68,
+   "pictureFront": {
+    "w": 140,
+    "h": 76,
+    "px": 86,
+    "py": 73
+   },
+   "largest": [
+    140,
+    127
+   ],
+   "bytesOneState": 370272
+  },
+  "shedRoomSmall": {
+   "name": "Inside the small shed",
+   "squares": [
+    5,
+    4
+   ],
+   "height": 2.4,
+   "headings": 8,
+   "states": [
+    ""
+   ],
+   "blocks": [
+    [
+     -2.12,
+     2.12,
+     1.64,
+     1.7
+    ],
+    [
+     -2.12,
+     -2,
+     -1.42,
+     1.7
+    ],
+    [
+     2,
+     2.12,
+     -1.42,
+     1.7
+    ],
+    [
+     -2.12,
+     0.2,
+     -1.42,
+     -1.3599999999999999
+    ],
+    [
+     1.04,
+     2.12,
+     -1.42,
+     -1.3599999999999999
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "door": {
+     "at": [
+      0.62,
+      -0.9599999999999999
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": null,
+   "hand": null,
+   "lamp": [
+    [
+     0.5,
+     1.41,
+     1.72
+    ],
+    [
+     -0.2,
+     -1.13,
+     1.72
+    ]
+   ],
+   "smoke": null,
+   "room": {
+    "squares": [
+     4,
+     3
+    ],
+    "southWest": [
+     -2,
+     -1.3599999999999999
+    ],
+    "doorSquares": [
+     [
+      2,
+      0
+     ]
+    ]
+   },
+   "floorHeight": 0.17,
+   "pictureFront": {
+    "w": 140,
+    "h": 117,
+    "px": 70,
+    "py": 86
+   },
+   "largest": [
+    172,
+    160
+   ],
+   "bytesOneState": 688400
+  },
+  "storeShelf": {
+   "name": "Shelves",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.95,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -1,
+     1,
+     0,
+     0.48
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.2,
+    0.8
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 64,
+    "h": 53,
+    "px": 32,
+    "py": 52
+   },
+   "largest": [
+    64,
+    83
+   ],
+   "bytesOneState": 109560
+  },
+  "storeHooks": {
+   "name": "Hooks",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.75,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -0.5,
+     0.5,
+     0.1,
+     0.48
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    0.1,
+    1.45
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 32,
+    "h": 51,
+    "px": 16,
+    "py": 52
+   },
+   "largest": [
+    32,
+    64
+   ],
+   "bytesOneState": 49080
+  },
+  "storeBins": {
+   "name": "Bins",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.05,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -1,
+     1,
+     -0.3,
+     0.48
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.3,
+    0.5
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 64,
+    "h": 40,
+    "px": 32,
+    "py": 34
+   },
+   "largest": [
+    64,
+    65
+   ],
+   "bytesOneState": 89456
+  },
+  "storeSalt": {
+   "name": "Salt box",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.15,
+   "headings": 8,
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -0.46,
+     0.46,
+     -0.3,
+     0.46
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.28,
+    0.6
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 32,
+    "h": 44,
+    "px": 16,
+    "py": 38
+   },
+   "largest": [
+    41,
+    52
+   ],
+   "bytesOneState": 49240
+  },
+  "storeChest": {
+   "name": "Chest",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.95,
+   "headings": 8,
+   "states": [
+    "shut",
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -0.46,
+     0.46,
+     -0.24,
+     0.4
+    ]
+   ],
+   "floor": false,
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "goodsInOut": {
+    "at": [
+     0,
+     -0.5
+    ],
+    "z": 0.8
+   },
+   "hand": [
+    0,
+    -0.24,
+    0.46
+   ],
+   "lamp": null,
+   "smoke": null,
+   "pictureFront": {
+    "w": 34,
+    "h": 37,
+    "px": 17,
+    "py": 32
+   },
+   "largest": [
+    38,
+    45
+   ],
+   "bytesOneState": 40072
+  },
+  "grassTall": {
+   "name": "Long grass, tall",
+   "squares": [
+    1,
+    1
+   ],
+   "headings": 1,
+   "states": [
+    "whole"
+   ],
+   "blocks": [],
+   "blocksIn": [],
+   "reachesOver": 0,
+   "stand": {},
+   "largest": [
+    46,
+    40
+   ]
+  },
+  "grassMid": {
+   "name": "Long grass, middle",
+   "squares": [
+    1,
+    1
+   ],
+   "headings": 1,
+   "states": [
+    "whole"
+   ],
+   "blocks": [],
+   "blocksIn": [],
+   "reachesOver": 0,
+   "stand": {},
+   "largest": [
+    47,
+    27
+   ]
+  },
+  "grassLow": {
+   "name": "Long grass, low",
+   "squares": [
+    1,
+    1
+   ],
+   "headings": 1,
+   "states": [
+    "whole"
+   ],
+   "blocks": [],
+   "blocksIn": [],
+   "reachesOver": 0,
+   "stand": {},
+   "largest": [
+    48,
+    19
+   ]
+  },
+  "grassCut": {
+   "name": "Grass, cut",
+   "squares": [
+    1,
+    1
+   ],
+   "headings": 1,
+   "states": [
+    "loose",
+    "gone",
+    "gone_b",
+    "gone_c"
+   ],
+   "blocks": [],
+   "blocksIn": [],
+   "reachesOver": 0,
+   "stand": {},
+   "largest": [
+    36,
+    23
+   ]
+  },
+  "grassBack": {
+   "name": "Grass growing back",
+   "squares": [
+    1,
+    1
+   ],
+   "headings": 1,
+   "states": [
+    "bare",
+    "sprout",
+    "thin",
+    "mown"
+   ],
+   "blocks": [],
+   "blocksIn": [],
+   "reachesOver": 0,
+   "stand": {},
+   "largest": [
+    37,
+    22
+   ]
+  },
+  "alder": {
+   "name": "Alder",
+   "squares": [
+    3,
+    2
+   ],
+   "headings": 1,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": [
+    [
+     0.35,
+     1.45,
+     -0.35,
+     0.4
+    ]
+   ],
+   "blocksIn": [
+    "whole",
+    "half",
+    "loose"
+   ],
+   "reachesOver": 0.7,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "largest": [
+    120,
+    122
+   ]
+  },
+  "bramble": {
+   "name": "Bramble",
+   "squares": [
+    3,
+    2
+   ],
+   "headings": 1,
+   "states": [
+    "whole",
+    "half",
+    "loose",
+    "gone"
+   ],
+   "blocks": [
+    [
+     -1.3,
+     1.3,
+     -0.4,
+     0.5
+    ]
+   ],
+   "blocksIn": [
+    "whole",
+    "half",
+    "loose"
+   ],
+   "reachesOver": 0,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "largest": [
+    96,
+    55
+   ]
+  },
+  "brush": {
+   "name": "Cut alders in a heap",
+   "squares": [
+    3,
+    1
+   ],
+   "headings": 1,
+   "states": [
+    "loose"
+   ],
+   "blocks": [
+    [
+     -1.4,
+     1.4,
+     -0.4,
+     0.4
+    ]
+   ],
+   "blocksIn": [
+    "loose"
+   ],
+   "reachesOver": 0.3,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "largest": [
+    102,
+    62
+   ]
+  }
+ }
+}

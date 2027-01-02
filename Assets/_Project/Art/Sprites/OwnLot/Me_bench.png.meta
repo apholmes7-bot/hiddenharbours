@@ -1,0 +1,2210 @@
+fileFormatVersion: 2
+guid: 1e88676928a3be04bb42f5ad94422e5f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8435197817540689677
+    second: Me_bench_0
+  - first:
+      213: 2062934676536109674
+    second: Me_bench_1
+  - first:
+      213: -7171863547334767697
+    second: Me_bench_2
+  - first:
+      213: -5723932934226930755
+    second: Me_bench_3
+  - first:
+      213: -3127220073575482372
+    second: Me_bench_4
+  - first:
+      213: -415426991397068654
+    second: Me_bench_5
+  - first:
+      213: -8288787231709484386
+    second: Me_bench_6
+  - first:
+      213: -7702575805363261987
+    second: Me_bench_7
+  - first:
+      213: -1276060326911733376
+    second: Me_bench_8
+  - first:
+      213: 9040126931368126611
+    second: Me_bench_9
+  - first:
+      213: -8334028532036835815
+    second: Me_bench_10
+  - first:
+      213: -271491435817503277
+    second: Me_bench_11
+  - first:
+      213: 6823788303669968673
+    second: Me_bench_12
+  - first:
+      213: 5078396821994574056
+    second: Me_bench_13
+  - first:
+      213: 4798476024977411953
+    second: Me_bench_14
+  - first:
+      213: -1753086046116422490
+    second: Me_bench_15
+  - first:
+      213: -974862351156613641
+    second: Me_bench_16
+  - first:
+      213: -1769354647122510062
+    second: Me_bench_17
+  - first:
+      213: -8089678244404712843
+    second: Me_bench_18
+  - first:
+      213: -5672979318034939101
+    second: Me_bench_19
+  - first:
+      213: 6895222409542942929
+    second: Me_bench_20
+  - first:
+      213: -1151650673160685556
+    second: Me_bench_21
+  - first:
+      213: -2191057134170115312
+    second: Me_bench_22
+  - first:
+      213: 2776496171797333479
+    second: Me_bench_23
+  - first:
+      213: 5905988089007941996
+    second: Me_bench_24
+  - first:
+      213: -1670756672781291276
+    second: Me_bench_25
+  - first:
+      213: 7843344852496500711
+    second: Me_bench_26
+  - first:
+      213: -7689461581046894343
+    second: Me_bench_27
+  - first:
+      213: -7470028344744492736
+    second: Me_bench_28
+  - first:
+      213: 7879903301666344431
+    second: Me_bench_29
+  - first:
+      213: -8207170940054873132
+    second: Me_bench_30
+  - first:
+      213: -4563302693827503957
+    second: Me_bench_31
+  - first:
+      213: -3326405782874041574
+    second: Me_bench_32
+  - first:
+      213: 4854493089959122512
+    second: Me_bench_33
+  - first:
+      213: 3512789099880561801
+    second: Me_bench_34
+  - first:
+      213: 5265738458295214242
+    second: Me_bench_35
+  - first:
+      213: -1296930631956816343
+    second: Me_bench_36
+  - first:
+      213: 1915040328077193276
+    second: Me_bench_37
+  - first:
+      213: 5335247911332647177
+    second: Me_bench_38
+  - first:
+      213: -109479184154424160
+    second: Me_bench_39
+  - first:
+      213: -9071914126959826792
+    second: Me_bench_40
+  - first:
+      213: -4312168530562816530
+    second: Me_bench_41
+  - first:
+      213: 6809001852749349205
+    second: Me_bench_42
+  - first:
+      213: -8599146504474819680
+    second: Me_bench_43
+  - first:
+      213: 8479272427786090080
+    second: Me_bench_44
+  - first:
+      213: 5322389546280963464
+    second: Me_bench_45
+  - first:
+      213: 635134919929001270
+    second: Me_bench_46
+  - first:
+      213: -2014711942652390476
+    second: Me_bench_47
+  - first:
+      213: 359192220736042998
+    second: Me_bench_48
+  - first:
+      213: 2115263801316195489
+    second: Me_bench_49
+  - first:
+      213: -1229449546326325891
+    second: Me_bench_50
+  - first:
+      213: 655204151749888204
+    second: Me_bench_51
+  - first:
+      213: 4836768024612033947
+    second: Me_bench_52
+  - first:
+      213: 9031709992908658091
+    second: Me_bench_53
+  - first:
+      213: 6858140850967202958
+    second: Me_bench_54
+  - first:
+      213: 8965437393920250518
+    second: Me_bench_55
+  - first:
+      213: 1687606293851613393
+    second: Me_bench_56
+  - first:
+      213: -8078566155521215363
+    second: Me_bench_57
+  - first:
+      213: 4117765133375767450
+    second: Me_bench_58
+  - first:
+      213: 1396692595761032777
+    second: Me_bench_59
+  - first:
+      213: -1388030895043795439
+    second: Me_bench_60
+  - first:
+      213: -4174945027595308811
+    second: Me_bench_61
+  - first:
+      213: 6086933183521956264
+    second: Me_bench_62
+  - first:
+      213: 1694107944287802360
+    second: Me_bench_63
+  - first:
+      213: -3966039572597543251
+    second: Me_bench_64
+  - first:
+      213: 6442184409811364928
+    second: Me_bench_65
+  - first:
+      213: 1937078194673745257
+    second: Me_bench_66
+  - first:
+      213: 4225014234125532172
+    second: Me_bench_67
+  - first:
+      213: -6135983133368585530
+    second: Me_bench_68
+  - first:
+      213: 4828961104559304951
+    second: Me_bench_69
+  - first:
+      213: -4464787953482740075
+    second: Me_bench_70
+  - first:
+      213: 8014327101248502717
+    second: Me_bench_71
+  - first:
+      213: -2547701695250609025
+    second: Me_bench_72
+  - first:
+      213: -7092217476141019637
+    second: Me_bench_73
+  - first:
+      213: 8800700307543589534
+    second: Me_bench_74
+  - first:
+      213: -6629481498541132257
+    second: Me_bench_75
+  - first:
+      213: 1370817309306712928
+    second: Me_bench_76
+  - first:
+      213: -713095266276487479
+    second: Me_bench_77
+  - first:
+      213: -5751678555636105239
+    second: Me_bench_78
+  - first:
+      213: -6545410332070435128
+    second: Me_bench_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_bench_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0fb9a439b7df0570800000000000000
+      internalID: 8435197817540689677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_1
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a25cd882401ac10800000000000000
+      internalID: 2062934676536109674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fabc9831a1c687c90800000000000000
+      internalID: -7171863547334767697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_3
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db39e31b2518090b0800000000000000
+      internalID: -5723932934226930755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_4
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfbff0c69e1e994d0800000000000000
+      internalID: -3127220073575482372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_5
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2902ba33a5b1c3af0800000000000000
+      internalID: -415426991397068654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_6
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9aa92bbdef48fc80800000000000000
+      internalID: -8288787231709484386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_7
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dddedc17d14fa1590800000000000000
+      internalID: -7702575805363261987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_8
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081157eb4e58a4ee0800000000000000
+      internalID: -1276060326911733376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_9
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 385
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398a3a42c8bf47d70800000000000000
+      internalID: 9040126931368126611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91669f7a435975c80800000000000000
+      internalID: -8334028532036835815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_11
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d579804af77b3cf0800000000000000
+      internalID: -271491435817503277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_12
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12fb6b6ee47f2be50800000000000000
+      internalID: 6823788303669968673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_13
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0957bc0071a7640800000000000000
+      internalID: 5078396821994574056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_14
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17fc104758c979240800000000000000
+      internalID: 4798476024977411953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_15
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac59808789cba7e0800000000000000
+      internalID: -1753086046116422490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_16
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd686e4bd79872f0800000000000000
+      internalID: -974862351156613641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_17
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f7398a25df177e0800000000000000
+      internalID: -1769354647122510062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_18
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a2d076f70bbbf80800000000000000
+      internalID: -8089678244404712843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_19
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 330
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323c362fd578541b0800000000000000
+      internalID: -5672979318034939101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0ce10cf30c0bf50800000000000000
+      internalID: 6895222409542942929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_21
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08fae080d38400f0800000000000000
+      internalID: -1151650673160685556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_22
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 013743b252dc791e0800000000000000
+      internalID: -2191057134170115312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_23
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e54638ce88188620800000000000000
+      internalID: 2776496171797333479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_24
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c69a10d20e846f150800000000000000
+      internalID: 5905988089007941996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_25
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0f1cc78a740d8e0800000000000000
+      internalID: -1670756672781291276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_26
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e741f7669829dc60800000000000000
+      internalID: 7843344852496500711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_27
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0bfabbe6b894590800000000000000
+      internalID: -7689461581046894343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_28
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041c7616cc0255890800000000000000
+      internalID: -7470028344744492736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_29
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 275
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed0048ad4a0b5d60800000000000000
+      internalID: 7879903301666344431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbde1373854a1e80800000000000000
+      internalID: -8207170940054873132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_31
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba814db9064eba0c0800000000000000
+      internalID: -4563302693827503957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_32
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13dcf4809b36d1d0800000000000000
+      internalID: -3326405782874041574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_33
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0561a9fbebf9e5340800000000000000
+      internalID: 4854493089959122512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_34
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98cbe35231fefb030800000000000000
+      internalID: 3512789099880561801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_35
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a0acce8a39a31940800000000000000
+      internalID: 5265738458295214242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_36
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e14ef2670600ee0800000000000000
+      internalID: -1296930631956816343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_37
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30b6953807939a10800000000000000
+      internalID: 1915040328077193276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_38
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90190af35bb9a0a40800000000000000
+      internalID: 5335247911332647177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_39
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 220
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac0d26134d0b7ef0800000000000000
+      internalID: -109479184154424160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89826b5aa261a1280800000000000000
+      internalID: -9071914126959826792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_41
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee56f2c71991824c0800000000000000
+      internalID: -4312168530562816530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_42
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5510a140c1f6e7e50800000000000000
+      internalID: 6809001852749349205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_43
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a38c3d70d1b9a880800000000000000
+      internalID: -8599146504474819680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_44
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06634f3195d6ca570800000000000000
+      internalID: 8479272427786090080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_45
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d4456d71decd940800000000000000
+      internalID: 5322389546280963464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_46
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63570d638d370d800800000000000000
+      internalID: 635134919929001270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_47
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3977d992e4a04e0800000000000000
+      internalID: -2014711942652390476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_48
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f73e03fb6b1cf400800000000000000
+      internalID: 359192220736042998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_49
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 165
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1acb1bb583dea5d10800000000000000
+      internalID: 2115263801316195489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7544f9c62e10fee0800000000000000
+      internalID: -1229449546326325891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_51
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8c96064b0c71900800000000000000
+      internalID: 655204151749888204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_52
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95d7ff54e6af1340800000000000000
+      internalID: 4836768024612033947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_53
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba59aa1f264175d70800000000000000
+      internalID: 9031709992908658091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_54
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8cce7994c20d2f50800000000000000
+      internalID: 6858140850967202958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_55
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692de901fc1ab6c70800000000000000
+      internalID: 8965437393920250518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_56
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d82db1abf49b6710800000000000000
+      internalID: 1687606293851613393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_57
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d743aa532ea23ef80800000000000000
+      internalID: -8078566155521215363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_58
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a930a5b629d352930800000000000000
+      internalID: 4117765133375767450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_59
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 110
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e21ce048c026310800000000000000
+      internalID: 1396692595761032777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 116a5ab4149bcbce0800000000000000
+      internalID: -1388030895043795439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_61
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0f5610e9d9f06c0800000000000000
+      internalID: -4174945027595308811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_62
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a12d5ffa71297450800000000000000
+      internalID: 6086933183521956264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_63
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f31176133ea28710800000000000000
+      internalID: 1694107944287802360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_64
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae6e2e850cc5f8c0800000000000000
+      internalID: -3966039572597543251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_65
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04cad5ca69c376950800000000000000
+      internalID: 6442184409811364928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_66
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96dfeafda52e1ea10800000000000000
+      internalID: 1937078194673745257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_67
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c75049f0442aa30800000000000000
+      internalID: 4225014234125532172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_68
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2f6cb99db98daa0800000000000000
+      internalID: -6135983133368585530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_69
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 55
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f07f672a8ae30340800000000000000
+      internalID: 4828961104559304951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59ec7330303e902c0800000000000000
+      internalID: -4464787953482740075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_71
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbbf3bf690c983f60800000000000000
+      internalID: 8014327101248502717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_72
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c4de47eceb4acd0800000000000000
+      internalID: -2547701695250609025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_73
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e0cc818c1639d90800000000000000
+      internalID: -7092217476141019637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_74
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e928ec53d4e522a70800000000000000
+      internalID: 8800700307543589534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_75
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f167e6a93b95ff3a0800000000000000
+      internalID: -6629481498541132257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_76
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063fe25741f160310800000000000000
+      internalID: 1370817309306712928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_77
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cec39a22a39a16f0800000000000000
+      internalID: -713095266276487479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_78
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eff31dc3deed20b0800000000000000
+      internalID: -5751678555636105239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bench_79
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 0
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c625c76bf70a25a0800000000000000
+      internalID: -6545410332070435128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: edb6c484c5841f4468bbe59398a23c1f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_bench_0: 8435197817540689677
+      Me_bench_1: 2062934676536109674
+      Me_bench_10: -8334028532036835815
+      Me_bench_11: -271491435817503277
+      Me_bench_12: 6823788303669968673
+      Me_bench_13: 5078396821994574056
+      Me_bench_14: 4798476024977411953
+      Me_bench_15: -1753086046116422490
+      Me_bench_16: -974862351156613641
+      Me_bench_17: -1769354647122510062
+      Me_bench_18: -8089678244404712843
+      Me_bench_19: -5672979318034939101
+      Me_bench_2: -7171863547334767697
+      Me_bench_20: 6895222409542942929
+      Me_bench_21: -1151650673160685556
+      Me_bench_22: -2191057134170115312
+      Me_bench_23: 2776496171797333479
+      Me_bench_24: 5905988089007941996
+      Me_bench_25: -1670756672781291276
+      Me_bench_26: 7843344852496500711
+      Me_bench_27: -7689461581046894343
+      Me_bench_28: -7470028344744492736
+      Me_bench_29: 7879903301666344431
+      Me_bench_3: -5723932934226930755
+      Me_bench_30: -8207170940054873132
+      Me_bench_31: -4563302693827503957
+      Me_bench_32: -3326405782874041574
+      Me_bench_33: 4854493089959122512
+      Me_bench_34: 3512789099880561801
+      Me_bench_35: 5265738458295214242
+      Me_bench_36: -1296930631956816343
+      Me_bench_37: 1915040328077193276
+      Me_bench_38: 5335247911332647177
+      Me_bench_39: -109479184154424160
+      Me_bench_4: -3127220073575482372
+      Me_bench_40: -9071914126959826792
+      Me_bench_41: -4312168530562816530
+      Me_bench_42: 6809001852749349205
+      Me_bench_43: -8599146504474819680
+      Me_bench_44: 8479272427786090080
+      Me_bench_45: 5322389546280963464
+      Me_bench_46: 635134919929001270
+      Me_bench_47: -2014711942652390476
+      Me_bench_48: 359192220736042998
+      Me_bench_49: 2115263801316195489
+      Me_bench_5: -415426991397068654
+      Me_bench_50: -1229449546326325891
+      Me_bench_51: 655204151749888204
+      Me_bench_52: 4836768024612033947
+      Me_bench_53: 9031709992908658091
+      Me_bench_54: 6858140850967202958
+      Me_bench_55: 8965437393920250518
+      Me_bench_56: 1687606293851613393
+      Me_bench_57: -8078566155521215363
+      Me_bench_58: 4117765133375767450
+      Me_bench_59: 1396692595761032777
+      Me_bench_6: -8288787231709484386
+      Me_bench_60: -1388030895043795439
+      Me_bench_61: -4174945027595308811
+      Me_bench_62: 6086933183521956264
+      Me_bench_63: 1694107944287802360
+      Me_bench_64: -3966039572597543251
+      Me_bench_65: 6442184409811364928
+      Me_bench_66: 1937078194673745257
+      Me_bench_67: 4225014234125532172
+      Me_bench_68: -6135983133368585530
+      Me_bench_69: 4828961104559304951
+      Me_bench_7: -7702575805363261987
+      Me_bench_70: -4464787953482740075
+      Me_bench_71: 8014327101248502717
+      Me_bench_72: -2547701695250609025
+      Me_bench_73: -7092217476141019637
+      Me_bench_74: 8800700307543589534
+      Me_bench_75: -6629481498541132257
+      Me_bench_76: 1370817309306712928
+      Me_bench_77: -713095266276487479
+      Me_bench_78: -5751678555636105239
+      Me_bench_79: -6545410332070435128
+      Me_bench_8: -1276060326911733376
+      Me_bench_9: 9040126931368126611
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

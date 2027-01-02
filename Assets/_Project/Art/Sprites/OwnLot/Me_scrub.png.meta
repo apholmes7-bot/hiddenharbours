@@ -1,0 +1,2626 @@
+fileFormatVersion: 2
+guid: 98ea8a0d3d8423444bf6828683bdf121
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2564437093788697304
+    second: Me_scrub_0
+  - first:
+      213: 3051946926759949352
+    second: Me_scrub_1
+  - first:
+      213: -6553128436105651446
+    second: Me_scrub_2
+  - first:
+      213: -5119521972432578635
+    second: Me_scrub_3
+  - first:
+      213: -2119174606338528520
+    second: Me_scrub_4
+  - first:
+      213: 6453924578561763316
+    second: Me_scrub_5
+  - first:
+      213: 6292654437036563967
+    second: Me_scrub_6
+  - first:
+      213: -225618474894719733
+    second: Me_scrub_7
+  - first:
+      213: 7529863444844854933
+    second: Me_scrub_8
+  - first:
+      213: -5167129905033863145
+    second: Me_scrub_9
+  - first:
+      213: -2660137030935230249
+    second: Me_scrub_10
+  - first:
+      213: -5883517622200509146
+    second: Me_scrub_11
+  - first:
+      213: 322355636360878456
+    second: Me_scrub_12
+  - first:
+      213: 54852039310022553
+    second: Me_scrub_13
+  - first:
+      213: -6005599261812392391
+    second: Me_scrub_14
+  - first:
+      213: 7713755043982872925
+    second: Me_scrub_15
+  - first:
+      213: 2811325514914029802
+    second: Me_scrub_16
+  - first:
+      213: 2519491032291604292
+    second: Me_scrub_17
+  - first:
+      213: 1666003498807333262
+    second: Me_scrub_18
+  - first:
+      213: 3402665544537021143
+    second: Me_scrub_19
+  - first:
+      213: 5654978262761735706
+    second: Me_scrub_20
+  - first:
+      213: -6220143947311360445
+    second: Me_scrub_21
+  - first:
+      213: -8563277631352222932
+    second: Me_scrub_22
+  - first:
+      213: -5070970776350600676
+    second: Me_scrub_23
+  - first:
+      213: -1669104161917318500
+    second: Me_scrub_24
+  - first:
+      213: 8598499791798269577
+    second: Me_scrub_25
+  - first:
+      213: -5164558818807841320
+    second: Me_scrub_26
+  - first:
+      213: -5376016287775504209
+    second: Me_scrub_27
+  - first:
+      213: 846268679707498552
+    second: Me_scrub_28
+  - first:
+      213: -2913355643613752703
+    second: Me_scrub_29
+  - first:
+      213: -7455523674728377636
+    second: Me_scrub_30
+  - first:
+      213: 757938995793695236
+    second: Me_scrub_31
+  - first:
+      213: -7549104935369282478
+    second: Me_scrub_32
+  - first:
+      213: 7990988488004558904
+    second: Me_scrub_33
+  - first:
+      213: 1059342004474046481
+    second: Me_scrub_34
+  - first:
+      213: 842613049916679424
+    second: Me_scrub_35
+  - first:
+      213: 8708526784765916857
+    second: Me_scrub_36
+  - first:
+      213: -7968615962074059363
+    second: Me_scrub_37
+  - first:
+      213: -3624570742196182136
+    second: Me_scrub_38
+  - first:
+      213: 8069793117520199990
+    second: Me_scrub_39
+  - first:
+      213: -3608628338482985237
+    second: Me_scrub_40
+  - first:
+      213: 3699128978232428765
+    second: Me_scrub_41
+  - first:
+      213: 7779980010929155196
+    second: Me_scrub_42
+  - first:
+      213: 8649731354221634207
+    second: Me_scrub_43
+  - first:
+      213: -1395298879467926567
+    second: Me_scrub_44
+  - first:
+      213: -7664749341206712356
+    second: Me_scrub_45
+  - first:
+      213: 7306260785629790737
+    second: Me_scrub_46
+  - first:
+      213: -7159775756890725093
+    second: Me_scrub_47
+  - first:
+      213: -8472921582453745276
+    second: Me_scrub_48
+  - first:
+      213: 4056081172988456451
+    second: Me_scrub_49
+  - first:
+      213: -3837441926830535962
+    second: Me_scrub_50
+  - first:
+      213: -7596203660160051175
+    second: Me_scrub_51
+  - first:
+      213: 9213906701967550896
+    second: Me_scrub_52
+  - first:
+      213: -5028462578644894614
+    second: Me_scrub_53
+  - first:
+      213: 961423497760194096
+    second: Me_scrub_54
+  - first:
+      213: 3954396742769307201
+    second: Me_scrub_55
+  - first:
+      213: -5554765348110638106
+    second: Me_scrub_56
+  - first:
+      213: 5258328870752783098
+    second: Me_scrub_57
+  - first:
+      213: 2094604040206103138
+    second: Me_scrub_58
+  - first:
+      213: 8255111453868658741
+    second: Me_scrub_59
+  - first:
+      213: 3382697174787559873
+    second: Me_scrub_60
+  - first:
+      213: -630638682892533294
+    second: Me_scrub_61
+  - first:
+      213: 5287293838029731070
+    second: Me_scrub_62
+  - first:
+      213: -5395436145252907988
+    second: Me_scrub_63
+  - first:
+      213: -1476734796490921459
+    second: Me_scrub_64
+  - first:
+      213: -164974020372838374
+    second: Me_scrub_65
+  - first:
+      213: -2752301472833040613
+    second: Me_scrub_66
+  - first:
+      213: -3289905736289135088
+    second: Me_scrub_67
+  - first:
+      213: 3143510903422242616
+    second: Me_scrub_68
+  - first:
+      213: -895463712189262549
+    second: Me_scrub_69
+  - first:
+      213: -8157742103866692543
+    second: Me_scrub_70
+  - first:
+      213: 6794780169050764501
+    second: Me_scrub_71
+  - first:
+      213: 1537451825588554684
+    second: Me_scrub_72
+  - first:
+      213: -3808190895762027259
+    second: Me_scrub_73
+  - first:
+      213: -1540255297992290078
+    second: Me_scrub_74
+  - first:
+      213: 2418961047107491513
+    second: Me_scrub_75
+  - first:
+      213: -8091928025307497784
+    second: Me_scrub_76
+  - first:
+      213: 6709778813515632435
+    second: Me_scrub_77
+  - first:
+      213: 8842802726689985008
+    second: Me_scrub_78
+  - first:
+      213: -9056521727435991753
+    second: Me_scrub_79
+  - first:
+      213: 3385733871023930622
+    second: Me_scrub_80
+  - first:
+      213: 3501221941460721367
+    second: Me_scrub_81
+  - first:
+      213: 301752627685155944
+    second: Me_scrub_82
+  - first:
+      213: 1880404576562797144
+    second: Me_scrub_83
+  - first:
+      213: -888493961536748503
+    second: Me_scrub_84
+  - first:
+      213: -843463579833486244
+    second: Me_scrub_85
+  - first:
+      213: -4526837138271246019
+    second: Me_scrub_86
+  - first:
+      213: -6831778647315546132
+    second: Me_scrub_87
+  - first:
+      213: -1444631357841335897
+    second: Me_scrub_88
+  - first:
+      213: -4023704003152732560
+    second: Me_scrub_89
+  - first:
+      213: 2099842048299244967
+    second: Me_scrub_90
+  - first:
+      213: -4619627047677443107
+    second: Me_scrub_91
+  - first:
+      213: 6940413295259467120
+    second: Me_scrub_92
+  - first:
+      213: 961502771372540712
+    second: Me_scrub_93
+  - first:
+      213: -1381259503332440084
+    second: Me_scrub_94
+  - first:
+      213: -2394772281736503100
+    second: Me_scrub_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_scrub_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d24c1823f5b69320800000000000000
+      internalID: 2564437093788697304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8243fda5f81ba5a20800000000000000
+      internalID: 3051946926759949352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_2
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b5966486c9e05a0800000000000000
+      internalID: -6553128436105651446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_3
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b75955f3edc3f8b0800000000000000
+      internalID: -5119521972432578635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_4
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fae9246ced2792e0800000000000000
+      internalID: -2119174606338528520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_5
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f72658b532f09950800000000000000
+      internalID: 6453924578561763316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_6
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd99dddedff35750800000000000000
+      internalID: 6292654437036563967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_7
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05822541317edcf0800000000000000
+      internalID: -225618474894719733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_8
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e3d2d78e27f7860800000000000000
+      internalID: 7529863444844854933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_9
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710a82e5abaaa48b0800000000000000
+      internalID: -5167129905033863145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_10
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d84e31e67b451bd0800000000000000
+      internalID: -2660137030935230249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_11
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ddcf215eb895ea0800000000000000
+      internalID: -5883517622200509146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87992ac4ebc397400800000000000000
+      internalID: 322355636360878456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_13
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 997974e93afd2c000800000000000000
+      internalID: 54852039310022553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_14
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ef2585a43d7aca0800000000000000
+      internalID: -6005599261812392391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_15
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d511af0e753cc0b60800000000000000
+      internalID: 7713755043982872925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_16
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0617829a5d30720800000000000000
+      internalID: 2811325514914029802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_17
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 447f58abeb707f220800000000000000
+      internalID: 2519491032291604292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_18
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8118f4fa55de1710800000000000000
+      internalID: 1666003498807333262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_19
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da179fd842b83f20800000000000000
+      internalID: 3402665544537021143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a160874c4c48a7e40800000000000000
+      internalID: 5654978262761735706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_21
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346d5b0290c9da9a0800000000000000
+      internalID: -6220143947311360445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_22
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bc33e4d50292980800000000000000
+      internalID: -8563277631352222932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_23
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c125c3132fa40a9b0800000000000000
+      internalID: -5070970776350600676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9acac7ab9626d8e0800000000000000
+      internalID: -1669104161917318500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_25
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 986f76bf002045770800000000000000
+      internalID: 8598499791798269577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_26
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddf8570e1dc358b0800000000000000
+      internalID: -5164558818807841320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_27
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa84d6c6bad8465b0800000000000000
+      internalID: -5376016287775504209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_28
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838118661ec8ebb00800000000000000
+      internalID: 846268679707498552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_29
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182d50e4a7ea197d0800000000000000
+      internalID: -2913355643613752703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_30
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2dc4908b8a88890800000000000000
+      internalID: -7455523674728377636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_31
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40213bd308db48a00800000000000000
+      internalID: 757938995793695236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_32
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c6a23ee013c3790800000000000000
+      internalID: -7549104935369282478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_33
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8306fb711b1b5ee60800000000000000
+      internalID: 7990988488004558904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_34
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1186350c0f983be00800000000000000
+      internalID: 1059342004474046481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_35
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0056463ca1091bb00800000000000000
+      internalID: 842613049916679424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b672f298f6ead870800000000000000
+      internalID: 8708526784765916857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_37
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d6115800ac96190800000000000000
+      internalID: -7968615962074059363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_38
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8836f102d10f2bdc0800000000000000
+      internalID: -3624570742196182136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_39
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6310fa4b51aadff60800000000000000
+      internalID: 8069793117520199990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_40
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6405e35a39bedc0800000000000000
+      internalID: -3608628338482985237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_41
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8c5e5f432f55330800000000000000
+      internalID: 3699128978232428765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_42
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c621f899a08fb60800000000000000
+      internalID: 7779980010929155196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_43
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9260f2a6d40a0870800000000000000
+      internalID: 8649731354221634207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_44
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db40ddcf07e2ace0800000000000000
+      internalID: -1395298879467926567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_45
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfe6f0751751a590800000000000000
+      internalID: -7664749341206712356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_46
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11284db697d056560800000000000000
+      internalID: 7306260785629790737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_47
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15231b12ed53ac90800000000000000
+      internalID: -7159775756890725093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4899a1456b22a6a80800000000000000
+      internalID: -8472921582453745276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_49
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e602836581a4830800000000000000
+      internalID: 4056081172988456451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_50
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea431136eaaebac0800000000000000
+      internalID: -3837441926830535962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_51
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91853aa740dd49690800000000000000
+      internalID: -7596203660160051175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_52
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9ed5cf35f5edf70800000000000000
+      internalID: 9213906701967550896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_53
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cb6893def473ab0800000000000000
+      internalID: -5028462578644894614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_54
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03eb5bec399a75d00800000000000000
+      internalID: 961423497760194096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_55
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ee9b1e2e6d0e630800000000000000
+      internalID: 3954396742769307201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_56
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e36737a85289e2b0800000000000000
+      internalID: -5554765348110638106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_57
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa86658f3659f840800000000000000
+      internalID: 5258328870752783098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_58
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2623591e647811d10800000000000000
+      internalID: 2094604040206103138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_59
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530991d312c009270800000000000000
+      internalID: 8255111453868658741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c11eed7821c1fe20800000000000000
+      internalID: 3382697174787559873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_61
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1029c85758f37f0800000000000000
+      internalID: -630638682892533294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_62
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4bfde7bbd306940800000000000000
+      internalID: 5287293838029731070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_63
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c24c5e1896f8f15b0800000000000000
+      internalID: -5395436145252907988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_64
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a23b3d685918be0800000000000000
+      internalID: -1476734796490921459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_65
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a184286a005e5bdf0800000000000000
+      internalID: -164974020372838374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_66
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f800d846cddc9d0800000000000000
+      internalID: -2752301472833040613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_67
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01657fbd928e752d0800000000000000
+      internalID: -3289905736289135088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_68
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83fcc0af28eff9b20800000000000000
+      internalID: 3143510903422242616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_69
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b25d4b58f7ca293f0800000000000000
+      internalID: -895463712189262549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_70
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c27c137c0e9ce80800000000000000
+      internalID: -8157742103866692543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_71
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4b32f3098eb4e50800000000000000
+      internalID: 6794780169050764501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb4b732a40265510800000000000000
+      internalID: 1537451825588554684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_73
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d4a359e86962bc0800000000000000
+      internalID: -3808190895762027259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_74
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e091c397f9ef9ae0800000000000000
+      internalID: -1540255297992290078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_75
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b659529140e19120800000000000000
+      internalID: 2418961047107491513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_76
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cab4877552b3bf80800000000000000
+      internalID: -8091928025307497784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_77
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f8a0de74ced1d50800000000000000
+      internalID: 6709778813515632435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_78
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1563f8a32f7ba70800000000000000
+      internalID: 8842802726689985008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_79
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735129fe875c05280800000000000000
+      internalID: -9056521727435991753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_80
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efcb36e640b8cfe20800000000000000
+      internalID: 3385733871023930622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_81
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ded1943ec6d69030800000000000000
+      internalID: 3501221941460721367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_82
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864e6378a6a003400800000000000000
+      internalID: 301752627685155944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_83
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a5b04eff9881a10800000000000000
+      internalID: 1880404576562797144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924c58d037f6ba3f0800000000000000
+      internalID: -888493961536748503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_85
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54bb0fc75a6b44f0800000000000000
+      internalID: -843463579833486244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_86
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39eb416b917d21c0800000000000000
+      internalID: -4526837138271246019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_87
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef78ae3485a031a0800000000000000
+      internalID: -6831778647315546132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_88
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a91a7c1f63a3fbe0800000000000000
+      internalID: -1444631357841335897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_89
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e93c2178ee828c0800000000000000
+      internalID: -4023704003152732560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_90
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad1e4da733242d10800000000000000
+      internalID: 2099842048299244967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_91
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd3466c0da9c3efb0800000000000000
+      internalID: -4619627047677443107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_92
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07db652ce1d415060800000000000000
+      internalID: 6940413295259467120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_93
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823c6322da1f75d00800000000000000
+      internalID: 961502771372540712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_94
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7cc39ccc7c4dce0800000000000000
+      internalID: -1381259503332440084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_scrub_95
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0e42d3c4f04ced0800000000000000
+      internalID: -2394772281736503100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cf155e01ebad82b46b8567a896158711
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_scrub_0: 2564437093788697304
+      Me_scrub_1: 3051946926759949352
+      Me_scrub_10: -2660137030935230249
+      Me_scrub_11: -5883517622200509146
+      Me_scrub_12: 322355636360878456
+      Me_scrub_13: 54852039310022553
+      Me_scrub_14: -6005599261812392391
+      Me_scrub_15: 7713755043982872925
+      Me_scrub_16: 2811325514914029802
+      Me_scrub_17: 2519491032291604292
+      Me_scrub_18: 1666003498807333262
+      Me_scrub_19: 3402665544537021143
+      Me_scrub_2: -6553128436105651446
+      Me_scrub_20: 5654978262761735706
+      Me_scrub_21: -6220143947311360445
+      Me_scrub_22: -8563277631352222932
+      Me_scrub_23: -5070970776350600676
+      Me_scrub_24: -1669104161917318500
+      Me_scrub_25: 8598499791798269577
+      Me_scrub_26: -5164558818807841320
+      Me_scrub_27: -5376016287775504209
+      Me_scrub_28: 846268679707498552
+      Me_scrub_29: -2913355643613752703
+      Me_scrub_3: -5119521972432578635
+      Me_scrub_30: -7455523674728377636
+      Me_scrub_31: 757938995793695236
+      Me_scrub_32: -7549104935369282478
+      Me_scrub_33: 7990988488004558904
+      Me_scrub_34: 1059342004474046481
+      Me_scrub_35: 842613049916679424
+      Me_scrub_36: 8708526784765916857
+      Me_scrub_37: -7968615962074059363
+      Me_scrub_38: -3624570742196182136
+      Me_scrub_39: 8069793117520199990
+      Me_scrub_4: -2119174606338528520
+      Me_scrub_40: -3608628338482985237
+      Me_scrub_41: 3699128978232428765
+      Me_scrub_42: 7779980010929155196
+      Me_scrub_43: 8649731354221634207
+      Me_scrub_44: -1395298879467926567
+      Me_scrub_45: -7664749341206712356
+      Me_scrub_46: 7306260785629790737
+      Me_scrub_47: -7159775756890725093
+      Me_scrub_48: -8472921582453745276
+      Me_scrub_49: 4056081172988456451
+      Me_scrub_5: 6453924578561763316
+      Me_scrub_50: -3837441926830535962
+      Me_scrub_51: -7596203660160051175
+      Me_scrub_52: 9213906701967550896
+      Me_scrub_53: -5028462578644894614
+      Me_scrub_54: 961423497760194096
+      Me_scrub_55: 3954396742769307201
+      Me_scrub_56: -5554765348110638106
+      Me_scrub_57: 5258328870752783098
+      Me_scrub_58: 2094604040206103138
+      Me_scrub_59: 8255111453868658741
+      Me_scrub_6: 6292654437036563967
+      Me_scrub_60: 3382697174787559873
+      Me_scrub_61: -630638682892533294
+      Me_scrub_62: 5287293838029731070
+      Me_scrub_63: -5395436145252907988
+      Me_scrub_64: -1476734796490921459
+      Me_scrub_65: -164974020372838374
+      Me_scrub_66: -2752301472833040613
+      Me_scrub_67: -3289905736289135088
+      Me_scrub_68: 3143510903422242616
+      Me_scrub_69: -895463712189262549
+      Me_scrub_7: -225618474894719733
+      Me_scrub_70: -8157742103866692543
+      Me_scrub_71: 6794780169050764501
+      Me_scrub_72: 1537451825588554684
+      Me_scrub_73: -3808190895762027259
+      Me_scrub_74: -1540255297992290078
+      Me_scrub_75: 2418961047107491513
+      Me_scrub_76: -8091928025307497784
+      Me_scrub_77: 6709778813515632435
+      Me_scrub_78: 8842802726689985008
+      Me_scrub_79: -9056521727435991753
+      Me_scrub_8: 7529863444844854933
+      Me_scrub_80: 3385733871023930622
+      Me_scrub_81: 3501221941460721367
+      Me_scrub_82: 301752627685155944
+      Me_scrub_83: 1880404576562797144
+      Me_scrub_84: -888493961536748503
+      Me_scrub_85: -843463579833486244
+      Me_scrub_86: -4526837138271246019
+      Me_scrub_87: -6831778647315546132
+      Me_scrub_88: -1444631357841335897
+      Me_scrub_89: -4023704003152732560
+      Me_scrub_9: -5167129905033863145
+      Me_scrub_90: 2099842048299244967
+      Me_scrub_91: -4619627047677443107
+      Me_scrub_92: 6940413295259467120
+      Me_scrub_93: 961502771372540712
+      Me_scrub_94: -1381259503332440084
+      Me_scrub_95: -2394772281736503100
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

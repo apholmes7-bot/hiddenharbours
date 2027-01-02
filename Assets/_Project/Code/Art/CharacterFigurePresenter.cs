@@ -165,6 +165,7 @@ namespace HiddenHarbours.Art
         private string _beatPosedKey;          // the beat clip drawn last frame, null when the last frame was no beat
         private double _beatPosedSeconds;      // when it was drawn
         private double _beatBlendStartSeconds = double.NegativeInfinity;
+        private Vector2 _stoolFrom, _stoolDrawn;
 
         private Refusal _refusal = Refusal.NotPosedYet;
         private string _refusalKey;
@@ -692,6 +693,7 @@ namespace HiddenHarbours.Art
             // The keyed gestures were posed about the stool, while the tavern's
             // sit-down and sitIdle put the hips behind the figure's ground origin.
             // Keep the same stool for each build, including through a clip change.
+            Vector2 stool = Vector2.zero;
             if (inBeat && (stateKey == "sitDrink" || stateKey == "sitTalk" ||
                            stateKey == "sitClap" || stateKey == "sitTapFoot")
                 && skin.TryGetClip("sitIdle", out var seated))
@@ -700,10 +702,10 @@ namespace HiddenHarbours.Art
                 if (hip >= 0)
                 {
                     float along = seated.Keys[hip].Position.y - clip.Keys[hip].Position.y;
-                    groundStep += (Vector2)(Quaternion.AngleAxis(yaw, Vector3.forward) * (Vector3.up * along));
+                    stool = (Vector2)(Quaternion.AngleAxis(yaw, Vector3.forward) * (Vector3.up * along));
                 }
             }
-            _ashoreFigure.SetAshoreGroundStep(groundStep);
+            _ashoreFigure.SetAshoreGroundStep(groundStep + stool);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.
@@ -732,6 +734,14 @@ namespace HiddenHarbours.Art
             if (inBeat && !float.IsNaN(beatScrub) && stateKey.StartsWith("carryStow_", StringComparison.Ordinal))
                 life.FrameFraction = Mathf.Clamp01(beatScrub) * clip.FrameCount - frame;
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
+            // While his arms go over into the new clip, so does this step: else he hops off the stool and back.
+            if (life.Blend)
+            {
+                if (_beatBlendStartSeconds == now) _stoolFrom = _stoolDrawn;
+                stool = Vector2.Lerp(_stoolFrom, stool, life.BlendWeight);
+                _ashoreFigure.SetAshoreGroundStep(groundStep + stool);
+            }
+            _stoolDrawn = stool;
             DressAshore(stand);
             bool posed = driven || working
                 ? _ashoreFigure.SetPose(stateKey, frame, life)

@@ -9,7 +9,9 @@ Every day is this day, except where a row says otherwise. "There from" counts th
 | Days | Sets off | There from | Until | Place | Doing |
 |---|---|---|---|---|---|
 | every day | 06:17 | 06:19 | 07:17 | the cream house step, her side | on the step with the broom |
-| every day | 07:17 | 10:25 | 14:57 | the wharf stage, splitting table | on the stage, splitting and salting |
+| Monday | 07:17 | 10:25 | 14:57 | the wharf stage, splitting table | on the stage, splitting and salting |
+| Tuesday to Sunday | 07:16 | 08:25 | 09:01 | The Big Pot, the window table | a bowl of chowder on her way down |
+| Tuesday to Sunday | 09:01 | 10:45 | 14:57 | the wharf stage, splitting table | on the stage, splitting and salting |
 | every day | 14:57 | 18:06 | 19:32 | indoors, the cream house, back | home up the row |
 | every day | 19:32 | 19:34 | 21:27 | the cream house step, her side | on the step till dark |
 | every day | 21:27 | 21:29 | 06:17 | indoors, the cream house, back | in for the night |

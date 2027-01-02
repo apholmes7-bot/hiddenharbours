@@ -119,7 +119,7 @@ namespace HiddenHarbours.Tools.RigBaking
                     var tracks = new List<ClipPropTrack>();
                     int keys = 0;
                     var states = new List<string>(TavernStatesFor(host, key));
-                    if (kit == CharacterRigKit.Rig13 && key == "hubert")
+                    if (kit == CharacterRigKit.Rig13 && Array.IndexOf(Cooks13, key) >= 0)
                     {
                         var cooking = host.EvaluateString($"{g}.KITCHEN.clips.join(',')").Split(',');
                         states.AddRange(cooking);
@@ -214,13 +214,16 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>One clip's props on every frame for <paramref name="preset"/>'s build, as the rig pins them.
         /// False when no frame shows a prop.</summary>
         static bool TryReadTrack(IRigScriptHost host, string preset, string state, int frames, in HeldPropFamily family,
-                                 Dictionary<string, HeldPropMeshDef> pieceDefs, out ClipPropTrack track)
+                                 Dictionary<string, HeldPropMeshDef> pieceDefs, out ClipPropTrack track,
+                                 string api = "TAVERN", IReadOnlyList<string> only = null)
         {
             string g = CharacterSkinExtractor.KitOf(host).GlobalName;
             string js = Literal(state), build = Literal(preset);
+            // A clip may show more than the hands hold (the stump a bar is set under): only the named pieces are kept.
+            string keep = only == null ? "" : $".filter(function(q){{return [{string.Join(",", only.Select(Literal))}].indexOf(q.piece)>=0;}})";
             // Per frame: piece|hand|px,py,pz|r0..r8 for each prop, ';' between props, '\n' between frames.
             string blob = host.EvaluateString(
-                $"(function(){{var o=[];for(var k=0;k<{frames};k++){{o.push({g}.TAVERN.props({js},k,{build}).map(function(q){{" +
+                $"(function(){{var o=[];for(var k=0;k<{frames};k++){{o.push({g}.{api}.props({js},k,{build}){keep}.map(function(q){{" +
                 "return [q.piece,q.hand||'',q.p.join(','),q.R.join(',')].join('|');}).join(';'));}return o.join('\\n');})()");
             string[] rows = blob.Split('\n');
             if (rows.Length != frames)
@@ -249,7 +252,7 @@ namespace HiddenHarbours.Tools.RigBaking
                     keys[f * ClipPropTrack.SlotsPerFrame + s] = new ClipPropKey
                     {
                         Piece = index,
-                        Hand = q[1] == "L" ? ClipPropHand.Left : q[1] == "R" ? ClipPropHand.Right
+                        Hand = q[1] == "L" ? ClipPropHand.Left : q[1] == "R" || q[1] == "both" ? ClipPropHand.Right
                              : q[1].Length == 0 ? ClipPropHand.Resting
                              : throw new InvalidOperationException($"{preset} '{state}' frame {f}: hand '{q[1]}'."),
                         Position = new Vector3(p[0], p[1], p[2]),

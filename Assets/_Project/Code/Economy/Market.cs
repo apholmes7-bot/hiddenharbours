@@ -39,6 +39,13 @@ namespace HiddenHarbours.Economy
         [SerializeField] private CategoryDemand[] _categoryDemand;
 
         private readonly Dictionary<FishCategory, float> _supply = new();
+
+        // The game _supply was read from, and the day it is worked down to. The save holds both (SaveNumberKeys),
+        // so a load goes on at the price he left, and a market he was away from has recovered by the clock.
+        private SaveData _game;
+        private int _settledDay = NoDay;
+        private const int NoDay = int.MinValue;
+        private const float SupplyForgotten = 0.0001f;   // less than this moves no price: its row goes
         private bool _subscribed;
 
         // The NPC fleet's price factor per category, recomputed once per day (plan slice S7). A cache of a
@@ -109,7 +116,12 @@ namespace HiddenHarbours.Economy
         public MarketId Id => _marketId;
 
         public float SupplyOf(FishCategory category)
-            => _supply.TryGetValue(category, out float s) ? s : 0f;
+        {
+            CatchUp();
+            return Lying(category);
+        }
+
+        private float Lying(FishCategory category) => _supply.TryGetValue(category, out float s) ? s : 0f;
 
         /// <summary>Live price multiplier for a category at this market's current supply AND per-category demand.</summary>
         public float PriceMultiplier(FishCategory category, float elasticity)
@@ -186,7 +198,82 @@ namespace HiddenHarbours.Economy
         }
 
         public void RegisterSale(FishCategory category, int count = 1)
-            => _supply[category] = SupplyOf(category) + _supplyPerSale * count;
+        {
+            CatchUp();
+            _supply[category] = Lying(category) + _supplyPerSale * count;
+            WriteToSave();
+        }
+
+        // ---- kept in the save -----------------------------------------------------------------
+
+        /// <summary>Take up the game being played, and settle every day that has passed since this market last did,
+        /// whether or not anybody was here to see them.</summary>
+        private void CatchUp()
+        {
+            SaveData game = GameServices.Save?.Current;
+            if (game != null && !ReferenceEquals(game, _game)) ReadFromSave(game);
+
+            // Behind the title the clock is not the game's yet.
+            IGameClock clock = GameServices.Clock;
+            if (clock == null || ShellFlow.AtTitle) return;
+            int today = clock.DayIndex;
+            if (_settledDay == NoDay) { _settledDay = today; return; }
+            if (today <= _settledDay) return;
+            for (int day = _settledDay; day < today && _supply.Count > 0; day++) SettleOnce();
+            _settledDay = today;
+            WriteToSave();
+        }
+
+        private void ReadFromSave(SaveData game)
+        {
+            _game = game;
+            _supply.Clear();
+            _settledDay = NoDay;
+            string market = KeyOf(_marketId);
+            if (market == null) return;
+            foreach (FishCategory kind in AllCategories)
+                if (KeyOf(kind) is string name && SaveNumbers.TryGet(game, SaveNumberKeys.MarketSupply(market, name), out double lying)
+                    && lying > 0d)
+                    _supply[kind] = (float)lying;
+            if (SaveNumbers.TryGet(game, SaveNumberKeys.MarketSettledDay(market), out double day)) _settledDay = (int)day;
+        }
+
+        private void WriteToSave()
+        {
+            string market = KeyOf(_marketId);
+            if (_game == null || market == null || !ReferenceEquals(_game, GameServices.Save?.Current)) return;
+            foreach (KeyValuePair<FishCategory, float> row in _supply)
+            {
+                if (!(KeyOf(row.Key) is string name)) continue;
+                string key = SaveNumberKeys.MarketSupply(market, name);
+                if (row.Value < SupplyForgotten) SaveNumbers.Remove(_game, key);
+                else SaveNumbers.Set(_game, key, row.Value);
+            }
+            if (_settledDay != NoDay && _supply.Count > 0)
+                SaveNumbers.Set(_game, SaveNumberKeys.MarketSettledDay(market), _settledDay);
+        }
+
+        // The names in the save's keys: written out, so renaming an enum value cannot rename a key.
+        public static string KeyOf(MarketId market) => market switch
+        {
+            MarketId.Cove => "cove",
+            MarketId.NineMileCreek => "nine_mile_creek",
+            MarketId.StPetersStore => "st_peters_store",
+            _ => null,
+        };
+
+        public static string KeyOf(FishCategory kind) => kind switch
+        {
+            FishCategory.InshoreGroundfish => "inshore_groundfish",
+            FishCategory.Shellfish => "shellfish",
+            FishCategory.Pelagic => "pelagic",
+            FishCategory.Tidepool => "tidepool",
+            FishCategory.Deepwater => "deepwater",
+            FishCategory.Storm => "storm",
+            FishCategory.Estuary => "estuary",
+            FishCategory.Legendary => "legendary",
+            _ => null,
+        };
 
         // ---- daily settle (deterministic price recovery on day rollover) --------------------
 
@@ -208,7 +295,9 @@ namespace HiddenHarbours.Economy
         /// play-mode lifecycle (mirrors OwnedFleet.OnBoatPurchased).</summary>
         public void OnDayStarted(DayStarted e)
         {
-            SettleDaily();
+            // With a clock the days are counted, so a morning is never settled twice nor missed.
+            if (GameServices.Clock == null || _settledDay == NoDay) SettleDaily();
+            CatchUp();
             RefreshFleetPrices();
         }
 
@@ -218,6 +307,12 @@ namespace HiddenHarbours.Economy
         /// price (rule 5). The fraction comes from GameConfig (owner-tunable), no magic number.
         /// </summary>
         public void SettleDaily()
+        {
+            SettleOnce();
+            WriteToSave();
+        }
+
+        private void SettleOnce()
         {
             if (_supply.Count == 0) return;
             float fraction = _config != null ? _config.MarketDailyRecovery : DefaultDailyRecovery;
@@ -234,6 +329,7 @@ namespace HiddenHarbours.Economy
         {
             _config = config;
             _marketId = marketId;
+            _game = null;   // her keys are another market's now: read the save again
             _supplyPerSale = Mathf.Max(0f, supplyPerSale);
             InvalidateFleetPrices();
         }

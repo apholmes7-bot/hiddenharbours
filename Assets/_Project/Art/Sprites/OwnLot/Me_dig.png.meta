@@ -1,0 +1,2210 @@
+fileFormatVersion: 2
+guid: 6cb9100b6702e2343b26d4012cb80977
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6706696073474652668
+    second: Me_dig_0
+  - first:
+      213: 37696401164233372
+    second: Me_dig_1
+  - first:
+      213: -5339146328351373916
+    second: Me_dig_2
+  - first:
+      213: -8638324493297510593
+    second: Me_dig_3
+  - first:
+      213: 2170137817009209719
+    second: Me_dig_4
+  - first:
+      213: 2258222680251641289
+    second: Me_dig_5
+  - first:
+      213: -3909243625414465478
+    second: Me_dig_6
+  - first:
+      213: 7044780319432955359
+    second: Me_dig_7
+  - first:
+      213: -7986904325309201133
+    second: Me_dig_8
+  - first:
+      213: -538480225296514412
+    second: Me_dig_9
+  - first:
+      213: 766847756805090828
+    second: Me_dig_10
+  - first:
+      213: -4092336362597765272
+    second: Me_dig_11
+  - first:
+      213: 1364958925531426780
+    second: Me_dig_12
+  - first:
+      213: -6394725452774631922
+    second: Me_dig_13
+  - first:
+      213: -5454472546503551005
+    second: Me_dig_14
+  - first:
+      213: -3914578862925821124
+    second: Me_dig_15
+  - first:
+      213: -5370497851900606436
+    second: Me_dig_16
+  - first:
+      213: 4832053770233648020
+    second: Me_dig_17
+  - first:
+      213: 7292153697182073660
+    second: Me_dig_18
+  - first:
+      213: -2742351883948882854
+    second: Me_dig_19
+  - first:
+      213: 3313599489965681162
+    second: Me_dig_20
+  - first:
+      213: -9184464746554921087
+    second: Me_dig_21
+  - first:
+      213: 5368650749181400327
+    second: Me_dig_22
+  - first:
+      213: 2925749024546940197
+    second: Me_dig_23
+  - first:
+      213: 926457688706381005
+    second: Me_dig_24
+  - first:
+      213: -6817394396918526249
+    second: Me_dig_25
+  - first:
+      213: -51725192533236146
+    second: Me_dig_26
+  - first:
+      213: 2684071841885759939
+    second: Me_dig_27
+  - first:
+      213: 7602117987773468681
+    second: Me_dig_28
+  - first:
+      213: 1318476240085190856
+    second: Me_dig_29
+  - first:
+      213: 550279754931874185
+    second: Me_dig_30
+  - first:
+      213: -351590694523264535
+    second: Me_dig_31
+  - first:
+      213: 3527676660134196834
+    second: Me_dig_32
+  - first:
+      213: 8752334463385015555
+    second: Me_dig_33
+  - first:
+      213: -1116570790562344837
+    second: Me_dig_34
+  - first:
+      213: -6222810883347208494
+    second: Me_dig_35
+  - first:
+      213: 4251000968077597214
+    second: Me_dig_36
+  - first:
+      213: 4812120349802026362
+    second: Me_dig_37
+  - first:
+      213: 3291982533390331088
+    second: Me_dig_38
+  - first:
+      213: 5271846936660624565
+    second: Me_dig_39
+  - first:
+      213: -2816929073972495693
+    second: Me_dig_40
+  - first:
+      213: 3091415284530002360
+    second: Me_dig_41
+  - first:
+      213: -1801979095892367614
+    second: Me_dig_42
+  - first:
+      213: -5093011730601976296
+    second: Me_dig_43
+  - first:
+      213: -263148895359762211
+    second: Me_dig_44
+  - first:
+      213: -1736934368625163767
+    second: Me_dig_45
+  - first:
+      213: 654885820877723526
+    second: Me_dig_46
+  - first:
+      213: 8096832847858389831
+    second: Me_dig_47
+  - first:
+      213: 8453219523883653487
+    second: Me_dig_48
+  - first:
+      213: -3299412826491993688
+    second: Me_dig_49
+  - first:
+      213: -2941074024205474779
+    second: Me_dig_50
+  - first:
+      213: -1582626601734752013
+    second: Me_dig_51
+  - first:
+      213: 3346024452763675570
+    second: Me_dig_52
+  - first:
+      213: -38389223016189827
+    second: Me_dig_53
+  - first:
+      213: -6022119121432440458
+    second: Me_dig_54
+  - first:
+      213: -4544422407874885358
+    second: Me_dig_55
+  - first:
+      213: -2275432877366468690
+    second: Me_dig_56
+  - first:
+      213: 3386386034123528812
+    second: Me_dig_57
+  - first:
+      213: -7291836133966868504
+    second: Me_dig_58
+  - first:
+      213: 5069915189266292645
+    second: Me_dig_59
+  - first:
+      213: 2776479589158211203
+    second: Me_dig_60
+  - first:
+      213: 4589204518965878199
+    second: Me_dig_61
+  - first:
+      213: 120785863831875010
+    second: Me_dig_62
+  - first:
+      213: 4450405094548458590
+    second: Me_dig_63
+  - first:
+      213: -453563623528219078
+    second: Me_dig_64
+  - first:
+      213: 7119768583584975884
+    second: Me_dig_65
+  - first:
+      213: -8676138991409799528
+    second: Me_dig_66
+  - first:
+      213: 4212293745840946427
+    second: Me_dig_67
+  - first:
+      213: 8819340786637057245
+    second: Me_dig_68
+  - first:
+      213: 8109943330563420760
+    second: Me_dig_69
+  - first:
+      213: -627085147943399994
+    second: Me_dig_70
+  - first:
+      213: -1163260552629105090
+    second: Me_dig_71
+  - first:
+      213: -5490073526832958610
+    second: Me_dig_72
+  - first:
+      213: 1945192021885664972
+    second: Me_dig_73
+  - first:
+      213: -3488983529033658011
+    second: Me_dig_74
+  - first:
+      213: -21917296895236113
+    second: Me_dig_75
+  - first:
+      213: 3149276207416844398
+    second: Me_dig_76
+  - first:
+      213: -2476923240607166535
+    second: Me_dig_77
+  - first:
+      213: 7577185416855603312
+    second: Me_dig_78
+  - first:
+      213: -8039888637570995508
+    second: Me_dig_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_dig_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9b6f39b88f21d50800000000000000
+      internalID: 6706696073474652668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a64b85dace58000800000000000000
+      internalID: 37696401164233372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_2
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a509cec3ba87e5b0800000000000000
+      internalID: -5339146328351373916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_3
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37127224a18e1880800000000000000
+      internalID: -8638324493297510593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_4
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771c970c8d0ed1e10800000000000000
+      internalID: 2170137817009209719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_5
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd21282091d65f10800000000000000
+      internalID: 2258222680251641289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_6
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38e5be72a39fb9c0800000000000000
+      internalID: -3909243625414465478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_7
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5d67c206614c160800000000000000
+      internalID: 7044780319432955359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_8
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3150ae225d0d82190800000000000000
+      internalID: -7986904325309201133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_9
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 455
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49201ac861fe688f0800000000000000
+      internalID: -538480225296514412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e2c2dc8f364aa00800000000000000
+      internalID: 766847756805090828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_11
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f22f5a2c91537c0800000000000000
+      internalID: -4092336362597765272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_12
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfac4139ee41f210800000000000000
+      internalID: 1364958925531426780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_13
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e061837d41f5147a0800000000000000
+      internalID: -6394725452774631922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_14
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e719843e12dd44b0800000000000000
+      internalID: -5454472546503551005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_15
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3bcd06b34f9ca9c0800000000000000
+      internalID: -3914578862925821124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_16
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18477668a82875b0800000000000000
+      internalID: -5370497851900606436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_17
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4931d5e7d47ee0340800000000000000
+      internalID: 4832053770233648020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_18
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33c610f62fe23560800000000000000
+      internalID: 7292153697182073660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_19
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 390
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a548a1cbd7531f9d0800000000000000
+      internalID: -2742351883948882854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ae15f0e254cfd20800000000000000
+      internalID: 3313599489965681162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_21
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18fee7179f93a8080800000000000000
+      internalID: -9184464746554921087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_22
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705971c7967418a40800000000000000
+      internalID: 5368650749181400327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_23
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525e01e8c395a9820800000000000000
+      internalID: 2925749024546940197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_24
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc4f5cafb507bdc00800000000000000
+      internalID: 926457688706381005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_25
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7decee58aefb361a0800000000000000
+      internalID: -6817394396918526249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_26
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e462e11263c384ff0800000000000000
+      internalID: -51725192533236146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_27
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9aa3f8e1dbf3520800000000000000
+      internalID: 2684071841885759939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_28
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90058d93806208960800000000000000
+      internalID: 7602117987773468681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_29
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 325
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8021f972b2c4210800000000000000
+      internalID: 1318476240085190856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989adc7858cf2a700800000000000000
+      internalID: 550279754931874185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_31
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e1ab9a4026ee1bf0800000000000000
+      internalID: -351590694523264535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_32
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2663cb16b33d4f030800000000000000
+      internalID: 3527676660134196834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_33
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305197592d9867970800000000000000
+      internalID: 8752334463385015555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_34
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7054f528c42180f0800000000000000
+      internalID: -1116570790562344837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_35
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d6a7a1b87224a9a0800000000000000
+      internalID: -6222810883347208494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_36
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a5b129bd69efa30800000000000000
+      internalID: 4251000968077597214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_37
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75d06266f518c240800000000000000
+      internalID: 4812120349802026362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_38
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc65852ca87fad20800000000000000
+      internalID: 3291982533390331088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_39
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 260
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b443e18bdc592940800000000000000
+      internalID: 5271846936660624565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba36649ee148e8d0800000000000000
+      internalID: -2816929073972495693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_41
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9bf9f72d9e6ea20800000000000000
+      internalID: 3091415284530002360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_42
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207e7a04f851ef6e0800000000000000
+      internalID: -1801979095892367614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_43
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e5290a0dcf159b0800000000000000
+      internalID: -5093011730601976296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_44
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd08b01597b195cf0800000000000000
+      internalID: -263148895359762211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_45
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9020ee7f46b25e7e0800000000000000
+      internalID: -1736934368625163767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_46
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6875bd13f2f961900800000000000000
+      internalID: 654885820877723526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_47
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7435056839abd5070800000000000000
+      internalID: 8096832847858389831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_48
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f695b71be5edf4570800000000000000
+      internalID: 8453219523883653487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_49
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 195
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1c39de3812632d0800000000000000
+      internalID: -3299412826491993688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524aa19e1c43f27d0800000000000000
+      internalID: -2941074024205474779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_51
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f83487ad71690ae0800000000000000
+      internalID: -1582626601734752013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_52
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbefb403877f6e20800000000000000
+      internalID: 3346024452763675570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_53
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70baee743d977ff0800000000000000
+      internalID: -38389223016189827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_54
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6719eebc0922d6ca0800000000000000
+      internalID: -6022119121432440458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_55
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219ca4db5e7fee0c0800000000000000
+      internalID: -4544422407874885358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_56
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaf93529ad90c60e0800000000000000
+      internalID: -2275432877366468690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_57
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ad64cf72cdefe20800000000000000
+      internalID: 3386386034123528812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_58
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef0c828ba13eca90800000000000000
+      internalID: -7291836133966868504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_59
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 130
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af1399c005fb5640800000000000000
+      internalID: 5069915189266292645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ec5e5d979088620800000000000000
+      internalID: 2776479589158211203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_61
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd1492023120bf30800000000000000
+      internalID: 4589204518965878199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_62
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd669b6a1e1da100800000000000000
+      internalID: 120785863831875010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_63
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c462faad303cd30800000000000000
+      internalID: 4450405094548458590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_64
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ebf88994e94b9f0800000000000000
+      internalID: -453563623528219078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_65
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c819bfdcf7ec260800000000000000
+      internalID: 7119768583584975884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_66
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89e5a133e89289780800000000000000
+      internalID: -8676138991409799528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_67
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfcf27a18d2157a30800000000000000
+      internalID: 4212293745840946427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_68
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddcad94f7b7946a70800000000000000
+      internalID: 8819340786637057245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_69
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 65
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 852f7c6ad7e4c8070800000000000000
+      internalID: 8109943330563420760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd09e061652c47f0800000000000000
+      internalID: -627085147943399994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_71
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e415bc0b44bdfe0800000000000000
+      internalID: -1163260552629105090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_72
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e63785a07375fc3b0800000000000000
+      internalID: -5490073526832958610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_73
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce3b6c76d5befa10800000000000000
+      internalID: 1945192021885664972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_74
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56192cc37f3a49fc0800000000000000
+      internalID: -3488983529033658011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_75
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe76f18a55222bff0800000000000000
+      internalID: -21917296895236113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_76
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60abaa660a74bb20800000000000000
+      internalID: 3149276207416844398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_77
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf43bb9f6330add0800000000000000
+      internalID: -2476923240607166535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_78
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078c2f0bdf1972960800000000000000
+      internalID: 7577185416855603312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_dig_79
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 72
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccaa1eb91e39c6090800000000000000
+      internalID: -8039888637570995508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2a7d65f905f0c914fad171c8179ee0fe
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_dig_0: 6706696073474652668
+      Me_dig_1: 37696401164233372
+      Me_dig_10: 766847756805090828
+      Me_dig_11: -4092336362597765272
+      Me_dig_12: 1364958925531426780
+      Me_dig_13: -6394725452774631922
+      Me_dig_14: -5454472546503551005
+      Me_dig_15: -3914578862925821124
+      Me_dig_16: -5370497851900606436
+      Me_dig_17: 4832053770233648020
+      Me_dig_18: 7292153697182073660
+      Me_dig_19: -2742351883948882854
+      Me_dig_2: -5339146328351373916
+      Me_dig_20: 3313599489965681162
+      Me_dig_21: -9184464746554921087
+      Me_dig_22: 5368650749181400327
+      Me_dig_23: 2925749024546940197
+      Me_dig_24: 926457688706381005
+      Me_dig_25: -6817394396918526249
+      Me_dig_26: -51725192533236146
+      Me_dig_27: 2684071841885759939
+      Me_dig_28: 7602117987773468681
+      Me_dig_29: 1318476240085190856
+      Me_dig_3: -8638324493297510593
+      Me_dig_30: 550279754931874185
+      Me_dig_31: -351590694523264535
+      Me_dig_32: 3527676660134196834
+      Me_dig_33: 8752334463385015555
+      Me_dig_34: -1116570790562344837
+      Me_dig_35: -6222810883347208494
+      Me_dig_36: 4251000968077597214
+      Me_dig_37: 4812120349802026362
+      Me_dig_38: 3291982533390331088
+      Me_dig_39: 5271846936660624565
+      Me_dig_4: 2170137817009209719
+      Me_dig_40: -2816929073972495693
+      Me_dig_41: 3091415284530002360
+      Me_dig_42: -1801979095892367614
+      Me_dig_43: -5093011730601976296
+      Me_dig_44: -263148895359762211
+      Me_dig_45: -1736934368625163767
+      Me_dig_46: 654885820877723526
+      Me_dig_47: 8096832847858389831
+      Me_dig_48: 8453219523883653487
+      Me_dig_49: -3299412826491993688
+      Me_dig_5: 2258222680251641289
+      Me_dig_50: -2941074024205474779
+      Me_dig_51: -1582626601734752013
+      Me_dig_52: 3346024452763675570
+      Me_dig_53: -38389223016189827
+      Me_dig_54: -6022119121432440458
+      Me_dig_55: -4544422407874885358
+      Me_dig_56: -2275432877366468690
+      Me_dig_57: 3386386034123528812
+      Me_dig_58: -7291836133966868504
+      Me_dig_59: 5069915189266292645
+      Me_dig_6: -3909243625414465478
+      Me_dig_60: 2776479589158211203
+      Me_dig_61: 4589204518965878199
+      Me_dig_62: 120785863831875010
+      Me_dig_63: 4450405094548458590
+      Me_dig_64: -453563623528219078
+      Me_dig_65: 7119768583584975884
+      Me_dig_66: -8676138991409799528
+      Me_dig_67: 4212293745840946427
+      Me_dig_68: 8819340786637057245
+      Me_dig_69: 8109943330563420760
+      Me_dig_7: 7044780319432955359
+      Me_dig_70: -627085147943399994
+      Me_dig_71: -1163260552629105090
+      Me_dig_72: -5490073526832958610
+      Me_dig_73: 1945192021885664972
+      Me_dig_74: -3488983529033658011
+      Me_dig_75: -21917296895236113
+      Me_dig_76: 3149276207416844398
+      Me_dig_77: -2476923240607166535
+      Me_dig_78: 7577185416855603312
+      Me_dig_79: -8039888637570995508
+      Me_dig_8: -7986904325309201133
+      Me_dig_9: -538480225296514412
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

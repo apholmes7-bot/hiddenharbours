@@ -1,0 +1,4082 @@
+fileFormatVersion: 2
+guid: 05191899e4be58b4e90a0bff842b4cfb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9186464647163656532
+    second: Me_split_0
+  - first:
+      213: 3393061209868308788
+    second: Me_split_1
+  - first:
+      213: 8029912747937140736
+    second: Me_split_2
+  - first:
+      213: -3214380985563056255
+    second: Me_split_3
+  - first:
+      213: 9089254063474501276
+    second: Me_split_4
+  - first:
+      213: -500155873502328450
+    second: Me_split_5
+  - first:
+      213: 7762337140808016028
+    second: Me_split_6
+  - first:
+      213: 3355141878991845168
+    second: Me_split_7
+  - first:
+      213: -7766457520027140808
+    second: Me_split_8
+  - first:
+      213: 1784806140424760432
+    second: Me_split_9
+  - first:
+      213: 3379268759719028391
+    second: Me_split_10
+  - first:
+      213: 6874288786027786539
+    second: Me_split_11
+  - first:
+      213: 702967482628947119
+    second: Me_split_12
+  - first:
+      213: 3821903154662325676
+    second: Me_split_13
+  - first:
+      213: 2993803921363202799
+    second: Me_split_14
+  - first:
+      213: -5250865614010343039
+    second: Me_split_15
+  - first:
+      213: -2613017636645045718
+    second: Me_split_16
+  - first:
+      213: -5074931555711106425
+    second: Me_split_17
+  - first:
+      213: 1913096360226878306
+    second: Me_split_18
+  - first:
+      213: 14283805749583036
+    second: Me_split_19
+  - first:
+      213: 3681464935125209442
+    second: Me_split_20
+  - first:
+      213: -4400351985424232834
+    second: Me_split_21
+  - first:
+      213: -6547841627037897065
+    second: Me_split_22
+  - first:
+      213: 2358903455431013695
+    second: Me_split_23
+  - first:
+      213: 3649525801707622371
+    second: Me_split_24
+  - first:
+      213: -5641624144944578202
+    second: Me_split_25
+  - first:
+      213: -1007521974439248313
+    second: Me_split_26
+  - first:
+      213: 7765214455242673087
+    second: Me_split_27
+  - first:
+      213: 2882192904332168543
+    second: Me_split_28
+  - first:
+      213: -7934233173218739841
+    second: Me_split_29
+  - first:
+      213: 3583227394669705226
+    second: Me_split_30
+  - first:
+      213: -6346909017385637148
+    second: Me_split_31
+  - first:
+      213: 3264272696883161043
+    second: Me_split_32
+  - first:
+      213: -6038686540847051681
+    second: Me_split_33
+  - first:
+      213: -8385336503006334941
+    second: Me_split_34
+  - first:
+      213: 760220511292092249
+    second: Me_split_35
+  - first:
+      213: 2232725068878142924
+    second: Me_split_36
+  - first:
+      213: -7583040635826533020
+    second: Me_split_37
+  - first:
+      213: 8657554417371976137
+    second: Me_split_38
+  - first:
+      213: 8523875216609394113
+    second: Me_split_39
+  - first:
+      213: -1594815110742940299
+    second: Me_split_40
+  - first:
+      213: -6731676256697281567
+    second: Me_split_41
+  - first:
+      213: -3525417833746273943
+    second: Me_split_42
+  - first:
+      213: -3104139268431962085
+    second: Me_split_43
+  - first:
+      213: -4304653055766674413
+    second: Me_split_44
+  - first:
+      213: 7539569303235476422
+    second: Me_split_45
+  - first:
+      213: -228283880964831693
+    second: Me_split_46
+  - first:
+      213: -322611974521636384
+    second: Me_split_47
+  - first:
+      213: -4693898236767844002
+    second: Me_split_48
+  - first:
+      213: 7739093753200357198
+    second: Me_split_49
+  - first:
+      213: 477643155936648092
+    second: Me_split_50
+  - first:
+      213: -5790389277663138917
+    second: Me_split_51
+  - first:
+      213: -2718610666259406085
+    second: Me_split_52
+  - first:
+      213: -2583714144401129550
+    second: Me_split_53
+  - first:
+      213: -8461011271531931652
+    second: Me_split_54
+  - first:
+      213: 934919473123307514
+    second: Me_split_55
+  - first:
+      213: -4877731641131615583
+    second: Me_split_56
+  - first:
+      213: -2654069569886703473
+    second: Me_split_57
+  - first:
+      213: -6633439617693075464
+    second: Me_split_58
+  - first:
+      213: -8703156367018163021
+    second: Me_split_59
+  - first:
+      213: -1271764161868210683
+    second: Me_split_60
+  - first:
+      213: 7335887138049958746
+    second: Me_split_61
+  - first:
+      213: -6423979225844832824
+    second: Me_split_62
+  - first:
+      213: -4683862457484814568
+    second: Me_split_63
+  - first:
+      213: -639299384909746095
+    second: Me_split_64
+  - first:
+      213: -4105146725743990389
+    second: Me_split_65
+  - first:
+      213: 8697550406939128910
+    second: Me_split_66
+  - first:
+      213: 2557064791156133703
+    second: Me_split_67
+  - first:
+      213: 4199369242962140124
+    second: Me_split_68
+  - first:
+      213: -6785930271796488715
+    second: Me_split_69
+  - first:
+      213: -5511863377263026127
+    second: Me_split_70
+  - first:
+      213: -3415639073093951091
+    second: Me_split_71
+  - first:
+      213: -4389974168056450141
+    second: Me_split_72
+  - first:
+      213: 4406645840437477702
+    second: Me_split_73
+  - first:
+      213: -2774001291433871139
+    second: Me_split_74
+  - first:
+      213: 7168662075772552697
+    second: Me_split_75
+  - first:
+      213: -4490624029453126805
+    second: Me_split_76
+  - first:
+      213: -1314766990814196668
+    second: Me_split_77
+  - first:
+      213: 5631208500315860168
+    second: Me_split_78
+  - first:
+      213: -6001693608386613793
+    second: Me_split_79
+  - first:
+      213: -8924220012596533858
+    second: Me_split_80
+  - first:
+      213: -3184382985208655033
+    second: Me_split_81
+  - first:
+      213: -3978413562646276755
+    second: Me_split_82
+  - first:
+      213: -4406846456414878163
+    second: Me_split_83
+  - first:
+      213: 925085657744167821
+    second: Me_split_84
+  - first:
+      213: 3616482967633949602
+    second: Me_split_85
+  - first:
+      213: 364196254497089375
+    second: Me_split_86
+  - first:
+      213: 8512090597217063774
+    second: Me_split_87
+  - first:
+      213: 7042595415776372607
+    second: Me_split_88
+  - first:
+      213: -6557952136381986326
+    second: Me_split_89
+  - first:
+      213: 1930315136757663370
+    second: Me_split_90
+  - first:
+      213: 5195329515123142697
+    second: Me_split_91
+  - first:
+      213: 5019631384243706332
+    second: Me_split_92
+  - first:
+      213: 2512222783139994587
+    second: Me_split_93
+  - first:
+      213: -6093232473116362356
+    second: Me_split_94
+  - first:
+      213: 3224132064435243003
+    second: Me_split_95
+  - first:
+      213: 5239731146863504636
+    second: Me_split_96
+  - first:
+      213: 1655278152501931879
+    second: Me_split_97
+  - first:
+      213: 4685482171162450507
+    second: Me_split_98
+  - first:
+      213: 6412550510431824362
+    second: Me_split_99
+  - first:
+      213: 946160824712179408
+    second: Me_split_100
+  - first:
+      213: 190347946068660646
+    second: Me_split_101
+  - first:
+      213: 1939250523591281613
+    second: Me_split_102
+  - first:
+      213: -8462677821716180108
+    second: Me_split_103
+  - first:
+      213: 4581532132356972840
+    second: Me_split_104
+  - first:
+      213: -6500424536008765898
+    second: Me_split_105
+  - first:
+      213: -9075626399652115765
+    second: Me_split_106
+  - first:
+      213: -3427349769800821665
+    second: Me_split_107
+  - first:
+      213: -2332106794726039286
+    second: Me_split_108
+  - first:
+      213: -3090876821145550886
+    second: Me_split_109
+  - first:
+      213: 3509675884056860866
+    second: Me_split_110
+  - first:
+      213: -6825558878582416599
+    second: Me_split_111
+  - first:
+      213: 7725155590798855718
+    second: Me_split_112
+  - first:
+      213: -2936566437609479659
+    second: Me_split_113
+  - first:
+      213: -4005979287679649638
+    second: Me_split_114
+  - first:
+      213: 5651791448001840380
+    second: Me_split_115
+  - first:
+      213: 6815075876328041982
+    second: Me_split_116
+  - first:
+      213: 4990110282867054212
+    second: Me_split_117
+  - first:
+      213: -4846424923213874731
+    second: Me_split_118
+  - first:
+      213: 226328518561879214
+    second: Me_split_119
+  - first:
+      213: 5736007000094930196
+    second: Me_split_120
+  - first:
+      213: -3424389120228694832
+    second: Me_split_121
+  - first:
+      213: 1345267705208652089
+    second: Me_split_122
+  - first:
+      213: -4718488295826788879
+    second: Me_split_123
+  - first:
+      213: 1865469173305121065
+    second: Me_split_124
+  - first:
+      213: 8522994305369817623
+    second: Me_split_125
+  - first:
+      213: 510183319351430470
+    second: Me_split_126
+  - first:
+      213: 834949430403250516
+    second: Me_split_127
+  - first:
+      213: 7606290490150078853
+    second: Me_split_128
+  - first:
+      213: 7706550667431350367
+    second: Me_split_129
+  - first:
+      213: -8903787914155278232
+    second: Me_split_130
+  - first:
+      213: -5807013120136817294
+    second: Me_split_131
+  - first:
+      213: -4608388235883034151
+    second: Me_split_132
+  - first:
+      213: 8392614910025026588
+    second: Me_split_133
+  - first:
+      213: 6246910909568641957
+    second: Me_split_134
+  - first:
+      213: -4662987749453071439
+    second: Me_split_135
+  - first:
+      213: 3083469730230828915
+    second: Me_split_136
+  - first:
+      213: 8351041420996485480
+    second: Me_split_137
+  - first:
+      213: -7084959563022922725
+    second: Me_split_138
+  - first:
+      213: 3922250453333710337
+    second: Me_split_139
+  - first:
+      213: 2062650793861230784
+    second: Me_split_140
+  - first:
+      213: -3896975746834092719
+    second: Me_split_141
+  - first:
+      213: -8743240825629542413
+    second: Me_split_142
+  - first:
+      213: -1666115882404047343
+    second: Me_split_143
+  - first:
+      213: 1990971499523095778
+    second: Me_split_144
+  - first:
+      213: 2093737619837931311
+    second: Me_split_145
+  - first:
+      213: 8911513621826272296
+    second: Me_split_146
+  - first:
+      213: 985827595416529058
+    second: Me_split_147
+  - first:
+      213: 3729994906328788803
+    second: Me_split_148
+  - first:
+      213: -3348839995570538870
+    second: Me_split_149
+  - first:
+      213: -3074011005808979291
+    second: Me_split_150
+  - first:
+      213: 4742316364777597779
+    second: Me_split_151
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_split_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459bfd3bce0ec7f70800000000000000
+      internalID: 9186464647163656532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4319b537133961f20800000000000000
+      internalID: 3393061209868308788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0009c26991bff6f60800000000000000
+      internalID: 8029912747937140736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_3
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1877ebe26893463d0800000000000000
+      internalID: -3214380985563056255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_4
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c966caee964832e70800000000000000
+      internalID: 9089254063474501276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79819b02e61f09f0800000000000000
+      internalID: -500155873502328450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_6
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90eea0c08c59bb60800000000000000
+      internalID: 7762337140808016028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_7
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 037785c33cbdf8e20800000000000000
+      internalID: 3355141878991845168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_8
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83dfe93b800083490800000000000000
+      internalID: -7766457520027140808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_9
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c24f87ab7e4c810800000000000000
+      internalID: 1784806140424760432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_10
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6a0a7680395ee20800000000000000
+      internalID: 3379268759719028391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_11
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2133a6ba31666f50800000000000000
+      internalID: 6874288786027786539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_12
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: facbfb2733171c900800000000000000
+      internalID: 702967482628947119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_13
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cadb79b7ba02a0530800000000000000
+      internalID: 3821903154662325676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_14
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2760cfdc02c8920800000000000000
+      internalID: 2993803921363202799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_15
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181a9995b8d2127b0800000000000000
+      internalID: -5250865614010343039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_16
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2af0f7cd42bcbbd0800000000000000
+      internalID: -2613017636645045718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_17
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7824b6263a83299b0800000000000000
+      internalID: -5074931555711106425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_18
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 483
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2637a6ce00fac8a10800000000000000
+      internalID: 1913096360226878306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc9ebfab0fb23000800000000000000
+      internalID: 14283805749583036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_20
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261d13f6ad0371330800000000000000
+      internalID: 3681464935125209442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_21
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e8a1eee2fcee2c0800000000000000
+      internalID: -4400351985424232834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_22
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ee3ee6bb46125a0800000000000000
+      internalID: -6547841627037897065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_23
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f353868d1328cb020800000000000000
+      internalID: 2358903455431013695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_24
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efc7617168b5a230800000000000000
+      internalID: 3649525801707622371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_25
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661cf441bbce4b1b0800000000000000
+      internalID: -5641624144944578202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_26
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ef5223a109402f0800000000000000
+      internalID: -1007521974439248313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_27
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbc779b76593cb60800000000000000
+      internalID: 7765214455242673087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_28
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5dcedc0d2b9ff720800000000000000
+      internalID: 2882192904332168543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_29
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f793d2167f0f3e190800000000000000
+      internalID: -7934233173218739841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_30
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a087cb8a45e2ab130800000000000000
+      internalID: 3583227394669705226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_31
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea610540ef3be7a0800000000000000
+      internalID: -6346909017385637148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_32
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d72ab319b60d4d20800000000000000
+      internalID: 3264272696883161043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_33
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c01eed596423ca0800000000000000
+      internalID: -6038686540847051681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_34
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320f030c0ec41ab80800000000000000
+      internalID: -8385336503006334941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_35
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95fe786f688dc8a00800000000000000
+      internalID: 760220511292092249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_36
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd5793ee9b3cfe10800000000000000
+      internalID: 2232725068878142924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_37
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 414
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d0538e7b0a3c690800000000000000
+      internalID: -7583040635826533020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c112177fdfc52870800000000000000
+      internalID: 8657554417371976137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_39
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd32cb1953ea4670800000000000000
+      internalID: 8523875216609394113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_40
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575edb14b141ed9e0800000000000000
+      internalID: -1594815110742940299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_41
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e390a84c184492a0800000000000000
+      internalID: -6731676256697281567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_42
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 969e9be9823331fc0800000000000000
+      internalID: -3525417833746273943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_43
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b10a5c328c1ebe4d0800000000000000
+      internalID: -3104139268431962085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_44
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3144ab15adcc244c0800000000000000
+      internalID: -4304653055766674413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_45
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb3aceb55ee1a860800000000000000
+      internalID: 7539569303235476422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_46
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336c42f0509f4dcf0800000000000000
+      internalID: -228283880964831693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_47
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9b9525e1ad58bf0800000000000000
+      internalID: -322611974521636384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_48
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59ce994c6cebdeb0800000000000000
+      internalID: -4693898236767844002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_49
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fa3fad3c8c66b60800000000000000
+      internalID: 7739093753200357198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_50
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b100f6bede0a600800000000000000
+      internalID: 477643155936648092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_51
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b68a971a764afa0800000000000000
+      internalID: -5790389277663138917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_52
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2250bb00e854ad0800000000000000
+      internalID: -2718610666259406085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_53
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf71ddbcadc42cd0800000000000000
+      internalID: -2583714144401129550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_54
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf753cfa313749a80800000000000000
+      internalID: -8461011271531931652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_55
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff2c11be4089fc00800000000000000
+      internalID: 934919473123307514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_56
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 345
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aabaac6ae0de4cb0800000000000000
+      internalID: -4877731641131615583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f80babdb9c9da2bd0800000000000000
+      internalID: -2654069569886703473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_58
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7b66c20d941f3a0800000000000000
+      internalID: -6633439617693075464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_59
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4043f356d283780800000000000000
+      internalID: -8703156367018163021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_60
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ed5cd9b39c95ee0800000000000000
+      internalID: -1271764161868210683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_61
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5323df1c7e4ec560800000000000000
+      internalID: 7335887138049958746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_62
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5a7070ee079d6a0800000000000000
+      internalID: -6423979225844832824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_63
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81754dc39e39ffeb0800000000000000
+      internalID: -4683862457484814568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_64
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1503459b890c027f0800000000000000
+      internalID: -639299384909746095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_65
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89eb2d8dc69707c0800000000000000
+      internalID: -4105146725743990389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_66
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4439a57308e3b870800000000000000
+      internalID: 8697550406939128910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_67
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f058031e48c7320800000000000000
+      internalID: 2557064791156133703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_68
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb9577c318274a30800000000000000
+      internalID: 4199369242962140124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_69
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f510070f5883d1a0800000000000000
+      internalID: -6785930271796488715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_70
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130a0c3267de183b0800000000000000
+      internalID: -5511863377263026127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_71
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d816a4f1c563990d0800000000000000
+      internalID: -3415639073093951091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_72
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3bad3d0cda313c0800000000000000
+      internalID: -4389974168056450141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_73
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6418a326b0d872d30800000000000000
+      internalID: 4406645840437477702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_74
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8fb91d584c089d0800000000000000
+      internalID: -2774001291433871139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_75
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 276
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f5cc3d3d243c7360800000000000000
+      internalID: 7168662075772552697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_76
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63fc90dc391ea1c0800000000000000
+      internalID: -4490624029453126805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_77
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c4c16436201cde0800000000000000
+      internalID: -1314766990814196668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_78
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ccac7dab42162e40800000000000000
+      internalID: 5631208500315860168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_79
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd22652673b5bca0800000000000000
+      internalID: -6001693608386613793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_80
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9560cb5e2dc62480800000000000000
+      internalID: -8924220012596533858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_81
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74317d9eb8ccec3d0800000000000000
+      internalID: -3184382985208655033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_82
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d655fdc71f5d9c8c0800000000000000
+      internalID: -3978413562646276755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_83
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26c3b11f7cb7d2c0800000000000000
+      internalID: -4406846456414878163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_84
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8356a0218096dc00800000000000000
+      internalID: 925085657744167821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_85
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3721e1914503230800000000000000
+      internalID: 3616482967633949602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_86
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f57a3d95092ed0500800000000000000
+      internalID: 364196254497089375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_87
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53d0179c45012670800000000000000
+      internalID: 8512090597217063774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_88
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f772526a7335cb160800000000000000
+      internalID: 7042595415776372607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_89
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae900f807497df4a0800000000000000
+      internalID: -6557952136381986326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_90
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86000fb36bd9ca10800000000000000
+      internalID: 1930315136757663370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_91
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92074000ba4891840800000000000000
+      internalID: 5195329515123142697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_92
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd99f39162059a540800000000000000
+      internalID: 5019631384243706332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_93
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbd3b99f453dd220800000000000000
+      internalID: 2512222783139994587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_94
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 207
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89360a595d707ba0800000000000000
+      internalID: -6093232473116362356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_95
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf70c99c70b6ebc20800000000000000
+      internalID: 3224132064435243003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_96
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc695f77b347b840800000000000000
+      internalID: 5239731146863504636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_97
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76fa75ca5bab8f610800000000000000
+      internalID: 1655278152501931879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_98
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a509db53d260140800000000000000
+      internalID: 4685482171162450507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_99
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9e98ec6b4fdf850800000000000000
+      internalID: 6412550510431824362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_100
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de2c51d140712d00800000000000000
+      internalID: 946160824712179408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_101
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1d52dc27044a200800000000000000
+      internalID: 190347946068660646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_102
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb062d931a99ea10800000000000000
+      internalID: 1939250523591281613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_103
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473d70cbb578e8a80800000000000000
+      internalID: -8462677821716180108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_104
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821ec2c433fd49f30800000000000000
+      internalID: 4581532132356972840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_105
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ec6f1435ad9c5a0800000000000000
+      internalID: -6500424536008765898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_106
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca049ecfd5ec0280800000000000000
+      internalID: -9075626399652115765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_107
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5451021b8b9f60d0800000000000000
+      internalID: -3427349769800821665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_108
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01641ae931b2afd0800000000000000
+      internalID: -2332106794726039286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_109
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf712748effa15d0800000000000000
+      internalID: -3090876821145550886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_110
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8d6f91f9fd4b030800000000000000
+      internalID: 3509675884056860866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_111
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92bd4900d5eb641a0800000000000000
+      internalID: -6825558878582416599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_112
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e40388414453b60800000000000000
+      internalID: 7725155590798855718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_113
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 138
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512e3f232683f37d0800000000000000
+      internalID: -2936566437609479659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_114
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98384cff07e768c0800000000000000
+      internalID: -4005979287679649638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_115
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf48db2a0623f6e40800000000000000
+      internalID: 5651791448001840380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_116
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efdedd5d663049e50800000000000000
+      internalID: 6815075876328041982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_117
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48690501dde604540800000000000000
+      internalID: 4990110282867054212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_118
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d9bc35b53a0ebcb0800000000000000
+      internalID: -4846424923213874731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_119
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4db67a694142300800000000000000
+      internalID: 226328518561879214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_120
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415ffc5d9f36a9f40800000000000000
+      internalID: 5736007000094930196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_121
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d46e040d302a70d0800000000000000
+      internalID: -3424389120228694832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_122
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93144c0b9d95ba210800000000000000
+      internalID: 1345267705208652089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_123
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fde76205ef848eb0800000000000000
+      internalID: -4718488295826788879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_124
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9291b46545a73e910800000000000000
+      internalID: 1865469173305121065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_125
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712ce3af922c74670800000000000000
+      internalID: 8522994305369817623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_126
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d8540a609841700800000000000000
+      internalID: 510183319351430470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_127
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459b99c4516569b00800000000000000
+      internalID: 834949430403250516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_128
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589c3d3a6e8fe8960800000000000000
+      internalID: 7606290490150078853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_129
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f509bcf300b23fa60800000000000000
+      internalID: 7706550667431350367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_130
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860cb5df0146f6480800000000000000
+      internalID: -8903787914155278232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_131
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27556388558596fa0800000000000000
+      internalID: -5807013120136817294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_132
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 69
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d94a15d057bb00c0800000000000000
+      internalID: -4608388235883034151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_133
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c40b07bce887470800000000000000
+      internalID: 8392614910025026588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_134
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5abe95cef5c71b650800000000000000
+      internalID: 6246910909568641957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_135
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bbf9d1f85db94fb0800000000000000
+      internalID: -4662987749453071439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_136
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ff31af16faaca20800000000000000
+      internalID: 3083469730230828915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_137
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861a11b3debd4e370800000000000000
+      internalID: 8351041420996485480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_138
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1c030ea0da2dad90800000000000000
+      internalID: -7084959563022922725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_139
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 106121f9102ae6630800000000000000
+      internalID: 3922250453333710337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_140
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c0b6c7f7f100ac10800000000000000
+      internalID: 2062650793861230784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_141
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d24af84392be9c0800000000000000
+      internalID: -3896975746834092719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_142
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f778a2fac4c9a680800000000000000
+      internalID: -8743240825629542413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_143
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1169ba2be64c0e8e0800000000000000
+      internalID: -1666115882404047343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_144
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec300bb70a51ab10800000000000000
+      internalID: 1990971499523095778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_145
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2fcf4ba5437e0d10800000000000000
+      internalID: 2093737619837931311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_146
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c72008c6e0cab70800000000000000
+      internalID: 8911513621826272296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_147
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8649299fc5ead00800000000000000
+      internalID: 985827595416529058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_148
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f6ebdda9a93c330800000000000000
+      internalID: 3729994906328788803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_149
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86b56654c78681d0800000000000000
+      internalID: -3348839995570538870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_150
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a25d1be64be655d0800000000000000
+      internalID: -3074011005808979291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_split_151
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 0
+        width: 68
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b271f9b9710d140800000000000000
+      internalID: 4742316364777597779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b82dc174cfa901741bccfbb446b7a01d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_split_0: 9186464647163656532
+      Me_split_1: 3393061209868308788
+      Me_split_10: 3379268759719028391
+      Me_split_100: 946160824712179408
+      Me_split_101: 190347946068660646
+      Me_split_102: 1939250523591281613
+      Me_split_103: -8462677821716180108
+      Me_split_104: 4581532132356972840
+      Me_split_105: -6500424536008765898
+      Me_split_106: -9075626399652115765
+      Me_split_107: -3427349769800821665
+      Me_split_108: -2332106794726039286
+      Me_split_109: -3090876821145550886
+      Me_split_11: 6874288786027786539
+      Me_split_110: 3509675884056860866
+      Me_split_111: -6825558878582416599
+      Me_split_112: 7725155590798855718
+      Me_split_113: -2936566437609479659
+      Me_split_114: -4005979287679649638
+      Me_split_115: 5651791448001840380
+      Me_split_116: 6815075876328041982
+      Me_split_117: 4990110282867054212
+      Me_split_118: -4846424923213874731
+      Me_split_119: 226328518561879214
+      Me_split_12: 702967482628947119
+      Me_split_120: 5736007000094930196
+      Me_split_121: -3424389120228694832
+      Me_split_122: 1345267705208652089
+      Me_split_123: -4718488295826788879
+      Me_split_124: 1865469173305121065
+      Me_split_125: 8522994305369817623
+      Me_split_126: 510183319351430470
+      Me_split_127: 834949430403250516
+      Me_split_128: 7606290490150078853
+      Me_split_129: 7706550667431350367
+      Me_split_13: 3821903154662325676
+      Me_split_130: -8903787914155278232
+      Me_split_131: -5807013120136817294
+      Me_split_132: -4608388235883034151
+      Me_split_133: 8392614910025026588
+      Me_split_134: 6246910909568641957
+      Me_split_135: -4662987749453071439
+      Me_split_136: 3083469730230828915
+      Me_split_137: 8351041420996485480
+      Me_split_138: -7084959563022922725
+      Me_split_139: 3922250453333710337
+      Me_split_14: 2993803921363202799
+      Me_split_140: 2062650793861230784
+      Me_split_141: -3896975746834092719
+      Me_split_142: -8743240825629542413
+      Me_split_143: -1666115882404047343
+      Me_split_144: 1990971499523095778
+      Me_split_145: 2093737619837931311
+      Me_split_146: 8911513621826272296
+      Me_split_147: 985827595416529058
+      Me_split_148: 3729994906328788803
+      Me_split_149: -3348839995570538870
+      Me_split_15: -5250865614010343039
+      Me_split_150: -3074011005808979291
+      Me_split_151: 4742316364777597779
+      Me_split_16: -2613017636645045718
+      Me_split_17: -5074931555711106425
+      Me_split_18: 1913096360226878306
+      Me_split_19: 14283805749583036
+      Me_split_2: 8029912747937140736
+      Me_split_20: 3681464935125209442
+      Me_split_21: -4400351985424232834
+      Me_split_22: -6547841627037897065
+      Me_split_23: 2358903455431013695
+      Me_split_24: 3649525801707622371
+      Me_split_25: -5641624144944578202
+      Me_split_26: -1007521974439248313
+      Me_split_27: 7765214455242673087
+      Me_split_28: 2882192904332168543
+      Me_split_29: -7934233173218739841
+      Me_split_3: -3214380985563056255
+      Me_split_30: 3583227394669705226
+      Me_split_31: -6346909017385637148
+      Me_split_32: 3264272696883161043
+      Me_split_33: -6038686540847051681
+      Me_split_34: -8385336503006334941
+      Me_split_35: 760220511292092249
+      Me_split_36: 2232725068878142924
+      Me_split_37: -7583040635826533020
+      Me_split_38: 8657554417371976137
+      Me_split_39: 8523875216609394113
+      Me_split_4: 9089254063474501276
+      Me_split_40: -1594815110742940299
+      Me_split_41: -6731676256697281567
+      Me_split_42: -3525417833746273943
+      Me_split_43: -3104139268431962085
+      Me_split_44: -4304653055766674413
+      Me_split_45: 7539569303235476422
+      Me_split_46: -228283880964831693
+      Me_split_47: -322611974521636384
+      Me_split_48: -4693898236767844002
+      Me_split_49: 7739093753200357198
+      Me_split_5: -500155873502328450
+      Me_split_50: 477643155936648092
+      Me_split_51: -5790389277663138917
+      Me_split_52: -2718610666259406085
+      Me_split_53: -2583714144401129550
+      Me_split_54: -8461011271531931652
+      Me_split_55: 934919473123307514
+      Me_split_56: -4877731641131615583
+      Me_split_57: -2654069569886703473
+      Me_split_58: -6633439617693075464
+      Me_split_59: -8703156367018163021
+      Me_split_6: 7762337140808016028
+      Me_split_60: -1271764161868210683
+      Me_split_61: 7335887138049958746
+      Me_split_62: -6423979225844832824
+      Me_split_63: -4683862457484814568
+      Me_split_64: -639299384909746095
+      Me_split_65: -4105146725743990389
+      Me_split_66: 8697550406939128910
+      Me_split_67: 2557064791156133703
+      Me_split_68: 4199369242962140124
+      Me_split_69: -6785930271796488715
+      Me_split_7: 3355141878991845168
+      Me_split_70: -5511863377263026127
+      Me_split_71: -3415639073093951091
+      Me_split_72: -4389974168056450141
+      Me_split_73: 4406645840437477702
+      Me_split_74: -2774001291433871139
+      Me_split_75: 7168662075772552697
+      Me_split_76: -4490624029453126805
+      Me_split_77: -1314766990814196668
+      Me_split_78: 5631208500315860168
+      Me_split_79: -6001693608386613793
+      Me_split_8: -7766457520027140808
+      Me_split_80: -8924220012596533858
+      Me_split_81: -3184382985208655033
+      Me_split_82: -3978413562646276755
+      Me_split_83: -4406846456414878163
+      Me_split_84: 925085657744167821
+      Me_split_85: 3616482967633949602
+      Me_split_86: 364196254497089375
+      Me_split_87: 8512090597217063774
+      Me_split_88: 7042595415776372607
+      Me_split_89: -6557952136381986326
+      Me_split_9: 1784806140424760432
+      Me_split_90: 1930315136757663370
+      Me_split_91: 5195329515123142697
+      Me_split_92: 5019631384243706332
+      Me_split_93: 2512222783139994587
+      Me_split_94: -6093232473116362356
+      Me_split_95: 3224132064435243003
+      Me_split_96: 5239731146863504636
+      Me_split_97: 1655278152501931879
+      Me_split_98: 4685482171162450507
+      Me_split_99: 6412550510431824362
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

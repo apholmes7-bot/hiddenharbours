@@ -113,10 +113,12 @@ namespace HiddenHarbours.Tests
             return found;
         }
 
+        // The bodies a player can wear carry only the cafe's bowls: none of them is ever seated with a mug.
         static IEnumerable<CharacterSkinDef> SkinsWithClipProps() =>
             AssetDatabase.FindAssets("t:CharacterSkinDef", new[] { SkinFolder })
                 .Select(g => AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(AssetDatabase.GUIDToAssetPath(g)))
-                .Where(s => s != null && s.ClipProps != null && s.ClipProps.Length > 0);
+                .Where(s => s != null && s.ClipProps != null && s.ClipProps.Length > 0)
+                .Except(CharacterBuilderDef.LoadShipped().Builds.Select(b => b.Visual.Skin));
 
         /// <summary>The piece's grip point and attitude onto the plan: the figure's frame (x right, y ahead, z up)
         /// turned to her heading (0 = north, clockwise) about her ground point.</summary>

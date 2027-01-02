@@ -216,7 +216,7 @@ namespace HiddenHarbours.App
             float waterline = _ride?.WaterlineNow() ?? GameServices.Environment?.WaterLevelAt(now) ?? 0f;
             float shoreSeconds = Vector2.Distance(ladder.WorldPosition, top) / _def.LandingWalkSpeed;
             return WashboardCrossing.TryCreate(_boat.Visual, _def.StepAshoreLocalMeters, waterline, ladder,
-                out path, shoreSeconds);
+                out path, shoreSeconds, _mesh.PosedMesh);
         }
 
         /// <summary>

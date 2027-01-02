@@ -95,12 +95,34 @@ namespace HiddenHarbours.Art
             foreach (var s in _sites)
             {
                 if (!kinds.TryGetValue(s.Def, out s.Kind)) kinds[s.Def] = s.Kind = Give.KindOf(s.Def);
-                if (s.Kind == null) continue;
-                var key = (Mathf.FloorToInt(s.X / IndexCell), Mathf.FloorToInt(s.Y / IndexCell));
-                if (!_index.TryGetValue(key, out var list)) _index[key] = list = new List<Site>();
-                list.Add(s);
+                Index(s);
             }
             IndexThick(); PlantTrunks();
+        }
+
+        void Index(Site s)
+        {
+            if (s.Kind == null) return;
+            var key = (Cell(s.X), Cell(s.Y));
+            if (!_index.TryGetValue(key, out var list)) _index[key] = list = new List<Site>();
+            list.Add(s);
+        }
+
+        // One plant comes back to ground that was laid out for something else, or goes from it: a plant that is not
+        // grown stirs for nobody and slows nobody (ThinOut, once for all that went).
+        void List(Site s)
+        {
+            s.Kind = Give != null ? Give.KindOf(s.Def) : null;
+            Index(s); Thicken(s);
+            _nearAsked.Clear();
+        }
+
+        void Unlist(Site s)
+        {
+            if (_index.TryGetValue((Cell(s.X), Cell(s.Y)), out var list)) list.Remove(s);
+            s.Kind = null;
+            if (_nearSites.Remove(s)) s.Near = false;
+            _nearAsked.Clear();
         }
 
         void Pick(Vector2 min, Vector2 max)

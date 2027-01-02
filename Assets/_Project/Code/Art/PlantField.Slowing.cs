@@ -18,15 +18,7 @@ namespace HiddenHarbours.Art
         {
             _thick.Clear();
             if (Give == null) return;
-            foreach (var s in _sites)
-            {
-                if (s.Kind == null || !s.Kind.Slows) continue;
-                float width = s.Group != null ? s.Group.WidthM[Mathf.Min(s.Variant, s.Group.WidthM.Length - 1)] : SingleWidth(s);
-                float depth = s.Group != null ? DepthOf(s) : width * IsoGround.GroundDepthScale;
-                // A patch's root is its front edge, a single plant's is its middle.
-                Add(new Thick { Site = s, Kind = s.Kind, Half = new Vector2(width, depth) * 0.5f,
-                    Middle = new Vector2(s.X, s.Y + s.Z * HeightProjection + (s.Group != null ? depth * 0.5f : 0f)) });
-            }
+            foreach (var s in _sites) Thicken(s);
             if (!Application.isPlaying) return;
             foreach (var bush in InThisScene<SpriteLightBinder>())
             {
@@ -37,6 +29,21 @@ namespace HiddenHarbours.Art
                 float width = sprite.sprite.bounds.size.x * Mathf.Abs(bush.transform.lossyScale.x) * CrownShare;
                 Add(new Thick { Kind = kind, Middle = bush.transform.position, Half = new Vector2(width, width * IsoGround.GroundDepthScale) * 0.5f });
             }
+        }
+
+        void Thicken(Site s)
+        {
+            if (s.Kind == null || !s.Kind.Slows) return;
+            float width = s.Group != null ? s.Group.WidthM[Mathf.Min(s.Variant, s.Group.WidthM.Length - 1)] : SingleWidth(s);
+            float depth = s.Group != null ? DepthOf(s) : width * IsoGround.GroundDepthScale;
+            // A patch's root is its front edge, a single plant's is its middle.
+            Add(new Thick { Site = s, Kind = s.Kind, Half = new Vector2(width, depth) * 0.5f,
+                Middle = new Vector2(s.X, s.Y + s.Z * HeightProjection + (s.Group != null ? depth * 0.5f : 0f)) });
+        }
+
+        void ThinOut()
+        {
+            foreach (var list in _thick.Values) list.RemoveAll(t => t.Site != null && t.Site.Kind == null);
         }
 
         // A single plant's picture is its crown; it is thick a little less far out.

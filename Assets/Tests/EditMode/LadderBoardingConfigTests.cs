@@ -204,6 +204,46 @@ namespace HiddenHarbours.Tests.EditMode
                 CheckOrder(path, height, gap, ladder, descending);
         }
 
+        [Test]
+        public void ABoatDrawnCloseUnderTheWharf_TheClimbStartsAtHerNearRail_NotAcrossHerDeck()
+        {
+            var visual = AssetDatabase.LoadAssetAtPath<BoatHullDef>(
+                "Assets/_Project/Data/Boats/LobsterStandardOpenFundy.asset").Visual;
+            var ladder = new Pier();
+            var station = new Vector2(-1.5f, 0f);
+            Assert.IsTrue(WashboardCrossing.TryCreate(visual, station, -2.2f, ladder, out var before));
+            var rig = new GameObject("Test port rail");
+            try
+            {
+                rig.transform.rotation = Quaternion.Euler(-90, 0, 0);
+                Vector2 Lowest(WashboardCrossing path)
+                {
+                    path.Sample(path.StepSeconds + path.GripSeconds + path.TransferSeconds + .001f, rig.transform,
+                                ladder.WorldPosition, false, out Vector2 feet, out _, out _);
+                    return feet;
+                }
+                // Put her rail two metres above where the height alone starts the climb.
+                float rail = Lowest(before).y + 2f;
+                rig.transform.position = new Vector3(0f, rail - before.Cap.z, 0f);
+                Assert.IsTrue(WashboardCrossing.TryCreate(visual, station, -2.2f, ladder, out var path, 0f, rig.transform));
+                Assert.Less(Lowest(before).y, rail - 1.9f);
+                Assert.AreEqual(rail, Lowest(path).y, .01f);
+                Assert.Less(path.Loops, before.Loops, "fewer rungs for the shorter way");
+                foreach (bool down in new[] { false, true })
+                    for (int i = 0; i <= 1000; i++)
+                    {
+                        var stage = path.Sample(i * path.Duration / 1000, rig.transform, ladder.WorldPosition, down,
+                                                out var feet, out _, out float progress);
+                        if (stage != WashboardCrossing.Stage.Step) Assert.GreaterOrEqual(feet.y, rail - .001f, $"{stage} {i}");
+                        Assert.That(progress, Is.InRange(0f, 1f));
+                    }
+                rig.transform.position = new Vector3(0f, -20f, 0f);
+                Assert.IsTrue(WashboardCrossing.TryCreate(visual, station, -2.2f, ladder, out var far, 0f, rig.transform));
+                Assert.AreEqual(before.Loops, far.Loops, "a boat lying as low as the height says climbs the whole way");
+            }
+            finally { Object.DestroyImmediate(rig); }
+        }
+
         private static void CheckOrder(WashboardCrossing path, float height, float gap, Pier ladder, bool descending)
         {
             var rig = new GameObject("Test port rail");

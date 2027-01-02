@@ -130,6 +130,23 @@ namespace HiddenHarbours.Tests.World.EditMode
         }
 
         [Test]
+        public void ARegionIsNotWrittenDown_BehindTheTitle()
+        {
+            var flags = new InMemoryFlagStore();
+            var note = new RegionReachedNote();
+            try
+            {
+                ShellFlow.EnterTitle();
+                for (int n = 0; n < 30; n++) note.Tick(0.1f, StPeters, flags);
+                Assert.IsFalse(flags.Get(ReachedRegions.FlagFor(StPeters)), "his game has not gone on yet");
+                ShellFlow.ContinueGame();
+                note.Tick(0.1f, StPeters, flags);
+                Assert.IsTrue(flags.Get(ReachedRegions.FlagFor(StPeters)));
+            }
+            finally { ShellFlow.Reset(); }
+        }
+
+        [Test]
         public void ARegionOnceReachedStaysInTheBook_AndItStillOpensWhereSheStands()
         {
             var flags = new InMemoryFlagStore();

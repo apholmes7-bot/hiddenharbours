@@ -8,6 +8,8 @@ The worst long direct lines are the two sage-home/wharf journeys. The authored l
 
 All residents have a resolved Home activity station. The only station unused by these routines is `green_b`. There are 0 unresolved local station references. The Wednesday quad trip additionally names two mainland station IDs absent from this scene; those are explicitly cross-region destinations, listed below rather than called local wiring faults.
 
+**Since this snapshot (2026-12-31):** Ginny works at The Big Pot from Tuesday to Sunday and her village mark is her Monday. She comes and goes by a footpath from her gate that is not painted on the ground; five neighbours stop at the cafe. The walks of Monday are the ones measured here.
+
 ## Snapshot and method
 
 - Baseline: `81b0795db6bd3bd6a5352d66167d4863f0ae2f41`. This report describes the committed scene, not a rebuilt scene or an open change. Input hashes below identify the measurement inputs.

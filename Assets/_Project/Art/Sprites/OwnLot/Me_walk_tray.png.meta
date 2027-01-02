@@ -1,0 +1,1794 @@
+fileFormatVersion: 2
+guid: a6659cd7d2b9f8e478ce4b789cd23a5c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6667281974293488334
+    second: Me_walk_tray_0
+  - first:
+      213: 914969027839349445
+    second: Me_walk_tray_1
+  - first:
+      213: -1758817670002863552
+    second: Me_walk_tray_2
+  - first:
+      213: 2808209315957710634
+    second: Me_walk_tray_3
+  - first:
+      213: 9040582357534095345
+    second: Me_walk_tray_4
+  - first:
+      213: 7333212587965112760
+    second: Me_walk_tray_5
+  - first:
+      213: -7669513510173648183
+    second: Me_walk_tray_6
+  - first:
+      213: 7853402403007542344
+    second: Me_walk_tray_7
+  - first:
+      213: -6784111907914599681
+    second: Me_walk_tray_8
+  - first:
+      213: -1574488945328274639
+    second: Me_walk_tray_9
+  - first:
+      213: -4249017412489672034
+    second: Me_walk_tray_10
+  - first:
+      213: -4071154451000303979
+    second: Me_walk_tray_11
+  - first:
+      213: -6025171943065535934
+    second: Me_walk_tray_12
+  - first:
+      213: -70552504612532428
+    second: Me_walk_tray_13
+  - first:
+      213: -7142538509619985415
+    second: Me_walk_tray_14
+  - first:
+      213: 8647181507205519050
+    second: Me_walk_tray_15
+  - first:
+      213: 6846349153837031529
+    second: Me_walk_tray_16
+  - first:
+      213: 8412523954962434805
+    second: Me_walk_tray_17
+  - first:
+      213: -5037974408461759420
+    second: Me_walk_tray_18
+  - first:
+      213: 947855437152754452
+    second: Me_walk_tray_19
+  - first:
+      213: 2179844479592757075
+    second: Me_walk_tray_20
+  - first:
+      213: 9206405565369386262
+    second: Me_walk_tray_21
+  - first:
+      213: 7478194240756959366
+    second: Me_walk_tray_22
+  - first:
+      213: -2751620891570274380
+    second: Me_walk_tray_23
+  - first:
+      213: 5692172384802178499
+    second: Me_walk_tray_24
+  - first:
+      213: 4205896504849106275
+    second: Me_walk_tray_25
+  - first:
+      213: -8482229255595872007
+    second: Me_walk_tray_26
+  - first:
+      213: -7644579968404241177
+    second: Me_walk_tray_27
+  - first:
+      213: -8105698898810926726
+    second: Me_walk_tray_28
+  - first:
+      213: 7610372341960335051
+    second: Me_walk_tray_29
+  - first:
+      213: 4520702251709609394
+    second: Me_walk_tray_30
+  - first:
+      213: 8507876756270556353
+    second: Me_walk_tray_31
+  - first:
+      213: 3126647274271702408
+    second: Me_walk_tray_32
+  - first:
+      213: -1830968434703771517
+    second: Me_walk_tray_33
+  - first:
+      213: 1231494634612686180
+    second: Me_walk_tray_34
+  - first:
+      213: 2322812419249039209
+    second: Me_walk_tray_35
+  - first:
+      213: -729426916490557568
+    second: Me_walk_tray_36
+  - first:
+      213: 388047034523084215
+    second: Me_walk_tray_37
+  - first:
+      213: 8743664723318009883
+    second: Me_walk_tray_38
+  - first:
+      213: 5398127184179927130
+    second: Me_walk_tray_39
+  - first:
+      213: 2448469662366730411
+    second: Me_walk_tray_40
+  - first:
+      213: 5261134347386515468
+    second: Me_walk_tray_41
+  - first:
+      213: -4559244667364359997
+    second: Me_walk_tray_42
+  - first:
+      213: -3884704035218252692
+    second: Me_walk_tray_43
+  - first:
+      213: -3212896813204617117
+    second: Me_walk_tray_44
+  - first:
+      213: -105401822787746785
+    second: Me_walk_tray_45
+  - first:
+      213: -7210803306444391880
+    second: Me_walk_tray_46
+  - first:
+      213: 1000075057541281945
+    second: Me_walk_tray_47
+  - first:
+      213: 6352980158856843748
+    second: Me_walk_tray_48
+  - first:
+      213: -1176125047789118713
+    second: Me_walk_tray_49
+  - first:
+      213: -8573568735497990156
+    second: Me_walk_tray_50
+  - first:
+      213: 542564402966221119
+    second: Me_walk_tray_51
+  - first:
+      213: -773410112144959806
+    second: Me_walk_tray_52
+  - first:
+      213: -3106036891994720085
+    second: Me_walk_tray_53
+  - first:
+      213: -4089803450594718032
+    second: Me_walk_tray_54
+  - first:
+      213: 7161724524059088815
+    second: Me_walk_tray_55
+  - first:
+      213: 4833484978150990354
+    second: Me_walk_tray_56
+  - first:
+      213: -8084416285839926396
+    second: Me_walk_tray_57
+  - first:
+      213: -5012925940003972411
+    second: Me_walk_tray_58
+  - first:
+      213: -9190496608939949449
+    second: Me_walk_tray_59
+  - first:
+      213: -2086149045906901568
+    second: Me_walk_tray_60
+  - first:
+      213: 8821035410897817098
+    second: Me_walk_tray_61
+  - first:
+      213: -810289909344396209
+    second: Me_walk_tray_62
+  - first:
+      213: 9023666919811074781
+    second: Me_walk_tray_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_walk_tray_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2e02f71a1f68c50800000000000000
+      internalID: 6667281974293488334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c259dcab7f92bc00800000000000000
+      internalID: 914969027839349445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0429cc2d5ac6797e0800000000000000
+      internalID: -1758817670002863552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_3
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f1a9c8e73c8f620800000000000000
+      internalID: 2808209315957710634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_4
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7bb7f41c9967d70800000000000000
+      internalID: 9040582357534095345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_5
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b16518eefdc4c560800000000000000
+      internalID: 7333212587965112760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_6
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca5a0ae81a609590800000000000000
+      internalID: -7669513510173648183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_7
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 392
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 844b67d50e3ecfc60800000000000000
+      internalID: 7853402403007542344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff2b04cd92ef9d1a0800000000000000
+      internalID: -6784111907914599681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_9
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133cdee65aa462ae0800000000000000
+      internalID: -1574488945328274639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_10
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9a8a14fc257805c0800000000000000
+      internalID: -4249017412489672034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_11
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e5062c89a5087c0800000000000000
+      internalID: -4071154451000303979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_12
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24abdee5a0a426ca0800000000000000
+      internalID: -6025171943065535934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_13
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f4e80fed8550ff0800000000000000
+      internalID: -70552504612532428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_14
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f38d8b711b90ec90800000000000000
+      internalID: -7142538509619985415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_15
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 336
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac6df4d14c5f00870800000000000000
+      internalID: 8647181507205519050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960a0ca284e130f50800000000000000
+      internalID: 6846349153837031529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_17
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa000037f94fb470800000000000000
+      internalID: 8412523954962434805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_18
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44cc024c7f4851ab0800000000000000
+      internalID: -5037974408461759420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_19
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b99e58f75772d00800000000000000
+      internalID: 947855437152754452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_20
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 357f8bf310d504e10800000000000000
+      internalID: 2179844479592757075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_21
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61585068519b3cf70800000000000000
+      internalID: 9206405565369386262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_22
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688c0b17a02e7c760800000000000000
+      internalID: 7478194240756959366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_23
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 280
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bff869b06740d9d0800000000000000
+      internalID: -2751620891570274380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c50c6420a8aefe40800000000000000
+      internalID: 5692172384802178499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_25
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365869d56985e5a30800000000000000
+      internalID: 4205896504849106275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_26
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f038ccce61194a80800000000000000
+      internalID: -8482229255595872007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_27
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4c23e750ff8e590800000000000000
+      internalID: -7644579968404241177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_28
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7989102cc5c28f80800000000000000
+      internalID: -8105698898810926726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_29
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bced003d2597d9960800000000000000
+      internalID: 7610372341960335051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_30
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b5b5780fb2ccbe30800000000000000
+      internalID: 4520702251709609394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_31
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 224
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c42f4a45dc021670800000000000000
+      internalID: 8507876756270556353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d78e85125146b20800000000000000
+      internalID: 3126647274271702408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_33
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3885786d8e71796e0800000000000000
+      internalID: -1830968434703771517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_34
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d73ee68d5271110800000000000000
+      internalID: 1231494634612686180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_35
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9676439a6994c3020800000000000000
+      internalID: 2322812419249039209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_36
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087c8f8851e80e5f0800000000000000
+      internalID: -729426916490557568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_37
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b564e0d8be926500800000000000000
+      internalID: 388047034523084215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_38
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b10fb7c6dbcb75970800000000000000
+      internalID: 8743664723318009883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_39
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 168
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a589c61d2100aea40800000000000000
+      internalID: 5398127184179927130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba880b47f26baf120800000000000000
+      internalID: 2448469662366730411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_41
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00749370dd430940800000000000000
+      internalID: 5261134347386515468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_42
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c047a5812f4ab0c0800000000000000
+      internalID: -4559244667364359997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_43
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c1a431342c61ac0800000000000000
+      internalID: -3884704035218252692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_44
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36844fcfe5f7963d0800000000000000
+      internalID: -3212896813204617117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_45
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14ce02c999898ef0800000000000000
+      internalID: -105401822787746785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_46
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83a7b26e8941eeb90800000000000000
+      internalID: -7210803306444391880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_47
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 112
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998f97957faf0ed00800000000000000
+      internalID: 1000075057541281945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e154c18bc15a2850800000000000000
+      internalID: 6352980158856843748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_49
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b171b10809dafe0800000000000000
+      internalID: -1176125047789118713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_50
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff4f37e8a0940980800000000000000
+      internalID: -8573568735497990156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_51
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31d29a2373978700800000000000000
+      internalID: 542564402966221119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_52
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c697e7c99b4445f0800000000000000
+      internalID: -773410112144959806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_53
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8756937e325e4d0800000000000000
+      internalID: -3106036891994720085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_54
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be822e2e691e37c0800000000000000
+      internalID: -4089803450594718032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_55
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 56
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7debb928e836360800000000000000
+      internalID: 7161724524059088815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21260ed8afcf31340800000000000000
+      internalID: 4833484978150990354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_57
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bd02a98326ecf80800000000000000
+      internalID: -8084416285839926396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_58
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cad8bcca628e6ab0800000000000000
+      internalID: -5012925940003972411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_59
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772c3ba070cc47080800000000000000
+      internalID: -9190496608939949449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_60
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5f232ee728c03e0800000000000000
+      internalID: -2086149045906901568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_61
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ec4b968fc9a6a70800000000000000
+      internalID: 8821035410897817098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_62
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c917cde9541c4f0800000000000000
+      internalID: -810289909344396209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_walk_tray_63
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 0
+        width: 34
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16071428}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda48ce01418a3d70800000000000000
+      internalID: 9023666919811074781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fab5c1f5440421747ac02405f8e5f946
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_walk_tray_0: 6667281974293488334
+      Me_walk_tray_1: 914969027839349445
+      Me_walk_tray_10: -4249017412489672034
+      Me_walk_tray_11: -4071154451000303979
+      Me_walk_tray_12: -6025171943065535934
+      Me_walk_tray_13: -70552504612532428
+      Me_walk_tray_14: -7142538509619985415
+      Me_walk_tray_15: 8647181507205519050
+      Me_walk_tray_16: 6846349153837031529
+      Me_walk_tray_17: 8412523954962434805
+      Me_walk_tray_18: -5037974408461759420
+      Me_walk_tray_19: 947855437152754452
+      Me_walk_tray_2: -1758817670002863552
+      Me_walk_tray_20: 2179844479592757075
+      Me_walk_tray_21: 9206405565369386262
+      Me_walk_tray_22: 7478194240756959366
+      Me_walk_tray_23: -2751620891570274380
+      Me_walk_tray_24: 5692172384802178499
+      Me_walk_tray_25: 4205896504849106275
+      Me_walk_tray_26: -8482229255595872007
+      Me_walk_tray_27: -7644579968404241177
+      Me_walk_tray_28: -8105698898810926726
+      Me_walk_tray_29: 7610372341960335051
+      Me_walk_tray_3: 2808209315957710634
+      Me_walk_tray_30: 4520702251709609394
+      Me_walk_tray_31: 8507876756270556353
+      Me_walk_tray_32: 3126647274271702408
+      Me_walk_tray_33: -1830968434703771517
+      Me_walk_tray_34: 1231494634612686180
+      Me_walk_tray_35: 2322812419249039209
+      Me_walk_tray_36: -729426916490557568
+      Me_walk_tray_37: 388047034523084215
+      Me_walk_tray_38: 8743664723318009883
+      Me_walk_tray_39: 5398127184179927130
+      Me_walk_tray_4: 9040582357534095345
+      Me_walk_tray_40: 2448469662366730411
+      Me_walk_tray_41: 5261134347386515468
+      Me_walk_tray_42: -4559244667364359997
+      Me_walk_tray_43: -3884704035218252692
+      Me_walk_tray_44: -3212896813204617117
+      Me_walk_tray_45: -105401822787746785
+      Me_walk_tray_46: -7210803306444391880
+      Me_walk_tray_47: 1000075057541281945
+      Me_walk_tray_48: 6352980158856843748
+      Me_walk_tray_49: -1176125047789118713
+      Me_walk_tray_5: 7333212587965112760
+      Me_walk_tray_50: -8573568735497990156
+      Me_walk_tray_51: 542564402966221119
+      Me_walk_tray_52: -773410112144959806
+      Me_walk_tray_53: -3106036891994720085
+      Me_walk_tray_54: -4089803450594718032
+      Me_walk_tray_55: 7161724524059088815
+      Me_walk_tray_56: 4833484978150990354
+      Me_walk_tray_57: -8084416285839926396
+      Me_walk_tray_58: -5012925940003972411
+      Me_walk_tray_59: -9190496608939949449
+      Me_walk_tray_6: -7669513510173648183
+      Me_walk_tray_60: -2086149045906901568
+      Me_walk_tray_61: 8821035410897817098
+      Me_walk_tray_62: -810289909344396209
+      Me_walk_tray_63: 9023666919811074781
+      Me_walk_tray_7: 7853402403007542344
+      Me_walk_tray_8: -6784111907914599681
+      Me_walk_tray_9: -1574488945328274639
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

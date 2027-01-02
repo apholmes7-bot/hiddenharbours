@@ -1,0 +1,410 @@
+{
+ "units": "metres on the piece's own floor: e east, n north, z up, from the middle of its squares, show face south; \"s\": free square on that side",
+ "stand": "carried: the piece's middle 0.37 m ahead of the feet, its grips at the height of the palms (carryCrateIdle, carryCrateWalk: palms 0.55 m apart)",
+ "pieces": {
+  "cropCrate": {
+   "name": "Crate from the garden",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.34,
+   "solid": [
+    [
+     -0.27,
+     0.27,
+     -0.19,
+     0.19
+    ]
+   ],
+   "states": [
+    "empty",
+    "potatoes",
+    "carrots",
+    "cabbage",
+    "radishes"
+   ],
+   "grips": {
+    "left": [
+     -0.27,
+     -0.05,
+     0.17
+    ],
+    "right": [
+     0.27,
+     -0.05,
+     0.17
+    ]
+   }
+  },
+  "eggs": {
+   "name": "Box of eggs",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.2,
+   "solid": [
+    [
+     -0.27,
+     0.27,
+     -0.16,
+     0.16
+    ]
+   ],
+   "states": [
+    "empty",
+    "few",
+    "full"
+   ],
+   "grips": {
+    "left": [
+     -0.27,
+     -0.05,
+     0.07
+    ],
+    "right": [
+     0.27,
+     -0.05,
+     0.07
+    ]
+   }
+  },
+  "firewoodArm": {
+   "name": "Armful of firewood",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.38,
+   "solid": [
+    [
+     -0.27,
+     0.27,
+     -0.21,
+     0.21
+    ]
+   ],
+   "states": [
+    "only"
+   ],
+   "grips": {
+    "left": [
+     -0.27,
+     -0.05,
+     0.1
+    ],
+    "right": [
+     0.27,
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  "saltedFish": {
+   "name": "Split fish from the salt",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.12,
+   "solid": [
+    [
+     -0.25,
+     0.25,
+     -0.19,
+     0.19
+    ]
+   ],
+   "states": [
+    "only"
+   ],
+   "grips": {
+    "left": [
+     -0.25,
+     -0.05,
+     0.05
+    ],
+    "right": [
+     0.25,
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  "driedFish": {
+   "name": "Bundle of dried fish",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.12,
+   "solid": [
+    [
+     -0.25,
+     0.25,
+     -0.19,
+     0.19
+    ]
+   ],
+   "states": [
+    "only"
+   ],
+   "grips": {
+    "left": [
+     -0.25,
+     -0.05,
+     0.05
+    ],
+    "right": [
+     0.25,
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  "hatchetLaid": {
+   "name": "Hatchet, laid down",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.05,
+   "solid": "none",
+   "states": [
+    "only"
+   ],
+   "grips": {
+    "hand": [
+     -0.12,
+     0,
+     0.03
+    ]
+   }
+  },
+  "fishTub": {
+   "name": "Fish tub",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.62,
+   "solid": [
+    [
+     -0.42,
+     0.42,
+     -0.42,
+     0.42
+    ]
+   ],
+   "states": [
+    "empty",
+    "low",
+    "half",
+    "full"
+   ],
+   "free": {
+    "s": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    },
+    "w": {
+     "at": [
+      -0.85,
+      0
+     ],
+     "face": "e"
+    },
+    "n": {
+     "at": [
+      0,
+      0.85
+     ],
+     "face": "s"
+    },
+    "e": {
+     "at": [
+      0.85,
+      0
+     ],
+     "face": "w"
+    }
+   },
+   "inOut": {
+    "at": [
+     0,
+     0
+    ],
+    "z": 0.46
+   },
+   "touch": [
+    0,
+    -0.4,
+    0.46
+   ]
+  },
+  "scythe": {
+   "name": "Old scythe",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.8,
+   "solid": "none",
+   "states": [
+    "only"
+   ],
+   "free": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "touch": [
+    0.07,
+    0.097,
+    0.63
+   ],
+   "grips": {
+    "left": [
+     0.005,
+     -0.079,
+     0.148
+    ],
+    "right": [
+     0.072,
+     0.097,
+     0.63
+    ]
+   }
+  },
+  "sawBuck": {
+   "name": "Saw buck",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.05,
+   "solid": [
+    [
+     -0.95,
+     0.95,
+     -0.4,
+     0.4
+    ]
+   ],
+   "states": [
+    "empty",
+    "empty_nosaw",
+    "stem",
+    "stem_nosaw",
+    "sawn",
+    "sawn_nosaw"
+   ],
+   "free": {
+    "stand": {
+     "at": [
+      0.1,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "inOut": {
+    "at": [
+     0,
+     0
+    ],
+    "z": 0.72
+   },
+   "touch": [
+    0.34,
+    -0.33,
+    0.53
+   ],
+   "grips": {
+    "saw": [
+     0.31,
+     -0.33,
+     0.53
+    ]
+   }
+  },
+  "gearLocker": {
+   "name": "Gear locker",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.8,
+   "solid": [
+    [
+     -0.3,
+     0.3,
+     -0.3,
+     0.3
+    ]
+   ],
+   "states": [
+    "shut",
+    "open",
+    "openFull"
+   ],
+   "free": {
+    "stand": {
+     "at": [
+      0,
+      -0.75
+     ],
+     "face": "n"
+    }
+   },
+   "inOut": {
+    "at": [
+     0,
+     -0.3
+    ],
+    "z": 0.95
+   },
+   "touch": [
+    0.2,
+    -0.32,
+    0.95
+   ],
+   "grips": {
+    "handle": [
+     0.19,
+     -0.33,
+     0.95
+    ]
+   }
+  }
+ },
+ "iceBox": {
+  "is": "the deck tray of catch-storage-1",
+  "size": [
+   0.8,
+   0.5,
+   0.2
+  ],
+  "shut": "DeckTray_Lid",
+  "open": "DeckTray_Empty, _Empty_ice, DeckTray_{few,half,full,brim}_{look}[_ice] with DeckTray_LidLeans",
+  "lidOff": "DeckTray_LidOff",
+  "inHand": "the same pictures",
+  "inTheDory": {
+   "middle": [
+    0,
+    -0.14,
+    0.093
+   ],
+   "axes": "x starboard, y to the bow, z up from the keel, as doryIsoRig.js TUBS",
+   "clear": "between the thwarts, y -0.61 to 0.34; the leaning lid needs 0.13 beyond the tray"
+  }
+ }
+}
