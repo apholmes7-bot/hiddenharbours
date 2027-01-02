@@ -51,7 +51,11 @@ namespace HiddenHarbours.App
 
         // A new game keeps the sailing boat out of the world until the slip dory is launched
         // (SlipDoryStory). Read at the first frame and again whenever a game is loaded over this one.
-        private void Start() => ApplyBoatWithhold();
+        private void Start()
+        {
+            ApplyBoatWithhold();
+            TendHisBoats();
+        }
 
         private void OnGameLoaded(GameLoaded e) => ApplyBoatWithhold(loaded: true);
 
@@ -932,6 +936,9 @@ namespace HiddenHarbours.App
         // the travel code would otherwise show her. Refreshed by ApplyBoatWithhold, never per frame.
         bool _boatWithheld;
 
+        /// <summary>He has come by a boat of his own while the dory still lies on the slip.</summary>
+        internal void TendTheWithhold() => ApplyBoatWithhold();
+
         /// <summary>Re-read whether the save withholds the sailing boat and show or hide her to match. A
         /// save without the story flag (every game begun before it, and every test boot) changes nothing.
         /// Just <paramref name="loaded"/>, she is first laid where she was delivered.</summary>
@@ -991,6 +998,7 @@ namespace HiddenHarbours.App
 
         public void OnBoatPurchased(BoatPurchased purchase)
         {
+            if (purchase.KeepsHerPlace) return;   // she stays where she lies, and so does the boat in use
             bool named = !string.IsNullOrEmpty(purchase.DeliveryBerthId);
             string why = named ? Deliver(purchase) : TakeTheOldBoatsPlace(purchase);
             if (why != null)
@@ -1022,7 +1030,7 @@ namespace HiddenHarbours.App
 
             // An island boat can be inactive and off the event bus. Grant her here
             // before RestoreBoat sizes the new hull against the delivery berth.
-            var hull = fleet.ApplyDelivery(purchase.BoatId);
+            var hull = fleet.ApplyDeliveredPurchase(purchase.BoatId);
             if (hull == null) return "the fleet has no hull with that id";
             LayAt(controller, berth, hull);
             return null;
@@ -1070,6 +1078,36 @@ namespace HiddenHarbours.App
             var body = _boat.GetComponent<Rigidbody2D>();
             if (body != null) { body.position = _boat.position; body.rotation = _boat.eulerAngles.z; }
             UpdateBoatPresence(GameServices.CurrentRegionId);
+        }
+
+        /// <summary>The controls of the player this rig travels with.</summary>
+        internal ControlSwitcher HisControls() => _switcher;
+
+        /// <summary>Lay her exactly as <paramref name="place"/> says: no berth or wall moves her, because she lay so.
+        /// She is at rest there, and held by what held her.</summary>
+        internal void LayExactly(BoatPlaceDto place)
+        {
+            if (_boat == null || place == null) return;
+            _alongside = null;
+            _boatRegionId = place.RegionId;
+            if (_boat.TryGetComponent<BoatController>(out var controller)) controller.Stop();
+            _boat.SetPositionAndRotation(new Vector3(place.X, place.Y, _boat.position.z),
+                                         Quaternion.Euler(0f, 0f, -place.Heading));
+            if (_boat.TryGetComponent<Rigidbody2D>(out var body))
+            {
+                body.position = _boat.position;
+                body.rotation = _boat.eulerAngles.z;
+            }
+            UpdateBoatPresence(((IWorldWhereabouts)this).Player.RegionId);
+            if (_boat.TryGetComponent<BoatMooring>(out var line)) line.RestoreLie(place);
+            if (_boat.TryGetComponent<BoatAnchor>(out var anchor)) anchor.RestoreLie(place);
+        }
+
+        // The keeper of his other boats lives with the travelling rig: it needs the same boat, player and switcher.
+        void TendHisBoats()
+        {
+            if (!TryGetComponent<PlayerBoats>(out var boats)) boats = gameObject.AddComponent<PlayerBoats>();
+            boats.Configure(this, _player, _boat);
         }
 
         private static void SetSceneRootsActive(Scene scene, bool active)

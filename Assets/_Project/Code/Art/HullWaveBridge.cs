@@ -45,6 +45,7 @@ namespace HiddenHarbours.Art
         public static readonly int IdLook = Shader.PropertyToID("_HHHullWaveLook");
         public static readonly int IdFoamAge = Shader.PropertyToID("_HHHullWaveFoamAge");
         public static readonly int IdLowLight = Shader.PropertyToID("_HHHullWaveLowLight");
+        private static readonly int IdDayNightTint = Shader.PropertyToID("_DayNightTint");
         public static readonly int IdArcs = Shader.PropertyToID("_HHHullWaveArcs");
         public static readonly int IdV = Shader.PropertyToID("_HHHullWaveV");
         public static readonly int IdV2 = Shader.PropertyToID("_HHHullWaveV2");
@@ -122,9 +123,10 @@ namespace HiddenHarbours.Art
                 Mathf.Max(s.CrestFoamSteepnessRamp, 1e-3f), Mathf.Clamp01(s.FoamAgeTear), Mathf.Clamp01(s.FoamFlecks)));
             Shader.SetGlobalVector(IdLook, new Vector4(Mathf.Max(s.ShadeCeiling, 0f), Mathf.Clamp01(s.BreakupShare),
                 1f / Mathf.Max(s.BreakupMetres, 0.05f), Mathf.Max(s.WobbleMetres, 0f)));
-            Shader.SetGlobalVector(IdLowLight, new Vector4(Mathf.Max(s.LowLightGain, 0f),
-                Mathf.Clamp01(s.LowLightStartLuminance), Mathf.Clamp01(s.LowLightFullLuminance),
-                Mathf.Max(s.MotorVLowLightGain, 0f)));
+            // read back as the shader holds it, so the dimness here and the one it works out agree
+            Vector4 sun = Shader.GetGlobalVector(IdDayNightTint);
+            Shader.SetGlobalVector(IdLowLight, HullWaveMath.LowLightVector(
+                0.299f * sun.x + 0.587f * sun.y + 0.114f * sun.z, in s));
             Shader.SetGlobalVector(IdArcs, ArcsVector(in s));
             Shader.SetGlobalVector(IdV, armFrame);
             Shader.SetGlobalVector(IdV2, armMix);

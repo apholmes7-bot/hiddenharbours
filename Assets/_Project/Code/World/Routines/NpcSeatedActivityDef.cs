@@ -57,6 +57,11 @@ namespace HiddenHarbours.World
                  "instant she leaves, as before.")]
         public string StandUpState = "";
 
+        [Tooltip("Where the station names the chair and not her feet: metres her feet are ahead of it once she sits. She " +
+                 "walks up to the chair, and her feet go out before her as she sinks and come back as she rises, so she " +
+                 "never stands in the table. 0: the station names her feet.")]
+        [Min(0f)] public float FeetAheadMetres;
+
         [Header("Her table")]
         [Tooltip("Where a piece her clips set down rests (the mug between sips). ClipsOwn: where the clip puts it, " +
                  "for a table where the clips were made for one (0.56 m ahead of the seat). AtSetDownPoint: on this " +

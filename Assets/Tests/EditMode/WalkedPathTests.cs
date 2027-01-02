@@ -14,7 +14,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var map = Resources.Load<WalkedPathMap>("StPetersWalkedPaths");
             var lines = WalkedPathBake.ReadPlan();
-            Assert.AreEqual(24, lines.Length);
+            Assert.AreEqual(25, lines.Length);
             Assert.AreEqual(lines.Length, map.Paths.Length);
             Assert.AreEqual(.6f, map.Margin);
             for (int i = 0; i < lines.Length; i++)

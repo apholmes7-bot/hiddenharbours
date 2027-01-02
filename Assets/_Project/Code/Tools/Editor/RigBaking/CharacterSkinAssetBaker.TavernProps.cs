@@ -119,7 +119,7 @@ namespace HiddenHarbours.Tools.RigBaking
                     var tracks = new List<ClipPropTrack>();
                     int keys = 0;
                     var states = new List<string>(TavernStatesFor(host, key));
-                    if (kit == CharacterRigKit.Rig13 && key == "hubert")
+                    if (kit == CharacterRigKit.Rig13 && Array.IndexOf(Cooks13, key) >= 0)
                     {
                         var cooking = host.EvaluateString($"{g}.KITCHEN.clips.join(',')").Split(',');
                         states.AddRange(cooking);

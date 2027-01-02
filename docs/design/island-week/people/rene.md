@@ -9,7 +9,9 @@ Every day is this day, except where a row says otherwise. "There from" counts th
 | Days | Sets off | There from | Until | Place | Doing |
 |---|---|---|---|---|---|
 | every day | 05:27 | 05:29 | 06:14 | the harbour gable step, west | on the step before light |
-| every day | 06:14 | 08:51 | 13:01 | the wharf stage, near end | on the wharf stage |
+| Monday | 06:14 | 08:51 | 13:01 | the wharf stage, near end | on the wharf stage |
+| Tuesday to Sunday | 06:09 | 07:31 | 08:31 | The Big Pot, the big table | his breakfast before the stage |
+| Tuesday to Sunday | 08:31 | 09:57 | 13:01 | the wharf stage, near end | on the wharf stage |
 | every day | 13:01 | 13:06 | 17:58 | the head of the slip | at the head of the slip |
 | every day | 17:58 | 20:31 | 21:01 | the harbour gable step, west | home up the bluff |
 | every day | 21:01 | 21:02 | 05:27 | indoors, the harbour gable, west | in for the night |

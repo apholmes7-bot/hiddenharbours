@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HiddenHarbours.Core;
 
 namespace HiddenHarbours.World
 {
@@ -58,7 +59,8 @@ namespace HiddenHarbours.World
 
         public void Tick(float seconds, string region, IFlagStore flags)
         {
-            if (string.IsNullOrEmpty(region)) return;
+            // Behind the title lies an island, and a game he has not gone on with yet.
+            if (ShellFlow.AtTitle || string.IsNullOrEmpty(region)) return;
             if (region != _region)
             {
                 _region = region;

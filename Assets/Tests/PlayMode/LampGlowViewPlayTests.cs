@@ -13,10 +13,15 @@ namespace HiddenHarbours.Tests.PlayMode
         static readonly int Tint = Shader.PropertyToID("_DayNightTint");
         GameObject _camera, _lamp;
         Color _before;
+        DayNightController[] _cycles;
 
         [SetUp]
         public void SetUp()
         {
+            // The game's own day cycle outlives every scene and writes the tint ten times a second: with no clock that is
+            // daylight, which puts the lamp out, and a lamp that is out is not placed. It is a hidden object.
+            _cycles = Resources.FindObjectsOfTypeAll<DayNightController>().Where(c => c.isActiveAndEnabled).ToArray();
+            foreach (var cycle in _cycles) cycle.enabled = false;
             _before = Shader.GetGlobalColor(Tint);
             Shader.SetGlobalColor(Tint, new Color(0.05f, 0.07f, 0.12f, 1f));
             foreach (var other in Camera.allCameras) other.gameObject.SetActive(false);
@@ -32,6 +37,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             Object.Destroy(_camera); Object.Destroy(_lamp);
             Shader.SetGlobalColor(Tint, _before);
+            foreach (var cycle in _cycles) if (cycle != null) cycle.enabled = true;
         }
 
         [UnityTest]

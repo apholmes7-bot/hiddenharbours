@@ -44995,6 +44995,8 @@ MonoBehaviour:
   _units: 1
   _unitKg: 400
   _secured: 1
+  _instanceId: trailer.nmc_bunk_dory
+  _region: region.nine_mile_creek
 --- !u!4 &1867304317
 Transform:
   m_ObjectHideFlags: 0
@@ -45045,6 +45047,8 @@ MonoBehaviour:
   _units: 2
   _unitKg: 320
   _secured: 1
+  _instanceId: trailer.nmc_utility_short
+  _region: region.nine_mile_creek
 --- !u!4 &1867304327
 Transform:
   m_ObjectHideFlags: 0

@@ -24,6 +24,10 @@ namespace HiddenHarbours.Core
             [Tooltip("This row is for a load that takes both hands. Its own lift and set-down clips show it; here is only " +
                      "how he comes up to it and how long he stands to it.")]
             public bool BothHands;
+            [Tooltip("Empty for the place's own movement. A name: a movement only for the deeds that ask for it by that name.")]
+            public string Way;
+            [Tooltip("The clip shows the thing in his hands itself; the carried one is not drawn while it plays.")]
+            public bool ClipShowsIt;
             [Tooltip("The body clip for the right hand. Empty = no clip of its own.")]
             public string ClipRight;
             [Tooltip("The body clip for the left hand.")]
@@ -66,10 +70,25 @@ namespace HiddenHarbours.Core
         public bool TryRow(HandPlace place, bool bothHands, out Row row)
         {
             for (int i = 0; Rows != null && i < Rows.Length; i++)
-                if (Rows[i].BothHands == bothHands && Rows[i].Place == place) { row = Rows[i]; return true; }
+                if (string.IsNullOrEmpty(Rows[i].Way) && Rows[i].BothHands == bothHands && Rows[i].Place == place) { row = Rows[i]; return true; }
             // A load for both arms goes up and down in them from any place without a row of its own; emptying one has its own.
             for (int i = 0; bothHands && place != HandPlace.Pour && Rows != null && i < Rows.Length; i++)
-                if (Rows[i].BothHands && Rows[i].Place != HandPlace.Pour) { row = Rows[i]; return true; }
+                if (string.IsNullOrEmpty(Rows[i].Way) && Rows[i].BothHands && Rows[i].Place != HandPlace.Pour) { row = Rows[i]; return true; }
+            row = default;
+            return false;
+        }
+
+        /// <summary>The movement a reach is made with: its own by name, or its place's.</summary>
+        public bool TryRow(in HandReach reach, bool bothHands, out Row row)
+        {
+            if (string.IsNullOrEmpty(reach.Way)) return TryRow(reach.Place, bothHands, out row);
+            return TryWay(reach.Way, out row);
+        }
+
+        public bool TryWay(string way, out Row row)
+        {
+            for (int i = 0; Rows != null && i < Rows.Length; i++)
+                if (string.Equals(Rows[i].Way, way, StringComparison.Ordinal)) { row = Rows[i]; return true; }
             row = default;
             return false;
         }

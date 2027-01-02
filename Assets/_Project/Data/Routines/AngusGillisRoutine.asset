@@ -26,6 +26,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 7
     StationId: station.st_peters.flats_lookout
     Activity: 1
@@ -34,9 +35,10 @@ MonoBehaviour:
     RegionId: 
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
-    Doing: {fileID: 11400000, guid: c02281a60a4a4c85857e56d9ff67d5ff, type: 2}
+    Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 12.25
+    EarlyMinutes: 0
+  - StartHour: 12.15
     StationId: station.st_peters.store_customer_c
     Activity: 2
     Why: in to the store counter for his dinner
@@ -46,7 +48,19 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 13.5
+    EarlyMinutes: 0
+  - StartHour: 14.56
+    StationId: station.st_peters.big_pot_big_east
+    Activity: 2
+    Why: a late bowl of soup at The Big Pot
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: d939e7de7f3945ce8b9e8639f12aa213, type: 2}
+    ArriveByStartHour: 1
+    EarlyMinutes: 0
+  - StartHour: 14.9
     StationId: station.st_peters.wharf_stage_a
     Activity: 1
     Why: down to the wharf stage to give Theresa a hand
@@ -56,6 +70,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 17.5
     StationId: station.st_peters.cream_dooryard_a
     Activity: 0
@@ -66,6 +81,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 22
     StationId: station.st_peters.home_cream_a
     Activity: 0
@@ -76,9 +92,80 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   WalkSpeedMetresPerSecond: 1.15
   ScheduleJitterMinutes: 6
   CatchUpSpeedMultiplier: 1.6
-  WeeklyDays: []
+  WeeklyDays:
+  - Weekday: 0
+    Why: 'The Big Pot is shut: his day without its bowl of soup'
+    DayJitterMinutes: 0
+    Entries:
+    - StartHour: 6
+      StationId: station.st_peters.cream_dooryard_a
+      Activity: 0
+      Why: out on his own step with the tea, looking at the sky over the east row
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 7
+      StationId: station.st_peters.flats_lookout
+      Activity: 1
+      Why: west to the head of the flats to look over the mussel beds
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 12.25
+      StationId: station.st_peters.store_customer_c
+      Activity: 2
+      Why: in to the store counter for his dinner
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 13.5
+      StationId: station.st_peters.wharf_stage_a
+      Activity: 1
+      Why: down to the wharf stage to give Theresa a hand
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 17.5
+      StationId: station.st_peters.cream_dooryard_a
+      Activity: 0
+      Why: home along the row for his supper
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 22
+      StationId: station.st_peters.home_cream_a
+      Activity: 0
+      Why: in for the night
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
   Crossings: []
   Passages: []

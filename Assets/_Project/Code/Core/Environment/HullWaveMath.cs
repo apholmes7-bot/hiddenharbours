@@ -621,19 +621,42 @@ namespace HiddenHarbours.Core
 
         /// <summary>
         /// The low-light lift where <paramref name="vShare"/> (0..1) of the wave is a motored hull's V:
-        /// <c>1 + lerp(LowLightGain, MotorVLowLightGain, vShare) · dim</c> (owner 11-22: the V's waves read
-        /// as hard stripes at sunset). <paramref name="vShare"/> 0, a rowed hull's rings, is exactly
-        /// <see cref="LowLightGain(float, bool, in HullWaveSettings)"/>. Twin of the shader's <c>hwLowGain</c>.
+        /// <c>1 + lerp(LowLightGain · dim, lerp(MotorVDayGain, MotorVLowLightGain, dim), vShare)</c> (owner
+        /// 11-22: the V's waves read as hard stripes at sunset; by day they did not read at all).
+        /// <paramref name="vShare"/> 0, a rowed hull's rings, is exactly
+        /// <see cref="LowLightGain(float, bool, in HullWaveSettings)"/>. Twin of the shader's <c>hwLowGain</c>
+        /// fed by <see cref="LowLightVector"/>.
         /// </summary>
         public static float LowLightGain(float sunLuminance, bool cycleOn, float vShare, in HullWaveSettings s)
         {
             if (!cycleOn) return 1f;
             float span = Mathf.Max(s.LowLightStartLuminance - s.LowLightFullLuminance, 1e-3f);
             float dim = Mathf.Clamp01((s.LowLightStartLuminance - sunLuminance) / span);
-            float ring = Mathf.Max(s.LowLightGain, 0f);
-            float gain = ring + (Mathf.Max(s.MotorVLowLightGain, 0f) - ring) * Mathf.Clamp01(vShare);
-            return 1f + gain * dim;
+            float ring = Mathf.Max(s.LowLightGain, 0f) * dim;
+            return 1f + ring + (MotorVGain(dim, in s) - ring) * Mathf.Clamp01(vShare);
         }
+
+        /// <summary>The lift on a motored hull's V at a dimness of 0 (full day) to 1.</summary>
+        private static float MotorVGain(float dim, in HullWaveSettings s)
+            => Mathf.Lerp(Mathf.Max(s.MotorVDayGain, 0f), Mathf.Max(s.MotorVLowLightGain, 0f), dim);
+
+        /// <summary>
+        /// The low-light dial as the water takes it: (rowed gain, start, full, V gain); the shader scales both
+        /// gains by its own dimness, which is 0 by day. With a day gain the dimness is worked out here from
+        /// <paramref name="sunLuminance"/> instead, and a start and full above any sun hold the shader's own at 1:
+        /// the rowed gain comes out the same, the V's has its day share. With no day gain it is the dials as set.
+        /// </summary>
+        public static Vector4 LowLightVector(float sunLuminance, in HullWaveSettings s)
+        {
+            float start = Mathf.Clamp01(s.LowLightStartLuminance), full = Mathf.Clamp01(s.LowLightFullLuminance);
+            float ring = Mathf.Max(s.LowLightGain, 0f);
+            if (s.MotorVDayGain <= 0f) return new Vector4(ring, start, full, Mathf.Max(s.MotorVLowLightGain, 0f));
+            float dim = Mathf.Clamp01((start - sunLuminance) / Mathf.Max(start - full, 1e-3f));
+            return new Vector4(ring * dim, AlwaysDimStart, AlwaysDimStart - 1f, MotorVGain(dim, in s));
+        }
+
+        /// <summary>A start no sun reaches (the tint's luminance stays near 1 at its brightest).</summary>
+        private const float AlwaysDimStart = 100f;
 
         /// <summary>The shade the water draws: <see cref="SoftShade"/>, with a trough held to
         /// TroughCeilingShare of it. Twin of the shader's hull-wave shading.</summary>

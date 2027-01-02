@@ -346,6 +346,7 @@ namespace HiddenHarbours.Player
             Release();
             ReleaseAshore();   // her body is hers again: nobody is left to give it back later
             _castShape.Clear();
+            _clipProps?.Hide();
         }
 
         private void OnDestroy()
@@ -353,6 +354,7 @@ namespace HiddenHarbours.Player
             Release();
             ReleaseAshore();
             _castShape.Dispose();
+            _clipProps?.Dispose();
         }
 
         // ---------------------------------------------------------------- the one path
@@ -372,6 +374,23 @@ namespace HiddenHarbours.Player
             // standing sprite's; the frame no figure draws, the body's own sprite casts again.
             _castShape.Sync(_rider != null ? _rider.BodyRenderer : null,
                             DrawsAshore ? _ashoreFigure : DrawsInsteadOfSprite ? _figure : null);
+            SettleClipProps();
+        }
+
+        // What a clip of his holds of its own (the soup bowl and its ladle), as the villagers' are drawn.
+        private FigureClipPropMeshes _clipProps;
+
+        /// <summary>The driver of the clip's own props, once made (tests and plates).</summary>
+        public FigureClipPropMeshes ClipProps => _clipProps;
+
+        private void SettleClipProps()
+        {
+            IsoCharacterFigureRenderer figure = DrawsAshore ? _ashoreFigure : null;
+            bool any = figure != null && figure.SkinDef != null && figure.SkinDef.ClipProps != null && figure.SkinDef.ClipProps.Length > 0;
+            if (!any) { _clipProps?.Hide(); return; }
+            _clipProps ??= new FigureClipPropMeshes(transform, "MeshPlayerClipProp");
+            GameConfig config = GameServices.Config;
+            _clipProps.TryDraw(config != null && config.MeshHandToolInHand, figure);
         }
 
         private readonly MeshFigureCastShape _castShape = new MeshFigureCastShape();

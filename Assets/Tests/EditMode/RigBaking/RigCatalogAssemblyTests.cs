@@ -369,6 +369,9 @@ namespace HiddenHarbours.Tests.RigBaking
             // (its prerequisite; the held bake reads its cell, scale and light off CharacterIso12).
             new Snapshot("tavernStageProps", "docs/art/rigs/character/rig12-tavern-stage-clips/Art/tavernStageProps.js",
                          "TavernStageProps", AzimuthConvention.Clockwise, "characterRig13"),
+            // Added by the cafe's serving (2026-12-31): what its clips hold, painted by rig 13 as the tavern's are.
+            new Snapshot("cafeProps", "docs/art/rigs/character/rig13/Art/cafeProps.js",
+                         "CafeProps", AzimuthConvention.Clockwise, "characterRig13"),
             new Snapshot("tavernProps", "docs/art/rigs/character/rig13/Art/tavernProps.js",
                          "TavernProps", AzimuthConvention.Clockwise, "characterRig13"),
             new Snapshot("trap", "docs/art/rigs/deck-loop-kit/Art/trapIsoRig.js",

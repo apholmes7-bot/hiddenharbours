@@ -639,13 +639,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(S.MotorVBowSourceShare, YamlFloat(yaml, "MotorVBowSourceShare"), 0f);
             Assert.AreEqual(S.MotorVTrailFoamScale, YamlFloat(yaml, "MotorVTrailFoamScale"), 0f);
             Assert.AreEqual(S.MotorVLowLightGain, YamlFloat(yaml, "MotorVLowLightGain"), 0f);
+            Assert.AreEqual(S.MotorVDayGain, YamlFloat(yaml, "MotorVDayGain"), 0f);
         }
 
         // Owner, 2026-11-22: at sunset the V's waves read as hard light and dark stripes. A motored hull's V
         // takes its own, smaller low-light lift; a rowed hull's rings keep theirs exactly (their dusk look is
-        // approved), and noon is untouched for both.
+        // approved). At noon the V takes her day lift (the next test); rowed rings are untouched.
         [Test]
-        public void AtDusk_HerVTakesItsOwnSmallerLift_RowedRingsAndNoonAreUntouched()
+        public void AtDusk_HerVTakesItsOwnSmallerLift_RowedRingsAreUntouched()
         {
             HullWaveSettings s = S;
             const float noon = 0.91f, dusk = 0.48f;
@@ -655,7 +656,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(1f + s.MotorVLowLightGain, HullWaveMath.LowLightGain(dusk, true, 1f, in s), 1e-6f, "all V: her own lift");
             Assert.AreEqual(1f + 0.5f * (s.LowLightGain + s.MotorVLowLightGain), HullWaveMath.LowLightGain(dusk, true, 0.5f, in s), 1e-5f,
                 "a mix blends");
-            Assert.AreEqual(1f, HullWaveMath.LowLightGain(noon, true, 1f, in s), 0f, "noon: untouched");
+            Assert.AreEqual(1f, HullWaveMath.LowLightGain(noon, true, 0f, in s), 0f, "noon: rowed rings untouched");
             Assert.AreEqual(1f, HullWaveMath.LowLightGain(dusk, false, 1f, in s), 0f, "no day/night cycle: untouched");
 
             // The shader's twin: the V's share of the wave is summed by height in the loop, rowed rings add
@@ -666,6 +667,52 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("vFrac=hwMagAll>0.0?hwMagV/hwMagAll:0.0;", src);
             StringAssert.Contains("HullWaveSampleV(Pixelize(worldXY),hullWaveH,hullWaveSlope,hullWaveVFrac);", src);
             StringAssert.Contains("floathwLowGain=lerp(max(_HHHullWaveLowLight.x,0.0),max(_HHHullWaveLowLight.w,0.0),hullWaveVFrac);", src);
+        }
+
+        // By day the palette flattened the light and dark sides of her V's waves: only the foam showed. They are
+        // laid again after it by day too, gently. What the water does with the vector is worked out here in full
+        // and held to the math, at every light from night to noon.
+        [Test]
+        public void ByDay_HerVsWavesKeepTheirShade_AndRowedRingsAreExactlyAsBefore()
+        {
+            HullWaveSettings s = S;
+            HullWaveSettings off = s;
+            off.MotorVDayGain = 0f;
+            Assert.That(s.MotorVDayGain, Is.GreaterThan(0f).And.LessThanOrEqualTo(s.MotorVLowLightGain), "no stronger by day than at dusk");
+            Assert.AreEqual(new Vector4(s.LowLightGain, s.LowLightStartLuminance, s.LowLightFullLuminance, s.MotorVLowLightGain),
+                HullWaveMath.LowLightVector(0.91f, in off), "a day gain of 0 sends the dials as they were");
+            for (float lum = 0.02f; lum <= 1.1f; lum += 0.02f)
+            {
+                Vector4 now = HullWaveMath.LowLightVector(lum, in s), before = HullWaveMath.LowLightVector(lum, in off);
+                Assert.AreEqual(Water(before, lum, 0f), Water(now, lum, 0f), 1e-5f, "rowed rings, sun " + lum);
+                Assert.AreEqual(HullWaveMath.LowLightGain(lum, true, 0.5f, in s), 1f + Water(now, lum, 0.5f), 1e-5f, "a mix, sun " + lum);
+                Assert.AreEqual(HullWaveMath.LowLightGain(lum, true, 1f, in s), 1f + Water(now, lum, 1f), 1e-5f, "all V, sun " + lum);
+            }
+            Assert.AreEqual(s.MotorVDayGain, Water(HullWaveMath.LowLightVector(0.91f, in s), 0.91f, 1f), 1e-6f, "noon: her day lift");
+            Assert.AreEqual(s.MotorVLowLightGain, Water(HullWaveMath.LowLightVector(0.48f, in s), 0.48f, 1f), 1e-6f, "dusk: as approved");
+        }
+
+        // The shader's hwLowGain * hwDim while the day/night cycle runs.
+        static float Water(Vector4 v, float sun, float vShare)
+            => Mathf.Lerp(Mathf.Max(v.x, 0f), Mathf.Max(v.w, 0f), vShare)
+               * Mathf.Clamp01((v.y - sun) / Mathf.Max(v.y - v.z, 1e-3f));
+
+        // The bridge reads the sun back from the shader globals: it must be the number the shader holds, or the
+        // rowed dusk look would shift.
+        [Test]
+        public void TheSunReadBack_IsTheOneTheWaterHolds()
+        {
+            int id = Shader.PropertyToID("_DayNightTint");
+            Vector4 was = Shader.GetGlobalVector(id);
+            try
+            {
+                var raw = new Vector4(0.7f, 0.4f, 0.2f, 1f);
+                Shader.SetGlobalVector(id, raw);
+                Assert.AreEqual(raw, Shader.GetGlobalVector(id));
+                string bridge = File.ReadAllText(Path.Combine(Application.dataPath, "_Project/Code/Art/HullWaveBridge.cs"));
+                StringAssert.Contains("Shader.GetGlobalVector(IdDayNightTint)", bridge, "never GetGlobalColor, which may convert");
+            }
+            finally { Shader.SetGlobalVector(id, was); }
         }
 
         static float YamlFloat(string yaml, string key)

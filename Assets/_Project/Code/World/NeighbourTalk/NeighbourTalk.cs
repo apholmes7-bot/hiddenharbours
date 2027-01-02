@@ -22,8 +22,9 @@ namespace HiddenHarbours.World
     }
 
     /// <summary>
-    /// What has been said while the game is running, so nobody repeats himself while there is something else to
-    /// say. Never saved: a loaded game starts with a clean slate, and this forgets when the save changes.
+    /// What has been said to him, so nobody repeats himself while there is something else to say. The day of each
+    /// line is kept in the save (<see cref="SaveNumberKeys.Said"/>), so a load goes on where the talk was; another
+    /// game has heard nothing.
     /// </summary>
     public sealed class NeighbourMemory
     {
@@ -31,11 +32,13 @@ namespace HiddenHarbours.World
         readonly Dictionary<string, Dictionary<string, int>> _said = new Dictionary<string, Dictionary<string, int>>(StringComparer.Ordinal);
         readonly Dictionary<string, HashSet<string>> _met = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         object _session;
+        SaveData _save;   // null: a session with no save behind it
 
         public void BindTo(object session)
         {
             if (ReferenceEquals(session, _session)) return;
             _session = session;
+            _save = session as SaveData;
             _said.Clear();
             _met.Clear();
         }
@@ -54,11 +57,20 @@ namespace HiddenHarbours.World
         {
             if (!_said.TryGetValue(player ?? "", out Dictionary<string, int> lines)) _said[player ?? ""] = lines = new Dictionary<string, int>(StringComparer.Ordinal);
             lines[lineId ?? ""] = day;
+            SaveNumbers.Set(_save, SaveNumberKeys.Said(player, lineId), day);
         }
 
         public bool MaySay(string player, in NeighbourLine line, int day)
-            => !_said.TryGetValue(player ?? "", out Dictionary<string, int> lines) || !lines.TryGetValue(line.Id ?? "", out int last)
-               || (line.AgainAfterDays > 0 && day - last >= line.AgainAfterDays);
+            => !LastSaid(player, line.Id, out int last) || (line.AgainAfterDays > 0 && day - last >= line.AgainAfterDays);
+
+        bool LastSaid(string player, string lineId, out int day)
+        {
+            day = 0;
+            if (_said.TryGetValue(player ?? "", out Dictionary<string, int> lines) && lines.TryGetValue(lineId ?? "", out day)) return true;
+            if (_save == null || !SaveNumbers.TryGet(_save, SaveNumberKeys.Said(player, lineId), out double kept)) return false;
+            day = (int)kept;
+            return true;
+        }
     }
 
     /// <summary>

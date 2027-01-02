@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73e4b07322d732cfe9125965394268f7, type: 3}
+  m_Name: Path_GinnysCafeWalk
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PathDef
+  Id: path.stp_ginnys_cafe_walk
+  DisplayName: 'Ginny''s way to the cafe'
+  Kind: 0
+  Width: 0.9
+  Points:
+  - {x: 75.4, y: 26.2}
+  - {x: 72.85, y: 26.35}
+  - {x: 72.35, y: 26.1}
+  - {x: 72.05, y: 25.55}
+  - {x: 72.02, y: 24.7}
+  - {x: 72.3, y: 23.6}
+  - {x: 72.45, y: 20.5}
+  - {x: 72.8, y: 16.5}
+  - {x: 73.05, y: 12.5}
+  - {x: 72.8, y: 9}
+  - {x: 72.95, y: 5.5}
+  - {x: 73.1, y: 3}
+  - {x: 73, y: 1.7}
+  - {x: 72.6, y: 0.6}
+  - {x: 71.8, y: -0.35}
+  - {x: 70.6, y: -0.95}
+  - {x: 69.2, y: -1.35}
+  - {x: 67.8, y: -1.6}
+  LineSource: 
+  JoinPoints: []
+  Material: path
+  Weight: 1
+  Label: path
+  Ruts: 0
+  SourceId: 
+  Frozen: 0
+  PaintOnly: 1
+  Why: 'Trodden from her own path down behind The Big Pot, round its sign and out to the main road.'

@@ -81546,6 +81546,111 @@ MonoBehaviour:
     Power: 
     Face: 01070a01070a01070a01070a01070a01070a01070a02090a02090a02090a02090a01070a01070a01070a01070a01070a01070a01070a
     Tool: []
+  - PoseContractSha256: 
+    SeatPins: []
+    HandLeftPins: []
+    HandRightPins: []
+    FootLeftPins: []
+    FootRightPins: []
+    Anim: spoonUp
+    State: spoonUp
+    FramesPerSecond: 10
+    StepMetres: 0
+    Settle: 0
+    Loop: 0
+    FrameCount: 9
+    _plainKeys: []
+    _deflatedKeys: dd986950144714c7d79015442ecfa01c2eeca08272068cca4e0f8a285e14a022084428529646a39c2224c20a7214ca6188c5a1a60cb380375e91a8bbe3aa9417a250041495888812444b54aeb2826616775b1b6606fc801fb6ab60a7ebbffd7f0fe6fde6750f8fc736c484e277898f8cf2f4d026f8636a7195d2931b47a8aedb3552f1117ab132d5fc72523cd472fd5702bfee0ca96aceeffca8a5d924014590bef1146377400c5eaf157e5e35cf781f4f5cdf0c28c5f544fff920497383ec69ea393c303d84ba366a0b5c979f97475da99f40e8385c13a6591d12e6e72d815a189e46f5fdfb684fd0c753467b02164f92f62407f2f49d75baf77fb16795934ca6654a143dda23ca5d3c0f37e87287eb70ed3bd45472c6052d835a6140871df955c8b7504b6aada2b614dc1449c465a2acf11522f3b2788527aef26c5d684c9c3db44d7a31c85556edbb08f1b42e9b7361fdca07058a79e5d229886752f9557cce9a2b522fd70352db22c5fd13d3df130bff324d82f7ee93fb20a17f149f587f4d406b72c0ac89cd393c310e4f8cc393234fce783c8d6f92c0bb9ac87ef7487941655eeac063471503b7272dc0f887e9c443b74ec0631d83e7e137ab6d309f94ad280fb5c3f3210f3fb6a33cf0c3b3cfa9e61defe3111eb257ebc075b93d280ff71ad6cb6e1449f147862194c368b476e50727127776ea5884be0ac576bf5f3c681eacaa1c651312da6551c303c0f2c7d188a793a990b8e5b54bd2543b5b98b7d44d4d7870a16bc90063a93392f7a1762d1834217bedcae9d87292c553c863e541e5e9c2a071e5c91eefc04fd5ce4faeee00098d415f9c078f313b613ea96b501e0e4f2f8575bdef25ca438c7632ec01917d78b81d5102d775b7a13c588487c8fe4b7b80e784f953a327a13c74049a137199164223df61d88b56eedafd94875d07ab9cfdb2675059675d81bd21ca83d9155be2b4be9d44a69b4fbe3299ad463c880b98eb6cbfb23f081878500c3943dd28b4a7745ddbb1d4aeaa3fc885fd3517657fd8cfa471e4c91e2fb875bb68e6c8bdc0f7e4b42fce43c3d63d309f3b73511e04c10d1ffb4333ca8351a926d4e43d280fdb8dcda167f14d9407b3673364517abae0c68b4594cf349407ef001b62efea36e1f02e43894198f3a07970bfbc0b4f4e5e4709de5a80e409518867a1bb13d1b23fbdf7d935f5a2a39af050497f2f54f2f97b1b55edf6f6903e9a16ade9b1f1c0fbe0c9b44e50c8de1fb8f2648f97f075b12870c911e0107f9f2d9721e3c161ca5118d3771ccac3d90a4da875df4779a0a27c200f216f511e7ef78c86eb36a6a23c9cd03d28adea7400813e8e54501bfa2cff859845d48c74c34cc94a32f1b8dda079d89d7002bf571d4d1d7d6104967944229ee90b67f6ce9bd6ce2ce83a6eaf263c5ca2eb526ece5dbb020e1efa0e8566483faf05039c49e40c3c8895671231437fe0ca933d5eae6eb0c8f9df53e0816fca97e7a1828231bb1ae3101eceaf9b0435bf5b280f9979bf421eb675a03cfce15804d7fd3d05e5a16487b528e1d84ad0636942450b511e6a642ec4026b2b2c866f8a5dff79eaa079e8e0ff89975e8ca4f821a60004a03cd46d2288b1e572726cb98be469a7a59af0b096de87780ec0038fa97655fda1a0bf369dae6b5fb69ea3f414339d3b30761eb8f2648fe794f6fa9c34e20cb074fdb83fe993cb90f110657b0be6a3790ae5417f9823d44ae4280fcd6da761ae1a6d280f29aee570dd7a691cc2c3dd424d5cc32f14a404e85296369b91da9ddc3c8fc80c8cc5f80bde915579c241f390535b833f6cf3a782b7db03ef3c94871cfdc584d9f352acbad084f46c3252131eb4848a7a6239fb72ecf579cada0d62a86b0321fb79dac5e283676f9fe8ebc9539e1f183cb9f2648ff74f668334bafc14d079ee27628e37743cccd1af83f93464a03cd467cd851aff0ccac3f1d91590878dad280f399b9ec075e121280f8febf4f17d8951e0e9386daab803ddeba717ce27b29fdf20a7dd166385b16683e6a1bb401b5456db53ed6e1e206605cac3772ddec4eb204b6cd2645dcccb70949af09055a038bf0ef02c67e041aedadb983368b4a70bdbfb25d53b5ca67756a4720fc6a071e5c91ecff7cd22d9ba15c700658be1fdd7f58e21e3a1cca61ee673548cf27072bc3bd42e9d4079d00eab853cec684179485cf512ae6b04280f3ddd7af8b2c2cda06ef5086ac3339407115840bc7a9c4bbae4de258d28c1a07970f236018fde8ca7245adf83bca608c4b369f90a2222a399ac3d648de925eaaa090f07e81aac64ab33657f10703ccbed18b44adad360a0333aafbf06dfe1327872e5c91e4fb33b426679e430306ef4fa2c1efe07
+    ParkedParts: []
+    Mount: free
+    Carry: 
+    Power: 
+    Face: 01070a01070a01070a01070a01070a01070a01070a01070a01070a
+    Tool: []
+  - PoseContractSha256: 
+    SeatPins: []
+    HandLeftPins: []
+    HandRightPins: []
+    FootLeftPins: []
+    FootRightPins: []
+    Anim: eatSeated
+    State: eatSeated
+    FramesPerSecond: 9.090909
+    StepMetres: 0
+    Settle: 0
+    Loop: 1
+    FrameCount: 20
+    _plainKeys: []
+    _deflatedKeys: ed9b0b5413571ac7b30a88ac0bf802544424898f2a2f518fae993b8082501ff5ad15508a54d707b540e5b4ee2e195b41505b404101b7253291522a88057c1466081a7c53edfaaab69e0a95e313f10115abc26662e6d21be6c66ccfd9ec3931f79c48e6fcbdfffb857cbfb9dfbd771089708d22b97ff72d60d85933ed48ebbe97085e79919d48f2ef5bbaa7106aaf6b0c7f5d4c756ad9610bc1374e21503bb25f0eb5cd5e49c02ef652157fbde576a79615fe11f1c9e266d8af012492271300cbbd1f18160c5eb4d91373f724802b4b7bb26beeac83fd7273725819984a3efc259bf6cffe811ec4ba432d96d8ccea7f3e8d27e03dc7cd190cea1f3bb14adb2520e7463ce27963de7c32feb39bf4a5224f89fd277f31e8b96862b936ee5d8bc7318cad1b5950bf4b963d6d0ae1f82404f623ec2eb323e8f1d5b68e97c4e1ad3e74b7657e504bbafb3dfb61fe19999252cbd29dea641e6a39e749f09e77435dc9c3451baa6a222733e717bd89787aaa03aa572ffc299fbb3e376338e29974fa3811b0fc58d5ecc98555de05dc7754486bfe97f8905b12fc3df39f41245249346f343fdd955d35aea934bf371f01ed9cc6d35129ec29d279ea374ea3c42f3d45029e86e2c48fd7a32d9e19b9f76be0da309be8da4fdbd8b423adc4fade5f82a0c6dbc0357a34f973d0afa06b7c68bfd785079b9f2a8926eb2076dd3f49303411f5f4ce5842865f0e17137fdd4efb3d7b0e0c79bede3c689b04c383f2a567e41e014df2d2335d403314277ebc5eaad14c782d0d828869161efe000f2d593584738f4f998e888d60f17ad4f3a824824c766a1737a60349e6af22839eaf370ffe1e9a17c63352c70325d08f1b87f354fd97f3037ebca6ea5c2665581ea8583cd5c2c31fe0e1e15c37b0f5541fd63a30120434a0f552e3b0f964f8e01534773de384a55ec2f340693cfd694ceeea3c85725ea4e3819274d50cc5891fefb4f547cc3f0abe060bae99be5e6ab2fb11c6d33f05e5e1ea8420a83d2f4379d87afc04e461d63d940795f23aecf7e907280fea1807e2a27d0258cff664831ea03cb8340793e9a7a295c1a197e96eee438de66140dc287061b4377bf4e97c505619877812931691675dd72ac752c992c9763dcd84074a736f6dc3e4aec8100f525dad2feaaaa58b395f0c63baf941688d709d9f1f04783014277e3c554034d3475e047c6e25989c07a7c6f3309e1005cac388824950f3ad4479583b7c17e4816c4179708fdd07fb393bc8111e863e7624060efc0044b5d9b1c9dd1390dceddf18445aadb2929637ef504e5bee61340f890e6b404d929c7d52290517bc6210cfa01d11e4851cb9f67b1ce5672ef5926ab7483405b7f6d57e25a2975ce869942e77fd69e17ed7718ce93c85e6009e077f6957ed55710a8f37f2f24866585e21a83870d0e43cb8c69f82f174af46796044de501ba14679387c94803cec7a86f2b036371cf6ab57a03ca4b6f4211a526281dfb65eec1c5794879c0d53c8ee07a62a37c594d14c5f89d13cc4537bc0462a8b6daa384d9036ef229ecec323c868b77631f7daf9c85c78b0d2e4e068ccdad79dcb4b2e17c55d354ab7f6a504348e1f0a53db28f8f583106334be5e3214277e3cf2b787559eea42d05cf6d4e43cb46eab81f1e45e4579481d22865ab733280fef38e654f2d7a11d280f93ecd59095494d280f5b2ff5234e89d78237ededd92763501e967b4f261fdcbaa35cfaed795abe476a340f01c5e74145d96636a4c77e22e0fd08c43354b5941cb3378c3e13b74dfcadbacd4cf697267039986ff85e6e8807212d45a3f5c2e42e97f322fea79e56aaf39c20b0bf64284efc7845d23e8cf2ef0ad056ec02baf6d3b6ff190fc7c5559df7f23b280fcd5706416dcb399487bc11370ff3d7ed7a3c04e61d84ac3c6d4779a87dd19f9097c48092167b36c91fe561de9240727b89daa39fc70cc9eedc61c6f370fa19783b74039bbbbe9418e7350ff1fce16014f9468aa3987bd51d6f32131eae6beaf25bb8da46772f5709e4ae4a97bbee02f7726e0fc91fb37ea0f25f7afa0bcd2bbaf3076eada0af198a133fde921d5eccf8902c70d1c9d3e43c1cdd5609e3d97a0fe5e1a673270f7ffa1ee5811b44204e2d0fd76ce3200f9f75a03ca4b93a117b37c580ec5e0eecdd009487b89040f26cbb688ff7b80ab1a4dc781e32978bc8bad9143b61512961737e0ee259733f8af47d373dffe4ce45ca3badf7cc8407174d3ecb307539c5ef0561d608b8b3338518cfc32c9da7bfd07a5ac783d07886e2c48ff7a3dc9779786f3b90acf4b6f060e1c1c2c3ff91878e839d3c0cd1e3e17068270f0d7af552fb8aa64302716a7988754e853cc4e8f1f0653f2742991103d6d938b0e97a3cf49e19480e8bebabdc37f39038bbd8781e7ca90ee09941b11f469512d3bde6229e51f551e4946f5649dc53c74a5c479a4bbdf45c934b7fc3f1c0ef8d0ad4442add5e9048a0ee51d0dc1e28668dceefe10aac11527435988f8066284efc78a0c68739119c098ace7a999c87723755e71cf033ca43a4e750a8813a9487d50f56c09cdfa9b77ee85edfb917ebd182f2902ced4fa8aadf0383a6dbb39f8f4779d8f52490148f3a2c511cb9a11c7ed3f8f57442bf6b60996f0a9b57564a7c971c86782ef822920c78eb98d2a621831e9fd76a263c70f7d6f73175393f3fe8377eef49cb83102b9afcbc853b3bd3312694f30addfe924c483310277e3cb172006375ed7370fbec6093f340a59e80f138d6a23c2c881d0db5c65a9487b47029ccf9af9ea33cb48d0984fd661c40795819de975869150b3ebed18b0d18aa373f4c9c421eb44a950c261d24eb5619bfdf5a5d5d02de49ca642f5ead26e6e52d433cc3a41164b24b3b9dec924867b49acb7e2b7796e5f38ab302c17a893f4bc6d44bb8fd567e8d2eb4a7ca355c0d66284efc78d6971f5579bb1482f8fc6e26e7a1cf807fc3786405280f6f8089507b5485f290b52f0df270b715e5e1377b1af67bec8df2503faf3751f2af787022f8cfec745b9487badd41a422f2a472e5f08df9d243c69fc7652e4f04d4fe4d2c5bee04a237ae463ca3ef4790b282bedafaa0666c8799cc0f67349f27f915e7718e02e7633c0f8784ce11f2b9e7385ec18380a782dfc315f03414277e3cf6c020e67e5e2138aaae35f9f9835ff31518cf2f5b501ece554d869a7b05ca4368790de4a1b809e521c6bad3b35b1afabcc6d82207a243b50e2c69eec9863c469fd7b03a164c8a1766d3ea211fe717cf31fe798dcd0ffd40a1ab8c9dbb6516a8ed893eaff19efc6dd2b9f491d8a1c459b9c6ba8799cc0fb3b81a05772fd7d54b427300bf7e88c43ddffa8af941bffd9e3121cd609cd8f1d405618ca4e32bf09d6d92c9793087e7f92c7fffd0f9192c7fff20d42c3cf09e161e7eaf71cdc28385070b0f161e2c3c5878d0d7b866be3cfc07
+    ParkedParts: []
+    Mount: free
+    Carry: 
+    Power: 
+    Face: 01070a01070a01070a01070a01070a01070a01070a01070a01070b01070b01070a01070a01070c01070c01070a01070a01070c01070c01070a01070a
+    Tool: []
+  - PoseContractSha256: 
+    SeatPins: []
+    HandLeftPins: []
+    HandRightPins: []
+    FootLeftPins: []
+    FootRightPins: []
+    Anim: soupRest
+    State: soupRest
+    FramesPerSecond: 9.090909
+    StepMetres: 0
+    Settle: 0
+    Loop: 0
+    FrameCount: 22
+    _plainKeys: []
+    _deflatedKeys: ed9c0b50134718c723e880a968280551224a12ab45a0f8c08ac9eda1f2d0526c45447c14e3e038161c2ba2d46a0b514bab5094d1d1f2e8c3728920a28c05a610c911941669b56871221d707c4b151c74946ac2509b43ee9885bbf3daa9309eb733e1b2f3e5fb7fdf85ef97ddcdec4624626a1a94f85b1469c0df9b2f4687389910d2d299998492cf1fdaee44aa7d2e19c8fe514d8f2d73d962f083cb5cca76f27832654bf54901e2785305d94fbbdd63dbbffc6364c7d236caef1a48426b13014e3c1fbd2c18743e1e8e2cd425823f560cc5d7ded944f9656765e12a1082debf9e89056436606ef838ca168fa4e2bdefcfaa09484dbff031e0ea03175c6b1f0db26e24409a372216a109bb9b315381b762f80e0756cd28ff92aebc7396fa190cf6eee8a1ab39aaccd04044f2682ee587882fe213b1e995f612937c79bb2f66133395b2a5b49cc737e79e516935d5aa0c97b32a597532a189909a2df3a46879c1b68a2af51c437dd4db90a677f5accab8c54db944ff5cd8044833e5d71a64d6ea9f2b16ccc9af78f310f13fcac7acaf9297b9a750ef33790f229151617d62bd8ed3f6b511cd687ddf7c696ce7ac9a122dbda6a85bb377236c1af9534d118d265b9eccf1ec1e2718de283c02a4d716207dfdba1abee7643bb2c5310f04ddbc0da4abbcd0cb417f81bef9c17e5c7870a83751f9241e8079d8b617a56c73cb601ee49a53140f9177611ed6dd69a0fca2f7c03ce42f9420e65b1b81c766315ed401f3b0363c183d6bd7893ddae5a028bee2c19907bc560ac45a173cd8271ad8b7c03cb86d8f400f7b7a29deda7d537e011fce131eeec944a2350cb5ab21ea92b82afada8846d46e008ded8a9c7830f0207aaa69a4f10bd076f330beaf8d2d4fe678040fee3985608d24b0df79f00fa9a1f2b1ad85797850e549d9ec6a601eeef9eda778f06887793863f99ef22b9e920cf15073d009093fba1e648c76c03f512442b53b6368209a6b1722d70739cb933005671e76a4b9814b46677ce4d7d120c002f3707463f8d3fe79b5e2f52a479ef060b4becef719b5dbbb91ac1869eaa6cb8f888d3168b230466ad2b1c29a27633c8287faba6300bdead1ef3c8cbb584ce563b2498678d85a29a16c8e17611e9a2ba7533cb476c03c44aa67527e632b601e66568d44deff280ecc5c20c14f47c03c384967a11b947b31c7b86f6586111339f350201d0d62635fc38704af005ec336429a7175efa2737c1ab1ada7514586c699273c109fbb46a6da251a59c3bd6c44cd12b53b8ea6760fca890783a6ae5b938e07ac9b079a786c7932c7237858147b1c7c56d9aa62b8bfe7c643daef3d9fe5a3a6c23cf8ccbf4fd57cc6759887cce95f9d20fb614f601e6e0e89a3fc669b611ee665bb21e292d5a0708613de9104f3208e00a8cb9723b462db58c596699338f350d4ec0a06995fc5bf13a941b61bcc83774818aaf38fd4eafc4db2e676579ef02021e61a0c7546ce9744585f9ba89b073a9b868d3172fdc03207a31b3b58f3648c47f0000a8b419136bbdf79f04c3f40e553341fe621ccab9eaa6bff3b300fa6bb43f564ffef5e3c04a6e62bc9beec09cc838dbd3be25b1503da44cef8a44c9887a674153a4dbd597be16ebacc77a237671e4afc5cc1598b231eb45d0db40a9887ed79a1a80e5da8d5a1f5b24363dc78c283da5acff60a86f534c9035bedca69fcacf519f0ac3918cb1a9dcec69a27633c828787834ac1e77e61fdce43d5a8fd543e23c3611e7685d6513c0c6e81792082d0e4d9c5c3ec328bb2f6f0851f63654b4e9477c23cc447b9231bd43160b2d2195f9203f3702b5c85a2513a6c52ee7979d81aee3ce48d75058d0d8e38b64f0d7e1a0ff3b02e3e148d9fe0aef8d49ca1485fc5171eece5c4f747ecb5cbf6fd9286617cd030f0c0b6463f488e39babe36b63c99e375ad1fbc4ac16003ca0b1edab32dca870d09e5ebcc8f2b7ebb2cf0406a0a3c708bc7371ebe596c51eedcd4543ed675a5e1951c81075253e0815b3cbef1d0666b5126af72d13f4acf32e404093c909a020fdce2f18d87cb7ab372a7d714fd172da5069b8e24810791c0c3bf89c7371edaf69995c322507dc3925386807a81075253e0815b3cbef180e59895656754fa3fab8d86318d020fa4a6c003b7787ce3615b9d59f9c12f9efa232b8f199c24c2fa81d41478e0168f6f3c34b95b948d95627d5e41ba61d44a81075253e0815b3cbef1e0b9dea26c48c3cb3f4c9f6d9096083c909a020fdce20d240fcf63bf466b72be523ab9b52c565d5cb1b64dd8af416a0afb35b8c51bc8fd1ac27ebe1ecd178707613f9fb0df1bbebf977bbff71519739d7535e24a370674f360a4b18958ce0391638e86660c20f77bd3cd9758f3643d0f3450fbbd85f3403d9a2f0e0fc279a097e5bca8bf3e46519a9a20ff3fcf8bae6f3a4d9c17c5f8735e7498b5f6def90fe74535e47c89ae7689318361ae4fce97e8348ddd3ca869ce8bb2e5c91c6f20cf8b0abf27d0a3f9e2f020fc9e001d0fff00
+    ParkedParts: []
+    Mount: free
+    Carry: 
+    Power: 
+    Face: 01070c01070c01070a01070a01070c01070c01070a01070a01070a01070a01070d02070d02070d01070d01070d01070d01070d01070a01070a01070a01070a01070a
+    Tool: []
+  - PoseContractSha256: 
+    SeatPins: []
+    HandLeftPins: []
+    HandRightPins: []
+    FootLeftPins: []
+    FootRightPins: []
+    Anim: spoonDown
+    State: spoonDown
+    FramesPerSecond: 10
+    StepMetres: 0
+    Settle: 0
+    Loop: 0
+    FrameCount: 9
+    _plainKeys: []
+    _deflatedKeys: dd986950136718c7636904510ecfa21c06125490bb603db2ef4611c58b51540c0215868ea3d57a21a2b69508220cca61a90341ed503680375e95aad9352ae385280c0545a5a2a256d1111590718a7637242ff392dd25fda033f27e80ddf9e7f93fcf26cfef3d5620e01a0a9cf95b1c4252b383cc71e1c01a4cafb4e76cc2f5d7cd262958a9471da9bf3fa4e8d472c21680634302a176fe683cd4523d9280f9ea1ab5fe7edbd34e6d67f8062c71e14b18f7006cc2afac0314733d2c6c0a686fb3c4e616ac03b58bfa50cb9fc5c2b85ca5929282a9f8ab8739842ce716614b89a0b61a4ba5ba3e1fed09f49e7ec1f6e0fe9b2194caec5ba06c88413c1be6cdc763d29f1035fbdd25968916bc9ef27127b475ef5ae84792660e78e1fd5dd29c199331ebb781300e33bf498d22c69c35b3ae1187b778115f447f0db5a4c64a6a7dfe35a94a512acd1c522e752a8d673c31bd67e3343bfcd4fecdea7391fe64957c3ae2e95e3af1ecb20577f399fb8a592311cfa4b24bd8c4c517d573fcf7aa3d0b99df682f417f4afca74312fc9ef5cf20106824f405fd5fa432d498a1a1bf372f16ad82f6b456b17b0a749e5d07a329c41d9e02164fbe3ab9f399b6c5902e070f00bb077330c338eda032ceb7601bfb178180474f81dd776ef8bd805660581f1a670c0f13ad6a613df5e9280f759993a0263c89f270647c39e4614523ca43f6ca47306e4d34cac3c35a2b6c4f622c783cd89c2a6a4179482b9882673dbf4a8cbea190146c74349a87b67c735051e54d350704810df3d7229edf3c0dc65f47ba48868fb090ccb1e9df4378c8a43f97c7d167daa1ebd3ae9a46d5d1bb0a27168df69411ec9e0a5587a7c0994523743cb0687c7572e793bf994e2e9d7f18509e924fce43ace775588fe9719407ab5ebe502bd6a03c3c693a01793069427948f62f8371cbd4280fb70a4c3193d0552039dc8272f15887f4ee882793f18c888d12e1d4f744a5526c340fd935d5d8bda6302a6a8b370856a23c645bcdc01d9f9748aa0aec89d90db63d840733bad7dd38e672856e2ed7b0f0c0ccf34cef464a0c356b669ee7e041e6dce1c9b6063083f1cc63f1e4ab933bdfdf19f5eab8b2e3a0dff350297bbe8fc7834f3905eb79fb00e5e1ccd2e1500bbd8ef290a1fc05f2b0b905e5e177df4218f7d7c8788487e26deed284c30b40bb8b3d15278e437ab79a94e153dd5d251b840e922b3f8e329a8716e11f58c9b9b59430da0180709487da95383ea84c430c2a93a91eb7baf4101e96d0f3fb6c27fef54140186a0a1d0f8a7c43cd8dee7539d77e49e7a960e9798dde93853fbe3ab9f3f9a5be3ead8e39095cfcebd58671daf1f178187908d6231f1c8ff070aadc146a6d77501ea8d810586bf43b9487df66c7c1b81529280f472df6a92b5b7d4044882f15d984f2f0133e0eafee1b2071202a88c4235e46f3b033e12876bb2a8e3af4c216cc0d4279489b36567bdfb0646cfedb23de3d8487f3cc1ea51b1e442cbd2bd3f56ed7c16836743f8bb8f660bafd92868d3115370f7c7572e7cbb188924ef8e738b82b4fe67abe8fc643fdcfbb60ce9b93501e44519d7c7eff04e5c1b6c4146a9a7694872d764ed0b3e81aca83e3b33164aca505b8fa623a15327a3dd2bbc1e11ef8ee454de2de6f6d54d6ab2718cd43e0851dd8d6ad4b29d13b67b075287a262908f4c39fe6a5697b63d439df1ec24305fdb955dd9d7d797850b0f4b519ad594aba591f58e244051d9e32967c7c7572e74bf8b2481a31f320f089bff3c979081ab81de64c598cf270c0ad04f6fc9e97280f1bccb79ed1dfaffd80f27023a618c6b535a13c38af8926ff4dbd8b65af0ea3060c4779688970c23765388b6de5bd242f1a038ce661c7beca09a15963a8cc53fec0db065d731c2f7ae227acbc54a4452ef1ca7e7c0fe141e6c4ec79d8fb2c4f37978b58ceb7cce05a1f1ed3f3b517170f3c67123d63796c1a4f9ddcf9a21ab748c7f6dd0de4c7461bfc46ba8b8fc6c3afae9b613dc93fa33cd4f4ceed5c1f9a511e846bb24eebef5bbaf090b5a81f8ccb694779b85dbf8cbc5aa8c6eedb44533e03501e34fb86e137b7f7735ef56a9564e7871946f3e05ae94b0e4d6826637b8783790f511efc1cc4f8f5393b540d35e3c5ca59fc8c7d5e3c5873f4ae760e67e2d9de05e9df8db29d03f2b9cfd3dabd10c79aa3f7645b1ff8eae4ceb7f787aa098f2e6d03090f223f390f7d2c37c27a2e24a13c84b6a5c3be16b6a23c304958ead4f25067b606ae1de91f501e924c97938f534e631169d1d4e5fe280f17eb86e2fd7c2e8b535df78b7395338de641e749d29e80c393a03d89ee3c3f1f1e98f3b0a29bbd3e5bef8a54dc3c30ef60393d79f66022098f274f9dbcf904265f2581f7d56bff170fff01
+    ParkedParts: []
+    Mount: free
+    Carry: 
+    Power: 
+    Face: 01070a01070a01070a01070a01070a01070a01070a01070a01070a
+    Tool: []
+  - PoseContractSha256: 
+    SeatPins: []
+    HandLeftPins: []
+    HandRightPins: []
+    FootLeftPins: []
+    FootRightPins: []
+    Anim: coinsSeated
+    State: coinsSeated
+    FramesPerSecond: 11.111111
+    StepMetres: 0
+    Settle: 0
+    Loop: 0
+    FrameCount: 18
+    _plainKeys: []
+    _deflatedKeys: ed9b0b5413571ac7a308f21084d617080899b1d2a2f59552ac993b586179284a4f7d500b4be45524509166abe5784cd4461ea25856056cd94a2655b12ad4d5a2951940de078a2282a75628ac0fe851b72c45aaeb51370364e884b943ec59e83187396748866feefffb92b9bff9e6bbf74620806d0a9cfe9bb786a4025698e3c62f37615acb93cc6db8f67db75112666695406a8f4b9572c696f9fe5af0dec3bd85da63e39e015bcaeb4a403bd1f5476f07823ec19a4de32f688ff73e93e3d51f038a7e6ff7fe5f80727c0c7927e93b2c784f185565b3856977282b8baa68b6c5272ca842525e3b8e1cca5aced836612994eee7d368021d4d52a309209a844693184a3370d199deefe2f3756f90a4a9237ea4ed7371e6324fccfa371fa61d667e8d7221dc8a4cad9b90a007f388b1610b199bf26e3db545552b562bcac4fba67c2f1696c9694d4cab79d7d71e3f7f7c7b61896429d910e8c7d29c53b6a448baf6868a3ebeec3f8ba5a9aca9c496445614beb3f458e1dc23f4f55368ce5320e71c95ccb5fbdd75506b76fa151d6c73d2d88a01b74d21e4d1447934511e4d9e3879fd098ca62ac1d346d9a06bd4ff864abbf8004bb0390abc6eff0cecc367e33f79f5000174fb7379302f7c896917f264f87998b3f06bd2a5a98eec72d90436effa98a579f5961d5efaf504b57fd961a4f0cab2511ea07dd709a1eddc9a1efd3c28fe8f3cc0fd65e6782e6eb79183c0d00483e0a1d928976967d935fc3cac0d30a7b61efb954c0c4902011be2599af7eaedf0eb3913d4d7735211dbb6511ef8f383c750f961e660dbbe7e1e9c386c43e5076e7fa66f398a774823415be04e83e041b6ca98d1f46a1e7e1ee29cdda855162654f9175960477a2c4bb325782aee1751416c2c7044cb642b4679e0cd0ff3d02178f88ac386f4692ad4836d43e5076e7f95b5bbc4b5b83f68cd4936081ea6b43b309abe97869f07f29137d5196446cd3cab02fbc64b599a62af49f89a71d9444d583272233f609407787ec8110824101e8a897e4d8e3e2fe9cf0fc5cf5b3f40fd5d695489cfffdd03dcab4935081ece593b329a734780874d937da8068919555ea602c088cdc36c7c126e3b265bd52349465ccf8ef200e74182d0ff87f45d4400cd0f4e7f9007b8bf778d09b1c7360fe0533ff23cfc542d67e299a260f370fbf04186877bddfaf3b0240961348b6ad83ccc7e26253bdebb8005848551a53a3ce479dae18de14e6af36d5542cbe5faf3e0e0bd8cca4c9d4cb9dffa12b4b744b33493ce4cc74f2fc9411cd3ab114c6428f503bd4920b5af9607aeda5740c07968a5fbae0ac2839631aee725ad2647eee08b13eecffafc51f14cb93738619b34e23c64dd4c63e2b1fc2b9b8782e0128607eabefe3c849bbdcd68c67ccbe66163b3944cbc59843dd8124a45ebf0704a6e8f53361ee82bd9f1c2ae0c3fbd7978f7c89b5453dd6aca5f9e06aaa5ecfc7074a73b9e71d41dd1ec844a36df5078d0d4a27143f0a0bb0dc583357dbf164078e0a9a7053c39872f4eb8bfce9e12f1acc73160567cd088f390fbcf234c3cc9afb079085ff794e1e18356fd79e8da13cb68e67fc6e621efaa949cb4b20293b9aea71659b379a854cfc06db7dba2f47e7f868fde3c3cd99a48fec324831a979700229bd83ca4447be18973ff45d4595613731e0b0d848724fa791ed277f97828d6f2c061a39f5fec61f5b4a04fb318e1b6f56a12836d7c71c2fdb547b78bb7dba501777bc711e761ceb30b4c3cfe77b7b178e839369db1e55ed69f07e1b4dd4cbb93516c1e2c1e494963bc16bbd71d428559b179884a11e2c16e67511be543616ca597de3c3c724dc336e55da0a20ec58188d20896a6c5390c2ff86e013ae58e1deadde66a203cccd3f4330501b997f3d4beda7b39d7585080a6dd438866ef7392e6358aab2699d9a799ce61e38b13ee2f56648c09b2d5c026b903c6e6b0f1306d7325e3f3c32a360f26635d19db8d0afd7968323bc8b4bbb592cd837c460c592abd848d5911423958b27968988ce29d2deb50db355f203fca3df5e681acb102db426aa9365406e6d687b034d7c489f0e073382a7aed55746ad61b06c2436fbcb0711b2d0f82c1367a83e587d31adf3fc37810f46972f579ad6610c4068b13ee6fb5ca0acb68cc0345a72f8e380fbb7f18e06151259b873ae5000f9f3e070f351f0cf0305e870713e718b26bd7252cda2784b2d1e1c10c41f10df3ff2bdc303f417845a63f0ff58e36a0a0a3963a192803ab0fb279f8db2451ef71aefd7a6261b7a1f0d0da7bdef3cf1514f3d4be3b098162ef103c143b73d8fa73ce38488d0e8b13eecfff572bac4a940fa237968cf230cac3280f7f220f9f500339c9ec1a9b87f5f928631b53a33f0f578fa532edf008360fc65631649e431df64d7a0895abc343e847085e7a7325d2a8b441268ed7bf7ef83e420052238b2897533260e41ac6d294f88a7091492ef1aa7b22525e64283cd0cfde438e8d72f4f9cbdafa816bae4053dfb63af33326e16ad7af29e4b0f1c609f5b7f575632cb4fc24f06d6b1a711ed0e27cc66782057b7c49963d81b185fca03f0f2bb25731ed8e1c65f3b0bc554a5a3a56630d99122a7e229b874e2367bc253454bde29753c415636fbd7948ff3005f3abfa8c4a76f908dc9ec15eaf71a06e017ee1f05275c9da4e2241f4a681f01047c0e7920f6be71fb8d64ff0d4d36a4dff7484cd4f6b730ec7f89242bb9e8fc3c61727dcdf89dde5e25bfbd5e0fa1eeb111f5f4adc9fc5c4b3c59bcd43a7e78fcc78abb2437f1e08cf874cbb3b6d6c1e3a1aa4a4facb8bd89cbbeba9b13af30fa6d71c70a1741a7a60daa7c4ad545fbd79903fddbb687114a07e93c482b737ca589ae7bf75c5ffb3ff0451b3fc3eb2af0533101e8a35e7b50e353f2de0b6c1ea69fad9c61d36a721e8d354708ca92a10b8265f9c707f0563d7898f876600fc2c18711e547b07e291cbd83cfc52f215d3af0f74e9cfc3751230edd21eb37928e89492163d85989f751895a7c3836ce2743c687275ef77fece69feb9e4dff3207c5944263ef937594b4682a0e0cd2c4db77027fccc5b28a1d9d19c5dfc39e7c5e1819ee7b286adcde6994b2ee6c90ff9f4fd1d3666c5b3de5b80f2cc4ff3c409f717edb6637177550ac878166e10eb97467f0ff422ae5f7af17f0ff43f
+    ParkedParts: []
+    Mount: free
+    Carry: 
+    Power: 
+    Face: 01070a01070a01070a01070a01070a01070a01070a01070a01070a01070a01070a01070d01070d01070d01070d01070d01070a01070a
+    Tool: []
   MeshStates:
   - idle
   - walk
@@ -81678,6 +81783,11 @@ MonoBehaviour:
   - board_pot
   - boardDown_pot
   - lookSea
+  - spoonUp
+  - eatSeated
+  - soupRest
+  - spoonDown
+  - coinsSeated
   ClipProps:
   - StateKey: drinkSeated
     FrameCount: 24
@@ -85220,6 +85330,655 @@ MonoBehaviour:
       Hand: 2
       Position: {x: 0.21599999, y: 0.364, z: 0.6180001}
       Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - StateKey: spoonUp
+    FrameCount: 9
+    Pieces:
+    - {fileID: 11400000, guid: 511acc827efbf324e8867e7835287698, type: 2}
+    Keys:
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1854, y: -0.0143, z: 0.7936}
+      Rotation: {x: -0.034388315, y: -0.0011864107, z: 0.03447089, w: 0.9988132}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1442, y: -0.0272, z: 0.832}
+      Rotation: {x: -0.13907965, y: -0.02059959, z: 0.14505565, w: 0.9793832}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1009, y: -0.0406, z: 0.8722}
+      Rotation: {x: -0.23387702, y: -0.06798002, z: 0.2707084, w: 0.93134165}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - StateKey: eatSeated
+    FrameCount: 20
+    Pieces:
+    - {fileID: 11400000, guid: 511acc827efbf324e8867e7835287698, type: 2}
+    Keys:
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1156, y: -0.0779, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0489, y: -0.096, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0784, y: -0.0469, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0885, y: -0.0506, z: 0.9117}
+      Rotation: {x: -0.2591826, y: -0.1058542, z: 0.36297208, w: 0.8887466}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1171, y: -0.0562, z: 0.9789}
+      Rotation: {x: -0.21948642, y: -0.13820776, z: 0.5146161, w: 0.8172483}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1409, y: -0.0567, z: 1.0534}
+      Rotation: {x: -0.10889798, y: -0.12269158, z: 0.7377529, w: 0.65483487}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1286, y: -0.0924, z: 1.1193}
+      Rotation: {x: -0.023660507, y: -0.0414059, z: 0.86726904, w: 0.49555033}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1148, y: -0.1386, z: 1.167}
+      Rotation: {x: 0.0023025167, y: 0.004949709, z: 0.90661705, w: 0.4219192}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1133, y: -0.1442, z: 1.1724}
+      Rotation: {x: 0.0041858708, y: 0.00916603, z: 0.9096048, w: 0.41535243}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1133, y: -0.1442, z: 1.1724}
+      Rotation: {x: 0.0041858708, y: 0.00916603, z: 0.9096048, w: 0.41535243}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1137, y: -0.1428, z: 1.171}
+      Rotation: {x: 0.003713474, y: 0.008092607, z: 0.9088539, w: 0.41701967}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.125, y: -0.1032, z: 1.1314}
+      Rotation: {x: -0.015090743, y: -0.028025178, z: 0.8800131, w: 0.47388157}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1407, y: -0.06, z: 1.067}
+      Rotation: {x: -0.08591133, y: -0.10765394, z: 0.7741688, w: 0.6178128}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.124, y: -0.0561, z: 0.9945}
+      Rotation: {x: -0.20241272, y: -0.14278586, z: 0.5584696, w: 0.7916774}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0927, y: -0.0522, z: 0.9224}
+      Rotation: {x: -0.25561473, y: -0.11132054, z: 0.38344625, w: 0.88047594}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - StateKey: soupRest
+    FrameCount: 22
+    Pieces:
+    - {fileID: 11400000, guid: 511acc827efbf324e8867e7835287698, type: 2}
+    Keys:
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - StateKey: spoonDown
+    FrameCount: 9
+    Pieces:
+    - {fileID: 11400000, guid: 511acc827efbf324e8867e7835287698, type: 2}
+    Keys:
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.0809, y: -0.0468, z: 0.8909}
+      Rotation: {x: -0.26411334, y: -0.09562107, z: 0.32671797, w: 0.9024168}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1009, y: -0.0406, z: 0.8722}
+      Rotation: {x: -0.23387702, y: -0.06798002, z: 0.2707084, w: 0.93134165}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1442, y: -0.0272, z: 0.832}
+      Rotation: {x: -0.13907965, y: -0.02059959, z: 0.14505565, w: 0.9793832}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1854, y: -0.0143, z: 0.7936}
+      Rotation: {x: -0.034388315, y: -0.0011864107, z: 0.03447089, w: 0.9988132}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 0
+      Position: {x: 0.2, y: -0.0098, z: 0.78}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - StateKey: coinsSeated
+    FrameCount: 18
+    Pieces:
+    - {fileID: 11400000, guid: 70dbf4cb667495d44a55145b1b5e1774, type: 2}
+    Keys:
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1711, y: -0.2583, z: 0.5275}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1776, y: -0.1943, z: 0.62}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1867, y: -0.1028, z: 0.7235}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1952, y: -0.0174, z: 0.7821}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.1998, y: 0.0287, z: 0.8043}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
     - Piece: -1
       Hand: 0
       Position: {x: 0, y: 0, z: 0}

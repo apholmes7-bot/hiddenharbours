@@ -1466,6 +1466,35 @@ namespace HiddenHarbours.Tools.RigBaking
                 // clamp(round(x - lo), 0, hi - lo) picks ramp[lo + i], the same tone as the rig's clamp. Both throw
                 // when the materials stop sharing a gain or a bias - lo, rather than baking one material wrong.
                 // dith 0: flat stepped tones (owner ruling 2026-12-05, no dots), as the kit draws them.
+                // The cafe's pieces (cafeProps.js) are painted alike and lit alike; the file names its builders in one
+                // table (BUILD) and has no held contract, so the contract is written here over the ones the clips hold.
+                ["cafeProps.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["PX"] = "root.CharacterIso13.PX",
+                    ["cell"] = "{W:root.CharacterIso13.W,H:root.CharacterIso13.H,pivot:root.CharacterIso13.pivot}",
+                    ["defaultElev"] = "root.CharacterIso13.ELEV",
+                    ["KEY"] = "root.CharacterIso13.SHADING.keyline",
+                    ["LN"] = "root.CharacterIso13.SHADING.fleetKey",
+                    ["GAIN"] =
+                        "(function(){var v=null;for(var k in MATS){var x=MATS[k].gain;" +
+                        "if(v!==null&&x!==v)throw new Error('CafeProps: the materials differ in gain');v=x;}return v;})()",
+                    ["BIAS"] =
+                        "(function(){var v=null;for(var k in MATS){var x=MATS[k].bias-MATS[k].lo;" +
+                        "if(v!==null&&x!==v)throw new Error('CafeProps: the materials differ in bias - lo');v=x;}return v;})()",
+                    ["held"] =
+                        "(function(){var N={bowl:'bowl',bowl_full:'bowlFull',bowl_used:'bowlUsed',bowl_suds:'bowlSuds'," +
+                        "bowl_wet:'bowlWet',bowl_half:'bowlHalf',bowl_pour:'bowlPour',ladle:'ladle',ladle_full:'ladleFull',table_spoon:'tableSpoon',coin:'coin'};" +
+                        "var need=function(v){if(!N[v])throw new Error('CafeProps: unknown piece '+v);return BUILD[N[v]]();};" +
+                        "return {edge:0.12,names:N,variants:Object.keys(N),faces:need," +
+                        "mats:function(v){var u={};need(v).forEach(function(f){u[f.mat]=MATS[f.mat];});return u;}," +
+                        "grip:function(v){need(v);return [0,0,0];},keyline:function(v){need(v);return false;}," +
+                        "pose:function(v){need(v);return 'held: the piece in its own frame, grip at the origin';}," +
+                        "lines:function(v){need(v);return {ramps:[],lines:[]};},anchors:function(v){need(v);return {gripR:[0,0,0]};}};})()",
+                    ["toneMats"] =
+                        "function(v){var o={};BUILD[{bowl:'bowl',bowl_full:'bowlFull',bowl_used:'bowlUsed',bowl_suds:'bowlSuds'," +
+                        "bowl_wet:'bowlWet',bowl_half:'bowlHalf',bowl_pour:'bowlPour',ladle:'ladle',ladle_full:'ladleFull',table_spoon:'tableSpoon',coin:'coin'}[v]]()" +
+                        ".forEach(function(f){var m=MATS[f.mat];o[f.mat]={ramp:m.ramp.slice(m.lo,m.hi+1),off:m.off||0,dith:0};});return o;}",
+                },
                 ["tavernProps.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
                 {
                     ["PX"] = "root.CharacterIso13.PX",
@@ -1584,6 +1613,15 @@ namespace HiddenHarbours.Tools.RigBaking
                         AnchorPattern = @"if \(root\.TavernStageProps\)",
                         Insert = " delete root.TavernStageProps; else if (false)",
                         Why = "Reload with the rig 13 camera and material exports on pass two.",
+                    },
+                },
+                ["cafeProps.js"] = new[]
+                {
+                    new InnerWidening
+                    {
+                        AnchorPattern = @"if \(root\.CafeProps\)",
+                        Insert = " delete root.CafeProps; else if (false)",
+                        Why = "guards its load as the tavern props do.",
                     },
                 },
                 ["tavernProps.js"] = new[]

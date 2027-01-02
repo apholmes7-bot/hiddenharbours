@@ -123,7 +123,7 @@ The tables include conditional and empty-sale replies, chatter, optional errands
 |Data/NPCs/Dialogue/OdileMarchandFirst.asset|FirstLines[0]|Mind the edge. The seals do not like a shadow.|Yes|
 |Data/NPCs/Dialogue/OdileMarchandFirst.asset|FirstLines[1]|Odile Marchand. I watch the birds from here.|Yes|
 |Data/NPCs/Dialogue/OdileMarchandFirst.asset|RepeatLines[0]|Low water is when the Whelps fill up. Sit a while.|Yes|
-|Data/NPCs/Dialogue/ReneFirst.asset|FirstLines[0]|Rene Chiasson. Oysters. I pick the reef by hand when the water lets me see it.|Yes|
+|Data/NPCs/Dialogue/ReneFirst.asset|FirstLines[0]|René Chiasson. Oysters. I pick the reef by hand when the water lets me see it.|Yes|
 |Data/NPCs/Dialogue/ReneFirst.asset|FirstLines[1]|A good one sits heavy in the hand, like a stone that means it. A light one you put back.|Yes|
 |Data/NPCs/Dialogue/ReneFirst.asset|FirstLines[2]|Dougie snores. Put that down in your book if you're writing things down.|Yes|
 |Data/NPCs/Dialogue/ReneFirst.asset|RepeatLines[0]|Low water, I'm on the reef. High water, I'm thinking about it.|Yes|

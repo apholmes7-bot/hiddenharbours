@@ -264,6 +264,30 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreSame(back.Region, back.Shovel.transform.parent);
         }
 
+        [Test]
+        public void Things_from_a_bigger_deck_come_aboard_the_small_one_apart_and_with_their_contents()
+        {
+            World w = Build();
+            Assert.IsTrue(w.Pail.TryAdd(Clam(Fresh(0.1f, 100d))));
+            Assert.AreEqual(DeckSetDownRefusal.None, w.Deck.TryPlace(w.Pail, new Vector3(0f, 0f, 0.5f), 0f, w.Region));
+            Assert.AreEqual(DeckSetDownRefusal.None, w.Deck.TryPlace(w.Shovel, new Vector3(0f, 1.5f, 0.5f), 0f, w.Region));
+            SaveData save = Save(w);
+            foreach (DeckItemDto row in save.DeckItems) { row.X = 0.3f; row.Y = -6f; row.Z = 1.2f; }
+
+            World back = Load(save);
+
+            Assert.IsTrue(back.Deck.TryGetSpot(back.Pail, out Vector3 pail));
+            Assert.IsTrue(back.Deck.TryGetSpot(back.Shovel, out Vector3 shovel));
+            foreach (Vector3 at in new[] { pail, shovel })
+            {
+                Assert.That(at.x, Is.InRange(-1.001f, 1.001f));
+                Assert.That(at.y, Is.InRange(-2.001f, 2.001f), "aboard, not over the side");
+                Assert.AreEqual(0.5f, at.z, 1e-4f, "on her own floor");
+            }
+            Assert.Greater(Vector2.Distance(pail, shovel), 0.1f, "not one inside the other");
+            Assert.AreEqual(1, back.Pail.UsedUnits);
+        }
+
         // ---- contents ----------------------------------------------------------------------------------
 
         [Test]

@@ -325,7 +325,8 @@ namespace HiddenHarbours.App
 
             BoatHullDef hullDef = _hull.Owner != null ? _hull.Owner.Boat : null;
             if (hullDef != null)
-                EventBus.Publish(new ActiveBoatChanged(hullDef.Id, hullDef.CameraWorldHeightMeters, hullDef.LengthMeters));
+                EventBus.Publish(new ActiveBoatChanged(hullDef.Id, hullDef.CameraWorldHeightMeters, hullDef.LengthMeters,
+                                                       passenger: true));
             EventBus.Publish(new CarriedAboardChanged(true));
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
             _hull.PlayerAboard = true;

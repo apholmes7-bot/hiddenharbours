@@ -10,8 +10,11 @@ Every day is this day, except where a row says otherwise. "There from" counts th
 |---|---|---|---|---|---|
 | every day | 05:59 | 06:00 | 07:00 | the cream house step, his side | on the step with his tea |
 | every day | 07:00 | 08:23 | 12:11 | the lookout over the flats | at the head of the flats, over the mussel bed |
-| every day | 12:11 | 13:14 | 13:35 | the store porch, far end | in for his dinner at the store |
-| every day | 13:35 | 16:03 | 17:34 | the wharf stage, near end | down the wharf to give Theresa a hand |
+| Monday | 12:11 | 13:14 | 13:35 | the store porch, far end | in for his dinner at the store |
+| Tuesday to Sunday | 12:05 | 13:07 | 13:26 | the store porch, far end | in for his dinner at the store |
+| Monday | 13:35 | 16:03 | 17:34 | the wharf stage, near end | down the wharf to give Theresa a hand |
+| Tuesday to Sunday | 13:26 | 14:36 | 14:59 | The Big Pot, the big table | a late bowl of soup |
+| Tuesday to Sunday | 14:59 | 16:29 | 17:34 | the wharf stage, near end | down the wharf to give Theresa a hand |
 | every day | 17:34 | 20:22 | 21:59 | the cream house step, his side | home for supper, on the step till dark |
 | every day | 21:59 | 22:01 | 05:59 | indoors, the cream house | in for the night |
 
