@@ -198,14 +198,17 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int brk = code.IndexOf("surfShoreBreak = smoothstep(thr - soft, thr + soft, churnShore);", System.StringComparison.Ordinal);
             Assert.That(even > 0 && even < brk, "the shore surf's churn is evened before it is thresholded");
             StringAssert.Contains("leftChurn = lerp(leftChurn, 0.5, saturate(_WashSurfEven));", code);
-            // The breaker beside a beach evens and calms by the shore share only: behind a bar and on the open sea
-            // (surfShore 0) its patches and lace are untouched.
-            StringAssert.Contains("if (surfShore > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfShore);", code);
-            int openEven = code.IndexOf("if (surfShore > 0.0) churn = lerp(", System.StringComparison.Ordinal);
+            // The breaker beside a beach evens and calms by the look it wears: the shore share, floored by
+            // _SurfShoreLook (the beach audit of 12-17, the one surf look; at 0 surfLook IS surfShore, so behind a bar
+            // and on the open sea its patches and lace are untouched, as before).
+            StringAssert.Contains("if (surfLook > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfLook);", code);
+            int openEven = code.IndexOf("if (surfLook > 0.0) churn = lerp(", System.StringComparison.Ordinal);
             int openThr = code.IndexOf("float field = saturate(churn + density * 0.75);", System.StringComparison.Ordinal);
             Assert.That(openEven > 0 && openEven < openThr, "the breaker's churn is evened before its threshold");
             StringAssert.Contains(
-                "if (surfShore > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfShore);", code);
+                "if (surfLook > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfLook);", code);
+            StringAssert.Contains("surfLook = max(surfShore, saturate(_SurfShoreLook));", code);
+            Assert.AreEqual(0f, FloatDefault(src, "_SurfShoreLook"), "the floor's default is the shore zone alone");
             // What the base sea ships: the owner tunes these on Water.mat.
             string mat = File.ReadAllText("Assets/_Project/Art/Materials/Water.mat", Encoding.UTF8).Replace("\r\n", "\n");
             StringAssert.Contains("\n    - _WashSurfEven: 0.7\n", mat);
@@ -241,7 +244,12 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("col.rgb = lerp(col.rgb, stormFoam, stormSheet * stormJoin * _FoamColor.a);", code);
             // join 0 is the older tint, bit-exact.
             StringAssert.Contains("if (_FoamSheetStorm.x <= 0.001)", code);
-            StringAssert.Contains("col.rgb += StormFoamLanes(worldXY, dt, t);", code);
+            // The hull footprint (water merge): both storm-lane reads are multiplied by HullFootprintKeep, which is
+            // exactly 1 while _HHHullFootprintCount is unset (no hull published), so join 0 stays the older tint.
+            StringAssert.Contains("float hullKeep = HullFootprintKeep(worldXY, _HullBreak.x, _SlowBow, contact, bowRipple);", code);
+            StringAssert.Contains("col.rgb += StormFoamLanes(worldXY, dt, t) * hullKeep;", code);
+            StringAssert.Contains("float stormAmount = StormFoamLaneAmount(worldXY, dt, t) * hullKeep;", code);
+            StringAssert.Contains("if (_HHHullFootprintCount < 0.5) return keep;", code);
         }
 
         [Test]
@@ -272,13 +280,19 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string swash = Body(code, "float BeachSwash(float2 worldXY, float depth, float t)");
             string rate = Body(code, "float BeachSwashBackwash01(float2 worldXY, float depth, float t)");
             foreach (string line in new[] {
-                "float alongCoord = dot(Pixelize(worldXY), tangent) * 0.35;",
+                "float desync = (SwashStretchNoise(worldXY, shore, depth) - 0.5)",
                 "float shoreward = haveShore ? (max(depth, 0.0) * _SwashWavelength) : 0.0;",
                 "float base = t * _SwashSpeed * 6.2831853 + shoreward;" })
             {
                 StringAssert.Contains(line, swash);
                 StringAssert.Contains(line, rate);
             }
+            // Read at the waterline straight up the shore: along the shore tangent the noise raced at every bend and drew teeth.
+            string stretch = Body(code, "float SwashStretchNoise(float2 worldXY, float2 shore, float depth)");
+            StringAssert.Contains("float up = min(max(depth, 0.0) / max(SeabedSlopeMag(worldXY), 0.02), 12.0);", stretch);
+            StringAssert.Contains("return ValueNoise(Pixelize(worldXY + shore * up) * 0.35 + float2(0.0, 11.3));", stretch);
+            StringAssert.DoesNotContain("tangent", swash);
+            StringAssert.DoesNotContain("tangent", rate);
             // d/dt of 0.7 sin(b) + 0.3 sin(b/2) is 0.7 cos(b) + 0.15 cos(b/2) (times the clock rate).
             StringAssert.Contains("cos(base + desync) * 0.7 + cos(base * 0.5 + desync * 1.7) * 0.15", rate);
         }

@@ -220,6 +220,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.IsFalse(WaterSurface.LeftFoamDrawn(-0.02f, 0f, 0.05f, reach, Blend, Cap, Secs, Op));
             // Beyond where the crest ever reached: dry sand.
             Assert.IsFalse(WaterSurface.LeftFoamDrawn(-0.32f, 0f, 0.05f, reach, Blend, Cap, Secs, Op));
+            // The first row inside the live edge, where the wet film is still under its cut: the foam covers it, or it runs
+            // as a dark ruled line between the foam and the water. Once the film shows, the water has it.
+            const float Film = 0.03f, FilmCut = 0.2f;
+            Assert.IsTrue(WaterSurface.LeftFoamDrawn(-0.045f, 0f, 0.05f, reach, Blend, Cap, Secs, Op, Film, FilmCut));
+            Assert.IsFalse(WaterSurface.LeftFoamDrawn(-0.045f, 0f, 0.05f, reach, Blend, Cap, Secs, Op), "no film, no extra row");
+            Assert.IsFalse(WaterSurface.LeftFoamDrawn(-0.02f, 0f, 0.05f, reach, Blend, Cap, Secs, Op, Film, FilmCut));
+            Assert.IsFalse(WaterSurface.LeftFoamDrawn(-0.045f, 0f, 0.05f, 0f, Blend, Cap, Secs, Op, Film, FilmCut), "no crest, no foam");
             // Either dial at 0, or a bore that does not own the edge: none.
             Assert.IsFalse(WaterSurface.LeftFoamDrawn(-0.2f, 0f, 0.05f, reach, Blend, Cap, 0f, Op));
             Assert.IsFalse(WaterSurface.LeftFoamDrawn(-0.2f, 0f, 0.05f, reach, Blend, Cap, Secs, 0f));
@@ -304,8 +311,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // shader are the shallows floor's explicit texture gradients.
             StringAssert.DoesNotContain("washGradM", src);
             StringAssert.DoesNotContain("ddx(washEdgeQ)", src);
-            Assert.AreEqual(1, Regex.Matches(src, @"\bddx\(").Count, "only the floor's ddx(worldXY)");
-            Assert.AreEqual(1, Regex.Matches(src, @"\bddy\(").Count, "only the floor's ddy(worldXY)");
+            // The open sea's art-cell snap (_ArtCellSnap, sixth pass) reads the lift's own screen step once, outside the wash:
+            // ddx/ddy(IN.cellLift). The wash still reads none.
+            Assert.AreEqual(2, Regex.Matches(src, @"\bddx\(").Count, "only the floor's ddx(worldXY) and the art cell's ddx(IN.cellLift)");
+            Assert.AreEqual(2, Regex.Matches(src, @"\bddy\(").Count, "only the floor's ddy(worldXY) and the art cell's ddy(IN.cellLift)");
+            StringAssert.Contains("float2 hhLiftD = float2(ddx(IN.cellLift), ddy(IN.cellLift));", src);
             Assert.AreEqual(0, Regex.Matches(src, @"\bfwidth\(").Count);
         }
 

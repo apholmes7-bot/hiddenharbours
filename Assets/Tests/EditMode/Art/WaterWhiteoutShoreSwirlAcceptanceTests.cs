@@ -110,6 +110,98 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Shader.SetGlobalVector("_MoonPhaseState", Vector4.zero);
         }
 
+        // ------------------------------------------------------------- boat trails offshore
+
+        static bool s_seaDrawnOnce;
+
+        /// <summary>
+        /// A boat's trail on open water is her own torn foam, whatever look the beach wears. The beach look is floored on
+        /// every pixel of the sea, and its residue read once took the trails with it: a fifth of their strength and
+        /// untorn, for every hull from the rowed dory to the dragger. Each case lays the trail that hull lays (her speed,
+        /// her half beam, rowed or under motor) and asks that the beach look leaves it alone.
+        /// </summary>
+        [TestCase("a dory, rowed", 2f, 0.7f, false)]
+        [TestCase("a skiff on a dry tank, at a crawl", 0.5f, 0.8f, true)]
+        [TestCase("an inflatable, fast", 6f, 0.9f, true)]
+        [TestCase("a small sailing boat", 2.2f, 0.9f, false)]
+        [TestCase("a lobster boat in the harbour", 1.5f, 1.8f, true)]
+        [TestCase("a dragger under way", 4.5f, 3f, true)]
+        public void ABoatsTrailOffshore_IsHerOwnFoam_WhateverTheBeachWears(string boat, float speed, float halfBeam, bool motor)
+        {
+            RequireAGraphicsDevice();
+            // A fresh editor builds the sea's shader on first use, and the first boat measured drew no trail at all.
+            // One sea is drawn and thrown away, so every boat is measured on the same footing.
+            if (!s_seaDrawnOnce)
+            {
+                using (var first = new SeaFrameScene(withShoreGradient: false)) { first.MakeStatic(); first.Render(); first.Render(); }
+                s_seaDrawnOnce = true;
+            }
+            using var scene = new SeaFrameScene(withShoreGradient: false);
+            Material mat = scene.WaterMat;
+            float wakeStrength = mat.GetFloat("_WakeFoamStrength"), beachLook = mat.GetFloat("_SurfShoreLook");
+            Assert.Greater(beachLook, 0f, "the shipped beach wears its look, or this proves nothing");
+            Apply(mat, At("trail", new Vector2(-2f, -3.5f), 0.25f, Color.white, 0.85f));
+            scene.MakeStatic();
+            mat.SetFloat("_WakeFoamStrength", wakeStrength);
+
+            // What she lays (FoamInjector's shipped knee 3, exponent 1 and 2.5 a second), steady astern of her.
+            HullWaveSettings waves = HullWaveSettings.Default;
+            float rate = FoamBuffer.Injection01(speed, 0f, 3f, 1f, 1f, 0.5f, 2.5f, 1f);
+            float half = HullWaveMath.TrailFoamRadius(halfBeam, true, in waves);
+            if (motor)
+            {
+                rate = HullWaveMath.MotorSlowTrail01(rate, speed, in waves);
+                half = HullWaveMath.MotorTrailRadius(half, speed, in waves);
+            }
+            float laid = Mathf.Clamp01(rate * 2.5f * 2f * half / speed);
+
+            const int cells = 256;
+            float extent = cells * FoamBuffer.CellSize;
+            var trail = new Texture2D(cells, cells, TextureFormat.RGFloat, false, true)
+                { hideFlags = HideFlags.HideAndDontSave, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            var px = new Color[cells * cells];
+            for (int y = 0; y < cells; y++)
+                for (int x = 0; x < cells; x++)
+                {
+                    float off = Mathf.Abs((x + 0.5f) * FoamBuffer.CellSize - extent * 0.5f);
+                    px[y * cells + x] = off <= half ? new Color(laid * FoamBuffer.Profile(off, half), rate, 0f, 0f) : Color.clear;
+                }
+            trail.SetPixels(px);
+            trail.Apply(false, false);
+            Texture wasTex = Shader.GetGlobalTexture("_HHFoamBufferTex");
+            Vector4 wasWorld = Shader.GetGlobalVector("_HHFoamBufferWorld");
+            try
+            {
+                WaveTrains trains = WaveMath.TrainsFrom(new Vector2(-2f, -3.5f), 0.25f, WaveFieldSettings.Default);
+                WaveTrain dominant = trains.Dominant;
+                WaveFieldBridge.PublishBreakerGlobals(in dominant, WaveFetchSettings.Default, BreakerSettings.Default);
+                Shader.SetGlobalTexture("_HHFoamBufferTex", trail);
+                float Drawn(float look)
+                {
+                    mat.SetFloat("_SurfShoreLook", look);
+                    Shader.SetGlobalVector("_HHFoamBufferWorld", Vector4.zero);
+                    Color[] sea = scene.Render();
+                    Shader.SetGlobalVector("_HHFoamBufferWorld", new Vector4(-extent * 0.5f, -extent * 0.5f, extent, 1f / extent));
+                    Color[] with = scene.Render();
+                    double sum = 0;
+                    for (int i = 0; i < sea.Length; i++) sum += Mathf.Abs(Luma(with[i]) - Luma(sea[i]));   // old foam is darker than new, and still foam
+                    return (float)(sum / sea.Length);
+                }
+                float own = Drawn(0f), worn = Drawn(beachLook);
+                Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                    "[trail] {0}: laid {1:F2} over {2:F2} m; drawn {3:F5} alone, {4:F5} under the beach look", boat, laid, half * 2f, own, worn));
+                Assert.Greater(own, 1e-4f, boat + ": her trail does not show at all, so the comparison is empty");
+                Assert.AreEqual(own, worn, own * 0.05f, boat + ": the beach's look changed her trail on open water");
+            }
+            finally
+            {
+                WaveFieldBridge.PublishBreakersOff();
+                Shader.SetGlobalTexture("_HHFoamBufferTex", wasTex);
+                Shader.SetGlobalVector("_HHFoamBufferWorld", wasWorld);
+                Object.DestroyImmediate(trail);
+            }
+        }
+
         // ------------------------------------------------------------- the sea publisher
 
         /// <summary>Publish the field for a game time through the production packing — phases
@@ -494,19 +586,32 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Apply(mat, c);
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 1f, 1f));   // back to the moon-up state the legacy arm was measured in
 
-            // LEGACY (sabotage the same assert): _CloudMoonlitVis = 1 is the exact pre-fix
-            // full-strength night share — the veil magnitude.
+            // Check the moon gate on the shipped clouds first. Restoring only the
+            // night share on today's faint clouds cannot reproduce the old veil.
             mat.SetFloat("_CloudMoonlitVis", 1f);
+            float ungated = CloudImprint(scene, mat, c, "ungated");
+            Assert.Greater(ungated, moonUp * 1.5f,
+                "the moon gate must still suppress the night share on the shipped clouds");
+
+            // The absolute sabotage bar was measured at the original 0.5 cloud
+            // strength. Restore that input for the historical control alone.
+            mat.SetFloat("_CloudStrength", 0.5f);
             float legacyVeil = CloudImprint(scene, mat, c, "legacy_veil");
             Debug.Log($"[white-out] dusk cloud imprint: moonDown {moonDown:F4}, moonUp {moonUp:F4}, " +
-                      $"legacy veil {legacyVeil:F4}, sun down {sunDown:F4}");
+                      $"ungated {ungated:F4}, legacy veil {legacyVeil:F4}, sun down {sunDown:F4}");
 
             // #1349 ("no moon or stars while the sun is up") moves the clouds' share into the DAY
             // bucket while the sun is above _NightSunCutoff, so at this frame's sun elevation (0.06)
             // a moonless dusk now carries a day-sky cloud reflection: 0.0244 to 0.0252 measured across
             // runs on 2026-11-24 (it was under 0.01 before #1349). The bar bounds that look with an
             // 11-15 % margin; the legacy full-strength night share (0.066-0.068) still trips it.
-            Assert.Less(moonDown, 0.028f,
+            // 2026-12-25: the shipped clouds are fainter now (_CloudStrength 0.15, was 0.5) and a moonless dusk measured
+            // 0.0104 to 0.0130 by the clouds of the moment, so 0.028 could no longer see a veil. The bar follows the clouds down to 0.015, and the same
+            // clouds without the moon gate must still stand above it.
+            Assert.Greater(ungated, 0.015f,
+                $"SABOTAGE NOT DETECTED — the shipped clouds without the moon gate ({ungated:F4}) do not exceed the " +
+                "moonless-dusk bar, so that bar cannot see a veil at the strength the sea wears.");
+            Assert.Less(moonDown, 0.015f,
                 $"on a MOONLESS dusk the cloud share painted a {moonDown:F4} mean-|ΔL| veil over " +
                 "the sea, above the day-sky reflection #1349 chose (~0.025) — unlit clouds must not " +
                 "glow (the 2026-07-23 white-veil defect).");
@@ -526,19 +631,31 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         /// <summary>The clouds' imprint = |sky content on − off| (with moon/stars/sun glitter
-        /// zeroed, the difference IS the clouds), measured as mean |ΔL| over the frame.</summary>
+        /// zeroed, the difference IS the clouds), measured as mean |ΔL| over the frame. In EDIT mode the
+        /// shader clock is REAL time, so one look reads whichever clouds happen to be overhead; the mean of
+        /// eight looks, each one frame width further along the drift, reads the sky and not the moment.</summary>
         static float CloudImprint(SeaFrameScene scene, Material mat, in SeaCondition c, string tag)
         {
-            mat.SetFloat("_SkyReflectionStrength", 0.7f);   // the shipped master
-            Color[] on = scene.Render();
-            mat.SetFloat("_SkyReflectionStrength", 0f);
-            Color[] off = scene.Render();
-            mat.SetFloat("_SkyReflectionStrength", 0.7f);
+            const int looks = 8;
+            const float frameWidth = 2f * ViewHalfHeightMeters * FrameW / FrameH;
+            float drift = mat.GetFloat("_CloudDriftSpeed");
             double sum = 0;
-            for (int i = 0; i < on.Length; i++)
-                sum += Mathf.Abs(Luma(on[i]) - Luma(off[i]));
-            DumpPng($"clouds_{tag}_on", on, c.DayNightTint);
-            return (float)(sum / on.Length);
+            int count = 0;
+            for (int look = 0; look < looks; look++)
+            {
+                mat.SetFloat("_CloudDriftSpeed", look * frameWidth / Time.realtimeSinceStartup);   // the shader reads speed x clock
+                mat.SetFloat("_SkyReflectionStrength", 0.7f);   // the shipped master
+                Color[] on = scene.Render();
+                mat.SetFloat("_SkyReflectionStrength", 0f);
+                Color[] off = scene.Render();
+                for (int i = 0; i < on.Length; i++)
+                    sum += Mathf.Abs(Luma(on[i]) - Luma(off[i]));
+                count += on.Length;
+                if (look == 0) DumpPng($"clouds_{tag}_on", on, c.DayNightTint);
+            }
+            mat.SetFloat("_SkyReflectionStrength", 0.7f);
+            mat.SetFloat("_CloudDriftSpeed", drift);
+            return (float)(sum / count);
         }
 
         /// <summary>

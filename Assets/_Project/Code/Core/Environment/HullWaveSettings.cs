@@ -269,6 +269,21 @@ namespace HiddenHarbours.Core
                  "much of the wave at a spot is her V, so a rowed hull's rings keep LowLightGain exactly. Noon " +
                  "is untouched either way.")]
         [Range(0f, 6f)] public float MotorVLowLightGain;
+        [Tooltip("A hull under motor or sail at harbour speed: the least crest height (m) her V is raised to by " +
+                 "MotorVSlowFullSpeed, rising as the square root of her way above MinSpeed. Her crest by length and speed alone (HeightPerMetreLength) is only " +
+                 "millimetres on a long hull below about 1.5 m/s, so she crept through the harbour leaving no mark. " +
+                 "Zero at MinSpeed, so she lays nothing at rest; above the speed where her own crest is higher " +
+                 "this does nothing, so her wake at speed is unchanged. 0 = off. A rowed hull is never touched.")]
+        [Range(0f, 0.2f)] public float MotorVSlowCrestMetres;
+        [Tooltip("The speed (m/s) at which MotorVSlowCrestMetres is reached in full; it rises from MinSpeed.")]
+        [Range(0.35f, 4f)] public float MotorVSlowFullSpeed;
+        [Tooltip("A hull under motor or sail at harbour speed: the least rate (0..1, the same scale as speed over " +
+                 "the injector's wake knee) her stern lays its trail at once she makes MotorVSlowTrailFullSpeed, " +
+                 "eased in from rest. Keep it at or below MotorVSlowTrailFullSpeed over the wake knee (3 m/s) so the " +
+                 "trail at speed is unchanged. 0 = off. A rowed hull is never touched.")]
+        [Range(0f, 1f)] public float MotorVSlowTrail;
+        [Tooltip("Speed (m/s) at which the motor trail reaches its full rate and width. Slow prop wash is narrower.")]
+        [Range(0.1f, 4f)] public float MotorVSlowTrailFullSpeed;
 
         public static HullWaveSettings Default => new HullWaveSettings
         {
@@ -352,6 +367,10 @@ namespace HiddenHarbours.Core
             MotorVBowSourceShare = 0.5f,
             MotorVTrailFoamScale = 0.5f,
             MotorVLowLightGain = 0.5f,
+            MotorVSlowCrestMetres = 0.12f,
+            MotorVSlowFullSpeed = 3f,
+            MotorVSlowTrail = 0.5f,
+            MotorVSlowTrailFullSpeed = 1.5f,
         };
     }
 }

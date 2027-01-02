@@ -86,6 +86,50 @@ namespace HiddenHarbours.Art
                 ? HullSunShadowMath.WaterAlphaScale(sunElevation, true, lowSunAlpha, fullSunElevation) * Mathf.Clamp01(waterAlpha)
                 : 1f;
 
+        // DayNightMath.ShadowStrength divided by sun height isolates weather without mistaking
+        // a low sun for cloud. Local rain can darken the sky further. Applied only on still water.
+        public static float PondReduction(float relief, float weather, float elevation, float strength, float rain)
+        {
+            if (elevation <= 0f || strength <= 0f) return 0f;
+            float lift = Mathf.Clamp01(relief);
+            if (weather <= 0f) return lift;
+            float clear = Mathf.Min(Mathf.Clamp01(strength / elevation), 1f - Mathf.Clamp01(rain));
+            return 1f - (1f - lift) * Mathf.Pow(clear, weather);
+        }
+
+        // Compress the rake more than the crown width and leave the foot fixed.
+        public static Matrix4x4 CanopyProjection(Vector3 foot, float reach)
+        {
+            float scale = Mathf.Clamp01(reach);
+            return Matrix4x4.Translate(foot) * Matrix4x4.Scale(new Vector3(Mathf.Sqrt(scale), scale, 1f))
+                * Matrix4x4.Translate(-foot);
+        }
+
+        // One linear channel immediately before the visible sprite multiply. The R8 masks
+        // measure red loss, including overlap. Only one caster passes the visible stencil.
+        public static float PondChannel(float water, float column, float relief, float reduction,
+            float channelLoss, float redLoss, float artLoss, float screenLoss,
+            float stillLevel = 0f, float springHigh = 0f, float creekKeep = 0f,
+            float rain = 0f, float rainKeep = 0f, float reach = 0f, float localLoss = 0f)
+        {
+            bool creek = creekKeep > 0f && springHigh > 0f && stillLevel <= springHigh;
+            if (reduction <= 0f && !(creek && redLoss > 0f)) return water;
+            float full = Mathf.Max(redLoss, 1e-6f);
+            float cast = Mathf.Clamp01(artLoss / full);
+            float shade = channelLoss * (cast * (1f - reduction));
+            float floorShare = Mathf.Min(column, water) * Mathf.Clamp01(relief);
+            float loss = shade * (water - floorShare);
+            if (creek) loss = channelLoss * (cast * Mathf.Clamp01(creekKeep)) * water;
+            else if (rainKeep > 0f && reach > 0f && rain > 0f)
+            {
+                float canopy = Mathf.Clamp01(localLoss / full);
+                float keep = Mathf.Min(Mathf.Sqrt(Mathf.Clamp01(rain)), Mathf.Clamp01(rainKeep));
+                loss = Mathf.Max(loss, channelLoss * (canopy * keep) * water);
+            }
+            float screen = channelLoss * Mathf.Clamp01(screenLoss / full);
+            return (water - loss) / Mathf.Max(1f - screen, 1e-6f);
+        }
+
         /// <summary>The breakup published to the shader: the profile's on water, 0 (a solid shade) on land.</summary>
         public static float Breakup(bool overWater, float breakup) => overWater ? Mathf.Clamp01(breakup) : 0f;
 

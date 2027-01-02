@@ -563,8 +563,16 @@ namespace HiddenHarbours.Art
                 _baseFlow = _renderer.sharedMaterial.GetFloat(IdFlow);
         }
 
+        private static readonly System.Collections.Generic.List<WaterSurface> s_Live = new System.Collections.Generic.List<WaterSurface>();
+
+        /// <summary>The sea that came in last of those shown now, or null: while one region leaves and the next comes in there
+        /// are two, and the next one's is the sea to go by.</summary>
+        internal static WaterSurface Newest => s_Live.Count > 0 ? s_Live[s_Live.Count - 1] : null;
+
         private void OnEnable()
         {
+            s_Live.Remove(this);
+            s_Live.Add(this);
             // Subscribe BEFORE the bake, never after. A terrain that registers between the bake and the
             // subscription would be missed by both, and that half-frame is exactly the window this is
             // here to close — the whole failure is a registration arriving at a moment nobody is looking.
@@ -600,6 +608,7 @@ namespace HiddenHarbours.Art
 
         private void OnDisable()
         {
+            s_Live.Remove(this);
             // A STATIC event: an un-hooked subscriber outlives its own GameObject and re-bakes into a
             // destroyed renderer on the next region hop.
             GameServices.TidalTerrainChanged -= OnTidalTerrainChanged;
@@ -2529,8 +2538,8 @@ namespace HiddenHarbours.Art
         /// no height map — the shader's <c>ShoreDir == 0</c>) the travelling term drops out and it degrades to a
         /// gentle time-only pulse.
         /// </para>
-        /// The along-shore DESYNC comes from <paramref name="alongShoreNoise01"/> — a 0..1 value-noise sample the
-        /// shader draws along the shore TANGENT (GPU-only, so passed in here, the same way the old twin took its
+        /// The DESYNC comes from <paramref name="alongShoreNoise01"/> — a 0..1 value-noise sample the
+        /// shader reads at the WATERLINE straight up the shore (GPU-only, so passed in here, the same way the old twin took its
         /// along-shore term) — mapped to a phase offset scaled by <paramref name="alongShoreVary"/>
         /// (<c>_SwashAlongShoreVary</c>): <c>(sample−0.5)·vary·2π</c>. It nudges neighbouring stretches slightly
         /// out of phase without a fixed travel direction.
@@ -2708,15 +2717,24 @@ namespace HiddenHarbours.Art
         /// the drawn-edge law at that crest's peak) but the live edge (<paramref name="liveRunUpMeters"/>) has drained
         /// from. It keeps that crest's foam, fading in place, instead of the edge's foam riding back to the sea.
         /// Off when either dial is 0 or the bore does not own the edge. Pure function of time: no history.
+        /// With a wet film (<paramref name="filmMeters"/>) it also covers the row where the film is under its cut.
         /// </summary>
         public static bool LeftFoamDrawn(float depth, float cosmeticShift, float liveRunUpMeters,
                                          float leftReachMeters, float blend01, float maxShift,
-                                         float leftFoamSeconds, float leftFoamOpacity)
+                                         float leftFoamSeconds, float leftFoamOpacity,
+                                         float filmMeters = 0f, float filmCut = 0f)
         {
             if (leftFoamOpacity <= 0.001f || leftFoamSeconds <= 0.001f || blend01 <= 0f || leftReachMeters <= 0f)
                 return false;
-            bool drained = depth + DrawnEdgeShift(cosmeticShift, liveRunUpMeters, blend01, maxShift) < 0f;
+            float inside = depth + DrawnEdgeShift(cosmeticShift, liveRunUpMeters, blend01, maxShift);
+            bool drained = inside < 0f || (filmMeters > 0f && FilmShare01(inside, filmMeters) < filmCut);
             return drained && depth + DrawnEdgeShift(cosmeticShift, leftReachMeters, blend01, maxShift) >= 0f;
+        }
+
+        static float FilmShare01(float inside, float filmMeters)
+        {
+            float x = Mathf.Clamp01(inside / filmMeters);
+            return x * x * (3f - 2f * x);
         }
 
         /// <summary>
@@ -2928,6 +2946,440 @@ namespace HiddenHarbours.Art
         /// </summary>
         public static float ShoreLip01(float lip, float shoreBreak, float shoreSurf)
             => Mathf.Clamp01(lip) * Mathf.Lerp(1f, Mathf.Clamp01(shoreBreak), Mathf.Clamp01(shoreSurf));
+
+        /// <summary>
+        /// (the beach audit of 12-17, the straight cut across the band) <b>The one surf look</b> — the shader's
+        /// <c>surfLook</c>: the shore zone's share floored by <paramref name="lookFloor"/> (<c>_SurfShoreLook</c>), so
+        /// the shore surf's look is worn by every breaker and the two looks cannot meet on a seam. 0 = the share.
+        /// </summary>
+        public static float ShoreSurfLook01(float shoreShare, float lookFloor)
+            => Mathf.Max(shoreShare, Mathf.Clamp01(lookFloor));
+
+        /// <summary>
+        /// (the beach audit of 12-17, one flat white veil) The shore surf's clock as a pixel reads it — the shader's
+        /// <c>ageRead</c>: seconds since its sheet's front passed, offset by the raw churn (low churn reads older, by up
+        /// to half the fresh time), so the lip's back edge and each drain step tear instead of ruling a line.
+        /// </summary>
+        public static float ShoreSurfAgeRead(float frontAgeSeconds, float churnRead, float freshSeconds)
+            => frontAgeSeconds + (0.5f - churnRead) * freshSeconds;
+
+        /// <summary>How fresh the shore surf still draws — the shader's <c>surfFresh</c>: 1 at its front, 0 by
+        /// <paramref name="freshSeconds"/> of read age (a smoothstep). 0 seconds = never fresh (the law is off).</summary>
+        public static float ShoreSurfFresh01(float ageRead, float freshSeconds)
+            => freshSeconds <= 0f ? 0f : 1f - HlslSmoothStep(0f, freshSeconds, ageRead);
+
+        /// <summary>
+        /// The share of its weight the shore surf keeps in the water — the shader's <c>surfAgedShare</c>: 1 while fresh,
+        /// <paramref name="olderShare"/> once the fresh time is past, then falling on by exp(-age / drainSeconds), so
+        /// through the shore's tone ladder it steps from the top tone to the edge tone and drains to bare water.
+        /// </summary>
+        public static float ShoreSurfAgedShare01(float ageRead, float freshSeconds, float olderShare, float drainSeconds)
+        {
+            float fresh = ShoreSurfFresh01(ageRead, freshSeconds);
+            float older = Mathf.Clamp01(olderShare) * Mathf.Exp(-Mathf.Max(ageRead - freshSeconds, 0f) / Mathf.Max(drainSeconds, 1e-3f));
+            return Mathf.Lerp(older, 1f, fresh);
+        }
+
+        /// <summary>The cap the fresh lip may reach — the shader's <c>freshCap</c>: <paramref name="maxCover"/> raised
+        /// toward <paramref name="freshCap"/> (never below the cap) by how fresh the shore surf is here.</summary>
+        public static float ShoreSurfFreshCap(float maxCover, float freshCap, float fresh01)
+        {
+            float cap = Mathf.Clamp01(maxCover);
+            return Mathf.Lerp(cap, Mathf.Max(Mathf.Clamp01(freshCap), cap), Mathf.Clamp01(fresh01));
+        }
+
+        /// <summary>(the beach audit of 12-17: the solid white band was the lip) The lip band's width under the
+        /// surf look — the shader's <c>lipWidth</c>: <paramref name="lipWidth"/> (floored at 0.05 m) times
+        /// <paramref name="widthShare"/> (floored at 0.05) by <paramref name="look01"/>. A share of 1 = as wide.</summary>
+        /// <remarks>Second pass: the share is taken by the look worn OFF the beach, <paramref name="look01"/> less
+        /// <paramref name="shore01"/>, so beside a beach the lip keeps its whole width before
+        /// <see cref="ShoreSurfBankWidth"/> applies the local shallow-bank limit.</remarks>
+        public static float ShoreSurfLipWidth(float lipWidth, float widthShare, float look01, float shore01)
+            => Mathf.Max(lipWidth, 0.05f) * Mathf.Lerp(1f, Mathf.Max(widthShare, 0.05f), Mathf.Clamp01(look01 - shore01));
+
+        /// <summary>Limit the wash stroke by the larger height change along the beach relative to the rise inland.</summary>
+        public static float WashBendCap01(float elevation, float left, float right, float slope, float slopeFloor, Vector4 bend,
+                                          float startTurn = 0f, float across = 0f, float edgeTone = 1f, float farRise = 0f)
+        {
+            if (bend.x <= 0f) return 1f;
+            float rise = Mathf.Max(Mathf.Abs(left - elevation), Mathf.Abs(right - elevation));
+            float turn = rise / Mathf.Max(bend.x * Mathf.Max(slope, Mathf.Clamp01(slopeFloor)), 1e-3f);
+            float cap = turn < bend.y ? 1f : turn < bend.z ? Mathf.Clamp01(bend.w) : 0f;
+            if (startTurn > 0f && cap > 0f && bend.z > startTurn)
+            {
+                float farTurn = farRise / Mathf.Max(2f * bend.x * Mathf.Max(slope, Mathf.Clamp01(slopeFloor)), 1e-3f);
+                float remaining = Mathf.Clamp01((bend.z - Mathf.Max(turn, farTurn)) / (bend.z - startTurn));
+                if (remaining >= 1f) return cap;
+                if (across >= remaining) return 0f;
+                if (across >= remaining * remaining) return Mathf.Min(cap, Mathf.Clamp01(edgeTone));
+            }
+            return cap;
+        }
+
+        /// <summary>The upper half of the rise from chart datum to full high wash on an active run-up.</summary>
+        public static float HighWashShare01(float level, float boreEdgeBlend, Vector4 high)
+            => high.x > 0f && high.y > 0f && boreEdgeBlend > 0f ? HlslSmoothStep(0.5f * high.x, high.x, level) : 0f;
+
+        /// <summary>Reduce churn before the drain steps using the crest's fixed reach on the sand.</summary>
+        public static float HighWashChurn01(float churn, float depth, float crestQ, float patch, float share, Vector4 high)
+        {
+            if (share <= 0f || high.z <= 0f) return churn;
+            float gap = 1f - patch;
+            float loss = share * high.z * gap * gap;
+            return Mathf.Max(0f, churn - loss * Mathf.Clamp01(-depth / Mathf.Max(crestQ - depth, 1e-4f)));
+        }
+
+        /// <summary>Age of a surviving wash stroke before the shared sheet tear and palette walk.</summary>
+        public static float HighWashLipAge01(float age, float patch, float drain, float across, float edgeCut,
+                                             float whiteHold, float share, Vector4 high)
+            => share > 0f && high.w > 0f && 0.5f * (patch + drain) >= Mathf.Lerp(1f, high.w, share) + across * edgeCut
+                ? Mathf.Min(age, Mathf.Clamp01(whiteHold)) : age;
+
+        /// <summary>Fraction across the drawn stroke from its inset towards the water.</summary>
+        public static float WashLineAcross01(float edgeQ, float inset, float depth, float landDepth)
+            => Mathf.Clamp01((edgeQ - inset) / Mathf.Max(depth - landDepth, 1e-4f));
+
+        /// <summary>Measure the water over the higher of the two seabed samples diagonally offshore.</summary>
+        public static float ShoreSurfBank01(float waterLevel, float left, float right, Vector2 groundDir, float look, Vector4 bank)
+        {
+            if (bank.x <= 0f || look <= 0f || groundDir.sqrMagnitude < 1e-6f) return 0f;
+            float bankDepth = waterLevel - Mathf.Max(left, right);
+            float clearDepth = Mathf.Max(bank.y, 1e-3f);
+            return look * (1f - HlslSmoothStep(0.5f * clearDepth, clearDepth, bankDepth));
+        }
+
+        /// <summary>Apply the bank opening to each crest before the left foam's drain cuts.</summary>
+        public static float LeftFoamBankChurn01(float churn, float bank01, float opening,
+                                                Vector4 taper = default, float backDepth = 0f, float clearDepth = 0f)
+        {
+            float cut = bank01 * Mathf.Clamp01(opening);
+            if (cut > 0f && taper.y > 0f && taper.z > 0f)
+                // Reach full recovery at the same half-clear depth where ShoreSurfBank01 starts fading the bank.
+                cut *= 1f - Mathf.Clamp01(taper.y) * HlslSmoothStep(0f, 0.5f * Mathf.Max(clearDepth, 1e-3f), backDepth);
+            return cut > 0f ? Mathf.Clamp01((churn - cut) / Mathf.Max(1f - cut, 1e-3f)) : churn;
+        }
+
+        public static float ShoreSurfBankWidth(float width, float fullWidth, float bank01, float widthShare)
+            => Mathf.Lerp(width, Mathf.Min(width, Mathf.Max(fullWidth, 0.05f) * Mathf.Max(widthShare, 0.05f)), bank01);
+
+        /// <summary>Open the lip from both margins. Over water the taper adds one thin interval before
+        /// the edge tone. Use the distance between the two unit normals and the sheet's drain sample.</summary>
+        public static float ShoreSurfBankCut(float cut, float behind, float bank01, float opening, float edgeInterval,
+                                             out float bankWhite, float lipCutFloor = 0f, float depth = 0f,
+                                             float normalDistance = 0f, float drainField = 0.5f)
+        {
+            bankWhite = 0f;
+            if (bank01 <= 0f || opening <= 0f) return cut;
+            float margin = Mathf.Abs(2f * behind - 1f);
+            float bankCut = Mathf.Clamp01(opening) * (1f + margin);
+            if (lipCutFloor > 0f && depth > 0f)
+            {
+                float tornCut = Mathf.Clamp01(lipCutFloor) * (1f + margin + normalDistance);
+                // Centre the 0..1 drain field on its neutral midpoint so 0.5 leaves tornCut unchanged.
+                bankCut = Mathf.Max(bankCut, tornCut + (0.5f - drainField));
+            }
+            bankWhite = bank01 * (bankCut + Mathf.Clamp01(edgeInterval));
+            if (lipCutFloor > 0f && depth > 0f) bankWhite += bank01 * Mathf.Clamp01(edgeInterval);
+            return Mathf.Lerp(cut, Mathf.Max(cut, bankCut), bank01);
+        }
+
+        /// <summary>The shore lip's own tear — the shader's <c>surfLipTear</c>: the churn before its evening, evened
+        /// only by <paramref name="even"/> times one less <paramref name="tear"/>, thresholded like the break.
+        /// 1 = the lip whole there.</summary>
+        public static float ShoreSurfLipTear01(float churnRead, float even, float tear, float threshold, float soft)
+        {
+            float s = Mathf.Max(soft, 1e-3f);
+            float thr = Mathf.Clamp01(threshold);
+            return HlslSmoothStep(thr - s, thr + s,
+                                  Mathf.Lerp(churnRead, 0.5f, Mathf.Clamp01(even) * (1f - Mathf.Clamp01(tear))));
+        }
+
+        /// <summary>(the blind verdict of 12-17: round soft holes, an even veil behind) Where in the lip a pixel stands —
+        /// the shader's <c>surfLipBehind</c>: 0 at the leading (shoreward) edge of the band centred
+        /// <paramref name="throwM"/> past the break line, 1 at its back edge.</summary>
+        public static float ShoreSurfLipBehind01(float lipAgeM, float throwM, float lipWidth)
+            => Mathf.Clamp01((throwM + lipWidth - lipAgeM) / (2f * lipWidth));
+
+        /// <summary>The shore surf's opening field — the shader's <c>openField</c>: the churn as read, ragged by the
+        /// finer second read at <paramref name="rag"/>.</summary>
+        public static float ShoreSurfOpenField(float churnRead, float ragRead, float rag)
+            => Mathf.Lerp(churnRead, ragRead, Mathf.Clamp01(rag));
+
+        /// <summary>The shore surf's opening threshold — the shader's <c>lipThr</c> / <c>sheetThr</c>. In the lip
+        /// (<paramref name="inLip"/>) it grows from <paramref name="front"/> to <paramref name="back"/> by
+        /// <paramref name="behind01"/>; in the sheet from <paramref name="front"/> while fresh to the oldest
+        /// <paramref name="oldest"/> (never below front) as the aged share falls from 1. The field at or above it
+        /// stays foam. For the lip, apply <see cref="ShoreSurfBankCut"/> to this threshold before the step.</summary>
+        public static float ShoreSurfOpenThreshold(bool inLip, float front, float back, float oldest,
+                                                   float behind01, float agedShare)
+            => inLip
+                ? Mathf.Lerp(Mathf.Clamp01(front), Mathf.Clamp01(back), behind01)
+                : Mathf.Lerp(Mathf.Clamp01(front), Mathf.Max(Mathf.Clamp01(oldest), Mathf.Clamp01(front)),
+                             1f - Mathf.Clamp01(agedShare));
+
+        /// <summary>Resolve the lip's position within a march step at the outer contour's speed.
+        /// The caller supplies the floored ground slope and the shore look share. Water only.</summary>
+        public static float ShoreSurfLipAgeM(float anatomyAge, float throwM, float depth, float gateDepth,
+                                             float outerM, float slope, float ageM, float stepMetres,
+                                             float beat, float look, Vector4 travel)
+        {
+            if (travel.x <= 0f || depth <= 0f || beat <= 0.001f || look <= 0f) return anatomyAge;
+            float stepM = Mathf.Max(stepMetres, 0.05f);
+            float withinM = (outerM - gateDepth) / Mathf.Max(slope, 1e-3f) - ageM;
+            float inner = Mathf.Lerp(1f, Mathf.Clamp01(travel.w), Mathf.Clamp01(ageM / stepM));
+            float resolvedM = Mathf.Clamp(withinM, 0f, stepM);
+            float agreement = Mathf.Clamp01(1f - Mathf.Abs(withinM - resolvedM) / stepM);
+            float speedRatio = Mathf.Sqrt(Mathf.Max(outerM, 0.02f) / Mathf.Max(depth, 0.02f));
+            float offsetM = resolvedM - Mathf.Clamp01(travel.y) * stepM;
+            float distanceM = anatomyAge * speedRatio + offsetM - throwM;
+            return Mathf.Lerp(anatomyAge, throwM + distanceM * Mathf.Max(travel.z, 0.05f),
+                              Mathf.Clamp01(travel.x) * beat * look * inner * agreement);
+        }
+
+        /// <summary>Metres out from the still line over which the flooded sand's cut still thins the incoming breaker's
+        /// white, on a stretch whose wash lobe is <paramref name="lobe01"/> of the widest: none in a lobe's heart, the most
+        /// in a gap, less on a flat shore (short metres) and on a steep one (a narrow break). A dial at 0 = 0.</summary>
+        public static float ShoreSurfLipStandM(float bendM, float lobe01, float slope, float slopeFloor, float behind)
+        {
+            float steep = slope / Mathf.Max(Mathf.Clamp01(slopeFloor), 1e-3f);
+            return 2f * Mathf.Max(bendM, 0f) * (1f - Mathf.Clamp01(lobe01)) * Mathf.Min(steep, 1f / Mathf.Max(steep, 1e-3f))
+                 * (1.5f - behind);
+        }
+
+        /// <summary>That cut's share in the water: whole at the still line, gone <paramref name="standM"/> metres out.</summary>
+        public static float ShoreSurfLipStand01(float shoreX, float standM)
+            => standM > 0f && shoreX < standM ? 1f - HlslSmoothStep(0f, standM, shoreX) : 0f;
+
+        /// <summary>On the water side drain the lip carried across a reset within the shore join, and the incoming one
+        /// within <paramref name="standM"/> metres of the still line (<see cref="ShoreSurfLipStandM"/>; 0 = it keeps its
+        /// full lip). The larger of the two.</summary>
+        public static float ShoreSurfLipRelease01(float depth, bool lipOnly, float shoreX, float reach,
+                                                  float age, float build, float standM = 0f)
+            => depth <= 0f ? 1f : Mathf.Max(ShoreSurfLipStand01(shoreX, standM), lipOnly && shoreX < reach && build > 0f
+                ? HlslSmoothStep(0f, build, age) * (1f - HlslSmoothStep(0f, reach, shoreX)) : 0f);
+
+        /// <summary>Cap the projected lip on flooded sand with the drainage field. The caller supplies
+        /// the lip after its opening and tone cuts, on a beating shore with drain patches enabled.
+        /// <paramref name="bareShare"/> is the bare cut's own share where the incoming lip stands off the still line (the
+        /// square of its release, so it notches the edge and opens no spots behind it); below 0 = the release.</summary>
+        public static float ShoreSurfSandLip01(float lip, float strength, float field, float behind, float beach,
+                                               Vector4 drain, Vector4 tones, float release, float bareShare = -1f)
+        {
+            if (bareShare < 0f) bareShare = release;
+            if (drain.x <= 0f || lip <= 0f) return lip;
+            float cut = drain.x + Mathf.Max(drain.y, 0f) * behind + Mathf.Max(drain.z, 0f) * beach;
+            float edge = Mathf.Clamp01(drain.w);
+            float sandTone = release < 1f && field >= release ? 1f
+                           : field < bareShare * cut ? 0f
+                           : field < release * (cut + Mathf.Clamp01(tones.z))
+                           ? Mathf.Min(edge, Mathf.Clamp01(tones.w)) : edge;
+            return Mathf.Min(lip, strength * sandTone);
+        }
+
+        /// <summary>Join the approaching lip to its sand position at the still waterline.</summary>
+        public static float ShoreSurfLipJoinM(float lipAge, float anatomyAge, float throwM, float shoreX,
+                                               float shore, float reach)
+            => reach > 0f && lipAge > throwM
+                ? Mathf.Lerp(lipAge, Mathf.Clamp(anatomyAge, throwM, lipAge),
+                             shore * (1f - HlslSmoothStep(0f, reach, shoreX))) : lipAge;
+
+        /// <summary>First march boundary on the shore normal. The caller supplies the floored slope
+        /// used by ShoreSurfLipAgeM and enables this step only for a positive _SurfJoin.z.</summary>
+        public static float ShoreSurfJoinStep01(float outer, float gateDepth, float slope, float stepMetres, float shore)
+        {
+            float rise = Mathf.Max(slope, 1e-3f) * Mathf.Max(stepMetres, 0.05f);
+            return shore * Mathf.Clamp01(1f - Mathf.Abs((outer - gateDepth) / rise - 1f));
+        }
+
+        /// <summary>Keep the still line and the leading half of the outer tap clear of the join cut.
+        /// Carry the cut across the tap boundary behind the travelling lip's centre.</summary>
+        public static float ShoreSurfJoinBack01(float share, float step, float shoreX, float ageM, float stepMetres, float behind)
+        {
+            float stepM = Mathf.Max(stepMetres, 0.05f);
+            float trailing = Mathf.Clamp01(4f * (behind - 0.5f));
+            return Mathf.Clamp01(share) * step * Mathf.Clamp01(shoreX / stepM)
+                 * Mathf.Max(Mathf.Clamp01(2f * ageM / stepM), trailing);
+        }
+
+        public static float ShoreSurfJoinTrail01(float trail, float back) => Mathf.Max(trail, back);
+
+        public static float ShoreResidueReachM(float metres, float share, float step, float field, float look)
+            => Mathf.Max(metres, 0f) * Mathf.Clamp01(share) * step * field * Mathf.Clamp01(look);
+
+        /// <summary>Weight of the lip in the composite after the shore cover cap.</summary>
+        public static float ShoreSurfJoinLip01(float lip, float alpha, float capScale, float beach, float shoreSurf)
+            => lip * alpha * Mathf.Lerp(1f, capScale, Mathf.Max(beach, shoreSurf));
+
+        /// <summary>Use the capped lip weight from ShoreSurfJoinLip01 and the toned residue coverage.</summary>
+        public static float ShoreResidueOverLip(float cover, float lip, float share, float look)
+        {
+            float topUp = Mathf.Clamp01((cover - lip) / Mathf.Max(1f - lip, 1e-3f));
+            return Mathf.Lerp(cover, topUp, Mathf.Clamp01(share) * look);
+        }
+
+        public static float ShoreResidueJoinCover(float cover, float field, float weight, float localShare)
+            => cover * (1f + Mathf.Clamp01(localShare) * field * weight);
+
+        /// <summary>Share remaining in the newest freshness interval of the local wash tent.</summary>
+        public static float ShoreDepositShare01(float localFresh, float tones)
+            => Mathf.Clamp01(1f - (1f - Mathf.Clamp01(localFresh)) * Mathf.Max(tones, 1f));
+
+        /// <summary>Patch threshold on the travelling lip. The caller supplies the first step's shore share.</summary>
+        public static float ShoreOverlapCut01(float behind, float shoreX, float stepMetres, float step, float bore, Vector4 overlap)
+        {
+            if (overlap.x <= 0f || step <= 0f) return 0f;
+            float trail = HlslSmoothStep(overlap.y, Mathf.Max(overlap.z, overlap.y + 1e-3f), behind);
+            float water = HlslSmoothStep(0f, Mathf.Max(stepMetres, 0.05f), shoreX);
+            return Mathf.Clamp01(overlap.x * step * trail * bore * water);
+        }
+
+        /// <summary>Keep the thin lip tone until the deposit can carry the newest colour on its own.</summary>
+        public static float ShoreOverlapLip(float lip, float strength, float thin, float field, float cut,
+                                            float cover, float ceiling, float edgeCut, float deposited)
+        {
+            if (cover < Mathf.Clamp01(ceiling) * Mathf.Clamp01(edgeCut) || field >= cut * deposited) return lip;
+            return Mathf.Min(lip, strength * (deposited >= 0.5f ? 0f : Mathf.Clamp01(thin))); // Fixed midpoint of the freshness share, set by rounding to the nearest tone.
+        }
+
+        public static float ShoreOverlapFreshness(float varied, float broad, float local, float gain, float step, float tones)
+            => gain > 0f && step > 0f ? varied + Mathf.Max(local - broad, 0f) * gain * step * ShoreDepositShare01(local, tones) : varied;
+
+        /// <summary>Freshness before the residue's hard colour cuts, in breaking water only.</summary>
+        public static float ShoreResidueJoin01(float broad, float local, float field, float weight, Vector4 join,
+                                                float recovery = 0f, float step = 0f, float tones = 1f)
+        {
+            if (join.y <= 0f && join.z <= 0f) return broad;
+            float held = Mathf.Lerp(broad, Mathf.Max(broad, local), Mathf.Clamp01(join.z));
+            float varied = held + (field - 0.5f) * Mathf.Max(join.y, 0f);
+            varied = ShoreOverlapFreshness(varied, broad, local, recovery, step, tones);
+            return Mathf.Lerp(broad, Mathf.Clamp01(varied), weight);
+        }
+
+        /// <summary>Share carried while the cover and barrel are absent at a crest reset.</summary>
+        public static float ShoreSurfLipCarry01(float travelShare, float frontAge, float crestAge, float buildSeconds)
+            => travelShare > 0f && frontAge < 0f && crestAge < buildSeconds
+                ? travelShare * (1f - HlslSmoothStep(0f, buildSeconds, crestAge)) : 0f;
+
+        /// <summary>Distance behind the shoreward edge in march steps, bounded by the still waterline
+        /// and scaled by the passing lip. At the lip centre a full step keeps the distance,
+        /// while halfway between steps the narrow rim keeps its front tone.
+        /// Slope includes the same shore floor used to project the distance to the waterline.</summary>
+        public static float ShoreSurfLipTrail01(float shoreX, float gateDepth, float outerDepth, float slope,
+                                                 float ageM, float stepMetres, float lipBehind01)
+        {
+            float marchM = Mathf.Max(stepMetres, 0.05f);
+            float trailM = marchM + ageM + (gateDepth - outerDepth) / Mathf.Max(slope, 1e-3f);
+            float crossing = ageM / marchM - Mathf.Floor(ageM / marchM);
+            float stepBack = Mathf.Clamp01(Mathf.Min(shoreX, trailM) / marchM) * Mathf.Abs(2f * crossing - 1f);
+            return Mathf.Clamp01(stepBack * (2f * lipBehind01));
+        }
+
+        /// <summary>Upper bound on the water lip after its wash tones, with shore openings enabled.
+        /// The white cut rises behind the crest. A zero back cut keeps the whole lip.
+        /// <paramref name="bankWhite"/> is the minimum white cut from <see cref="ShoreSurfBankCut"/>.</summary>
+        public static float ShoreSurfLipTone01(float field, float behind01, float edgeTone, Vector4 tones, float bankWhite = 0f)
+        {
+            if (tones.y <= 0f) return 1f;
+            float whiteCut = Mathf.Lerp(Mathf.Clamp01(tones.x), Mathf.Clamp01(tones.y), behind01);
+            if (bankWhite > 0f) whiteCut = Mathf.Max(whiteCut, bankWhite);
+            float edge = Mathf.Clamp01(edgeTone);
+            return field >= whiteCut ? 1f : field >= whiteCut - Mathf.Clamp01(tones.z) ? edge
+                : Mathf.Min(edge, Mathf.Clamp01(tones.w));
+        }
+
+        /// <summary>Keep a thin tone through tears inside a fully formed beach lip before overlap.</summary>
+        public static float ShoreCrestUnderlay(float lip, float washLip, float cut, float strength, float relief, float thin)
+            => relief > 0f && washLip > 0f && washLip >= cut
+                ? Mathf.Max(lip, strength * Mathf.Clamp01(relief) * Mathf.Clamp01(thin)) : lip;
+
+        /// <summary>Inside the formed beach crest, hold one flat tone outside the sand join before overlap.</summary>
+        public static float ShoreArrivalLip(float lip, float strength, float cover, float travel, float shoreX, float joinM,
+            float edgeTone, float thin, float washCap)
+        {
+            if (cover <= 0f || travel <= 0f || shoreX < joinM) return lip;
+            float body = Mathf.Clamp01(cover);
+            float rim = body + Mathf.Clamp01(edgeTone) - Mathf.Clamp01(thin);
+            if (lip >= strength * Mathf.Clamp01(edgeTone))
+                body = Mathf.Max(body, Mathf.Min(rim, Mathf.Clamp01(washCap)));
+            return Mathf.Max(lip, strength * body);
+        }
+
+        /// <summary>Release new wash in patches before its first freshness step and at either margin.</summary>
+        public static float ShoreArrivalWash(float foam, float strength, float cover, float ceiling, float shoreX,
+            float joinM, float breaking, float field, float depositShare)
+        {
+            if (cover <= 0f || foam <= 0f) return foam;
+            float hold = Mathf.Min(depositShare, Mathf.Min(breaking, shoreX / Mathf.Max(joinM, 1e-3f)));
+            return hold >= 1f - 0.5f * field
+                ? Mathf.Max(foam, Mathf.Min(ceiling, Mathf.Clamp01(strength) * Mathf.Clamp01(cover))) : foam;
+        }
+
+        /// <summary>Only the top tone of the travelling lip can lift the cap.</summary>
+        public static float ShoreCrestCapScale(float scale, float lip, float strength, float alpha, float heaviest,
+            float crestCap, float field, float foamCut, float shoreX, float joinM)
+        {
+            if (crestCap <= 0f || lip < strength || lip * alpha <= 0f) return scale;
+            float cut = Mathf.Clamp01(foamCut - shoreX / Mathf.Max(joinM, 1e-3f));
+            return field >= cut ? Mathf.Max(scale, Mathf.Clamp01(crestCap / Mathf.Max(heaviest, 1e-4f))) : scale;
+        }
+
+        /// <summary>Thin the shore deposit on the raw drain patches before topping up the lip.</summary>
+        public static float ShoreDepositTone(float cover, float field, float shore, float breaking, Vector4 contrast)
+            => contrast.x > 0f && field < Mathf.Clamp01(contrast.x) * shore * breaking
+                ? cover * Mathf.Clamp01(contrast.y) : cover;
+
+        /// <summary>(the blind verdict of 12-17: an even milky veil behind) The shore residue's opening threshold —
+        /// the shader's <c>residueThr</c>: from <paramref name="frontOpen"/> (_SurfShoreOpen.x) while fresh to
+        /// <paramref name="oldestOpen"/> (never below front) as the freshness falls to 0.</summary>
+        public static float ShoreResidueOpenThreshold(float frontOpen, float oldestOpen, float fresh01)
+            => Mathf.Lerp(Mathf.Clamp01(frontOpen), Mathf.Max(Mathf.Clamp01(oldestOpen), Mathf.Clamp01(frontOpen)),
+                          1f - Mathf.Clamp01(fresh01));
+
+        /// <summary>The shore residue's colour freshness in <paramref name="tones"/> flat steps — the shader's
+        /// <c>floor(saturate(wakeFresh) * y + 0.5) / y</c>. Under 1 tone = the smooth walk.</summary>
+        public static float ShoreResidueFreshTone(float fresh01, float tones)
+            => tones < 1f ? fresh01 : Mathf.Floor(Mathf.Clamp01(fresh01) * tones + 0.5f) / tones;
+
+        /// <summary>
+        /// (the beach audit of 12-17, the like-sized bites back every wave) The time the left foam's own churn is frozen
+        /// at — the shader's <c>leftCrestT</c>: now less the foam's age (its crest's time), less a period for the carry.
+        /// Constant while that foam fades, a new value each wave.
+        /// </summary>
+        public static float LeftFoamCrestSeconds(float now, float leftFoamAgeSeconds, float periodsBack, float periodSeconds)
+            => now - leftFoamAgeSeconds - periodsBack * periodSeconds;
+
+        /// <summary>The left foam's own churn from its two fields — the shader's <c>LeftFoamCrestChurn</c> mix: the fine
+        /// field evened like the surf's, plus the broad survival field about its middle at <paramref name="survival"/>.</summary>
+        public static float LeftFoamChurnMix01(float fine, float broad, float even, float survival)
+            => Mathf.Lerp(fine, 0.5f, Mathf.Clamp01(even)) + (broad - 0.5f) * Mathf.Max(survival, 0f);
+
+        /// <summary>Apply the crest's frozen patch sample before bank erosion and the drain ladder.</summary>
+        public static float LeftFoamPatchChurn01(float churn, float field, Vector4 patches)
+        {
+            if (patches.x <= 0f || patches.z <= 0f) return churn;
+            float shift = (field - 0.5f) * patches.x;
+            return Mathf.Clamp01(churn + shift - Mathf.Max(shift, 0f) * churn);
+        }
+
+        /// <summary>Share of the patch field in the ageing sheet. The deposit uses the full share.</summary>
+        public static float ShoreDrainShare01(float fresh, Vector4 patches)
+            => patches.z > 0f ? Mathf.Clamp01(patches.y) * (1f - fresh) : 0f;
+
+        public static float ShoreDrainField01(float original, float field, float fresh, float breaking, float localFresh,
+                                              float tones, float even, Vector4 patches)
+        {
+            if (patches.z <= 0f || patches.y <= 0f) return original;
+            float deposited = ShoreDepositShare01(localFresh, tones);
+            float heldFresh = Mathf.Max(fresh, deposited) * breaking * Mathf.Clamp01(localFresh);
+            return Mathf.Lerp(original, Mathf.Lerp(field, 0.5f, heldFresh * Mathf.Clamp01(even)), patches.y);
+        }
+
+        public static float ShoreDrainCut(float cut, float oldest, float breaking, Vector4 patches)
+            => patches.z > 0f && patches.y > 0f
+                ? Mathf.Max(cut, Mathf.Clamp01(oldest) * (1f - breaking) * Mathf.Clamp01(patches.y)) : cut;
+
+        public static float ShoreDrainRimDepth(float gateDepth, float slope, float floor, float metres)
+            => Mathf.Max(gateDepth - Mathf.Max(slope, Mathf.Clamp01(floor)) * metres, 1e-3f);
 
         static float HlslSmoothStep(float a, float b, float x)
         {

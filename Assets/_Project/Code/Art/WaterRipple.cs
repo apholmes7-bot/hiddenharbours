@@ -188,6 +188,61 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// Twin of the envelope bands' EASED TROUGH EDGES (<c>_EnvelopeTroughEase</c>): the banded value
+        /// <paramref name="q"/> (from <see cref="Band01"/> of <paramref name="vN"/> in
+        /// <paramref name="bands"/> steps) of a dark band, under the mean level, is lifted x of a step toward the
+        /// next on its rim, the last y of a band before the next boundary (and the dithered-down cells past it),
+        /// so a dark trough eases out in half steps and no longer ends in one hard stepped edge. A band's heart
+        /// and every band from the mean up are unchanged; x 0 is <paramref name="q"/>.
+        /// </summary>
+        public static float TroughEased(float q, float vN, float bands, Vector4 ease)
+        {
+            if (ease.x <= 0f || q >= 0.5f) return q;
+            float span = Mathf.Max(bands, 2f) - 1f;
+            return q + (Mathf.Clamp01(vN) * span >= q * span + 0.5f - ease.y ? 1f : 0f) * Mathf.Clamp01(ease.x) / span;
+        }
+
+        /// <summary>
+        /// Twin of the envelope bands' RIM AND FOOT (<c>_EnvelopeTroughRim</c>): with x or y set it takes the place
+        /// of <see cref="TroughEased"/>. Across a band (inBand = vN × span - q × span, -0.5 at its foot, 0.5 at its
+        /// top) a dark band (q under the mean) rises one tone of z steps over its top x, and the next band up from
+        /// it (q above 0 and no further than half a step past the mean) falls one tone over its foot y, so the dark
+        /// face meets the water above it across two part tones a few art cells wide, its heart unchanged. x and y
+        /// both 0 are <see cref="TroughEased"/> under <paramref name="ease"/>.
+        /// </summary>
+        public static float TroughRimmed(float q, float vN, float bands, Vector4 rim, Vector4 ease)
+        {
+            if (rim.x <= 0f && rim.y <= 0f) return TroughEased(q, vN, bands, ease);
+            float span = Mathf.Max(bands, 2f) - 1f;
+            float inBand = Mathf.Clamp01(vN) * span - q * span;
+            float rimUp = q < 0.5f && inBand >= 0.5f - rim.x ? 1f : 0f;
+            float footDown = q > 0f && q < 0.5f + 0.5f / span && rim.y - 0.5f >= inBand ? 1f : 0f;
+            return q + (rimUp - footDown) / (Mathf.Max(rim.z, 1f) * span);
+        }
+
+        /// <summary>Open-sea swell face colour adjustment after the grade. The face chooses a flat
+        /// share of the capped colour at the floor. Only its difference from the old near-black
+        /// switch is added, leaving the brightness of the small ripples intact.</summary>
+        public static Vector3 FaceEdgeDelta(Vector3 albedo, float ripple, float floor, float satCap,
+                                            float grade, float pull, Vector4 edge, float lowSun = 0f)
+        {
+            if (edge.x <= 0f || lowSun >= 1f) return Vector3.zero;
+            float luma = WaterPaletteGrade.Luminance(albedo);
+            float steps = Mathf.Max(1f, Mathf.Floor(edge.z + 0.5f));
+            float broad = luma - 1e-4f - ripple * Mathf.Clamp01(edge.w);
+            float share = Mathf.Clamp01(0.5f + 0.5f * broad / Mathf.Max(edge.y, 1e-5f));
+            float change = Mathf.Floor(share * steps + 0.5f) / steps - (luma > 1e-4f ? 1f : 0f);
+            if (change == 0f || luma >= floor) return Vector3.zero;
+            Vector3 hue = albedo - Vector3.one * luma;
+            float hi = Mathf.Max(hue.x, Mathf.Max(hue.y, hue.z));
+            float lo = Mathf.Min(hue.x, Mathf.Min(hue.y, hue.z));
+            float cap = Mathf.Clamp01(satCap);
+            float gain = Mathf.Min(1f / Mathf.Max(luma, 1e-4f), cap / Mathf.Max((1f - cap) * hi - lo, 1e-6f));
+            return hue * (gain * floor * change * Mathf.Clamp01(edge.x) * (1f - lowSun) * Mathf.Clamp01(grade)
+                          * (1f - Mathf.Clamp01(pull)));
+        }
+
+        /// <summary>
         /// The finished amplitude the band is drawn at: the master strength through all three gates.
         /// Pins the composition — a PRODUCT, so <b>any single gate at zero kills the layer</b> (no wind,
         /// or the deep lee with a zero floor, or a framing past the far edge with a zero floor), and
@@ -205,5 +260,81 @@ namespace HiddenHarbours.Art
         /// </summary>
         public static float SignedAdd(float band01, float amplitude01)
             => (Mathf.Clamp01(band01) * 2f - 1f) * Mathf.Clamp01(amplitude01) * AddCeiling;
+
+        /// <summary>The broad octave's weight in the patch noise (the shader's <c>RIPPLE_PATCH_MAIN</c>).</summary>
+        public const float PatchMainWeight = 0.65f;
+
+        /// <summary>The fine octave's frequency over the broad one's (the shader's <c>RIPPLE_PATCH_OCTAVE</c>).</summary>
+        public const float PatchOctave = 2.3f;
+
+        /// <summary>
+        /// (4) THE PATCHES — the open-sea audit's ribs (an even grating of fine stripes over the whole sea).
+        /// Ripples come in cat's-paw patches with quiet water between. <paramref name="broad01"/> and
+        /// <paramref name="fine01"/> are the two octaves of foam-lattice noise at this point; the mix is
+        /// the patch noise the shader thresholds.
+        /// </summary>
+        public static float PatchNoise01(float broad01, float fine01)
+            => PatchMainWeight * broad01 + (1f - PatchMainWeight) * fine01;
+
+        /// <summary>
+        /// The share of the band kept at a point whose patch noise is <paramref name="noise01"/>:
+        /// quiet (0) below <paramref name="quietLevel"/> − <paramref name="edge"/>, full (1) above
+        /// <paramref name="quietLevel"/> + <paramref name="edge"/>, Hermite between, then blended in by
+        /// <paramref name="share"/>. <paramref name="share"/> 0 returns EXACTLY 1 — the even band, the
+        /// older look (the shader skips the read there). The shader's <c>RipplePatchMask</c>.
+        /// </summary>
+        public static float PatchMask01(float noise01, float share, float quietLevel, float edge)
+        {
+            float w = Mathf.Max(edge, MinGateBand);
+            return Mathf.Lerp(1f, SmoothstepEdge(quietLevel - w, quietLevel + w, noise01), Mathf.Clamp01(share));
+        }
+
+        /// <summary>The broken ripples' side-train start phases (the shader's <c>RIPPLE_BREAK_PHASE_A</c>/<c>_B</c>):
+        /// they keep the three trains from starting in step at the origin.</summary>
+        public const float BreakPhaseA = 2.1f, BreakPhaseB = 4.4f;
+
+        /// <summary>The noise levels a broken-ripple weight eases in between (<c>RIPPLE_BREAK_LO</c>/<c>_HI</c>).</summary>
+        public const float BreakLo = 0.35f, BreakHi = 0.65f;
+
+        /// <summary>The wind's own train never falls below this weight (<c>RIPPLE_BREAK_FLOOR</c>), so the ripples
+        /// still say where the wind blows.</summary>
+        public const float BreakFloor = 0.25f;
+
+        /// <summary>The crest cut's noise cell, in radians of the ripple (<c>RIPPLE_BREAK_DASH</c>).</summary>
+        public const float BreakDash = 12f;
+
+        /// <summary>The noise levels over which the crests' half-wave stagger turns (<c>RIPPLE_BREAK_FLIP_LO</c>/
+        /// <c>_HI</c>): narrow, so the seam between the offset dashes is a few pixels.</summary>
+        public const float BreakFlipLo = 0.47f, BreakFlipHi = 0.53f;
+
+        /// <summary>
+        /// The two side trains' wave numbers for a wind train of wave number <paramref name="k"/> under spread
+        /// <paramref name="spread"/> (<c>_RippleBreak.w</c>): one longer, one shorter, so the spacing changes from
+        /// place to place instead of holding one period across the sea.
+        /// </summary>
+        public static void BreakWaveNumbers(float k, float spread, out float kA, out float kB)
+        {
+            kA = k / (1f + spread);
+            kB = k / Mathf.Max(1f - spread, 0.2f);
+        }
+
+        /// <summary>
+        /// The broken ripple (−1..1) the band reads, out of the wind train <paramref name="s0"/> and the side
+        /// trains <paramref name="sA"/>, <paramref name="sB"/>, their slow noises <paramref name="nA01"/>,
+        /// <paramref name="nB01"/> and the stagger noise <paramref name="nCut01"/>. The trains mix at constant
+        /// power (an average of trains that cancel sat on the band's mid tone over whole patches, which the
+        /// posterized band drew as flat blocks), and the crests are staggered by half a wave where the third noise
+        /// crosses its middle. <paramref name="share"/> (<c>_RippleBreak.x</c>) 0 returns <paramref name="s0"/>
+        /// exactly: the single train.
+        /// </summary>
+        public static float BrokenSine(float s0, float sA, float sB, float nA01, float nB01, float nCut01, float share)
+        {
+            float wA = SmoothstepEdge(BreakLo, BreakHi, nA01);
+            float wB = SmoothstepEdge(BreakLo, BreakHi, nB01);
+            float w0 = Mathf.Max(1f - Mathf.Max(wA, wB), BreakFloor);
+            float mix = Mathf.Clamp((w0 * s0 + wA * sA + wB * sB) / Mathf.Sqrt(w0 * w0 + wA * wA + wB * wB), -1f, 1f);
+            float flip = 1f - 2f * SmoothstepEdge(BreakFlipLo, BreakFlipHi, nCut01);
+            return Mathf.Lerp(s0, mix * flip, Mathf.Clamp01(share));
+        }
     }
 }

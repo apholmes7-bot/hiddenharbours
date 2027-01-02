@@ -131,6 +131,58 @@ namespace HiddenHarbours.Art
             return Mathf.Clamp01(depthMetres / shoreFadeMetres);
         }
 
+        /// <summary>
+        /// How much sea mist the air allows: 1 at or below <paramref name="fogVisibility"/>, 0 at or above
+        /// <paramref name="clearVisibility"/>, a smoothstep between. A clear day has no mist at all, so the
+        /// baseline and the sea-state share only shape a mist the weather has already called for.
+        /// Degenerate bounds (clear at or below fog) read as a hard cut at <paramref name="clearVisibility"/>.
+        /// </summary>
+        public static float MistFogGate(float visibility, float fogVisibility, float clearVisibility)
+        {
+            if (clearVisibility <= fogVisibility) return visibility < clearVisibility ? 1f : 0f;
+            float t = Mathf.Clamp01((clearVisibility - visibility) / (clearVisibility - fogVisibility));
+            return t * t * (3f - 2f * t);
+        }
+
+        /// <summary>
+        /// The angle (degrees, counter-clockwise from +x) a sea-mist wisp is drawn along: the wind it rides,
+        /// or its own slow creep <paramref name="baseDrift"/> when the air is dead, or +x when both are zero.
+        /// The wisp's length lies on this line, so drawn-out wisps read as haze blowing over the water.
+        /// </summary>
+        public static float MistAlongWindDegrees(Vector2 wind, Vector2 baseDrift)
+        {
+            const float Dead = 1e-6f;
+            Vector2 d = wind.sqrMagnitude > Dead ? wind : baseDrift;
+            return d.sqrMagnitude > Dead ? Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg : 0f;
+        }
+
+        // Match the water shader's floor(worldXY * ppu) cells. Snap the lower corner, then put the
+        // centre pivot back. Even and odd sprite dimensions need different centre phases.
+        public const int RainPpu = 32;
+
+        public static Vector2 RainSpriteCentre(Vector2 position, int columns, int rows)
+        {
+            Vector2 half = new Vector2(columns, rows) * 0.5f;
+            Vector2 corner = position * RainPpu - half;
+            return (new Vector2(Mathf.Floor(corner.x + 0.5f), Mathf.Floor(corner.y + 0.5f)) + half) / RainPpu;
+        }
+
+        // Restore a share of the opacity lost when a streak is drawn one cell wide.
+        // Wide squall streaks already have more opacity, so they get less of a lift.
+        public static float RainStreakInk(float widthPx, float contrast)
+        {
+            if (widthPx <= 0f) return 0f;
+            float ink = widthPx / (1f + widthPx);
+            return Mathf.Lerp(ink, 1f, contrast);
+        }
+
+        // Signed travel from tail to head, at most one column per row so the stroke stays connected.
+        public static int RainRun(Vector2 velocity, int rows)
+        {
+            if (rows <= 1 || velocity.y >= 0f) return 0;
+            return Mathf.RoundToInt(Mathf.Clamp(velocity.x / -velocity.y, -1f, 1f) * (rows - 1));
+        }
+
         // ==== rain intensity (a squall = chop kicked up AND the light gone murky) ==========================
 
         /// <summary>

@@ -23,14 +23,126 @@ namespace HiddenHarbours.Tests.EditMode
     /// No dependency on the uncommitted B1Capture assembly or its evidence.</summary>
     public class SurfSequenceTests
     {
+        // feat/water-combined-2, the two picture judges' second look at the joined water: { the line Water.mat
+        // ships now, the line it replaced ("" = a key the material did not carry) }. Exactly these values are
+        // authorized; each maps back before the older checks. WaterJoinedLookTests pins the direction of each.
+        static readonly string[][] JoinedLookMoves =
+        {
+            new[] { "    - _PondShadowRelief: 0.15\n", "    - _PondShadowRelief: 0.56\n" },
+            new[] { "    - _PondShadowWeather: 1\n", "    - _PondShadowWeather: 3\n" },
+            new[] { "    - _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}\n", "    - _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}\n" },
+            new[] { "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.2}\n", "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}\n" },
+            new[] { "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}\n", "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}\n" },
+            new[] { "    - _RippleStrength: 0.36\n", "    - _RippleStrength: 0.12\n" },
+            // The look judged against the game (feat/water-pass-6-1): the fine ripples ran as a fingerprint grain over all
+            // dark water, the slow bow ripple was one drawn double line, the moon's path showed at a tenth of its strength
+            // and rain rings had all but gone from the sea. Exactly these values are authorized.
+            new[] { "    - _RipplePatch: {r: 1, g: 0.72, b: 0.4, a: 0.12}\n", "    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n" },
+            new[] { "    - _SurfaceBreak: {r: 1, g: 1.2, b: 2.5, a: 1}\n", "    - _SurfaceBreak: {r: 1, g: 2.35, b: 3, a: 1}\n" },
+            new[] { "    - _SlowBow: {r: 0.44, g: 1, b: 0.07, a: 0.34}\n", "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n" },
+            new[] { "    - _MoonGlitter: 2\n", "    - _MoonGlitter: 1\n" },
+            new[] { "    - _MoonStrength: 1.8\n", "    - _MoonStrength: 0.9\n" },
+            new[] { "    - _RainSpeckSoft: {r: 0.45, g: 0, b: 0, a: 0}\n", "    - _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}\n" },
+            new[] { "    - _CloudStrength: 0.15\n", "    - _CloudStrength: 0.3\n" },
+            new[] { "    - _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}\n", "    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}\n" },
+            new[] { "    - _EnvelopeBandDitherWin: 0\n", "" },
+            new[] { "    - _SurfArrivalCover: 0.1\n", "    - _SurfArrivalCover: 0.47\n" },
+            new[] { "    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0.5, a: 1}\n", "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n" },
+            new[] { "    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}\n", "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n" },
+            new[] { "    - _BeamLitStrength: 1.2\n", "    - _BeamLitStrength: 1.6\n" },
+            new[] { "    - _BeamReliefMaxGain: 2\n", "    - _BeamReliefMaxGain: 2.5\n" },
+            new[] { "    - _BeamReliefStrength: 1.4\n", "    - _BeamReliefStrength: 1\n" },
+            // Lamp glow on the moonlit night sea: the clouds there take their full share of the moonlight (the shader default is 0.35). Exactly that value is authorized.
+            new[] { "    - _CloudMoonlitVis: 1\n", "" },
+        };
+
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
         // Approved calmer St Peters swell (fix/harbour-shelters-swell). The control pins the whole
         // shader outside B1 and F2, including the new uniform, SwellHarbourTransmission and its
         // call in SWELL_MARCH_BODY before the terrain march. No surf or bore calculation changed.
-        // Previous control SHA256: fed1acb4a747c2fd74eb1bd318f98c121e5eead4039c8cd78b20b739b3e3b8f4
-        const string BaseWaterHash = "a3a50524b5c7fc548607e2c11815382f8e54be67d7d245ca62ea7bf17aa83c8c";
+        // Mid-tide beach 01: the shared lip and sheet mask leaves the bore and deposited front intact.
+        // Add rough-water contact in the storm composite, separate from the bore and beach.
+        // Depth step colour, ripple phase and moon facets only. The surf clock is unchanged.
+        // Add slow hull contact after the grade. The surf source and control share that path.
+        // Vary sheltered water colour only. No change to the drawn edge, tide or bore.
+        // Share displaced colour on the shown art grid. Native hull depth, both clip gates and bore paths unchanged.
+        // One shared colour entry point, with the interior mask on the native pass only.
+        // Break up visible breaker colour and residue after tone rounding. No change to the march, front or clocks.
+        // Round the slow pressure ridge inside the moving-hull gate. No surf or fast-wake arithmetic changed.
+        // Use the forebody length for the lead and keep the echo nearer the stem.
+        // Share the existing art-cell gradients and leave the wash cap last.
+        // Keep the harbour transmission and feather before the shared swell march.
+        // Attenuate excess column light only inside the existing flooded wash band.
+        // Bound the shore churn drift on bends and vary the breaks across the drawn front and residue.
+        // Ease the first undithered depth stop under the high wash without raising any channel.
+        // Limit the torn rim to the live beach lip and fade after the common bed composite.
+        // Keep boat foam its own look off the breakers; open the breaking foam and the lip in uneven patches; read the swash's
+        // offset at the waterline, not along the shore tangent; leave the slow bow ripple as two shoulders;
+        // flat tones and scattered glints on calm water; no march, front, clock or height changed.
+        // The changes after that do move the breaker as drawn: its march step and sheet front bend by _SurfEdgeBend, the wash
+        // lip stands in lobes (_WashLipLobes), a weak crest on a steep shore lays no sheet (_SurfWeakCrest), and old foam keeps
+        // a least wash share at the breaker's outer edge (_SurfShoreResidue.w). Each dial at 0 is the arithmetic before it.
+        // The sea shaded once where art cells cannot be shared: the displaced vertex stage moved unchanged into the shared block,
+        // two passes added (HHWaterGround, HHWaterResolve). No surf, bore, march, clip or clock term moved.
+        // Work whose result is multiplied by 0 or thrown away is skipped, and the four side samples of the waves are taken once and shared.
+        // Same arithmetic wherever it is drawn; the card rounds a handful of pixels in rough views one step the other way.
+        // The loops over the wave trains, the lifted wakes and the marches stay loops ([loop], not [unroll]), with the same fixed
+        // bounds and the same arithmetic in them: the compiler is done in two thirds of the time. No term moved.
+        const string BaseWaterHash = "3ce3120c404b2434b07dbf9c15261fe1370394a8243ba579be353dee2dcebce3";
+        // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
+        // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
+        // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
+        // published. No surf, bore, march, clock or B1 term moved.
+        // Re-approved at the beach arrival (feat/beach-surf, 12-18). _SurfArrivalCover lifts the crest body
+        // and new wash while keeping the torn rim brighter. Its default (0) keeps the older arithmetic.
+        // Re-approved at the beach crest (feat/beach-surf, 12-18). _SurfContrast thins deposited foam in patches
+        // and lifts the travelling lip's white tone. Its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the high-water fringe (feat/beach-surf, 12-18). _WashHighWater varies the sand foam
+        // and keeps short white strokes along the wash. Its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the low-tide bank tips (feat/beach-surf, 12-18). _SurfBankTaper breaks the wet lip
+        // at turns, retains broken foam on narrow banks and narrows the stroke approaching a bend.
+        // Its zero default keeps the older arithmetic. The sweep, wet edge and deposit clock are unchanged.
+        // Re-approved at the surf overlap (feat/beach-surf, 12-18). The deposit shows through the lip in patches
+        // and keeps its local freshness at the join. _SurfOverlap at its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the flooded sand lip (feat/beach-surf, 12-18). The projected lip and its last carry
+        // at the still line drain in patches. _SurfLipDrain at its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the finer beach drain (feat/beach-surf, 12-18). _WashDrainDetail splits the
+        // sample grids for smaller gaps in the wash and sand foam. Its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the beach drain (feat/beach-surf, 12-18). _WashDrainPatches groups the frozen sand
+        // remnants and the ageing wash through the rim beyond the break. Its default (0, 0, 0, 0) keeps
+        // the older arithmetic. The travelling lip, sweep and deposit clock are unchanged.
+        // Re-approved at low tide and the bars (feat/beach-surf, 12-18). _SurfBank tapers the lip and opens
+        // the foam left on shallow banks. _WashBend caps the wash line at tight turns. Both at their defaults
+        // (x 0) keep the older arithmetic. No edge, clip, march, clock or deposit term moved.
+        // Re-approved at the beach surf join (feat/beach-surf, 12-18). The travelling lip meets the sand
+        // at the still line and overlaps the older wash on the surf's opening field. _SurfJoin at its default
+        // (0, 0, 0, 0) keeps the older arithmetic. No march, deposit or clock moved.
+        // Re-approved at the travelling breaker lip (feat/beach-surf, 12-18). The lip advances within each march
+        // step and carries across a crest reset for at most the sheet build interval. _SurfLipTravel at its
+        // default (x 0) keeps the older arithmetic and draw gate. No bore, sheet or deposit clock moved.
+        // Re-approved at the breaker band (feat/beach-surf, 12-17). The thrown lip over water steps down behind
+        // the crest after its wash tones (twins ShoreSurfLipTrail01 and ShoreSurfLipTone01). _SurfLipTones at
+        // its default (y 0) keeps the older arithmetic bit-exact. No bore, march, clock or sweep term moved.
+        // Re-approved at the beach surf's second pass (feat/beach-surf, the blind verdict of 12-17: the arrival lost its
+        // weight, the lip's holes were round soft stains, the sheet behind an even veil): the shore surf opens where its churn,
+        // read before the evening and ragged by a finer second read, falls under a threshold growing from the lip's leading
+        // edge through its back into the older sheet (_SurfShoreOpen, a hard step; twins ShoreSurfLipBehind01,
+        // ShoreSurfOpenField, ShoreSurfOpenThreshold), and the bore's residue under the look opens on the same field as it
+        // ages, its colour in flat tones from a broad freshness read (_SurfShoreResidue; twins ShoreResidueOpenThreshold,
+        // ShoreResidueFreshTone); and the lip's width share is taken by the look worn off the beach only (surfLook less
+        // surfShore; twin ShoreSurfLipWidth gains the shore share). Both new dials at 0 are the first pass's arithmetic; no bore, march, clock, sweep,
+        // gate or run-up term moved and the hull reads nothing new.
+        // Re-approved at the beach surf (feat/beach-surf, the beach audit of 12-17: a solid white band, a straight cut across
+        // it, slabs on the bars at low tide, like-sized bites in the foam left on the sand): the shore surf's look is floored by
+        // _SurfShoreLook on every breaker (surfLook; the shore zone still gates the box and the envelope reads, twin
+        // WaterSurface.ShoreSurfLook01), and the bore's residue in the foam buffer is read by the same look (washZone); in the water its weight takes an aged share before the tone ladder, the top tone kept
+        // within _SurfShoreAge.x seconds of the sheet's own front and the fresh lip capped up to _SurfShoreAge.z (twins
+        // ShoreSurfAgeRead, ShoreSurfFresh01, ShoreSurfAgedShare01, ShoreSurfFreshCap); and the left foam reads its own churn
+        // frozen at its crest's time through _WashLeftFoamForm (LeftFoamCrestChurn, twins LeftFoamCrestSeconds and
+        // LeftFoamChurnMix01). Every dial at its default (0; x 0; x 0) is the older arithmetic bit-exact; no bore, march, clock,
+        // sweep, gate or run-up term moved, the hull reads nothing new, and the B1 blocks are byte-identical.
         // Re-approved at the shore steer's dry-land reach (fix/water-swell-steer-near-shore-only, the spring-low pale lines
         // over the deepened St Peters shelf, under the owner's ruling of 12-04 to deepen the seabed): SwellDir and
         // FoamDriftDir read ShoreSteerDir in place of ShoreDir, which keeps the shore direction only where dry land at
@@ -75,7 +187,7 @@ namespace HiddenHarbours.Tests.EditMode
         // shore fringe's foamEdge reads its depth through foamBandDepth, _FoamWidth capped at _FoamBandMaxMetres x the
         // local slope already sampled (shoreSlope), floored at _FoamBandSlopeFloor; _FoamBandMaxMetres 0 is the older
         // band bit-exact; no surf, bore, wash, march or gate term moved, and the B1 blocks are byte-identical.
-        // Approved b5825e1f; re-approved at W1 Phase D (#932, owner d20) and C2a Phase D (owner, clarity 1) and at water gains B7 (#992, the seat's lean under the standing word of 10-29) and at crest glow L1 (#1004, the owner's ruling of 11-01) and at the foam lattice hash (the open-sea repeat fix, a named moved premise) and at the run-up wash (fix/shore-runup-foam, the owner's shore clip review of 11-15) and at the run-up wash v4 (fix/shore-runup-foam, the owner's v3 clip review of 11-15) and at the shore-normal pulse (fix/shore-runup-foam, the owner's v4 clip review of 11-15) and at the wash v7 (fix/shore-runup-foam, the PR 1225 editor look of 11-15) and at the wash v8 (the f07a839 editor look of 11-15) and at the wash v9 (the 7e16896 editor look of 11-15) and at the kelp under the water (feat/kelp-reads-under-water, the weed's clarity in the seabed composite, outside the surf paths) and at real hull waves (feat/real-wake-waves, the owner's ask of 11-17) and at the hull waves' soft look (feat/real-wake-waves, the owner's look of 11-19) and at the one foam sheet (feat/one-foam-everywhere, the owner's rulings of 11-19: the shore line, then the caps and surf, then the storm streaks, then the convergence foam, then the caps' and streaks' amounts tuned from the looks, then main merged in under the same ruling, then the wash in the run-up through the sheet under the owner's ruling of 11-19, "Yes, unify surf": its join, amount and backwash age, join 0 the older smooth sheet bit-exact, then the wash's amount tuned from the looks, then the owner's oar look of 11-19: the open-water foam read soft and torn through _FoamSheetEdge, both dials 0 the older point read bit-exact, and the hull waves' low-light share laid after the palette grade, 0 at noon, then the owner's oar look of 11-19 again: the one sheet's band edges broken by a fixed torn world noise through _FoamSheetDither (x 0 the Bayer cell, bit-exact), and a short hull's rings packed with a negative width drawn as broken arcs through _HHHullWaveArcs, every other ring bit-exact; no surf, bore or wash term moved) and at the cut-off pools (fix/cut-off-pools-stay-still-impl, the owner's ask of 11-19 that a pool the falling tide has cut off stays still: the sea's reach multiplies the swell, the surf's outputs, the drawn edge's swash, the wash and the shore line; exactly 1, so bit-exact, wherever no reach map is bound or the water is joined to the sea) and at the shore-wave turn (feat/waves-follow-the-seabed: each train cross-faded toward a copy along the shoreline contours inside the shore band, bend 0 or no field the straight sum bit-exact; no surf, bore or wash term moved) and at the shore whitecaps (feat/whitecaps-meet-the-shore, the owner's ruling of 11-20 that the whitecaps turn and fade near shore: inside the same shore band the wind caps and storm streaks thin out by area and swing blob by blob onto the turned crest line, both dials 0 or no field the caps and streaks bit-exact; no surf, bore or wash term moved) and at the dusk lighting pass (fix/dusk-lighting-pass, the owner's ruling of 11-20 that dusk may be fixed with game lighting changes: NightFactor gains a sun-elevation cutoff through _NightSunCutoff so the moon and stars stay off while the sun is up, 0 the older darkness-only gate bit-exact; no surf, bore, wash or foam term moved) and at main merged into the shore whitecaps (the dusk lighting pass, the shore-wave turn and the shore whitecaps together, each as approved; no term of any moved) and at the motor V wake (feat/motor-v-wake, the owner's ask of 11-21 to make motored boats a V wake: a hull wave ring packed with its hull's travel keeps only the arcs on the arms of her V through _HHHullWaveV, the reach slot now carries that travel and the reach is worked out of the band radius and width, the same number; a ring with no travel, the rowed dory's and every splash's, bit-exact; no surf, bore, wash or foam term moved) and at the smooth V arms (feat/motor-v-wake, the owner's look of 11-21 to smooth the arms and drop the repeating half circles: a V ring draws the straight piece of her arm it touches, its crests locked to its front, its arm span in the width slot and its width from k and its least length from that span through _HHHullWaveV2; a ring with no travel bit-exact; no surf, bore, wash or foam term moved) and at the V's dusk lift (feat/motor-v-wake, the owner's look of 11-22 that the V's waves read too hard at sunset: the low-light share is lerped toward its own gain in _HHHullWaveLowLight.w by the V's share of the wave, summed by height in the loop; where only rowed rings reach, bit-exact; noon untouched; no surf, bore, wash or foam term moved) and at main merged into the motor V wake (the boat reflection and the motor V wake together, each as approved; no term of either moved) and at the low-sun sea (fix/sunset-row-water-and-foam, the owner's ask of 11-21 to fix the sunset water colour and the foam on it: inside one window over the sun's elevation the sky's glow is added with the sky mirror through _LowSunSheen, the finished sea keeps a share of its own hue through _LowSunHueHold, the hull waves' low-light share is scaled by the sheen's lift, and the sun path may be drawn as sparkles through _SunGlitterForm; every default the older arithmetic, and the window's weight exactly 0 at high sun and at night; no surf, bore, wash or foam term moved) and at the rejoin pale band (fix/pool-rejoin-no-pale-band, under the owner's ask of 11-20 that cut-off pools stay still: the fringe's hand-back to the wash reads the open sea's presence, so a reconnecting pool's shallows are no longer handed back to the fringe at part strength while the reach blends; exactly the older arithmetic wherever the reach is 1, so the open sea is bit-exact; no surf, bore or wash amount moved) and at the young ring's tear (fix/pale-block-ahead-of-bow, the sunset rowing clip's pale block ahead of the bow: a short hull's ring is torn into arcs only as it opens, over _HHHullWaveArcs.z band widths of its front, HullWaveMath.ArcTearShare's twin; z 0 tears from birth bit-exact, a whole ring and every V ring untouched; no surf, bore, wash or foam term moved) and at main merged into the young ring's tear (the shore wash lee fade of fix/shore-wash-hard-edge, _BoreLeeFade growing the lee lattice and the run-up's share of the edge and its left foam with the break depth, and the young ring's tear together, each as approved; no term of either moved) and at the thin edge (fix/thin-edge-marbling, under the owner's ask of 11-20 for a shore that reads natural: the swash's along-shore desync fades out on near-flat beds and the drawn edge ends in a thin film, both dials 0 bit-exact; the caustic include takes its full path; no surf, bore or wash amount moved) and at the wash lip (fix/thin-edge-marbling, the second pass: the wash's white line sat on clear film past the water, so it moves inside the film and is drawn through the one foam sheet, and the bore keeps the probe's own envelope while only the wash reads the lee lattice's ramp; the lip dials 0 are bit-exact, and with the lee width 0 the bore and the wash read one envelope as before) and at main merged into the wash lip (the young ring's tear of fix/pale-block-ahead-of-bow and the thin edge and wash lip together, each as approved; the shore wash lee fade was already on both sides, so it is taken once; no term of either moved) and at the still-water lip and the envelope read (fix/thin-edge-marbling, the final pass: under the owner's word of 11-23 that the wash lip may read stronger, the lip reads younger through _ShoreThinEdge.z where its width reaches past the film onto full water on a shore no bore runs up, a flat and a bore's run-up keeping their age, 0 bit-exact; and the shore zone and the gate's depth are worked out before the fetch reads, which are taken only where the break gate can open or a shore consumer of the envelope can be non-zero, past which no pixel reads them, so the picture is unchanged; no surf, bore or wash amount moved) and at the calm mirror (feat/water-true-mirror, under the owner's ruling of 11-23 that the calm mirror is a true reflection: the water's blend writes its own alpha with Zero OneMinusSrcAlpha so the mirror can find the water's pixels, the colour blend unchanged, and the object reflection's strength is multiplied by 1 - _HHCalmMirrorHandover, a global that stays 0 while the mirror dial is 0, as it ships, so the share is x1 exactly; no surf, bore, wash or foam term moved) and at the smooth shore foam (fix/shore-foam-smooth, the owner's ask of 11-25 that the shoreline foam lose its marbling: the shore surf's churn and the left foam's churn are flattened toward their middle through _WashSurfEven before the threshold, and the shore's own foam, the wash, its lip and the shore line, reads the one lace broader and fainter through FoamSheetShoreLace (_ShoreLaceSize, _ShoreLaceContrast); the breaker's own churn and lace beside a beach are evened and calmed by the same dials times the shore share, which is 0 behind a bar and on the open sea; 0, 1 and 1 are the older arithmetic bit-exact; no bore, march, timing or gate term moved, and the wake, caps and streaks keep the full lace) and at the warm light (fix/dusk-sea-reads-as-water, under the owner's ruling of 11-20 that sunset lighting may be changed through data: above the low-sun window, under a coloured day/night tint, the sky mirror keeps a share of its own sky colour and the finished sea a share of its hue through _WarmLight, weighed by the tint's saturation and by 1 - the low-sun weight; x = y = 0, a grey tint, no cycle, or inside the low-sun window are the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the drifting sun sparkles (fix/water-reflection-faults, the dusk clip's fixed yellow dashes: the sparkle grid is read at the world point plus SunSparkleDrift, the wind chop's own direction and speed times _SunGlitterDrift, twin WaterLowSun.SparkleDrift; 0 is the world-fixed grid bit-exact; no surf, bore, wash or foam term moved). UTF-8 without BOM, LF. These are scope guards, not copies of physics.
+        // Approved b5825e1f; re-approved at W1 Phase D (#932, owner d20) and C2a Phase D (owner, clarity 1) and at water gains B7 (#992, the seat's lean under the standing word of 10-29) and at crest glow L1 (#1004, the owner's ruling of 11-01) and at the foam lattice hash (the open-sea repeat fix, a named moved premise) and at the run-up wash (fix/shore-runup-foam, the owner's shore clip review of 11-15) and at the run-up wash v4 (fix/shore-runup-foam, the owner's v3 clip review of 11-15) and at the shore-normal pulse (fix/shore-runup-foam, the owner's v4 clip review of 11-15) and at the wash v7 (fix/shore-runup-foam, the PR 1225 editor look of 11-15) and at the wash v8 (the f07a839 editor look of 11-15) and at the wash v9 (the 7e16896 editor look of 11-15) and at the kelp under the water (feat/kelp-reads-under-water, the weed's clarity in the seabed composite, outside the surf paths) and at real hull waves (feat/real-wake-waves, the owner's ask of 11-17) and at the hull waves' soft look (feat/real-wake-waves, the owner's look of 11-19) and at the one foam sheet (feat/one-foam-everywhere, the owner's rulings of 11-19: the shore line, then the caps and surf, then the storm streaks, then the convergence foam, then the caps' and streaks' amounts tuned from the looks, then main merged in under the same ruling, then the wash in the run-up through the sheet under the owner's ruling of 11-19, "Yes, unify surf": its join, amount and backwash age, join 0 the older smooth sheet bit-exact, then the wash's amount tuned from the looks, then the owner's oar look of 11-19: the open-water foam read soft and torn through _FoamSheetEdge, both dials 0 the older point read bit-exact, and the hull waves' low-light share laid after the palette grade, 0 at noon, then the owner's oar look of 11-19 again: the one sheet's band edges broken by a fixed torn world noise through _FoamSheetDither (x 0 the Bayer cell, bit-exact), and a short hull's rings packed with a negative width drawn as broken arcs through _HHHullWaveArcs, every other ring bit-exact; no surf, bore or wash term moved) and at the cut-off pools (fix/cut-off-pools-stay-still-impl, the owner's ask of 11-19 that a pool the falling tide has cut off stays still: the sea's reach multiplies the swell, the surf's outputs, the drawn edge's swash, the wash and the shore line; exactly 1, so bit-exact, wherever no reach map is bound or the water is joined to the sea) and at the shore-wave turn (feat/waves-follow-the-seabed: each train cross-faded toward a copy along the shoreline contours inside the shore band, bend 0 or no field the straight sum bit-exact; no surf, bore or wash term moved) and at the shore whitecaps (feat/whitecaps-meet-the-shore, the owner's ruling of 11-20 that the whitecaps turn and fade near shore: inside the same shore band the wind caps and storm streaks thin out by area and swing blob by blob onto the turned crest line, both dials 0 or no field the caps and streaks bit-exact; no surf, bore or wash term moved) and at the dusk lighting pass (fix/dusk-lighting-pass, the owner's ruling of 11-20 that dusk may be fixed with game lighting changes: NightFactor gains a sun-elevation cutoff through _NightSunCutoff so the moon and stars stay off while the sun is up, 0 the older darkness-only gate bit-exact; no surf, bore, wash or foam term moved) and at main merged into the shore whitecaps (the dusk lighting pass, the shore-wave turn and the shore whitecaps together, each as approved; no term of any moved) and at the motor V wake (feat/motor-v-wake, the owner's ask of 11-21 to make motored boats a V wake: a hull wave ring packed with its hull's travel keeps only the arcs on the arms of her V through _HHHullWaveV, the reach slot now carries that travel and the reach is worked out of the band radius and width, the same number; a ring with no travel, the rowed dory's and every splash's, bit-exact; no surf, bore, wash or foam term moved) and at the smooth V arms (feat/motor-v-wake, the owner's look of 11-21 to smooth the arms and drop the repeating half circles: a V ring draws the straight piece of her arm it touches, its crests locked to its front, its arm span in the width slot and its width from k and its least length from that span through _HHHullWaveV2; a ring with no travel bit-exact; no surf, bore, wash or foam term moved) and at the V's dusk lift (feat/motor-v-wake, the owner's look of 11-22 that the V's waves read too hard at sunset: the low-light share is lerped toward its own gain in _HHHullWaveLowLight.w by the V's share of the wave, summed by height in the loop; where only rowed rings reach, bit-exact; noon untouched; no surf, bore, wash or foam term moved) and at main merged into the motor V wake (the boat reflection and the motor V wake together, each as approved; no term of either moved) and at the low-sun sea (fix/sunset-row-water-and-foam, the owner's ask of 11-21 to fix the sunset water colour and the foam on it: inside one window over the sun's elevation the sky's glow is added with the sky mirror through _LowSunSheen, the finished sea keeps a share of its own hue through _LowSunHueHold, the hull waves' low-light share is scaled by the sheen's lift, and the sun path may be drawn as sparkles through _SunGlitterForm; every default the older arithmetic, and the window's weight exactly 0 at high sun and at night; no surf, bore, wash or foam term moved) and at the rejoin pale band (fix/pool-rejoin-no-pale-band, under the owner's ask of 11-20 that cut-off pools stay still: the fringe's hand-back to the wash reads the open sea's presence, so a reconnecting pool's shallows are no longer handed back to the fringe at part strength while the reach blends; exactly the older arithmetic wherever the reach is 1, so the open sea is bit-exact; no surf, bore or wash amount moved) and at the young ring's tear (fix/pale-block-ahead-of-bow, the sunset rowing clip's pale block ahead of the bow: a short hull's ring is torn into arcs only as it opens, over _HHHullWaveArcs.z band widths of its front, HullWaveMath.ArcTearShare's twin; z 0 tears from birth bit-exact, a whole ring and every V ring untouched; no surf, bore, wash or foam term moved) and at main merged into the young ring's tear (the shore wash lee fade of fix/shore-wash-hard-edge, _BoreLeeFade growing the lee lattice and the run-up's share of the edge and its left foam with the break depth, and the young ring's tear together, each as approved; no term of either moved) and at the thin edge (fix/thin-edge-marbling, under the owner's ask of 11-20 for a shore that reads natural: the swash's along-shore desync fades out on near-flat beds and the drawn edge ends in a thin film, both dials 0 bit-exact; the caustic include takes its full path; no surf, bore or wash amount moved) and at the wash lip (fix/thin-edge-marbling, the second pass: the wash's white line sat on clear film past the water, so it moves inside the film and is drawn through the one foam sheet, and the bore keeps the probe's own envelope while only the wash reads the lee lattice's ramp; the lip dials 0 are bit-exact, and with the lee width 0 the bore and the wash read one envelope as before) and at main merged into the wash lip (the young ring's tear of fix/pale-block-ahead-of-bow and the thin edge and wash lip together, each as approved; the shore wash lee fade was already on both sides, so it is taken once; no term of either moved) and at the still-water lip and the envelope read (fix/thin-edge-marbling, the final pass: under the owner's word of 11-23 that the wash lip may read stronger, the lip reads younger through _ShoreThinEdge.z where its width reaches past the film onto full water on a shore no bore runs up, a flat and a bore's run-up keeping their age, 0 bit-exact; and the shore zone and the gate's depth are worked out before the fetch reads, which are taken only where the break gate can open or a shore consumer of the envelope can be non-zero, past which no pixel reads them, so the picture is unchanged; no surf, bore or wash amount moved) and at the calm mirror (feat/water-true-mirror, under the owner's ruling of 11-23 that the calm mirror is a true reflection: the water's blend writes its own alpha with Zero OneMinusSrcAlpha so the mirror can find the water's pixels, the colour blend unchanged, and the object reflection's strength is multiplied by 1 - _HHCalmMirrorHandover, a global that stays 0 while the mirror dial is 0, as it ships, so the share is x1 exactly; no surf, bore, wash or foam term moved) and at the smooth shore foam (fix/shore-foam-smooth, the owner's ask of 11-25 that the shoreline foam lose its marbling: the shore surf's churn and the left foam's churn are flattened toward their middle through _WashSurfEven before the threshold, and the shore's own foam, the wash, its lip and the shore line, reads the one lace broader and fainter through FoamSheetShoreLace (_ShoreLaceSize, _ShoreLaceContrast); the breaker's own churn and lace beside a beach are evened and calmed by the same dials times the shore share, which is 0 behind a bar and on the open sea; 0, 1 and 1 are the older arithmetic bit-exact; no bore, march, timing or gate term moved, and the wake, caps and streaks keep the full lace) and at the warm light (fix/dusk-sea-reads-as-water, under the owner's ruling of 11-20 that sunset lighting may be changed through data: above the low-sun window, under a coloured day/night tint, the sky mirror keeps a share of its own sky colour and the finished sea a share of its hue through _WarmLight, weighed by the tint's saturation and by 1 - the low-sun weight; x = y = 0, a grey tint, no cycle, or inside the low-sun window are the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the drifting sun sparkles (fix/water-reflection-faults, the dusk clip's fixed yellow dashes: the sparkle grid is read at the world point plus SunSparkleDrift, the wind chop's own direction and speed times _SunGlitterDrift, twin WaterLowSun.SparkleDrift; 0 is the world-fixed grid bit-exact; no surf, bore, wash or foam term moved) and at the night stars off the short lattice (feat/open-sea-water, the open-sea audit's grid of night glints: the star cell and its twinkle phase read FoamHash21 in place of Hash21, whose 50 x 20 cell period put the same stars back every 2.9 m up the screen; Hash21 itself is untouched; no surf, bore, wash or foam term moved) and at the open-sea ripple patches (feat/open-sea-water, the open-sea audit's even grating of fine stripes: the ripple band's amplitude is multiplied by RipplePatchMask, two octaves of the foam lattice carried downwind and thresholded through _RipplePatch, twin WaterRipple.PatchMask01; x 0 skips the read, bit-exact; the PPU 24 note on the wavelength is brought up to the shipped PPU 32; no surf, bore, wash or foam term moved) and at the open-sea lane form (feat/open-sea-water, the audit's foam tracks joined into H, U and zigzag shapes: the storm lanes and the shore crest bins read StormFoamLaneRidge, which under _StormFoamLaneForm lays never-joining lanes on a monotone cross-wind phase cut into tapered pieces, and the blow rises by its own exponent, twin StormFoamLaneMath; x 0 is the older ridge and ease-in bit-exact; the lanes still reach the one foam sheet as before; no surf, bore or wash term moved) and at the open-sea cloud anchor (feat/open-sea-water, the audit's pale bands that rode the glass: the cloud reflection is measured from _CloudCameraShare of the camera's ground position, twin WaterReflection.CloudAnchor; 1 is the camera, bit-exact; no surf, bore, wash or foam term moved) and at the mirror's soft knee (feat/open-sea-water, the audit's thin bright scratches over a calm sea: the mirror's tilt is read through its square under _MirrorTiltSoft, twin WaterReflection.MirrorShare, so the cusp at zero slope no longer draws a line along every crest and trough; 0 is the cusp bit-exact; mirror strength, sheen and the object reflection untouched; no surf, bore, wash or foam term moved) and at the caps on the steep waves' crests (feat/open-sea-water, second pass: no whitecap could be seen at Moderate or in a storm: under _CapCrest the envelope lifecycle's caps give way to CapOnCrest read on WaveCapCrest, each train's unsharpened phase scaled by its fetched steepness against the steepest's, the highest winning and its turned copy blended as WaveFieldSample blends it, the onset falling to _CapCrestStorm with the sea, broken by _CapCrestBreak and gated on the local fetched amplitude, twin WhitecapCrestMath; x 0 skips it bit-exact; the caps still reach the one foam sheet and its age walk as before; no surf, bore or wash term moved) and at the wave faces (feat/open-sea-water, second pass: the travelling waves could not be followed from Moderate up: the relative swell read's face shade is lifted by _FaceRead over the roughness, twin WaveFaceReadMath; x 0 is the shipped read bit-exact; no surf, bore, wash or foam term moved) and at the broken ripples (feat/open-sea-water, second pass: an 18 px period inside the patches: under _RippleBreak two side trains at their own spacing and direction mix in by slow noise at constant power and the crests are staggered, twin WaterRipple.BrokenSine and BreakWaveNumbers; x 0 is the single train bit-exact; no surf, bore, wash or foam term moved) and at the drift line pieces (feat/open-sea-water, second pass: the long smears like tube lights: under _DriftLineBreak the lanes are cut into tapered pieces along the flow and dimmed, twin WaterDriftLines.Piece01; x 0 is the whole lane bit-exact; no surf, bore, wash or foam term moved) and at the night glints (feat/open-sea-water, second pass: square blocks of light on the night sea: under _StarGlint each star is a small irregular glint lit by the surface tilt, twin StarGlintMath; x 0 is the older star bit-exact; no surf, bore, wash or foam term moved) and at the sun glint's ceiling (feat/open-sea-water, second pass: a soft gold speck off the art grid, one glint bloomed by the grade: under _SunGlitterCeil one glint adds at most y, twin WaterLowSun.GlintCeiling; x 0 is the older glint bit-exact; no surf, bore, wash or foam term moved) and at the crest lips (feat/open-sea-water, third pass: the caps read as flakes and shards all leaning one way: under _CapLip the crest's whole band is torn by a field laid along the winning train's crest, which WaveCapCrest now hands out, its edges roughened by the wind field through _CapLipShape, fresh at the core, older at the foot and past the crest, the residual walking on into the one sheet's holes, twin WhitecapCrestMath.Lip; x 0 is the torn caps bit-exact; no surf, bore or wash term moved) and at the lanes the caps leave (feat/open-sea-water, third pass: long grey ribbons all alike: under _StormLaneVary the lanes are cut shorter and more broken by _StormLaneTrim, swell and pinch along each piece, a share is dropped, and their age spreads with their amount, twin StormFoamLaneMath.Trimmed; x 0 is the older lane bit-exact; no surf, bore or wash term moved) and at the faces in ordinary weather (feat/open-sea-water, third pass: a breeze and golden hour too flat: under _FaceReadLow the facing is sharpened and added at the face shade's own ceiling over a roughness window that closes before a storm and lifts at a low sun, twin WaveFaceReadMath.LowAdd; x 0 adds nothing, bit-exact; no surf, bore, wash or foam term moved) and at the moon's facets (feat/open-sea-water, third pass: a blurred disc with smoke under it: under _MoonFacet the disc's edge and the path are art-pixel runs lit by the surface tilt where a hash falls under the old envelope, so the old shape and darkness are kept, twin StarGlintMath.MoonFacet; x 0 is the older disc and path bit-exact; no surf, bore, wash or foam term moved) and at the swell's relief (feat/open-sea-water, fourth pass: a breeze, golden hour and Moderate read as drifting grey haze: under _FaceReadLift the ordinary-weather face add's ceiling is raised by x and the low sun keeps y of its gain, twin WaveFaceReadMath.LowAddLifted; (1, 1) is the third pass's add bit-exact; no surf, bore, wash or foam term moved) and at the caps' ageing (feat/open-sea-water, fourth pass: solid brilliant caps, a storm's like floating ice with empty water between: under _CapLipAge a lip's inside ages where the wind field is low, above a floor, and a storm lays old torn remnants between its caps, twin WhitecapCrestMath.LipAged; (0, 0, 0, any) is the third pass's lip bit-exact; no surf, bore, wash or foam term moved) and at the storm lanes' ageing (feat/open-sea-water, fourth pass: pale lenses that slid along without changing: under _StormLaneAge a slow field adds to the lanes' age as they travel, so the one sheet's age tear opens them and the walk fades them, twin StormFoamLaneMath.Aged; x 0 is the third pass's lanes bit-exact; no surf, bore, wash or foam term moved) and at the caps' tapered ends and trail (feat/open-sea-water, closing pass: caps read as rows of upright blunt teeth and a storm left little behind its breaking crests: under _CapLipTaper a lip's height up the band is cut toward a flake's ends, and under _CapTrail torn foam lies down a storm crest's back, fresh at the crest and older toward the trough, twin WhitecapCrestMath.LipShaped; both x 0 is the fourth pass's lip bit-exact; no surf, bore, wash or foam term moved) and at the sun streak's glints (feat/open-sea-water, closing pass: a breeze drew looping hairlines: under _SunStreakBreak the streak's ridge is cut into short pieces that ride its drift, a share dropped and the rest drawn flat, twin WaterReflection.StreakPiece; x 0 is the ridge bit-exact; no surf, bore, wash or foam term moved) and at the crisp sun glints (feat/open-sea-water, sixth pass: the breeze's glints too faint and its sea like fog, golden hour empty: under _SunGlintCrisp a kept streak piece facing the sun shines x brighter and keeps z of a low sun in the glitter's warm colour, and the tilted share of the sky reflection takes light and dark from the surface noise by w, twin WaterReflection.CrispGlint, GlintSkyShare and FaceLight; both kept by a smoothstep of the sea state over _SunGlintSea so a calm keeps its mirror and a fog its grey, twin WaterReflection.GlintSeaGate; x and w 0 is the closing pass bit-exact; no surf, bore, wash or foam term moved) and at the caps' thinned and broken ends (sixth pass: cap ends still blunt: under _CapLipEnds the tearing field grows by z, the lip's height is cut on the square of its distance from the tear within y, and the last cells within w of the tear are kept by a hash, twin WhitecapCrestMath.LipEnded; x and w 0 is the closing pass's lip bit-exact; no surf, bore or wash term moved) and at the screen's art cells (sixth pass: foam and highlights drawn in part art cells: under _ArtCellSnap the fragment is snapped where the displaced stage shows it, ground plus the lift it passes in TEXCOORD2, and read back at that cell's ground, twin WaterArtCell.ShownCellGroundY; x 0, the flat pass and no lift are the ground grid bit-exact; the clip still reads the ground; no surf, bore, wash or foam term moved) and at the softer rain specks (sixth pass: a storm close-up like snow: RainSpecks wraps RainRings and keeps 1 - x of it under _RainSpeckSoft, twin WaterReflection.RainSpeckKept; x 0 is the rings bit-exact; RainRings itself unchanged; no surf, bore, wash or foam term moved) and at the eased trough edges (sixth pass: dark wave faces ending in a hard edge like land: under _EnvelopeTroughEase a dark envelope band's rim is lifted x of a step toward the next, twin WaterRipple.TroughEased; x 0 is the bands bit-exact; no surf, bore, wash or foam term moved) and at the riding sparkles (sixth pass: pale marks standing still while the swell passed: under _SpecRide the specular tilt noise runs downwind at x m/s, twin WaterReflection.SpecRidePoint; x 0 is the still field bit-exact; no surf, bore, wash or foam term moved) and at the envelope band wander (sixth pass: fine stripes and ribbing: the material's _EnvelopeBandWarp 0.18 to 0.27; no shader line) and at the shorter cloud bands (sixth pass: a broad diagonal sweep on calm water: under _CloudForm the cloud field's cross-wind squeeze is x instead of 2.5, twin WaterReflection.CloudSqueeze; x 0 is the clouds bit-exact; no surf, bore, wash or foam term moved) and at the tamed glints (seventh pass: a light breeze's glints read as scattered whitecaps: under _SunGlintTame the streak is cut into hashed cells kept at z, the crisp glint's facing test eased by x and its add capped at w, twins WaterReflection.GlintCutKept and GlintTamed; z 1, x 0 and w 0 are the glints bit-exact; no surf, bore, wash or foam term moved) and at the short sections between (seventh pass: a moderate sea's near-empty moments: under _CapCrestLift slow noise patches raise the cap crest by x and the local height by w of the onset, twin WhitecapCrestMath.CrestLifted; x 0 is the caps bit-exact; no surf, bore, wash or foam term moved) and at the frayed ends (seventh pass: cap ends in thick regular teeth: under _CapEndsFray a lip's last cells narrow and are kept by a hash under their share of the reach, twin WhitecapCrestMath.LipFrayed; x 0 is the lips bit-exact; no surf, bore, wash or foam term moved) and at the rim and foot (seventh pass: a hard scalloped cut over the dark faces: under _EnvelopeTroughRim a dark band's top rises and the next band's foot falls by a part tone, in place of the ease, twin WaterRipple.TroughRimmed; x and y 0 are the bands bit-exact; no surf, bore, wash or foam term moved) and at the whole ground cells (seventh pass: stray off-grid pixels at closest zoom: under _ArtCellGround the shown cell's ground y is read at its ground art cell's centre, twin WaterArtCell.NearestGroundCellY; x 0 is the art grid bit-exact; no surf, bore, wash or foam term moved) and at the whitecap tips (eighth pass: blunt teeth at the ends of breaking sections. Under _CapTipStrands the lip trades part of the wind tear for narrow strands along the crest, twins WhitecapCrestMath.TipStrandUV and StrandField. At x 0 the seventh pass lip field is bit-exact. No surf, bore or wash term moved) and at the dark swell edges (eighth pass, ripples cut scallops into the faces. Under _SwellFaceEdge the broad face sets the colour in flat steps at the palette floor, twin WaterRipple.FaceEdgeDelta. At the default x 0 the seventh pass face arithmetic is bit-exact. No surf, bore, wash or foam term moved) and at the grouped sun glints (eighth pass, isolated flecks in a breeze and faint golden ripples. Under _SunGlintGroups short strokes follow the slope and warm ripple tips gain contrast. At the default x 0 the seventh pass arithmetic is bit-exact. No surf, bore, wash or foam term moved) and at the sheltered light nets (feat/sheltered-water, the bright net in Nine Mile Creek and its pond and the light under trees and houses: the seabed pattern eases down with the loss of sea reach through _CausticShelter and cuts out under projected sun silhouettes through _CausticShadow, twins CausticMath.ShelteredPattern and ShadowedPattern; both dials at their default of 0 give the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the individual rain rings (feat/sheltered-water, the flecks on the open sea and the missing rings in shallow ponds: each strike draws one expanding oval a pixel wide on the art grid, fading through flat tones, and heavier rain brings more strikes; _RainRingSpan at its default of 0 is the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the pond reeds (feat/sheltered-water, the square foot of the Nine Mile Creek reeds: only the grass shader separates the wet stems and fades their submerged ends, leaving the water hash unchanged; either _PondRootRows or _PondRootOpacity at its default of 0 gives the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the extra rain strikes at sea (feat/sheltered-water, sustained rain looked sparse on the open sea: single-drop strike chance rises with sea reach by a quarter at full reach, leaving cut-off ponds and the size and light of each ring unchanged; _RainRingSeaBoost at its default of 0 is the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the varied last arc of each rain ring (feat/sheltered-water, dying rings all ended in the same upward U: each strike's hash picks which part of the rim survives the last tone, accounting for the oval's aspect; _RainRingArcSpread at its default of 0 is the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the quieter pond depth edges (feat/sheltered-water, the checkerboard beside the reeds and across the calm pond: only in cut-off water the two adjacent ramp colours draw closer to their Bayer-weighted mean, keeping the same ordered cells and solid bands, twin WaterAbsorption.PondDepthNeighbour; _PondDepthSoftening at its default of 0 is the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the quieter tidal creek depth edges (feat/sheltered-water, the coarse checkerboard across the calm creek: where two pairs of opposite banks stand above spring high water, the mixed depth colours draw closer to their Bayer-weighted mean as in the pond, twins WaterAbsorption.CreekBanks and DepthBandNeighbour; _CreekDepthSoftening at its default of 0 is the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the varied pond floor tufts (feat/sheltered-water, the repeated dark fans on the bed of the Nine Mile Creek pond: only in cut-off water the submerged marram trades its painted fans for six tuft shapes scattered and mirrored on the art grid; _PondTuftDensity at its default of 0 is the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the lighter pond shadows (feat/sheltered-water, solid tree shadows across the pond even in gloomy rain: only where the one composed depth exceeds tidal depth in cut-off water the cast shade follows the caustic grid, keeps a share of the transmitted bottom colour and fades with cloud or rain while the shadow still blocks direct caustics, twins ShadowOnWater.PondChannel and PondReduction; _PondShadowRelief and _PondShadowWeather at their defaults of 0 give the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the creek gable and the rainy pond shade (feat/sheltered-water, the house shadow faded with the pond at ebb and the trees lost their shade in rain: the creek keeps its own share of the cast shade through spring high water and the rainy pond keeps a short crown at each trunk, twin ShadowOnWater.PondChannel; _CreekShadowKeep, _PondRainShadowKeep and _PondRainShadowReach at their defaults of 0 give the older arithmetic bit-exact; no surf, bore, wash or foam term moved) and at the staggered pond shoots (feat/sheltered-water, the repeated paired Vs in the Nine Mile Creek shallows: neighbouring pond tufts take different silhouettes and their smaller shoots vary in spacing and height on the art grid; _PondTuftVariation at its default of 0 is the older arithmetic bit-exact; no surf, bore, wash or foam term moved). UTF-8 without BOM, LF. These are scope guards, not copies of physics.
         const string LegacyDepth =
             "                float foamDepth  = depthC - lerp(BeachSwash(worldXY, depthC, t) * swashSlope * swashGate,  // local, foam-only\n" +
             "                                                 surfRunUpM, boreFoamBlend);   // …and the foam rides the bore's wash too\n";
@@ -251,12 +363,289 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _PaletteValueFloor: 0\.16$").Count, Is.EqualTo(1), files[i] + ": f+e floor");
                     yaml = yaml.Replace("    - _PaletteValueFloor: 0.16\n", "    - _PaletteValueFloor: 0.07\n");
+                    // The storm's foam as a comb of upright dashes (feat/water-pass-6-1): its streak stretch 3.5 -> 2.2.
+                    // Exactly that value is authorized; it maps back before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _FoamStreakStretch: 2\.2$").Count, Is.EqualTo(1), files[i] + ": storm foam stretch");
+                    yaml = yaml.Replace("    - _FoamStreakStretch: 2.2\n", "    - _FoamStreakStretch: 3.5\n");
+                }
+                // [fogswell] Fog and rain keep a little swell (feat/open-sea-water, seventh pass: the centre water
+                // nearly featureless): Water_FoggySmother's _SwellFaceShade 0 -> 0.2 and _OceanSwellStrength
+                // 0.05 -> 0.1. Exactly those values are authorized; they map back before the hash.
+                // OpenSeaSeventhPassTests pins them.
+                if (files[i].EndsWith("Water_FoggySmother.mat", StringComparison.Ordinal))
+                {
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SwellFaceShade: 0\.2$").Count, Is.EqualTo(1), files[i] + ": fog face shade");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _OceanSwellStrength: 0\.1$").Count, Is.EqualTo(1), files[i] + ": fog swell");
+                    yaml = yaml.Replace("    - _SwellFaceShade: 0.2\n", "    - _SwellFaceShade: 0\n")
+                               .Replace("    - _OceanSwellStrength: 0.1\n", "    - _OceanSwellStrength: 0.05\n");
                 }
                 // Sunset water fix (11-21): the base Water.mat's ripple band 0.45 -> 0.25 (the diagonal
                 // grating it ruled across the sea) and its sun-glitter column 0.6 -> 0.25 (the orange
                 // worms at dusk). Exactly those two values are authorized; they are mapped back before the hash.
                 if (files[i].EndsWith("Materials/Water.mat", StringComparison.Ordinal))
                 {
+                    foreach (string[] moved in JoinedLookMoves)
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(moved[0])).Count, Is.EqualTo(1), files[i] + ": joined look " + moved[0].Trim());
+                        yaml = yaml.Replace(moved[0], moved[1]);
+                    }
+                    // The open-sea ribs (feat/open-sea-water, the open-sea audit's even grating of fine stripes): the
+                    // ripple band goes 0.25 -> 0.12 and gathers into patches through _RipplePatch (1, 0.15, 0.5, 0.12),
+                    // share 1 at 0.15 patches a metre, quiet below 0.5. Exactly those values are authorized; the
+                    // strength maps back to the sunset fix's 0.25 and the new key is stripped. WaterRippleTests pins them.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _RippleStrength: 0\.12$").Count, Is.EqualTo(1), files[i] + ": open-sea ripple");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _RipplePatch: \{r: 1, g: 0\.15, b: 0\.5, a: 0\.12\}$").Count, Is.EqualTo(1), files[i] + ": ripple patches");
+                    yaml = yaml.Replace("    - _RippleStrength: 0.12\n", "    - _RippleStrength: 0.25\n")
+                               .Replace("    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n", "");
+                    // The open-sea foam tracks (feat/open-sea-water, the audit's H, U and zigzag lanes): the base Water.mat
+                    // gains the lane form _StormFoamLaneForm (1, 9, 0.55, 3): never-joining lanes cut into tapered pieces,
+                    // rising as roughness cubed. Exactly that value is authorized; it is stripped before the hash.
+                    // StormFoamLaneFormTests pins the form.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _StormFoamLaneForm: \{r: 1, g: 9, b: 0\.55, a: 3\}$").Count, Is.EqualTo(1), files[i] + ": lane form");
+                    yaml = yaml.Replace("    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}\n", "");
+                    // The open-sea clouds (feat/open-sea-water, the audit's pale bands that rode the glass): the base
+                    // Water.mat anchors the cloud reflection to 0.4 of the camera (_CloudCameraShare, new) and lowers it
+                    // 0.5 -> 0.3 (the broad diagonal bands across the harbour). Exactly those values are authorized; the
+                    // new key is stripped and the strength maps back. WaterReflectionTests pins the anchor.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CloudCameraShare: 0\.4$").Count, Is.EqualTo(1), files[i] + ": cloud anchor");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CloudStrength: 0\.3$").Count, Is.EqualTo(1), files[i] + ": cloud strength");
+                    yaml = yaml.Replace("    - _CloudCameraShare: 0.4\n", "").Replace("    - _CloudStrength: 0.3\n", "    - _CloudStrength: 0.5\n");
+                    // Broad sky reflections through the soft knee must leave pale topsides distinct.
+                    // Only the diffuse sky sheen changes. Reflected objects and their lights keep full strength.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _MirrorSheen: 0\.278$").Count, Is.EqualTo(1), files[i]);
+                    yaml = yaml.Replace("    - _MirrorSheen: 0.278\n", "    - _MirrorSheen: 0.3125\n");
+                    // The open-sea calm scratches (feat/open-sea-water): the base Water.mat reads the mirror's tilt
+                    // through the round knee, _MirrorTiltSoft 1 (new). Exactly that value is authorized; it is
+                    // stripped before the hash. WaterReflectionTests pins the knee.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _MirrorTiltSoft: 1$").Count, Is.EqualTo(1), files[i] + ": mirror knee");
+                    yaml = yaml.Replace("    - _MirrorTiltSoft: 1\n", "");
+                    // [caps] The caps on the steep waves' crests (feat/open-sea-water, second pass: no cap could be seen at
+                    // Moderate or in a storm): the base Water.mat gains _CapCrest (1, 0.7, 0.38, 1), _CapTear (0.8, 0.7, 0.5,
+                    // 0.35), _CapCrestSpan 0.25, _CapCrestStorm 0.4 and _CapCrestBreak (0.4, 6, 0, 0). Exactly those values
+                    // are authorized; they are stripped before the hash. WhitecapCrestTests pins them.
+                    foreach (string capKey in new[] { "    - _CapCrestSpan: 0.25\n", "    - _CapCrestStorm: 0.4\n",
+                                 "    - _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}\n", "    - _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}\n",
+                                 "    - _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(capKey)).Count, Is.EqualTo(1), files[i] + ": " + capKey.Trim());
+                        yaml = yaml.Replace(capKey, "");
+                    }
+                    // [faces] The wave faces from Moderate up (feat/open-sea-water, second pass): _FaceRead (3, 0.3, 0.9, 0).
+                    // Exactly that value is authorized; it is stripped before the hash. WaveFaceReadTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _FaceRead: \{r: 3, g: 0\.3, b: 0\.9, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": face read");
+                    yaml = yaml.Replace("    - _FaceRead: {r: 3, g: 0.3, b: 0.9, a: 0}\n", "");
+                    // [ripples] The broken ripples (feat/open-sea-water, second pass: an 18 px period inside the patches):
+                    // _RippleBreak (1, 0.45, 0.25, 0.24). Exactly that value is authorized; it is stripped before the hash.
+                    // OpenSeaSecondPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _RippleBreak: \{r: 1, g: 0\.45, b: 0\.25, a: 0\.24\}$").Count, Is.EqualTo(1), files[i] + ": ripple break");
+                    yaml = yaml.Replace("    - _RippleBreak: {r: 1, g: 0.45, b: 0.25, a: 0.24}\n", "");
+                    // [drift] The broken drift lines (feat/open-sea-water, second pass: the long smears like tube lights):
+                    // _DriftLineBreak (1, 1, 0.6, 0), and the lines dimmed 0.35 -> 0.2 (a whole lit piece still read as a
+                    // tube light). Exactly those values are authorized; the new key is stripped and the strength maps
+                    // back. OpenSeaSecondPassTests pins them.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _DriftLineBreak: \{r: 1, g: 1, b: 0\.6, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": drift line break");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _DriftLineStrength: 0\.2$").Count, Is.EqualTo(1), files[i] + ": drift line strength");
+                    yaml = yaml.Replace("    - _DriftLineBreak: {r: 1, g: 1, b: 0.6, a: 0}\n", "")
+                               .Replace("    - _DriftLineStrength: 0.2\n", "    - _DriftLineStrength: 0.35\n");
+                    // [stars] The night glints (feat/open-sea-water, second pass: 12 to 15 px square blocks): _StarGlint
+                    // (1, 32, 3, 1). Exactly that value is authorized; it is stripped before the hash. StarGlintTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _StarGlint: \{r: 1, g: 32, b: 3, a: 1\}$").Count, Is.EqualTo(1), files[i] + ": star glint");
+                    yaml = yaml.Replace("    - _StarGlint: {r: 1, g: 32, b: 3, a: 1}\n", "");
+                    // [glint] The sun glint's ceiling (feat/open-sea-water, second pass: a soft gold speck off the art
+                    // grid): _SunGlitterCeil (1, 0.6, 0, 0). Exactly that value is authorized; it is stripped before the
+                    // hash. OpenSeaSecondPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunGlitterCeil: \{r: 1, g: 0\.6, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": glint ceiling");
+                    yaml = yaml.Replace("    - _SunGlitterCeil: {r: 1, g: 0.6, b: 0, a: 0}\n", "");
+                    // [lips] The crest lips (feat/open-sea-water, third pass: the caps read as flakes and shards all
+                    // leaning one way): _CapLip (1, 3, 0.8, 0.06) and _CapLipShape (2.5, 0.2, 0.15, 0.2). Exactly those
+                    // values are authorized; they are stripped before the hash. OpenSeaThirdPassTests pins them.
+                    foreach (string lipKey in new[] { "    - _CapLip: {r: 1, g: 3, b: 0.8, a: 0.06}\n",
+                                 "    - _CapLipShape: {r: 2.5, g: 0.2, b: 0.15, a: 0.2}\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(lipKey)).Count, Is.EqualTo(1), files[i] + ": " + lipKey.Trim());
+                        yaml = yaml.Replace(lipKey, "");
+                    }
+                    // [lanes] The storm lanes the caps leave (feat/open-sea-water, third pass: long grey ribbons all
+                    // alike): _StormLaneVary (1, 0.6, 0.3, 0.6) and _StormLaneTrim (1.8, 0.1, 0, 0). Exactly those
+                    // values are authorized; they are stripped before the hash. OpenSeaThirdPassTests pins them.
+                    foreach (string laneKey in new[] { "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}\n",
+                                 "    - _StormLaneTrim: {r: 1.8, g: 0.1, b: 0, a: 0}\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(laneKey)).Count, Is.EqualTo(1), files[i] + ": " + laneKey.Trim());
+                        yaml = yaml.Replace(laneKey, "");
+                    }
+                    // [facelow] The faces in ordinary weather (feat/open-sea-water, third pass: a breeze and golden hour
+                    // too flat): _FaceReadLow (4, 0.1, 0.3, 2). Exactly that value is authorized; it is stripped before
+                    // the hash. OpenSeaThirdPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _FaceReadLow: \{r: 4, g: 0\.1, b: 0\.3, a: 2\}$").Count, Is.EqualTo(1), files[i] + ": face read low");
+                    yaml = yaml.Replace("    - _FaceReadLow: {r: 4, g: 0.1, b: 0.3, a: 2}\n", "");
+                    // [moon] The moon's facets (feat/open-sea-water, third pass: a blurred disc with smoke under it):
+                    // _MoonFacet (1, 32, 3, 3). Exactly that value is authorized; it is stripped before the hash.
+                    // OpenSeaThirdPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _MoonFacet: \{r: 1, g: 32, b: 3, a: 3\}$").Count, Is.EqualTo(1), files[i] + ": moon facet");
+                    yaml = yaml.Replace("    - _MoonFacet: {r: 1, g: 32, b: 3, a: 3}\n", "");
+                    // [lift] The swell's relief in ordinary weather (feat/open-sea-water, fourth pass: a breeze, golden
+                    // hour and Moderate read as drifting grey haze): _FaceReadLift (3.5, 0.4, 0, 0). Exactly that value
+                    // is authorized; it is stripped before the hash. OpenSeaFourthPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _FaceReadLift: \{r: 3\.5, g: 0\.4, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": face read lift");
+                    yaml = yaml.Replace("    - _FaceReadLift: {r: 3.5, g: 0.4, b: 0, a: 0}\n", "");
+                    // [capage] Caps that age inside and leave remnants (feat/open-sea-water, fourth pass: solid brilliant
+                    // caps, a storm's like floating ice with empty water between): _CapLipAge (0.35, 0.08, 0.6, 0.5).
+                    // Exactly that value is authorized; it is stripped before the hash. OpenSeaFourthPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapLipAge: \{r: 0\.35, g: 0\.08, b: 0\.6, a: 0\.5\}$").Count, Is.EqualTo(1), files[i] + ": cap lip age");
+                    yaml = yaml.Replace("    - _CapLipAge: {r: 0.35, g: 0.08, b: 0.6, a: 0.5}\n", "");
+                    // [laneage] The storm lanes age on the water (feat/open-sea-water, fourth pass: pale lenses that
+                    // slid along without changing): _StormLaneAge (0.6, 3, 2, 0). Exactly that value is authorized; it is
+                    // stripped before the hash. OpenSeaFourthPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _StormLaneAge: \{r: 0\.6, g: 3, b: 2, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": storm lane age");
+                    yaml = yaml.Replace("    - _StormLaneAge: {r: 0.6, g: 3, b: 2, a: 0}\n", "");
+                    // [taper] Caps that taper and leave a trail (feat/open-sea-water, closing pass: caps read as rows of
+                    // upright blunt teeth, and a storm left little foam behind its breaking crests): _CapLipTaper
+                    // (0.3, 0.03, 0, 0) and _CapTrail (1, 0.5, 0.15, 0). Exactly those values are authorized; they are
+                    // stripped before the hash. OpenSeaClosingPassTests pins them.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapLipTaper: \{r: 0\.3, g: 0\.03, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": cap lip taper");
+                    yaml = yaml.Replace("    - _CapLipTaper: {r: 0.3, g: 0.03, b: 0, a: 0}\n", "");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapTrail: \{r: 1, g: 0\.5, b: 0\.15, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": cap trail");
+                    yaml = yaml.Replace("    - _CapTrail: {r: 1, g: 0.5, b: 0.15, a: 0}\n", "");
+                    // [glints] The sun streak in short crisp glints (feat/open-sea-water, closing pass: a breeze drew
+                    // looping hairlines): _SunStreakBreak (1, 0.2, 0.7, 0.4). Exactly that value is authorized; it is
+                    // stripped before the hash. OpenSeaClosingPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunStreakBreak: \{r: 1, g: 0\.2, b: 0\.7, a: 0\.4\}$").Count, Is.EqualTo(1), files[i] + ": sun streak break");
+                    yaml = yaml.Replace("    - _SunStreakBreak: {r: 1, g: 0.2, b: 0.7, a: 0.4}\n", "");
+                    // [glints] Crisp sun glints and faces that catch the light (feat/open-sea-water, sixth pass: the
+                    // breeze's glints too faint, the breeze sea read as fog, golden hour empty): _SunGlintCrisp
+                    // (2, 0.75, 1, 2). Exactly that value is authorized; it is stripped before the hash.
+                    // OpenSeaSixthPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunGlintCrisp: \{r: 2, g: 0\.75, b: 1, a: 2\}$").Count, Is.EqualTo(1), files[i] + ": crisp glints");
+                    yaml = yaml.Replace("    - _SunGlintCrisp: {r: 2, g: 0.75, b: 1, a: 2}\n", "");
+                    // ... and they need a sea, so a calm keeps its mirror and a fog its grey: _SunGlintSea
+                    // (0.3, 0.36, 0, 0). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunGlintSea: \{r: 0\.3, g: 0\.36, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": glints need a sea");
+                    yaml = yaml.Replace("    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}\n", "");
+                    // [ends] Cap ends that thin and break (sixth pass: cap ends still blunt): _CapLipEnds
+                    // (0.15, 0.05, 0.065, 0.012). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapLipEnds: \{r: 0\.15, g: 0\.05, b: 0\.065, a: 0\.012\}$").Count, Is.EqualTo(1), files[i] + ": cap lip ends");
+                    yaml = yaml.Replace("    - _CapLipEnds: {r: 0.15, g: 0.05, b: 0.065, a: 0.012}\n", "");
+                    // [cells] The art grid where the sea is shown (sixth pass: foam and highlights in part art
+                    // cells): _ArtCellSnap (1, 0, 0, 0). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _ArtCellSnap: \{r: 1, g: 0, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": art cells where shown");
+                    yaml = yaml.Replace("    - _ArtCellSnap: {r: 1, g: 0, b: 0, a: 0}\n", "");
+                    // [rain] Softer rain specks (sixth pass: a storm close-up like snow): _RainSpeckSoft
+                    // (0.75, 0, 0, 0). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _RainSpeckSoft: \{r: 0\.75, g: 0, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": rain specks");
+                    yaml = yaml.Replace("    - _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}\n", "");
+                    // [trough] Eased trough edges (sixth pass: a dark trough ending in a hard edge like land):
+                    // _EnvelopeTroughEase (0.75, 0.35, 0, 0). Exactly that value is authorized; it is stripped.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _EnvelopeTroughEase: \{r: 0\.75, g: 0\.35, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": trough ease");
+                    yaml = yaml.Replace("    - _EnvelopeTroughEase: {r: 0.75, g: 0.35, b: 0, a: 0}\n", "");
+                    // [ride] Sparkles that ride the waves (sixth pass: pale marks standing still under the swell):
+                    // _SpecRide (1.5, 0, 0, 0). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SpecRide: \{r: 1\.5, g: 0, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": sparkles ride");
+                    yaml = yaml.Replace("    - _SpecRide: {r: 1.5, g: 0, b: 0, a: 0}\n", "");
+                    // [stripes] The envelope bands wander further (sixth pass: fine stripes in a trough up close and
+                    // ribbing over the rain): _EnvelopeBandWarp 0.18 -> 0.27. Exactly that value is authorized; it
+                    // maps back before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _EnvelopeBandWarp: 0\.27$").Count, Is.EqualTo(1), files[i] + ": band wander");
+                    yaml = yaml.Replace("    - _EnvelopeBandWarp: 0.27\n", "    - _EnvelopeBandWarp: 0.18\n");
+                    // [clouds] Shorter cloud bands (sixth pass: a broad diagonal sweep on calm open water):
+                    // _CloudForm (1.2, 0, 0, 0). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CloudForm: \{r: 1\.2, g: 0, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": cloud squeeze");
+                    yaml = yaml.Replace("    - _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}\n", "");
+                    // [tame] Tamed sun glints (seventh pass: a light breeze's glints read as scattered whitecaps,
+                    // busier than a moderate sea): _SunGlintTame (1, 2, 0.2, 0.16). Exactly that value is authorized;
+                    // it is stripped before the hash. OpenSeaSeventhPassTests pins it.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunGlintTame: \{r: 1, g: 2, b: 0\.2, a: 0\.16\}$").Count, Is.EqualTo(1), files[i] + ": tamed glints");
+                    yaml = yaml.Replace("    - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}\n", "");
+                    // [crestlift] Short breaking sections in a moderate sea's lulls (seventh pass: near-empty moments):
+                    // _CapCrestLift (0.6, 3, 0.3, 4). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapCrestLift: \{r: 0\.6, g: 3, b: 0\.3, a: 4\}$").Count, Is.EqualTo(1), files[i] + ": cap crest lift");
+                    yaml = yaml.Replace("    - _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}\n", "");
+                    // [fray] Frayed cap ends (seventh pass: some caps still ended in thick regular teeth):
+                    // _CapEndsFray (0.05, 2, 0.5, 0.03). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapEndsFray: \{r: 0\.05, g: 2, b: 0\.5, a: 0\.03\}$").Count, Is.EqualTo(1), files[i] + ": cap ends fray");
+                    yaml = yaml.Replace("    - _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}\n", "");
+                    // [rim] A dark face's rim and the next band's foot (seventh pass: a hard scalloped cut over the dark
+                    // faces, and golden hour's dark patch cut off against the warm water): _EnvelopeTroughRim
+                    // (0.35, 0.35, 3, 0). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _EnvelopeTroughRim: \{r: 0\.35, g: 0\.35, b: 3, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": trough rim");
+                    yaml = yaml.Replace("    - _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}\n", "");
+                    // [ground] Whole ground cells (seventh pass: stray off-grid pixels at closest zoom):
+                    // _ArtCellGround (1, 0, 0, 0). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _ArtCellGround: \{r: 1, g: 0, b: 0, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": whole ground cells");
+                    yaml = yaml.Replace("    - _ArtCellGround: {r: 1, g: 0, b: 0, a: 0}\n", "");
+                    // [glints] Short strokes along the slope (eighth pass: isolated flecks and faint golden ripples):
+                    // _SunGlintGroups (1, 17, 3.8, 2.5). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunGlintGroups: \{r: 1, g: 17, b: 3\.8, a: 2\.5\}$").Count, Is.EqualTo(1), files[i] + ": grouped sun glints");
+                    yaml = yaml.Replace("    - _SunGlintGroups: {r: 1, g: 17, b: 3.8, a: 2.5}\n", "");
+                    // [face] Flat colour steps on the broad swell (eighth pass: ripples cut scallops into dark faces):
+                    // _SwellFaceEdge (1, 0.01, 6, 1). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _SwellFaceEdge: \{r: 1, g: 0\.01, b: 6, a: 1\}$").Count, Is.EqualTo(1), files[i] + ": swell face edge");
+                    yaml = yaml.Replace("    - _SwellFaceEdge: {r: 1, g: 0.01, b: 6, a: 1}\n", "");
+                    // [tips] Strands along the crest (eighth pass: blunt teeth at the ends of breaking sections):
+                    // _CapTipStrands (0.23, 6, 2, -0.02). Exactly that value is authorized; it is stripped before the hash.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapTipStrands: \{r: 0\.23, g: 6, b: 2, a: -0\.02\}$").Count, Is.EqualTo(1), files[i] + ": cap tip strands");
+                    yaml = yaml.Replace("    - _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}\n", "");
+                    // The beach surf (feat/beach-surf, the beach audit of 12-17): the base Water.mat gains the one surf look
+                    // _SurfShoreLook 1, the shore surf by age _SurfShoreAge (1, 0.45, 0.9, 1.5) with a full second of
+                    // fresh sheet to keep the breaker visible at spring low, and the left foam's own churn
+                    // _WashLeftFoamForm (1, 2, 8, 0.5), and the shore lip _SurfShoreLip (0.25, 0, 0, 0: narrowed off the beach only,
+                    // the round tear off after the blind verdict of 12-17), the openings _SurfShoreOpen (0.06, 0.3, 0.5, 0.5) and the older foam
+                    // _SurfShoreResidue (0.65, 3, 1, 0.85), and the breaker's stepped lip _SurfLipTones (0.27, 1, 0.14, 0.27).
+                    // _SurfLipTravel (1, 0.36, 0.68, 0.85) resolves the lip within a step so its whitening travels shoreward.
+                    // _SurfJoin (0.75, 0.83, 0.6, 0.78) joins the lip at the still line and overlaps the older wash.
+                    // _SurfBank tapers the lip and opens the foam left on shallow banks. _WashBend trims the wash stroke on tight bends.
+                    // _WashDrainPatches groups the sand cuts and the old wash without changing the lip.
+                    // _WashDrainDetail splits the two drain samples across scales without narrowing the deposit rim.
+                    // _SurfLipDrain breaks the projected white cord on flooded sand as the crest passes.
+                    // _SurfOverlap breaks the back of the travelling lip over the older wash.
+                    // _SurfBankTaper breaks bank lips, keeps remnants over narrow bars and tapers the wash stroke.
+                    // _WashHighWater varies the outer sand foam and keeps short fresh sections of the wash line.
+                    // _SurfContrast separates the travelling crest from patches of thinner deposited foam.
+                    // _SurfArrivalCover 0.47 restores weight inside the travelling beach crest and the newest wash.
+                    // Also remove the exact joined-water keys for hulls, shelter and wind before comparing the base hash.
+                    foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
+                                 "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
+                                 "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
+                                 "    - _WashDrainPatches: {r: 1.48, g: 1, b: 0.74, a: 0.88}\n",
+                                 "    - _WashDrainDetail: {r: 0.36, g: 0.165, b: 0.14, a: 0.85}\n",
+                                 "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n",
+                                 "    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n",
+                                 "    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n",
+                                 "    - _SurfLipDrain: {r: 0.07, g: 0.76, b: 0.18, a: 0.52}\n",
+                                 "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
+                                 "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
+                                 "    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n",
+                                 "    - _SurfaceBreak: {r: 1, g: 2.35, b: 3, a: 1}\n",
+                                 "    - _RippleDitherWin: 0\n",
+                                 "    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}\n",
+                                 // _SlowBowBreak broadens a bigger hull's slow bow crest so it breaks into pieces. Never in the surf.
+                                 "    - _SlowBowBreak: {r: 0.13, g: 1.25, b: 1.4, a: 0.9}\n",
+                                 "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n",
+                                 "    - _ShelteredGrain: {r: 0.15, g: 0.66, b: 3.4, a: 0.36}\n",
+                                 "    - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}\n",
+                                 "    - _SurfRafts: {r: 1.72, g: 0.22, b: 0.17, a: 0.86}\n",
+                                 // _EnvelopeEdgeLap lays pieces of each calm-sea tone into the next one. Never in the surf.
+                                 "    - _EnvelopeEdgeLap: {r: 0.16, g: 2.6, b: 0.35, a: 0.5}\n",
+                                 "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
+                                 // _SurfEdgeBend stands neighbouring stretches of the drawn breaker further out, or not.
+                                 "    - _SurfEdgeBend: {r: 0.38, g: 1.6, b: 0.7, a: 0.05}\n",
+                                 // _CapLife lets an open-sea whitecap stay and break up behind its crest. Never in the surf.
+                                 "    - _CapLife: {r: 1, g: 0.75, b: 0.08, a: 0.01}\n",
+                                 "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
+                                 // _SurfWeakCrest: on a shore too steep for a lip a small crest lays no sheet, not loose lumps.
+                                 "    - _SurfWeakCrest: {r: 0.6, g: 0.75, b: 0, a: 0}\n",
+                                 "    - _SurfArrivalCover: 0.47\n",
+                                 "    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n",
+                                 "    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}\n",
+                                 "    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n",
+                                 // _WashLipLobes breaks the still line's ruled stripes into lobes. Never offshore.
+                                 "    - _WashLipLobes: {r: 2.4, g: 0.1, b: 1, a: 0.4}\n",
+                                 "    - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}\n",
+                                 "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0.85}\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(beachKey)).Count, Is.EqualTo(1), files[i] + ": " + beachKey.Trim());
+                        yaml = yaml.Replace(beachKey, "");
+                    }
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _RippleStrength: 0\.25$").Count, Is.EqualTo(1), files[i] + ": sunset ripple");
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunGlitterStrength: 0\.25$").Count, Is.EqualTo(1), files[i] + ": sunset glitter");
                     yaml = yaml.Replace("    - _RippleStrength: 0.25\n", "    - _RippleStrength: 0.45\n")
@@ -390,6 +779,61 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Regex.Matches(yaml, Regex.Escape(finishKey)).Count, Is.EqualTo(1), files[i] + ": " + finishKey.Trim());
                     yaml = yaml.Replace(finishKey, "");
                 }
+                // The sheltered light nets (feat/sheltered-water): keep 38% of the net in cut-off water and
+                // none under a projected sun shadow. Only Water.mat gains these two fixed, non-mood dials.
+                if (Path.GetFileName(files[i]) == "Water.mat")
+                {
+                    foreach (string causticKey in new[] { "    - _CausticShadow: 1\n", "    - _CausticShelter: 0.62\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(causticKey)).Count, Is.EqualTo(1), files[i] + ": " + causticKey.Trim());
+                        yaml = yaml.Replace(causticKey, "");
+                    }
+                    // Only Water.mat reduces the cut-off pond's checker contrast by three quarters.
+                    const string pondKey = "    - _PondDepthSoftening: 0.75\n";
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(pondKey)).Count, Is.EqualTo(1), files[i] + ": " + pondKey.Trim());
+                    yaml = yaml.Replace(pondKey, "");
+                    // Only Water.mat lets still water's depth tones wander (feat/water-pass-6-1: ruled seams across the creek,
+                    // rings in the pond). Exactly that value is authorized; it is stripped before the hash.
+                    const string wanderKey = "    - _StillBandWander: 0.14\n";
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(wanderKey)).Count, Is.EqualTo(1), files[i] + ": " + wanderKey.Trim());
+                    yaml = yaml.Replace(wanderKey, "");
+                    // Still water keeps a lighter cast tone, fading further in overcast and rain.
+                    // At ebb the creek keeps 62% of the gable shade independently of pond weather.
+                    // In rain the pond keeps up to 52% of a tree's shade at a tenth of its reach.
+                    foreach (string shadeKey in new[] { "    - _PondShadowRelief: 0.56\n", "    - _PondShadowWeather: 3\n",
+                                 "    - _CreekShadowKeep: 0.62\n", "    - _PondRainShadowKeep: 0.52\n",
+                                 "    - _PondRainShadowReach: 0.1\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(shadeKey)).Count, Is.EqualTo(1), files[i] + ": " + shadeKey.Trim());
+                        yaml = yaml.Replace(shadeKey, "");
+                    }
+                    // Only Water.mat scatters tufts over the submerged marram in cut-off ponds.
+                    const string tuftKey = "    - _PondTuftDensity: 0.52\n";
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(tuftKey)).Count, Is.EqualTo(1), files[i] + ": " + tuftKey.Trim());
+                    yaml = yaml.Replace(tuftKey, "");
+                    // Every occupied pond cell uses the varied drawings, at the same density.
+                    const string variationKey = "    - _PondTuftVariation: 1\n";
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(variationKey)).Count, Is.EqualTo(1), files[i] + ": " + variationKey.Trim());
+                    yaml = yaml.Replace(variationKey, "");
+                    // Match the pond's contrast only where opposite banks rise above spring high water.
+                    foreach (string creekKey in new[] { "    - _CreekDepthSoftening: 0.75\n",
+                                 "    - _CreekBankReach: 32\n", "    - _CreekBankLevel: 2.2\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(creekKey)).Count, Is.EqualTo(1), files[i] + ": " + creekKey.Trim());
+                        yaml = yaml.Replace(creekKey, "");
+                    }
+                }
+                // Single rain impacts replace subpixel flecks. Preset Apply copies the whole material,
+                // so each carries the same settings pinned by RainActivationTests, including
+                // the extra quarter of strikes at full sea reach, tapering to none added in cut-off pools.
+                // A full turn of arc spread keeps preset Apply from restoring identical U-shaped fades.
+                foreach (string ringKey in new[] { "    - _RainRingSpan: 3\n", "    - _RainRingAspect: 0.53\n",
+                             "    - _RainRingGlint: 0.22\n", "    - _RainRingTones: 4\n",
+                             "    - _RainRingSeaBoost: 0.25\n", "    - _RainRingArcSpread: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(ringKey)).Count, Is.EqualTo(1), files[i] + ": " + ringKey.Trim());
+                    yaml = yaml.Replace(ringKey, "");
+                }
                 Assert.That(Hash(yaml.Replace("    - " + Dial + ": 0\n", "")), Is.EqualTo(originalHashes[i]),
                     files[i] + ": only the new zero key is authorized");
             }
@@ -423,11 +867,13 @@ namespace HiddenHarbours.Tests.EditMode
                 // sweep from _HHSurfDepositSweep (0 = as before, bit-exact), outside both twins; the pinned source includes it.
                 // Approved calmer St Peters swell (fix/harbour-shelters-swell), same input edits as Water.
                 // Previous full shader SHA256: 354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0
-                Is.EqualTo("5bc0af6b77292472a12c2cdef2fef4384de5ab19518f51ca2aa34747a32d00f1"));
+                // The wave block copied from Water keeps its four loops as [loop], as Water does; the same sums, no setting moved.
+                Is.EqualTo("c144b0f30e74f2ab2d63f2fd9908e34b638fd4e196669cbc9e2e5b3d8242ad29"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
                 // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
                 // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.
-                Is.EqualTo("0d1500f5a96f176e7bf94db4462320ee17616adac69f673ff0258c95d3bedf16"));
+                // The still-water lip reads less fresh (feat/water-pass-6-1): WashLipStillFresh 0.75 -> 0.25; the pinned source includes it.
+                Is.EqualTo("11a9c26f51b04fd16db7d0ef38bd053f414bfadcce94203a1a0ad0980ac3e16d"));
             Assert.That(Hash(Read("Assets/_Project/Code/Art/WaterSurface.cs")),
             // Intro at sea PR 2 moves the wind-shape lookup to the hour clock; the pinned source includes it.
             // The shore-normal pulse adds SwellShoreKeep, the CPU twin of the shader's swell yield; the pinned source includes it.
@@ -451,7 +897,42 @@ namespace HiddenHarbours.Tests.EditMode
                 // The arrival (fix/shore-wash-colour, 11-29) publishes the sheet's sweep speed, _SurfDepositSweepFromMetres, the slope floor and the ground scale for the foam pass (FoamInjectionRegistry.PublishSurfDepositSweep); no surf twin moved; the pinned source includes it.
                 // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only) adds ShoreDrySamples, ShoreDryDistance and
                 // ShoreDryKeep, the CPU twins of the shader's ShoreSteerDir march and fade; no surf twin moved; the pinned source includes them.
-                Is.EqualTo("be6f6a560cef83ddfb390b3c5cb8680a0cb740d9833a2a4be0347e7b5748e5b9"));
+                // The beach surf (feat/beach-surf, 12-17) adds ShoreSurfLook01, ShoreSurfAgeRead, ShoreSurfFresh01, ShoreSurfAgedShare01,
+                // ShoreSurfFreshCap, LeftFoamCrestSeconds and LeftFoamChurnMix01, the CPU twins of the shader's one surf look, shore surf by age
+                // and the left foam's own churn; no existing twin moved; the pinned source includes them.
+                // Its second pass adds ShoreSurfLipBehind01, ShoreSurfOpenField, ShoreSurfOpenThreshold, ShoreResidueOpenThreshold
+                // and ShoreResidueFreshTone, the twins of the shore surf's openings and older foam; no existing twin moved.
+                // The breaker band (feat/beach-surf, 12-17) adds ShoreSurfLipTrail01 and ShoreSurfLipTone01 for the lip's
+                // moving tone cuts. No existing twin moved. The _SurfLipTones default keeps the older arithmetic.
+                // The travelling breaker lip adds ShoreSurfLipAgeM and ShoreSurfLipCarry01. ShoreSurfLipBehind01
+                // takes the resolved lip age. The _SurfLipTravel default keeps the older arithmetic.
+                // The shore join adds ShoreSurfLipJoinM, ShoreSurfJoinStep01, ShoreSurfJoinBack01,
+                // ShoreSurfJoinTrail01, ShoreSurfJoinLip01, ShoreResidueReachM, ShoreResidueOverLip,
+                // ShoreResidueJoinCover and ShoreResidueJoin01. The _SurfJoin default keeps the older arithmetic.
+                // The low-tide pass adds ShoreSurfBank01, ShoreSurfBankWidth, ShoreSurfBankCut,
+                // LeftFoamBankChurn01 and WashBendCap01. ShoreSurfLipTone01 takes the bank's white cut.
+                // The _SurfBank and _WashBend defaults keep the older arithmetic.
+                // Beach drainage adds LeftFoamPatchChurn01, ShoreDrainShare01, ShoreDrainField01,
+                // ShoreDrainCut and ShoreDrainRimDepth for the sand remnants and the offshore wash.
+                // The _WashDrainPatches default keeps the older arithmetic.
+                // _WashDrainDetail changes only shader sampling. The twins still take the field as given.
+                // The flooded sand lip adds ShoreSurfLipRelease01 and ShoreSurfSandLip01 for the last carry
+                // and the projected lip's tone cap. The _SurfLipDrain default keeps the older arithmetic.
+                // The surf overlap adds ShoreOverlapCut01, ShoreOverlapLip, ShoreDepositShare01 and ShoreOverlapFreshness.
+                // ShoreResidueJoin01 recovers freshness before clamping. The _SurfOverlap default keeps the older arithmetic.
+                // The bank tips extend ShoreSurfBankCut, LeftFoamBankChurn01 and WashBendCap01 and add
+                // WashLineAcross01. The optional inputs preserve the previous results with _SurfBankTaper off.
+                // The high-water fringe adds HighWashShare01, HighWashChurn01 and HighWashLipAge01 for
+                // sand cover and wash lip age. The _WashHighWater default keeps the older arithmetic.
+                // The beach crest adds ShoreCrestUnderlay, ShoreCrestCapScale and ShoreDepositTone for the lip
+                // and the wash behind it. The _SurfContrast default keeps the older arithmetic.
+                // The beach arrival adds ShoreArrivalLip and ShoreArrivalWash for the crest tones and the
+                // release of the new wash in patches. The _SurfArrivalCover default keeps the older arithmetic.
+                // The bare film row (feat/water-pass-6-1): LeftFoamDrawn also covers the row where the wet film is under its cut; the pinned source includes it.
+                // The landing breaker (feat/water-pass-6-1): ShoreSurfLipStandM and ShoreSurfLipStand01, and optional inputs on ShoreSurfLipRelease01 and
+                // ShoreSurfSandLip01 that give the older results when left out; twins of drawn foam only, read by tests; the pinned source includes it.
+            // The surfaces shown now sign on and off, and Newest is the one that came in last (the splashes follow it); nothing it draws or pushes moved; the pinned source includes it.
+                Is.EqualTo("69440d0039a99e4f8e878a80bb3a07cd3ecbdc3d693b47e4db6e10b4fc4104c1"));
         }
 
         static void RequireGpu()

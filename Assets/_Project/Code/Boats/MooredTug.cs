@@ -105,7 +105,7 @@ namespace HiddenHarbours.Boats
                     _lookAt = _seconds + LookAgainSeconds;
                     float near = 2f * look.BoatSurgeMetres + ReachMarginMetres;
                     _room.Look(lies, near, _hull,
-                               env != null ? env.WaterLevelAt(clock.TotalSeconds) : 0f);
+                               env != null && clock != null ? env.WaterLevelAt(clock.TotalSeconds) : 0f);
                     KeepOffHerBerth(lies, near);
                 }
             }

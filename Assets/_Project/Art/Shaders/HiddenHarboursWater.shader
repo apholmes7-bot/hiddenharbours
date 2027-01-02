@@ -26,6 +26,19 @@ Shader "HiddenHarbours/Water"
         // The band edges are dithered on the world-locked Bayer cell (no hard contour rings). 0 = the old
         // hard rounding, bit for bit.
         _DepthBandDitherWin ("Depth band edge dither window (0..1 of a band)", Range(0,1)) = 0.5
+        _PondDepthSoftening ("Cut-off water depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        _StillBandWander ("Cut-off water: how far its depth bands wander (metres of depth, 0 = unchanged)", Range(0,0.5)) = 0
+        // PondShadow reads these once per camera, after the caustic mask.
+        _PondShadowRelief ("Still water cast shadow reduction (0 = unchanged)", Range(0,1)) = 0
+        _PondShadowWeather ("Still water shadow clear sky exponent (0 = unchanged)", Float) = 0
+        _CreekShadowKeep ("Cast shade retained below spring high water (0 = unchanged)", Range(0,1)) = 0
+        _PondRainShadowKeep ("Local shade retained in pond rain (0 = unchanged)", Range(0,1)) = 0
+        _PondRainShadowReach ("Wet canopy projection scale (0 = unchanged)", Range(0,1)) = 0
+        _PondTuftDensity ("Cut-off floor tuft probability (0 = original marram)", Range(0,1)) = 0
+        _PondTuftVariation ("Share of pond tufts with independent shoots (0 = original tufts)", Range(0,1)) = 0
+        _CreekDepthSoftening ("Tidal creek depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        _CreekBankReach ("Distance to probe for opposite banks (m)", Float) = 0
+        _CreekBankLevel ("Creek bank elevation above datum (m, 0 = off)", Float) = 0
 
         [Header(DEEP BLUE enrichment (bounded pull toward a rich navy in DEEP water   col.rgb only))]
         // The owner's "deep blues" ask (2026-07-08). The shipped material reads its base colour from his
@@ -47,6 +60,12 @@ Shader "HiddenHarbours/Water"
         // art cell it lies in, so the whole sea (the shore band, the foam, the swell) changes colour only on
         // art-pixel edges. 0 = each screen pixel shaded where it is (the old read).
         [Toggle] _ArtGridSnap ("Shade on the art pixel grid", Float) = 1
+        // x 1: the art grid is the SCREEN's, where the wave has lifted the sea to, so a lifted cell never draws
+        // in part cells (0 = the ground's grid, as before). y, z, w unused.
+        _ArtCellSnap    ("Art cells where shown (x 1 = on the lifted sea's screen cells)", Vector) = (0, 0, 0, 0)
+        // x 1: each shown cell reads the centre of its nearest ground cell, so a cell split by the mesh's triangles
+        // cannot read two grounds (0 = off).
+        _ArtCellGround  ("Art cells read whole ground cells (x 1 = on)", Vector) = (0, 0, 0, 0)
 
         [Header(Surface distortion (layer 2))]
         _NoiseScale     ("Surface noise scale", Float)  = 0.35
@@ -167,6 +186,11 @@ Shader "HiddenHarbours/Water"
         // never depth/clip()/the deep tint/_WaterLevel/the sim wave field (P1 integrity, CLAUDE.md
         // rule 5). _SwellFaceShade = 0 is an EXACT passthrough.
         _SwellFaceShade ("Swell face shading (0 = off / flat bands)", Range(0,1)) = 0.22
+        // Faces that read from Moderate up: x = extra swing at a full sea (0 = off, exact), y = roughness
+        // where it starts, z = roughness where it is full. w unused.
+        _FaceRead ("Face read in a building sea (x gain, y onset roughness, z full roughness)", Vector) = (0, 0.3, 0.9, 0)
+        _FaceReadLow ("Face read in ordinary weather (x gain, y onset roughness, z full roughness, w low sun gain)", Vector) = (0, 0.1, 0.3, 0)
+        _FaceReadLift ("Face read lift (x ceiling multiplier, 1 = the face shade's own; y share of the low sun gain kept)", Vector) = (1, 1, 0, 0)
 
         [Header(Sun SIDE (the low sun colours the faces it rakes))]
         // Water-fidelity register row 11 — the owner: "the light needs to affect the environment".
@@ -467,6 +491,14 @@ Shader "HiddenHarbours/Water"
         _WashLeftFoamBreakup ("Run-up wash: how far the churn spreads each drain step in time (0 = whole band at once)", Range(0,2)) = 0
         _WashLeftFoamCarry ("Run-up wash: the previous crest's left foam keeps draining under the new one (0 = none)", Range(0,1)) = 0
         _WashLeftFoamJoin  ("Run-up wash: left foam top tone moves to the sheet's edge tone (0 = the wet film's)", Range(0,1)) = 0
+        // THE LEFT FOAM'S OWN CHURN (the beach audit of 12-17: the same rounded bites, the same size, back every wave):
+        // x = share of the left foam's own churn (0 = the surf's churn, bit-exact): a finer lattice turned off the
+        // world axes, frozen at its crest's time so each wave leaves its own remnant and it never moves while it fades;
+        // y = its detail over _SurfNoiseScale; z = metres of the broad survival field along the shore; w = its strength
+        // (long stretches that hold and others that drain away).
+        _WashLeftFoamForm  ("Run-up wash: left foam churn (x share, y detail, z survival metres, w survival)", Vector) = (0, 2, 8, 0.5)
+        _WashDrainPatches  ("Wash drain: x sand contrast, y water share, z patch metres, w warp", Vector) = (0, 0, 0, 0)
+        _WashDrainDetail   ("Wash drain: x medium, y fine, z bend (metres), w fine warp (x 0 = original)", Vector) = (0, 0, 0, 0)
         _SurfSheetBuildSeconds ("Surf: seconds the bore's sheet takes to build after its front passes (0 = instant)", Range(0,2)) = 0
         _SurfSheetSweepMps ("Surf: metres per second the sheet's front sweeps in to the waterline (0 = born over the band at once)", Range(0,10)) = 0
         _SurfSheetSweepFromMetres ("Surf: metres seaward of the waterline the sheet's sweep starts", Range(0,10)) = 0
@@ -491,6 +523,61 @@ Shader "HiddenHarbours/Water"
         // v9 (the fix3 editor look): the shore surf's churn is read this many times finer than the open
         // breaker's (_SurfNoiseScale), so it breaks into foam lace, not metre-wide blobs with lattice-straight edges.
         _WashSurfDetail    ("Shore surf: churn detail over the open breaker's (1 = the same scale)", Range(1,8)) = 3
+        // THE ONE SURF LOOK (the beach audit of 12-17: a ruler-straight cut across the band where the shore zone ended,
+        // and opaque slabs on the bars at low tide): the shore surf's look is worn by every breaker at least this much,
+        // so the two looks cannot meet on a seam. Only the look: the shore zone still decides the gate's box and the
+        // envelope reads. 0 = the shore zone alone, bit-exact.
+        _SurfShoreLook     ("Shore surf: its look on every breaker, not only beside a beach (0 = the shore zone alone)", Range(0,1)) = 0
+        // THE SHORE SURF BY AGE (the same audit: one flat white veil, front and back alike): x = seconds behind its
+        // front the shore surf in the water keeps its top tone (the bright lip; 0 = off, bit-exact), y = the share of
+        // its weight it keeps once older (so it steps down to the edge tone), z = the cap the fresh lip may reach over
+        // _WashMaxCover, w = seconds over which the older sheet falls on from y (it drains through the flat tones to
+        // bare water, holes first where the churn is low). The run-up on the sand is not touched.
+        _SurfShoreAge      ("Shore surf by age: x fresh seconds, y older share, z fresh cap, w drain seconds", Vector) = (0, 1, 0, 1)
+        // THE SHORE LIP (the same audit, proved by the layer captures: the solid white band was the LIP, drawn 1
+        // across its whole _SurfLipWidth and broken only on the churn _WashSurfEven had already evened): x = its width
+        // under the surf look worn off the beach (bars, ledges; beside a beach it keeps its width) over _SurfLipWidth
+        // (1 = as wide), y = how much of the churn's own tear it keeps, read
+        // before the evening (0 = the evened break alone, bit-exact), z = the share of a
+        // bank below which its tears are one thin tone (0 = off, bit-exact), w = how far the small bites out of the crest's
+        // leading edge (_SurfRafts) keep to the crest and spare the foam already on the water (0 = they cut both, bit-exact).
+        _SurfShoreLip      ("Shore surf lip: x width share, y tear (0 = the evened break alone), z bank share below which a tear is one thin tone (0 off), w leading bites spare the older foam (0 off)", Vector) = (1, 0, 0, 0)
+        // THE SHORE SURF'S OPENINGS (the blind verdict of 12-17: the torn lip's holes were round soft grey stains, the
+        // sheet behind an even milky veil): water opens through the shore surf where a ragged churn read falls under a
+        // threshold that grows with the foam's age, as a hard step on the art grid, so the holes are irregular, flat
+        // and change with the water. x = the share open at the lip's leading edge and in the fresh sheet, y = at the
+        // lip's back edge, z = in the oldest sheet (growing from x with the age dial's fall), w = the weight of the finer second read that rags the
+        // edges. y 0 = off, bit-exact. Twins: WaterSurface.ShoreSurfOpenThreshold / ShoreSurfOpenField.
+        _SurfShoreOpen     ("Shore surf openings: x open at the front, y at the lip's back, z in the oldest sheet, w rag", Vector) = (0, 0, 0, 0)
+        // Keep the lip's full reach. On its opening field the cut for white rises towards the back.
+        // Below white use the shore edge tone for z, then the thinner w tone. Requires the shore openings.
+        _SurfLipTones      ("Breaker lip: x front cut, y back cut (0 = off), z edge interval, w thin cover", Vector) = (0, 0, 0, 0)
+        // The lip projected onto flooded sand shares a crest along the whole normal. Drain it in patches.
+        _SurfLipDrain      ("Flooded sand lip: x opening cut (0 = off), y age gain, z inland gain, w edge cover", Vector) = (0, 0, 0, 0)
+        // All zero keeps the existing lip and residue. z draws from the local deposit up to one broad
+        // freshness footprint seaward. With z enabled, w limits double coverage at this join.
+        _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
+        _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
+        _SurfContrast      ("Beach surf: x deposit cut (0 off), y thin share, z crest cap, w front tear relief", Vector) = (0, 0, 0, 0)
+        _SurfWeakCrest ("Steep beach, no lip: x crest size that lays no sheet, y size that lays it whole (0 off)", Vector) = (0,0,0,0)
+        _WashSandFade ("Flooded sand: start share, attenuation, patch metres, onset variation", Vector) = (0,0,0,0)
+        _SurfRafts ("Beach foam: spacing m, warp, torn margin, opening strength", Vector) = (0,0,0,0)
+        _SurfUndertone ("Beach foam: x opening cut, y extra cut behind lip, z feather, w drain mix", Vector) = (0,0,0,0)
+        _SurfEdgeBend ("Beach breaker edge: x bend m (0 off), y main cell m, z small cell m, w slide m/s", Vector) = (0,0,0,0)
+        _WashLipLobes ("Wash lip in lobes: x widest lobe over the line width (0 off), y edge stands up m, z broad lobe m, w small lobe m", Vector) = (0,0,0,0)
+        _SurfArrivalCover  ("Incoming beach foam: minimum tone in the crest and new wash (0 off)", Range(0,1)) = 0
+        _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
+        _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
+        _WashHighWater     ("High wash: x full tide above datum m (0 off), y patch m, z outer sand loss, w white cut", Vector) = (0, 0, 0, 0)
+        _SurfBankTaper     ("Bank tips: x lip cut floor, y left foam recovery, z back probe m, w turn to start narrowing (0 off)", Vector) = (0, 0, 0, 0)
+        _SurfLipTravel     ("Breaker lip travel: x share (0 = off), y lead in steps, z distance scale, w inner share", Vector) = (0, 0, 1, 0)
+        // THE SHORE SURF'S OLDER FOAM (the same verdict: an even milky veil with soft edges, small bright round dots in
+        // it): under the surf look the bore's residue opens on the same field as the surf, from _SurfShoreOpen.x while
+        // fresh to x here as it ages (0 = no openings, bit-exact), and its colour walks in y flat tones (0 = the smooth
+        // walk, bit-exact), its freshness read over z metres so a lone fresh buffer cell (the dots) cannot lift a tone
+        // on its own (0 = the residue's own read). w = the least wash share where a wave breaks. Twins: WaterSurface.ShoreResidueOpenThreshold /
+        // ShoreResidueFreshTone.
+        _SurfShoreResidue  ("Shore surf older foam: x open when oldest, y colour tones, z freshness read metres, w least share where a wave breaks (0 off)", Vector) = (0, 0, 0, 0)
         // THE SHORE FOAM'S MARBLING (the owner, 11-25: "the shoreline foam still exhibits marbling ... smoother and
         // less distracting"). The shore surf's whitewater is its churn thresholded, patches with water between them,
         // and the wash and the shore line then tear what is left with the one foam sheet's fine lace: together a
@@ -613,12 +700,16 @@ Shader "HiddenHarbours/Water"
         [Header(Specular glints (layer 4))]
         _SpecColor      ("Specular color", Color)       = (1.0, 0.98, 0.86, 1.0)
         _SpecAmount     ("Specular amount (0..1)", Range(0,1)) = 0.35
+        // x how fast (m/s, downwind) the sparkles' tilt field runs with the waves (0 = still, as before).
+        _SpecRide       ("Specular sparkles ride (x m/s downwind)", Vector) = (0, 0, 0, 0)
         _SpecSharpness  ("Specular sharpness", Float)   = 18
         _LightDir       ("Implied light dir (xy)", Vector) = (-0.6, 0.8, 0, 0)
 
         [Header(Caustics (layer 5  shallows))]
         _CausticColor   ("Caustic color", Color)        = (0.75, 0.95, 0.92, 1.0)
         _CausticAmount  ("Caustic amount (0..1)", Range(0,1)) = 0.3
+        _CausticShelter ("Caustic reduction in cut-off water", Range(0,1)) = 0
+        _CausticShadow  ("Caustic reduction in projected sun shadows", Range(0,1)) = 0
         _CausticScale   ("Caustic scale", Float)        = 0.9
         _CausticDepth   ("Caustic max depth (m)", Float) = 1.4
 
@@ -670,8 +761,32 @@ Shader "HiddenHarbours/Water"
         _MirrorForm      ("Mirror form (0 = the shipped 1.6 m stripe; 1 = the surface's own tilt)", Range(0,1)) = 1
         _MirrorSheen     ("Mirror sheen (how much sky a LEVEL facet returns)", Range(0,2)) = 0.3125
         _MirrorTiltScale ("Mirror tilt break-up (how fast a tilted facet stops returning the sky)", Range(0,40)) = 6
+        // The break-up's knee: 0 = 1/(1 + k|s|), whose cusp at zero slope drew a thin bright line along every
+        // crest and trough of the fine trains (the open-sea audit's calm-water scratches); 1 = 1/(1 + (k|s|)^2),
+        // a round peak. 0 is the older read, bit-exact.
+        _MirrorTiltSoft  ("Mirror tilt knee (0 = sharp cusp, 1 = soft round)", Range(0,1)) = 0
         _ReflectionSunStreak   ("Reflection sun streak intensity", Range(0,2)) = 0.9
         _ReflectionSunSharp    ("Reflection sun streak sharpness", Float) = 6.0
+        // The streak's glints were the contour lines of two noises: long thin loops over a breeze. x the share of
+        // the broken form (0 = the loops, bit-exact), y the piece size (m), z the share of pieces dropped, w the
+        // level a glint must reach to light: above it a flat crisp highlight, below it nothing.
+        _SunStreakBreak        ("Sun streak pieces (x share, y piece size m, z dropped, w crisp level)", Vector) = (0, 0.5, 0.5, 0.5)
+        // x the cloud bands' cross-wind squeeze (0 = 2.5, as before). y, z, w unused.
+        _CloudForm             ("Cloud bands (x cross-wind squeeze; 0 = 2.5)", Vector) = (0, 0, 0, 0)
+        // The broken glints read too faint and a breeze read as fog. x how much brighter a kept glint shines where
+        // its facet faces the sun (0 = off), y how squarely it must face it (the cosine), z the least sun it keeps
+        // when the sun is low (golden hour), w the light and dark the small faces take from the surface.
+        _SunGlintCrisp        ("Sun glints, crisp (x gain, y facing, z low-sun floor, w face light/dark)", Vector) = (0, 0.3, 0.3, 0)
+        // x the sea state (_Chop) where the crisp glints and face light begin, y where they are whole: a calm keeps
+        // its mirror and a fog its grey; y 0 = no gate.
+        _SunGlintSea          ("Sun glints, crisp, need a sea (x chop where they start, y chop where whole)", Vector) = (0, 0, 0, 0)
+        // x the share of the glints' sun-facing test taken from a fixed hash instead of the swell (the swell swung
+        // the whole frame from bare to covered), y the art cells of the cut that shortens the strokes and breaks
+        // their loops and big chips, z the share of cut cells kept, w the most a crisp glint adds (0 = no cap).
+        _SunGlintTame         ("Sun glints, tamed (x steady facing, y cut cells, z cut kept, w brightness cap)", Vector) = (0, 2, 1, 0)
+        // x 0 keeps the old cut exactly. y is the spacing in art cells before empty groups are dropped.
+        // z scales the capped light on the grouped strokes, w lifts warm ripple tips within RIPPLE_ADD_CEIL.
+        _SunGlintGroups       ("Sun glint groups (x share, y spacing, z light gain, w low sun ripple gain)", Vector) = (0, 18, 1, 0)
 
         [Header(Object reflections (ADR 0027 num 8)   the HHReflect list warped by the wave field)]
         // Boats, wharf and bankside trees REFLECT in the water. _HHReflectTex is a fourth filtered
@@ -724,6 +839,9 @@ Shader "HiddenHarbours/Water"
         _CloudScale       ("Cloud reflection scale (small = bigger clouds)", Float) = 0.06
         _CloudDriftSpeed  ("Cloud drift speed (along the wind)", Float) = 0.06
         _CloudSoftness    ("Cloud edge softness (0 = crisp, 1 = wispy)", Range(0,1)) = 0.6
+        // How much of the camera's ground position the cloud reflection is anchored to: 1 = fixed to the screen
+        // (the older look, bit-exact), 0 = fixed to the water; between, a distant sky's slower slide.
+        _CloudCameraShare ("Cloud anchor: share of the camera (1 = screen, 0 = water)", Range(0,1)) = 1
         // The clouds in flat tones on the art grid: the soft cover rounded by hard thresholds to this many flat tones
         // above clear (no dither, no ripple), so the reflection never draws a smooth ramp. Twin:
         // WaterReflection.CloudToneFlat. 0 = the soft, rippled cover as before, bit for bit.
@@ -740,6 +858,8 @@ Shader "HiddenHarbours/Water"
         _MoonColor        ("Moon color (cool silver)", Color) = (0.78, 0.84, 0.95, 1.0)
         _StarStrength     ("Star sparkle strength (night, faint)", Range(0,1)) = 0.18
         _StarDensity      ("Star sparkle density (higher = more, smaller stars)", Float) = 7.0
+        _StarGlint        ("Star glints (x share, y art px per m, z facet sharpness, w brightness)", Vector) = (0, 32, 3, 1)
+        _MoonFacet        ("Moon facets (x share, y art px per m, z facet sharpness, w facet length px)", Vector) = (0, 32, 3, 3)
         _StarTwinkleSpeed ("Star twinkle speed", Float) = 1.4
         _NightStart       ("Night content start (darkness 0..1 where moon/stars fade in)", Range(0,1)) = 0.35
         _NightSoftness    ("Night content dusk ramp width", Range(0,1)) = 0.3
@@ -757,6 +877,9 @@ Shader "HiddenHarbours/Water"
         _SunGlitterCell   ("Sun sparkle grid (x,y = cell metres, z = share of cells lit in the lane, w = lives per second)", Vector) = (0.5, 0.25, 0.35, 1.2)
         _SunGlitterDash   ("Sun sparkle dash (x = half length m, y = half thickness m, z = lane half width m, w = share lit outside the lane)", Vector) = (0.09, 0.016, 3.0, 0.15)
         _SunGlitterSpark  ("Sun sparkle brightness (a gain on the sparkle form only)", Range(0,16)) = 1
+        // The most light one glint adds (x share, 0 = off, exact; y the ceiling, kept under the grade's bloom
+        // threshold so a glint stays a crisp art pixel instead of a soft blot).
+        _SunGlitterCeil   ("Sun glint ceiling (x share, y most light one glint adds)", Vector) = (0, 0.6, 0, 0)
         // The sparkles' grid read at a position carried along the wind at the wind chop's own speed, so the glints
         // ride the ripples that make them instead of blinking on a grid nailed to the world (the dusk clip's
         // "fixed yellow dashes"). 0 = the world-fixed grid exactly. Twin: WaterLowSun.SparkleDrift.
@@ -996,6 +1119,9 @@ Shader "HiddenHarbours/Water"
         _DriftLineStrength   ("Drift line strength (0 = off / today)", Range(0,1)) = 0.0
         _DriftLineSpeed      ("Drift line downstream speed (x _Flow)", Float) = 0.5
         _DriftLineStretch    ("Drift line along-flow stretch (thin lanes)", Float) = 5.0
+        // Broken drift lines: x share (0 = the whole lanes, exact), y piece length (m along the lane), z the
+        // share of the lane cut away (noise level under which it is gone). Whole lanes close into long loops.
+        _DriftLineBreak      ("Drift line pieces (x share, y piece length m, z cut level)", Vector) = (0, 2, 0.5, 0)
         _DriftLineScale      ("Drift line scale (lanes/unit)", Float) = 0.3
         // ---- the Arc C UPGRADE: the lines join the SHARED drift + the SHARED field ------------------
         // Three knobs, each defaulting to the SHIPPED behaviour bit-for-bit. Twin: WaterDriftLines.
@@ -1026,9 +1152,9 @@ Shader "HiddenHarbours/Water"
         _DriftLineEdgeTone   ("Drift line edge tone (0..1 of the core)", Range(0,1)) = 0.5
 
         [Header(Surface RAIN RINGS (dimple rings   night visible   Arc C   default OFF))]
-        // Expanding concentric dimple RINGS stippled over the water where rain strikes the surface (P1 Sea
-        // Has Moods). Pixelized value-noise seeds the ring CENTRES per cell; each ring expands (frac-phase
-        // radius) with a thin bright edge, gated by _RainIntensity (DERIVED in C# from sea-state + visibility
+        // Surface impacts (P1 Sea Has Moods). Positive span draws one expanding art-pixel oval per strike.
+        // Intensity sets the strike count. At zero span the legacy concentric rings keep their original
+        // brightness response. Both paths use _RainIntensity (DERIVED in C# from sea-state + visibility
         // via AmbientParticleMath.RainIntensity and pushed as the _RainIntensity uniform — NOT re-derived here,
         // NOT hand-tuned). Masked to open water via the READ-ONLY depth key. col.rgb ONLY: never depth/clip/
         // _WaterLevel/the height read/the sim (P1 integrity, CLAUDE.md rule 5). OWNER RULING (2026-07-05): the
@@ -1039,7 +1165,13 @@ Shader "HiddenHarbours/Water"
         _RainRingStrength  ("Rain ring strength (0 = off / today)", Range(0,2)) = 0.0
         _RainRingScale     ("Rain ring cell scale (cells/unit; BIGGER = smaller rings)", Float) = 6.0
         _RainRingDensity   ("Rain ring density (fraction of cells that ring)", Range(0,1)) = 0.35
+        _RainRingSeaBoost  ("Extra single strikes at sea (fraction, 0 = unchanged)", Range(0,1)) = 0
         _RainRingSpeed     ("Rain ring expansion speed (rings/sec)", Float) = 1.5
+        _RainRingSpan      ("Single drop span in ring cells (0 = legacy rings)", Range(0,6)) = 0
+        _RainRingAspect    ("Single drop height / width", Range(0.1,1)) = 1
+        _RainRingGlint     ("Single drop peak light", Range(0,1)) = 1
+        _RainRingTones     ("Single drop fade tones", Range(1,8)) = 1
+        _RainRingArcSpread ("Last arc direction spread (turns, 0 = near arc)", Range(0,1)) = 0
         _RainRingColor     ("Rain ring colour (pale cool white)", Color) = (0.86, 0.92, 0.98, 1.0)
 
         [Header(STORM FOAM LANES (downwind foam streaks in a blow   Arc C   default OFF))]
@@ -1053,6 +1185,20 @@ Shader "HiddenHarbours/Water"
         _StormFoamLaneStrength ("Storm foam lane strength (0 = off / today)", Range(0,2)) = 0.0
         _StormFoamLaneStretch  ("Storm foam lane along-wind stretch (thin lanes)", Float) = 6.0
         _StormFoamLaneScale    ("Storm foam lane scale (lanes/unit)", Float) = 0.3
+        // The lane FORM (the open-sea audit's foam tracks): x = share of the never-joining, broken, tapered lanes
+        // (0 = the ridged noise, bit-exact), y = pieces per lane-along unit, z = how broken (piece noise level),
+        // w = the blow's exponent over _Roughness (2 = the older ease-in). See StormFoamLaneRidge.
+        _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
+        _HullBreak ("Rough contact: reach m, lace cut, slope gain, contrast", Vector) = (0,0,0,0)
+        _SurfaceBreak ("Surface: sea depth blend, ripple warp scale, phase gain, moon core breakup", Vector) = (0,1,1,0)
+        _SlowBow ("Harbour bow: arm tangent, reach in lengths, crest width m, light gain", Vector) = (0,0,0,0)
+        _SlowBowBreak ("Harbour bow, bigger hulls: x crest half-width per m of size (0 off), y size it starts m, z size it is full m, w crest height", Vector) = (0,0,0,0)
+        _ShelteredGrain ("Calm water: contrast, frequency per m, cross stretch, chop cutoff", Vector) = (0,0,0,0)
+        _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
+        _StormLaneTrim         ("Storm lane trim (x pieces multiplier, y extra broken)", Vector) = (1.8, 0.1, 0, 0)
+        // The lanes AGE ON THE WATER: x = how far a slow field adds to their age (0 = off, bit-exact), y = that
+        // field's size (m), z = its change rate against the foam's boil. See the storm-lane compose.
+        _StormLaneAge          ("Storm lanes age on the water (x ageing reach, y field size m, z rate x the foam boil)", Vector) = (0, 3, 2, 0)
 
         [Header(BOAT SPOTLIGHT REVEAL (searchlight not floodlamp   owner tunes here or on BoatSpotlight))]
         // The boat beam REVEALS the water rather than painting an amber slab on it: inside the cone the water's
@@ -1121,8 +1267,77 @@ Shader "HiddenHarbours/Water"
         _CapEnvelopeThreshold  ("Cap envelope threshold (crest factor where cores begin)", Range(0,1)) = 0.62
         _CapSolidMargin        ("Cap solid core margin (above threshold = fully solid)", Range(0,1)) = 0.3
         _CapDitherBand         ("Cap dither fringe width (crest factor above threshold)", Range(0.01,1)) = 0.25
+        // CAPS ON EACH WAVE'S OWN CREST (open-sea audit, second pass). The lifecycle above asks for a crest
+        // near the ENVELOPE of all trains summed, which a 40 m swell under three shorter trains reaches only
+        // where they all line up, and what it does draw is mostly residual, which the one-foam age walk ends
+        // on the water's own colour: no cap could be seen at Moderate or in a storm. This places a torn cap
+        // on the crests of the steepest waves (WaveCapCrest), born fresh on the crest and ageing down its
+        // back, with the wind deciding how many crests break and how far down them.
+        //   _CapCrest: x share (0 = off, exact), y crest onset in a sea just breaking (0..1 of the steepest
+        //              train's crest), z roughness at which the first caps break, w roughness of a full storm.
+        //   _CapCrestStorm: the crest onset in a full storm (lower: a storm breaks far down its crests).
+        //   _CapTear:  x tear threshold in a sea just breaking (fewer, smaller caps), y the same at full storm,
+        //              z residual share left behind a crest, w the residual's age on the one-foam walk (keep it
+        //              inside the white-to-blue reach; past it old foam turns darker than the water).
+        //   _CapCrestSpan: how far above the onset (in the same units) a cap reaches full size.
+        //   _CapCrestBreak: x how far a slow noise lowers the crest where it is high (0 = off, exact), y its
+        //              cell in metres: one train's crest is a long line, and this breaks it into uneven runs.
+        // At full share these REPLACE the envelope lifecycle's caps.
+        _CapCrest              ("Caps on wave crests (x share, y crest onset, z first roughness, w full roughness)", Vector) = (0, 0.35, 0.4, 0.95)
+        _CapTear               ("Cap tear (x threshold first caps, y threshold full storm, z residual share, w residual age)", Vector) = (0.8, 0.5, 0.5, 0.6)
+        _CapCrestSpan          ("Cap crest span (height over the onset for a full cap)", Range(0.01,1)) = 0.5
+        _CapCrestStorm         ("Cap crest onset in a full storm", Range(0,1)) = 0.35
+        _CapCrestBreak         ("Cap crest breaks (x depth, y noise cell metres)", Vector) = (0, 6, 0, 0)
+        // Crest lips: x share (0 = the torn flakes, exact), y how much longer a lip runs along the crest than
+        // across it, z the lip field's cell scale against the cap field's, w how far the tear's threshold drops
+        // in a building sea (none at a full storm).
+        _CapLip                ("Cap lips (x share, y along-crest length, z cell scale, w threshold drop)", Vector) = (0, 3, 1, 0)
+        // x the crest band's width against _CapCrestSpan, y the wind field's share that tears the lip's edges,
+        // z the age at a lip's foot (its core is fresh white), w the extra age once the crest has passed.
+        _CapLipShape           ("Cap lip shape (x band width, y torn edges, z foot age, w passed age)", Vector) = (2, 0.35, 0.4, 0.25)
+        // x ages a lip's inside where the wind field is low (0 = white through), y the freshest age a lip keeps,
+        // z the storm's old torn remnants between the caps (0 = none), w how far down the crest they reach.
+        _CapLipAge             ("Cap lip ageing (x inside age, y age floor, z storm remnants, w remnant reach)", Vector) = (0, 0, 0, 0.5)
+        // x how much of a lip's height up the band is cut at a flake's end (0 = the even lip), y how far above the
+        // tear its field must stand for the lip's full thickness: so a lip thins to a point at its ends.
+        _CapLipTaper           ("Cap lip taper (x height cut at the ends, y field span to full thickness)", Vector) = (0, 0.15, 0, 0)
+        // x the share of torn foam left down a storm crest's back (0 = none), y how far down (a share of the
+        // onset), z how far under the tear the wind field may stand and still hold it.
+        _CapTrail             ("Cap trail (x share behind a storm's crests, y reach of the onset, z field drop under the tear)", Vector) = (0, 0.5, 0.15, 0)
+        // x how much of a lip's height is cut toward its ends (0 = off), y how far along the field that reaches,
+        // z how much the lip grows first (field) so the ends cost it no foam, w the reach over which its last
+        // cells break into flecks (0 = none).
+        _CapLipEnds            ("Cap lip ends (x cut, y reach, z growth, w break reach)", Vector) = (0, 0.15, 0, 0)
+        // x the share of the rain rings' brightness taken away so close up they stop reading as snow (0 = off).
+        _RainSpeckSoft         ("Rain specks softened (x share of their brightness taken away)", Vector) = (0, 0, 0, 0)
+        // x how far a moderate sea's crest is raised in small patches so it breaks in short separate sections
+        // (0 = off), y the patch noise's cell in metres, z the share of that noise under which nothing is raised,
+        // w the share of the onset height added to the local height there, so a lull between groups can break.
+        _CapCrestLift          ("Cap crest lift (x raise, y patch metres, z noise floor, w local height added)", Vector) = (0, 4, 0.7, 0)
+        // A CAP'S LIFE (twins: WhitecapCrestMath.HeldCrest, LifeField). A cap was cut whole: its tearing
+        // field turned with whichever wave stood highest at the pixel, so it was swapped for another the moment a
+        // second wave did, and the crest's passing took it through its onset in two or three frames.
+        // x 1 = every lip is torn along one line, the first wave's (0 = the highest wave's, as before; use 0 or 1 only),
+        // y how much slower the foam falls behind its crest (0 = with the crest; none in a full storm),
+        // z how far (field) the tear closes in from the lip's edges as its height goes, w its growth in the middle.
+        _CapLife               ("Cap life (x one tear line, y slower fall, z break-up, w growth)", Vector) = (0, 0, 0, 0)
+        // x the reach over the tear within which a lip's last cells fray away (0 = off), y how steeply the kept
+        // share rises toward the middle (2 = the square), z how much of the lip's height those cells lose, w how
+        // much the lip grows first (field) so the fray costs it no foam.
+        _CapEndsFray           ("Cap ends fray (x reach, y steepness, z narrowing, w growth)", Vector) = (0, 2, 0, 0)
+        _CapTipStrands         ("Cap tip strands (x strength, y length cells, z width cells, w field bias)", Vector) = (0, 6, 2, 0)
         _EnvelopeBandStrength  ("Envelope band strength (0 = off / today)", Range(0,1)) = 0.35
         _EnvelopeBands         ("Envelope value bands (solid steps)", Float) = 7
+        // x the share of a step a dark band's rim is lifted toward the next (0 = off), y how wide that rim is
+        // (a share of one band).
+        _EnvelopeTroughEase    ("Envelope trough edge eased (x share of a step, y rim width in bands)", Vector) = (0, 0.25, 0, 0)
+        // x the width (in bands) of a dark band's top rim, y the width of the next band's foot, z how many tones
+        // the step is split into: the rim rises one tone and the foot falls one, so a dark face meets the water
+        // above it through tones a few art cells wide. x and y both 0 = off (then the ease above holds).
+        _EnvelopeTroughRim     ("Envelope trough rim (x dark rim width, y next foot width, z tones per step)", Vector) = (0, 0, 3, 0)
+        // A long calm swell carried each tone's edge across the sea as one clean curve, like a line on a map. 0 = off.
+        _EnvelopeEdgeLap       ("Envelope tone edges lap (x reach in value, y length m, z height m, w fine share)", Vector) = (0, 2.6, 0.35, 0.5)
+        _SwellFaceEdge         ("Swell face edge (x strength, y luma half-width, z steps, w ripple share excluded)", Vector) = (0, 0.01, 6, 1)
         _EnvelopeBandDitherWin ("Envelope band edge dither window (0..1 of a band)", Range(0,1)) = 0.4
         // ---- DE-REGULARIZING THE BANDS (owner judge pass 2026-08-01: "the large white bands are too
         // regular like a pattern"). The wave field is <=4 sine trains sharing one downwind axis at FIXED
@@ -1172,18 +1387,13 @@ Shader "HiddenHarbours/Water"
         // _RippleStrength = 0 is an EXACT passthrough (the whole block is skipped) -- the shipped look is
         // byte-identical until the owner dials it in, the discipline every ADR-0010 addendum has kept.
         _RippleStrength      ("Ripple strength (0 = OFF / today exactly)", Range(0,1)) = 0.0
-        // ⚠️ CORRECTED 2026-08-01 (owner: "too regular like a pattern"). The note here used to reason at
-        // PPU 32 and conclude 0.12 m = 3.84 cells per cycle, "comfortably" past the ~4-cells-per-cycle
-        // moire floor. But the GRID THIS BAND IS QUANTIZED TO is the shader's own _PixelsPerUnit, which
-        // SHIPS AT 24, not the camera's assetsPPU 32 (those are different quantities — RipplePixelFootprint
-        // Tests measures the SCREEN footprint against assetsPPU and is unaffected by this). At PPU 24 the
-        // world cell is 4.17 cm, so 0.12 m bought only 2.88 cells per cycle — well UNDER the shader's own
-        // stated floor, and an under-sampled sine beating against a regular grid is textbook moire: extra
-        // striping that reads as exactly the "regular pattern" complaint.
-        // 0.17 m = 4.08 cells per cycle at PPU 24 — back over the floor, still inside the ADR's
-        // 0.08-0.15 m intent at the coarse end. The value now ships on the materials rather than relying
-        // on this default, so applying a preset cannot silently take the band back under the floor.
-        _RippleWavelength    ("Ripple wavelength (m; 0.17 = 4.1 cells at the shipped PPU 24)", Range(0.04,0.4)) = 0.17
+        // ⚠️ CORRECTED 2026-08-01 (owner: "too regular like a pattern"). The GRID THIS BAND IS QUANTIZED TO
+        // is the shader's own _PixelsPerUnit. When this note was written it shipped at 24 (a 4.17 cm cell),
+        // so 0.12 m bought only 2.88 cells per cycle, under the ~4-cells-per-cycle moire floor, and 0.17 m
+        // (4.08 cells) was chosen to clear it. Since the no-mixels ruling of 11-26 every sea material ships
+        // _PixelsPerUnit 32 (the art's 3.125 cm cell), so 0.17 m is 5.4 cells per cycle. The value ships on
+        // the materials rather than relying on this default.
+        _RippleWavelength    ("Ripple wavelength (m; 0.17 = 5.4 cells at the shipped PPU 32)", Range(0.04,0.4)) = 0.17
         // World m/s ALONG the wind. Default 0.09 = the wind-chop band's own speed, so the ripple sits in
         // the sea's established (deliberately slow) feel family at ~0.75 wavelengths/sec. The PHYSICAL
         // deep-water speed for 0.12 m is 0.43 m/s -- ~5x this, which at 3.8 px/cycle reads as temporal
@@ -1209,6 +1419,16 @@ Shader "HiddenHarbours/Water"
         _RippleFadeNear      ("Framing (m of sea on screen) at or below which ripples are FULL", Float) = 16
         _RippleFadeFar       ("Framing at or above which ripples reach the floor", Float) = 30
         _RippleFadeFloor     ("Floor the framing fade never goes below (0 = gone when wide)", Range(0,1)) = 0.2
+        // THE PATCHES (the open-sea audit's ribs: one even grating of fine stripes over the whole sea,
+        // "too regular like a pattern" again). Real wind ripples come in cat's-paw patches with quiet water
+        // between, travelling with the wind. x = how much of that patching is applied (0 = the even band,
+        // bit-exact: the read is skipped), y = patches per metre, z = the patch noise level below which the
+        // water is quiet (higher = more quiet water), w = the soft half-width of a patch's edge. The noise is
+        // the foam lattice (no short period). Twin: WaterRipple.PatchMask01.
+        _RipplePatch         ("Ripple patches (x share, y per m, z quiet level, w edge)", Vector) = (0, 0.15, 0.5, 0.12)
+        // Broken ripples: x share (0 = the one even train, exact), y the cell (m) over which spacing and
+        // direction change, z the turn of the two side trains (radians), w their spacing spread (0..0.6).
+        _RippleBreak         ("Broken ripples (x share, y cell m, z turn rad, w spacing spread)", Vector) = (0, 1.2, 0.45, 0.3)
 
         [Header(ADVECTED FOAM BUFFER (ADR 0027 num 6)   wake as a mark on the sea   default OFF)]
         // IsoFacetHullFeature keeps a persistent single-channel buffer of "how much churned foam is on
@@ -1426,6 +1646,7 @@ Shader "HiddenHarbours/Water"
                 float4 positionCS : SV_POSITION;
                 float2 uv         : TEXCOORD0;
                 float2 worldXY    : TEXCOORD1;   // world-space XY (metres; 1 unit = 1 m at PPU 32)
+                float  cellLift   : TEXCOORD2;   // the drawn lift (m) the displaced stage moved this point up by
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -1486,6 +1707,12 @@ Shader "HiddenHarbours/Water"
             // a point receives at the drawn level, from the region's flooded sill map (SeaReachGlobals).
             // Unset or off the map it is exactly 1: every multiply by it is the older picture, bit for bit.
             #include "Assets/_Project/Art/Shaders/Include/SeaReach.hlsl"
+            // CausticShadowMask publishes the origin and size in art pixels. Zero size is unbound.
+            Texture2D<float> _HHCausticShadow;
+            float4 _HHCausticShadowRect;
+            float4 _HHPondShadow; // RGB loss under one crown, fraction to restore
+            Texture2D<float> _HHPondScreen;
+            Texture2D<float> _HHPondCanopy; // short projection on the caustic art grid
             #include "Assets/_Project/Art/Shaders/Include/DaylightSwellRead.hlsl"
 
             // ==== W4-4b — THE FLOOR IN THE SHALLOWS (ruling 7 of 2026-10-10: "Shallows: 2B") ==================
@@ -1703,6 +1930,88 @@ Shader "HiddenHarbours/Water"
             float4 _HHWakeLiftRoot[HH_WAKE_LIFT_MAX];
             float4 _HHWakeLiftShape[HH_WAKE_LIFT_MAX];
 
+            // ---- THE SEA'S FOAM PARTS ROUND A HULL - globals, published by HullFootprintRegistry (Art) ------
+            // Each live hull's waterline as an ellipse on the ground plane foam is laid in:
+            //   _HHHullFootprintA[i] : xy = her middle (world m), z = the clear band (m, from
+            //                          HullFoamSettings.LaneClearMeters), w = z plus the soft edge
+            //                          (LaneClearSoftMeters); w 0 = an unused slot.
+            //   _HHHullFootprintB[i] : the 2x2 inverse frame, row 0 in xy and row 1 in zw, taking a ground
+            //                          offset from her middle to her waterline ellipse's unit frame.
+            //   _HHHullFootprintCount: live slots. UNSET reads as 0: no hull anywhere, nothing parts.
+            // HH_HULL_FOOTPRINT_MAX is pinned to HullFootprintRegistry.MaxHulls (compile-time unroll).
+            #define HH_HULL_FOOTPRINT_MAX 8
+            float4 _HHHullFootprintA[HH_HULL_FOOTPRINT_MAX];
+            float4 _HHHullFootprintB[HH_HULL_FOOTPRINT_MAX];
+            float  _HHHullFootprintCount;
+            float4 _HHHullContact[HH_HULL_FOOTPRINT_MAX]; // rough share, harbour bow share, half-length and half-beam (m)
+
+            // _SlowBowBreak, handed over by the fragment: this stands ahead of the material's constants.
+            static float4 hhSlowBowBreak = float4(0.0, 0.0, 0.0, 0.0);
+            // How much of the sea's drawn foam survives at a ground point: 0 within the clear band of a
+            // hull's waterline (measured out along the line from her middle, |d|(1 - 1/r)), back to 1 at
+            // the soft edge. HullFootprintRegistry.Keep is the C# twin.
+            float HullFootprintKeep(float2 p, float reach, float4 bow, out float contact, out float ripple)
+            {
+                ripple = 0.0;
+                contact = 0.0;
+                float keep = 1.0;
+                if (_HHHullFootprintCount < 0.5) return keep;
+                [loop] for (int i = 0; i < min((int)_HHHullFootprintCount, HH_HULL_FOOTPRINT_MAX); i++)
+                {
+                    float4 a = _HHHullFootprintA[i];
+                    float4 b = _HHHullFootprintB[i];
+                    float2 d = p - a.xy;
+                    float2 local = float2(dot(b.xy, d), dot(b.zw, d));
+                    float r = length(local);
+                    // A narrow pressure ridge either side of the stem: two
+                    // shoulders that fade astern. Rowing uses the same waterline
+                    // frame as a motor at idle. No extra wave sources or foam.
+                    float4 hull = _HHHullContact[i];
+                    [branch] if (hull.y > 0.0 && bow.w > 0.0)
+                    {
+                        float aft = (1.0 - local.y) * hull.z;
+                        float halfBeam = hull.w;
+                        float span = abs(local.x) * halfBeam;
+                        float width = max(bow.z, 1e-4);
+                        // A rounded crest with the beam's radius at the nose, opening
+                        // smoothly to the authored far-field tangent. Start its pressure
+                        // rise ahead of the stem so both shoulders clear the projected bow.
+                        // span^2 = 2 R x + (tangent x)^2. Divide the implicit curve by
+                        // its gradient length to hold a constant crest width on the bend.
+                        // Scale the lead with the forebody. On a long, narrow hull
+                        // a beam-only lead leaves the far shoulder behind the gunwale.
+                        float x = aft + hull.z * bow.x * 0.5;
+                        float slope2 = bow.x * bow.x;
+                        float radius = halfBeam + slope2 * max(x, 0.0);
+                        float arm = (span * span - x * (halfBeam + radius))
+                                  / max(2.0 * length(float2(span, radius)), width);
+                        float trail = saturate(1.0 - max(aft, 0.0) / max(2.0 * hull.z * bow.y, width));
+                        float ridge = 1.0 - smoothstep(0.0, width, abs(arm - width));
+                        // ON A BIGGER HULL THE CREST IS BROAD ENOUGH TO BREAK. The crest above is one width for every
+                        // boat, and thinner than one piece of the lace that tears it, so the lace could only cut it
+                        // across: along a cape islander's arm that drew dashes on one ruled curve. A rounded crest
+                        // as broad as a share of her size lets the same lace cut it both ways, into loose pieces of
+                        // uneven width. Her size, sqrt(half length x half beam) on this plane, is the same on every
+                        // heading; at or below .y (the rowed dory) the crest above is kept exactly.
+                        [branch] if (hhSlowBowBreak.x > 0.0)
+                        {
+                            float size = rsqrt(max(abs(b.x * b.w - b.y * b.z), 1e-8));
+                            float off = (arm - width) / max(hhSlowBowBreak.x * size, width);
+                            ridge = lerp(ridge, hhSlowBowBreak.w * saturate(1.0 - off * off),
+                                         smoothstep(hhSlowBowBreak.y, max(hhSlowBowBreak.z, hhSlowBowBreak.y + 1e-3), size));
+                        }
+                        // Two shoulders beside the stem, never a line drawn across her path (local.x is in half-beams).
+                        float shoulder = smoothstep(0.45, 1.05, abs(local.x));
+                        ripple = max(ripple, hull.y * trail * ridge * shoulder);
+                    }
+                    float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));
+                    float s = saturate((outside - a.z) / max(a.w - a.z, 1e-4));
+                    contact = max(contact, _HHHullContact[i].x * saturate(1.0 - outside / max(reach, 1e-4)));
+                    keep *= a.w > 0.0 ? s * s * (3.0 - 2.0 * s) : 1.0;
+                }
+                return keep;
+            }
+
             // ---- REAL WAVES FROM HULLS — globals, published by HullWaveBridge (Core HullWaveField) ---------
             // Every hull making way lays wave sources at her stern and her bow; each is a ring of crests
             // spreading from where it was laid. Aged on the CPU in double, so only small numbers arrive:
@@ -1842,7 +2151,21 @@ Shader "HiddenHarbours/Water"
                 float  _DeepDepth;
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
+                float  _PondDepthSoftening;
+                float  _StillBandWander;
+                float  _PondShadowRelief;
+                float  _PondShadowWeather;
+                float  _CreekShadowKeep;
+                float  _PondRainShadowKeep;
+                float  _PondRainShadowReach;
+                float  _PondTuftDensity;
+                float  _PondTuftVariation;
+                float  _CreekDepthSoftening;
+                float  _CreekBankReach;
+                float  _CreekBankLevel;
                 float  _ArtGridSnap;
+                float4 _ArtCellSnap;
+                float4 _ArtCellGround;
                 float  _ShoreFoamTones;
                 float  _ShoreFoamCut;
                 float  _ShoreFoamEdgeCut;
@@ -1897,6 +2220,9 @@ Shader "HiddenHarbours/Water"
                 float  _SwellReadRelative;
                 // Swell FACE shading (lit face / shaded back off the wave field's analytic slope).
                 float  _SwellFaceShade;
+                float4 _FaceRead;
+                float4 _FaceReadLow;
+                float4 _FaceReadLift;
                 float  _SunSideStrength;
                 // Crest GLOW (gains 3): light through a thin crest at low sun, behind it.
                 float  _CrestGlowStrength;
@@ -1979,6 +2305,26 @@ Shader "HiddenHarbours/Water"
                 float  _WashLeftFoamSeconds, _WashLeftFoamOpacity;
                 float  _WashLeftFoamDrainTones, _WashLeftFoamBreakup, _WashLeftFoamCarry, _WashLeftFoamJoin;
                 float4 _WashLeftFoamDrainCuts, _WashLeftFoamDrainLevels;
+                float  _SurfShoreLook;
+                float4 _SurfShoreAge, _WashLeftFoamForm;
+                float4 _WashDrainPatches;
+                float4 _WashDrainDetail;
+                float4 _SurfShoreLip;
+                float4 _SurfShoreOpen, _SurfShoreResidue;
+                float4 _SurfLipTones;
+                float4 _SurfLipDrain;
+                float4 _SurfLipTravel;
+                float4 _SurfJoin;
+                float4 _SurfOverlap;
+                float4 _SurfContrast;
+                float4 _SurfWeakCrest;
+                float  _SurfArrivalCover;
+                float4 _SurfUndertone, _SurfRafts, _WashSandFade, _SurfEdgeBend;
+                float4 _WashLipLobes;
+                float4 _SurfBank;
+                float4 _WashBend;
+                float4 _WashHighWater;
+            float4 _SurfBankTaper;
                 float  _SurfSheetBuildSeconds;
                 float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
@@ -2007,10 +2353,13 @@ Shader "HiddenHarbours/Water"
                 float  _ShoreNoiseBand;
                 float4 _SpecColor;
                 float  _SpecAmount;
+                float4 _SpecRide;
                 float  _SpecSharpness;
                 float4 _LightDir;
                 float4 _CausticColor;
                 float  _CausticAmount;
+                float  _CausticShelter;
+                float  _CausticShadow;
                 float  _CausticScale;
                 float  _CausticDepth;
                 // Sky reflections (sea-state-driven; col.rgb-only dressing).
@@ -2027,8 +2376,15 @@ Shader "HiddenHarbours/Water"
                 float  _MirrorForm;
                 float  _MirrorSheen;
                 float  _MirrorTiltScale;
+                float  _MirrorTiltSoft;
                 float  _ReflectionSunStreak;
                 float  _ReflectionSunSharp;
+                float4 _SunStreakBreak;
+                float4 _SunGlintCrisp;
+                float4 _SunGlintSea;
+                float4 _SunGlintTame;
+                float4 _SunGlintGroups;
+                float4 _CloudForm;
                 // ADR 0027 #8 — object reflections (the HHReflect list, warped by the wave field).
                 float  _ObjectReflectStrength;
                 float  _ObjectReflectWarp;
@@ -2041,6 +2397,7 @@ Shader "HiddenHarbours/Water"
                 float  _CloudScale;
                 float  _CloudDriftSpeed;
                 float  _CloudSoftness;
+                float  _CloudCameraShare;
                 float  _CloudTones;
                 float4 _CloudColor;
                 float  _CloudMoonlitVis;
@@ -2051,6 +2408,8 @@ Shader "HiddenHarbours/Water"
                 float4 _MoonColor;
                 float  _StarStrength;
                 float  _StarDensity;
+                float4 _StarGlint;
+                float4 _MoonFacet;
                 float  _StarTwinkleSpeed;
                 float  _NightStart;
                 float  _NightSoftness;
@@ -2061,6 +2420,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SunGlitterCell;
                 float4 _SunGlitterDash;
                 float  _SunGlitterSpark;
+                float4 _SunGlitterCeil;
                 float  _SunGlitterDrift;
                 float4 _LowSunWindow;
                 float4 _LowSunSheen;
@@ -2127,6 +2487,7 @@ Shader "HiddenHarbours/Water"
                 float  _DriftLineStrength;
                 float  _DriftLineSpeed;
                 float  _DriftLineStretch;
+                float4 _DriftLineBreak;
                 float  _DriftLineScale;
                 float  _DriftLineFoamDrift;
                 float  _DriftLineConvergence;
@@ -2143,12 +2504,22 @@ Shader "HiddenHarbours/Water"
                 float  _RainRingStrength;
                 float  _RainRingScale;
                 float  _RainRingDensity;
+                float  _RainRingSeaBoost;
                 float  _RainRingSpeed;
+                float  _RainRingSpan;
+                float  _RainRingAspect;
+                float  _RainRingGlint;
+                float  _RainRingTones;
+                float  _RainRingArcSpread;
                 float4 _RainRingColor;
                 // Storm foam lanes (col.rgb; keyed to _WindDir/_Roughness — the blow) — Arc C, default OFF.
                 float  _StormFoamLaneStrength;
                 float  _StormFoamLaneStretch;
                 float  _StormFoamLaneScale;
+                float4 _StormFoamLaneForm;
+                float4 _StormLaneVary, _HullBreak, _SurfaceBreak, _SlowBow, _SlowBowBreak, _ShelteredGrain;
+                float4 _StormLaneTrim;
+                float4 _StormLaneAge;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
                 // look on Water.mat: how strongly the cone multiply-lifts the water's own colour, the faint warm
                 // additive tint, and a gain that shapes the cone weight before the lift. col.rgb ONLY (P1, rule 5).
@@ -2173,8 +2544,28 @@ Shader "HiddenHarbours/Water"
                 float  _CapEnvelopeThreshold;
                 float  _CapSolidMargin;
                 float  _CapDitherBand;
+                float4 _CapCrest;
+                float  _CapCrestSpan;
+                float  _CapCrestStorm;
+                float4 _CapCrestBreak;
+                float4 _CapLip;
+                float4 _CapLipShape;
+                float4 _CapLipAge;
+                float4 _CapLipTaper;
+                float4 _CapTrail;
+                float4 _CapLipEnds;
+                float4 _RainSpeckSoft;
+                float4 _CapCrestLift;
+                float4 _CapLife;
+                float4 _CapEndsFray;
+                float4 _CapTipStrands;
+                float4 _CapTear;
                 float  _EnvelopeBandStrength;
                 float  _EnvelopeBands;
+                float4 _EnvelopeTroughEase;
+                float4 _EnvelopeTroughRim;
+                float4 _EnvelopeEdgeLap;
+                float4 _SwellFaceEdge;
                 float  _EnvelopeBandPatchScale;
                 float  _EnvelopeBandPatchMin;
                 float  _EnvelopeBandWarp;
@@ -2225,6 +2616,8 @@ Shader "HiddenHarbours/Water"
                 float  _RippleFadeNear;
                 float  _RippleFadeFar;
                 float  _RippleFadeFloor;
+                float4 _RipplePatch;
+                float4 _RippleBreak;
             CBUFFER_END
 
             #define HH_CAUSTIC_VEINS
@@ -2493,6 +2886,23 @@ Shader "HiddenHarbours/Water"
                 return (fb + (e > bayer ? 1.0 : 0.0)) / (bands - 1.0);
             }
 
+            // Twin: WaterAbsorption.DepthBandNeighbour. Return the other ramp stop and its RGB weight.
+            // Count the 4x4 thresholds strictly below BandValue01's edge fraction. Pull each stop toward
+            // the same coverage-weighted mean, preserving the tile's mean at constant depth and the solid bands.
+            float2 DepthBandNeighbour(float depth01, float chosen, float bands, float window, float seaReach, float pondStrength, float creekStrength)
+            {
+                float strength = seaReach > 0.0 ? creekStrength : pondStrength;
+                if (strength <= 0.0 || bands < 1.0 || window <= 0.0) return float2(chosen, 0.0);
+                float x = saturate(depth01) * bands;
+                float lo = floor(x);
+                float win = clamp(window, 1e-3, 1.0);
+                float e = saturate(((x - lo) - (0.5 - 0.5 * win)) / win);
+                float upper = ceil(e * 16.0 - 0.5) / 16.0;
+                if (upper <= 0.0 || upper >= 1.0) return float2(chosen, 0.0);
+                bool high = chosen * bands > lo + 0.5;
+                return float2((lo + (high ? 0.0 : 1.0)) / bands, (high ? 1.0 - upper : upper) * saturate(strength));
+            }
+
             // THE SHORE FOAM'S HARD TONES (owner ruling 2026-11-26, "no mixels"; the dithered tones read as
             // confetti): a 0..1 coverage, relative to its own ceiling, to at most two flat tones by threshold.
             // No dither of any kind: neighbouring art cells on one stroke land on the same tone, so the stroke
@@ -2758,15 +3168,80 @@ Shader "HiddenHarbours/Water"
             // not leave the ripple as the one band ignoring the relation. At _DispersionScale = 0
             // DispersionBandSpeed returns _RippleSpeed bit-exactly — the PASSTHROUGH contract. The shipped
             // materials carry 0.5, so the live ripple speed is NOT _RippleSpeed.
+            // Broken-ripple shaping constants (twin: WaterRipple.Break*). The phases keep the three trains from
+            // starting in step at the origin; LO/HI ease a noise's 0..1 into a weight; FLOOR keeps a little of the
+            // wind's own train everywhere so the ripples still say where the wind blows; DASH is the cut noise's
+            // cell in radians of the ripple (about two wavelengths a dash); the seeds pick independent noise.
+            #define RIPPLE_BREAK_PHASE_A 2.1
+            #define RIPPLE_BREAK_PHASE_B 4.4
+            #define RIPPLE_BREAK_LO      0.35
+            #define RIPPLE_BREAK_HI      0.65
+            #define RIPPLE_BREAK_FLOOR   0.25
+            #define RIPPLE_BREAK_DASH    12.0
+            #define RIPPLE_BREAK_FLIP_LO 0.47
+            #define RIPPLE_BREAK_FLIP_HI 0.53
+            #define RIPPLE_BREAK_SEED_A  float2(11.3, 4.7)
+            #define RIPPLE_BREAK_SEED_B  float2(53.9, 27.1)
+            #define RIPPLE_BREAK_SEED_C  float2(7.1, 91.3)
             float RippleField(float2 worldXY, float t, float2 windN)
             {
                 float lambda = max(_RippleWavelength, 0.01);
                 float k = 6.2831853 / lambda;
                 float speed = DispersionBandSpeed(_RippleSpeed, _DispersionRippleMult, lambda);
                 float2 p = Pixelize(worldXY);
-                float wander = ValueNoise(p * (RIPPLE_WANDER_FREQ / lambda) + t * RIPPLE_WANDER_DRIFT) - 0.5;
+                // Warp the trains together before mixing so they bend rather than crosshatch.
+                float wander = (ValueNoise(p * (RIPPLE_WANDER_FREQ * _SurfaceBreak.y / lambda)
+                                         + t * RIPPLE_WANDER_DRIFT) - 0.5) * _SurfaceBreak.z;
                 float phase = (dot(p, windN) - speed * t) * k + wander * RIPPLE_WANDER_RAD;
-                return sin(phase) * 0.5 + 0.5;
+                float s0 = sin(phase);
+                // BROKEN RIPPLES (_RippleBreak; twin: WaterRipple.BrokenField): one wavelength in one direction
+                // over the whole sea measured as a period of about 18 px inside every patch. Two more trains,
+                // turned +-z radians off the wind and stretched / shortened by w, each take over where its own
+                // slow noise says so (cells of y metres), so spacing and direction change from place to place,
+                // and where they overlap they beat into dashes; a third noise staggers the crests along their length.
+                // Every train is a plain plane wave, so nothing scales with the distance from the origin.
+                // Share 0 returns the single train, bit-exact.
+                [branch] if (_RippleBreak.x > 0.0)
+                {
+                    float cell = max(_RippleBreak.y, 1e-3);
+                    float a = _RippleBreak.z;
+                    float2 dirA = float2(windN.x * cos(a) - windN.y * sin(a), windN.x * sin(a) + windN.y * cos(a));
+                    float2 dirB = float2(windN.x * cos(a) + windN.y * sin(a), -windN.x * sin(a) + windN.y * cos(a));
+                    float kA = k / (1.0 + _RippleBreak.w);
+                    float kB = k / max(1.0 - _RippleBreak.w, 0.2);
+                    float sA = sin((dot(p, dirA) - speed * t) * kA + wander * RIPPLE_WANDER_RAD + RIPPLE_BREAK_PHASE_A);
+                    float sB = sin((dot(p, dirB) - speed * t) * kB + wander * RIPPLE_WANDER_RAD + RIPPLE_BREAK_PHASE_B);
+                    float2 q = p / cell;
+                    float wA = smoothstep(RIPPLE_BREAK_LO, RIPPLE_BREAK_HI, FoamValueNoise(q + RIPPLE_BREAK_SEED_A));
+                    float wB = smoothstep(RIPPLE_BREAK_LO, RIPPLE_BREAK_HI, FoamValueNoise(q + RIPPLE_BREAK_SEED_B));
+                    float w0 = max(1.0 - max(wA, wB), RIPPLE_BREAK_FLOOR);
+                    // mixed at constant power, not averaged: an average of trains that cancel sits on the
+                    // band's mid tone over whole patches, which the posterized band draws as flat blocks
+                    float mixS = clamp((w0 * s0 + wA * sA + wB * sB) * rsqrt(w0 * w0 + wA * wA + wB * wB), -1.0, 1.0);
+                    // the crests are broken by a half-wave STAGGER where the third noise crosses its middle:
+                    // a few pixels of seam between offset dashes, never a cut down to a flat patch
+                    float flip = 1.0 - 2.0 * smoothstep(RIPPLE_BREAK_FLIP_LO, RIPPLE_BREAK_FLIP_HI,
+                                           FoamValueNoise(p * (k / RIPPLE_BREAK_DASH) + RIPPLE_BREAK_SEED_C));
+                    s0 = lerp(s0, mixS * flip, saturate(_RippleBreak.x));
+                }
+                return s0 * 0.5 + 0.5;
+            }
+
+            // THE PATCHES — cat's paws, not a grating. Two octaves of the foam lattice's noise (no short period),
+            // on the world grid, carried downwind at the ripple's own speed so a patch travels with the wind.
+            // Below _RipplePatch.z the water is quiet; the edge eases over +-w. Returns 1 at share 0 (the caller
+            // skips the read then, so the even band is bit-exact). Twin: WaterRipple.PatchMask01 / PatchNoise01.
+            #define RIPPLE_PATCH_MAIN    0.65 // the broad octave's weight (the fine one carries the rest): the
+                                              // fine octave ragged-edges a patch (twin: PatchMainWeight).
+            #define RIPPLE_PATCH_OCTAVE  2.3  // the fine octave's frequency over the broad one's (twin: PatchOctave).
+            float RipplePatchMask(float2 worldXY, float t, float2 windN)
+            {
+                float f = max(_RipplePatch.y, 1e-4);
+                float2 q = Pixelize(worldXY) * f - windN * (_RippleSpeed * t * f);
+                float n = RIPPLE_PATCH_MAIN * FoamValueNoise(q)
+                        + (1.0 - RIPPLE_PATCH_MAIN) * FoamValueNoise(q * RIPPLE_PATCH_OCTAVE + 19.7);
+                float w = max(_RipplePatch.w, 1e-3);
+                return lerp(1.0, smoothstep(_RipplePatch.z - w, _RipplePatch.z + w, n), saturate(_RipplePatch.x));
             }
 
             // ---- FBM: fractal value-noise (low-frequency organic variance) ----------------------------------
@@ -2843,6 +3318,71 @@ Shader "HiddenHarbours/Water"
                 return (pair + pair2) * 0.5;
             }
 
+            // Fold the foam lattice at the shore churn's detail scale. Sample at art cell centres,
+            // with no second snap. Offset the two reads by half a cycle as in EvolvingField.
+            float WashDrainField(float2 worldXY, float seconds)
+            {
+                float2 detail = worldXY * max(_SurfNoiseScale, 1e-3) * max(_WashSurfDetail, 1.0);
+                // Split the two reads across scales without shrinking the deposit rim. The finer
+                // lattice crosses the bends in the first so a broad hollow can hold strips of foam.
+                bool split = all(_WashDrainDetail.xyz > 0.0);
+                if (split) detail = worldXY / max(_WashDrainDetail.z, 1e-3);
+                float2 bend = float2(FoamValueNoise(detail), FoamValueNoise(float2(-detail.y, detail.x))) - 0.5;
+                float2 p = worldXY / max(_WashDrainPatches.z, 1e-3) + bend * _WashDrainPatches.w;
+                float2 q = float2(p.x + p.y, p.y - p.x);
+                if (split)
+                {
+                    p = worldXY / max(_WashDrainDetail.x, 1e-3) + bend * _WashDrainPatches.w;
+                    // Turn the fine grid halfway between the world axes and the diagonal. Bend it
+                    // across the medium grid so the cuts do not line up into diamonds.
+                    float2 axis = normalize(float2(1.0 + sqrt(2.0), 1.0));
+                    float2 turned = float2(dot(worldXY, axis), dot(worldXY, float2(-axis.y, axis.x)));
+                    q = turned / max(_WashDrainDetail.y, 1e-3) + float2(-bend.y, bend.x) * _WashDrainDetail.w;
+                }
+                float clockS = seconds * max(_SurfEvolveSpeed, 0.0);
+                float k = floor(clockS);
+                float a = lerp(FoamValueNoise(p + Hash22(float2(k, 37.2)) * 8.0),
+                               FoamValueNoise(p + Hash22(float2(k + 1.0, 37.2)) * 8.0), smoothstep(0.0, 1.0, frac(clockS)));
+                clockS += 0.5;
+                k = floor(clockS);
+                float b = lerp(FoamValueNoise(q + Hash22(float2(k, 91.7)) * 8.0),
+                               FoamValueNoise(q + Hash22(float2(k + 1.0, 91.7)) * 8.0), smoothstep(0.0, 1.0, frac(clockS)));
+                return (a + b) * 0.5;
+            }
+
+            // THE LEFT FOAM'S OWN CHURN (the beach audit of 12-17: a row of like-sized rounded bites along the foam
+            // left on the sand, back at the same stage of every wave). The surf's churn there is one lattice octave
+            // of ~1.1 m cells on the world axes, evened, so only its like-sized maxima crossed the drain's cuts. This
+            // one is read _WashLeftFoamForm.y times finer on axes turned off the world's, plus a broad survival field
+            // _WashLeftFoamForm.z metres across at strength .w (stretches that hold, stretches that drain), and both
+            // are frozen at their crest's time (crestT = now less the foam's age): constant while that foam fades, so
+            // it never moves, and a new field for every wave. Evened by _WashSurfEven like the surf's, the broad
+            // field after it. ~0..1. Twin: WaterSurface.LeftFoamCrestSeconds (the clock), LeftFoamChurnMix01 (the mix).
+            float LeftFoamCrestChurn(float2 worldXY, float crestT)
+            {
+                const float2 axisA = float2(0.8, 0.6);                  // ~37 degrees off the world's axes
+                float2 turned = float2(dot(worldXY, axisA), dot(worldXY, float2(-axisA.y, axisA.x)));
+                float fine = EvolvingField(turned, float2(0.0, 0.0),
+                                           max(_SurfNoiseScale, 1e-3) * max(_WashLeftFoamForm.y, 1e-3), _SurfEvolveSpeed, crestT);
+                // the broad field is read on the art cell's own centre (no pixelize: at metres a cell its snap would
+                // be a quarter metre), cross-faded between two hashed lattice offsets by the same frozen clock
+                float zb = crestT * max(_SurfEvolveSpeed, 0.0) + 7.31;
+                float zbi = floor(zb);
+                float zbf = zb - zbi;
+                float2 pb = worldXY / max(_WashLeftFoamForm.z, 0.1);
+                float broad = lerp(FoamValueNoise(pb + Hash22(float2(zbi, 53.1)) * 8.0),
+                                   FoamValueNoise(pb + Hash22(float2(zbi + 1.0, 53.1)) * 8.0), zbf * zbf * (3.0 - 2.0 * zbf));
+                float churn = lerp(fine, 0.5, saturate(_WashSurfEven)) + (broad - 0.5) * max(_WashLeftFoamForm.w, 0.0);
+                // Keep the same cuts and lifetime for both crests. Twin: LeftFoamPatchChurn01.
+                if (_WashDrainPatches.x > 0.0 && _WashDrainPatches.z > 0.0)
+                {
+                    float shift = (WashDrainField(worldXY, crestT) - 0.5) * _WashDrainPatches.x;
+                    // Limit gains to the remaining headroom so an old patch still steps down.
+                    churn = saturate(churn + shift - max(shift, 0.0) * churn);
+                }
+                return churn;
+            }
+
             // Three-octave SYNCOPATED surface noise. Each octave has a DISTINCT (direction, rate) so the
             // surface stops reading as one marching grid (the owner's "marches one direction" complaint):
             //   A = the current swell along _FlowDir @ _Flow      (the original look, the base)
@@ -2906,6 +3446,27 @@ Shader "HiddenHarbours/Water"
             #endif
             }
 
+            // Twin: WaterAbsorption.CreekBanks. Probe a regular hexagon on the fixed bed. Two of
+            // its three diameters must cross high ground at BOTH ends. A single beach slope or a
+            // low bar cannot enclose the water this way. Keep clamped map edges out of the vote.
+            bool CreekBanks(float2 p)
+            {
+            #if defined(_USE_HEIGHTTEX)
+                float r = _CreekBankReach;
+                float2 local = p - _HeightWorldMin.xy;
+                if (r <= 0.0 || _CreekBankLevel <= 0.0 || any(min(local, _HeightWorldSize.xy - local) < r)) return false;
+                float2 a = float2(r, 0.0);
+                float2 b = float2(0.5, sqrt(3.0) * 0.5) * r;
+                float2 c = float2(-b.x, b.y);
+                bool x = min(SeabedElevation(p + a), SeabedElevation(p - a)) > _CreekBankLevel;
+                bool y = min(SeabedElevation(p + b), SeabedElevation(p - b)) > _CreekBankLevel;
+                bool z = min(SeabedElevation(p + c), SeabedElevation(p - c)) > _CreekBankLevel;
+                return (x && y) || (x && z) || (y && z);
+            #else
+                return false;
+            #endif
+            }
+
             // The VERTEX-STAGE twin of SeabedElevation (ADR 0023): identical math, sampled with
             // SAMPLE_TEXTURE2D_LOD (level 0) because the vertex stage has no derivatives for the
             // implicit-LOD sampler and would not compile with it. _HeightTex is imported without
@@ -2954,6 +3515,78 @@ Shader "HiddenHarbours/Water"
                 return worldXY + round(slope * depth * _ShallowsFloorRefraction * ppm) / ppm;
             }
 
+            // Per fragment, from the same reach as the still water above this floor.
+            static float hhPondTufts = 0.0;
+
+            // Eight 8 x 8 silhouettes, one byte per row, bottom first. Stepping three
+            // drawings per row keeps even diagonal neighbours from sharing a silhouette.
+            bool PondShoots(float2 cell, int2 p, out bool root)
+            {
+                int shape = ((int)cell.x + 3 * (int)cell.y) & 7;
+                uint2 stem = uint2(0x266c7870u, 0x010e1830u); // wind bent
+                if (shape == 1) stem = uint2(0x1cf37e38u, 0x00000006u); // low whorl
+                if (shape == 2) stem = uint2(0x4c783830u, 0x00000406u); // split tip
+                if (shape == 3) stem = uint2(0x0f3c7060u, 0x00000001u); // ribbon
+                if (shape == 4) stem = uint2(0xdc3b3c18u, 0x20309098u); // forked rush
+                if (shape == 5) stem = uint2(0x32767c70u, 0x00001030u); // folded
+                if (shape == 6) stem = uint2(0x18d83c18u, 0x00008070u); // trailing
+                if (shape == 7) stem = uint2(0x686c3c38u, 0x02060c48u); // upright
+
+                // Seven bits choose a single or grouped stem, its companion, the gap,
+                // the height offset and the facing of the whole 16 x 8 drawing.
+                int pick = (int)floor(FoamHash21(cell + float2(41, 13)) * 128.0);
+                if ((pick & 64) != 0) p.x = 15 - p.x;
+                int side = (pick & 32) != 0 ? (pick & 3) : 0;
+                int gap = (pick >> 2) & 3;
+                if (side == 0) p.x -= gap + 2; // centre a lone stem in the spare half
+                uint blades = (stem[p.y / 4] >> (8 * (p.y & 3))) & 255u;
+                if (side != 0 && p.x >= 8)
+                {
+                    uint2 shoot = uint2(0x180c0703u, 0u); // leaning
+                    if (side == 2) shoot = uint2(0x020a0e06u, 0x00000103u); // spike
+                    if (side == 3) shoot = uint2(0x01131e0cu, 0u); // short curl
+                    p.x -= 8 + gap;
+                    // The tallest companion takes six rows, leaving two to stagger its base.
+                    p.y -= ((pick >> 4) & 1) * 2;
+                    if (p.y < 0) { root = false; return false; }
+                    blades = (shoot[p.y / 4] >> (8 * (p.y & 3))) & 255u;
+                }
+                root = p.y < 2;
+                return p.x >= 0 && ((blades >> max(p.x, 0)) & 1u) != 0u;
+            }
+
+            // Six original 16 x 8 drawings, two rows per word, bottom row in the low bits.
+            // One drawing fits a 24 x 16 art-pixel cell with 8 pixels of room to move on each axis.
+            bool PondTuft(float2 pixel, out bool root)
+            {
+                root = false;
+                const float2 cellSize = float2(24, 16);
+                // Slide each row by whole pixels to break up columns. Separate hash salts
+                // for the row, position, and drawing keep them independent of occupancy.
+                pixel.x += floor(cellSize.x * FoamHash21(float2(7, floor(pixel.y / cellSize.y))));
+                float2 cell = floor(pixel / cellSize);
+                if (FoamHash21(cell) >= hhPondTufts) return false;
+                float2 jitter = float2(FoamHash21(cell + float2(17, 5)), FoamHash21(cell + float2(3, 29)));
+                float variety = FoamHash21(cell + float2(11, 37));
+                bool varied = variety < _PondTuftVariation;
+                if (varied) jitter.y = frac(jitter.y + variety); // stagger roots along each row
+                int2 p = int2(pixel - cell * cellSize - floor(jitter * (cellSize - float2(16, 8) + 1.0)));
+                if (any(p < 0) || p.x >= 16 || p.y >= 8) return false;
+                if (varied)
+                    return PondShoots(cell, p, root);
+                int pick = (int)floor(FoamHash21(cell + float2(41, 13)) * 12.0);
+                if (pick >= 6) p.x = 15 - p.x;
+                int shape = pick % 6;
+                uint4 rows = uint4(0x07fc01e0u, 0x18cc0ddcu, 0x01022086u, 0u); // swept fan
+                if (shape == 1) rows = uint4(0x01e000c0u, 0x020003b0u, 0x00000400u, 0u); // sprout
+                if (shape == 2) rows = uint4(0x1f7c0738u, 0x619636ecu, 0x00000104u, 0u); // low mat
+                if (shape == 3) rows = uint4(0x07c00380u, 0x09b00de0u, 0x11101190u, 0x02000300u); // upright
+                if (shape == 4) rows = uint4(0x1fc00700u, 0x30f01bf0u, 0x00100038u, 0u); // folded
+                if (shape == 5) rows = uint4(0x073c0318u, 0x0a18172cu, 0x00000c00u, 0u); // pair
+                root = p.y < 2; // the bottom pair of rows in the drawing
+                return ((rows[p.y / 2] >> (p.x + (p.y & 1) * 16)) & 1u) != 0u;
+            }
+
             half4 ShallowsFloorBed(half4 bed, float2 worldXY, float2 slope, float depth, float level,
                                    float2 dwx, float2 dwy)
             {
@@ -2969,7 +3602,50 @@ Shader "HiddenHarbours/Water"
                 float w[HH_MAT_COUNT], intensity[HH_MAT_COUNT];
                 float2 suv = TSA_WarpUV(wpx, uv);
                 TSA_GroundWeights(wp, wpx, suv, e, w, intensity);
-                float3 ground = TSA_KitAlbedo(wp, w, intensity, dwx, dwy);
+                // The dune tile carries repeated fans. Reshape only those marks in its
+                // own share of the pond floor, before the wet tint and water column.
+                const int marram = 1;
+                float3 pondLayer = 0.0;
+                [branch]
+                if (hhPondTufts > 0.0 && w[marram] > 0.004) // TSA_KitAlbedo's visibility cutoff
+                {
+                    float3 tile = TSA_SampleMat(marram, wp, intensity[marram], dwx, dwy);
+                    // TerrainRelight.json, Marram ramp. Keep the light sand and its highlights.
+                    // The darker steps include both the blades and the brown strokes at their feet.
+                    // Cut halfway between the two sand steps #957b63 and #bd9877 in linear space.
+                    const float3 sand = pow((float3(189, 152, 119) / 255.0 + 0.055) / 1.055, 2.4);
+                    const float shadeRed = pow((149.0 / 255.0 + 0.055) / 1.055, 2.4);
+                    const float3 leaf = pow((float3(108, 133, 88) / 255.0 + 0.055) / 1.055, 2.4);
+                    const float3 baseLeaf = pow((float3(80, 101, 71) / 255.0 + 0.055) / 1.055, 2.4);
+                    bool root;
+                    if (PondTuft(floor(wp * ppm), root)) tile = root ? baseLeaf : leaf;
+                    else if (tile.r < (sand.r + shadeRed) * 0.5) tile = sand;
+                    pondLayer = w[marram] * tile;
+                    w[marram] = 0.0;
+                }
+                // The dry tiles' own marks, under still water: the sand's dark pebble strokes read as cracks in a dry floor,
+                // and the mud's painted puddles as teal ovals every eight metres. Each keeps its light flecks and takes its own
+                // plain tone where a mark lies. The sand's cut is halfway between its dark strokes and its soft specks, in linear space.
+                const int sandTile = 2, mudTile = 19;
+                [branch]
+                if (hhPondTufts > 0.0 && w[sandTile] > 0.004)
+                {
+                    float3 tile = TSA_SampleMat(sandTile, wp, intensity[sandTile], dwx, dwy);
+                    const float3 plain = pow((float3(201, 171, 128) / 255.0 + 0.055) / 1.055, 2.4);
+                    if (tile.r < 0.19) tile = plain;
+                    pondLayer += w[sandTile] * tile;
+                    w[sandTile] = 0.0;
+                }
+                [branch]
+                if (hhPondTufts > 0.0 && w[mudTile] > 0.004)
+                {
+                    float3 tile = TSA_SampleMat(mudTile, wp, intensity[mudTile], dwx, dwy);
+                    const float3 plain = pow((float3(90, 68, 51) / 255.0 + 0.055) / 1.055, 2.4);
+                    if (tile.b > tile.r || tile.r < 0.078) tile = plain;
+                    pondLayer += w[mudTile] * tile;
+                    w[mudTile] = 0.0;
+                }
+                float3 ground = TSA_KitAlbedo(wp, w, intensity, dwx, dwy) + pondLayer;
                 ground = TSA_Macro(ground, wp);
                 ground = TSA_Wet(ground, e, level);
                 float a = lerp(bed.a, 1.0, hem);
@@ -3205,7 +3881,7 @@ Shader "HiddenHarbours/Water"
             {
                 if (_WakeLiftMetres <= 0.0 || _WakeLiftDecayMetres <= 0.0) return 0.0;
                 float total = 0.0;
-                [unroll]
+                [loop]
                 for (int i = 0; i < HH_WAKE_LIFT_MAX; i++)
                 {
                     float4 shape = _HHWakeLiftShape[i];
@@ -3232,7 +3908,7 @@ Shader "HiddenHarbours/Water"
                 float2 total = 0.0;
                 float2 ex = float2(HH_WAKE_BOW_SLOPE_STEP, 0.0);
                 float2 ey = float2(0.0, HH_WAKE_BOW_SLOPE_STEP);
-                [unroll]
+                [loop]
                 for (int i = 0; i < HH_WAKE_LIFT_MAX; i++)
                 {
                     float4 shape = _HHWakeLiftShape[i];
@@ -3470,6 +4146,19 @@ Shader "HiddenHarbours/Water"
 
             // ==== TWIN A (end) ====
 
+            // Read the higher bank diagonally offshore. A flooded bank gives the lip its full width again.
+            // Twin: WaterSurface.ShoreSurfBank01.
+            float ShoreSurfBank01(float2 origin, float2 groundDir, float look)
+            {
+                if (_SurfBank.x <= 0.0 || look <= 0.0 || dot(groundDir, groundDir) < 1e-6) return 0.0;
+                float2 offshore = origin - groundDir * _SurfBank.x;
+                float2 across = float2(-groundDir.y, groundDir.x) * _SurfBank.x;
+                float bankHeight = max(SeabedElevation(offshore + across), SeabedElevation(offshore - across));
+                float bankDepth = _WaterLevel - bankHeight;
+                float clearDepth = max(_SurfBank.y, 1e-3);
+                return look * (1.0 - smoothstep(0.5 * clearDepth, clearDepth, bankDepth));
+            }
+
             // ---- the STEER's shore direction: ShoreDir, only where a real shore lies uphill ----------------
             // ShoreDir is unit length wherever the bed has ANY slope, so the swell/foam steer also turned on
             // over submerged banks far from any shore. The foam and caps drift by FoamDriftDir * (_Flow * t),
@@ -3488,7 +4177,7 @@ Shader "HiddenHarbours/Water"
                 float step = _ShorewardDryReach / SHORE_DRY_SAMPLES;
                 float before = SeabedElevation(worldXY);
                 float dryAt = -1.0;
-                [unroll] for (int i = 1; i <= SHORE_DRY_SAMPLES; i++)
+                [loop] for (int i = 1; i <= SHORE_DRY_SAMPLES; i++)
                 {
                     float e = SeabedElevation(worldXY + dir * (step * i));
                     if (dryAt < 0.0 && e >= _WaterLevel)
@@ -3536,7 +4225,10 @@ Shader "HiddenHarbours/Water"
                 float2 d = (dot(_OceanSwellDir.xy, _OceanSwellDir.xy) > 1e-6)
                              ? _OceanSwellDir.xy : _WindDir.xy;
                 float2 baseDir = normalize(d + float2(0, 1e-4));
-                return BiasTowardShore(baseDir, ShoreSteerDir(worldXY), ShorewardWeight(depth));
+                float shoreward = ShorewardWeight(depth);
+                [branch] if (shoreward > 1e-4)   // under it BiasTowardShore hands baseDir back: no height is read out there
+                    baseDir = BiasTowardShore(baseDir, ShoreSteerDir(worldXY), shoreward);
+                return baseDir;
             }
 
             // ---- ROLLING OCEAN SWELL (the cohesion keystone) -------------------------------------------------
@@ -3587,7 +4279,10 @@ Shader "HiddenHarbours/Water"
                 float2 current = normalize(_FlowDir.xy + float2(1e-4, 0));
                 float2 blend   = lerp(current, wind, saturate(_FoamDriftWindVsCurrent));
                 float2 baseDir = normalize(blend + float2(1e-4, 1e-4));
-                return BiasTowardShore(baseDir, ShoreSteerDir(worldXY), ShorewardWeight(depth));
+                float shoreward = ShorewardWeight(depth);
+                [branch] if (shoreward > 1e-4)   // under it BiasTowardShore hands baseDir back: no height is read out there
+                    baseDir = BiasTowardShore(baseDir, ShoreSteerDir(worldXY), shoreward);
+                return baseDir;
             }
 
             // ---- foam DENSITY: how solid/widespread the foam reads, driven by sea-state (wind/roughness) -------
@@ -3678,7 +4373,9 @@ Shader "HiddenHarbours/Water"
             //               weighting always puts the biggest train there. A spectrum moves the peak, and
             //               foam breaking on the face of a train that is no longer the big one is a defect
             //               with nothing red to show for it.
-            // HLSL discipline: a FIXED [unroll] bound of WAVE_MAX_TRAINS with the live count masked INSIDE
+            // The loops over the trains and the marches are [loop], not [unroll]: laid out in full, in every copy of them,
+            // they made a third of what the compiler has to work through. The bounds stay fixed all the same.
+            // HLSL discipline: a FIXED bound of WAVE_MAX_TRAINS with the live count masked INSIDE
             // (NEVER [unroll] a runtime count — the #96 magenta trap); pow bases floored at 1e-6 because
             // HLSL pow(0, 0) is NaN on some GPUs (the deviation lives where cos(theta) ~ 0 — invisible).
             // ====================================================================================================
@@ -3791,7 +4488,7 @@ Shader "HiddenHarbours/Water"
                 float band    = max(_WaveFetchParams2.x, 1e-3);                                        \
                 float open = 0.0;                                                                      \
                 float blocked = 1.0;                                                                   \
-                [unroll]                                                                               \
+                [loop]                                                                                 \
                 for (int fi = 1; fi <= FETCH_MARCH_STEPS; fi++)   /* FIXED bound — never a variable */ \
                 {                                                                                      \
                     float2 fp = FetchPixelize(worldXY + upwind * (stepLen * fi));                       \
@@ -3879,7 +4576,7 @@ Shader "HiddenHarbours/Water"
                 float contiguous = 1.0;
                 float age = 0.0;
                 float seconds = 0.0;
-                [unroll]
+                [loop]
                 for (int si = 1; si <= SURF_MARCH_STEPS; si++)  // FIXED bound — never a variable
                 {
                     float2 sp = FetchPixelize(worldXY + back * (stepLen * si));
@@ -4077,7 +4774,7 @@ Shader "HiddenHarbours/Water"
                 float fs = max(freqScale, 1e-3);
                 float g = max(_BreakerParams.z, 0.0);
                 float height = 0.0;
-                [unroll]
+                [loop]
                 for (int i = 0; i < WAVE_MAX_TRAINS; i++)          // FIXED bound; the count masks inside
                 {
                     float amplitude = trains[i].w;
@@ -4161,7 +4858,7 @@ Shader "HiddenHarbours/Water"
                 float transmission = SwellHarbourTransmission(worldXY) \
                                    * SwellBasinTransmission(worldXY, _WaveSwellCove); \
                 if (transmission <= 0.0) return 0.0; \
-                [unroll] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
+                [loop] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
                 { \
                     float2 p = FetchPixelize(worldXY + _WaveSwell.yz * (_WaveSwell.w * si)); \
                     transmission *= smoothstep(0.0, _WaveSwellBand, _WaterLevel - ELEV_FN(p)); \
@@ -4394,7 +5091,7 @@ Shader "HiddenHarbours/Water"
                 int dominant = (int)(_WaveFieldParams.w + 0.5);
                 float fs = max(freqScale, 1e-3);
 
-                [unroll]
+                [loop]
                 for (int i = 0; i < WAVE_MAX_TRAINS; i++)          // FIXED bound; the count masks inside
                 {
                     float amplitude = trains[i].w;
@@ -4436,6 +5133,37 @@ Shader "HiddenHarbours/Water"
                 // Slope retains E times grad(h); ADR 0018 Stage B records the omitted gradient term.
                 if (totalAmp > 1e-6)                               // WaveMath.GlassAmplitudeMeters guard
                     crestF = pow(saturate(height / totalAmp), p);
+            }
+
+            // The sample's outputs with no wave in them, for a caller that skips the sample.
+            void WaveFieldStill(out float height, out float2 slopeXY, out float crestF, out float primaryCos)
+            {
+                height = 0.0; slopeXY = float2(0.0, 0.0); crestF = 0.0; primaryCos = 0.0;
+            }
+
+            // The sea one step to each side of this pixel (+x, -x, +y, -y), kept once worked out: the caustics'
+            // focus, the caps' pinch foam and the drift lines ask at the same four points. hhTapStep is the step
+            // they were taken at (0 = not yet), so two dials set apart still get their own samples.
+            static float  hhTapStep = 0.0;
+            static float4 hhTapH  = 0.0;   // heights
+            static float4 hhTapSx = 0.0;   // slopes, x
+            static float4 hhTapSy = 0.0;   // slopes, y
+            void WaveFieldTaps(float2 worldXY, float stepM, float freqScale, FetchFactors fetch)
+            {
+                [branch] if (hhTapStep != stepM)
+                {
+                    float height, crestF, primaryCos;
+                    float2 slope;
+                    WaveFieldSample(Pixelize(worldXY + float2(stepM, 0.0)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.x = height; hhTapSx.x = slope.x; hhTapSy.x = slope.y;
+                    WaveFieldSample(Pixelize(worldXY - float2(stepM, 0.0)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.y = height; hhTapSx.y = slope.x; hhTapSy.y = slope.y;
+                    WaveFieldSample(Pixelize(worldXY + float2(0.0, stepM)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.z = height; hhTapSx.z = slope.x; hhTapSy.z = slope.y;
+                    WaveFieldSample(Pixelize(worldXY - float2(0.0, stepM)), freqScale, fetch, height, slope, crestF, primaryCos);
+                    hhTapH.w = height; hhTapSx.w = slope.x; hhTapSy.w = slope.y;
+                    hhTapStep = stepM;
+                }
             }
 
             // Scalar entry for field-only diagnostic passes; the runtime reuses the factors above.
@@ -4487,6 +5215,249 @@ Shader "HiddenHarbours/Water"
                                     * passed * saturate(density));
             }
 
+            // ---- caps on each wave's own crest (_CapCrest / _CapTear; twin: WhitecapCrestMath) ---------------
+            // hn: the pixel's height over the summed train amplitude (0..1); primCos: >0 behind the crest;
+            // field: the evolving wind-streaked cap field; soft: its threshold half-width. Returns the cap's
+            // opacity and its age (0 newborn white .. 1 the water's own colour). The wind picks how many
+            // crests break (the tear threshold falls from x to y as roughness climbs from z to w); a cap is
+            // fresh on the crest and the front face, and leaves a thinner, older residual down the back.
+            // WHERE A CAP BREAKS: the crest of the STEEP waves, read off the same trains, phases and fetch as
+            // WaveFieldSample. The summed height against the summed amplitude is ruled by the long swell (most
+            // of the amplitude, little of the steepness), so it nears 1 only on the one band where every train
+            // lines up: caps drew one clustered band or, below that, everywhere. An AVERAGE of the trains does
+            // the same (a few close trains beat, and their mean nears a crest only inside one group). So each
+            // train's own unsharpened phase (sin, -1 trough .. 1 crest; the sharpening p only pinches the drawn
+            // crest) is scaled by its steepness (fetched amplitude x k) against the steepest train's, and the
+            // highest wins: 1 along the steepest waves' crests, less on gentler ones, the long swell's crest
+            // barely counting. The torn cap field then breaks those crests into short, uneven caps that move
+            // with them. faceCos is the winning train's face (positive = the back of its crest).
+            // localAmp is the sea's own amplitude HERE: _WaveFieldParams.z is unfetched, and fetch-limited water
+            // (most of the coast in a storm's wind) never stood high against it. Where the trains turn to the
+            // shore the crest is the turned one, blended as WaveFieldSample blends it, so a cap stays on the crest
+            // the eye sees (ShoreFade01 still ends the caps at the waterline). Twin: WhitecapCrestMath.SteepCrest.
+            void WaveCapCrest(float2 worldXY, float freqScale, FetchFactors fetch,
+                              out float crest, out float faceCos, out float localAmp, out float2 crestDir)
+            {
+                crestDir = float2(1.0, 0.0);   // the winning train's travel; its crest lies across it
+                float4 trains[WAVE_MAX_TRAINS] = { _WaveTrain0, _WaveTrain1, _WaveTrain2, _WaveTrain3,
+                                                   _WaveTrain4, _WaveTrain5, _WaveTrain6, _WaveTrain7 };
+                float phis[WAVE_MAX_TRAINS] = { _WavePhases.x,  _WavePhases.y,  _WavePhases.z,  _WavePhases.w,
+                                                _WavePhases2.x, _WavePhases2.y, _WavePhases2.z, _WavePhases2.w };
+                int count = (int)(_WaveFieldParams.x + 0.5);
+                float fs = max(freqScale, 1e-3);
+                float steepest = 0.0;
+                localAmp = 0.0;
+                [loop]
+                for (int i = 0; i < WAVE_MAX_TRAINS; i++)
+                {
+                    float amplitude = max(trains[i].w, 0.0) * FetchFactorAt(fetch, i);
+                    if (i < count && amplitude > 0.0)
+                    {
+                        steepest = max(steepest, amplitude * trains[i].z * fs);
+                        localAmp += amplitude;
+                    }
+                }
+                float shoreMetres;
+                float2 shoreGradient;
+                float turned = ShoreWaveTurn(worldXY, shoreMetres, shoreGradient);
+                // _CapLife.y: how much slower the foam falls behind its crest, less toward a storm (its own count)
+                float hold = saturate(_CapLife.y) * (1.0 - smoothstep(_CapCrest.z, max(_CapCrest.w, _CapCrest.z + 1e-3),
+                                                                      saturate(_Roughness)));
+                crest = -1.0;
+                faceCos = 0.0;
+                [loop]
+                for (int j = 0; j < WAVE_MAX_TRAINS; j++)
+                {
+                    float amplitude = max(trains[j].w, 0.0) * FetchFactorAt(fetch, j);
+                    if (j < count && amplitude > 0.0 && steepest > 1e-6)
+                    {
+                        float k = trains[j].z * fs;
+                        float theta = k * dot(trains[j].xy, worldXY) + phis[j];
+                        float sinHere = sin(theta);
+                        float cosHere = cos(theta);
+                        [branch] if (turned > 0.0)
+                        {
+                            float thetaS = phis[j] - k * shoreMetres;   // the turned copy, as WaveFieldSample
+                            float c = lerp(sin(theta), sin(thetaS), turned) * (amplitude * k / steepest);
+                            if (c > crest) { crest = c; faceCos = lerp(cos(theta), cos(thetaS), turned); crestDir = trains[j].xy; }
+                            sinHere = lerp(sinHere, sin(thetaS), turned);
+                            cosHere = lerp(cosHere, cos(thetaS), turned);
+                        }
+                        else   // the open sea: the copy would weigh 0
+                        {
+                            float c = sinHere * (amplitude * k / steepest);
+                            if (c > crest) { crest = c; faceCos = cosHere; crestDir = trains[j].xy; }
+                        }
+                        // THE FOAM STAYS BEHIND THE CREST (_CapLife.y; twin: WhitecapCrestMath.HeldCrest): since runs
+                        // 0 at the crest, 2 in the trough, 4 at the next crest, and at hold 0 this is the sine itself.
+                        // It meets the next crest's rise without a step, and its face stays the crest's back. 0 skips it.
+                        [branch] if (hold > 0.0)
+                        {
+                            float since = cosHere >= 0.0 ? 1.0 - sinHere : 3.0 + sinHere;
+                            float held = (1.0 - (1.0 - hold) * since) * (amplitude * k / steepest);
+                            if (held > crest) { crest = held; faceCos = max(cosHere, saturate(since)); crestDir = trains[j].xy; }
+                        }
+                    }
+                }
+                // ONE TEAR LINE (_CapLife.x): the lips' field is laid along the winner's crest, so where the winner
+                // changed the whole field turned and the cap was gone in a frame. Slot 0 runs down the ten minutes'
+                // mean wind (WaveMemory), so its line hardly turns; the field is laid from the world's origin, and a
+                // line that turns with each gust would slide every cap over the water. 0 keeps the winner's.
+                [branch] if (_CapLife.x > 0.0)
+                    crestDir = lerp(crestDir, trains[0].xy, saturate(_CapLife.x));
+            }
+
+            // The ordinary-weather face read's weight (twin: WaveFaceReadMath.LowRamp): in from roughness low.y to
+            // low.z, back out by the building sea's full roughness (fullRough, _FaceRead.z: a storm keeps its own
+            // dark read), times 1 + low.w while the sun is low (sunLow, SunGlitterGate).
+            float WaveFaceLowRamp(float roughness, float4 low, float fullRough, float sunLow)
+            {
+                float zIn = max(low.z, low.y + 1e-3);
+                return smoothstep(low.y, zIn, roughness) * (1.0 - smoothstep(zIn, max(fullRough, zIn + 1e-3), roughness))
+                     * (1.0 + max(low.w, 0.0) * sunLow);
+            }
+
+            // The wind sets HOW MANY caps tear through (the threshold), never how faint they are: a cap drawn at a
+            // fraction of its opacity is eaten whole by the one foam sheet's tear downstream. Past the onset
+            // roughness z the caps come in over the first CAP_ON_SPAN of the z..w ramp at full strength.
+            #define CAP_ON_SPAN 0.1
+            // the local sea that first breaks, and breaks fully, as shares of _WhitecapOnsetAmp
+            #define CAP_LOCAL_LO 0.1
+            #define CAP_LOCAL_HI 0.2
+            // the crest breaks' noise levels (about half the sea broken) and seed
+            #define CAP_BREAK_LO 0.3
+            #define CAP_BREAK_HI 0.7
+            #define CAP_BREAK_SEED float2(17.3, 41.9)
+            void CapOnCrest(float hn, float primCos, float field, float soft, float roughness,
+                            out float cover, out float age01)
+            {
+                float span = max(_CapCrest.w - _CapCrest.z, 1e-3);
+                float sea = smoothstep(_CapCrest.z, _CapCrest.z + span, roughness);
+                float on = smoothstep(_CapCrest.z, _CapCrest.z + span * CAP_ON_SPAN, roughness);
+                // a sea just breaking breaks only at its crests' tops; a storm sea far down their fronts, which
+                // also keeps caps in a frame whose long storm crest lies just outside it
+                float onset = saturate(lerp(_CapCrest.y, _CapCrestStorm, sea));
+                // 0 at the onset, 1 a span above it
+                float up = saturate((hn - onset) / max(_CapCrestSpan, 1e-3));
+                float behind = saturate(primCos);
+                float thr = lerp(_CapTear.x, _CapTear.y, sea);
+                float torn = smoothstep(thr - soft, thr + soft, field);
+                // the fresh cap: on the crest's top, its size growing with how far the crest stands up
+                float fresh = torn * up * (1.0 - behind * up) * on;
+                // the residual: the crest has passed; a thinner tear of the same field, half way down its back
+                float tornOld = smoothstep(thr + soft, thr + soft * 3.0, field);
+                float residual = tornOld * behind * smoothstep(onset * 0.5, max(onset, onset * 0.5 + 1e-3), hn)
+                               * saturate(_CapTear.z) * on;
+                cover = max(fresh, residual);
+                // ages stay inside the walk's white-to-blue reach (w at most): a cap thins and dies by its
+                // cover, never by walking through the darker-than-water deep stop
+                age01 = fresh >= residual ? saturate(behind * 0.5 * _CapTear.w) : saturate(_CapTear.w);
+            }
+
+            // CREST LIPS (_CapLip / _CapLipShape; twin: WhitecapCrestMath.Lip). The caps above are the top of a
+            // narrow crest band torn by the wind-streaked cap field: thin flakes all leaning the wind's way. A lip
+            // is the whole of a wider band (x _CapLipShape.x), torn by a field laid ALONG the crest (lipField,
+            // longer along it than across), its edges roughened by a share of the wind field (fine), so
+            // neighbouring flakes join into short connected lips of different sizes. Its core is fresh white and
+            // its foot older (z), it ages further once the crest has passed (w), and the residual down the back
+            // walks on to twice the caps' reach, where the one foam sheet's age tear opens it into holes.
+            #define CAP_LIP_FOOT 0.15   // the share of the band over which a lip's foot rounds in
+            void CapLip(float hn, float primCos, float lipField, float fine, float soft, float roughness,
+                        out float cover, out float age01)
+            {
+                float span = max(_CapCrest.w - _CapCrest.z, 1e-3);
+                float sea = smoothstep(_CapCrest.z, _CapCrest.z + span, roughness);
+                float on = smoothstep(_CapCrest.z, _CapCrest.z + span * CAP_ON_SPAN, roughness);
+                float onset = saturate(lerp(_CapCrest.y, _CapCrestStorm, sea));
+                float up = saturate((hn - onset) / max(_CapCrestSpan * _CapLipShape.x, 1e-3));
+                float behind = saturate(primCos);
+                // a building sea's lips come a little more readily (w), a storm's not at all: it has its own count
+                float thr = lerp(_CapTear.x, _CapTear.y, sea) - _CapLip.w * (1.0 - sea);
+                float f = lerp(lipField, fine, saturate(_CapLipShape.y));
+                // GROWN AND BROKEN UP (_CapLife.z/.w; twin: WhitecapCrestMath.LifeField): the tear closes in by up to
+                // z as the lip loses its height, so a cap grows from its thickest cells and breaks up back to them.
+                [branch] if (_CapLife.z > 0.0 || _CapLife.w > 0.0)
+                    f += (_CapLife.w - _CapLife.z * (1.0 - up)) * (1.0 - sea);
+                // TAPERED LIPS (_CapLipTaper; twin: WhitecapCrestMath.LipShaped): every lip stood the whole band from
+                // the onset up, so a row of them read as upright blunt teeth. Where the tearing field stands only
+                // just over the tear (a flake's end, within y of it) the lip's height up the band is cut by up to
+                // x, so its ends thin to a point and its thickness follows the field along the crest. x 0 skips it.
+                [branch] if (_CapLipTaper.x > 0.0)
+                    up *= 1.0 - saturate(_CapLipTaper.x) * (1.0 - saturate((f - thr) / max(_CapLipTaper.y, 1e-3)));
+                // ENDS THAT THIN AND BREAK (_CapLipEnds; twin: WhitecapCrestMath.LipEnded): the taper above only
+                // reached a flake's very end, so a run of caps still ended blunt. The lip first grows by z of the
+                // field, so what the ends lose its middle gains back; then, over y of the field from the tear, its
+                // height is cut by up to x on the square of the distance, steep at the very end and hardly at all
+                // in the middle, so it thins progressively toward both ends. x and w both 0 skips it.
+                [branch] if (_CapLipEnds.x > 0.0 || _CapLipEnds.w > 0.0)
+                {
+                    f += _CapLipEnds.z;
+                    float endNear = 1.0 - saturate((f - thr) / max(_CapLipEnds.y, 1e-3));
+                    up *= 1.0 - saturate(_CapLipEnds.x) * endNear * endNear;
+                }
+                // FRAYED ENDS (_CapEndsFray; twin: WhitecapCrestMath.LipFrayed): some runs still ended in thick
+                // even teeth. Within x of the field over the tear a lip's last cells lose z of their height and
+                // are kept only by a hash under their share of that reach raised to y, so the end narrows and
+                // breaks into ever fewer, smaller fragments toward its tip. x 0 skips it, bit-exact.
+                float frayShare = 1.0;
+                [branch] if (_CapEndsFray.x > 0.0)
+                {
+                    f += _CapEndsFray.w;   // w: the lip grows first, so what the frayed ends cost comes back
+                    frayShare = saturate((f - thr) / _CapEndsFray.x);
+                    up *= 1.0 - saturate(_CapEndsFray.z) * (1.0 - frayShare);
+                }
+                float torn = smoothstep(thr - soft, thr + soft, f);
+                float body = torn * smoothstep(0.0, CAP_LIP_FOOT, up) * on;
+                // …and its last cells break: within w of the field over the tear a cell is kept only by a hash
+                // under its share of that reach, so the very end frays into separate flecks.
+                [branch] if (_CapLipEnds.w > 0.0)
+                    body *= step(FoamHash21(float2(lipField, fine) * 4096.0),
+                                 saturate((f - thr) / max(_CapLipEnds.w, 1e-3)));
+                [branch] if (_CapEndsFray.x > 0.0)
+                    body *= step(FoamHash21(float2(fine, lipField) * 2048.0 + float2(7.1, 3.3)),
+                                 pow(frayShare, max(_CapEndsFray.y, 1e-3)));
+                float tornOld = smoothstep(thr + soft, thr + soft * 3.0, f);
+                float down = smoothstep(onset * 0.5, max(onset, onset * 0.5 + 1e-3), hn);
+                float residual = tornOld * behind * down * saturate(_CapTear.z) * on;
+                cover = max(body, residual);
+                float lipAge = (1.0 - up) * _CapLipShape.z + behind * _CapLipShape.w;
+                // the residual walks on to twice the caps' reach (_CapTear.w), into the sheet's holes
+                float oldAge = lerp(saturate(_CapTear.w * 2.0), _CapLipShape.z + _CapLipShape.w, down);
+                // AGEING INSIDE A LIP (_CapLipAge; twin: WhitecapCrestMath.LipAged): a lip was white through, a
+                // solid brilliant shape. x ages it where the wind field is low, so its inside walks into the
+                // mid tones and the sheet's age tear breaks it; y keeps its freshest part off pure white.
+                lipAge = max(lipAge + _CapLipAge.x * (1.0 - fine), _CapLipAge.y);
+                age01 = saturate(body >= residual ? lipAge : oldAge);
+                // REMNANTS BETWEEN THE CAPS: a storm's water between its big caps was empty. z lays old, torn
+                // foam along the wind field there, from w of the onset down the back and front alike (none in
+                // a building sea: the sea's share), aged to twice the caps' reach so the sheet breaks it up.
+                [branch] if (_CapLipAge.z > 0.0)
+                {
+                    float rem = smoothstep(thr - soft, thr + soft, fine)
+                              * smoothstep(onset * _CapLipAge.w * 0.5, max(onset * _CapLipAge.w, 1e-3), hn)
+                              * (1.0 - body) * sea * saturate(_CapLipAge.z) * on;
+                    if (rem > cover) { cover = rem; age01 = saturate(_CapTear.w * 2.0); }
+                }
+                // THE TRAIL BEHIND A BREAKING CREST (_CapTrail; twin: WhitecapCrestMath.LipShaped): a storm's caps
+                // left little behind them as they passed. x lays torn foam down the crest's back (behind it
+                // only), from the onset to y of it, where the wind field stands z under the tear: fresh at the
+                // crest, as old as the residual's walk by the trough, so the sheet's age tear breaks it into
+                // fragments. A storm's only (the sea's share). x 0 skips it, bit-exact.
+                [branch] if (_CapTrail.x > 0.0)
+                {
+                    float trailThr = thr - _CapTrail.z;
+                    float trail = smoothstep(trailThr - soft, trailThr + soft, fine)
+                                * smoothstep(onset * _CapTrail.y * 0.5, max(onset * _CapTrail.y, 1e-3), hn)
+                                * behind * (1.0 - body) * sea * saturate(_CapTrail.x) * on;
+                    if (trail > cover)
+                    {
+                        cover = trail;
+                        age01 = saturate(lerp(_CapTear.w * 2.0, _CapLipShape.z + _CapLipShape.w,
+                                              saturate(hn / max(onset, 1e-3))));
+                    }
+                }
+            }
+
             // ---- ADR 0027 #3: the CONVERGENCE (Jacobian) gate ------------------------------------------------
             // C#-twinned by WaterFoam.Convergence (change one, change BOTH in the same PR). Approximates
             // the Gerstner horizontal drift toward crests as D = pinch * (grad-derived), whose Jacobian is
@@ -4503,6 +5474,19 @@ Shader "HiddenHarbours/Water"
                 float jxy = q * hxy;
                 float J = jxx * jyy - jxy * jxy;
                 return saturate(1.0 - J);
+            }
+
+            // The surface's pinch at this pixel, for the caps' foam and the drift lines alike.
+            float WavePinch01(float2 worldXY, float freqScale, FetchFactors fetch)
+            {
+                float h = max(_FoamConvergenceStep, 1e-3);
+                WaveFieldTaps(worldXY, h, freqScale, fetch);
+                // central differences of the ANALYTIC slope -> the second derivatives
+                // (hxy averaged from its two estimates, so symmetric by construction).
+                float hxx = (hhTapSx.x - hhTapSx.y) / (2.0 * h);
+                float hyy = (hhTapSy.z - hhTapSy.w) / (2.0 * h);
+                float hxy = ((hhTapSy.x - hhTapSy.y) + (hhTapSx.z - hhTapSx.w)) / (4.0 * h);
+                return ConvergenceGate(hxx, hyy, hxy, _FoamConvergencePinch);
             }
 
             // Painted-texture UV: pixelize the world position to the PPU grid, then scale to tiles/unit.
@@ -4667,13 +5651,12 @@ Shader "HiddenHarbours/Water"
             // marches to ever-shallower water — i.e. IN toward the beach — the SAME radial motion everywhere.
             //   depth  — the LOCAL (visual) depth at this pixel; shoreward = decreasing depth. Never the real
             //            clip depth (caller passes the same read-only depth it feeds the foam gate). P1-safe.
-            // A subtle along-shore DESYNC (value-noise sampled along the shore TANGENT, low _SwashAlongShoreVary)
+            // A subtle DESYNC (a still value-noise read at the waterline, low _SwashAlongShoreVary)
             // breaks neighbouring stretches slightly out of sync so the wash isn't one flat pulsing line —
             // WITHOUT a single world direction, so it never becomes a coherent wave travelling around the ring.
-            // THE STEADY EDGE: the desync below is keyed to the shore TANGENT, which a near-flat bed cannot give
-            // (the 8-bit height map's flats turn the normalised gradient round at every bump), so on a flat it
-            // became speckle and the drawn edge's clip drew its contours: the marbling. It fades out below
-            // _ShoreThinEdge.x of slope, so there the swash is one smooth pulse. 1 when unpublished.
+            // THE STEADY EDGE: on a near-flat bed a few centimetres of level are metres of ground, so places out of
+            // step would draw the edge in rings and leave water cut off from the sheet (the marbling). The desync fades
+            // out below _ShoreThinEdge.x of slope, so there the swash is one smooth pulse. 1 when unpublished.
             // Twin: BreakerMath.SwashDesyncKeep01.
             float SwashDesyncKeep(float2 worldXY)
             {
@@ -4681,15 +5664,43 @@ Shader "HiddenHarbours/Water"
                 return steady > 0.0 ? smoothstep(0.25 * steady, steady, SeabedSlopeMag(worldXY)) : 1.0;
             }
 
+            // Which stretch of beach a place belongs to (0..1): a still world noise read at the WATERLINE straight up the
+            // shore from it, so one stretch keeps one step out to sea and the pulse runs square to the shore.
+            // Never along the shore tangent: measured from the map's origin, one degree of bend swung that sample by half a
+            // noise cell and drew the waterline as teeth. From the waterline the lever is a few metres (12 at most).
+            float SwashStretchNoise(float2 worldXY, float2 shore, float depth)
+            {
+                float up = min(max(depth, 0.0) / max(SeabedSlopeMag(worldXY), 0.02), 12.0);
+                return ValueNoise(Pixelize(worldXY + shore * up) * 0.35 + float2(0.0, 11.3));
+            }
+
+            // THE BREAKER'S EDGES BEND: metres further out (0 to _SurfEdgeBend.x) this stretch of shore stands its drawn
+            // breaker. A straight beach has straight depth contours, and the gate, the lip's leading edge and the left
+            // foam's rim are all drawn on one. The noise is read at the WATERLINE straight up the shore (as
+            // SwashStretchNoise), so a stretch keeps its offset while the wave runs in. It slides under the shore at
+            // _SurfEdgeBend.w m/s along one fixed axis, so later waves stand a little differently and none jumps (never
+            // along the shore's normal: a turning normal times a growing time tears the pattern). 0 through the lip's
+            // join at the still line, full at twice that reach; whole art pixels; x = 0 returns exactly 0. The reach is
+            // held over 1.6 bends so the bent ground never folds. Twin: BeachSurfLookTests.EdgeBendM.
+            float ShoreSurfEdgeBendM(float2 worldXY, float3 groundFrame, float depth, float shoreX, float keep, float t)
+            {
+                float joinM = max(_SurfJoin.x, 1.6 * _SurfEdgeBend.x);
+                if (_SurfEdgeBend.x <= 0.0 || abs(shoreX) <= joinM) return 0.0;
+                float share = saturate(keep) * smoothstep(joinM, 2.0 * joinM, abs(shoreX));
+                float2 root = Pixelize(worldXY + groundFrame.xy * clamp(depth / max(groundFrame.z, 0.02), -12.0, 12.0))
+                            + float2(0.6, 0.8) * (_SurfEdgeBend.w * t);
+                float wide = saturate(0.5 + 3.0 * (FoamValueNoise(root / max(_SurfEdgeBend.y, 0.1)) - 0.5));
+                float little = saturate(0.5 + 1.5 * (FoamValueNoise(root / max(_SurfEdgeBend.z, 0.1) + 17.3) - 0.5));
+                float ppu = max(_PixelsPerUnit, 1.0);
+                return floor(_SurfEdgeBend.x * share * (0.75 * wide + 0.25 * little) * ppu + 0.5) / ppu;
+            }
+
             float BeachSwash(float2 worldXY, float depth, float t)
             {
-                // shore-normal (toward land) from the seabed gradient; tangent = along the coast.
+                // shore-normal (toward land) from the seabed gradient.
                 float2 shore = ShoreDir(worldXY);
-                float2 tangent = float2(-shore.y, shore.x);   // 90deg rotation; length matches shore (0 if flat)
-                // low-amplitude desync sampled ALONG the coast (per-stretch offset), so adjacent bits of beach
-                // break a touch out of phase — organic, but carries no fixed travel direction around the ring.
-                float alongCoord = dot(Pixelize(worldXY), tangent) * 0.35;
-                float desync = (ValueNoise(float2(alongCoord, alongCoord * 0.7 + 11.3)) - 0.5)
+                // low-amplitude desync (SwashStretchNoise), so adjacent bits of beach break a touch out of phase.
+                float desync = (SwashStretchNoise(worldXY, shore, depth) - 0.5)
                                * _SwashAlongShoreVary * 6.2831853 * SwashDesyncKeep(worldXY);
                 // On the real coast the phase RUNS UP the beach. A crest sits at a constant total phase
                 // theta = t*w + depth*k; holding theta as t grows forces depth to SHRINK, i.e. the crest
@@ -4706,18 +5717,34 @@ Shader "HiddenHarbours/Water"
                 return wave * _SwashAmplitude * SwashSeaStateGate();
             }
 
+            // THE WASH'S EDGE IN LOBES. A straight beach's still line is one level contour, and the drawn edge, the film's
+            // cut and the lip are all cut on it, so they came out as ruled lines of even thickness. Each stretch of shore
+            // gets a body (0..1) from the foam's own field, read at the WATERLINE straight up the shore (as
+            // ShoreSurfEdgeBendM), so it is one value along the shore's normal: a lobe rides the wash square to the shore,
+            // the drawn edge stays one piece, and the field boils in place (_FoamEvolveSpeed), so nothing slides along
+            // the beach and nothing jumps. x = metres of level the drawn edge stands up the sand here (0 to
+            // _WashLipLobes.y metres of ground), y = the lip's width over _WashLineWidth (0 to _WashLipLobes.x; a hair
+            // under 0 in a gap, so the line's tap falls just seaward and draws nothing). No texture read.
+            float2 WashLipLobes(float2 worldXY, float3 groundFrame, float depth, float t)
+            {
+                float2 root = Pixelize(worldXY + groundFrame.xy * clamp(depth / max(groundFrame.z, 0.02), -12.0, 12.0));
+                float broad = EvolvingField(root, float2(0.0, 0.0), 1.0 / max(_WashLipLobes.z, 0.1), _FoamEvolveSpeed, t);
+                float little = EvolvingField(root + 17.3, float2(0.0, 0.0), 1.0 / max(_WashLipLobes.w, 0.1), _FoamEvolveSpeed, t);
+                float body = saturate(0.5 + 1.5 * (broad + little - 1.0));
+                return float2(body * max(_WashLipLobes.y, 0.0) * min(groundFrame.z, 1.0),
+                              clamp(1.5 * body - 0.3, -0.05, 1.0) * _WashLipLobes.x);
+            }
+
             // THE SWASH'S AGE (the one foam sheet, 2026-11-19): 0 while the swash RUNS UP the beach (its foam
             // is fresh, just thrown up by the wave), 1 at the height of the BACKWASH (the line it leaves is
             // foam that has sat on the water). The time derivative of BeachSwash's two beats, at the same
-            // phase (the shoreward term and the along-shore desync), normalised to -1..1 by their peak
+            // phase (the shoreward term and the desync), normalised to -1..1 by their peak
             // rate (0.7 + 0.5 x 0.3). A run-up is BeachSwash rising: the drawn edge moves onto the sand.
             // Visual only; the same pure function of (worldXY, depth, t) as BeachSwash (rule 5).
             float BeachSwashBackwash01(float2 worldXY, float depth, float t)
             {
                 float2 shore = ShoreDir(worldXY);
-                float2 tangent = float2(-shore.y, shore.x);
-                float alongCoord = dot(Pixelize(worldXY), tangent) * 0.35;
-                float desync = (ValueNoise(float2(alongCoord, alongCoord * 0.7 + 11.3)) - 0.5)
+                float desync = (SwashStretchNoise(worldXY, shore, depth) - 0.5)
                                * _SwashAlongShoreVary * 6.2831853 * SwashDesyncKeep(worldXY);
                 bool haveShore = dot(shore, shore) > 1e-6;
                 float shoreward = haveShore ? (max(depth, 0.0) * _SwashWavelength) : 0.0;
@@ -4912,12 +5939,16 @@ Shader "HiddenHarbours/Water"
             // its leading line and the shore line). It still feeds the sheet's one tear, threshold and bands; a flat
             // lace (0.5) tears nothing, and the age tear then thins the sheet evenly instead of into veins.
             // Both dials at 1 return the sheet's lace, bit-exact.
+            // Kept for the cell once worked out (-1 = not yet): the lip, the shore line and the wash all ask for it
+            // at the fragment's one ground point.
+            static float hhShoreLace = -1.0;
             float FoamSheetShoreLace(float2 worldXY)
             {
                 float contrast = saturate(_ShoreLaceContrast);
                 float size = max(_ShoreLaceSize, 1.0);
                 if (contrast <= 0.001) return 0.5;
-                float lace = FoamSheetLace(worldXY / size);
+                [branch] if (hhShoreLace >= 0.0) return hhShoreLace;
+                float lace;
                 // ON THE ART GRID (owner ruling 2026-11-26, "no mixels"): worldXY is the cell's centre, and a lace
                 // vein thinner than a cell falls between centres and breaks into lone pixels. Read the lace as the
                 // MAX over the cell's four corners instead: a corner is shared by four cells, so a thin vein lights
@@ -4929,8 +5960,12 @@ Shader "HiddenHarbours/Water"
                     lace = max(max(FoamSheetLace((worldXY + float2( h,  h)) / size), FoamSheetLace((worldXY + float2(-h,  h)) / size)),
                                max(FoamSheetLace((worldXY + float2( h, -h)) / size), FoamSheetLace((worldXY + float2(-h, -h)) / size)));
                 }
+                else
+                    lace = FoamSheetLace(worldXY / size);
+                hhShoreLace = lace;
                 if (contrast >= 0.999) return lace;
-                return 0.5 + (lace - 0.5) * contrast;
+                hhShoreLace = 0.5 + (lace - 0.5) * contrast;
+                return hhShoreLace;
             }
 
             // THE SHEET'S BAND EDGES (the owner's look of 11-19: the rowed trail's heart read as a dense mat
@@ -5052,7 +6087,9 @@ Shader "HiddenHarbours/Water"
                 // Since the one foam sheet (2026-11-19) the lace, the age tear, the threshold and the bands
                 // are the sheet's shared steps below, the SAME steps the shore line, the caps, the surf, the
                 // storm streaks and the convergence foam take; the wake's arithmetic is unchanged by the move.
-                stored = FoamSheetTear(stored, FoamSheetLace(worldXY), 1.0 - freshness, _HHHullWaveFoamAge.z);
+                // It only takes foam away, and the cover below is 0 at or under the threshold: no lace is read there.
+                [branch] if (stored > saturate(_WakeFoamThreshold))
+                    stored = FoamSheetTear(stored, FoamSheetLace(worldXY), 1.0 - freshness, _HHHullWaveFoamAge.z);
 
                 // A trail's fringe holds a lot of very faint foam; drawn in full it reads as a grey wash
                 // over the sea rather than as churn. Threshold it, soften the edge, and band it: the
@@ -5088,6 +6125,25 @@ Shader "HiddenHarbours/Water"
                 float thr  = saturate(_WakeFoamThreshold);
                 float cover = smoothstep(thr, min(thr + max(_WakeFoamSoftness, 1e-3), 1.0), stored);
                 return saturate(cover * _WakeFoamStrength * saturate(_WashSheetOpacity));
+            }
+
+            // One freshness interval below a new deposit. Halfway is the last hard colour cut.
+            // Twin: WaterSurface.ShoreDepositShare01.
+            float ShoreDepositShare01(float localFresh)
+            {
+                return saturate(1.0 - (1.0 - saturate(localFresh)) * max(_SurfShoreResidue.y, 1.0));
+            }
+
+            // THE RESIDUE'S BROAD FRESHNESS (the blind verdict of 12-17, the dots): the buffer's freshness channel
+            // averaged over four taps `metres` apart, so a single fresh cell lifts it by a quarter at most.
+            float WashResidueFreshBroad(float2 worldXY, float metres)
+            {
+                float2 uv = (worldXY - _HHFoamBufferWorld.xy) * _HHFoamBufferWorld.w;
+                float o = 0.5 * max(metres, 0.0) * _HHFoamBufferWorld.w;
+                return 0.25 * (SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2( o,  o), 0).g
+                             + SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2(-o,  o), 0).g
+                             + SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2( o, -o), 0).g
+                             + SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2(-o, -o), 0).g);
             }
 
             // ---- THE WAKE FOAM'S AGE RAMP (owner ask 2026-08-27) -----------------------------------------
@@ -5237,6 +6293,50 @@ Shader "HiddenHarbours/Water"
             // last word. Static: per invocation, 0 until set (0 = the mirror and the hold exactly as before).
             static float hhWarmLight = 0.0;
 
+            float LowSunWeight();
+
+            // Leave the twilight reflections alone. Fade both effects in above the night cutoff.
+            float GlintGroupShare(float glintSea)
+            {
+                float twilight = max(_NightSunCutoff, 1e-4);
+                return saturate(_SunGlintGroups.x) * glintSea * smoothstep(twilight, 2.0 * twilight, _SunElevation);
+            }
+
+            // One drifting anchor per patch. Grow a short stroke and a broken reflection beside it
+            // as the light passes. The projected crest tangent has rise -sx/sy, weighted by the
+            // tangent's horizontal share squared to avoid upright strokes and flips at sy = 0.
+            // Twin: WaterReflection.GlintGroup. All distances below are whole art cells.
+            float GlintGroup(float2 pp, float2 slope, float t)
+            {
+                float span = max(floor(_SunGlintGroups.y + 0.5), 1.0);
+                float2 drift = float2(t * 0.5, -t * 0.3);
+                float2 cell = floor((pp + drift * max(_SunStreakBreak.y, 1e-3)) * max(_PixelsPerUnit, 1.0));
+                float2 id = floor(cell / span);
+                float2 jitter = float2(FoamHash21(id + RIPPLE_BREAK_SEED_A), FoamHash21(id + RIPPLE_BREAK_SEED_B));
+                float2 d = cell - id * span - floor(jitter * span);
+                float flash = FoamValueNoise(id + jitter + drift + RIPPLE_BREAK_SEED_C);
+                float cut = saturate(_SunStreakBreak.z);
+                if (flash < cut) return 0.0;
+                float energy = saturate((flash - cut) / max(1.0 - cut, 1e-5));
+                float rise = -slope.x * slope.y / max(dot(slope, slope), 1e-5);
+                float row = d.y - floor(d.x * rise + jitter.y);
+                // Scatter the companion on a second draw of the same hash. Leave one clear row between the strokes.
+                float reach = max(floor(_SunGlintTame.y), 1.0);
+                float side = jitter.y < 0.5 ? 1.0 : -1.0;
+                float stagger = floor((frac(jitter.x * 8.0 + 0.5) - 0.5) * span * 0.5);
+                float gap = 2.0 + floor(abs(jitter.y - 0.5) * reach * 2.0);
+                float wings = floor(energy * reach + jitter.x);
+                float core = step(abs(d.x), 1.0 + wings) * step(abs(row), 0.0);
+                // At least a third of the groups are a single dash, so no one shape repeats down the columns.
+                float echo = step(abs(d.x - stagger), floor(energy * reach + jitter.y)) * step(abs(row - side * gap), 0.0)
+                           * step(0.35, frac(jitter.y * 8.0 + 0.5));
+                // Only the centre of a strong flash reaches full light. Keep its wings and the
+                // companion at a second flat tone, lifted when the low sun tints the water.
+                float hot = core * step(abs(d.x), 0.0) * step(cut, energy);
+                float soft = lerp(saturate(_SunGlintTame.z), 0.5, LowSunWeight() + hhWarmLight);
+                return max(hot, soft * max(core, echo));
+            }
+
             float3 SkyReflection(float2 worldXY, float2 waveSlopeXY, float surf, float swellCrest, float t)
             {
                 float strength = ReflectionStrength();
@@ -5290,12 +6390,30 @@ Shader "HiddenHarbours/Water"
                 // replaces. The change is the form, not the exposure — the owner asked for a mirror, not a
                 // brighter sea, and a knob is there if he wants one.
                 float tilt = length(waveSlopeXY) * max(_MirrorTiltScale, 0.0);
+                // THE SOFT KNEE (the open-sea audit's scratches on calm water): 1/(1 + k|s|) has a CUSP at zero
+                // slope, so every crest and trough line of the fine trains, where the slope passes through 0, drew a
+                // thin bright line of sky: vertical scratches over the whole calm sea. Read through the square of
+                // the tilt the peak is round, so the same lines widen into soft swells of sheen. _MirrorTiltSoft 0
+                // is the cusp, bit-exact (skipped); 1 the square. Twin: WaterReflection.MirrorShare.
+                [branch] if (_MirrorTiltSoft > 0.0)
+                    tilt = lerp(tilt, tilt * tilt, saturate(_MirrorTiltSoft));
                 float mirrorShare = 1.0 / (1.0 + tilt);          // 1 on dead-flat water, falling with tilt
                 float tiltShare = 1.0 - mirrorShare;             // …and its exact complement: the two sum to 1
                 band = lerp(band, max(_MirrorSheen, 0.0) * mirrorShare, saturate(_MirrorForm));
                 // the rolling swell's lit faces catch more sky (one body catching one sky), modest weight.
                 float skyFace = lerp(0.8, 1.2, swellCrest);
                 float3 reflectionRGB = sky * band * skyFace;
+                // FACES THAT CATCH THE LIGHT (_SunGlintCrisp.w; twin: WaterReflection.FaceLight): a breeze's small
+                // faces all returned the same sky, so the sea read as fog. Each small face (the surface noise,
+                // which rides the water) returns a little more or less of it by w, on the tilted share only, so
+                // a dead calm's mirror is untouched. w 0 skips it.
+                // Both it and the crisp glints below need a sea (_SunGlintSea; twin: WaterReflection.GlintSeaGate):
+                // on a calm the kept streak pieces lay thick over the mirror, and a fog took a breeze's sparkle.
+                float glintSea = 1.0;
+                [branch] if (_SunGlintSea.y > 0.0)
+                    glintSea = smoothstep(_SunGlintSea.x, _SunGlintSea.y, _Chop);
+                [branch] if (_SunGlintCrisp.w > 0.0)
+                    reflectionRGB *= 1.0 + clamp((surf - 0.5) * 2.0 * _SunGlintCrisp.w, -0.5, 0.5) * tiltShare * glintSea;
 
                 // (3) the SUN STREAK / glitter: a BRIGHTER smear of broken glints STRETCHED along the sun
                 // direction (the classic "path of light to the sun" on calm water), fading out as the sun sets
@@ -5316,6 +6434,39 @@ Shader "HiddenHarbours/Water"
                     float g1 = ValueNoise(Pixelize(sunUV * 0.7));
                     float g2 = ValueNoise(Pixelize(sunUV * 1.6 + 5.3));
                     float streak = pow(saturate(1.0 - abs(g1 - g2) * 2.0), max(_ReflectionSunSharp, 1.0));
+                    // SHORT CRISP GLINTS (_SunStreakBreak; twin: WaterReflection.StreakPiece): the ridge above is a
+                    // contour of two noises, so over a breeze it drew long looping hairlines. Cut it into pieces y
+                    // metres long that ride the glint field's own drift, drop a z share of them, and draw what is
+                    // left flat: lit where the ridge passes w, dark elsewhere. x 0 skips it, bit-exact.
+                    float crispLit = 0.0;
+                    float oldCut = 0.0;
+                    float groupTone = 0.0;
+                    float groupShare = 0.0;
+                    [branch] if (_SunGlintGroups.x > 0.0)
+                        groupShare = GlintGroupShare(glintSea);
+                    [branch] if (_SunStreakBreak.x > 0.0)
+                    {
+                        float piece = FoamValueNoise(Pixelize(pp / max(_SunStreakBreak.y, 1e-3) + float2(t * 0.5, -t * 0.3))
+                                                     + float2(13.7, 4.1));
+                        float lit = step(saturate(_SunStreakBreak.w), streak) * step(saturate(_SunStreakBreak.z), piece);
+                        // TAMED GLINTS (_SunGlintTame.y/z; twin: WaterReflection.GlintCutKept): a piece still drew
+                        // hooks, loops and solid chips that read as whitecaps. Cells y art cells across, riding the
+                        // pieces' drift, keep only a z share of it, so strokes come short and loops and chips break.
+                        [branch] if (_SunGlintTame.z < 1.0)
+                        {
+                            float2 glintCut = floor((pp + float2(t * 0.5, -t * 0.3) * max(_SunStreakBreak.y, 1e-3))
+                                                    * (max(_PixelsPerUnit, 1.0) / max(_SunGlintTame.y, 1.0)));
+                            lit *= step(FoamHash21(glintCut + float2(57.3, 11.9)), saturate(_SunGlintTame.z));
+                        }
+                        [branch] if (groupShare > 0.0)
+                        {
+                            oldCut = lit;
+                            groupTone = GlintGroup(pp, waveSlopeXY, t);
+                            lit = lerp(lit, groupTone, groupShare);
+                        }
+                        streak = lerp(streak, lit, saturate(_SunStreakBreak.x));
+                        crispLit = lit;
+                    }
                     // only when the sun is up (or the cycle is off, in which case _SunElevation is 0 -> treat as day).
                     float sunUp = cycleOn ? saturate(_SunElevation) : 1.0;
                     // ---- GLITTER NEEDS RIPPLES (the same ruling, the other half of the surface) -----------
@@ -5331,6 +6482,35 @@ Shader "HiddenHarbours/Water"
                     // ripple to light it. _MirrorForm 0 leaves the shipped all-over glitter untouched.
                     float glitterTilt = lerp(1.0, tiltShare, saturate(_MirrorForm));
                     reflectionRGB += sky * streak * _ReflectionSunStreak * sunUp * glitterTilt;
+                    // CRISP GLINTS (_SunGlintCrisp; twin: WaterReflection.CrispGlint): the kept pieces were drawn
+                    // at the streak's own faint level, under the mirror's tilt share. Where a piece's facet faces
+                    // the sun (its downhill toward the sun, past cosine y) it shines x brighter, flat, and keeps
+                    // at least z of the sun when the sun is low, where it takes the sun glitter's warm colour
+                    // (a low sun's sky is too dark to light a glint). x 0 skips it.
+                    [branch] if (_SunGlintCrisp.x > 0.0)
+                    {
+                        float2 glintFace = -waveSlopeXY;
+                        float glintCos = dot(glintFace, sd) / max(length(glintFace), 1e-5);
+                        // the sun elevation by which a glint is wholly the sky's colour again
+                        #define SUN_GLINT_WARM_END 0.25
+                        float3 glintCol = lerp(_SunGlitterColor.rgb, sky, saturate(sunUp / SUN_GLINT_WARM_END));
+                        // …and the facing comes x from a fixed share (the cut above) instead of the swell, whose
+                        // slope turned every piece at once, and the add is capped at w (twin: GlintTamed)
+                        float glintFacing = lerp(step(_SunGlintCrisp.y, glintCos), 1.0, saturate(_SunGlintTame.x));
+                        // With groups, apply both masks after the cap so a partial share fades linearly.
+                        [branch] if (groupShare > 0.0) crispLit = 1.0;
+                        float3 glintAdd = glintCol * crispLit * glintFacing
+                                        * _SunGlintCrisp.x * max(sunUp, saturate(_SunGlintCrisp.z)) * glintSea;
+                        [branch] if (_SunGlintTame.w > 0.0)
+                            glintAdd = min(glintAdd, _SunGlintTame.w);
+                        [branch] if (groupShare > 0.0)
+                        {
+                            // The low sun loses light again to the day/night tint. Give it a second gain.
+                            float gain = max(_SunGlintGroups.z, 0.0);
+                            glintAdd *= lerp(oldCut, groupTone * gain * lerp(gain, 1.0, sunUp), groupShare);
+                        }
+                        reflectionRGB += glintAdd;
+                    }
                 }
 
                 return reflectionRGB * strength;
@@ -5591,8 +6771,21 @@ Shader "HiddenHarbours/Water"
                     // Subtracting the camera ground position cancels the boat motion; _WorldSpaceCameraPos is a
                     // URP built-in already read by the moon anchor — no new uniform. col.rgb-only, deterministic.
                     // anisotropic cloud coord: stretch ALONG the wind (compress the cross axis) so cells elongate.
-                    float2 cp = ((worldXY - _WorldSpaceCameraPos.xy) + drift) * max(_CloudScale, 1e-4);
+                    // …but wholly camera-anchored, the clouds rode the GLASS: on a pan they stayed put on the screen
+                    // while the sea slid under them, and read as pale marks on a lens (the open-sea audit). They are
+                    // anchored to _CloudCameraShare of the camera's ground position: 1 = the screen (the older look,
+                    // bit-exact), 0 = the water. Between, the reflection slides with the sea but slower than it, the
+                    // parallax of a distant sky, so they belong to the water without scrolling past at boat speed.
+                    // Twin: WaterReflection.CloudAnchor.
+                    float2 cloudAnchor = _CloudCameraShare >= 1.0 ? _WorldSpaceCameraPos.xy
+                                                                  : _WorldSpaceCameraPos.xy * saturate(_CloudCameraShare);
+                    float2 cp = ((worldXY - cloudAnchor) + drift) * max(_CloudScale, 1e-4);
                     float2 capr = float2(dot(cp, wdir), dot(cp, wperp) * 2.5);
+                    // SHORTER CLOUD BANDS (_CloudForm; twin: WaterReflection.CloudSqueeze): squeezed 2.5 across the
+                    // wind, the bands lay one long soft diagonal sweep across calm open water. x sets that squeeze
+                    // instead (lower = shorter, rounder clouds; 0 = 2.5, as before).
+                    [branch] if (_CloudForm.x > 0.0)
+                        capr.y *= _CloudForm.x / 2.5;
                     float clouds = Fbm(Pixelize(capr));            // 0..1 broad fractal field (pixelized inside Fbm)
                     // shape into bands: a soft threshold makes pale clumps with gaps of clear sky between.
                     float soft = lerp(0.05, 0.4, saturate(_CloudSoftness));
@@ -5626,6 +6819,14 @@ Shader "HiddenHarbours/Water"
                     nightRGB += cloudTerm * night * moonlitVis;
                 }
 
+                // the moon facets' shaping (twin: StarGlintMath.MoonFacet*): the hash seed, the tilt window a facet lights
+                // over (0.5 = a quarter of the turn: one facet in four at a time), the solid core and the
+                // ring the disc's facets fill, as shares of the disc's radius
+                #define MOON_FACET_SEED 47.3
+                #define MOON_FACET_LIT  0.5
+                #define MOON_FACET_CORE 0.45
+                #define MOON_FACET_EDGE 1.15
+                #define MOON_FACET_JAG  0.6   // the core's rim, run by run, between this share of its radius and all
                 // ---- (2) the LIVING MOON: a reflected disc (phase-shaped) + a vertical GLITTER PATH (night) --
                 // The moon RISES/ARCS/SETS across the night (its direction comes from MoonCycle via _MoonDir) and
                 // changes shape over the lunar month (the crescent/gibbous TERMINATOR comes from _MoonPhaseState),
@@ -5684,6 +6885,38 @@ Shader "HiddenHarbours/Water"
                     float shimmer = 0.6 + 0.4 * sin(t * 3.1 + (along + cross) * 1.3);
                     float pathMask = colSpan * lateral * glints * shimmer;
 
+                    // MOON FACETS (_MoonFacet; twin: StarGlintMath.MoonFacet): the disc's soft edge and the smooth ridged
+                    // path read as a blurred disc with smoke under it. Here both break into short runs of art
+                    // pixels (w long, each row shifted its own way) on the art grid, each lit when the moving
+                    // surface turns through its own angle (surf, the star glints' idiom), so they wink with the
+                    // water. The disc keeps a solid core; past it, and down the path, a facet lights only where
+                    // the old envelope is strong enough to hold it, so the light thins out as before. Flat tone,
+                    // no fade. Share 0 skips it, bit-exact.
+                    [branch] if (_MoonFacet.x > 0.0)
+                    {
+                        float fl = max(_MoonFacet.w, 1.0);
+                        float2 apx = floor(worldXY * max(_MoonFacet.y, 1e-3));
+                        float rowShift = floor(FoamHash21(float2(apx.y, MOON_FACET_SEED)) * fl);
+                        float2 fcell = float2(floor((apx.x + rowShift) / fl), apx.y);
+                        float fh = FoamHash21(fcell + MOON_FACET_SEED);
+                        float fh2 = FoamHash21(fcell + MOON_FACET_SEED * 2.0);
+                        float tilt = saturate(1.0 - abs(frac(surf * _MoonFacet.z + fh) - 0.5) * 4.0);
+                        float facetLit = step(MOON_FACET_LIT, tilt);
+                        // a facet lights a (1 - LIT) / 2 share of the time; the old envelope is scaled by its
+                        // inverse, so the path keeps its old darkness overall and the old glint lines' shape
+                        float keep = 2.0 / max(1.0 - MOON_FACET_LIT, 1e-3);
+                        // the core's own rim is jagged run by run, so no round edge is left anywhere
+                        float core = 1.0 - step(discR * MOON_FACET_CORE * lerp(MOON_FACET_JAG, 1.0, fh), dMoon);
+                        float ring = 1.0 - smoothstep(discR * MOON_FACET_CORE, discR * MOON_FACET_EDGE, dMoon);
+                        // The moon can fall directly against the pier. Carry its facet gaps
+                        // across the inner disc instead of leaving a solid half circle.
+                        core *= lerp(1.0, facetLit, saturate(_SurfaceBreak.w));
+                        float discF = max(core, facetLit * step(fh2, ring * keep)) * litLimb;
+                        float pathF = facetLit * step(fh2, pathMask * keep);
+                        disc = lerp(disc, discF, saturate(_MoonFacet.x));
+                        pathMask = lerp(pathMask, pathF, saturate(_MoonFacet.x));
+                    }
+
                     // dim the whole moon by its live brightness (thin crescent / new moon = dim) and the night-up gate.
                     // NIGHT-gated content -> the compensated post-grade part (it must survive the overlay).
                     float3 moonCol = _MoonColor.rgb;
@@ -5699,14 +6932,35 @@ Shader "HiddenHarbours/Water"
                 {
                     float2 sp = Pixelize(worldXY * max(_StarDensity, 1e-3));
                     float2 cell = floor(sp);
-                    float h = Hash21(cell);                              // per-cell "is there a star here" + phase
+                    // On the FOAM lattice, not Hash21: Hash21 repeats every 50 x 20 cells, which at _StarDensity 7
+                    // put the same stars back every 7.1 m across and 2.9 m up the screen, a grid in one view.
+                    float h = FoamHash21(cell);                          // per-cell "is there a star here" + phase
                     // only the brightest few cells host a star (sparse); the rest are dark sky.
                     float star = smoothstep(0.985, 1.0, h);
                     if (star > 0.0)
                     {
                         // each star twinkles on its own phase (hash drives the phase offset), 0..1 brightness.
-                        float phase = Hash21(cell + 1.7) * 6.2831853;
+                        float phase = FoamHash21(cell + 1.7) * 6.2831853;
                         float twinkle = 0.4 + 0.6 * (0.5 + 0.5 * sin(t * max(_StarTwinkleSpeed, 0.0) + phase));
+                        // GLINTS, NOT SQUARES (_StarGlint; twin: StarGlintMath): a whole star cell (1/7 m, 12-15 px)
+                        // lit as one block read as a floating square. Only one or two art pixels inside the cell
+                        // light (a hashed spot, sometimes a pair), and they flash when the surface under them turns
+                        // through the star's own facet angle (surf, the moving surface value), so they wink with
+                        // the water and not on a clock alone. x share (0 = the whole cell, exact), y art pixels
+                        // per metre, z facet sharpness, w brightness.
+                        [branch] if (_StarGlint.x > 0.0)
+                        {
+                            float n = max(floor(_StarGlint.y / max(_StarDensity, 1e-3)), 1.0);   // art px a cell
+                            // the art pixel this fragment is in, counted from the first art pixel of its star cell
+                            float2 inCell = floor(worldXY * _StarGlint.y)
+                                          - ceil(cell / max(_StarDensity, 1e-3) * _StarGlint.y);
+                            float2 spot = floor(float2(FoamHash21(cell + 5.3), FoamHash21(cell + 9.1)) * n);
+                            float2 dd = abs(inCell - spot);
+                            float pair = step(0.5, FoamHash21(cell + 2.9));                  // some glints are two px
+                            float lit = (dd.x + dd.y < 0.5) ? 1.0 : ((pair > 0.5 && dd.y < 0.5 && inCell.x - spot.x == 1.0) ? 0.6 : 0.0);
+                            float facet = saturate(1.0 - abs(frac(surf * _StarGlint.z + FoamHash21(cell + 3.7)) - 0.5) * 4.0);
+                            star *= lerp(1.0, lit * facet * _StarGlint.w, saturate(_StarGlint.x));
+                        }
                         // NIGHT-gated content -> the compensated post-grade part (stars must survive the overlay).
                         nightRGB += _MoonColor.rgb * star * twinkle * _StarStrength * night;
                     }
@@ -5778,6 +7032,14 @@ Shader "HiddenHarbours/Water"
                         sunPathMask = lerp(sunPathMask, SunSparkle(Pixelize(worldXY + SunSparkleDrift(t)), lit, t) * max(_SunGlitterSpark, 0.0), saturate(_SunGlitterForm));
                     }
 
+                    // THE GLINT'S CEILING (_SunGlitterCeil; twin: WaterLowSun.GlintCeiling): a glint at the sparkle
+                    // gain adds several times the bloom threshold, so the grade's bloom spread each into a soft gold
+                    // blot off the art grid. Here one glint adds at most y, under the bloom, and stays a crisp art
+                    // pixel. x = 0 skips this, bit-exact.
+                    [branch] if (_SunGlitterCeil.x > 0.0)
+                        sunPathMask = lerp(sunPathMask,
+                                           min(sunPathMask, max(_SunGlitterCeil.y, 0.0) / max(_SunGlitterStrength * sunGate, 1e-4)),
+                                           saturate(_SunGlitterCeil.x));
                     // sun-gated content -> the compensated post-grade bucket (survives the dusk tint).
                     nightRGB += _SunGlitterColor.rgb * sunPathMask * _SunGlitterStrength * sunGate;
                 }
@@ -6088,7 +7350,68 @@ Shader "HiddenHarbours/Water"
             }
 
             // ---- SURFACE RAIN RINGS (col.rgb-only dressing; NIGHT-VISIBLE via post-grade compensation) -------
-            // Expanding concentric dimple RINGS where rain strikes the sea (P1). _RainIntensity is DERIVED in
+            // One strike per successful draw. The four corners of the containing square each own a
+            // jittered site within half a square of that corner. No other site can reach this pixel:
+            // the outer radius plus the half-pixel centre snap fits in the other half of the span.
+            float SingleRainRings(float2 worldXY, float t, float seaReach)
+            {
+                float ppu = max(_PixelsPerUnit, 1.0);
+                float spanPx = max(4.0, ppu * _RainRingSpan / max(_RainRingScale, 1e-4));
+                float2 pixel = floor(worldXY * ppu) + 0.5;
+                float2 baseSite = floor(pixel / spanPx);
+                float chance = saturate(_RainRingDensity) * saturate(_RainIntensity);
+                // Admit more of the same draws at sea. Cut-off water keeps the original strikes.
+                if (_RainRingSeaBoost > 0.0 && seaReach > 0.0)
+                    chance = saturate(chance * (1.0 + saturate(_RainRingSeaBoost) * seaReach));
+                float tones = max(1.0, round(_RainRingTones));
+                float light = 0.0;
+                [unroll]
+                for (int j = 0; j < 4; j++)
+                {
+                    float2 site = baseSite + float2(j % 2, j / 2);
+                    float phase = FoamHash21(site + 0.5);
+                    float cycle = t * max(_RainRingSpeed, 0.0) + phase;
+                    // Only the integer cycle re-seeds the lottery and centre. The salts separate
+                    // the two coordinates from the draw. A live drop never moves with the clock.
+                    float2 seed = site + FoamHash21(float2(floor(cycle), phase));
+                    if (FoamHash21(seed) >= chance) continue;
+                    float2 jitter = float2(FoamHash21(seed + 1.3), FoamHash21(seed + 7.9)) - 0.5;
+                    float2 centre = floor((site + jitter) * spanPx) + 0.5;
+                    float2 delta = pixel - centre;
+                    float life = frac(cycle);
+                    // Each strike grows between linear and quadratic ease-out. Advance by whole
+                    // pixels so tiny changes of radius cannot flicker the corners of a young ring.
+                    float growth = life + FoamHash21(seed + 3.7) * life * (1.0 - life);
+                    float radius = round(growth * floor(0.5 * spanPx - 1.0));
+                    float2 axes = 0.5 + radius * float2(1.0, saturate(_RainRingAspect));
+                    // One art pixel of rim: inside the ellipse with at least one cardinal neighbour
+                    // outside. By symmetry only the two neighbours farther from the centre matter.
+                    float2 q = abs(delta) / axes;
+                    float2 adjacent = (abs(delta) + 1.0) / axes;
+                    float2 outside = adjacent * adjacent + q.yx * q.yx;
+                    float rim = step(dot(q, q), 1.0) * (1.0 - step(max(outside.x, outside.y), 1.0));
+                    // Keep the far arc a tone dimmer until the last fade. Then turn the cut
+                    // about the centre by a fixed angle per strike. Crossings keep the brighter rim.
+                    // A strike opens from one dim speck: brightest as the ring forms, not at the first cell.
+                    float tone = min(ceil((1.0 - life) * tones), radius + 1.0);
+                    float fade = step(1.0, delta.y);
+                    if (_RainRingArcSpread > 0.0 && tone == 1.0)
+                    {
+                        const float fullTurn = 6.28318530718;
+                        // Mixed coordinate salts give a separate draw from the two jitter hashes.
+                        float angle = (FoamHash21(seed + float2(1.3, 7.9)) - 0.5) * fullTurn * saturate(_RainRingArcSpread);
+                        // Choose the angle on the unflattened ring so side arcs don't dominate.
+                        float2 axis = normalize(float2(sin(angle), cos(angle)) / axes);
+                        // Cut at the edge of the centre pixel, keeping the impact itself lit.
+                        fade = step(0.5, dot(delta, axis));
+                    }
+                    tone -= fade;
+                    light = max(light, rim * tone / tones);
+                }
+                return light;
+            }
+
+            // Legacy concentric dimples at zero span. _RainIntensity is DERIVED in
             // C# (AmbientParticleMath.RainIntensity of sea-state + visibility) and pushed as the uniform - this
             // helper NEVER re-derives it (WaterSurface owns the physics; the shader just draws). Mechanism, all
             // deterministic (reuses the shader ValueNoise/Hash21/Pixelize/_Time.y - no new RNG, rule 5):
@@ -6103,10 +7426,18 @@ Shader "HiddenHarbours/Water"
             // Returns the additive RGB (BEFORE the day/night compensation the caller applies). col.rgb ONLY:
             // never depth/clip/_WaterLevel/the height read/the sim (P1 integrity, CLAUDE.md rule 5).
             #define RAINRING_TAPS 3
-            float3 RainRings(float2 worldXY, float dt, float t)
+            float3 RainRings(float2 worldXY, float dt, float t, float seaReach)
             {
                 if (_RainRingStrength <= 0.001 || _RainIntensity <= 0.001)
                     return float3(0, 0, 0);                 // EXACT passthrough - opt-in (rule 6): today's look
+
+                if (_RainRingSpan > 0.0)
+                {
+                    // Rain lands on the surface even in shallow ponds. Keep the dry exclusion
+                    // but let intensity set the strike count and the glint set each rim's light.
+                    if (dt <= 0.0) return float3(0, 0, 0);
+                    return _RainRingColor.rgb * (SingleRainRings(worldXY, t, seaReach) * saturate(_RainRingGlint) * saturate(_RainRingStrength));
+                }
 
                 float2 pp   = Pixelize(worldXY * max(_RainRingScale, 1e-4));
                 float2 cell = floor(pp);                    // the ring-centre cell
@@ -6162,21 +7493,97 @@ Shader "HiddenHarbours/Water"
                 return g1 - g2;
             }
 
+            // THE LANE FORM (the open-sea audit's foam tracks: long even ridges joined into H, U and zigzag shapes,
+            // because a ridge at |g1 - g2| = 0 is a CONTOUR of a 2D field, and contours close and join). The new
+            // form lays the lanes as the whole-number lines of a phase that only ever grows across the wind (a bend
+            // whose slope is under 1 by construction, so two lanes can never meet), gives each lane its own place
+            // in its cell and its own strength off the foam lattice, and cuts it along its length into pieces
+            // whose ends taper (width and amount both go to 0 at a piece's end). _StormFoamLaneForm: x = the share
+            // of the new form (0 = the ridge, bit-exact: not read), y = pieces per lane-along unit (one unit is
+            // _StormFoamLaneStretch / _StormFoamLaneScale metres), z = the piece noise level below which a lane is
+            // broken (higher = more broken), w = the blow's exponent over _Roughness (2 = the older ease-in;
+            // higher keeps a moderate blow milder while a full storm is unchanged).
+            #define STORM_LANE_BEND       0.6  // how far a lane bends across the wind, in lane spacings
+            #define STORM_LANE_BEND_FREQ  0.35 // the bend's frequency in lane units: 0.6 x 0.35 x 1.5 (the
+                                               // value noise's steepest slope) = 0.32 < 1, so the phase is
+                                               // monotone across the wind and lanes never join.
+            #define STORM_LANE_JITTER     0.5  // how far a lane sits off its cell's middle (x its hash - 0.5)
+            #define STORM_LANE_HALF       0.12 // a full lane's half-width, in lane spacings
+            #define STORM_LANE_TAPER      0.2  // the piece noise span over which a piece's end tapers in
+            #define STORM_LANE_VARY       0.6  // how much the lanes' strengths differ (0 = all equal)
+            #define STORM_LANE_LONG       0.9  // a lane whose hash is over this is one of the rare long streaks…
+            #define STORM_LANE_LONG_EASE  0.25 // …and is broken this much less
+            #define STORM_LANE_SWELL_FREQ 2.0  // how often a trimmed piece swells and pinches, against its pieces
+            float StormFoamLaneRidge(float2 pp, float wander, float2 alongDir, float stretch, float t)
+            {
+                float ridge = 0.0;
+                [branch] if (_StormFoamLaneForm.x < 1.0)
+                    ridge = pow(saturate(1.0 - abs(StormFoamLaneDiff(pp, wander, alongDir, stretch, t)) * 2.2), 5.0);
+                [branch] if (_StormFoamLaneForm.x <= 0.0)
+                    return ridge;
+                float laneAlong  = (dot(pp, alongDir) + wander * 0.6) / stretch - t * _Flow * 0.6;
+                float laneAcross = dot(pp, float2(-alongDir.y, alongDir.x));
+                float bend = (FoamValueNoise(float2(laneAlong, laneAcross) * STORM_LANE_BEND_FREQ) - 0.5) * STORM_LANE_BEND;
+                float ph = laneAcross + bend;
+                float idx = floor(ph);
+                float h = FoamHash21(float2(idx, 3.7));
+                float h2 = FoamHash21(float2(idx, 11.3));
+                float d = abs(frac(ph) - 0.5 - (h - 0.5) * STORM_LANE_JITTER);
+                // BETWEEN THE LANES, past the widest a piece can swell to, there is none; and where the trim below has the
+                // whole say (share 1) a dropped lane has none either. No piece noise is read there.
+                float kept = step(saturate(_StormLaneVary.w), FoamHash21(float2(idx, 23.9)));
+                float widest = STORM_LANE_HALF * (_StormLaneVary.x > 0.0 ? 1.0 + abs(_StormLaneVary.y) : 1.0) + 1e-5;
+                [branch] if (d >= widest || (_StormLaneVary.x >= 1.0 && kept <= 0.0))
+                    return lerp(ridge, 0.0, saturate(_StormFoamLaneForm.x));
+                float broken = saturate(_StormFoamLaneForm.z) - (h2 > STORM_LANE_LONG ? STORM_LANE_LONG_EASE : 0.0);
+                float s = FoamValueNoise(float2(laneAlong * max(_StormFoamLaneForm.y, 1e-3) + h2 * 17.0,
+                                                idx * 1.37 + t * _FoamEvolveSpeed));
+                float piece = smoothstep(broken, broken + STORM_LANE_TAPER, s);
+                float lane = pow(saturate(1.0 - d / max(STORM_LANE_HALF * piece, 1e-3)), 2.0) * piece
+                           * lerp(1.0 - STORM_LANE_VARY, 1.0, h);
+                // WHAT THE CAPS LEAVE (_StormLaneVary / _StormLaneTrim): the pieces above are all one width and
+                // long, so the lanes read as a second foam beside the caps' and all alike. Here a share w of the
+                // lanes is dropped, the rest are cut shorter (x _StormLaneTrim.x pieces, broken y more) and their
+                // width swells and pinches along each piece by y. Share 0 skips it, bit-exact.
+                [branch] if (_StormLaneVary.x > 0.0)
+                {
+                    float pieces = max(_StormFoamLaneForm.y, 1e-3) * max(_StormLaneTrim.x, 1e-3);
+                    float sT = FoamValueNoise(float2(laneAlong * pieces + h2 * 17.0, idx * 1.37 + t * _FoamEvolveSpeed));
+                    float brokenT = saturate(broken + _StormLaneTrim.y);
+                    float pieceT = smoothstep(brokenT, brokenT + STORM_LANE_TAPER, sT);
+                    float swell = FoamValueNoise(float2(laneAlong * pieces * STORM_LANE_SWELL_FREQ + h * 31.0, idx * 2.11));
+                    float halfW = STORM_LANE_HALF * pieceT * lerp(1.0 - _StormLaneVary.y, 1.0 + _StormLaneVary.y, swell);
+                    float trimmed = pow(saturate(1.0 - d / max(halfW, 1e-3)), 2.0) * pieceT
+                                  * lerp(1.0 - STORM_LANE_VARY, 1.0, h) * kept;
+                    lane = lerp(lane, trimmed, saturate(_StormLaneVary.x));
+                }
+                return lerp(ridge, lane, saturate(_StormFoamLaneForm.x));
+            }
+
             float StormFoamLaneAmount(float2 worldXY, float dt, float t)
             {
                 if (_StormFoamLaneStrength <= 0.001)
                     return 0.0;                             // EXACT passthrough - opt-in (rule 6): today's look
+                if (dt <= 0.0)
+                    return 0.0;                             // the openWater factor below is 0 here: the same 0
 
                 // MONOTONE wind gate: gone on calm, rising with _Roughness (the wind uniform), eased in so the
                 // lanes come up as the blow builds rather than snapping on.
                 float blow = saturate(_Roughness);
-                blow = blow * blow;                          // ease-in: they belong to a real wind, not a breeze
+                [branch] if (_StormFoamLaneForm.x > 0.0)     // the lane form's own rise (2 = this ease-in)
+                    blow = lerp(blow * blow, pow(blow, max(_StormFoamLaneForm.w, 1.0)), saturate(_StormFoamLaneForm.x));
+                else
+                    blow = blow * blow;                      // ease-in: they belong to a real wind, not a breeze
                 if (blow <= 0.001)
+                    return 0.0;
+                // Where the one foam sheet alone draws the lanes (_FoamSheetStorm.x 1) it draws nothing at or under its
+                // threshold: a blow whose strongest lane would not pass it has none to work out.
+                [branch] if (_FoamSheetStorm.x >= 1.0
+                             && blow * saturate(_StormFoamLaneStrength) * _FoamSheetStorm.y <= saturate(_WakeFoamThreshold))
                     return 0.0;
 
                 // wind aniso basis (same idiom as the whitecaps): keep along-wind, compress cross-wind.
                 float2 wdir  = normalize(_WindDir.xy + float2(0, 1e-4));   // safe axis on a zero wind
-                float2 wperp = float2(-wdir.y, wdir.x);
                 float2 pp = Pixelize(worldXY * max(_StormFoamLaneScale, 1e-4));
 
                 // WANDER: a slow low-freq noise nudge along the wind so lanes drift/bend, not a ruler grid.
@@ -6184,15 +7591,10 @@ Shader "HiddenHarbours/Water"
 
                 // advance ALONG the wind over time; stretch the along-axis so lanes read long + thin.
                 float stretch = max(_StormFoamLaneStretch, 1.0);
-                float laneAlong  = (dot(pp, wdir) + wander * 0.6) / stretch - t * _Flow * 0.6;   // stream downwind
-                float laneAcross = dot(pp, wperp);
-                float2 laneUV = float2(laneAlong, laneAcross);
-
-                // THIN RIDGED-NOISE LANES across the wind (the pow(saturate(1-|g1-g2|k)) streak idiom), the
-                // pattern EVOLVING in place (the boil) via EvolvingField so lanes are not a fixed sliding stamp.
-                float g1 = EvolvingField(laneUV, float2(0, 0), 1.0, _FoamEvolveSpeed, t);
-                float g2 = ValueNoise(Pixelize(laneUV * 1.7 + 5.1));
-                float lanes = pow(saturate(1.0 - abs(g1 - g2) * 2.2), 5.0);   // higher exp => thinner, more defined veins
+                // THIN LANES across the wind: at _StormFoamLaneForm.x 0 the ridged-noise lanes (the
+                // pow(saturate(1-|g1-g2|k)) streak idiom, EVOLVING in place via EvolvingField, streaming
+                // downwind), the same arithmetic as before; above 0 the lane form (StormFoamLaneRidge's note).
+                float lanes = StormFoamLaneRidge(pp, wander, wdir, stretch, t);
                 // SHORE WHITECAPS: inside the shore band, blob by blob, the lanes swing onto the turned crest
                 // line (the same lanes laid in the two fixed crest bases either side of the shore's direction)
                 // and fewer of them stay as the water shallows. Share 0 and keep 1 leave them exactly as before.
@@ -6204,8 +7606,8 @@ Shader "HiddenHarbours/Water"
                     float2 ln0, ln1;
                     float lw;
                     ShoreCapBins(laneOffshore, ln0, ln1, lw);
-                    float l0 = pow(saturate(1.0 - abs(StormFoamLaneDiff(pp, wander, float2(-ln0.y, ln0.x), stretch, t)) * 2.2), 5.0);
-                    float l1 = pow(saturate(1.0 - abs(StormFoamLaneDiff(pp, wander, float2(-ln1.y, ln1.x), stretch, t)) * 2.2), 5.0);
+                    float l0 = StormFoamLaneRidge(pp, wander, float2(-ln0.y, ln0.x), stretch, t);
+                    float l1 = StormFoamLaneRidge(pp, wander, float2(-ln1.y, ln1.x), stretch, t);
                     float crestLanes = lerp(l0, l1, ShoreCapDissolve(ShoreCapNoise(worldXY, 41.7), lw));
                     lanes = lerp(lanes, crestLanes, ShoreCapDissolve(ShoreCapNoise(worldXY, 17.3), laneTurn));
                 }
@@ -6224,6 +7626,17 @@ Shader "HiddenHarbours/Water"
                 return _FoamColor.rgb * amount * 0.25;                        // crisp streaks (was 0.4), tinted to the foam
             }
 
+            // SOFTER RAIN SPECKS (_RainSpeckSoft; twin: WaterReflection.RainSpeckKept): a ring here is a few art
+            // cells across, so up close a storm's rings drew as pale crosses and specks that read as snow over the
+            // wave faces. x takes that share of their brightness away (0 = the rings as RainRings draws them).
+            float3 RainSpecks(float2 worldXY, float dt, float t, float seaReach)
+            {
+                float3 rings = RainRings(worldXY, dt, t, seaReach);
+                [branch] if (_RainSpeckSoft.x > 0.0)
+                    rings *= 1.0 - saturate(_RainSpeckSoft.x);
+                return rings;
+            }
+
             // ---- CURRENT DRIFT LINES (col.rgb-only dressing; reads the tidal set — Arc C, default OFF) --------
             // Faint foam streaks aligned with the tidal CURRENT so the player reads which way the sea is setting
             // (P1). The aniso basis is built from _FlowDir (the CURRENT axis, NOT the wind) — _FlowDir/_Flow are
@@ -6240,11 +7653,19 @@ Shader "HiddenHarbours/Water"
             //   * DEPTH: fade out at the very shore (dt) so the lines live on open, navigable water, not the wet
             //     foam edge. All coords Pixelized (pixel-art faithful); noise is the shader's own ValueNoise
             //     (deterministic — no new RNG). Returns the additive RGB (faint, tinted toward the foam colour).
+            // the pieces' taper (noise units: soft, so a cut through a broad lane is a fading end, never a hard
+            // stair-stepped block), their across scale against the piece length (coarse, for the same reason) and
+            // the noise seed (twin: WaterDriftLines)
+            #define DRIFT_BREAK_TAPER 0.25
+            #define DRIFT_BREAK_ACROSS 2.0
+            #define DRIFT_BREAK_SEED float2(23.9, 61.3)
             float3 DriftLines(float2 worldXY, float dt, float depth, float t, float waveFreqScale,
                               FetchFactors waveFetchFactors)
             {
                 if (_DriftLineStrength <= 0.001)
                     return float3(0, 0, 0);                 // EXACT passthrough — opt-in (rule 6): today's look
+                if (dt <= 0.0)
+                    return float3(0, 0, 0);                 // the openWater factor below is 0 here: the same 0
 
                 // (1) SEA-STATE BELL over _Chop: rise (Lo -> mid), hold, fall to 0 by Hi. Zero on glass + storm.
                 float lo = saturate(_DriftLineSeaStateLo);
@@ -6304,22 +7725,24 @@ Shader "HiddenHarbours/Water"
                 // is unreachable at the shipped default.
                 if (_DriftLineConvergence > 0.001)
                 {
-                    float de = max(_FoamConvergenceStep, 1e-3);
-                    float dhpx, dhmx, dhpy, dhmy, dcrF, dprF;
-                    float2 dspx, dsmx, dspy, dsmy;
-                    WaveFieldSample(Pixelize(worldXY + float2(de, 0.0)), waveFreqScale, waveFetchFactors,
-                                    dhpx, dspx, dcrF, dprF);
-                    WaveFieldSample(Pixelize(worldXY - float2(de, 0.0)), waveFreqScale, waveFetchFactors,
-                                    dhmx, dsmx, dcrF, dprF);
-                    WaveFieldSample(Pixelize(worldXY + float2(0.0, de)), waveFreqScale, waveFetchFactors,
-                                    dhpy, dspy, dcrF, dprF);
-                    WaveFieldSample(Pixelize(worldXY - float2(0.0, de)), waveFreqScale, waveFetchFactors,
-                                    dhmy, dsmy, dcrF, dprF);
-                    float dHxx = (dspx.x - dsmx.x) / (2.0 * de);
-                    float dHyy = (dspy.y - dsmy.y) / (2.0 * de);
-                    float dHxy = ((dspx.y - dsmx.y) + (dspy.x - dsmy.x)) / (4.0 * de);
-                    float conv = ConvergenceGate(dHxx, dHyy, dHxy, _FoamConvergencePinch);
+                    float conv = WavePinch01(worldXY, waveFreqScale, waveFetchFactors);
                     lanes *= lerp(1.0, conv, saturate(_DriftLineConvergence));
+                }
+
+                // (4b') BROKEN INTO PIECES (_DriftLineBreak; twin: WaterDriftLines.Piece01): a lane is the zero
+                // contour of |g1 - g2|, and contours close, so stretched along the flow they drew long smooth
+                // loops, the "tube lights" of the open-sea audit. A slow noise read along the lane's own length
+                // (y metres a piece) cuts it where it falls under z, tapering over DRIFT_BREAK_TAPER, and its
+                // across term moves the cuts slowly from lane to lane. x = 0 skips this, bit-exact.
+                [branch] if (_DriftLineBreak.x > 0.0)
+                {
+                    float metre = max(_DriftLineScale, 1e-4);
+                    float pieceLen = max(_DriftLineBreak.y, 1e-3);
+                    float2 pieceUV = float2(along * stretch / (metre * pieceLen),
+                                            across / (metre * pieceLen * DRIFT_BREAK_ACROSS)) + DRIFT_BREAK_SEED;
+                    float piece = smoothstep(_DriftLineBreak.z, _DriftLineBreak.z + DRIFT_BREAK_TAPER,
+                                             ValueNoise(PixelizeGrid(pieceUV, _DriftLineGrid)));
+                    lanes *= lerp(1.0, piece, saturate(_DriftLineBreak.x));
                 }
 
                 // (4c) the lanes in flat tones on the art grid (_DriftLineTones; 0 = the smooth lanes, bit for bit).
@@ -6344,7 +7767,41 @@ Shader "HiddenHarbours/Water"
                 OUT.positionCS = pos.positionCS;
                 OUT.uv = IN.uv;
                 OUT.worldXY = pos.positionWS.xy;
+                OUT.cellLift = 0.0;
                 return OUT;
+            }
+
+            // Zero = native. Positive shades one pixel per shown art cell. Negative
+            // replays that colour while testing depth and hull interiors at native size.
+            float _HHWaterStride;
+
+            // SHADED ONCE. The displaced sea is a mesh of 0.25 m triangles, and the card shades whole 2x2 blocks
+            // for every triangle: with triangles of 8 and 4 screen pixels the sea was worked out about 1.5 and
+            // 2 times for each pixel shown. Where art cells cannot be shared (_HHWaterStride 0), the mesh first
+            // writes only its ground point, lift, depth and screen steps (pass HHWaterGround); one triangle over
+            // the screen then shades each pixel once from those, and HHWaterResolve writes colour and depth.
+            // Above 0 this draw is that one triangle, and the value is the metres across one screen pixel (the camera
+            // looks straight on, so the ground's x step is that everywhere). 0 everywhere else.
+            float _HHWaterOnce;
+            static bool   hhHeld = false;
+            static float4 hhHeldWorld = 0.0;
+            static float2 hhHeldLift = 0.0;
+
+            // Both the colour pass and the full-size cell lookup need the same
+            // screen steps. The shown y step is the ground step plus the lift.
+            float2 ArtCellGradients(Varyings IN)
+            {
+                hhWorldDx = ddx(IN.worldXY);
+                hhWorldDy = ddy(IN.worldXY);
+                float2 hhLiftD = float2(ddx(IN.cellLift), ddy(IN.cellLift));
+                // SHADED ONCE (_HHWaterOnce): the steps the mesh had at this pixel, brought with it.
+                if (hhHeld)
+                {
+                    hhWorldDx = hhHeldWorld.xy;
+                    hhWorldDy = hhHeldWorld.zw;
+                    hhLiftD = hhHeldLift;
+                }
+                return hhLiftD;
             }
 
             half4 frag(Varyings IN) : SV_Target
@@ -6355,30 +7812,48 @@ Shader "HiddenHarbours/Water"
                 // every screen pixel of one art pixel gets one colour and every edge in the sea (the shore band,
                 // the foam, the swell, the depth tones) falls on an art-pixel edge. The gradients are taken from
                 // the unsnapped position first (see hhWorldDx). worldXY is still set exactly once.
-                hhWorldDx = ddx(IN.worldXY);
-                hhWorldDy = ddy(IN.worldXY);
+                float2 hhLiftD = ArtCellGradients(IN);
                 float artPpu = max(_PixelsPerUnit, 1.0);
                 float2 worldXY = (_ArtGridSnap > 0.5) ? (floor(IN.worldXY * artPpu) + 0.5) / artPpu : IN.worldXY;
+                // ON THE SCREEN'S ART CELLS (_ArtCellSnap.x; twin: WaterArtCell.ShownCellGroundY): the displaced
+                // stage lifts the sea up the screen by the wave, so a GROUND art cell landed across the screen's
+                // art grid, a whole cell taller or shorter than its neighbour and stepped where the lift
+                // changed: foam and highlights drew in part cells. Snapped where it is SHOWN (ground + lift) and
+                // read back at that cell's ground, each screen art cell is one colour. The lift is read at the
+                // cell's centre (its screen gradients, linear across a triangle), so every pixel of the cell
+                // lands on the same ground point. No lift (the flat pass, the shore's faded edge) is the snap
+                // above, bit for bit; 0 skips it.
+                [branch] if (_ArtGridSnap > 0.5 && _ArtCellSnap.x > 0.5)
+                {
+                    float shownY = IN.worldXY.y + IN.cellLift;
+                    float cellY = (floor(shownY * artPpu) + 0.5) / artPpu;
+                    float sxX = hhWorldDx.x;                       // ground x per screen pixel across
+                    float syY = hhWorldDy.y + hhLiftD.y;           // shown y per screen pixel down
+                    sxX = abs(sxX) > 1e-7 ? sxX : 1e-7;
+                    syY = abs(syY) > 1e-7 ? syY : 1e-7;
+                    float pxX = (worldXY.x - IN.worldXY.x) / sxX;
+                    float pxY = (cellY - shownY - (hhWorldDx.y + hhLiftD.x) * pxX) / syY;
+                    worldXY.y = cellY - (IN.cellLift + hhLiftD.x * pxX + hhLiftD.y * pxY);
+                }
+                // WHOLE GROUND CELLS (_ArtCellGround.x; twin: WaterArtCell.NearestGroundCellY): that read-back is
+                // exact across one triangle, but a shown cell crossed by a triangle's edge took two slightly
+                // different grounds, and where a layer's own cell edge fell between them a single pixel of the
+                // cell drew the other colour. Rounded to its nearest ground cell's centre, a shown cell reads a
+                // point half a cell from every edge, so a tiny difference cannot split it. 0 skips it.
+                [branch] if (_ArtGridSnap > 0.5 && _ArtCellSnap.x > 0.5 && _ArtCellGround.x > 0.5)
+                    worldXY.y = (floor(worldXY.y * artPpu) + 0.5) / artPpu;
 
-                // The WIND-FETCH envelope (ADR 0027 #1) — marched ONCE for this pixel and handed to every
-                // WaveFieldSample below, including the finite-difference taps a few centimetres away (see the
-                // cost note on WaveFieldSample). Exactly 1, and not one texture tap, while the model is off.
-                float waveFetch01 = FetchMarch01(worldXY);
-                FetchFactors waveFetchFactors = FetchFactorsFrom(waveFetch01, SwellShelter01(worldXY));
+                // Painted mips still use the native footprint, even on the cell target.
+                hhWorldDx /= max(_HHWaterStride, 1.0);
+                hhWorldDy /= max(_HHWaterStride, 1.0);
+
                 // THE SEA'S REACH: a pool the falling tide has cut off gets none of the sea's swell. Zeroing
                 // the fetch factors zeroes every wave-field read below (lift, slope, crests, the swell read);
                 // the surf, the wash and the fringe are gated by name further down. Exactly 1 when unbound.
                 float seaReach = SeaReach01(worldXY, _WaterLevel);
-                waveFetchFactors.low *= seaReach;
-                waveFetchFactors.high *= seaReach;
-                float waveFetchEnv = FetchFactorAt(waveFetchFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));
-                // The SHORE's fetch: what the surf, the wash and the drawn edge read. It is this pixel's own
-                // envelope until the surf block below moves it to the probe point a bore was born near.
-                FetchFactors surfFetchFactors = waveFetchFactors;
-                float surfFetchEnv = waveFetchEnv;
-                // The BORE's fetch: the same read without the lee's ramp (the surf block below).
-                FetchFactors surfBoreFactors = waveFetchFactors;
-                float surfBoreEnv = waveFetchEnv;
+            #if defined(HH_SHALLOWS_FLOOR)
+                hhPondTufts = seaReach == 0.0 ? saturate(_PondTuftDensity) : 0.0;
+            #endif
 
                 // ---- layer 2 surface (computed first; warps the coords every other layer reads) -------------
                 // ADR 0027 #9: the octaves' shoal depth — ONE guarded, STILL (unwarped) seabed read. The
@@ -6436,6 +7911,27 @@ Shader "HiddenHarbours/Water"
                 float swashEdgeReach = max(saturate(_SwashMaxEdgeShift) * step(1e-6, saturate(_SwashEdgeShift)),
                                            saturate(_SwashMaxEdgeShift) * saturate(_SurfRunUpStrength));
                 clip(depth + swashEdgeReach + 1e-4);
+                // DRY GROUND STOPS HERE. The clip only throws the colour away: a card may still work through the whole
+                // fragment for a clipped pixel. So everything below runs on the same test, down to the return (the body
+                // is left where it stood, not indented). The marches wait for it too: nothing above reads them.
+                half4 shown = half4(0.0, 0.0, 0.0, 0.0);
+                [branch] if (depth + swashEdgeReach + 1e-4 >= 0.0)
+                {
+                // The WIND-FETCH envelope (ADR 0027 #1) — marched ONCE for this pixel and handed to every
+                // WaveFieldSample below, including the finite-difference taps a few centimetres away (see the
+                // cost note on WaveFieldSample). Exactly 1, and not one texture tap, while the model is off.
+                float waveFetch01 = FetchMarch01(worldXY);
+                FetchFactors waveFetchFactors = FetchFactorsFrom(waveFetch01, SwellShelter01(worldXY));
+                waveFetchFactors.low *= seaReach;
+                waveFetchFactors.high *= seaReach;
+                float waveFetchEnv = FetchFactorAt(waveFetchFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));
+                // The SHORE's fetch: what the surf, the wash and the drawn edge read. It is this pixel's own
+                // envelope until the surf block below moves it to the probe point a bore was born near.
+                FetchFactors surfFetchFactors = waveFetchFactors;
+                float surfFetchEnv = waveFetchEnv;
+                // The BORE's fetch: the same read without the lee's ramp (the surf block below).
+                FetchFactors surfBoreFactors = waveFetchFactors;
+                float surfBoreEnv = waveFetchEnv;
 
                 // ---- ORGANIC SHORE FRINGE (LOOK-ONLY prototype; cosmetic depthC — ADR 0012) ------------------
                 // A revertible, defaults-off wiggle so the visible water-meets-land edge reads like a natural
@@ -6448,7 +7944,9 @@ Shader "HiddenHarbours/Water"
                 float shoreEdge = 1.0 - smoothstep(0.0, max(_ShoreNoiseBand, 1e-3), abs(depth));  // 1 at edge -> 0 outside the band
                 // Pixel-grid-quantized value noise (organic SHAPE at the pixel scale, not sub-pixel smoothness —
                 // the pixelization principle, ADR 0010 (2)); reuse the existing Pixelize + ValueNoise helpers.
-                float shoreN = ValueNoise(Pixelize(worldXY) * max(_ShoreNoiseScale, 1e-3)) - 0.5;  // -0.5..0.5
+                float shoreN = 0.0;
+                [branch] if (shoreEdge > 0.0 || seaReach < 1.0)   // elsewhere both reads below multiply it by 0
+                    shoreN = ValueNoise(Pixelize(worldXY) * max(_ShoreNoiseScale, 1e-3)) - 0.5;  // -0.5..0.5
                 // ---- SLOPE-AWARE shore cosmetics (owner playtest 2026-07-23: "shoreline looks a bit
                 // swirly"). The fringe wiggle and the beach swash below offset a cosmetic DEPTH, so their
                 // VISIBLE contour excursion is amplitude ÷ the local beach slope — slope-blind constants
@@ -6461,14 +7959,18 @@ Shader "HiddenHarbours/Water"
                 // gradient taps don't run on open water.
                 float shoreCosmeticReach = max(max(_ShoreNoiseBand, 1e-3),
                                                max(_FoamWidth, 1e-3) * 2.0 + abs(_SwashAmplitude));
-                float shoreSlope = (depth < shoreCosmeticReach)
-                                       ? saturate(SeabedSlopeMag(worldXY)) : 1.0;
+                float shoreSlope = 1.0;
+                [branch] if (depth < shoreCosmeticReach)
+                    shoreSlope = saturate(SeabedSlopeMag(worldXY));
                 // ⚠️ The FRINGE NOISE keeps the RAW slope, deliberately. Flooring it here would put the
                 // 2026-07-23 "swirly shoreline" defect straight back on the flats: that defect was chaotic
                 // noise painting metres-wide worm tongues, and on a near-flat bar a floored slope is exactly
                 // the licence to do it again. The lines are killed by DITHERING the band edge (below), which
                 // addresses the actual cause — texture quantization — instead of drowning it in noise.
                 float depthC = depth + shoreN * _ShoreNoise * shoreSlope * shoreEdge;   // cosmetic; == depth when _ShoreNoise = 0
+                // A creek's and a pond's flat depth tones met on ruled seams and rings. Their edges wander here, in cut-off
+                // water only, and not at all at its rim: the still edge does not move.
+                depthC += shoreN * _StillBandWander * (1.0 - seaReach) * saturate(depth / 0.1);
 
                 // The SWASH, by contrast, does get a floored slope (owner judge pass 2026-08-01). The slope
                 // scaling is right in principle — it makes the authored amplitude read as CONTOUR metres on
@@ -6508,16 +8010,39 @@ Shader "HiddenHarbours/Water"
                 // surf's share and cover (the breaker's band beside a beach; 0 = the open breaker's look).
                 float2 groundDir = float2(0.0, 0.0);
                 float surfShore = 0.0, surfCoverShore = 0.0, surfShoreBreak = 1.0;
+                // The look the breaker wears: the shore zone's share, floored by _SurfShoreLook (= surfShore at 0).
+                float surfLook = 0.0;
+                // The shore surf by age: seconds since this pixel's sheet front passed, and how fresh it still draws.
+                float surfFrontAgeS = 1e4, surfFresh = 0.0, surfAgedShare = 1.0;
+                // The shore lip's own tear (the churn before its evening); 1 = whole.
+                float surfLipTear = 1.0;
+                // The shore surf's openings: how far behind the lip's leading edge (0 front .. 1 back), and the
+                // hard open masks of the lip and of the sheet behind it (1 = whole).
+                float surfLipBehind = 0.0, surfLipOpen = 1.0, surfSheetOpen = 1.0;
+                // The opening field itself (0.5 where it was never read), for the residue's own openings.
+                float surfOpenField = 0.5;
+                float drainField = 0.5, drainShare = 0.0;
+                bool drainRim = false;
+                float surfLipTrail = 0.0, lipTravel = 0.0;
+                float surfJoinStep = 0.0, surfJoinLip = 0.0;
+                // Negative until the lip needs the wash's four-tap tent. Reuse it at the residue pass.
+                float overlapCover = -1.0, overlapFresh = 0.0;
+                float surfBank = 0.0, surfBankWhite = 0.0;
                 // The BORE (ADR 0040 rev 3): its pulse here (1 = a crest's front is passing), the wash's
                 // reach in metres of level, and the breaking face's slope for the light. All three stay at
                 // their zeros — no pulse read, no reach, no face — unless their look dials are up.
                 float surfBore = 1.0, surfSheet = 1.0, surfRunUpM = 0.0, anatomyAge = 0.0;
+                float surfCrest = 1.0;   // how big the crest was that laid this sheet, against the swell's own (1 = whole)
                 // The foam a wave leaves on the sand: the reach its crest got (metres of level, the run-up at the
                 // pulse's peak) and the seconds since that crest passed. No crest read here = nothing left.
                 float leftFoamReachM = 0.0, leftFoamAgeS = 0.0, leftFoamReach2M = 0.0, leftFoamPeriodS = 0.0;
                 // Metres seaward of the still waterline along the ground (negative up the sand): the depth over the
                 // floored ground slope, the same projection the beach band uses. The sheet's sweep reads it.
                 float surfShoreX = 0.0;
+                // This stretch's lobe of the wash's edge (WashLipLobes): x = level the edge stands up, y = the lip's width share.
+                float2 washLobe = float2(0.0, 0.0);
+                // How far this stretch holds the breaker's white off the still line: 0 in a lobe's heart, 1 in a gap.
+                float lipStand01 = 0.0;
                 float2 surfFrontSlope = float2(0.0, 0.0);
                 // ADR 0040 rev 3: with the run-up dial up, the BEACH BAND - the metres of level the wash can
                 // reach above the still-water line - is evaluated too, or the drawn edge could never move
@@ -6539,6 +8064,18 @@ Shader "HiddenHarbours/Water"
                     float3 groundFrame = GroundFrame(worldXY, _WashGroundScale);
                     groundDir = groundFrame.xy;
                     surfShoreX = depth / max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3);
+                    [branch] if (_WashLipLobes.x > 0.0 && depth < _WashSeawardDepth)
+                    {
+                        washLobe = WashLipLobes(worldXY + warp, groundFrame, depth, t);
+                        // The breaker's white stands off the still line where the wash's lip is narrow, and meets it in a
+                        // lobe's heart. On a flat shore surfShoreX counts short metres, so the share falls with the slope. On a
+                        // steep one the whole break is a metre or so wide, so it falls again there and the white keeps its body.
+                        if (_SurfEdgeBend.x > 0.0)
+                        {
+                            float steep = groundFrame.z / max(saturate(_ShoreSlopeFloor), 1e-3);
+                            lipStand01 = (1.0 - saturate(washLobe.y / _WashLipLobes.x)) * min(steep, 1.0 / max(steep, 1e-3));
+                        }
+                    }
                     if (depth <= 0.0)
                     {
                         // v8 (the editor look of f07a839): projected from the point the depth was READ at
@@ -6573,6 +8110,12 @@ Shader "HiddenHarbours/Water"
                         float shoreTapDepth = _WaterLevel - SeabedElevation(surfEvalXY + surfDir * _WashSurfReach);
                         surfShore = saturate(-shoreTapDepth / max(surfBeachReach, 1e-3));
                     }
+                    // THE ONE SURF LOOK: the zone above is a 0.35 m ramp of ground 10 m inland, so wherever the inland
+                    // ground stepped, the band in the water switched look along one shore normal: a straight cut
+                    // between the capped translucent sheet and the open breaker's solid one. Floored here, the look is
+                    // the shore surf's on every breaker; surfShore itself still gates the box and the envelope reads.
+                    // Twin: WaterSurface.ShoreSurfLook01.
+                    surfLook = max(surfShore, saturate(_SurfShoreLook));
                     // v9 (the fix3 editor look, the band's ~20 px square steps): the break gate's contour IS a
                     // depth contour of the 8-bit painted height, which holds one code for ~3 texels (1.5 m, 144 px at
                     // 96 px/m) along this shore and then steps 0.047 m; at the shore's slope one code is ~0.2 m of
@@ -6701,10 +8244,43 @@ Shader "HiddenHarbours/Water"
                         surfBoreEnv = FetchFactorAt(boreGateFactors, boreDominant);
                     }
                     surfBreaking = SurfBreaking01(surfGateDepth, surfBoreEnv);
+                    // The drawn gate stands this stretch's bend further out (metres of level; see ShoreSurfEdgeBendM).
+                    // Only ever OUT: the surf test's corner already starts its sheet .5 m inside the gate. Beside a beach
+                    // only, and not over a shallow bank. surfStepBendM is the march's and the front's share of it.
+                    float surfEdgeFall = 0.0;
+                    float surfStepBendM = 0.0;
+                    if (_SurfEdgeBend.x > 0.0 && surfShore > 0.0 && depth > 0.0
+                        && surfGateDepth < BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv)
+                                         + (_SurfEdgeBend.x + max(_WashDrainPatches.z, 0.0)) * max(groundFrame.z, saturate(_ShoreSlopeFloor)))
+                    {
+                        float edgeKeep = surfShore * (1.0 - ShoreSurfBank01(worldXY + warp, groundDir, surfLook));
+                        surfEdgeFall = groundFrame.z * ShoreSurfEdgeBendM(worldXY + warp, groundFrame, depth, surfShoreX, edgeKeep, t);
+                        surfBreaking = max(surfBreaking, SurfBreaking01(max(surfGateDepth - surfEdgeFall, 0.5 * surfGateDepth), surfBoreEnv));
+                        // The bend the march and the front read fades in from the still line instead: 0 there, full at the
+                        // lip's join, so the march's step bends wherever it falls. Its point up the shore is taken over half
+                        // the slope floor at least: on a shelf the bare slope swung it metres, and the front ran back out.
+                        surfStepBendM = ShoreSurfEdgeBendM(worldXY + warp,
+                            float3(groundFrame.xy, max(groundFrame.z, 0.5 * saturate(_ShoreSlopeFloor))), depth,
+                            max(_SurfJoin.x, 1.6 * _SurfEdgeBend.x) + surfShoreX, edgeKeep, t);
+                    }
+                    // The tent can still hold wash just outside the break. Limit the rim to one
+                    // patch beside a breaking beach, with the same slope floor as the sweep.
+                    if (_WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && surfShore > 0.0
+                        && surfBreaking <= 0.002 && depth > 0.0 && _SurfShoreOpen.y > 0.0 && _SurfBeatStrength > 0.0)
+                    {
+                        float rimDepth = surfGateDepth - max(groundFrame.z, saturate(_ShoreSlopeFloor)) * _WashDrainPatches.z;
+                        rimDepth -= surfEdgeFall;               // the rim outside the gate goes with the bent gate
+                        drainRim = SurfBreaking01(max(rimDepth, 1e-3), surfBoreEnv) > 0.002;
+                    }
                     if (surfBreaking > 0.002 && dot(surfDir, surfDir) > 1e-6)
                     {
                         float travelS = 0.0;
-                        SurfMarch(surfEvalXY, surfDir, surfBoreEnv, ageM, travelS);
+                        // THE MARCH'S STEP BENDS WITH THE EDGE. The march counts whole steps, so ageM and travelS jump (a
+                        // step, and about .9 s) on one depth contour, and the front stood there a second as a ruled line.
+                        // Read surfStepBendM further in, everything on the bore's clock below (births, pulse, sheet, tones,
+                        // face, lip) is there what it is that much nearer the shore, so the contour bends and nothing past
+                        // it changes. The same sixteen taps; 0 = where it always read, bit for bit.
+                        SurfMarch(surfEvalXY + surfDir * surfStepBendM, surfDir, surfBoreEnv, ageM, travelS);
                         // The whitewater: the shipped local-speed law, blending toward the travel-time law
                         // as the run-up dial comes up (a wash that could never reach the sand is not a
                         // run-up; at 0 the sheet is today's exactly - see SurfWhitewaterByTravel01).
@@ -6762,6 +8338,14 @@ Shader "HiddenHarbours/Water"
                             // born, bit for bit. Twins: BreakerMath.SheetSweepDelaySeconds / BoreSheetSwept01.
                             float sheetSince = SurfSecondsSinceCrest(borePhase, periodS);
                             float sheetDelay = SurfSheetSweepDelay(surfShoreX);
+                            // The front runs in along the breaker's own bend, or it crossed the water as one ruled line:
+                            // where a stretch stands further out its front comes that much later (a few hundredths of a
+                            // second). Never more than the delay itself, so nothing waits where there is no sweep.
+                            // The bend is 0 at the waterline and on the sand: the run-up starts when it always did.
+                            // Measured on surfShoreX's floored slope, as the sweep is: over the bare one a gentle shelf's
+                            // front was held back by more than the sweep takes to cross the bend.
+                            if (surfStepBendM > 0.0)
+                                sheetDelay += min(groundFrame.z * surfStepBendM / (max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3) * max(_SurfSheetSweepMps, 0.1)), sheetDelay);
                             if (sheetDelay > 0.0)
                             {
                                 float sheetAge = sheetSince - sheetDelay;
@@ -6773,6 +8357,9 @@ Shader "HiddenHarbours/Water"
                             // on (owner, 11-28). 0 = instant, bit for bit. Twin: BreakerMath.BoreSheetBuilt01.
                             if (_SurfSheetBuildSeconds > 0.001)
                                 surfSheet *= smoothstep(0.0, _SurfSheetBuildSeconds, sheetSince - sheetDelay);
+                            // The shore surf by age reads how long ago this pixel's front passed (the sheet's own clock).
+                            surfFrontAgeS = sheetSince - sheetDelay;
+                            surfCrest = sheetBirth;
 
                             // The wash's reach: Hunt's law on the height the bore was BORN with (the
                             // depth-limited height at the break line, not the local one, which is 0 at the
@@ -6827,6 +8414,15 @@ Shader "HiddenHarbours/Water"
                         // whitecaps use, drifting shoreward with the bore rather than scrolling against it,
                         // so the surf reads as this sea and not as a decal laid over it.
                         float2 surfDrift = surfDir * (_Flow * t * 0.5);
+                        // Normals fan out on turns. An ever longer translation along
+                        // each normal stretches the fine churn into parallel threads.
+                        // Keep the offset within the local patch warp. EvolvingField
+                        // continues to roll the texture and the bore carries the front.
+                        if (_SurfRafts.x > 0.0 && surfShore > 0.0)
+                        {
+                            float reach = max(_SurfRafts.x * _SurfRafts.y, 1e-3);
+                            surfDrift *= reach / (reach + length(surfDrift));
+                        }
                         float churn = EvolvingField(worldXY, surfDrift,
                                                     max(_SurfNoiseScale, 1e-3), _SurfEvolveSpeed, t);
                         // THE MARBLING (the owner, 11-25): beside a beach the breaker's band lies in the shallows by
@@ -6834,7 +8430,7 @@ Shader "HiddenHarbours/Water"
                         // veined between them. By the shore share (surfShore: 0 behind a bar and on the open sea, so
                         // those breakers keep their patches bit-exact) the churn is pulled toward its middle by
                         // _WashSurfEven, so the band reads as one soft sheet that thins with the bore's own age.
-                        if (surfShore > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfShore);
+                        if (surfLook > 0.0) churn = lerp(churn, 0.5, saturate(_WashSurfEven) * surfLook);
 
                         // Metaball soft-threshold, lifted by how live the water is here: at the break the
                         // field clears the threshold almost everywhere (solid white), and as the bore ages
@@ -6859,6 +8455,17 @@ Shader "HiddenHarbours/Water"
                         // With the beat up, the lip is thrown AT the crest's arrival and travels with the
                         // bore; the barrel's hollow shades under it and the pocket peels beside it, then all
                         // of it collapses into the bore's back. Only where xi earns it — unchanged.
+                        // THE LIP STANDS WITH THE BENT EDGE: the lip, barrel and pocket below read the surf as it is
+                        // surfEdgeFall of level further in, so their shoreward edge bends as one piece. The line they stall
+                        // on and the crest's clock were bent with the march above. Drawn anatomy only.
+                        if (surfEdgeFall > 0.0 && boreBeat > 0.001)
+                        {
+                            float edgeOmega = max(SurfBoreOmega(), 1e-4);
+                            surfEvalDepth = max(surfEvalDepth - surfEdgeFall, 0.02);
+                            surfGateDepth = max(surfGateDepth - surfEdgeFall, 1e-3);
+                            anatomyAge = lerp(ageM, -SurfSignedSecondsFromCrest(90.0 - degrees(edgeOmega * leftFoamAgeS), 6.2831853 / edgeOmega)
+                                                    * sqrt(max(_BreakerParams.z, 1e-3) * surfEvalDepth), boreBeat);
+                        }
                         surfPlunge = SurfPlunging01(surfXi) * saturate(_SurfPlungeStrength) * boreEvent;
                         if (surfPlunge > 0.002)
                         {
@@ -6870,8 +8477,64 @@ Shader "HiddenHarbours/Water"
 
                             // THE LIP: the crest outruns its base and lands AHEAD of it. A band centred
                             // throwM metres past the break line is that, stated directly.
+                            // Under the surf look the band is _SurfShoreLip.x as wide (1 = as before, bit-exact).
+                            // Twin: WaterSurface.ShoreSurfLipWidth.
+                            // Second pass (the blind verdict of 12-17: narrowed on the beach too, the arrival lost its
+                            // weight): the share is taken only where the look is worn OFF the beach (the bars and
+                            // ledges whose slabs it cured), so beside a beach the lip keeps its whole width.
+                            float lipWidth = max(_SurfLipWidth, 0.05) * lerp(1.0, max(_SurfShoreLip.x, 0.05), saturate(surfLook - surfShore));
+                            // On the sand the lip inherits its bank from the same still-line point as the bore.
+                            // Twin: WaterSurface.ShoreSurfBankWidth.
+                            surfBank = ShoreSurfBank01(depth > 0.0 ? worldXY + warp : surfEvalXY, groundDir, surfLook);
+                            if (surfBank > 0.0)
+                                lipWidth = lerp(lipWidth, min(lipWidth, max(_SurfLipWidth, 0.05) * max(_SurfBank.z, 0.05)), surfBank);
+                            // Resolve the last fraction of a march step for the drawn lip only. On a plane
+                            // the distance in from the outer contour increases even where ageM stands still.
+                            // Use the speed there across the step so shallower pixels cannot whiten first.
+                            // Twin: WaterSurface.ShoreSurfLipAgeM. Barrel and pocket keep anatomyAge.
+                            float lipAgeM = anatomyAge;
+                            if (_SurfLipTravel.x > 0.0 && depth > 0.0 && boreBeat > 0.001 && surfLook > 0.0)
+                            {
+                                float outerM = BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv);
+                                float stepM = max(_BreakerParams.x, 0.05);
+                                float slopeM = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3);
+                                float withinM = (outerM - surfGateDepth) / slopeM - ageM;
+                                // Keep more of the local dwell time in the shallows. A bank can project
+                                // past the step, where the estimate no longer agrees with the march.
+                                float inner = lerp(1.0, saturate(_SurfLipTravel.w), saturate(ageM / stepM));
+                                float resolvedM = clamp(withinM, 0.0, stepM);
+                                float agreement = saturate(1.0 - abs(withinM - resolvedM) / stepM);
+                                float speedRatio = sqrt(max(outerM, 0.02) / max(surfEvalDepth, 0.02));
+                                float offsetM = resolvedM - saturate(_SurfLipTravel.y) * stepM;
+                                float distanceM = anatomyAge * speedRatio + offsetM - throwM;
+                                lipTravel = saturate(_SurfLipTravel.x) * boreBeat * surfLook * inner * agreement;
+                                lipAgeM = lerp(anatomyAge, throwM + distanceM * max(_SurfLipTravel.z, 0.05), lipTravel);
+                                // Meet the sand lip at the still line. Only bring the approaching edge closer,
+                                // so the back cannot linger as a second crest. Twin: ShoreSurfLipJoinM.
+                                if (_SurfJoin.x > 0.0 && lipAgeM > throwM)
+                                    lipAgeM = lerp(lipAgeM, clamp(anatomyAge, throwM, lipAgeM),
+                                                   surfShore * (1.0 - smoothstep(0.0, _SurfJoin.x, surfShoreX)));
+                            }
                             surfLip = surfBreaking * surfPlunge
-                                    * (1.0 - smoothstep(0.0, max(_SurfLipWidth, 0.05), abs(anatomyAge - throwM)));
+                                    * (1.0 - smoothstep(0.0, lipWidth, abs(lipAgeM - throwM)));
+                            // Where in the lip this pixel stands: 0 at its leading (shoreward) edge, 1 at its back.
+                            surfLipBehind = saturate((throwM + lipWidth - lipAgeM) / (2.0 * lipWidth));
+                            // A whole march step can share the same crest time. Estimate the distance back from
+                            // its shoreward edge on the local slope. The last step ends at the waterline.
+                            // Twin: WaterSurface.ShoreSurfLipTrail01. No change to the gate or either clock.
+                            if (_SurfLipTones.y > 0.0 && depth > 0.0)
+                            {
+                                float outerDepth = BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv);
+                                float marchM = max(_BreakerParams.x, 0.05);
+                                float slope = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3);
+                                float trailM = marchM + ageM + (surfGateDepth - outerDepth) / slope;
+                                // The cut advances with the lip. At its centre the full step is in play.
+                                // A partial march tap already resolves a narrow moving rim between two wide
+                                // bands. Keep that rim white by reducing the trail at the midpoint of the crossing.
+                                float crossing = frac(ageM / marchM);
+                                float stepBack = saturate(min(surfShoreX, trailM) / marchM) * abs(2.0 * crossing - 1.0);
+                                surfLipTrail = saturate(stepBack * (2.0 * surfLipBehind));
+                            }
 
                             // THE BARREL: the hollow the thrown lip encloses, between the break line and
                             // where the lip lands. Dark because it is in the lip's shadow — that shadow
@@ -6901,11 +8564,100 @@ Shader "HiddenHarbours/Water"
                         // _WashSurfDetail times finer: at the open breaker's scale its blobs were metres wide with
                         // lattice-straight edges, drawn as brown and grey patches and a straight seam in the swash.
                         // Twins: WaterSurface.ShoreSurfShare01 / ShoreSurfCover01.
-                        if (surfShore > 0.0)
+                        if (surfLook > 0.0)
                         {
                             float churnShore = EvolvingField(worldXY, surfDrift,
                                                              max(_SurfNoiseScale, 1e-3) * max(_WashSurfDetail, 1.0),
                                                              _SurfEvolveSpeed, t);
+                            // THE SHORE SURF BY AGE (the beach audit of 12-17, one flat white veil): the top tone is
+                            // the lip, drawn only within _SurfShoreAge.x seconds of the sheet's front; behind it the
+                            // sheet keeps _SurfShoreAge.y of its weight, falling on by exp(-age / _SurfShoreAge.w), so
+                            // through the shore's tone ladder it steps down to the edge tone and drains to bare water.
+                            // Each pixel's clock is offset by the churn read (up to half the fresh time either way), so
+                            // the lip's back edge and every step tear, and holes open first where the churn is low.
+                            // Read in the composite (surfAgedShare). x 0 = off. Twins: WaterSurface.ShoreSurfFresh01 /
+                            // ShoreSurfAgedShare01.
+                            // Only where a front was read (surfFrontAgeS keeps its 1e4 "no front" when the beat is
+                            // off): the steady sheet has no age to walk and draws whole.
+                            if (_SurfShoreAge.x > 0.0 && surfFrontAgeS < 1e3)
+                            {
+                                float ageRead = surfFrontAgeS + (0.5 - churnShore) * _SurfShoreAge.x;
+                                surfFresh = 1.0 - smoothstep(0.0, _SurfShoreAge.x, ageRead);
+                                surfAgedShare = lerp(saturate(_SurfShoreAge.y)
+                                                     * exp(-max(ageRead - _SurfShoreAge.x, 0.0) / max(_SurfShoreAge.w, 1e-3)),
+                                                     1.0, surfFresh);
+                            }
+                            // THE SHORE LIP's tear: the churn read here, before the evening below, kept by
+                            // _SurfShoreLip.y, so the lip breaks into torn white with water through it rather
+                            // than drawing one solid band. y 0 = never read (the evened break alone). Twin:
+                            // WaterSurface.ShoreSurfLipTear01.
+                            if (_SurfShoreLip.y > 0.0)
+                                surfLipTear = smoothstep(thr - soft, thr + soft,
+                                                         lerp(churnShore, 0.5, saturate(_WashSurfEven) * (1.0 - saturate(_SurfShoreLip.y))));
+                            // THE SHORE SURF'S OPENINGS: the churn as read (before the evening), ragged by a finer
+                            // second read SURF_OPEN_RAG_SCALE times smaller on its own clock, against a threshold
+                            // that grows across the lip from its leading edge (x) to its back (y), and in the sheet
+                            // behind from x while fresh to z as the age dial drains it (so the fresh sheet the
+                            // arrival is read on stays as whole as the lip's front). A step, not a ramp: the pixelized field makes
+                            // every opening hard-edged on the art grid, and the field boils, so they change with the
+                            // water. y 0 = never read. Twins: WaterSurface.ShoreSurfOpenField / ShoreSurfOpenThreshold.
+                            if (_SurfShoreOpen.y > 0.0)
+                            {
+                                #define SURF_OPEN_RAG_SCALE 2.3
+                                #define SURF_OPEN_RAG_SALT  float2(37.1, 11.7)
+                                float rag = EvolvingField(worldXY + SURF_OPEN_RAG_SALT, surfDrift,
+                                                          max(_SurfNoiseScale, 1e-3) * max(_WashSurfDetail, 1.0) * SURF_OPEN_RAG_SCALE,
+                                                          _SurfEvolveSpeed, t);
+                                float openField = lerp(churnShore, rag, saturate(_SurfShoreOpen.w));
+                                float lipThr = lerp(saturate(_SurfShoreOpen.x), saturate(_SurfShoreOpen.y), surfLipBehind);
+                                float sheetThr = lerp(saturate(_SurfShoreOpen.x), max(saturate(_SurfShoreOpen.z), saturate(_SurfShoreOpen.x)),
+                                                      1.0 - saturate(surfAgedShare));
+                                surfOpenField = openField;
+                                // The first change of march tap separates the travelling lip from the deposit.
+                                // Project its neighbourhood onto the shore normal, falling to zero at the break
+                                // and by the second step. Twin: WaterSurface.ShoreSurfJoinStep01.
+                                if (_SurfJoin.z > 0.0 && depth > 0.0 && boreBeat > 0.001)
+                                {
+                                    float outer = BreakerDepthAtEnv(_BreakerOuter.xyz, _BreakerDepths.w, surfBoreEnv);
+                                    float rise = max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3) * max(_BreakerParams.x, 0.05);
+                                    surfJoinStep = surfShore * saturate(1.0 - abs((outer - surfGateDepth) / rise - 1.0));
+                                }
+                                // Share one art-cell sample between the bank tips and the draining sheet.
+                                bool readDrain = _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && depth > 0.0
+                                              && surfFrontAgeS < 1e3 && _SurfShoreAge.x > 0.0;
+                                if (readDrain) drainField = WashDrainField(worldXY, t);
+                                // Keep a connected centre on a bank, opening first at either margin.
+                                // Twin: WaterSurface.ShoreSurfBankCut.
+                                if (surfBank > 0.0 && _SurfBank.w > 0.0)
+                                {
+                                    float margin = abs(2.0 * surfLipBehind - 1.0);
+                                    float bankCut = saturate(_SurfBank.w) * (1.0 + margin);
+                                    // On tight returns the local normal turns away from the bank's broader slope.
+                                    // Break the lip there without thinning the swept sheet. Twin: ShoreSurfBankCut.
+                                    if (_SurfBankTaper.x > 0.0 && depth > 0.0)
+                                    {
+                                        float turnAway = length(surfDir - groundDir);
+                                        float tornCut = saturate(_SurfBankTaper.x) * (1.0 + margin + turnAway);
+                                        // Centre the 0..1 drain field on its neutral midpoint so 0.5 leaves tornCut unchanged.
+                                        bankCut = max(bankCut, tornCut + (0.5 - drainField));
+                                    }
+                                    lipThr = lerp(lipThr, max(lipThr, bankCut), surfBank);
+                                    // Leave one interval of edge tone between the opening and the white core.
+                                    surfBankWhite = surfBank * (bankCut + saturate(_SurfLipTones.z));
+                                    // Leave another interval for thin foam along the torn edges.
+                                    if (_SurfBankTaper.x > 0.0 && depth > 0.0)
+                                        surfBankWhite += surfBank * saturate(_SurfLipTones.z);
+                                }
+                                surfLipOpen = step(lipThr, openField);
+                                // Keep the lip and new sheet on their own churn. Group the cuts in the
+                                // draining water with the deposit below. Twin: ShoreDrainShare01.
+                                if (readDrain)
+                                {
+                                    drainShare = saturate(_WashDrainPatches.y) * (1.0 - surfFresh);
+                                    openField = lerp(openField, drainField, drainShare);
+                                }
+                                surfSheetOpen = step(sheetThr, openField);
+                            }
                             // The marbling dial: the churn pulled toward its middle (0.5, where the field centres),
                             // so at 1 the threshold reads one even value and the cover is the bore's energy alone.
                             // 0 = the churn as read, bit-exact (lerp(a, b, 0) is a). The twin ShoreSurfCover01 takes
@@ -6915,6 +8667,18 @@ Shader "HiddenHarbours/Water"
                             surfCoverShore = smoothstep(thr - soft, thr + soft,
                                                         saturate(churnShore + density * 0.75 * saturate(_WashSurfLift))
                                                         * saturate(surfBreaking * density));
+                            // A CREST TOO SMALL TO COVER ITS SHALLOWS LAYS NO SHEET (the winter beach, 12-24: loose grey
+                            // lumps lying in calm water). From about a third to a half of the swell's own height only the
+                            // churn's highest cells clear the cut above, and the churn stands still, so such a wave drew
+                            // as separate solid pieces. A shore too steep to throw a lip has no line in front to carry
+                            // them. There a crest under x lays nothing in the water (it still runs up the sand) and one
+                            // over y lays its whole sheet. Taken after the cut, so the sheet goes as one, never in pieces.
+                            // The size is one value per crest: nothing fades or pops while it runs in. y 0 = bit-exact.
+                            // Only past the middle of the plunging range, where that weight is 1 and this is exactly 1: a gentle
+                            // shore throws no lip either (it spills), and there the small crests keep their sheet.
+                            if (_SurfWeakCrest.y > 0.0 && depth > 0.0 && surfXi > 0.5 * (max(_BreakerAnatomy.z, 0.0) + _BreakerAnatomy.w))
+                                surfCoverShore *= lerp(1.0, smoothstep(min(_SurfWeakCrest.x, _SurfWeakCrest.y - 1e-3), _SurfWeakCrest.y, surfCrest),
+                                                       surfShore * boreBeat * (1.0 - SurfPlunging01(surfXi)));
                         }
                     }
                 }
@@ -7015,6 +8779,8 @@ Shader "HiddenHarbours/Water"
                 boreEdgeBlend *= seaReach;                  // no bore runs up a cut-off pool's rim
                 float cosmeticEdgeSwash = edgeSwash;
                 edgeSwash = lerp(edgeSwash, boreEdgeShift, boreEdgeBlend);
+                // The drawn edge stands up by this stretch's lobe, never past the swash's own cap (+0 with the lobes off).
+                edgeSwash += min(washLobe.x, max(saturate(_SwashMaxEdgeShift) - edgeSwash, 0.0)) * seaReach;
                 // THE FOAM A WAVE LEAVES (owner clip review 2026-11-15): sand the last crest's run-up reached and the
                 // edge has drawn back from keeps that crest's foam, which fades in place (below) while the edge drains
                 // at the pulse's own pace. Its reach is the drawn edge's law at that crest's peak (a shore quantity,
@@ -7029,12 +8795,20 @@ Shader "HiddenHarbours/Water"
                     && boreEdgeBlend > 0.0 && leftFoamReach2M > 0.0)
                     leftFoamQ2 = depth + lerp(cosmeticEdgeSwash, clamp(leftFoamReach2M, -saturate(_SwashMaxEdgeShift),
                                                                        saturate(_SwashMaxEdgeShift)), boreEdgeBlend);
-                bool leftFoamOnly = (depth + edgeSwash < 0.0) && (leftFoamQ >= 0.0 || leftFoamQ2 >= 0.0);
+                // The left foam also covers the first row inside the edge, where the wet film is still under its own cut:
+                // bare there, that row ran as a dark ruled line between the foam and the water.
+                bool filmBare = _ShoreFoamTones >= 0.5 && _ShoreThinEdge.y > 0.0
+                             && smoothstep(0.0, _ShoreThinEdge.y, depth + edgeSwash) < _ShoreWetFilmCut;
+                bool leftFoamOnly = (depth + edgeSwash < 0.0 || filmBare) && (leftFoamQ >= 0.0 || leftFoamQ2 >= 0.0);
                 // Inside the new run-up, on the sand, the carried foam keeps draining under the new sheet.
                 bool leftCarryUnder = !leftFoamOnly && (leftFoamQ2 >= 0.0) && (depth < 0.0);
                 // washEdgeQ: how far inside the DRAWN edge this pixel stands, in metres of level (>= 0 = wet).
                 float washEdgeQ  = depth + edgeSwash;
                 if (!leftFoamOnly) clip(depth + edgeSwash + 1e-4);   // a left-foam pixel has leftFoamQ >= 0
+                // THE DRAWN EDGE STOPS THE WORK TOO: the sand between the swash's reach and the edge ends here, on the
+                // clip's own test (not indented either, down to the return).
+                [branch] if (leftFoamOnly || depth + edgeSwash + 1e-4 >= 0.0)
+                {
 
                 // ---- THE RUN-UP WASH (owner clip review 2026-11-15) -------------------------------------
                 // On the sand the bore's run-up drew the whitewater as an OPAQUE posterized sheet: its low
@@ -7088,7 +8862,13 @@ Shader "HiddenHarbours/Water"
                 // drawn through the sheet itself. All-zero = the line at the drawn edge, bit-exact.
                 // Twins: BreakerMath.WashLipInsetMeters / WashLipDrawn / WashLipWidthMeters.
                 float washLine = 0.0;
+                float washAcross = 0.0;
                 float washLipInset = max(_ShoreThinEdge.y, 0.0) * saturate(_ShoreWashLip.x);
+                // In lobes the lip starts where the film first shows (the film's own cut, smoothstep solved for its level), so no
+                // bare strip of film is left between the foam on the sand and the lip: that strip was the dark ruled line.
+                if (_WashLipLobes.x > 0.0)
+                    washLipInset = min(washLipInset, max(_ShoreThinEdge.y, 0.0)
+                                                   * (0.5 - sin(asin(1.0 - 2.0 * saturate(_ShoreWetFilmCut)) / 3.0)));
                 float washLipLace = 0.5;
                 bool washLipSheet = _ShoreWashLip.y > 0.0 || _ShoreWashLip.z > 0.0;
                 if (washOnSand > 0.001 && washEdgeQ >= washLipInset - 1e-4 && dot(groundDir, groundDir) > 1e-6)
@@ -7096,8 +8876,12 @@ Shader "HiddenHarbours/Water"
                     if (washLipSheet || _ShoreWashLip.w > 0.0) washLipLace = FoamSheetShoreLace(worldXY);
                     float washLipWidth = max(_WashLineWidth, 0.0);
                     if (_ShoreWashLip.w > 0.0) washLipWidth *= max(1.0 + _ShoreWashLip.w * (2.0 * washLipLace - 1.0), 0.0);
+                    if (_WashLipLobes.x > 0.0) washLipWidth *= washLobe.y;
                     // On the tide alone, like the surf it rides (a pond has no run-up; the depth composes once).
                     float washLandDepth = _WaterLevel - SeabedElevation(worldXY + warp + groundDir * washLipWidth);
+                    // Twin: WaterSurface.WashLineAcross01. Keep the inset side of a narrowing stroke.
+                    if (_SurfBankTaper.w > 0.0 || _WashHighWater.x > 0.0)
+                        washAcross = saturate((washEdgeQ - washLipInset) / max(depth - washLandDepth, 1e-4));
                     if (washLandDepth + edgeSwash < washLipInset)
                         washLine = washOnSand * saturate(_WashLineOpacity);
                 }
@@ -7105,6 +8889,18 @@ Shader "HiddenHarbours/Water"
                 // lifted by how fresh it is), held still on the sand, so it thins and breaks into patches as it
                 // fades over _WashLeftFoamSeconds since its crest passed. Nothing travels; nothing rewinds.
                 // Twin: WaterSurface.LeftFoamFade01.
+                // The upper half of the rise from datum to full high wash. Read the sand once
+                // at the art cell, shared by the moving contact and the two stationary crests.
+                // Twins: HighWashShare01, HighWashChurn01 and HighWashLipAge01.
+                float highWash = 0.0;
+                float sandPatch = 0.0;
+                if (_WashHighWater.x > 0.0 && _WashHighWater.y > 0.0 && boreEdgeBlend > 0.0
+                    && (leftFoamOnly || leftCarryUnder || washLine > 0.0))
+                {
+                    // Use the upper half of the rise from chart datum to the full high-wash level.
+                    highWash = smoothstep(0.5 * _WashHighWater.x, _WashHighWater.x, _WaterLevel);
+                    if (highWash > 0.0) sandPatch = FoamValueNoise(worldXY / _WashHighWater.y);
+                }
                 float leftFoamA = 0.0;
                 float leftCarryA = 0.0;
                 if (leftFoamOnly || leftCarryUnder)
@@ -7113,6 +8909,47 @@ Shader "HiddenHarbours/Water"
                     float leftChurn = EvolvingField(worldXY, float2(0.0, 0.0), max(_SurfNoiseScale, 1e-3), _SurfEvolveSpeed, t);
                     // The same marbling dial as the shore surf it was left by: 0 = the churn as read, bit-exact.
                     leftChurn = lerp(leftChurn, 0.5, saturate(_WashSurfEven));
+                    // Its own churn, frozen at its crest's time (the last crest's, and the carry's one period before),
+                    // by _WashLeftFoamForm.x. 0 = the surf's churn above for both, bit-exact.
+                    float leftChurnCarry = leftChurn;
+                    if (_WashLeftFoamForm.x > 0.001)
+                    {
+                        float leftShare = saturate(_WashLeftFoamForm.x);
+                        float leftCrestT = t - leftFoamAgeS;
+                        leftChurnCarry = lerp(leftChurn, LeftFoamCrestChurn(worldXY, leftCrestT - leftFoamPeriodS), leftShare);
+                        leftChurn = lerp(leftChurn, LeftFoamCrestChurn(worldXY, leftCrestT), leftShare);
+                    }
+                    // The crest and its carry drain through their own frozen churn beside a shallow bank.
+                    // Sample at the fixed art cell so chop and the live lip cannot move the openings.
+                    // Twin: WaterSurface.LeftFoamBankChurn01.
+                    if (_SurfBank.x > 0.0 && _SurfBank.w > 0.0)
+                    {
+                        float cut = ShoreSurfBank01(worldXY, groundDir, surfLook) * saturate(_SurfBank.w);
+                        // Water beyond the ridge: retain more of both crests on this narrow strip.
+                        // Stay on the fixed bed and use the same drain ladder and ages.
+                        if (cut > 0.0 && _SurfBankTaper.y > 0.0 && _SurfBankTaper.z > 0.0)
+                        {
+                            float backDepth = _WaterLevel - SeabedElevation(worldXY + groundDir * _SurfBankTaper.z);
+                            // Reach full recovery at the same half-clear depth where ShoreSurfBank01 starts fading the bank.
+                            cut *= 1.0 - saturate(_SurfBankTaper.y) * smoothstep(0.0, 0.5 * max(_SurfBank.y, 1e-3), backDepth);
+                        }
+                        // Stretch the surviving range back to full scale so the densest tongues stay visible.
+                        if (cut > 0.0)
+                        {
+                            float span = max(1.0 - cut, 1e-3);
+                            leftChurn = saturate((leftChurn - cut) / span);
+                            leftChurnCarry = saturate((leftChurnCarry - cut) / span);
+                        }
+                    }
+                    // Lose cover towards each crest's own high mark, never relative to the retreating edge.
+                    if (highWash > 0.0 && _WashHighWater.z > 0.0)
+                    {
+                        // Squaring keeps the dense centres while opening the weaker margins.
+                        float gap = 1.0 - sandPatch;
+                        float loss = highWash * _WashHighWater.z * gap * gap;
+                        leftChurn = max(0.0, leftChurn - loss * saturate(-depth / max(leftFoamQ - depth, 1e-4)));
+                        leftChurnCarry = max(0.0, leftChurnCarry - loss * saturate(-depth / max(leftFoamQ2 - depth, 1e-4)));
+                    }
                     // THE ART GRID's left foam (owner, 2026-11-26: a calm high-water shore drew it as a solid pale
                     // band, rejected; the ground must show through): never the full-white core. The same shape, cut
                     // at the art cell by a hard threshold into flat translucent tones of its own ceiling: the wet
@@ -7125,15 +8962,30 @@ Shader "HiddenHarbours/Water"
                     // the sand at the sheet's sweep, and ages from there; before its front it is not there yet (the
                     // whole reach used to be laid fresh in one frame at the crest). Sweep off = as before, bit for bit.
                     float leftFoamSweptS = leftFoamAgeS - SurfSheetSweepDelay(surfShoreX);
+                    // The row inside the edge is the sand's foam too, so it keeps the sand's clock: across the still line the
+                    // sweep's delay jumps from 0 to _SurfSheetSweepFromMetres / _SurfSheetSweepMps, and that row stood a whole
+                    // tone brighter (or bare) as a ruled line along the beach.
+                    if (_WashLipLobes.x > 0.0 && surfShoreX > 0.0) leftFoamSweptS = leftFoamAgeS;
                     if (leftFoamOnly && leftFoamQ >= 0.0 && leftFoamSweptS >= 0.0)
                         leftFoamA = LeftFoamToned(leftFoamSweptS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
                     if (leftFoamQ2 >= 0.0)
                         leftCarryA = saturate(_WashLeftFoamCarry)
-                                   * LeftFoamToned(leftFoamAgeS + leftFoamPeriodS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
+                                   * LeftFoamToned(leftFoamAgeS + leftFoamPeriodS, leftChurnCarry, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
+                    // The left foam's upper rim is one level contour too: each stretch stands it back by its own bend.
+                    // Under the next run-up too, or the hidden part of the rim came back for as long as that lasted.
+                    if (_SurfEdgeBend.x > 0.0 && depth < 0.0 && surfShore > 0.0
+                        && min(abs(leftFoamQ), abs(leftFoamQ2)) < 0.5 * _SurfEdgeBend.x)
+                    {
+                        float3 rimFrame = GroundFrame(worldXY, _WashGroundScale);
+                        float rimFall = rimFrame.z * ShoreSurfEdgeBendM(worldXY + warp, rimFrame, depth, surfShoreX, surfShore, t);
+                        if (leftFoamQ < rimFall) leftFoamA = 0.0;
+                        if (leftFoamQ2 < rimFall) leftCarryA = 0.0;
+                    }
                     if (leftFoamOnly) { leftFoamA = max(leftFoamA, leftCarryA); leftCarryA = 0.0; }
                 }
 
                 float dt = saturate((depth - _ShallowDepth) / max(_DeepDepth - _ShallowDepth, 1e-3));
+                float depthBeforeBands = dt;
                 // Posterize the depth ramp into N bands for the pixel read (0 bands = smooth).
                 // THE ART GRID (owner ruling 2026-11-26): the band edges are dithered on the world-locked Bayer
                 // cell (one art pixel) inside _DepthBandDitherWin of each rounding boundary, so a depth step is a
@@ -7190,6 +9042,49 @@ Shader "HiddenHarbours/Water"
                     col.rgb = lerp(col.rgb, _DeepBlueColor.rgb, deepT * saturate(_DeepBlueStrength));
                 }
 
+                // Only mixed Bayer cells in tidal water need the bank probes. Cut-off pools keep
+                // their own setting. The adjacent colour changes RGB only, preserving alpha and dt.
+                float2 neighbour = DepthBandNeighbour(depthBeforeBands, dt, _DepthBands, depthDitherWin,
+                                                       seaReach, _PondDepthSoftening, _CreekDepthSoftening);
+                [branch]
+                if (neighbour.y > 0.0 && seaReach > 0.0)
+                {
+                    // Average the adjacent tones across exposed water too. This preserves
+                    // the 4x4 tile mean without the isolated last Bayer dot in each tile.
+                    if (!CreekBanks(worldXY)) neighbour.y *= saturate(_SurfaceBreak.x) / max(_CreekDepthSoftening, 1e-4);
+                }
+                // In the painted wash the first ramp stop has no dither. As the
+                // sand fades, bring in the darker side of that step early, or a
+                // second straight line shows through the attenuated floor.
+                float floodFade = 0.0;
+                [branch] if (_WashSandFade.y > 0.0 && washBand * _WashFloorPainted >= 0.5
+                    && depth > 0.0 && _WashHighWater.x > 0.0 && _WaterLevel > 0.5 * _WashHighWater.x)
+                {
+                    float flood = smoothstep(0.5 * _WashHighWater.x, _WashHighWater.x, _WaterLevel);
+                    float patch = FoamValueNoise(Pixelize(worldXY) / max(_WashSandFade.z, 1e-3));
+                    float onset = clamp(_WashSandFade.x + (patch - 0.5) * _WashSandFade.w, 0.0, 0.99);
+                    floodFade = smoothstep(onset, 1.0, depth / max(_WashSeawardDepth, 1e-3))
+                              * flood * saturate(_WashSandFade.y);
+                    if (_DepthBands >= 1.0 && depthDitherWin <= 0.0 && dt == 0.0)
+                        neighbour = float2(1.0 / _DepthBands, flood * smoothstep(onset, 1.0, depthBeforeBands * _DepthBands * 2.0));
+                }
+                [branch]
+                if (neighbour.y > 0.0)
+                {
+            #if defined(_USE_DEPTHRAMP)
+                    half3 other = SAMPLE_TEXTURE2D_LOD(_DepthRamp, sampler_DepthRamp, float2(neighbour.x, 0.5), 0).rgb;
+            #else
+                    half3 other = lerp(_ShallowColor.rgb, _DeepColor.rgb, neighbour.x);
+            #endif
+                    if (_DeepBlueStrength > 0.001)
+                    {
+                        float otherDeep = smoothstep(min(saturate(_DeepBlueStart), 0.99), 1.0, neighbour.x);
+                        other = lerp(other, _DeepBlueColor.rgb, otherDeep * saturate(_DeepBlueStrength));
+                    }
+                    if (depthDitherWin <= 0.0) other = min(other, col.rgb);
+                    col.rgb = lerp(col.rgb, other, neighbour.y);
+                }
+
                 // ---- THE WATER TYPE (ADR 0027 #7, gains 2; twin: WaterType) --------------------------------
                 // The region's water at this pixel. Its sigma joins the mood's inside AbsorptionSigma(), set
                 // here ahead of the seabed, the glow and the caustic so all see one water; its stain and silt tint the
@@ -7218,6 +9113,11 @@ Shader "HiddenHarbours/Water"
                 float waveCrest;
                 float wavePrimCos;
                 float waveFreqScale = max(_OceanSwellScale, 1e-4) / WAVE_LEGACY_SCALE_REF;
+                // Where the bore has replaced the swell (swellKeep 0) the three reads below are multiplied by 0,
+                // and wavePrimCos feeds only the caps, which need dt > 0: there the sample is not taken.
+                float swellKeep = SwellShoreKeep(surfBreaking, depth);
+                WaveFieldStill(waveHeight, waveSlope, waveCrest, wavePrimCos);
+                [branch] if (swellKeep > 0.0 || dt > 0.0)
                 WaveFieldSample(Pixelize(worldXY), waveFreqScale, waveFetchFactors,
                                 waveHeight, waveSlope, waveCrest, wavePrimCos);
                 // THE SURF ZONE SHOWS THE BORE, NOT THE SWELL (owner clip review 2026-11-15: "All pulsing should
@@ -7227,11 +9127,11 @@ Shader "HiddenHarbours/Water"
                 // that swell has broken and the bore (refracted, shore-normal) is what is there, so its light
                 // yields by the break gate, itself a function of depth and so constant along the shore.
                 // col.rgb ONLY: the hull's sample (WaveMath, the vertex stage) is untouched (rule 5).
-                float swellKeep = SwellShoreKeep(surfBreaking, depth);
                 waveHeight *= swellKeep;
                 waveSlope *= swellKeep;
                 waveCrest *= swellKeep;
 
+                float3 pondColumn = 0.0;
             #if defined(_USE_SEABEDTEX)
                 // ---- SEABED ABSORPTION (col.rgb ONLY; ADR 0027 #7 — SUPERSEDES the Arc C see-through) --------
                 // The bottom is composited HERE by the shader itself, so col.a stays OPAQUE and the alpha-blend
@@ -7275,6 +9175,7 @@ Shader "HiddenHarbours/Water"
                     // instead, so a region larger than its bake simply has no bottom outside it.
                     float bedIn = (bedUV.x >= 0.0 && bedUV.x <= 1.0 &&
                                    bedUV.y >= 0.0 && bedUV.y <= 1.0) ? 1.0 : 0.0;
+                    float3 columnColour = col.rgb;
                     half4 bed = SAMPLE_TEXTURE2D_LOD(_SeabedTex, sampler_SeabedTex, bedUV, 0);
 
                     float3 bedT = AbsorptionTransmission(absSigma, max(depthC, 0.0));
@@ -7306,6 +9207,12 @@ Shader "HiddenHarbours/Water"
             #endif
                     // The bed's weight: per channel as before, or one banded value under _FloorFadeOneTone.
                     col.rgb = lerp(col.rgb, bed.rgb, FloorFadeWeight(bedT) * saturate(bed.a) * bedIn);
+                    // Fade the excess light transmitted through the flooded wash.
+                    // Leave the floor and submerged props in their common column
+                    // and keep all darker details, including rock and weed.
+                    col.rgb = lerp(col.rgb, min(col.rgb, columnColour), floodFade);
+                    // Save the transmitted colour before any direct light, reflection or foam.
+                    pondColumn = col.rgb;
                 }
             #endif
 
@@ -7478,7 +9385,27 @@ Shader "HiddenHarbours/Water"
                     // 0.15 is the add ceiling (the swell-read idiom): at the 0.22 default the swing is
                     // +/-0.033 — shading, not glare — and the §13 palette rail bounds the extremes like
                     // every other layer.
-                    col.rgb += faceSigned * saturate(_SwellFaceShade) * swellReadGate * 0.15;
+                    // FACES THAT READ FROM MODERATE UP (_FaceRead): the same facing, its swing raised by x at a
+                    // full sea, eased in from roughness y to z, so calm and a light breeze keep today's shading
+                    // and a building sea's 8-30 m waves carry light and dark across their moving faces. Share 0
+                    // skips it, bit-exact. Twin: WaveFaceReadMath.Gain.
+                    float faceGain = 1.0;
+                    [branch] if (_FaceRead.x > 0.0)
+                        faceGain = 1.0 + _FaceRead.x * smoothstep(_FaceRead.y, max(_FaceRead.z, _FaceRead.y + 1e-3),
+                                                                   saturate(_Roughness));
+                    col.rgb += faceSigned * saturate(_SwellFaceShade) * swellReadGate * 0.15 * faceGain;
+                    // ORDINARY WEATHER (_FaceReadLow; twin: WaveFaceReadMath.LowAdd): a breeze's and a moderate sea's
+                    // slopes are small, so their facing stays near 0 and a gain on it does nothing: the faces read
+                    // flat, a low sun flattest. Here the facing is sharpened by x (clamped to the same -1..1) and
+                    // added at the same ceiling, eased in from roughness y to z and lifted by w while the sun is
+                    // low but up (SunGlitterGate). Calm stays below y. Share 0 skips it, bit-exact.
+                    // _FaceReadLift.x raises that ceiling (1 = the face shade's own); y keeps the low sun's
+                    // share of it in check (the sun lift is multiplied by y), so golden hour is not lifted twice.
+                    [branch] if (_FaceReadLow.x > 0.0)
+                        col.rgb += clamp(faceSigned * _FaceReadLow.x, -1.0, 1.0) * saturate(_SwellFaceShade) * 0.15
+                                 * max(_FaceReadLift.x, 1.0)
+                                 * WaveFaceLowRamp(saturate(_Roughness), _FaceReadLow, _FaceRead.z,
+                                                   SunGlitterGate(_SunElevation) * saturate(_FaceReadLift.y));
                 }
 
                 // ---- THE LIGHT ON THE MOUND AT HER LEADING END (col.rgb ONLY) ----------------------------
@@ -7639,6 +9566,48 @@ Shader "HiddenHarbours/Water"
                 // never depth/clip()/the deep tint/_WaterLevel/the height read/the sim (P1 integrity,
                 // CLAUDE.md rule 5). _EnvelopeBandStrength = 0 is an EXACT passthrough (today's look).
                 float bay = BayerWorld(worldXY);   // ONE world-locked dither read; the caps below reuse it
+                // Broad rafts of churn open in uneven patches, in flat steps on the art grid. Two noises of
+                // different size and turn give the shape and the draining water moves it: no seam lattice,
+                // which read as a net lying still over the moving foam. The openings close over a shallow bank.
+                // Only the drawn foam is affected. Keep the swash and bore clocks separate.
+                float raftKeep = 1.0, crestKeep = 1.0;
+                [branch] if (_SurfRafts.x > 0.0 && surfShoreX > _SurfJoin.x && surfBank < 0.5
+                    && (surfBreaking > 0.002 || drainRim) && surfLook > 0.0 && _WashDrainPatches.y > 0.0)
+                {
+                    float2 q = worldXY / _SurfRafts.x;
+                    float2 axis = normalize(float2(1.0, sqrt(2.0)));
+                    float2 uv = float2(dot(q, axis), dot(q, float2(-axis.y, axis.x)));
+                    float afloat = saturate((surfShoreX - _SurfJoin.x) / max(_SurfJoin.x, 1e-3))
+                                 * surfLook * (1.0 - saturate(2.0 * surfBank));
+                    float patches = 0.4 * FoamValueNoise(q) + 0.25 * FoamValueNoise(uv * 0.5) + 0.35 * drainField;
+                    // THE OPENINGS CLOSE UNEVENLY TOWARD THE SHORE. Clamped at 0, the whole deep middle of a wide opening was
+                    // open the moment afloat left 0, so it ended on the join's own depth contour: a ruled top with square
+                    // corners. Kept below 0, and raised toward the join over the edge bend's own reach, the pattern closes
+                    // there on its own uneven depth, as it does at the sides. Off a bank, from _SurfEdgeBend.x metres outside the
+                    // join on, every opening is what it was, so a steep beach, whose surf is a metre wide, keeps its holes.
+                    // Nothing more is read. _SurfEdgeBend.x 0 = clamped at 0, bit for bit. Twin: BeachSurfLookTests.RaftOpening.
+                    float shut = saturate(_SurfEdgeBend.x / max(_SurfJoin.x, 1e-3));
+                    patches = clamp(0.5 + 3.0 * (patches - 0.5), -shut, 1.0) + max(shut - afloat, 0.0);
+                    float opened = _SurfRafts.z * afloat;
+                    float gaps = patches < opened ? 1.0 : patches < opened * (1.0 + 3.0 * _SurfUndertone.z / max(_SurfRafts.z, 1e-4)) ? 0.5 : 0.0;
+                    // The leading-edge coordinate is also zero outside the lip.
+                    // Cutting there would erase the whole incoming sheet and the
+                    // separate reef breakers, well before the crest reaches them.
+                    // These bites shorten the individual white tops.
+                    if (surfLip > 0.0 && surfShore > 0.0 && surfLipBehind < 0.5 * _SurfRafts.z && drainField >= 1.0 - 0.5 * afloat)
+                    {
+                        // THE OLD FOAM MUST NOT BLINK. The leading edge reaches a place about a tenth of a second before any
+                        // white is drawn there, and on a flat shore one whole march step at once. A bite taken from all the
+                        // foam put out the heart of the last wave's deposit over that band, once a beat, ending on the step's
+                        // ruled line. The bite is the crest's own: with w at 1 it cuts the crest (crestKeep) and nothing
+                        // under it. _SurfShoreLip.w 0 = it cuts everything, bit for bit. Twin: BeachSurfLookTests.LeadingBite.
+                        float spare = saturate(_SurfShoreLip.w);
+                        crestKeep = 1.0 - spare * saturate(_SurfRafts.w);
+                        gaps = max(gaps, 1.0 - spare);
+                    }
+                    raftKeep -= gaps * saturate(_SurfRafts.w);
+                }
+
                 float sheetBay = FoamSheetBandDither(worldXY, bay);   // the one foam sheet's band edges
                 if (_EnvelopeBandStrength > 0.001 && trainsLive && swellReadGate > 0.001)
                 {
@@ -7662,7 +9631,48 @@ Shader "HiddenHarbours/Water"
                         // The field itself is untouched — bands still mark the real crests, they just stop
                         // marking them on a ruler.
                         vN = saturate(vN + (ValueNoise(patchUV * 2.3 + 31.7) - 0.5) * _EnvelopeBandWarp);
+                        // (a2) THE TONES LAP INTO EACH OTHER. On a long calm swell the value climbs so slowly that a
+                        // band's edge crossed the whole view as one clean curve. Flat ripple-shaped pieces of each
+                        // tone now lie in the next, on the art grid, carried with the ripples. The reach is in VALUE,
+                        // so a steep sea, whose bands are narrow, only frays by a few cells. Where the swell yields to
+                        // the surf, and on cut-off water, there is no tone edge to lap. x 0 skips it.
+                        // Twin: WaterJoinedLookTests.EdgeLap.
+                        [branch] if (_EnvelopeEdgeLap.x * swellKeep * seaReach > 0.0)
+                        {
+                            float2 lapAt = Pixelize(worldXY) - patchAxis * (_RippleSpeed * t);
+                            float2 lapCell = max(_EnvelopeEdgeLap.yz, 0.05);
+                            float lapBroad = FoamValueNoise(lapAt / lapCell + float2(41.3, 7.7));
+                            float lapFine  = FoamValueNoise(lapAt / (lapCell * float2(0.37, 0.45)) + float2(11.9, 23.1));
+                            vN = saturate(vN + _EnvelopeEdgeLap.x * swellKeep * seaReach
+                                             * (lerp(lapBroad, lapFine, saturate(_EnvelopeEdgeLap.w)) - 0.5));
+                        }
                         float q = BandValue01(vN, _EnvelopeBands, _EnvelopeBandDitherWin, bay);
+                        // EASED TROUGH EDGES (_EnvelopeTroughEase; twin: WaterRipple.TroughEased): each dark band
+                        // (under the mean level) met the next in one solid step, so a dark trough ended in a hard
+                        // stepped edge that read as land under the water. A dark band's rim, the last y of a band
+                        // before the next, takes x of a step up toward it, so the dark eases out in half steps;
+                        // each band's heart keeps its shade, so the swell keeps its contrast.
+                        // RIM AND FOOT (_EnvelopeTroughRim; twin: WaterRipple.TroughRimmed): the eased rim was a
+                        // cell or two wide, so a dark face still met the water above it in a hard scalloped cut.
+                        // Here the dark band's top x rises one tone of z, and the next band's foot y (bands under
+                        // the mean) falls one, so the step is crossed in tones a few art cells wide and each dark
+                        // face keeps its heart. On, it takes the ease's place; x and y both 0 skips it.
+                        bool troughRimOn = _EnvelopeTroughRim.x > 0.0 || _EnvelopeTroughRim.y > 0.0;
+                        [branch] if (troughRimOn)
+                        {
+                            float rimSpan = max(_EnvelopeBands, 2.0) - 1.0;
+                            float inBand = saturate(vN) * rimSpan - q * rimSpan;   // -0.5 .. 0.5 across a band
+                            float rimUp = q < 0.5 ? step(0.5 - _EnvelopeTroughRim.x, inBand) : 0.0;
+                            float footDown = (q > 0.0 && q < 0.5 + 0.5 / rimSpan)
+                                           ? step(inBand, _EnvelopeTroughRim.y - 0.5) : 0.0;
+                            q += (rimUp - footDown) / (max(_EnvelopeTroughRim.z, 1.0) * rimSpan);
+                        }
+                        [branch] if (!troughRimOn && _EnvelopeTroughEase.x > 0.0 && q < 0.5)
+                        {
+                            float troughSpan = max(_EnvelopeBands, 2.0) - 1.0;
+                            q += step(q * troughSpan + 0.5 - _EnvelopeTroughEase.y, saturate(vN) * troughSpan)
+                               * saturate(_EnvelopeTroughEase.x) / troughSpan;
+                        }
                         // (b) PATCHINESS of the band's local contribution: full inside a patch, fading to
                         // _EnvelopeBandPatchMin between them. At patchMin = 1 this is exactly 1 everywhere,
                         // i.e. today's wall-to-wall banding, bit for bit.
@@ -7701,6 +9711,7 @@ Shader "HiddenHarbours/Water"
                 // never enter the field the hulls ride (P1 integrity, CLAUDE.md rule 5). Nothing is saved.
                 // Three gates, each with an explicit off end, all twinned by WaterRipple.
                 // _RippleStrength = 0 is an EXACT passthrough: the whole block is skipped.
+                float faceRipple = 0.0;
                 if (_RippleStrength > 0.001)
                 {
                     float rWind = RippleWindGate();          // (1) no wind, no ripples — glass stays glass
@@ -7716,9 +9727,23 @@ Shader "HiddenHarbours/Water"
                         // (3) the framing fade — the anti-density guard that REPLACED the ADR's per-zoom-tier
                         // amplitude fade (see RippleFramingFade: there is nothing sub-pixel to fade).
                         float rAmp = saturate(_RippleStrength) * rWind * rFace * RippleFramingFade();
+                        // (4) the patches: ripples in cat's paws with quiet water between (share 0 skips it).
+                        [branch] if (_RipplePatch.x > 0.0 && rAmp > 0.001)
+                            rAmp *= RipplePatchMask(worldXY, t, rWindN);
                         if (rAmp > 0.001)
                         {
                             float rBand = RippleField(worldXY, t, rWindN);
+                            // Golden light catches only the tips of the existing wind patches. Take a
+                            // hard signed cut before the old band's dither. Leave the sky hues alone.
+                            [branch] if (_SunGlintGroups.x > 0.0 && _SunElevation > _NightSunCutoff)
+                            {
+                                float glintSea = _SunGlintSea.y > 0.0 ? smoothstep(_SunGlintSea.x, _SunGlintSea.y, _Chop) : 1.0;
+                                float tip = step(_SunStreakBreak.z, rBand) - step(_SunStreakBreak.z, 1.0 - rBand);
+                                float lift = rAmp * GlintGroupShare(glintSea) * max(_SunGlintGroups.w, 0.0)
+                                           * max(LowSunWeight(), WarmLightWeight()) * ReflectionStrength();
+                                // Reserve the old band's full amplitude within the shared ripple ceiling.
+                                col.rgb += tip * min(lift, 1.0 - rAmp) * RIPPLE_ADD_CEIL;
+                            }
                             // The layer's OWN quantization (ADR 0027's condition), DEFAULT ON — it matters
                             // most here because _DepthBands is 0, so the base ramp lends no pixel character
                             // and a smooth ripple would read as airbrushed shimmer. Dithered at the step EDGE
@@ -7729,6 +9754,8 @@ Shader "HiddenHarbours/Water"
                             // Remap 0..1 -> -1..1 so troughs darken as well as crests lightening, bounded by
                             // RIPPLE_ADD_CEIL; the ADR 0015 palette guard-rail still owns the final colour.
                             col.rgb += (rBand * 2.0 - 1.0) * rAmp * RIPPLE_ADD_CEIL;
+                            [branch] if (_SwellFaceEdge.x > 0.0)
+                                faceRipple = (rBand * 2.0 - 1.0) * rAmp * RIPPLE_ADD_CEIL;
                         }
                     }
                 }
@@ -7783,16 +9810,12 @@ Shader "HiddenHarbours/Water"
                     if (_CausticCurvatureBlend > 0.001)
                     {
                         float ce = max(_CausticCurvatureStep, 1e-3);
-                        float chx1, chx0, chy1, chy0, ccrestT, cprimT;
-                        float2 cslopeT;
-                        WaveFieldSample(Pixelize(worldXY + float2(ce, 0.0)), waveFreqScale, waveFetchFactors,
-                                        chx1, cslopeT, ccrestT, cprimT);
-                        WaveFieldSample(Pixelize(worldXY - float2(ce, 0.0)), waveFreqScale, waveFetchFactors,
-                                        chx0, cslopeT, ccrestT, cprimT);
-                        WaveFieldSample(Pixelize(worldXY + float2(0.0, ce)), waveFreqScale, waveFetchFactors,
-                                        chy1, cslopeT, ccrestT, cprimT);
-                        WaveFieldSample(Pixelize(worldXY - float2(0.0, ce)), waveFreqScale, waveFetchFactors,
-                                        chy0, cslopeT, ccrestT, cprimT);
+                        float chx1 = 0.0, chx0 = 0.0, chy1 = 0.0, chy0 = 0.0;
+                        [branch] if (swellKeep > 0.0)   // at 0 the yield below makes all four 0
+                        {
+                            WaveFieldTaps(worldXY, ce, waveFreqScale, waveFetchFactors);
+                            chx1 = hhTapH.x; chx0 = hhTapH.y; chy1 = hhTapH.z; chy0 = hhTapH.w;
+                        }
                         // The taps read the SAME yielded field as the centre (waveHeight carries swellKeep):
                         // a raw tap around a yielded centre is a false curvature, and a raw field in the
                         // shallows focuses the oblique offshore crests into light that runs along the beach.
@@ -7810,6 +9833,20 @@ Shader "HiddenHarbours/Water"
                     float causticDnSum = _DayNightTint.r + _DayNightTint.g + _DayNightTint.b;
                     float causticSunUp = (causticDnSum > 1e-3) ? saturate(_SunElevation) : 1.0;
                     float causticDay = lerp(1.0, causticSunUp, saturate(_CausticDayGate));
+                    // A still pool focuses less light. Use the same reconnection as the frozen net.
+                    // Seabed only, after both pattern sources. Twin: CausticMath.ShelteredPattern.
+                    if (_CausticShelter > 0.0 && seaReach < 1.0)
+                        caustic *= 1.0 - saturate(_CausticShelter) * (1.0 - seaReach);
+                    // Even a translucent sprite shadow blocks direct sunlight on the bed.
+                    if (_CausticShadow > 0.0 && _HHCausticShadowRect.z > 0.0)
+                    {
+                        float2 cell = floor(worldXY * artPpu) - _HHCausticShadowRect.xy;
+                        if (all(cell >= 0.0) && all(cell < _HHCausticShadowRect.zw))
+                        {
+                            if (_HHCausticShadow.Load(int3(cell, 0)) < 1.0)
+                                caustic *= 1.0 - saturate(_CausticShadow);
+                        }
+                    }
                     // C2a: real column depth, RGB down-and-back absorption, same bands as the seabed.
                     // Owner look policy, ships at 1; zero clarity or inactive sigma is exactly one.
                     // One exp per channel only inside this shallow branch when clarity and sigma are active.
@@ -7839,6 +9876,12 @@ Shader "HiddenHarbours/Water"
                     // ADR 0027 #4: the spec's normal-tilt read follows the surface band's effective
                     // frequency (BandFreq) — glints coarsen with the same growing sea, one meaning.
                     float2 gp = Pixelize(worldXY * BandFreq(_NoiseScale));
+                    // GLINTS THAT RIDE (_SpecRide; twin: WaterReflection.SpecRidePoint): the tilt noise above has no
+                    // time in it, so its sparkles stood in the same places while the swell passed under them, a
+                    // pale layer of grime. They now run downwind with the waves at x metres a second (0 = still).
+                    [branch] if (_SpecRide.x > 0.0)
+                        gp = Pixelize((worldXY - normalize(_WindDir.xy + float2(1e-4, 0)) * (_SpecRide.x * t))
+                                      * BandFreq(_NoiseScale));
                     float nx = ValueNoise(gp + float2(0.05, 0)) - ValueNoise(gp - float2(0.05, 0));
                     float ny = ValueNoise(gp + float2(0, 0.05)) - ValueNoise(gp - float2(0, 0.05));
                     float facing = saturate(dot(normalize(float2(nx, ny) + 1e-4), ld) * 0.5 + 0.5);
@@ -7951,6 +9994,15 @@ Shader "HiddenHarbours/Water"
                 // shoreSlope (computed with the fringe above) turns the swash's depth amplitude into a
                 // CONTOUR excursion in metres — on a gently painted bar the run-up no longer sweeps a
                 // metres-wide worm tongue (the 2026-07-23 swirl defect); a steep edge keeps today's look.
+                // NOT WORKED OUT WHERE NONE OF IT IS LEFT: on a shore the wash owns and in a cut-off pool its cover is
+                // multiplied by exactly 0 below, and past the swash's reach, the bore's run-up and the dither together
+                // its band is empty. (A tone cut of 0 would draw a cover of 0, so with one it always runs. The body
+                // is left where it stood, not indented.)
+                float fringeFar = swashReach + max(surfRunUpM, 0.0) + abs(_FoamEdgeDither);
+                [branch] if (ShoreToneHard(0.0) > 0.0
+                             || (seaReach > 0.0 && depthC < fringeFar
+                                 && washPresenceSea * step(0.001, _WashLineOpacity) < 1.0))
+                {
                 // B1 FRINGE DEPTH BEGIN
                 // Reuse the EDGE's reference-depth domain: a local break gate leaves the wide
                 // offshore fringe white. Only foam moves here; the exact edge/clip above is settled.
@@ -8083,6 +10135,7 @@ Shader "HiddenHarbours/Water"
                     col.rgb = lerp(col.rgb, fringeFoam, foamCoverage * _FoamColor.a);
                     col.a = max(col.a, foamCoverage * _FoamColor.a);
                 }
+                }   // NOT WORKED OUT WHERE NONE OF IT IS LEFT
 
                 if (_HHCurlEnabled > 0.5)
                 {
@@ -8109,7 +10162,18 @@ Shader "HiddenHarbours/Water"
                 //
                 // Glass stays sacred: _BreakerOuter.w is 0 on a dead-calm sea, so surfCover is 0 and this
                 // is one compare and out — no taps, no cost, no surf.
-                if (surfCover > 0.001 || surfBarrel > 0.001)
+                // The old sheet resets across a whole tap at the crest. Let its passing lip finish
+                // over the sheet build interval, at the ordinary cap. Never hold it up for the entire
+                // sweep delay, which painted a second solid band across shallow bars.
+                // Twin: WaterSurface.ShoreSurfLipCarry01. leftFoamAgeS is seconds since this crest, on the bent march.
+                bool lipOnly = lipTravel > 0.0 && surfCover <= 0.001 && surfBarrel <= 0.001
+                            && surfFrontAgeS < 0.0 && leftFoamAgeS < _SurfSheetBuildSeconds;
+                if (lipOnly)
+                {
+                    surfLip *= lipTravel * (1.0 - smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS));
+                    surfFresh = 0.0;
+                }
+                if (surfCover > 0.001 || surfBarrel > 0.001 || (lipOnly && surfLip > 0.001))
                 {
                     float strength = saturate(_SurfStrength);
 
@@ -8151,10 +10215,15 @@ Shader "HiddenHarbours/Water"
                     float washBeach = saturate(washPresence) * saturate(-depth / max(_WashAnatomyFade, 1e-3));
                     surfBarrel *= 1.0 - washBeach;
                     surfLip    *= 1.0 - washBeach;
+                    // The strip on the sand ends in the same lobes, not on one level: only ever sooner.
+                    if (lipStand01 > 0.0) surfLip *= saturate(1.0 - 1.5 * lipStand01 * washBeach);
                     float3 washUnder = col.rgb;   // the ground as the wash finds it, for the cap below
                     // v8: the shore surf's share (0 on open water and behind a bar: every line below is then the
                     // open breaker's, bit for bit). washThin: where the wash's smooth, unbanded language is drawn.
                     float shoreSurf = surfShore * saturate(washPresence);
+                    // The one surf look: the band stands seaward of the beach's reach, where washPresence is 0, so the
+                    // floor is not gated on it (that gate left the band the open breaker's opaque, uncapped sheet).
+                    shoreSurf = max(shoreSurf, surfLook * saturate(_SurfShoreLook));   // floor 0 = bit-exact
                     float washThin = max(saturate(washOnSand), shoreSurf);
                     float surfCoverDrawn = lerp(surfCover, surfCoverShore, shoreSurf);
 
@@ -8186,7 +10255,7 @@ Shader "HiddenHarbours/Water"
                     float surfTorn = _FoamSheetCaps.z > 0.001 ? FoamSheetLace(worldXY) : 0.5;
                     // Beside a beach the breaker's lace reads fainter by the shore share, like the wash's
                     // (_ShoreLaceContrast; its size is left alone so the pattern does not warp across the share).
-                    if (surfShore > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfShore);
+                    if (surfLook > 0.0) surfTorn = 0.5 + (surfTorn - 0.5) * lerp(1.0, saturate(_ShoreLaceContrast), surfLook);
                     float surfBanded = FoamSheetJoin(SurfBandValue(surfCoverDrawn, surfBay), surfCoverDrawn * _FoamSheetCaps.w,
                                                      surfAge01, surfTorn, surfSheetBay, _FoamSheetCaps.z);
                     // THE WASH JOINS THE SHEET TOO (the owner, 11-19: "Yes, unify surf"): the run-up's smooth
@@ -8200,16 +10269,40 @@ Shader "HiddenHarbours/Water"
                         washAge01 = saturate(surfAge01 + _FoamSheetWash.z * BeachSwashBackwash01(worldXY, depthC, t));
                         washTorn = FoamSheetShoreLace(worldXY);
                     }
+                    float lipLace = washTorn;
+                    if (drainShare > 0.0)
+                        washTorn = lerp(washTorn, 0.5 + (drainField - 0.5) * saturate(_ShoreLaceContrast), drainShare);
                     float washSheet = FoamSheetJoin(saturate(surfCoverDrawn), surfCoverDrawn * _FoamSheetWash.y,
                                                     washAge01, washTorn, surfSheetBay, _FoamSheetWash.x);
                     float cover = lerp(surfBanded, washSheet,
                                        washThin) * strength
                                 * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand));
+                    // THE SHORE SURF BY AGE, in the water only (the run-up on the sand is the wash's own): the sheet's
+                    // weight takes its aged share before the tone ladder, so the lip keeps the top tone and the sheet
+                    // behind it steps down and drains. x 0 = bit-exact (the share is never read).
+                    if (_SurfShoreAge.x > 0.0) cover *= lerp(1.0, surfAgedShare, shoreSurf * (1.0 - washBeach));
+                    // The sheet's openings, growing with its age (_SurfShoreOpen.y 0 = untouched, bit-exact).
+                    if (_SurfShoreOpen.y > 0.0) cover *= lerp(1.0, surfSheetOpen, shoreSurf * (1.0 - washBeach));
                     // In the wash: read against its smooth ceiling, laid at a stepped one (the sand's opacity on
                     // the sand, the full sheet off it), so the sheet is flat tones and its edge is a step.
                     if (washThin > 0.001)
                         cover = WashSurfTone(cover, strength * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand)),
                                              strength * (washOnSand >= 0.5 ? saturate(_WashSheetOpacity) : 1.0));
+                    // Mid-tide: tone rounding and the lip floor used to fill each other's gaps.
+                    // Cut the two layers on the same churn, after rounding. The deposited
+                    // foam retains its own clock and openings. Leave sand and shallow bars alone.
+                    float brokenCover = 1.0;
+                    if (_SurfUndertone.x > 0.0 && surfShoreX >= _SurfJoin.x && surfBank < 0.5
+                        && lipTravel > 0.0 && _SurfShoreOpen.y > 0.0)
+                    {
+                        float field = lerp(surfOpenField, drainField, saturate(_SurfUndertone.w));
+                        // The holes shrink to nothing up a shallow bank, and their rim is one flat tone.
+                        float bankOpen = 1.0 - saturate(2.0 * surfBank);
+                        float cut = (_SurfUndertone.x + _SurfUndertone.y * surfLipBehind) * bankOpen;
+                        float edge = field >= cut + _SurfUndertone.z * bankOpen ? 1.0 : field >= cut ? saturate(_ShoreFoamEdgeTone) : 0.0;
+                        brokenCover = lerp(1.0, edge, shoreSurf);
+                        cover *= brokenCover;
+                    }
                     float3 surfFoam = FoamAgedColor(lerp(surfAge01, washAge01, washThin), _SurfColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, surfFoam, cover * _SurfColor.a);
                     col.a   = max(col.a, cover * _SurfColor.a);
@@ -8219,11 +10312,130 @@ Shader "HiddenHarbours/Water"
                     // The lip is the newest foam in the frame: the sheet at age 0 (the lace only, no age tear).
                     float lipBanded = FoamSheetJoin(SurfBandValue(saturate(surfLip), surfBay), surfLip * _FoamSheetCaps.w,
                                                     0.0, surfTorn, surfSheetBay, _FoamSheetCaps.z);
+                    washTorn = lipLace;
                     float washLip = FoamSheetJoin(saturate(surfLip), surfLip * _FoamSheetWash.y,
                                                   0.0, washTorn, surfSheetBay, _FoamSheetWash.x);
                     float lip = lerp(lipBanded, washLip, washThin)
                               * strength * lerp(1.0, surfShoreBreak, shoreSurf);
+                    // The shore lip torn on its own churn (_SurfShoreLip.y; 0 = untouched, bit-exact).
+                    if (_SurfShoreLip.y > 0.0) lip *= lerp(1.0, surfLipTear, shoreSurf);
+                    // The lip's openings: small at its leading edge, larger behind (_SurfShoreOpen.y 0 = untouched).
+                    if (_SurfShoreOpen.y > 0.0) lip *= lerp(1.0, surfLipOpen, shoreSurf);
                     if (washThin > 0.001) lip = WashSurfTone(lip, strength, strength);
+                    // A TEAR IN A WHOLE CREST IS ONE THIN TONE (the beach, 12-25: dark spots with soft, burnt rims in the white
+                    // front). The tear is a smooth field, so the ladder above drew every hole as a ring of tones round bare
+                    // water. The crest's floor below (ShoreCrestUnderlay) closes such holes, but it stops at the least trace of
+                    // a bank, and the last metre of a plain beach reads one: four metres out it is still shallow. Below z of a
+                    // bank, a cell under the edge tone takes the thin tone at once, so the crest is white, edge and thin only.
+                    // Before the cuts and the lip's drain, which still open it, with hard edges. The same on the sand, which
+                    // reads the still line's bank: the lip there wears the same rings, and a hole on the still line would keep
+                    // its dark half. A real bank keeps its tears. z 0 = bit-exact. Twin: BeachSurfLookTests.TornLip.
+                    if (_SurfShoreLip.z > 0.0 && surfShore > 0.0 && surfBank < _SurfShoreLip.z && _SurfLipTones.y > 0.0
+                        && _SurfBeatStrength > 0.001 && washLip > 0.0 && washLip >= _ShoreFoamCut && lip < strength * saturate(_ShoreFoamEdgeTone))
+                        lip = strength * min(saturate(_ShoreFoamEdgeTone), saturate(_SurfLipTones.w));
+                    // Only limit the thrown white, never refill a tear or cut the swept sheet underneath.
+                    // Twin: WaterSurface.ShoreSurfLipTone01. Zero back cut leaves the original lip intact.
+                    if (_SurfLipTones.y > 0.0 && _SurfShoreOpen.y > 0.0 && shoreSurf > 0.0 && depth > 0.0)
+                    {
+                        // A partial tap can hold the entire lip white where it meets the old foam.
+                        // Protect the outer tap through the lip centre. Across the next quarter of the lip
+                        // let its back take the same cut even where the marched distance drops to zero.
+                        // Twins: ShoreSurfJoinBack01 and ShoreSurfJoinTrail01.
+                        if (_SurfJoin.w > 0.0 && surfJoinStep > 0.0)
+                        {
+                            float stepM = max(_BreakerParams.x, 0.05);
+                            float trailing = saturate(4.0 * (surfLipBehind - 0.5));
+                            float surfJoinBack = saturate(_SurfJoin.w) * surfJoinStep * saturate(surfShoreX / stepM)
+                                               * max(saturate(2.0 * ageM / stepM), trailing);
+                            surfLipTrail = max(surfLipTrail, surfJoinBack);
+                        }
+                        float whiteCut = lerp(saturate(_SurfLipTones.x), saturate(_SurfLipTones.y), surfLipTrail);
+                        if (surfBankWhite > 0.0) whiteCut = max(whiteCut, surfBankWhite);
+                        float edgeTone = saturate(_ShoreFoamEdgeTone);
+                        float lipTone = surfOpenField >= whiteCut ? 1.0
+                                      : surfOpenField >= whiteCut - saturate(_SurfLipTones.z) ? edgeTone
+                                      : min(edgeTone, saturate(_SurfLipTones.w));
+                        lip = min(lip, strength * lerp(1.0, lipTone, shoreSurf));
+                    }
+                    // The projected lip misses the water's trail cut. As the crest passes, its signed
+                    // distance falls and surfLipBehind rises even before the swept sheet clock resets.
+                    // Carry the cut across the still line only as the last lip fades after a reset.
+                    // Twins: WaterSurface.ShoreSurfLipRelease01 and ShoreSurfSandLip01.
+                    // The sand's cut used to begin on the still line itself while the wave ran in, so the solid white
+                    // ended on that one level contour: a ruled line. Let the cut reach out over the water, whole at the
+                    // still line (the join is unmoved) and gone lipStandM metres out, a different reach on each stretch
+                    // (WashLipLobes). It is longest under the lip's front and closes in behind it. _SurfEdgeBend.x 0 or
+                    // _WashLipLobes.x 0 = no reach, bit for bit. Twins: ShoreSurfLipStandM and ShoreSurfLipStand01.
+                    float lipStandM = 0.0;
+                    if (lipStand01 > 0.0 && depth > 0.0 && _WashDrainPatches.y > 0.0 && _SurfShoreOpen.y > 0.0
+                        && _SurfShoreAge.x > 0.0)
+                        lipStandM = 2.0 * _SurfEdgeBend.x * lipStand01 * (1.5 - surfLipBehind);
+                    if (_SurfLipDrain.x > 0.0 && lip > 0.0 && shoreSurf > 0.0 && _SurfBeatStrength > 0.001
+                        && _WashDrainPatches.z > 0.0 && (depth <= 0.0 || (lipOnly && surfShoreX < _SurfJoin.x
+                            && _WashDrainPatches.y > 0.0 && _SurfShoreOpen.y > 0.0 && _SurfShoreAge.x > 0.0)
+                            || surfShoreX < lipStandM))
+                    {
+                        float release = depth <= 0.0 ? 1.0 : smoothstep(0.0, _SurfSheetBuildSeconds, leftFoamAgeS)
+                                      * (1.0 - smoothstep(0.0, _SurfJoin.x, surfShoreX));
+                        float bareShare = release;
+                        // The larger of the two, so nothing jumps as the crest resets and the last carry takes over. The bare
+                        // cut gives way sooner than the thin tones: it notches the edge, it opens no dark spots behind it.
+                        if (lipStandM > 0.0 && surfShoreX < lipStandM)
+                        {
+                            float stand = 1.0 - smoothstep(0.0, lipStandM, surfShoreX);
+                            release = max(lipOnly ? release : 0.0, stand);
+                            bareShare = max(lipOnly ? bareShare : 0.0, stand * stand);
+                        }
+                        float drainSample = depth <= 0.0 ? WashDrainField(worldXY, t) : drainField;
+                        float cut = _SurfLipDrain.x + max(_SurfLipDrain.y, 0.0) * surfLipBehind
+                                  + max(_SurfLipDrain.z, 0.0) * washBeach;
+                        float edge = saturate(_SurfLipDrain.w);
+                        float sandTone = release < 1.0 && drainSample >= release ? 1.0
+                                       : drainSample < bareShare * cut ? 0.0
+                                       : drainSample < release * (cut + saturate(_SurfLipTones.z))
+                                       ? min(edge, saturate(_SurfLipTones.w)) : edge;
+                        lip = min(lip, strength * sandTone);
+                    }
+                    // Hold a thin tone inside the crest where the break and the openings both cut out.
+                    // Use the same sheet as the visible lip. Leave its fading back and bank tears alone.
+                    // Twin: ShoreCrestUnderlay.
+                    if (_SurfContrast.w > 0.0 && surfShore > 0.0 && surfBank <= 0.0 && _SurfLipTones.y > 0.0
+                        && _SurfBeatStrength > 0.001 && washLip > 0.0 && washLip >= _ShoreFoamCut)
+                    {
+                        lip = max(lip, strength * saturate(_SurfContrast.w) * saturate(_SurfLipTones.w));
+                        // Give the moving crest a solid body. Keep its white cut, banks and sand carry intact.
+                        // Twin: WaterSurface.ShoreArrivalLip.
+                        if (_SurfArrivalCover > 0.0 && lipTravel > 0.0 && surfShoreX >= _SurfJoin.x)
+                        {
+                            // As the body approaches the edge tone, keep a step up to the torn rim.
+                            float body = saturate(_SurfArrivalCover);
+                            float rim = body + saturate(_ShoreFoamEdgeTone) - saturate(_SurfLipTones.w);
+                            if (lip >= strength * saturate(_ShoreFoamEdgeTone))
+                                body = max(body, min(rim, saturate(_WashMaxCover)));
+                            lip = max(lip, strength * body);
+                        }
+                    }
+                    // Let old foam through the back of the travelling lip across the first march step.
+                    // The drain patches choose where the white ends. Keep the leading edge and sand intact.
+                    // Twins: ShoreOverlapCut01 and ShoreOverlapLip. The reach matches ShoreResidueReachM below.
+                    if (_SurfOverlap.x > 0.0 && surfJoinStep > 0.0 && lip > 0.0 && lipTravel > 0.0
+                        && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && _SurfShoreAge.x > 0.0)
+                    {
+                        float trail = smoothstep(_SurfOverlap.y, max(_SurfOverlap.z, _SurfOverlap.y + 1e-3), surfLipBehind);
+                        float water = smoothstep(0.0, max(_BreakerParams.x, 0.05), surfShoreX);
+                        float cut = saturate(_SurfOverlap.x * surfJoinStep * trail * surfBore * water);
+                        if (drainField < cut && _SurfShoreResidue.z > 0.0 && _SurfShoreLook > 0.0)
+                        {
+                            float reach = _SurfShoreResidue.z * saturate(_SurfJoin.z) * surfJoinStep * surfOpenField;
+                            float2 depositXY = worldXY - groundDir * (reach * saturate(_SurfShoreLook));
+                            overlapCover = WashResidueCoverage(depositXY, overlapFresh);
+                            float deposited = ShoreDepositShare01(overlapFresh);
+                            if (overlapCover >= saturate(_WakeFoamStrength) * saturate(_ShoreFoamEdgeCut) && drainField < cut * deposited)
+                                lip = min(lip, strength * (deposited >= 0.5 ? 0.0 : saturate(_SurfLipTones.w))); // Fixed midpoint of the freshness share, set by rounding to the nearest tone.
+                        }
+                    }
+                    lip *= brokenCover;
+                    lip *= crestKeep;   // the leading edge's bites, out of the crest alone
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);
                     col.a   = max(col.a, lip * _SurfLipColor.a);
@@ -8235,8 +10447,28 @@ Shader "HiddenHarbours/Water"
                     float washHeaviest = max(cover * _SurfColor.a, max(lip * _SurfLipColor.a, barrel * _SurfBarrelColor.a));
                     float washCapScale = washHeaviest > saturate(_WashMaxCover)
                                        ? saturate(_WashMaxCover) / max(washHeaviest, 1e-4) : 1.0;
+                    // The fresh lip may be brighter than the cap: up to _SurfShoreAge.z by how fresh the shore surf is.
+                    // z 0 (or no fresh surf) = the cap above, bit-exact. Twin: WaterSurface.ShoreSurfFreshCap.
+                    if (_SurfShoreAge.z > 0.0 && surfFresh * shoreSurf > 0.0)
+                    {
+                        float freshCap = lerp(saturate(_WashMaxCover), max(saturate(_SurfShoreAge.z), saturate(_WashMaxCover)),
+                                              saturate(surfFresh * shoreSurf));
+                        washCapScale = washHeaviest > freshCap ? freshCap / max(washHeaviest, 1e-4) : 1.0;
+                    }
+                    // The travelling lip can still be white after the swept sheet starts ageing.
+                    // Lift only its surviving top tone. Twin: ShoreCrestCapScale.
+                    if (_SurfContrast.z > 0.0 && lipTravel > 0.0 && surfShore > 0.0 && surfBank <= 0.0
+                        && lip >= strength && lip * _SurfLipColor.a > 0.0)
+                    {
+                        // Let the brightest patches meet the sand at different points on the join.
+                        float cut = saturate(_ShoreFoamCut - surfShoreX / max(_SurfJoin.x, 1e-3));
+                        if (surfOpenField >= cut)
+                            washCapScale = max(washCapScale, saturate(_SurfContrast.z / max(washHeaviest, 1e-4)));
+                    }
                     // v8: the shore surf in the water wears the same cap, so the sea reads through its foam too.
+                    col.rgb = lerp(washUnder, col.rgb, raftKeep);
                     col.rgb = lerp(washUnder, col.rgb, lerp(1.0, washCapScale, max(washBeach, shoreSurf)));
+                    surfJoinLip = lip * _SurfLipColor.a * lerp(1.0, washCapScale, max(washBeach, shoreSurf));
                 }
                 // THE WASH'S LEADING LINE: the one foam stroke on the run-up's edge, in the fringe's colour.
                 // THE LIP IS THE ONE FOAM (the owner's ruling of 11-19: one foam look): with a lip age published
@@ -8245,6 +10477,42 @@ Shader "HiddenHarbours/Water"
                 // length, whole as the wash runs up and torn as it draws back, and it takes the one colour walk
                 // (FoamAgedColor at the shore line's strength), so it is lit like the foam beside it. Both 0 =
                 // the solid line in _FoamColor, bit-exact. Twin: BreakerMath.WashLipAge01.
+                // A straight beach has equal heights along the tangent, even on a steep slope.
+                // Where the contour turns away, thin the stroke and drop the sharpest tips.
+                // Only the line already drawn can lose cover. Twin: WaterSurface.WashBendCap01.
+                float washBendCap = 1.0;
+                if (_WashBend.x > 0.0 && washLine > 0.0)
+                {
+                    float2 along = float2(-groundDir.y, groundDir.x) * _WashBend.x;
+                    float leftRise = abs(SeabedElevation(worldXY + warp - along) - elevation);
+                    float rightRise = abs(SeabedElevation(worldXY + warp + along) - elevation);
+                    float turn = max(leftRise, rightRise) / max(_WashBend.x * max(shoreSlope, saturate(_ShoreSlopeFloor)), 1e-3);
+                    washBendCap = turn < _WashBend.y ? 1.0 : turn < _WashBend.z ? saturate(_WashBend.w) : 0.0;
+                    // Peel the seaward side off the stroke as it approaches a tight bend.
+                    if (_SurfBankTaper.w > 0.0 && washBendCap > 0.0 && _WashBend.z > _SurfBankTaper.w)
+                    {
+                        // Look one more span along the tangent on either side for an approaching corner.
+                        float farLeft = abs(SeabedElevation(worldXY + warp - 2.0 * along) - elevation);
+                        float farRight = abs(SeabedElevation(worldXY + warp + 2.0 * along) - elevation);
+                        float farTurn = max(farLeft, farRight) / max(2.0 * _WashBend.x * max(shoreSlope, saturate(_ShoreSlopeFloor)), 1e-3);
+                        float remaining = saturate((_WashBend.z - max(turn, farTurn)) / (_WashBend.z - _SurfBankTaper.w));
+                        if (remaining < 1.0)
+                        {
+                            if (washAcross >= remaining) washBendCap = 0.0;
+                            else if (washAcross >= remaining * remaining) washBendCap = min(washBendCap, saturate(_ShoreFoamEdgeTone));
+                        }
+                    }
+                    washLine = min(washLine, washBendCap);
+                }
+                // Keep short white cores inside the surviving stroke. The cut rises across
+                // the line so each end tapers. Use the live wash here, never on the dry sand.
+                bool highWhite = false;
+                if (highWash > 0.0 && washLine > 0.0 && washLipSheet && _WashHighWater.w > 0.0)
+                {
+                    // Take the mean of the fixed sand patch and the live drain field.
+                    float contact = 0.5 * (sandPatch + WashDrainField(worldXY, t));
+                    highWhite = contact >= lerp(1.0, _WashHighWater.w, highWash) + washAcross * _ShoreFoamEdgeCut;
+                }
                 float3 washLineColor = _FoamColor.rgb;
                 if (washLine > 0.0 && washLipSheet)
                 {
@@ -8260,16 +10528,20 @@ Shader "HiddenHarbours/Water"
                     washLipAge01 *= 1.0 - saturate(_ShoreThinEdge.z)
                                         * smoothstep(washLipInset, max(max(_ShoreThinEdge.y, 0.0), washLipInset + 1e-4), washEdgeQ)
                                         * (1.0 - saturate(boreEdgeBlend));
+                    if (highWhite) washLipAge01 = min(washLipAge01, saturate(_WakeFoamWhiteHold));
                     washLine = saturate(_WashLineOpacity)
                              * FoamSheetCover(FoamSheetTear(washOnSand, washLipLace, washLipAge01, 0.0), sheetBay);
+                    if (washBendCap < 1.0) washLine = min(washLine, washBendCap);
                     washLineColor = FoamAgedColor(washLipAge01, _FoamColor.rgb, _FoamSheetShore.x, col.rgb);
                 }
                 col.rgb = lerp(col.rgb, washLineColor, washLine);
                 col.a   = max(col.a, washLine);
                 if (leftFoamOnly)
                 {
-                    col.rgb = _SurfColor.rgb;
-                    col.a   = leftFoamA * _SurfColor.a;
+                    // In the film's bare row the next wave's sheet may already lie: keep the heavier of the two.
+                    float leftW = leftFoamA * _SurfColor.a;
+                    if (washEdgeQ < 0.0 || leftW >= col.a) { col.rgb = _SurfColor.rgb; col.a = leftW; }
+                    else leftFoamOnly = false;
                 }
                 else if (leftCarryA > 0.0)
                 {
@@ -8286,7 +10558,28 @@ Shader "HiddenHarbours/Water"
                 // ELONGATE into long thin streaks ALONG the wind (wind rows) instead of round speckle; it
                 // drifts WITH the body (the foam drift blend, not a counter-scroll); and it is preferentially
                 // placed on the swell CRESTS so the foam rides the rolling swell. All col.rgb-only dressing.
-                if (_Roughness > 0.01)
+                // Every cap below ends in saturate(dt): where the depth key is 0 none can draw, so none is worked out.
+                // NOR WHERE NONE CAN PASS THE SHEET. With the caps all in the one foam sheet (_FoamSheetCaps.x 1) a cap
+                // at or under its threshold draws exactly nothing. The most a whole cap can hand it is the wave gate
+                // times the depth key times capLift: the clumps raise it by a quarter of their strength at most, the
+                // sheet's amount scales it, and every other step only takes away. So a sea near glass, and the thin
+                // water at the edge, have no caps to work out at all.
+                bool capsAllSheet = _FoamSheetCaps.x >= 1.0;
+                float capLift = (1.0 + 0.25 * saturate(_FoamClumpStrength)) * max(_FoamSheetCaps.y, 0.0);
+                float capMost = smoothstep(_WhitecapOnsetAmp * 0.1, max(_WhitecapOnsetAmp, 1e-3), _WaveFieldParams.z)
+                              * saturate(dt) * capLift;
+                bool capsDraw = _Roughness > 0.01 && dt > 0.0
+                             && (!trainsLive || !capsAllSheet || capMost > saturate(_WakeFoamThreshold));
+                // THE PINCH IS ASKED FIRST. A wind at or under _CapCrest.z breaks no crest (`on` is 0 in CapOnCrest and
+                // CapLip), which leaves the pinch foam alone: where that is too faint too, the rest is not worked out.
+                float capPinch = 0.0;
+                [branch] if (capsDraw && trainsLive && _FoamConvergenceStrength > 0.001)
+                    capPinch = WavePinch01(worldXY, waveFreqScale, waveFetchFactors)
+                             * saturate(_FoamConvergenceStrength);
+                capsDraw = capsDraw && (!trainsLive || !capsAllSheet || _CapCrest.x < 1.0
+                                        || saturate(_Roughness) > _CapCrest.z
+                                        || capPinch * capMost > saturate(_WakeFoamThreshold));
+                [branch] if (capsDraw)
                 {
                     // wind-aligned anisotropic basis: keep the along-wind axis, COMPRESS the cross-wind axis
                     // by _FoamStreakStretch so a round noise cell reads as a streak stretched down the wind.
@@ -8346,9 +10639,14 @@ Shader "HiddenHarbours/Water"
                     // IS the whitecap lattice the owner saw. See the property's note — the sheet is 4x the
                     // old tile in each axis at 1/4 the scale, so the mark's size, coverage and pixel grid are
                     // unchanged and only the periodicity is gone. Untiling never fixed this and never could.
-                    half4 capSample = UntileSampleW(TEXTURE2D_ARGS(_WhitecapTex, sampler_WhitecapTex),
-                                          worldXY, _WhitecapTexScale, capDrift, _UntileStrength);
-                    float capPat = max(capSample.a, dot(capSample.rgb, float3(0.299, 0.587, 0.114)));
+                    // Read only while its strength is up: at 0 both paths below lerp it away whole.
+                    float capPat = 0.0;
+                    [branch] if (_WhitecapTexStrength != 0.0)
+                    {
+                        half4 capSample = UntileSampleW(TEXTURE2D_ARGS(_WhitecapTex, sampler_WhitecapTex),
+                                              worldXY, _WhitecapTexScale, capDrift, _UntileStrength);
+                        capPat = max(capSample.a, dot(capSample.rgb, float3(0.299, 0.587, 0.114)));
+                    }
                 #endif
                     // SWELL-CREST GATE: lift the caps toward the swell crests so the foam rides the swell
                     // instead of speckling evenly. _FoamCrestGate dials it (0 = even, 1 = crest-only). With
@@ -8359,32 +10657,6 @@ Shader "HiddenHarbours/Water"
                     // peak opacity ceiling for a NEWBORN cap (replaces the old hard 0.6); the milky residual
                     // sits below it.
                     float capPeak = saturate(_WhitecapPeakDensity);
-
-                    // ---- FOAM CLUMPING (owner mandate: rafts + windrows, not an even sprinkle) ----------------
-                    // A second, much BROADER and SLOWER evolving field REDISTRIBUTES the cap coverage so the
-                    // foam gathers into patches with bare water between, instead of speckling uniformly. It is
-                    // stretched along the WIND like the caps (windrows are wind-aligned lanes) and sampled on
-                    // the same drifted coord (wp = worldXY + capDrift) so the rafts TRAVEL with the foam and
-                    // reorient as the weather wanders. Evolves at 0.35x the foam boil rate — big rafts morph
-                    // slower than the flecks riding them (a documented shaping constant, like the lifecycle's
-                    // band edges). Reuses EvolvingField + Pixelize: no new noise machinery, pixel-art faithful
-                    // (§3). col.rgb/col.a foam dressing ONLY — never depth/clip()/dt/_WaterLevel/the sim
-                    // (P1 integrity, CLAUDE.md rule 5). _FoamClumpStrength = 0 is an EXACT passthrough.
-                    float clumpGate = 1.0;
-                    if (_FoamClumpStrength > 0.001)
-                    {
-                        float2 clumpAniso = float2(dot(wp, wdir), dot(wp, wperp) * max(_FoamClumpStretch, 1.0));
-                        float clumpField = EvolvingField(clumpAniso, float2(0, 0), max(_FoamClumpScale, 1e-4),
-                                                         _FoamEvolveSpeed * 0.35, t);
-                        // A soft patch mask around the evolving field's midline (its values centre on ~0.5, so
-                        // the 0.35..0.65 band yields roughly half patch coverage at full strength): high field
-                        // = a foam raft, low field = the clear lane between windrows.
-                        float patch = smoothstep(0.35, 0.65, clumpField);
-                        // REDISTRIBUTE rather than merely thin: in-patch coverage lifts x1.25 (denser hearts —
-                        // the caller saturates), between-patch coverage falls toward bare water, the whole gate
-                        // dialed by the master strength so 0 = today's even sprinkle.
-                        clumpGate = lerp(1.0, patch * 1.25, saturate(_FoamClumpStrength));
-                    }
 
                     float capOpacity;
                     // 0 = a fresh break (white), 1 = milky residual (walked toward the palette's blues).
@@ -8454,26 +10726,80 @@ Shader "HiddenHarbours/Water"
                         // unreachable and the composite below is BIT-IDENTICAL to the pre-#3 line
                         // (same left-to-right multiply order).
                         float lifecyclePart = saturate(max(solidPart, milkyPart)) * crestGate;
+                        // CAPS ON EACH WAVE'S OWN CREST (_CapCrest): the main foam offshore, REPLACING the envelope
+                        // lifecycle above at full share. That lifecycle asked for a near-envelope crest and drew
+                        // mostly old residual, which the one-foam walk ends on the water's own colour, so no cap was
+                        // seen at Moderate or in a storm. Not under crestGate, which reads the same summed envelope.
+                        // Share 0 skips it, bit-exact.
+                        [branch] if (_CapCrest.x > 0.0)
+                        {
+                            float ccCover, ccAge, ccCrest, ccFace, ccLocalAmp;
+                            float2 ccDir;
+                            // the crest of the steep waves (WaveCapCrest), and caps only where the sea HERE is big
+                            // enough to break: past CAP_LOCAL_LO of the onset amplitude, whole by CAP_LOCAL_HI (a
+                            // short threshold, not a fade: a faint cap is eaten by the sheet), so a sheltered
+                            // corner's small waves stay uncapped however hard it blows
+                            WaveCapCrest(Pixelize(worldXY), waveFreqScale, waveFetchFactors,
+                                         ccCrest, ccFace, ccLocalAmp, ccDir);
+                            // BROKEN CRESTS (_CapCrestBreak): one train's crest is a long line, and caps torn
+                            // along it still read as one. A slow noise y metres across, drifting with the foam,
+                            // lowers the crest by up to x where it is high, so the caps come in uneven runs with
+                            // clear water between. x = 0 skips this, bit-exact.
+                            [branch] if (_CapCrestBreak.x > 0.0)
+                                ccCrest -= _CapCrestBreak.x * smoothstep(CAP_BREAK_LO, CAP_BREAK_HI,
+                                    FoamValueNoise(wp / max(_CapCrestBreak.y, 1e-3) + CAP_BREAK_SEED));
+                            // SHORT SECTIONS BETWEEN (_CapCrestLift; twin: WhitecapCrestMath.CrestLifted): a moderate
+                            // sea's caps all followed the big crests, so some moments showed almost none. Small
+                            // patches y metres across, past z of a second slow noise riding with the foam, raise
+                            // the crest by up to x, so a lower crest breaks in a short separate section; the lift
+                            // fades out toward a storm, which has its own count. In a lull between wave groups the
+                            // local height kept every cap shut, so inside a patch w of the onset height is added to
+                            // the local height too. x 0 skips it, bit-exact.
+                            float ccLiftPatch = 0.0;
+                            [branch] if (_CapCrestLift.x > 0.0 && saturate(_Roughness) < max(_CapCrest.w, _CapCrest.z + 1e-3))
+                            {
+                                ccLiftPatch = (1.0 - smoothstep(_CapCrest.z, max(_CapCrest.w, _CapCrest.z + 1e-3), saturate(_Roughness)))
+                                            * smoothstep(saturate(_CapCrestLift.z), 1.0,
+                                                         FoamValueNoise(wp / max(_CapCrestLift.y, 1e-3) + CAP_BREAK_SEED * 2.3));
+                                ccCrest += _CapCrestLift.x * ccLiftPatch;
+                                ccLocalAmp += _CapCrestLift.w * _WhitecapOnsetAmp * ccLiftPatch;
+                            }
+                            CapOnCrest(saturate(ccCrest), ccFace,
+                                       capField, capSoft, saturate(_Roughness), ccCover, ccAge);
+                            // CREST LIPS (_CapLip): the same crest, torn by a field laid along it (CapLip's note).
+                            // Share 0 skips it, bit-exact.
+                            [branch] if (_CapLip.x > 0.0)
+                            {
+                                float2 lipAcross = normalize(ccDir + float2(1e-5, 0.0));
+                                float2 lipAlong = float2(-lipAcross.y, lipAcross.x);
+                                float lipField = EvolvingField(
+                                    float2(dot(wp, lipAlong) / max(_CapLip.y, 1.0), dot(wp, lipAcross)), float2(0, 0),
+                                    BandFreq(_NoiseScale) * 3.0 * _FoamBlobScale * max(_CapLip.z, 1e-3), _FoamEvolveSpeed, t);
+                                // Trade some cross-cutting wind streaks for narrow strands along the crest.
+                                // The wind bends them across the lip. Its tear leaves shorter tips as the field
+                                // falls away (WhitecapCrestMath.TipStrandUV / StrandField). x 0 keeps pass 7.
+                                [branch] if (_CapTipStrands.x > 0.0)
+                                {
+                                    float2 strandUV = float2(dot(wp, lipAlong), dot(wp, lipAcross))
+                                                    * max(_PixelsPerUnit, 1.0) / max(_CapTipStrands.yz, 1.0);
+                                    strandUV.y += capField;
+                                    float strand = FoamValueNoise(strandUV);
+                                    lipField += _CapTipStrands.x * (strand - capField + _CapTipStrands.w);
+                                }
+                                float lipCover, lipAge;
+                                CapLip(saturate(ccCrest), ccFace, lipField, capField, capSoft, saturate(_Roughness),
+                                       lipCover, lipAge);
+                                ccCover = lerp(ccCover, lipCover, saturate(_CapLip.x));
+                                ccAge = lerp(ccAge, lipAge, saturate(_CapLip.x));
+                            }
+                            ccCover *= smoothstep(_WhitecapOnsetAmp * CAP_LOCAL_LO,
+                                                  max(_WhitecapOnsetAmp * CAP_LOCAL_HI, 1e-3), ccLocalAmp);
+                            capAge01 = lerp(capAge01, ccAge, saturate(_CapCrest.x));
+                            lifecyclePart = lerp(lifecyclePart, ccCover, saturate(_CapCrest.x));
+                        }
                         if (_FoamConvergenceStrength > 0.001)
                         {
-                            float fe = max(_FoamConvergenceStep, 1e-3);
-                            float chpx, chmx, chpy, chmy, ccrF, cprF;
-                            float2 cspx, csmx, cspy, csmy;
-                            WaveFieldSample(Pixelize(worldXY + float2(fe, 0.0)), waveFreqScale, waveFetchFactors,
-                                            chpx, cspx, ccrF, cprF);
-                            WaveFieldSample(Pixelize(worldXY - float2(fe, 0.0)), waveFreqScale, waveFetchFactors,
-                                            chmx, csmx, ccrF, cprF);
-                            WaveFieldSample(Pixelize(worldXY + float2(0.0, fe)), waveFreqScale, waveFetchFactors,
-                                            chpy, cspy, ccrF, cprF);
-                            WaveFieldSample(Pixelize(worldXY - float2(0.0, fe)), waveFreqScale, waveFetchFactors,
-                                            chmy, csmy, ccrF, cprF);
-                            // central differences of the ANALYTIC slope -> the second derivatives
-                            // (hxy averaged from its two estimates — symmetric by construction).
-                            float convHxx = (cspx.x - csmx.x) / (2.0 * fe);
-                            float convHyy = (cspy.y - csmy.y) / (2.0 * fe);
-                            float convHxy = ((cspx.y - csmx.y) + (cspy.x - csmy.x)) / (4.0 * fe);
-                            float conv = ConvergenceGate(convHxx, convHyy, convHxy, _FoamConvergencePinch)
-                                       * saturate(_FoamConvergenceStrength);
+                            float conv = capPinch;   // taken before the block
                             float convPart = capMilkyT * conv;
                             // THE ONE FOAM SHEET (2026-11-19): the pinch says WHERE and HOW MUCH; its texture is
                             // the sheet's lace (the caps' sheet step below tears it), not the cap field's own
@@ -8514,6 +10840,36 @@ Shader "HiddenHarbours/Water"
                         float capMilkyOpacity = capMask * lerp(0.45, capPeak, capDens); // milky residual (scales gently with sea-state)
                         capOpacity = saturate(max(capMilkyOpacity, capMask * capSolid));
                     }
+
+                    // The same bound for the cap that stands here: one that cannot pass the threshold even in the heart
+                    // of a clump draws nothing, so its clumps, its lace and its colour are not worked out.
+                    [branch] if (!capsAllSheet || capOpacity * capLift > saturate(_WakeFoamThreshold))
+                    {
+                    // ---- FOAM CLUMPING (owner mandate: rafts + windrows, not an even sprinkle) ----------------
+                    // A second, much BROADER and SLOWER evolving field REDISTRIBUTES the cap coverage so the
+                    // foam gathers into patches with bare water between, instead of speckling uniformly. It is
+                    // stretched along the WIND like the caps (windrows are wind-aligned lanes) and sampled on
+                    // the same drifted coord (wp = worldXY + capDrift) so the rafts TRAVEL with the foam and
+                    // reorient as the weather wanders. Evolves at 0.35x the foam boil rate — big rafts morph
+                    // slower than the flecks riding them (a documented shaping constant, like the lifecycle's
+                    // band edges). Reuses EvolvingField + Pixelize: no new noise machinery, pixel-art faithful
+                    // (§3). col.rgb/col.a foam dressing ONLY — never depth/clip()/dt/_WaterLevel/the sim
+                    // (P1 integrity, CLAUDE.md rule 5). _FoamClumpStrength = 0 is an EXACT passthrough.
+                    float clumpGate = 1.0;
+                    if (_FoamClumpStrength > 0.001)
+                    {
+                        float2 clumpAniso = float2(dot(wp, wdir), dot(wp, wperp) * max(_FoamClumpStretch, 1.0));
+                        float clumpField = EvolvingField(clumpAniso, float2(0, 0), max(_FoamClumpScale, 1e-4),
+                                                         _FoamEvolveSpeed * 0.35, t);
+                        // A soft patch mask around the evolving field's midline (its values centre on ~0.5, so
+                        // the 0.35..0.65 band yields roughly half patch coverage at full strength): high field
+                        // = a foam raft, low field = the clear lane between windrows.
+                        float patch = smoothstep(0.35, 0.65, clumpField);
+                        // REDISTRIBUTE rather than merely thin: in-patch coverage lifts x1.25 (denser hearts —
+                        // the caller saturates), between-patch coverage falls toward bare water, the whole gate
+                        // dialed by the master strength so 0 = today's even sprinkle.
+                        clumpGate = lerp(1.0, patch * 1.25, saturate(_FoamClumpStrength));
+                    }
                     // FOAM CLUMPING: gather the coverage into the rafts/windrows (both paths; see the gate
                     // above). The saturate bounds the x1.25 in-patch lift so the lerp below never overshoots.
                     // ---- the SEAM fades the caps (ADR 0023 §"Whitecap salience retune") -------------------
@@ -8553,6 +10909,7 @@ Shader "HiddenHarbours/Water"
                     // col.rgb, the lit water under the cap (W4-1 C2).
                     col.rgb = lerp(col.rgb, FoamAgedColor(capAge01, _FoamColor.rgb, _CapAgeStrength, col.rgb),
                                    capOpacity);
+                    }   // the cap that can pass the threshold
                 }
 
                 // ---- ADVECTED FOAM BUFFER (ADR 0027 #6): the wake, as a mark left on the sea ----------------
@@ -8579,20 +10936,133 @@ Shader "HiddenHarbours/Water"
                 // share the band itself is drawn by) now takes the residue's smooth read too; open water and a
                 // bar with water behind it (share 0) keep the point read, bit for bit.
                 float washZone = max(saturate(washOnSand), surfShore * saturate(washPresence));
+                // The one surf look reads the residue the same way: one shore language, no point-read slab on a bar.
+                // Only where a wave is breaking (or its wash still drains): surfLook is floored on ALL water, so without
+                // this weight every boat's trail offshore was drawn as thin beach residue, untorn and nearly invisible.
+                washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (drainRim ? 1.0 : surfBreaking));
+                // The breaker's outer shoulder: on a flat shore or a bar the share above falls back with the gate there, and
+                // the open-water lace came through at the full tone under one depth contour (a ruled line with bright teeth
+                // hanging from it). _SurfShoreResidue.w is the least share wherever a wave breaks, so the deposit thins out
+                // in its own edge tone. Keep it at 0.85: at 1 the deposit's own outer edge is the next ruled line. 0 = off.
+                washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (surfBreaking > 0.002 ? saturate(_SurfShoreResidue.w) : 0.0));
                 // v4: across the hand-off the open-water read is taken WITHOUT its Bayer, so the blend of the
                 // two reads never shows a checker (the owner's "screen door" band in the wash).
                 float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);
                 if (washZone > 0.001)
                 {
                     float washFresh;
-                    wakeFoam  = lerp(wakeFoam, WashResidueCoverage(worldXY, washFresh), washZone);
+                    bool joinResidue = (_SurfJoin.y > 0.0 || _SurfJoin.z > 0.0) && depth > 0.0
+                                    && surfBreaking > 0.002 && surfFrontAgeS < 1e3 && _SurfShoreOpen.y > 0.0;
+                    // Read both residue taps from the same place, up to one freshness footprint
+                    // seaward. Only the wash's drawing moves. Leave the wake read at worldXY.
+                    float2 residueXY = worldXY;
+                    if (joinResidue && surfJoinStep > 0.0 && _SurfShoreResidue.z > 0.0 && _SurfShoreLook > 0.0)
+                    {
+                        float reach = _SurfShoreResidue.z * saturate(_SurfJoin.z) * surfJoinStep * surfOpenField;
+                        residueXY -= groundDir * (reach * saturate(_SurfShoreLook));
+                        if (overlapCover >= 0.0)
+                        {
+                            washFresh = overlapFresh;
+                            wakeFoam = lerp(wakeFoam, overlapCover, washZone);
+                        }
+                        else
+                            wakeFoam = lerp(wakeFoam, WashResidueCoverage(residueXY, washFresh), washZone);
+                    }
+                    else if (drainRim && washZone == 1.0 && _SurfShoreLook > 0.0)
+                    {
+                        // The full tent sits exactly on the edge cut. Read it directly here:
+                        // lerp(wake, tent, 1) can round below that cut in stripes of wake lace.
+                        wakeFoam = WashResidueCoverage(worldXY, washFresh);
+                        if (wakeFoam > 0.0)
+                            surfOpenField = lerp(surfOpenField, WashDrainField(worldXY, t), saturate(_WashDrainPatches.y));
+                    }
+                    else
+                        wakeFoam  = lerp(wakeFoam, WashResidueCoverage(worldXY, washFresh), washZone);
                     wakeFresh = lerp(wakeFresh, washFresh, washZone);
+                    // Keep the join's original reach. Group the deposit's freshness and cuts
+                    // only after the tap, easing the extremes under freshly deposited foam.
+                    // Twins: ShoreDrainField01, ShoreDrainRimDepth and ShoreDrainCut.
+                    if (joinResidue && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && _SurfShoreAge.x > 0.0)
+                    {
+                        // The lip can pass before the sheet clock wraps. Keep a deposit in its
+                        // newest tone through that reset, releasing it over one freshness step.
+                        float deposited = ShoreDepositShare01(washFresh);
+                        float heldFresh = max(surfFresh, deposited) * surfBreaking * saturate(washFresh);
+                        float residueField = lerp(drainField, 0.5, heldFresh * saturate(_WashSurfEven));
+                        surfOpenField = lerp(surfOpenField, residueField, saturate(_WashDrainPatches.y));
+                    }
+                    // THE SHORE SURF'S OLDER FOAM (_SurfShoreResidue; each part 0 = untouched, bit-exact), under the
+                    // one surf look only: its freshness read broad (no lone fresh cell lifts a dot), its colour in
+                    // flat tones, and water opening through it on the surf's own field as it ages, before the tone
+                    // ladder below, so the openings are hard and the veil steps down into growing gaps.
+                    float residueLook = surfLook * saturate(_SurfShoreLook);
+                    if (_SurfShoreResidue.z > 0.0 && residueLook > 0.0)
+                        wakeFresh = lerp(wakeFresh, WashResidueFreshBroad(residueXY, _SurfShoreResidue.z), residueLook);
+                    // The broad tap can straddle bare water at the back of the lip. Let the local tent
+                    // hold fresh patches across it. Vary the age cut, never the output colour or clock.
+                    // Twins: ShoreResidueJoin01, ShoreResidueJoinCover and ShoreResidueReachM.
+                    if (joinResidue && _SurfShoreResidue.y >= 1.0 && wakeFoam > 0.0)
+                    {
+                        // The full tent lands exactly on the edge cut. Give it headroom on the same
+                        // churn so the wake lace's rounding cannot decide which cells survive.
+                        wakeFoam *= 1.0 + saturate(_SurfJoin.z) * surfOpenField * residueLook * surfBreaking;
+                        float held = lerp(wakeFresh, max(wakeFresh, washFresh), saturate(_SurfJoin.z));
+                        float varied = held + (surfOpenField - 0.5) * max(_SurfJoin.y, 0.0);
+                        // Where the broad read straddles bare water, carry the deposit's own freshness
+                        // into the hard tone cut. Older patches keep draining. Twin: ShoreOverlapFreshness.
+                        if (_SurfOverlap.w > 0.0 && surfJoinStep > 0.0)
+                            varied += max(washFresh - wakeFresh, 0.0) * _SurfOverlap.w * surfJoinStep * ShoreDepositShare01(washFresh);
+                        wakeFresh = lerp(wakeFresh, saturate(varied), residueLook * surfBreaking);
+                    }
+                    if (_SurfShoreResidue.y >= 1.0)
+                        wakeFresh = lerp(wakeFresh, floor(saturate(wakeFresh) * _SurfShoreResidue.y + 0.5) / _SurfShoreResidue.y,
+                                         residueLook);
+                    if (_SurfShoreResidue.x > 0.0 && _SurfShoreOpen.y > 0.0)
+                    {
+                        float residueThr = lerp(saturate(_SurfShoreOpen.x),
+                                                max(saturate(_SurfShoreResidue.x), saturate(_SurfShoreOpen.x)),
+                                                1.0 - saturate(wakeFresh));
+                        // Thin the outermost deposit through the sheet's old cut as the break
+                        // falls away. This keeps the clean tent from drawing a straight strip.
+                        if ((drainRim || joinResidue) && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0)
+                            residueThr = max(residueThr, saturate(_SurfShoreOpen.z) * (1.0 - surfBreaking) * saturate(_WashDrainPatches.y));
+                        wakeFoam *= lerp(1.0, step(residueThr, surfOpenField), residueLook);
+                    }
                     // THE ART GRID's tones on the wash's residue (owner ruling 2026-11-26): the blended
                     // coverage, relative to its own opacity ceiling, in flat tones chosen by a hard threshold.
                     // The residue's read itself stays smooth (its tent and its shape are untouched).
                     float washCeil = saturate(_WakeFoamStrength);
                     if (_ShoreFoamTones >= 0.5 && washCeil > 1e-4)
                         wakeFoam = ShoreToneHard(wakeFoam / washCeil) * washCeil;
+                    // Held freshness can leave the whole deposit in one tone. Use the original drain
+                    // patches to thin it before the lip tops up, without punching through to bare water.
+                    // Twin: ShoreDepositTone.
+                    if (_SurfContrast.x > 0.0 && joinResidue && surfShore > 0.0 && residueLook > 0.0
+                        && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && _SurfShoreAge.x > 0.0)
+                    {
+                        float cut = saturate(_SurfContrast.x) * surfShore * surfBreaking;
+                        if (drainField < cut) wakeFoam *= saturate(_SurfContrast.y);
+                        // Carry the crest's body tone into the first deposit tone. Keep its openings
+                        // and let the existing top-up join it to the lip. Twin: WaterSurface.ShoreArrivalWash.
+                        if (_SurfArrivalCover > 0.0 && wakeFoam > 0.0 && surfBank <= 0.0 && _SurfBeatStrength > 0.001
+                            && _SurfDepositStrength > 0.0)
+                        {
+                            // Release different patches through the newest half of the freshness interval.
+                            // The same cut feathers the two margins without a new shore-parallel seam.
+                            float hold = min(ShoreDepositShare01(washFresh), min(surfBreaking, surfShoreX / max(_SurfJoin.x, 1e-3)));
+                            if (hold >= 1.0 - 0.5 * drainField)
+                                wakeFoam = max(wakeFoam, min(washCeil, saturate(_SurfStrength) * saturate(_SurfArrivalCover)));
+                        }
+                    }
+                    // At the join the two tones describe one layer. Top the lip up to the residue's
+                    // coverage instead of doubling the white at its back. Twin: ShoreResidueOverLip.
+                    if (joinResidue && surfJoinStep > 0.0 && surfJoinLip > 0.0 && _SurfJoin.w > 0.0)
+                    {
+                        float topUp = saturate((wakeFoam - surfJoinLip) / max(1.0 - surfJoinLip, 1e-3));
+                        wakeFoam = lerp(wakeFoam, topUp, saturate(_SurfJoin.w) * residueLook);
+                    }
+                    // The deposited layer must not fill the same gaps back in.
+                    if (joinResidue || drainRim) wakeFoam *= raftKeep;
                 }
                 if (wakeFoam > 0.001)
                 {
@@ -8615,16 +11085,42 @@ Shader "HiddenHarbours/Water"
                 // age (_FoamSheetStorm.z: old foam, so they break into chains of lace patches) and its
                 // threshold and bands, and walks the one colour ramp at that age. _FoamSheetStorm.x = 0 is
                 // the older faint additive tint, bit-exact.
+                float contact, bowRipple;
+                hhSlowBowBreak = _SlowBowBreak;
+                float hullKeep = HullFootprintKeep(worldXY, _HullBreak.x, _SlowBow, contact, bowRipple);
+                // Break short facets of the existing wind lace against exposed hulls.
+                // Use the actual passing slope, never alter displacement or the sea state.
+                [branch] if (contact > 0.0 && _HullBreak.w > 0.0 && trainsLive)
+                {
+                    float lace = FoamSheetLace(worldXY);
+                    float face = dot(waveSlope, normalize(_WindDir.xy + float2(0, 1e-4)));
+                    float crest = lace + face * _HullBreak.z;
+                    float weight = contact * hullKeep * seaReach * _HullBreak.w;
+                    col.rgb *= 1.0 - weight * saturate(0.5 - crest);
+                    col.rgb = lerp(col.rgb, _FoamColor.rgb, weight * smoothstep(_HullBreak.y, 1.0, crest));
+                }
                 if (_FoamSheetStorm.x <= 0.001)
-                    col.rgb += StormFoamLanes(worldXY, dt, t);
+                    col.rgb += StormFoamLanes(worldXY, dt, t) * hullKeep;
                 else
                 {
-                    float stormAmount = StormFoamLaneAmount(worldXY, dt, t);
+                    float stormAmount = StormFoamLaneAmount(worldXY, dt, t) * hullKeep;
                     float stormJoin = saturate(_FoamSheetStorm.x);
                     col.rgb += _FoamColor.rgb * stormAmount * 0.25 * (1.0 - stormJoin);
-                    if (stormAmount > 0.0)
+                    [branch] if (stormAmount * _FoamSheetStorm.y > saturate(_WakeFoamThreshold))   // under it the sheet draws nothing
                     {
                         float stormAge01 = saturate(_FoamSheetStorm.z);
+                        // the trimmed lanes' ages spread by z: a piece's thick heart younger, its tapered ends
+                        // older, so the streaks walk the one foam's tones instead of one grey (share 0: exact)
+                        [branch] if (_StormLaneVary.x > 0.0)
+                            stormAge01 = lerp(stormAge01, saturate(stormAge01 + _StormLaneVary.z
+                                              * (0.5 - saturate(stormAmount * _FoamSheetStorm.y))), saturate(_StormLaneVary.x));
+                        // LANES AGE ON THE WATER (_StormLaneAge; twin: StormFoamLaneMath.Aged): a piece's heart
+                        // stayed young, so it slid along as one pale lens that never changed. A slow field, y metres
+                        // across and changing z times the foam's boil, adds up to x to its age as it travels, so
+                        // the sheet's age tear opens it and the walk fades it, part by part. x 0 skips it, bit-exact.
+                        [branch] if (_StormLaneAge.x > 0.0)
+                            stormAge01 = saturate(stormAge01 + _StormLaneAge.x * EvolvingField(worldXY, float2(0, 0),
+                                                  1.0 / max(_StormLaneAge.y, 1e-3), _FoamEvolveSpeed * _StormLaneAge.z, t));
                         float stormSheet = FoamSheetCover(FoamSheetTear(saturate(stormAmount * _FoamSheetStorm.y),
                                                                         FoamSheetLace(worldXY), stormAge01, 0.0), sheetBay);
                         float3 stormFoam = FoamAgedColor(stormAge01, _FoamColor.rgb, stormJoin, col.rgb);
@@ -8665,9 +11161,62 @@ Shader "HiddenHarbours/Water"
                 float3 waterAlbedo = col.rgb;
 
                 col.rgb = PaletteGrade(col.rgb, dayNightLuma);
+
+                // OPEN-SEA SWELL FACE EDGE (WaterRipple.FaceEdgeDelta). At the near-black cutoff of
+                // PaletteScaleToLuma a ripple can switch the whole floor from grey to saturated blue.
+                // Cross that colour gap in flat steps on the broad face. Keep the ripple's value,
+                // the palette anchors and the deep centre. No change to the shared grade or albedo.
+                // Keep dusk and dawn exact. Fade with the existing sky weight as the sun climbs.
+                [branch] if (_SwellFaceEdge.x > 0.0 && lowSun < 1.0 && trainsLive && _SwellFaceShade > 0.001
+                            && _Chop > srLo && _Chop < _FaceRead.z && _SunElevation > _NightSunCutoff
+                            && dt >= 1.0 && swellKeep >= 1.0 && wakeFoam <= 0.001)
+                {
+                    float faceLuma = PaletteLuma(waterAlbedo);
+                    float faceFloor = PaletteValueFloorDayNight(_PaletteValueFloor, dayNightLuma, _PaletteNightFloor);
+                    float faceSteps = max(1.0, floor(_SwellFaceEdge.z + 0.5));
+                    float broad = faceLuma - 1e-4 - faceRipple * saturate(_SwellFaceEdge.w);
+                    float share = saturate(0.5 + 0.5 * broad / max(_SwellFaceEdge.y, 1e-5));
+                    float change = floor(share * faceSteps + 0.5) / faceSteps - (faceLuma > 1e-4 ? 1.0 : 0.0);
+                    if (change != 0.0 && faceLuma < faceFloor)
+                    {
+                        // Solve the saturation cap for the length of the colour vector at the floor.
+                        // The difference from grey has zero luma, so neither value nor anchor moves.
+                        float3 hue = waterAlbedo - faceLuma;
+                        float hiHue = max(hue.r, max(hue.g, hue.b));
+                        float loHue = min(hue.r, min(hue.g, hue.b));
+                        float cap = saturate(_PaletteSatCap);
+                        float gain = min(1.0 / max(faceLuma, 1e-4), cap / max((1.0 - cap) * hiHue - loHue, 1e-6));
+                        col.rgb += hue * (gain * faceFloor * change * saturate(_SwellFaceEdge.x) * (1.0 - lowSun)
+                                          * saturate(_PaletteGradeStrength) * (1.0 - saturate(_PalettePullStrength)));
+                    }
+                }
+
+                // Very quiet facets between piles. Carry the art grid with the same
+                // surface clock as the wind patches. Preserve the silty hue and shade.
+                [branch] if (_ShelteredGrain.x > 0.0 && _Chop < _ShelteredGrain.w && seaReach > 0.0)
+                {
+                    float2 drift = normalize(_WindDir.xy + float2(1e-4, 0)) * (_RippleSpeed * t);
+                    float2 p = (Pixelize(worldXY) - drift) * _ShelteredGrain.y;
+                    p.y *= _ShelteredGrain.z;
+                    float body = FoamValueNoise(p);
+                    float flick = FoamValueNoise(p * _ShelteredGrain.z + body);
+                    float quiet = 1.0 - smoothstep(0.0, max(_ShelteredGrain.w, 1e-4), _Chop);
+                    col.rgb *= 1.0 + _ShelteredGrain.x * quiet * seaReach
+                              * (step(1.25, body + flick) - step(body + flick, 0.75));   // three flat tones on the art grid
+                }
+
                 // Her waves' low-light share (see REAL WAVES FROM HULLS): after the grade, so the dusk
                 // value floor cannot flatten it. Exactly 0, and so a no-op, at noon or with no cycle.
                 col.rgb *= 1.0 + hullWaveLowLight * lowSunDilute;
+                // A little contrast after the grade, which otherwise flattens
+                // the low crests at noon. The existing fast wake is untouched.
+                [branch] if (bowRipple > 0.0)
+                {
+                    // Torn into separate flat pieces by the sea's own lace, never one drawn line.
+                    float bowMark = bowRipple * FoamSheetLace(worldXY / 1.5);
+                    float bowTone = (step(0.46, bowMark) + step(0.60, bowMark)) * 0.5;
+                    col.rgb = lerp(col.rgb, _FoamColor.rgb, bowTone * _SlowBow.w * seaReach * lowSunDilute);
+                }
                 // LOW SUN: the sea keeps its own hue under the coloured light (see the LOW SUN header). After
                 // the grade, so the rail's ceiling cannot clip the held channels. Exactly 1 at weight 0.
                 // WARM LIGHT: above the window the sea keeps _WarmLight.x of its hue the same way; the two
@@ -8745,86 +11294,63 @@ Shader "HiddenHarbours/Water"
                 // (hull planking, a tree, a wharf pile) are NOT light and stay pre-grade, dimming with the
                 // sea — that split is `post` vs `pre` from ObjectReflection, and it is 0 here by day because
                 // the compensation factor is ~1 then and the whole sample lands in `pre`.
-                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainRings(worldXY, dt, t);
+                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainSpecks(worldXY, dt, t, seaReach);
                 col.rgb += (dnSum > 1e-3)
                     ? lightContent / max(_DayNightTint.rgb,
                                          float3(DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL))
                     : lightContent;
 
+                // Only the water receives this colour. An opaque sprite in front of it takes
+                // the original shade. Cancel the later shadow at its actual screen pixel and
+                // leave a lighter one on the caustic map's art cell. Both masks multiply on
+                // overlap, so cap each at one crown to match the visible pass's stencil.
+                // The still map includes a brook above the ebb. Below spring high water
+                // keep its own cast tone, independent of pond weather and column relief.
+                // At zero reach the warp is zero and depth + elevation is the still level.
+                bool creekShade = _CreekShadowKeep > 0.0 && _CreekBankLevel > 0.0 && depth + elevation <= _CreekBankLevel;
+                [branch]
+                if ((_HHPondShadow.w > 0.0 || (creekShade && _HHPondShadow.r > 0.0)) && seaReach == 0.0 &&
+                    depth > 0.0 && _HHCausticShadowRect.z > 0.0 && depth > (_WaterLevel - elevation))
+                {
+                    float2 cell = floor(worldXY * artPpu) - _HHCausticShadowRect.xy;
+                    uint width, height;
+                    _HHPondScreen.GetDimensions(width, height);
+                    if (all(cell >= 0.0) && all(cell < _HHCausticShadowRect.zw) && all(uint2(width, height) == uint2(_ScreenParams.xy)))
+                    {
+                        float artLoss = 1.0 - _HHCausticShadow.Load(int3(cell, 0));
+                        float screenLoss = 1.0 - _HHPondScreen.Load(int3(int2(IN.positionCS.xy), 0));
+                        float2 cast = saturate(float2(artLoss, screenLoss) / max(_HHPondShadow.r, 1e-6));
+                        // Spare the same share of the column under the remaining shade. The
+                        // shadow can never make a channel brighter than the unshaded water.
+                        // Twin: ShadowOnWater.PondChannel.
+                        float3 shade = _HHPondShadow.rgb * (cast.x * (1.0 - _HHPondShadow.w));
+                        float3 floorShare = min(pondColumn, col.rgb) * saturate(_PondShadowRelief);
+                        float3 loss = shade * (col.rgb - floorShare);
+                        if (creekShade)
+                            loss = _HHPondShadow.rgb * (cast.x * saturate(_CreekShadowKeep)) * col.rgb;
+                        else if (_PondRainShadowKeep > 0.0 && _PondRainShadowReach > 0.0 && _RainIntensity > 0.0)
+                        {
+                            // A short silhouette meets the foot. Overlap takes the stronger tone once.
+                            _HHPondCanopy.GetDimensions(width, height);
+                            if (all(uint2(width, height) == uint2(_HHCausticShadowRect.zw)))
+                            {
+                                float localLoss = 1.0 - _HHPondCanopy.Load(int3(cell, 0));
+                                float canopy = saturate(localLoss / max(_HHPondShadow.r, 1e-6));
+                                // Ease in from dry. The caster already fades with the grey sky.
+                                float keep = min(sqrt(saturate(_RainIntensity)), saturate(_PondRainShadowKeep));
+                                loss = max(loss, _HHPondShadow.rgb * (canopy * keep) * col.rgb);
+                            }
+                        }
+                        col.rgb = (col.rgb - loss) / max(1.0 - _HHPondShadow.rgb * cast.y, 1e-6);
+                    }
+                }
+
                 if (leftFoamOnly) col.a = leftFoamA * _SurfColor.a;
-                return col;
+                shown = col;
+                }   // the drawn edge
+                }   // DRY GROUND STOPS HERE
+                return shown;
             }
-        ENDHLSL
-
-        Pass
-        {
-            // Unlit transparent: the 2D renderer draws this; we light it ourselves (one implied sun, ADR 0006).
-            Tags { "LightMode" = "Universal2D" }
-            HLSLPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
-            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
-            // build would silently fall back to the off (uniform-deep) path.
-            #pragma multi_compile_local _ _USE_HEIGHTTEX
-            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
-            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
-            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
-            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
-            // every branch is still syntax-checked by the importer. One _local keyword per slot.
-            #pragma shader_feature_local _ _USE_SURFACETEX
-            #pragma shader_feature_local _ _USE_FOAMTEX
-            #pragma shader_feature_local _ _USE_CAUSTICTEX
-            #pragma shader_feature_local _ _USE_SPARKLETEX
-            #pragma shader_feature_local _ _USE_DEPTHRAMP
-            #pragma shader_feature_local _ _USE_WHITECAPTEX
-            #pragma shader_feature_local _ _USE_SEABEDTEX
-            #pragma multi_compile_instancing
-            ENDHLSL
-        }
-
-        // ==== PASS 2: THE DISPLACED SURFACE (ADR 0023 phase 2 — off-screen only) ==============
-        // The sea as a real displaced mesh, drawn ONLY by IsoFacetHullFeature's HHWater renderer
-        // list into the ADR 0022 off-screen recording: its own colour target (_HHWaterScreenTex;
-        // alpha = the water's own translucency) sharing the facet pass's PRIVATE depth buffer —
-        // never the scene depth buffer (a depth-writing mesh there punches holes in every later
-        // sprite that z-tests; the ADR 0022 lesson, verbatim). The in-scene face of this pass is
-        // the WaterOverlay quad (HiddenHarboursWaterOverlay.shader), which re-composes these
-        // pixels through a SortingGroup exactly where the flat sprite sorts. The 2D renderer
-        // never draws this pass (unknown LightMode) and the flat pass never draws off-screen —
-        // the A/B toggle (DisplacedWaterSurface) shows exactly one of the two.
-        // ZTest LEqual / clear-1 semantics on purpose: this is the STANDARD camera-matrices
-        // RenderGraph path, where URP handles reversed-Z. The GEqual / clear-0 convention
-        // belongs to raw hand-built command-buffer harnesses ONLY (ADR 0023's calibrated trap).
-        Pass
-        {
-            Name "HHWaterDisplaced"
-            Tags { "LightMode" = "HHWater" }
-            Blend Off
-            ZWrite On
-            ZTest LEqual
-            Cull Off
-
-            HLSLPROGRAM
-            #pragma vertex vertDisplaced
-            #pragma fragment fragDisplaced
-            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
-            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
-            // build would silently fall back to the off (uniform-deep) path.
-            #pragma multi_compile_local _ _USE_HEIGHTTEX
-            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
-            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
-            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
-            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
-            // every branch is still syntax-checked by the importer. One _local keyword per slot.
-            #pragma shader_feature_local _ _USE_SURFACETEX
-            #pragma shader_feature_local _ _USE_FOAMTEX
-            #pragma shader_feature_local _ _USE_CAUSTICTEX
-            #pragma shader_feature_local _ _USE_SPARKLETEX
-            #pragma shader_feature_local _ _USE_DEPTHRAMP
-            #pragma shader_feature_local _ _USE_WHITECAPTEX
-            #pragma shader_feature_local _ _USE_SEABEDTEX
-            #pragma multi_compile_instancing
 
             // ==== THE DISPLACED VERTEX STAGE (ADR 0023) ===============================================
             // Each vertex lifts by
@@ -8906,8 +11432,81 @@ Shader "HiddenHarbours/Water"
                 OUT.positionCS = TransformWorldToHClip(ws);
                 OUT.uv = IN.uv;
                 OUT.worldXY = ground;   // frag paints AND clips at the ground position — the lift
+                OUT.cellLift = lift;    // (the art grid reads it: frag's ON THE SCREEN'S ART CELLS)
                 return OUT;             // moves pixels, never the waterline contour.
             }
+        ENDHLSL
+
+        Pass
+        {
+            // Unlit transparent: the 2D renderer draws this; we light it ourselves (one implied sun, ADR 0006).
+            Tags { "LightMode" = "Universal2D" }
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
+            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
+            // build would silently fall back to the off (uniform-deep) path.
+            #pragma multi_compile_local _ _USE_HEIGHTTEX
+            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
+            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
+            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
+            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
+            // every branch is still syntax-checked by the importer. One _local keyword per slot.
+            #pragma shader_feature_local _ _USE_SURFACETEX
+            #pragma shader_feature_local _ _USE_FOAMTEX
+            #pragma shader_feature_local _ _USE_CAUSTICTEX
+            #pragma shader_feature_local _ _USE_SPARKLETEX
+            #pragma shader_feature_local _ _USE_DEPTHRAMP
+            #pragma shader_feature_local _ _USE_WHITECAPTEX
+            #pragma shader_feature_local _ _USE_SEABEDTEX
+            #pragma multi_compile_instancing
+            ENDHLSL
+        }
+
+        // ==== PASS 2: THE DISPLACED SURFACE (ADR 0023 phase 2 — off-screen only) ==============
+        // The sea as a real displaced mesh, drawn ONLY by IsoFacetHullFeature's HHWater renderer
+        // list into the ADR 0022 off-screen recording: its own colour target (_HHWaterScreenTex;
+        // alpha = the water's own translucency) sharing the facet pass's PRIVATE depth buffer —
+        // never the scene depth buffer (a depth-writing mesh there punches holes in every later
+        // sprite that z-tests; the ADR 0022 lesson, verbatim). The in-scene face of this pass is
+        // the WaterOverlay quad (HiddenHarboursWaterOverlay.shader), which re-composes these
+        // pixels through a SortingGroup exactly where the flat sprite sorts. The 2D renderer
+        // never draws this pass (unknown LightMode) and the flat pass never draws off-screen —
+        // the A/B toggle (DisplacedWaterSurface) shows exactly one of the two.
+        // ZTest LEqual / clear-1 semantics on purpose: this is the STANDARD camera-matrices
+        // RenderGraph path, where URP handles reversed-Z. The GEqual / clear-0 convention
+        // belongs to raw hand-built command-buffer harnesses ONLY (ADR 0023's calibrated trap).
+        Pass
+        {
+            Name "HHWaterDisplaced"
+            Tags { "LightMode" = "HHWater" }
+            Blend Off
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vertShown
+            #pragma fragment fragDisplaced
+            // multi_compile (not shader_feature) so the height-map branch is ALWAYS compiled — WaterSurface
+            // toggles _USE_HEIGHTTEX at runtime after baking, and a shader_feature variant absent from the
+            // build would silently fall back to the off (uniform-deep) path.
+            #pragma multi_compile_local _ _USE_HEIGHTTEX
+            // Painted-texture branches: shader_feature (not multi_compile) — these toggles are baked into
+            // the MATERIAL by the owner in the Inspector (NOT flipped by a runtime script, unlike
+            // _USE_HEIGHTTEX), so only the combinations a shipped material actually uses need to compile.
+            // shader_feature keeps the variant count minimal AND preserves the material's chosen keywords;
+            // every branch is still syntax-checked by the importer. One _local keyword per slot.
+            #pragma shader_feature_local _ _USE_SURFACETEX
+            #pragma shader_feature_local _ _USE_FOAMTEX
+            #pragma shader_feature_local _ _USE_CAUSTICTEX
+            #pragma shader_feature_local _ _USE_SPARKLETEX
+            #pragma shader_feature_local _ _USE_DEPTHRAMP
+            #pragma shader_feature_local _ _USE_WHITECAPTEX
+            #pragma shader_feature_local _ _USE_SEABEDTEX
+            #pragma multi_compile_instancing
+
 
             // ---- THE INTERIOR MASK (ADR 0023) -----------------------------------------------
             // The sea may not draw inside a boat. IsoFacetHullFeature's guard pass has already
@@ -8928,12 +11527,116 @@ Shader "HiddenHarbours/Water"
             // IsoFacetHullRegistry before it has ever run). Unbound, a sampler returns Unity's grey
             // placeholder ~0.5 and this test becomes a coin flip on whether the whole sea vanishes.
             Texture2D<float> _HHHullGuardTex;
+            Texture2D<half4> _HHWaterCells;
+            Texture2D<float4> _HHWaterGround;
+            Texture2D<float4> _HHWaterSteps;
+
+            Varyings vertShown(Attributes IN)
+            {
+                [branch] if (_HHWaterOnce > 0.0)
+                {
+                    // One triangle over the whole target; the fragment loads its place by pixel.
+                    Varyings OUT = (Varyings)0;
+                    OUT.positionCS = float4(IN.positionOS.xy, 0.5, 1.0);
+                    return OUT;
+                }
+                return vertDisplaced(IN);
+            }
 
             half4 fragDisplaced (Varyings IN) : SV_Target
             {
-                if (_HHHullGuardTex.Load(int3(int2(IN.positionCS.xy), 0)) > 0.5)
+                // Reflection, curl and pond reads are in full camera pixels.
+                if (_HHWaterStride > 0.0)
+                    IN.positionCS.xy *= _HHWaterStride;
+                else if (_HHHullGuardTex.Load(int3(int2(IN.positionCS.xy), 0)) > 0.5)
                     discard;
+                [branch] if (_HHWaterStride < 0.0)
+                {
+                    // The camera may pan a fraction of a cell. Project the centre of
+                    // this shown cell instead of anchoring a grid to the viewport.
+                    float2 shown = IN.worldXY + float2(0, IN.cellLift);
+                    float2 centre = (floor(shown * _PixelsPerUnit) + 0.5) / _PixelsPerUnit;
+                    float2 liftD = ArtCellGradients(IN);
+                    float2 stepXY = float2(hhWorldDx.x, hhWorldDy.y + liftD.y);
+                    float2 px = IN.positionCS.xy + (centre - shown) / stepXY;
+                    int2 cell = int2(clamp(floor(px / -_HHWaterStride), 0.0,
+                                           _ScreenParams.xy / -_HHWaterStride - 1.0));
+                    half4 shaded = _HHWaterCells.Load(int3(cell, 0));
+                    if (shaded.a < 0.0) discard; // transparent wet pixels still write depth
+                    return shaded;
+                }
+                [branch] if (_HHWaterOnce > 0.0)
+                {
+                    int3 at = int3(int2(IN.positionCS.xy), 0);
+                    float4 ground = _HHWaterGround.Load(at);
+                    if (ground.w < 0.0) discard;   // no sea here
+                    IN.worldXY = ground.xy;
+                    IN.cellLift = ground.z;
+                    float4 steps = _HHWaterSteps.Load(at);
+                    hhHeldWorld = float4(_HHWaterOnce, steps.x, 0.0, steps.y);
+                    hhHeldLift = steps.zw;
+                    hhHeld = true;
+                }
                 return frag(IN);
+            }
+            ENDHLSL
+        }
+
+        // The displaced sea's ground point, lift, depth and screen steps, nothing else (_HHWaterOnce).
+        Pass
+        {
+            Name "HHWaterGround"
+            Tags { "LightMode" = "HHWaterGround" }
+            Blend Off
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vertDisplaced
+            #pragma fragment fragGround
+            #pragma multi_compile_local _ _USE_HEIGHTTEX
+            #pragma multi_compile_instancing
+
+            // One case is not the mesh's own: a trough on a steep bank with the land below it on the screen can lay
+            // wet sea behind dry ground, and here the nearest sheet is kept even if dry. No weather at hand has shown it.
+            void fragGround(Varyings IN, out float4 ground : SV_Target0, out float4 steps : SV_Target1)
+            {
+                float2 liftStep = ArtCellGradients(IN);
+                steps = float4(hhWorldDx.y, hhWorldDy.y, liftStep);
+                ground = float4(IN.worldXY, IN.cellLift, IN.positionCS.z);
+            }
+            ENDHLSL
+        }
+
+        // The shaded sea into its target with the mesh's own depth; a pixel the sea does not cover writes neither.
+        Pass
+        {
+            Name "HHWaterResolve"
+            Tags { "LightMode" = "HHWaterResolve" }
+            Blend Off
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vertResolve
+            #pragma fragment fragResolve
+            Texture2D<half4> _HHWaterCells;
+            Texture2D<float4> _HHWaterGround;
+
+            float4 vertResolve(float3 positionOS : POSITION) : SV_POSITION
+            {
+                return float4(positionOS.xy, 0.5, 1.0);
+            }
+
+            half4 fragResolve(float4 positionCS : SV_POSITION, out float depth : SV_Depth) : SV_Target
+            {
+                int3 at = int3(int2(positionCS.xy), 0);
+                half4 shaded = _HHWaterCells.Load(at);
+                depth = _HHWaterGround.Load(at).w;
+                if (shaded.a < 0.0) discard; // transparent wet pixels still write depth
+                return shaded;
             }
             ENDHLSL
         }

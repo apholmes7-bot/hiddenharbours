@@ -11,10 +11,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// arithmetic; the GPU probe (<c>RippleBandProbeTests</c>) proves the complementary pixel claim and
     /// skips loudly where there is nothing to render on.
     ///
-    /// <para><b>The passthrough contract is the load-bearing assertion here.</b> The band ships OFF
-    /// (<c>_RippleStrength</c> 0 in <c>Water.mat</c>), so the owner's tuned sea must be untouched until he
-    /// dials it in — and every gate must have an exactly-reachable "off" end, not an approximately-off
-    /// one.</para>
+    /// <para><b>The passthrough contract is the load-bearing assertion here.</b> The shader's DEFAULT is
+    /// <c>_RippleStrength</c> 0 (the band off); the base <c>Water.mat</c> has carried it dialled in since the
+    /// owner's sunset fix of 11-21 (SurfSequenceTests authorizes the value it holds). Every gate must have an
+    /// exactly-reachable "off" end, not an approximately-off one.</para>
     /// </summary>
     public class WaterRippleTests
     {
@@ -229,11 +229,62 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         // ---- the composite ---------------------------------------------------------------------------
 
+        // ---- the patches (the open-sea audit's ribs) -------------------------------------------------------
+
+        [Test]
+        public void PatchMask_ShareZero_IsExactlyOne_TheEvenBand()
+        {
+            foreach (float n in new[] { 0f, 0.2f, 0.5f, 0.8f, 1f })
+                Assert.AreEqual(1f, WaterRipple.PatchMask01(n, 0f, 0.5f, 0.12f), 0f,
+                    "share 0 keeps the band everywhere, bit-exact: the older look.");
+        }
+
+        [Test]
+        public void PatchMask_IsQuietBelowTheLevel_FullAbove_AndMonotoneBetween()
+        {
+            Assert.AreEqual(0f, WaterRipple.PatchMask01(0.3f, 1f, 0.5f, 0.12f), Eps, "quiet water between patches");
+            Assert.AreEqual(1f, WaterRipple.PatchMask01(0.7f, 1f, 0.5f, 0.12f), Eps, "a full patch");
+            float last = -1f;
+            for (float n = 0f; n <= 1f; n += 0.01f)
+            {
+                float m = WaterRipple.PatchMask01(n, 1f, 0.5f, 0.12f);
+                Assert.GreaterOrEqual(m, last - Eps, "a patch's edge eases in, it never flickers");
+                last = m;
+            }
+            Assert.AreEqual(0.5f, WaterRipple.PatchMask01(0.3f, 0.5f, 0.5f, 0.12f), Eps,
+                "the share blends the patching in: half the share keeps half the band in the quiet water");
+        }
+
+        [Test]
+        public void PatchNoise_WeighsTheBroadOctaveOverTheFine()
+        {
+            Assert.AreEqual(WaterRipple.PatchMainWeight, WaterRipple.PatchNoise01(1f, 0f), Eps);
+            Assert.AreEqual(1f - WaterRipple.PatchMainWeight, WaterRipple.PatchNoise01(0f, 1f), Eps);
+            Assert.Greater(WaterRipple.PatchMainWeight, 0.5f, "the broad octave sets where a patch is");
+        }
+
+        [Test]
+        public void ShaderMirrorsTheTwin_ThePatches()
+        {
+            string src = System.IO.File.ReadAllText(
+                "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            Assert.IsTrue(src.Contains("#define RIPPLE_PATCH_MAIN    0.65"),
+                $"RIPPLE_PATCH_MAIN must match WaterRipple.PatchMainWeight ({WaterRipple.PatchMainWeight}).");
+            Assert.IsTrue(src.Contains("#define RIPPLE_PATCH_OCTAVE  2.3"),
+                $"RIPPLE_PATCH_OCTAVE must match WaterRipple.PatchOctave ({WaterRipple.PatchOctave}).");
+            Assert.IsTrue(src.Contains(
+                "return lerp(1.0, smoothstep(_RipplePatch.z - w, _RipplePatch.z + w, n), saturate(_RipplePatch.x));"),
+                "the patch mask's threshold and share must be the twin's PatchMask01.");
+            Assert.IsTrue(src.Contains("[branch] if (_RipplePatch.x > 0.0 && rAmp > 0.001)"),
+                "share 0 must skip the read, so the even band is bit-exact.");
+            StringAssert.Contains("FoamValueNoise(q)", src, "the patches read the foam lattice (no short period)");
+        }
+
         [Test]
         public void Amplitude_IsExactlyZeroAtTheShippedStrength_ThePassthroughContract()
         {
             Assert.AreEqual(0f, WaterRipple.Amplitude01(0f, 1f, 1f, 1f), Eps,
-                "_RippleStrength = 0 is the shipped Water.mat value — the sea must be byte-identical.");
+                "_RippleStrength = 0 is the shader's default (the band off) — the sea must be byte-identical.");
             Assert.AreEqual(0f, WaterRipple.SignedAdd(1f, 0f), Eps,
                 "…and a zero amplitude adds exactly nothing to col.rgb, at any band value.");
         }

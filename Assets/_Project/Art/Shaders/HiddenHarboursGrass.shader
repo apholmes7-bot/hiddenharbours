@@ -47,6 +47,8 @@ Shader "HiddenHarbours/GrassWind"
         [NoScaleOffset] _MainTex ("Grass tuft sprite", 2D) = "white" {}
         _Color ("Tint", Color) = (1, 1, 1, 1)
         _AlphaClip ("Alpha clip threshold", Range(0, 1)) = 0.01
+        _PondRootRows ("Wet root rows in sprite pixels", Float) = 0
+        _PondRootOpacity ("Submerged stem opacity", Range(0, 1)) = 0
 
         [Header(Pixelization)]
         _PixelsPerUnit ("Pixels per unit", Float) = 32
@@ -116,12 +118,27 @@ Shader "HiddenHarbours/GrassWind"
                 float4 positionCS : SV_POSITION;
                 float4 color      : COLOR;
                 float2 uv         : TEXCOORD0;
+                float2 restXY     : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             #include "Assets/_Project/Art/Shaders/Include/PlantYear.hlsl"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
+            float4 _MainTex_TexelSize;
+            #include "Assets/_Project/Art/Shaders/Include/StillWater.hlsl"
+            TEXTURE2D(_HHSeabedTex); SAMPLER(sampler_HHSeabedTex);
+            float4 _HHSeabedRect, _HHSeabedRange, _HHSeaLevelWorld;
+
+            bool WetGrassRoot(float2 root)
+            {
+                if (_HHSeabedRange.w < 0.5 || _HHSeaLevelWorld.w < 0.5) return false;
+                float2 uv = (root - _HHSeabedRect.xy) / _HHSeabedRect.zw;
+                if (any(uv < 0.0) || any(uv > 1.0)) return false;
+                float r = SAMPLE_TEXTURE2D_LOD(_HHSeabedTex, sampler_HHSeabedTex, uv, 0).r;
+                float bed = lerp(_HHSeabedRange.x, _HHSeabedRange.y, r);
+                return bed < max(_HHSeaLevelWorld.x, StillLevelAt(root));
+            }
 
             // GLOBAL sim/player inputs (set by the bridges; not per-material, so OUTSIDE the per-material CBUFFER).
             // _WindWorld = wind dir * normalized strength (0..1). Default (0,0,0,0): no wind.
@@ -161,6 +178,8 @@ Shader "HiddenHarbours/GrassWind"
                 float  _FootRadius;
                 float  _FootStrength;
                 float  _FootDirSoftness;
+                float  _PondRootRows;
+                float  _PondRootOpacity;
             CBUFFER_END
 
             // Snap a world offset to the PPU grid so the bend moves in WHOLE pixels (crisp pixel art, no
@@ -179,6 +198,7 @@ Shader "HiddenHarbours/GrassWind"
 
                 VertexPositionInputs vpos = GetVertexPositionInputs(IN.positionOS);
                 float3 wp = vpos.positionWS;
+                OUT.restXY = wp.xy;
                 wp.y -= saturate(IN.uv.y) * _WinterDrop * _PlantYear.z;
 
                 // Bend weight: 0 at the root (uv.y = 0) -> 1 at the tip. Squared so the base stays planted and
@@ -286,6 +306,12 @@ Shader "HiddenHarbours/GrassWind"
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
+                // GrassField batches axis-aligned, bottom-centred sprites. Before bend each axis
+                // is affine in its own UV, so the gradient ratio recovers the signed span even
+                // for mirrored and scaled tufts. Take derivatives before the clip or any branch.
+                float2 u = ddx(IN.uv), v = ddy(IN.uv);
+                float2 span = (ddx(IN.restXY) * u + ddy(IN.restXY) * v) / max(u*u + v*v, FLT_MIN);
+                float2 root = IN.restXY - (IN.uv - float2(0.5, 0.0)) * span;
                 if (any(_PlantYear.xyz > 0))
                 {
                     col.rgb = PlantStraw(col.rgb, smoothstep(.25,.9,IN.uv.y));
@@ -296,6 +322,23 @@ Shader "HiddenHarbours/GrassWind"
                 if (_FoliageSnow > 0)
                     col.rgb = lerp(col.rgb, dot(col.rgb,float3(.26,.62,.12))*float3(1.32,1.03,.62),
                                    saturate(4*_FoliageSnow));
+                float row = floor(IN.uv.y * _MainTex_TexelSize.w);
+                float rows = min(round(_PondRootRows), _MainTex_TexelSize.w * 0.5);
+                // Either property at its zero default keeps the original sprite coverage.
+                [branch] if (rows > 0.0 && _PondRootOpacity > 0.0 && row < rows)
+                {
+                    [branch] if (WetGrassRoot(root))
+                    {
+                        // Carry the separated blades down through the solid foot. The front
+                        // of the clump reaches a few rows lower than its sides and back.
+                        float column = floor(IN.uv.x * _MainTex_TexelSize.z) + 0.5;
+                        float side = abs(column - _MainTex_TexelSize.z * 0.5);
+                        float2 stemUV = float2(column, 2.0 * rows - 0.5) * _MainTex_TexelSize.xy;
+                        half stem = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, stemUV, 0).a;
+                        float contact = stem > 0.0 ? min(rows, round((rows + side) * 0.5)) : rows;
+                        if (row < contact) col.a *= row >= contact * 0.5 ? _PondRootOpacity : 0.0;
+                    }
+                }
                 return col;
             }
             ENDHLSL

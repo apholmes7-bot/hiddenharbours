@@ -51,7 +51,7 @@ namespace HiddenHarbours.Core
         [Min(0f)] public float LampWatersideMetres;
         [Tooltip("Most streaks of blown wet alive at once.")]
         [Range(0, 512)] public int StreakCount;
-        [Tooltip("Streaks a second while a puff strikes, in a full gale, over all the places it strikes at.")]
+        [Tooltip("Runs of wet the wind tears off in a full gale, a second, while seas are breaking on about eight places at once.")]
         [Min(0f)] public float StreaksPerSecond;
         [Tooltip("Longest streak, game pixels.")]
         [Range(2, 32)] public int StreakPixels;
@@ -72,20 +72,8 @@ namespace HiddenHarbours.Core
         public Color WetInTheDark;
         [Tooltip("How much of the lamp's own colour it takes.")]
         [Range(0f, 1f)] public float WetLampTint;
-        [Tooltip("Heavier drops that jump at each place a hard puff strikes.")]
-        [Range(0, 16)] public int DropsPerSlap;
         [Tooltip("Seconds between one gust and the next, about.")]
         [Min(0.1f)] public float GustSeconds;
-        [Tooltip("How hard a gust must be (0 to 1) before spray is struck off the pier and the shore.")]
-        [Range(0f, 1f)] public float SlapGust;
-        [Tooltip("At least this long between one sea along the edge and the next, so the air settles in between.")]
-        [Min(0f)] public float SlapEverySeconds;
-        [Tooltip("How long a sea takes to run along the edge in view, from the first stretch it strikes to the last.")]
-        [Min(0f)] public float SlapSweepSeconds;
-        [Tooltip("How long one strike throws spray up.")]
-        [Min(0.05f)] public float SlapSeconds;
-        [Tooltip("How many places along the pier's weather side and the shore line one sea strikes.")]
-        [Range(1, 16)] public int SlapPlaces;
         [Tooltip("How fast spray falls again, metres per second each second.")]
         [Min(0f)] public float DropGravity;
         [Tooltip("How much closer chimney puffs follow each other in the full gale, so the torn plume stays joined.")]
@@ -102,8 +90,8 @@ namespace HiddenHarbours.Core
             StreakCount = 320, StreaksPerSecond = 320f, SmokeHurry = 1f, SmokeThickness = 1.5f, SmokeCrowd = 4f, StreakPixels = 12,
             StreakAlphaLit = 0.95f, StreakAlphaUnlit = 0.85f,
             WetByDay = new Color(0.72f, 0.78f, 0.8f, 1f), WetByLamp = new Color(0.14f, 0.13f, 0.11f, 1f),
-            WetInTheDark = new Color(0.14f, 0.18f, 0.2f, 1f), WetLampTint = 0.15f, DropsPerSlap = 7,
-            GustSeconds = 0.9f, SlapGust = 0.22f, SlapEverySeconds = 1.2f, SlapSweepSeconds = 1f, SlapSeconds = 0.45f, SlapPlaces = 8, DropGravity = 7f,
+            WetInTheDark = new Color(0.14f, 0.18f, 0.2f, 1f), WetLampTint = 0.15f,
+            GustSeconds = 0.9f, DropGravity = 7f,
         };
 
         /// <summary>How much of it shows at a wind: 0 up to the start, climbing evenly to 1.</summary>

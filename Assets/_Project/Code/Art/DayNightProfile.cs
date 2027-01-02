@@ -179,7 +179,7 @@ namespace HiddenHarbours.Art
         /// </summary>
         public void ApplyDefaults()
         {
-            // Solar keys: .20 first light, .32 full morning, .50 solar noon, .75 warm peak before sunset, .80 night.
+            // Solar keys: .20 pre-dawn, .23 slate-blue first light (06:00), .32 full morning, .50 solar noon, .75 warm peak before sunset, .80 night.
             _skyTint = new Gradient
             {
                 // NOTE: Unity Gradient allows a MAXIMUM of 8 colour keys. Keep this at <= 8.
@@ -187,7 +187,7 @@ namespace HiddenHarbours.Art
                 {
                     new GradientColorKey(new Color(0.15f, 0.18f, 0.27f), 0.00f), // deep slate night
                     new GradientColorKey(new Color(0.18f, 0.22f, 0.40f), 0.20f), // pre-dawn
-                    new GradientColorKey(new Color(0.95f, 0.66f, 0.45f), 0.25f), // warm low sunrise
+                    new GradientColorKey(new Color(0.94f, 0.95f, 1.00f), 0.23f), // slate-blue first light at 06:00 (owner pick A, 12-20)
                     new GradientColorKey(new Color(1.00f, 0.98f, 0.95f), 0.32f), // bright neutral morning
                     new GradientColorKey(new Color(0.98f, 1.00f, 1.00f), 0.70f), // cool bright noon
                     new GradientColorKey(new Color(1.00f, 0.75f, 0.56f), 0.75f), // golden-rose sunset

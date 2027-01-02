@@ -323,8 +323,8 @@ cosmetic** waterline wash — "waves crashing in and out" — driven off `_Time`
   no fixed compass direction is involved. `_SwashWavelength` sets the shoreward wave spacing (crests per
   metre of depth); larger = tighter-packed run-up lines.
 - **Along-shore desync, not a travelling wave.** To keep the wash from pulsing as one flat ring, a
-  **small** value-noise offset (`_SwashAlongShoreVary`) sampled along the shore **tangent** (perpendicular
-  to `ShoreDir`) breaks neighbouring stretches of coast slightly out of sync — organic, but it carries
+  **small** value-noise offset (`_SwashAlongShoreVary`) read at the **waterline**, straight up the
+  shore from each place, breaks neighbouring stretches of coast slightly out of sync — organic, but it carries
   **no** single world direction, so it can never re-form a coherent wave circling the island. The
   dominant motion stays shoreward (in/out); this term is only a subtle desync. `0` = a perfectly
   in-phase ring; the default `0.35` reads natural.
@@ -358,7 +358,7 @@ not pushed to the material; the shader owns the live wash.
 > the same two beats (0.7 at full rate + 0.3 at half), the same `(sample − 0.5)·vary·2π` desync and the
 > same flat-seabed fallback as `BeachSwash`; `SwashBandGate` matches the call site's
 > `reach = max(foamWidth,1e-3)·2 + max(|amp|,1e-3)`. The only inputs it takes rather than computes are
-> the two **GPU-only** ones — the value-noise sample along the shore tangent, and `haveShore` from
+> the two **GPU-only** ones — the value-noise sample at the waterline, and `haveShore` from
 > `ShoreDir()` — so those are the only places it can drift. The headless tests pin the shoreward march's
 > **direction and rate** (follow a crest's constant-phase characteristic and the same wash reappears at
 > shallower depth; a sign flip rolling crests out to sea fails), the half-rate second beat (one beat does
@@ -2683,6 +2683,8 @@ them into one shared rain config (flagged, not built here).
 
 ### 19.2 Surface rain rings — `RainRings()` (`col.rgb` only; **night-visible, post-grade compensated**)
 
+`_RainRingSpan` 3, on every water material, draws **one opening ring per drop**; `0` is the older form described here.
+
 Expanding concentric **dimple rings** stippled over the water where rain strikes (P1). A pixelized value-noise
 grid (`_RainRingScale`) seeds ring **centres**: each cell that passes the `_RainRingDensity` lottery (a stable
 per-cell `Hash21`) hosts one raindrop strike, its centre jittered inside the cell and its phase offset per-cell
@@ -2702,6 +2704,9 @@ and the rings read on **black water day AND night**; when the cycle is off (edit
 same branch adds the content **raw**. This is the deliberate opposite of the storm foam lanes below.
 
 ### 19.3 Storm foam lanes — `StormFoamLanes()` (`col.rgb` only; **dims with the night** like the foam)
+
+`_StormFoamLaneForm`.x 1 on `Water.mat` draws **bent, broken lanes** (y pieces, z how broken, w the wind's exponent);
+x `0` is the ridge described here.
 
 Long **downwind** foam streaks that come up in a building sea (P1) — the storm sibling of the drift lines (§18),
 but keyed to the **wind** (the `_WindDir` aniso basis reused from the whitecaps) not the current, and gated by
@@ -2822,7 +2827,7 @@ unchanged there). No new uniform and **no C# twin needed** — it consumes `Wave
 
 | Property | Default (Water.mat) | Meaning |
 |---|---|---|
-| `_SwellFaceShade` | `0.22` | Lit-face/shaded-back contrast; `0` = flat bands (FoggySmother pins `0` — flat fog light). |
+| `_SwellFaceShade` | `0.22` | Lit-face/shaded-back contrast; `0` = flat bands (FoggySmother `0.2`). |
 
 ### 20.4 Composition, registration + guard
 
@@ -4590,6 +4595,9 @@ from 0.165 to 0.001. Row 13 is the same defect from the side: the band fades wit
 rather than with the water, so at sea state 0.25 it still held three quarters of its glass contrast.
 
 ### The form: 1/(1 + k·|slope|)
+
+`_MirrorTiltSoft` 1 on `Water.mat` squares the tilt first, so the sheen's peak is round instead of a sharp line; `0` is
+the line shown below.
 
 A mirror has no wavelength. It has a **surface**: a level facet returns the sky to the eye, a tilted
 one returns something else, so the sheen breaks up exactly where the water tilts and nowhere else.

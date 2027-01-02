@@ -50,7 +50,7 @@ Material:
     - _DampBandMetres: 0.55
     - _DampDarken: 0.45
     - _FoamCollarBias: 0.45
-    - _FoamCollarMetres: 0.16
+    - _FoamCollarMetres: 0.08
     - _PxDecal: 0
     - _SkyFloor: 0.34
     - _SubmergedDepth: 2.2

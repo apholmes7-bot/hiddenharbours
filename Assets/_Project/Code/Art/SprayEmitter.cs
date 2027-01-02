@@ -115,7 +115,60 @@ namespace HiddenHarbours.Art
             // A soft torn puff (point-filtered) — one shared sprite so every wisp batches (rule 7). A high
             // softness reads as a wispy tear of spray rather than a hard dot.
             _sprite = AmbientGlobals.BuildSoftPuff("Spray.Puff", 16, 48, 0.9f);
+            _puffs = new Sprite[MaxPuffPixels - MinPuffPixels + 1];
+            for (int n = MinPuffPixels; n <= MaxPuffPixels; n++) _puffs[n - MinPuffPixels] = BuildFlatPuff(n);
             BuildPool();
+        }
+
+        // ==== the torn puff on the art grid ===============================================================
+
+        /// <summary>The old soft puff's width in metres (16 texels at 48 per metre); a wisp's size scales it.</summary>
+        public const float PuffMetres = 16f / 48f;
+
+        /// <summary>The smallest and largest puff, in art pixels.</summary>
+        public const int MinPuffPixels = 2, MaxPuffPixels = 5;
+
+        /// <summary>The two flat tones (alpha) of a puff: its core and its torn ring. The old soft puff peaked at
+        /// 0.9 and fell away, so a flat core sits a little under it.</summary>
+        public const byte PuffCoreTone = 200, PuffRingTone = 100;
+
+        /// <summary>The puff's solid core and its ring, as shares of its half-width; and the share of the ring torn
+        /// out (deterministic, by texel).</summary>
+        public const float PuffCore = 0.75f, PuffRing = 1.05f, PuffTorn = 0.4f;
+
+        private Sprite[] _puffs;
+
+        /// <summary>A wisp of size <paramref name="size"/> in whole art pixels.</summary>
+        public static int PuffPixels(float size)
+            => Mathf.Clamp(Mathf.RoundToInt(size * PuffMetres * DustMotes.ArtPixelsPerUnit), MinPuffPixels, MaxPuffPixels);
+
+        /// <summary>The alpha (0, the ring tone or the core tone) of texel (<paramref name="x"/>, <paramref name="y"/>) of an
+        /// <paramref name="n"/>-pixel puff: a solid core, a half-tone ring with torn gaps, nothing outside.</summary>
+        public static byte PuffTexel(int x, int y, int n)
+        {
+            float c = (n - 1) * 0.5f, r = n * 0.5f;
+            float dx = (x - c) / r, dy = (y - c) / r;
+            float d = Mathf.Sqrt(dx * dx + dy * dy);
+            if (d <= PuffCore) return PuffCoreTone;
+            if (d > PuffRing) return 0;
+            return AmbientParticleMath.Hash01(x + y * n, n * 7 + 3) < PuffTorn ? (byte)0 : PuffRingTone;
+        }
+
+        static Sprite BuildFlatPuff(int n)
+        {
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false, true)
+            {
+                name = "Spray.Puff." + n,
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp,
+            };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+                px[y * n + x] = new Color32(255, 255, 255, PuffTexel(x, y, n));
+            tex.SetPixels32(px);
+            tex.Apply(false, false);
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), DustMotes.ArtPixelsPerUnit);
         }
 
         private void OnEnable() => _tickTimer = 0f;
@@ -216,8 +269,15 @@ namespace HiddenHarbours.Art
                 var t = sr.transform;
                 // Small camera-ward nudge so the wisp clears the water plane — LESS than the rain's, so it stays
                 // near the surface rather than jumping in front of the boats.
-                t.position = new Vector3(w.Pos.x, w.Pos.y, -_cameraZOffset);
-                t.localScale = new Vector3(w.Size, w.Size, 1f);
+                // ON THE ART GRID: the soft round puff, scaled to any size and placed anywhere, drew a blended
+                // spot across the art pixels. A wisp is now a torn puff of whole art pixels in two flat tones,
+                // placed on the grid.
+                int pixels = PuffPixels(w.Size);
+                Sprite puff = _puffs[pixels - MinPuffPixels];
+                if (sr.sprite != puff) sr.sprite = puff;
+                Vector2 onGrid = DustMotes.OnArtGrid(w.Pos, pixels);
+                t.position = new Vector3(onGrid.x, onGrid.y, -_cameraZOffset);
+                t.localScale = Vector3.one;
                 Color col = _config.Color * tint;        // dim/warm with the day/night look
                 col.a = alpha;
                 sr.color = col;
