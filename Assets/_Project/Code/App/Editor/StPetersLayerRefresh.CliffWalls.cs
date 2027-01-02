@@ -43,7 +43,8 @@ namespace HiddenHarbours.App.Editor
         /// brow), its lines, its offset along the run and the run's row basis, its azimuth and batter, and, where its
         /// face changed, the face's fields;</item>
         /// <item>a live Def with no wall yet is its parent's (<see cref="CliffWallDef.SplitFrom"/>) documents copied
-        /// under new fileIDs, then edited the same way;</item>
+        /// under new fileIDs, then edited the same way; one that is cut from none is a wall of its own, and copies the wall it
+        /// takes its face from;</item>
         /// <item>a retired Def's wall is deleted, its four documents each named;</item>
         /// <item>the root lists its walls run by run, in the order of each run's least id.</item>
         /// </list>
@@ -165,7 +166,12 @@ namespace HiddenHarbours.App.Editor
                 else
                 {
                     string parentId = string.IsNullOrEmpty(d.SplitFrom) ? "" : d.SplitFrom.Substring(Math.Max(0, d.SplitFrom.Length - 3));
-                    if (!byId.TryGetValue(parentId, out StPetersCliffWalls.SceneWall parent))
+                    // Cut from a wall that stands: that one's documents. A wall of its own (the light's head, held until
+                    // it was built): those of the wall it takes its face from.
+                    StPetersCliffWalls.SceneWall parent;
+                    if (parentId.Length == 0)
+                        parent = walls.First(q => q.Surface == faceDonor.FileId);
+                    else if (!byId.TryGetValue(parentId, out parent))
                         throw new Refusal($"{step}: {d.Id} has no wall, and is cut from none that stands ('{d.SplitFrom}').");
                     var map = new Dictionary<long, long>
                     {
@@ -180,7 +186,7 @@ namespace HiddenHarbours.App.Editor
                     patch.Add(SetField(Remap(scene.Get(parent.SortingGroup).Text, map), "m_SortingOrder", Int(order)), $"{name} SortingGroup");
                     patch.Add(WallSurface(Remap(scene.Get(parent.Surface).Text, map), f, faceDonor), $"{name} CliffWallSurface");
                     patch.Note(name, $"{d.Id} ({d.Status})",
-                               $"added, cut from {parent.Name}: {f.BrowPlan.Length} stations ({Slices(f)}), along {WallFloat(f.AlongOffsetMetres)}, " +
+                               $"added, {(parentId.Length == 0 ? "a wall of its own, its documents as" : "cut from")} {parent.Name}: {f.BrowPlan.Length} stations ({Slices(f)}), along {WallFloat(f.AlongOffsetMetres)}, " +
                                $"rows {WallFloat(f.RowsBasisSurfaceMetres)}, sorting order {order}");
                     children.Add(map[parent.Transform]);
                 }

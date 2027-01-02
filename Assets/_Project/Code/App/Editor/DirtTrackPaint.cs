@@ -54,6 +54,14 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
+        /// <summary>The cells the track is worn into at all, for whoever paints beside it.</summary>
+        public static HashSet<int> WornCells(TerrainPlanGrid grid)
+        {
+            var cells = new HashSet<int>();
+            foreach (var (cell, _) in Cells(grid.X0, grid.Y1, grid.Mpp, grid.W, grid.H)) cells.Add(cell);
+            return cells;
+        }
+
         internal static void Lay(TerrainPlanGrid grid, byte[] zone, double[] weight)
         {
             foreach (var (cell, worn) in Cells(grid.X0, grid.Y1, grid.Mpp, grid.W, grid.H))

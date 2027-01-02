@@ -184,6 +184,21 @@ namespace HiddenHarbours.Tests.RigBaking
         /// <summary>Owner 11 27: the stepped walls lost the flat grass ledge between their tiers. A lip with a terrace
         /// paints a band of turf under its riser, whole across the strip.</summary>
         [Test]
+        public void CoastTread_IsSolidSoilBelowTheHangingGrass()
+        {
+            var def = Lips().Single(d => d.OutputPath.EndsWith("TurfLip_Ledge.png"));
+            using var host = CliffTurfLipBaker.CreateHost(def);
+            var rgba = CliffTurfLipBaker.Render(host, def, out int w, out _);
+            for (int y = def.LineRow + 26; y < def.LineRow + 33; ++y)
+            for (int x = 0; x < w; x++)
+            {
+                int i = (y * w + x) * 4;
+                Assert.AreEqual(255, rgba[i + 3]);
+                Assert.GreaterOrEqual(rgba[i], rgba[i + 1], "a grass shelf crosses the face");
+            }
+        }
+
+        [Test]
         public void ATerrace_PaintsAWholeBandOfTurf_UnderTheRiser()
         {
             int terraces = 0;
@@ -191,9 +206,13 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 if (def.TerraceRows.y <= 0) continue;
                 terraces++;
-                using (IRigScriptHost host = CliffTurfLipBaker.CreateHost(def))
+                // The original painter still supports grass terraces. Coast 11 instead has a soil tread.
+                var legacy = Object.Instantiate(def);
+                legacy.PainterScriptPath = "docs/art/rigs/px-cliff-styles/pxCliffTurfLip.js";
+                using (IRigScriptHost host = CliffTurfLipBaker.CreateHost(legacy))
                 {
                     byte[] rgba = CliffTurfLipBaker.Render(host, def, out int w, out int h);
+                    Object.DestroyImmediate(legacy);
                     // Under every column's riser foot, above every column's terrace edge.
                     int y = def.LineRow + def.Apron.y - 5 + def.RockRiser.y + 5;
                     Assert.Less(y, def.LineRow + def.Apron.x - 5 + def.RockRiser.x - 1 + def.TerraceRows.x - 2,

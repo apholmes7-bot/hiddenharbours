@@ -32,6 +32,7 @@ namespace HiddenHarbours.Art
         private const float RunsAlong = 0.28f;        // seconds from the middle of the broadest thing to its end
         private const float ClearFrom = 14f;         // pixels: a lower sea laps at a side, and is not thrown off it
         private const float Slows = 3f;               // a second: white water running out over the sea
+        private const float CutThinsOver = 6f;       // columns: over so many the sheet thins toward her stem or transom
         private const float WholeSide = 95f;         // pixels: so hard a sea wets all of the side it meets
         private const int Slender = 14;              // columns
         private const float Drains = 18f;            // pixels a second
@@ -570,6 +571,11 @@ namespace HiddenHarbours.Art
         {
             int x0 = f.Wide, x1 = -1, y0 = f.High, y1 = -1;
             float seed = Chance(body.Its, 37) * 8f, lies = Mathf.Clamp(body.Along.y / Mathf.Max(0.35f, Mathf.Abs(body.Along.x)) * Mathf.Sign(body.Along.x), -1.5f, 1.5f);
+            // Where her side ends before the sheet does, at her stem or her transom, the sheet ends there too: it thins
+            // toward that end and its edge is torn, no cut down through it.
+            int starts = 0, stops = body.Columns - 1;
+            while (body.Stands && starts < stops && _columns[b * MaxColumns + starts].None) starts++;
+            while (body.Stands && stops > starts && _columns[b * MaxColumns + stops].None) stops--;
             // The sheet that climbs her is in it too: thin at its edge, thinner as it falls.
             for (int c = 0; body.Stands && c < body.Columns; c++)
             {
@@ -580,12 +586,15 @@ namespace HiddenHarbours.Art
                 float room = Below - 14f + Mathf.Min(0f, k.Low), off = Mathf.Min(k.Tip * 0.3f * (1f + 0.4f * ClothAt(seed + c * 0.4f, 5f)) + 60f * body.Loose, Mathf.Max(0f, room));
                 int low = Mathf.RoundToInt(k.Low + Mathf.Min(0f, body.Out.y) * 60f * body.Loose * 0.8f) + Below, aside = (int)(body.Out.x * 60f * body.Loose * ClothAt(seed + c * 0.45f, 3f));
                 bool on = c + 1 < body.Columns && !_columns[b * MaxColumns + c + 1].None;
+                float toItsEnd = Mathf.Min(starts > 0 ? c - starts : CutThinsOver, stops < body.Columns - 1 ? stops - c : CutThinsOver);
                 for (int y = (int)(k.Foot + Mathf.Min(0f, body.Out.y) * Mathf.Min(off, k.Tip * 0.45f)); y <= (int)k.Tip; y++)
                 {
                     int from = Mathf.FloorToInt(Leans(k, body, q, y)), to = on ? Mathf.Clamp(Mathf.FloorToInt(Leans(_columns[b * MaxColumns + c + 1], body, Across(c + 1, body.Columns), y)) - 1, from, from + 2) : from, at = low + y;
                     if (at < f.From || at >= f.High - 1) continue;
+                    float whole = toItsEnd >= CutThinsOver ? 1f : Mathf.Clamp01((toItsEnd + 1f) / CutThinsOver * 1.5f - 0.9f * ClothAt(seed + c * 0.3f, seed + (y - body.Flow) * 0.17f));
+                    if (whole <= 0f) continue;
                     // Thick and thin run up through it with the water, and it is thinnest at its two ends.
-                    float thick = (0.15f + 1.9f * ClothAt(seed + c * 0.42f, seed + (y - body.Flow) * 0.1f)) * Mathf.Min(1f, 0.3f + 2.4f * (1f - Mathf.Abs(q)));
+                    float thick = (0.15f + 1.9f * ClothAt(seed + c * 0.42f, seed + (y - body.Flow) * 0.1f)) * Mathf.Min(1f, 0.3f + 2.4f * (1f - Mathf.Abs(q))) * whole;
                     int leans = aside + (int)(body.Out.x * Mathf.Max(0, y) * 0.55f * ClothAt(seed + y * 0.11f, seed + c * 0.3f));   // off her stem it flares, and not evenly
                     for (int x = Mathf.Max(1, from + leans + f.Wide / 2); x <= to + 1 + leans + f.Wide / 2 && x < f.Wide - 1; x++)
                     {

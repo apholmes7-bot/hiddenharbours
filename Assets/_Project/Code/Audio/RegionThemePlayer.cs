@@ -2,6 +2,17 @@ using UnityEngine;
 
 namespace HiddenHarbours.Audio
 {
+    /// <summary>How a voice's last scheduled start went.</summary>
+    public enum VoiceStart
+    {
+        /// <summary>Its time has not come, or it cannot be told yet.</summary>
+        Waiting,
+        /// <summary>It sounds where the audio clock says it should.</summary>
+        OnTime,
+        /// <summary>It was missed: it began after its time (or has not begun), so it runs behind the clock.</summary>
+        Late,
+    }
+
     /// <summary>One looping voice the theme plays through: an <see cref="AudioSource"/> in the game, a fake in
     /// the EditMode tests (there is no sound device on CI).</summary>
     public interface IThemeVoice
@@ -15,12 +26,21 @@ namespace HiddenHarbours.Audio
         /// <summary>End at audio-clock time <paramref name="dspTime"/>, sample-accurately.</summary>
         void SetScheduledEndTime(double dspTime);
         void Stop();
+        /// <summary>How the last scheduled start went, asked at audio-clock time <paramref name="dspNow"/>. A start
+        /// reaches the sound device only when its frame ends, so a frame longer than the lead misses it.</summary>
+        VoiceStart StartedOnTime(double dspNow);
     }
 
     /// <summary>An <see cref="AudioSource"/> as a theme voice: looping, 2D, not playing on awake.</summary>
     public sealed class AudioSourceThemeVoice : IThemeVoice
     {
+        // The audio clock and a source's position both move a device buffer at a time, so they can read up to one
+        // buffer apart when they agree. A numeric tolerance, not a tunable.
+        private const double BuffersApart = 1.5;
+
         private readonly AudioSource _source;
+        private int _startSample;
+        private double _startDsp;
 
         public AudioSourceThemeVoice(AudioSource source)
         {
@@ -32,9 +52,32 @@ namespace HiddenHarbours.Audio
         }
 
         public AudioClip Clip { get => _source.clip; set => _source.clip = value; }
-        public int TimeSamples { get => _source.timeSamples; set => _source.timeSamples = value; }
+        public int TimeSamples { get => _source.timeSamples; set => _source.timeSamples = _startSample = value; }
         public float Volume { get => _source.volume; set => _source.volume = value; }
-        public void PlayScheduled(double dspTime) => _source.PlayScheduled(dspTime);
+        public void PlayScheduled(double dspTime)
+        {
+            _startDsp = dspTime;
+            _source.PlayScheduled(dspTime);
+        }
+
+        public VoiceStart StartedOnTime(double dspNow)
+        {
+            AudioClip clip = _source.clip;
+            double due = dspNow - _startDsp;
+            if (clip == null || clip.samples <= 0 || due <= 0d) return VoiceStart.Waiting;
+            AudioSettings.GetDSPBufferSize(out int buffer, out _);
+            double slack = BuffersApart * buffer / AudioSettings.outputSampleRate;
+            if (!_source.isPlaying) return due > slack ? VoiceStart.Late : VoiceStart.Waiting;
+
+            // Behind (+) or ahead (-) of where it should be, the short way round the loop.
+            int at = _source.timeSamples;
+            double loop = clip.samples / (double)clip.frequency;
+            double behind = due - (at - _startSample) / (double)clip.frequency;
+            behind -= loop * System.Math.Round(behind / loop);
+            if (behind > slack) return VoiceStart.Late;
+            return at != _startSample && behind >= -slack ? VoiceStart.OnTime : VoiceStart.Waiting;
+        }
+
         public void SetScheduledEndTime(double dspTime) => _source.SetScheduledEndTime(dspTime);
         public void Stop() => _source.Stop();
     }
@@ -114,6 +157,10 @@ namespace HiddenHarbours.Audio
     ///   <item>Stopping: once faded out (or wholly given way to a venue) both voices stop. The playhead runs on
     ///   with the audio clock, so a restart lands where the music would have been. Giving way to another tune
     ///   (<see cref="ThemeHandOver.HoldUntilDsp"/>) it holds to the incoming tune's bar line, then releases.</item>
+    ///   <item>A start or change whose moment was missed (a frame longer than the lead, or a clip slow to load) would
+    ///   run behind the clock and skip at the next change. It is scheduled again at once, further ahead by the
+    ///   length of that frame: a start fades in from there, a hand-over waits for the next bar line (the tune
+    ///   giving way holds on, <see cref="EntryDsp"/> having moved), and a change leaves the old mix playing.</item>
     /// </list>
     /// At most two streams decode at once, and both only for the lead and crossfade around a bar line.
     /// </summary>
@@ -127,6 +174,8 @@ namespace HiddenHarbours.Audio
         private bool _playing;
         private int _state;
         private bool _switching;
+        private ThemeHandOver _entered;      // how the last start came in, to do it again the same way
+        private bool _checkStart, _checkSwitch;   // scheduled, and not yet known to have sounded on time
         private int _pending;
         private double _switchDsp;
         private double _entryDsp;
@@ -194,11 +243,13 @@ namespace HiddenHarbours.Audio
         {
             if (_music == null || _voices[0] == null || _voices[1] == null) return;
 
+            if (_playing && MendLateStart(wanted, dspNow, dt)) dt = 0f;   // the fade begins with the new start
+
             if (RegionThemeLogic.ShouldStart(wanted, _playing, venueYield) && _music.ClipFor(state) != null)
-                Start(state, dspNow, handOver);
+                Start(state, dspNow, handOver, _music.ScheduleLeadSeconds);
 
             if (_playing && !_switching && state != _state && _music.ClipFor(state) != null)
-                ScheduleSwitch(state, dspNow);
+                ScheduleSwitch(state, dspNow, _music.ScheduleLeadSeconds);
 
             // Giving way to another tune: held at its level until that tune's bar line, then released.
             bool held = RegionThemeLogic.Held(wanted, dspNow, handOver.HoldUntilDsp);
@@ -212,13 +263,49 @@ namespace HiddenHarbours.Audio
                 StopAll();
         }
 
-        private void Start(int state, double dspNow, in ThemeHandOver handOver)
+        /// <summary>Schedules a missed start or change again, the lead and the last frame's length ahead. True when
+        /// the theme itself was started again.</summary>
+        private bool MendLateStart(bool wanted, double dspNow, float dt)
         {
-            long leadFrames = RegionThemeLogic.AbsoluteFrame(_music.ScheduleLeadSeconds, _music.SampleRate);
+            float lead = _music.ScheduleLeadSeconds + Mathf.Max(0f, dt);
+            if (_checkStart)
+            {
+                VoiceStart start = _voices[_active].StartedOnTime(dspNow);
+                if (start == VoiceStart.Late)
+                {
+                    float fade = _fade01;
+                    if (_switching) _voices[1 - _active].Stop();
+                    Start(_state, dspNow, _entered, lead);
+                    if (!wanted) _fade01 = Mathf.Min(_fade01, fade);   // on its way out: no louder than it was
+                    return true;
+                }
+                _checkStart = start == VoiceStart.Waiting;
+            }
+            if (_switching && _checkSwitch)
+            {
+                VoiceStart change = _voices[1 - _active].StartedOnTime(dspNow);
+                if (change == VoiceStart.Late)
+                {
+                    if (_music.CrossfadeSeconds > 0f) { ScheduleSwitch(_pending, dspNow, lead); return false; }
+                    // A cut has already ended the old mix: the new one comes in as soon as it can.
+                    _voices[_active].Stop();
+                    _voices[_active].Volume = 0f;
+                    _active = 1 - _active;
+                    Start(_pending, dspNow, new ThemeHandOver { EnterAtFull = true }, lead);
+                    return true;
+                }
+                _checkSwitch = change == VoiceStart.Waiting;
+            }
+            return false;
+        }
+
+        private void Start(int state, double dspNow, in ThemeHandOver handOver, float leadSeconds)
+        {
+            long leadFrames = RegionThemeLogic.AbsoluteFrame(leadSeconds, _music.SampleRate);
             long startAbs = handOver.EnterAtBar
                 ? RegionThemeLogic.NextBarAbsolute(RegionThemeLogic.AbsoluteFrame(dspNow, _music.SampleRate),
                                                    _music.BarStartFrames, _music.LoopFrames, leadFrames, out _)
-                : RegionThemeLogic.AbsoluteFrame(dspNow + _music.ScheduleLeadSeconds, _music.SampleRate);
+                : RegionThemeLogic.AbsoluteFrame(dspNow + leadSeconds, _music.SampleRate);
             var voice = _voices[_active];
             voice.Stop();
             voice.Clip = _music.ClipFor(state);
@@ -226,16 +313,18 @@ namespace HiddenHarbours.Audio
             voice.Volume = 0f;
             _entryDsp = RegionThemeLogic.DspAtFrame(startAbs, _music.SampleRate);
             voice.PlayScheduled(_entryDsp);
+            _entered = handOver;
+            _checkStart = true;
             _state = state;
             _playing = true;
             _switching = false;
             _fade01 = handOver.EnterAtFull ? 1f : 0f;   // an ordinary start fades in; a hand-over enters at full
         }
 
-        private void ScheduleSwitch(int next, double dspNow)
+        private void ScheduleSwitch(int next, double dspNow, float leadSeconds)
         {
             long nowAbs = RegionThemeLogic.AbsoluteFrame(dspNow, _music.SampleRate);
-            long leadFrames = RegionThemeLogic.AbsoluteFrame(_music.ScheduleLeadSeconds, _music.SampleRate);
+            long leadFrames = RegionThemeLogic.AbsoluteFrame(leadSeconds, _music.SampleRate);
             long barAbs = RegionThemeLogic.NextBarAbsolute(nowAbs, _music.BarStartFrames, _music.LoopFrames, leadFrames, out _);
             double at = RegionThemeLogic.DspAtFrame(barAbs, _music.SampleRate);
 
@@ -250,6 +339,7 @@ namespace HiddenHarbours.Audio
 
             _pending = next;
             _switchDsp = at;
+            _checkSwitch = true;
             _switching = true;
         }
 
@@ -268,13 +358,14 @@ namespace HiddenHarbours.Audio
             // is heard from its first sample.
             _voices[1 - _active].Volume = cut ? level : level * RegionThemeLogic.EqualPowerIn(x);
             _voices[_active].Volume = cut ? level : level * RegionThemeLogic.EqualPowerOut(x);
-            if (x >= 1f)
+            if (x >= 1f && !_checkSwitch)   // the old mix is kept until the new one is known to sound on time
             {
                 _voices[_active].Stop();
                 _voices[_active].Volume = 0f;
                 _active = 1 - _active;
                 _state = _pending;
                 _switching = false;
+                _checkStart = false;
             }
         }
 

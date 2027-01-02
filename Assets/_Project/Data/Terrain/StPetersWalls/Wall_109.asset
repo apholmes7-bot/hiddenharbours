@@ -13,93 +13,40 @@ MonoBehaviour:
   m_Name: Wall_109
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_109
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_110
   Rock: sandstone
   Class: 3
   Aspect: S
-  Batter: wall
+  Batter: steep
   Brow:
-  - {x: 196.6284, y: 46.25}
-  - {x: 196.8784, y: 46.25}
-  - {x: 197.1284, y: 46.25}
-  - {x: 197.25, y: 46.378395}
-  - {x: 197.29721, y: 46.734318}
-  - {x: 197.52484, y: 46.75}
-  - {x: 197.77484, y: 46.75}
-  - {x: 198.02484, y: 46.75}
-  - {x: 198.27484, y: 46.75}
-  - {x: 198.52484, y: 46.75}
-  - {x: 198.77484, y: 46.75}
-  - {x: 199.02484, y: 46.75}
-  - {x: 199.25, y: 46.774845}
+  - {x: 203.25446, y: 48.403652}
+  - {x: 203.00046, y: 48.3426}
+  - {x: 202.75645, y: 48.283028}
+  - {x: 202.50806, y: 48.241455}
   Toe:
-  - {x: 197.18243, y: 44.802402}
-  - {x: 197.30573, y: 45.075314}
-  - {x: 197.28822, y: 45.723732}
-  - {x: 197.4534, y: 45.708603}
-  - {x: 197.60231, y: 45.729626}
-  - {x: 197.75731, y: 45.98452}
-  - {x: 197.93466, y: 46.223732}
-  - {x: 198.13756, y: 46.211674}
-  - {x: 198.32762, y: 46.202538}
-  - {x: 198.6083, y: 46.20637}
-  - {x: 198.9163, y: 46.218502}
-  - {x: 199.18466, y: 46.223732}
-  - {x: 199.40982, y: 46.248577}
+  - {x: 203.54497, y: 47.270626}
+  - {x: 203.3052, y: 47.21069}
+  - {x: 203.06526, y: 47.150703}
+  - {x: 202.83, y: 47.1}
   DropMetres:
-  - 10.873106
-  - 10.686782
-  - 10.413627
-  - 10.447615
-  - 10.437337
-  - 10.420828
-  - 10.368292
-  - 10.39053
-  - 10.4007
-  - 10.388954
-  - 10.371702
-  - 10.357636
-  - 10.357301
+  - 10.517495
+  - 10.524471
+  - 10.538634
+  - 10.552433
   ToeElevations:
-  - 0.12687911
-  - 0.31320247
-  - 0.5863582
-  - 0.55237037
-  - 0.5320206
-  - 0.57915664
-  - 0.63169277
-  - 0.6094554
-  - 0.5992855
-  - 0.611031
-  - 0.6282825
-  - 0.64234865
-  - 0.6426842
+  - 0.48265716
+  - 0.4756813
+  - 0.46151817
+  - 0.44771954
+  TextureBrow: []
   Stations:
-  - 150
-  - 151
-  - 152
-  - 153
-  - 154
-  - 155
-  - 156
-  - 157
-  - 158
-  - 159
-  - 160
-  - 161
-  - 162
+  - 82
+  - 83
+  - 84
+  - 85
   BrowFrom:
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
   - 1
   - 1
   - 1
@@ -109,20 +56,11 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'S wall: a new face: no St Peters wall wears S wall'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 150 to 162; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 82 to 85 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

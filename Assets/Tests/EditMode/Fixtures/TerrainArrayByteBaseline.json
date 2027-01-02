@@ -1,11 +1,11 @@
 {
   "sourceRevision": "e262c44684b9a0a6683473f5ec5573c1c51e7f8f",
   "provenance": "Independent raw PNG RGBA (bottom up, shipped order), all four seasonal palettes (summer through spring) and parameters packed as little-endian float32. Lower mips independently checked against standalone textures.",
-  "detailSha256": "9184004e2b9950b651e0087262df52605f77116cb3963429ab7ed968db712879",
+  "detailSha256": "75a94a2c47f2a09f523789874cad75968ce100275e65da62361809ccd6b18c7c",
   "relightSha256": [
-    "602eec00692122f9957b852ad002d6f04bd206e2cace177c21de8978a7d762b2",
-    "45bf5cd3814e7e4e60d8b32a98689dccaf3cb139ee9f0f21b1584df1d929806c",
-    "5d923a7605a8e85dd1f1934e51c139dd3f0c1e9b65268a1ed193cd9abc8a62fe"
+    "3dcfa2132d075358c46387436b2806d599f01d09bd4163cb5a86cf2e7b2ee717",
+    "4b9844c0440eb1f74a8981de6a51de41d765f320122acbaab527150fe262006a",
+    "56dc984c465b19c7680a2702f5c3081229c71c226dfc27e1fde56afabc0a20c9"
   ],
-  "rampSha256": "7cb190dd7eb5a49dc093c307dcdb49fe6e56678740f557c417b759e2259abc71"
+  "rampSha256": "52e900c0d6f4c8a08c9260e104b697d39eabcf4b198f357c2a5d685a315a950e"
 }

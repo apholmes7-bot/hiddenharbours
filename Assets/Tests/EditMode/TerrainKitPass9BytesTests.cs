@@ -64,7 +64,8 @@ namespace HiddenHarbours.Tests.EditMode
             var faults = new List<string>();
             foreach (var kv in stamps)
             {
-                string path = Path.Combine(TerrainPass9Bake.Root, kv.Key == "groundRig10.js" ? "docs/art/rigs/ground-10" : TerrainPass9Bake.RigDir, kv.Key);
+                string path = Path.Combine(TerrainPass9Bake.Root, kv.Key.StartsWith("coast-11/", StringComparison.Ordinal) ? "docs/art/rigs" :
+                    kv.Key == "groundRig10.js" ? "docs/art/rigs/ground-10" : TerrainPass9Bake.RigDir, kv.Key);
                 if (!File.Exists(path)) { faults.Add($"{kv.Key}: stamped, but not in {TerrainPass9Bake.RigDir}"); continue; }
                 string sha = TerrainPass9Bake.FileSha256(path);
                 if (sha != kv.Value) faults.Add($"{kv.Key}: committed {sha.Substring(0, 12)}…, the bake ran {kv.Value.Substring(0, 12)}…");
@@ -119,7 +120,9 @@ namespace HiddenHarbours.Tests.EditMode
             // Meadow variants and tilled soil have their own marks. Normal and light maps stay distinct.
             CollectionAssert.AreEquivalent(new[] {
                 "Ripple/detail", "Foreshore_Lo/detail", "Foreshore/detail",
-                "Lawn/detail", "Lawn_Hi/detail", "Heath/detail"
+                "Lawn/detail", "Lawn_Hi/detail", "Heath/detail",
+                // Loose stones carry no marks of their own: every step of shingle and talus is flat here.
+                "Shingle/detail", "Shingle_Hi/detail", "Talus_Lo/detail", "Talus/detail", "Talus_Hi/detail"
             }, duplicates);
         }
 

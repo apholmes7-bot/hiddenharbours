@@ -13,33 +13,34 @@ MonoBehaviour:
   m_Name: Wall_134
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_134
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_135
   Rock: sandstone
   Class: 3
-  Aspect: S
+  Aspect: SE
   Batter: steep
   Brow:
-  - {x: 211.09286, y: 51.25}
-  - {x: 211.25, y: 51.34286}
-  - {x: 211.27208, y: 51.70919}
+  - {x: 216.21309, y: 56.047386}
+  - {x: 216.0667, y: 55.8779}
+  - {x: 215.89806, y: 55.747364}
   Toe:
-  - {x: 212.18503, y: 49.225853}
-  - {x: 212.05263, y: 49.24089}
-  - {x: 212.01306, y: 49.269222}
+  - {x: 217.3743, y: 55.3062}
+  - {x: 217.23889, y: 55.072018}
+  - {x: 217.07532, y: 54.847107}
   DropMetres:
-  - 11.228125
-  - 11.135589
-  - 11.053389
+  - 10.583608
+  - 10.580967
+  - 10.563874
   ToeElevations:
-  - -0.2281394
-  - -0.13560393
-  - -0.08963615
+  - 0.41654536
+  - 0.41918594
+  - 0.42018643
+  TextureBrow: []
   Stations:
-  - 222
-  - 223
-  - 224
+  - 19
+  - 20
+  - 21
   BrowFrom:
   - 1
   - 1
@@ -50,9 +51,9 @@ MonoBehaviour:
   - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'S steep: the worn S steep face beyond its range (it carries drop 4.89-9.19 m, batter 68.5-79.2 deg, worn by 030-052, 056)'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 222 to 224; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 19 to 21 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

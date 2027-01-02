@@ -186,6 +186,16 @@ namespace HiddenHarbours.Audio
         public static bool AtFull(MusicLead from, MusicLead to)
             => OnBar(from, to) && (from == MusicLead.Place || to == MusicLead.Place);
 
+        /// <summary>The audio-clock time the tunes giving way hold to, after the incoming tune's frame: its bar line
+        /// (<paramref name="entryDsp"/>) once it is scheduled, and the later one if that was missed and scheduled
+        /// again, so there is no gap. 0 is no hold.</summary>
+        public static double HandOverHold(double holdUntilDsp, bool pending, bool wasPlaying, bool nowPlaying, double entryDsp)
+        {
+            if (!nowPlaying) return holdUntilDsp;
+            if (!wasPlaying) return pending ? entryDsp : holdUntilDsp;
+            return holdUntilDsp > 0d && entryDsp > holdUntilDsp ? entryDsp : holdUntilDsp;
+        }
+
         // ---- stingers -------------------------------------------------------------------------------------
 
         /// <summary>True when a stinger may play: none within <paramref name="minGapSeconds"/>.</summary>

@@ -13,70 +13,35 @@ MonoBehaviour:
   m_Name: Wall_117
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_117
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_118
   Rock: sandstone
   Class: 3
-  Aspect: S
-  Batter: wall
+  Aspect: SE
+  Batter: steep
   Brow:
-  - {x: 203.46419, y: 48.25}
-  - {x: 203.71419, y: 48.25}
-  - {x: 203.96419, y: 48.25}
-  - {x: 204.21419, y: 48.25}
-  - {x: 204.25, y: 48.464184}
-  - {x: 204.37239, y: 48.747135}
-  - {x: 204.61063, y: 48.75}
-  - {x: 204.86063, y: 48.75}
-  - {x: 205.11063, y: 48.75}
+  - {x: 208.30795, y: 50.25021}
+  - {x: 208.09334, y: 50.142715}
+  - {x: 207.87907, y: 50.017998}
   Toe:
-  - {x: 203.68185, y: 47.744907}
-  - {x: 203.90793, y: 47.735252}
-  - {x: 204.13234, y: 47.726337}
-  - {x: 204.37401, y: 47.723732}
-  - {x: 204.46794, y: 47.746544}
-  - {x: 204.6775, y: 47.742443}
-  - {x: 204.77045, y: 48.223732}
-  - {x: 205.02045, y: 48.223732}
-  - {x: 205.19414, y: 48.206375}
+  - {x: 208.87854, y: 49.041916}
+  - {x: 208.64833, y: 48.93182}
+  - {x: 208.41821, y: 48.821766}
   DropMetres:
-  - 10.358367
-  - 10.370896
-  - 10.388262
-  - 10.39813
-  - 10.391449
-  - 10.380544
-  - 10.276228
-  - 10.339367
-  - 10.386577
+  - 10.619487
+  - 10.621303
+  - 10.586569
   ToeElevations:
-  - 0.64161736
-  - 0.6290888
-  - 0.6117231
-  - 0.6018541
-  - 0.60853565
-  - 0.60504633
-  - 0.72375697
-  - 0.660618
-  - 0.6134085
+  - 0.3806661
+  - 0.37884971
+  - 0.41358384
+  TextureBrow: []
   Stations:
-  - 183
-  - 184
-  - 185
-  - 186
-  - 187
-  - 188
-  - 189
-  - 190
-  - 191
+  - 60
+  - 61
+  - 62
   BrowFrom:
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
   - 1
   - 1
   - 1
@@ -84,17 +49,11 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'S wall: a new face: no St Peters wall wears S wall'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 183 to 191; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 60 to 62 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using HiddenHarbours.Art;
 using NUnit.Framework;
@@ -180,7 +181,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>The St Peters mix gives its screen-grid walls height, hangs a bank's own strip, calms the ledge,
         /// and no longer chops its bedding into short slid tiers (slide 160 on 14-texel tiers read as brickwork).</summary>
         [Test]
-        public void StPeters_GivesItsWallsHeight_AndCalmsItsLedge()
+        public void StPeters_GivesItsWallsHeight_AndPreservesPaintedLedgeColours()
         {
             CliffFaceMixDef.ClearCache();
             CliffFaceMixDef mix = CliffFaceMixDef.ForScene("StPeters");
@@ -189,7 +190,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(h.RampOn, "St Peters' walls carry no ramp");
             Assert.Greater(h.RampFootShare, 0f);
             Assert.Greater(h.RampDeepShare, 0f, "the foot is only a band darker: it barely shows");
-            Assert.IsTrue(h.ButtressOn, "St Peters' walls are not grouped into upright masses");
+            Assert.IsFalse(h.ButtressOn, "the coast painter already shades the sides of the blocks");
+            Assert.AreEqual(0, mix.ButtressPitchTexels);
+            Assert.IsTrue(Mass.ButtressOn);
             Assert.IsFalse(h.JointLitEdge, "lit-edge pairs read as scaffolding (coordinator 11 27)");
             Assert.IsFalse(h.JointsOn, "ruled upright joints on the big walls were rejected (owner 11 27)");
             Assert.IsTrue(mix.StepShearedWalls, "the curved walls are still laid down the column: their bends are not pixel art");
@@ -205,8 +208,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(Vector2Int.zero, mix.TurfLip.RockRiser, "a wall's lip paints a riser over its own face");
             Vector4 calm = TerrainLedgeCalmMath.Shader(mix);
             Assert.Greater(calm.x, 0f, "the ledge is not calmed");
-            Assert.Less(calm.y, 1f);
-            Assert.Less(calm.z, 1f);
+            Assert.AreEqual(1f, calm.y);
+            Assert.AreEqual(1f, calm.z);
         }
 
         /// <summary>The shaders read what the C# pushes, under the same names (a typo reads as zero: off).</summary>
@@ -276,12 +279,15 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>St Peters' mix keeps its verticality with broken ledges down its walls.</summary>
         [Test]
-        public void StPeters_CutsBrokenLedgesDownItsWalls()
+        public void StPeters_UsesPaintedBedsAndNoTideMarks()
         {
             var mix = Resources.Load<CliffFaceMixDef>("CliffFaceMixes/CliffFaceMix_StPeters");
             Assert.IsNotNull(mix);
             CliffLedge l = CliffLedge.From(mix);
-            Assert.IsTrue(l.On, "St Peters' walls carry no broken ledges");
+            Assert.IsFalse(l.On, "painted beds must not acquire a second set of ruled ledges");
+            Assert.AreEqual(0, mix.LedgeTierCount);
+            Assert.AreEqual(0, mix.TideMarkTexels, "wetness reads by stepped tone, not by lines");
+            Assert.AreEqual(.2f, mix.TideZoneShare);
             Assert.Less(l.Share, 1f, "the ledges are unbroken: ruled lines");
         }
     }
@@ -363,6 +369,46 @@ namespace HiddenHarbours.Tests.EditMode
                             "a level wandered off its brow");
             float[] none = CliffWallGeometry.SteppedBrowY(brow, along, 0, 0, jog);
             Assert.AreEqual(brow[123], none[123], "runs off must leave the brow as it was");
+        }
+
+        /// <summary>Where the beds change level between two stations, each triangle holds one of the two levels whole:
+        /// painted rock drawn from one level to the other comes out as streaks. Nothing moves.</summary>
+        [Test]
+        public void AChangeOfLevel_IsAnUprightJoint_NeverAShearedDrawing()
+        {
+            const float face = 8f;
+            float[] levels = { 2f, 2f, 5f, 5f };
+            var verts = new Vector3[8];
+            var uvs = new Vector2[8];
+            var tris = new List<int>();
+            for (int c = 0; c < 4; c++)
+                for (int r = 0; r < 2; r++)
+                {
+                    verts[c * 2 + r] = new Vector3(c, levels[c] - 4f * r);
+                    uvs[c * 2 + r] = CliffWallGeometry.SteppedUv(verts[c * 2 + r], levels[c], face, face);
+                    if (c < 3 && r == 0) tris.AddRange(new[] { c * 2, c * 2 + 1, c * 2 + 2, c * 2 + 2, c * 2 + 1, c * 2 + 3 });
+                }
+            var mesh = new CliffWallMeshData
+            {
+                Verts = (Vector3[])verts.Clone(), Uvs = uvs, Tris = tris.ToArray(), ElevationUv = new Vector2[8],
+                SeaPlanUv = new Vector2[8],
+            };
+            CliffWallSurface.HoldLevels(mesh, levels, Vector3.zero, face, face);
+
+            Assert.Greater(mesh.Verts.Length, 8, "the gap's triangles got no vertices of their own: nothing was held");
+            Assert.AreEqual(mesh.Verts.Length, mesh.Uvs.Length);
+            for (int i = 0; i < mesh.Tris.Length; i += 3)
+            {
+                float first = 0f;
+                for (int k = 0; k < 3; k++)
+                {
+                    int v = mesh.Tris[i + k];
+                    Assert.AreEqual(verts[tris[i + k]], mesh.Verts[v], "a vertex moved");
+                    float level = mesh.Uvs[v].y * face + mesh.Verts[v].y;
+                    if (k == 0) first = level;
+                    Assert.AreEqual(first, level, 1e-3f, "a triangle runs from one level to another");
+                }
+            }
         }
 
         [Test]

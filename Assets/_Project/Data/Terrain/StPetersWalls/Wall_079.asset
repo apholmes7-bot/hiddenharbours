@@ -13,57 +13,40 @@ MonoBehaviour:
   m_Name: Wall_079
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_079
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_080
   Rock: sandstone
   Class: 3
-  Aspect: SW
-  Batter: ramp
+  Aspect: S
+  Batter: steep
   Brow:
-  - {x: 177.6556, y: 41.351864}
-  - {x: 177.91595, y: 41.230602}
-  - {x: 178.26143, y: 41.226307}
-  - {x: 178.5601, y: 41.187267}
-  - {x: 178.84834, y: 41.15293}
-  - {x: 178.99179, y: 40.923317}
-  - {x: 179.18294, y: 40.778683}
+  - {x: 186.02127, y: 41.605305}
+  - {x: 185.7867, y: 41.508167}
+  - {x: 185.55417, y: 41.41191}
+  - {x: 185.32323, y: 41.316353}
   Toe:
-  - {x: 174.95956, y: 38.26295}
-  - {x: 175.24205, y: 37.927155}
-  - {x: 175.7462, y: 37.73867}
-  - {x: 176.01851, y: 37.293327}
-  - {x: 176.49474, y: 37.258965}
-  - {x: 176.76239, y: 37.188046}
-  - {x: 176.86203, y: 36.98186}
+  - {x: 186.29523, y: 40.486412}
+  - {x: 186.04166, y: 40.273777}
+  - {x: 185.8, y: 39.91286}
+  - {x: 185.57, y: 37.542877}
   DropMetres:
-  - 6.00876
-  - 6.3294177
-  - 6.582123
-  - 6.926737
-  - 6.903565
-  - 6.7618175
-  - 6.8522196
+  - 10.506431
+  - 10.336691
+  - 9.70818
+  - 6.627772
   ToeElevations:
-  - 4.534431
-  - 4.223521
-  - 4.0836096
-  - 3.782549
-  - 3.8565617
-  - 3.8842292
-  - 3.7786677
+  - 0.49372178
+  - 0.66346216
+  - 1.2919719
+  - 4.3723807
+  TextureBrow: []
   Stations:
-  - 55
-  - 56
-  - 57
-  - 58
-  - 59
-  - 60
-  - 61
+  - 156
+  - 157
+  - 158
+  - 159
   BrowFrom:
-  - 1
-  - 1
-  - 1
   - 1
   - 1
   - 1
@@ -73,14 +56,11 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  - 1
-  - 1
-  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'SW ramp: worn (copies 076)'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 55 to 61; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 156 to 159 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

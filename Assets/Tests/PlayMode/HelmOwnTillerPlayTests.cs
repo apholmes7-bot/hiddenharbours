@@ -350,6 +350,50 @@ namespace HiddenHarbours.Tests.PlayMode
         private const int MostTries = 3;
         private static int Tries(List<string> boats, string file) => boats.FindAll(b => b == file).Count;
 
+        // What she takes of the frames while he walks up. A memory sweep stops the whole game and is counted against
+        // whoever is at work then, so a frame with one in it is kept apart: if that one alone is too long, the walk is
+        // measured again. Her own frames get no second chance, and the last try is judged, sweep or no sweep.
+        private struct WalkUp
+        {
+            public double Hers, Swept;
+            public double Most => System.Math.Max(Hers, Swept);
+            public void Frame(double ms, int sweeps)
+            {
+                if (sweeps == 0) Hers = System.Math.Max(Hers, ms);
+                else Swept = System.Math.Max(Swept, ms);
+            }
+            public bool MeasureAgain(int tries) => Hers < OneMissedFrameMs && Swept >= OneMissedFrameMs && tries < MostTries;
+            public bool Passes => Most < OneMissedFrameMs;
+        }
+
+        [Test]
+        public void AWalkUp_IsMeasuredAgainOnlyForAMemorySweep_AndOnlySoOften()
+        {
+            WalkUp Of(params (double ms, int sweeps)[] frames)
+            {
+                WalkUp walk = default;
+                foreach ((double ms, int sweeps) in frames) walk.Frame(ms, sweeps);
+                return walk;
+            }
+            const double quick = OneMissedFrameMs * 0.1, slow = OneMissedFrameMs + 1;
+
+            WalkUp fine = Of((quick, 0), (quick, 1));
+            Assert.IsTrue(fine.Passes);
+            Assert.IsFalse(fine.MeasureAgain(1), "a sweep that did no harm is no reason");
+
+            WalkUp swept = Of((quick, 0), (slow, 1), (quick, 0));
+            Assert.IsFalse(swept.Passes, "and it is never let through as it is");
+            for (int tries = 1; tries < MostTries; tries++) Assert.IsTrue(swept.MeasureAgain(tries));
+            Assert.IsFalse(swept.MeasureAgain(MostTries), "the last try is judged");
+
+            WalkUp heavy = Of((slow, 0));
+            Assert.IsFalse(heavy.Passes);
+            Assert.IsFalse(heavy.MeasureAgain(1), "her own slow frame fails the first time");
+
+            WalkUp both = Of((slow, 1), (slow, 0));
+            Assert.IsFalse(both.MeasureAgain(1), "a sweep elsewhere does not excuse it");
+        }
+
         private Longest Timed(MethodInfo update, Longest most)
         {
             double sum = SumMs(), allowed = Allowed(sum);        // before her own work, which it must not feel
@@ -474,7 +518,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 GameServices.Helm.SetBoatAtHand(_boat);          // on the wharf, near her
                 float from = Time.realtimeSinceStartup;
                 int frames = 0, sweeps = System.GC.CollectionCount(0);
-                double longest = 0, hers = 0, last2 = 0, waited = 0;
+                double longest = 0, last2 = 0, waited = 0;
+                WalkUp walk = default;
+                int before = sweeps, before2 = sweeps;           // the count as this frame began, and the one before
                 _host.enabled = false;                           // its frames are run and timed here
                 using (var placed = Counting(PuttingInPlace, Unity.Profiling.ProfilerRecorderOptions.None))
                 using (var files = Counting(WaitingForFiles, Unity.Profiling.ProfilerRecorderOptions.CollectOnlyOnCurrentThread))
@@ -490,7 +536,10 @@ namespace HiddenHarbours.Tests.PlayMode
                         yield return null;
                         longest = System.Math.Max(longest, whole.Elapsed.TotalMilliseconds);
                         // The count is of the frame that ended last, which may be this one or the one before.
-                        hers = System.Math.Max(hers, System.Math.Max(helm, last2) + placed.LastValue / 1e6);
+                        int now = System.GC.CollectionCount(0);
+                        walk.Frame(System.Math.Max(helm, last2) + placed.LastValue / 1e6, now - before2);
+                        before2 = before;
+                        before = now;
                         waited = System.Math.Max(waited, files.LastValue / 1e6);
                         last2 = helm;
                         frames++;
@@ -499,11 +548,20 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 _host.enabled = true;
                 float seconds = Time.realtimeSinceStartup - from;
-                Debug.Log($"[walking up] {file}, try {Tries(boats.GetRange(0, n + 1), file)}: the longest whole frame {longest:0.0} ms, of it hers at most {hers:0.0} ms, waiting for the editor's files {waited:0.0} ms; without her dash {without:0.0} ms; {System.GC.CollectionCount(0) - sweeps} memory sweeps");
-                // The first time is the one he feels: no try may go over.
-                Assert.Less(hers, OneMissedFrameMs, file + ": what her dash takes of one frame while he walks up");
+                int tries = Tries(boats.GetRange(0, n + 1), file);
+                Debug.Log($"[walking up] {file}, try {tries}: the longest whole frame {longest:0.0} ms, of it hers at most {walk.Hers:0.0} ms, {walk.Swept:0.0} ms in a frame with a memory sweep, waiting for the editor's files {waited:0.0} ms; without her dash {without:0.0} ms; {System.GC.CollectionCount(0) - sweeps} memory sweeps");
                 Assert.IsTrue(_host.HelmReady, file + ": ready while he is still on the wharf");
-                Assert.AreNotEqual(last, _host.Dash.Id, "hers, and only hers");
+                if (walk.MeasureAgain(tries))
+                {
+                    GameServices.Helm.SetBoatAtHand(null);
+                    boats.Add(file);
+                    last = _host.Dash.Id;
+                    continue;
+                }
+                // The first time is the one he feels: no try may go over by her own work.
+                Assert.IsTrue(walk.Passes, $"{file}, try {tries}: what her dash takes of one frame while he walks up is {walk.Hers:0.0} ms, {walk.Swept:0.0} ms in a frame with a memory sweep, and {OneMissedFrameMs:0} is too much");
+                if (n == 0 || boats[n - 1] != file)              // the last boat of all may be the one tried again
+                    Assert.AreNotEqual(last, _host.Dash.Id, "hers, and only hers");
                 last = _host.Dash.Id;
 
                 GameServices.Helm.SetBoatAtHand(null);

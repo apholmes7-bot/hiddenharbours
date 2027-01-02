@@ -57,9 +57,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("shoreSurf = max(shoreSurf, surfLook * saturate(_SurfShoreLook));", src);
             int zone = IndexOf(src, "float washZone = max(saturate(washOnSand), surfShore * saturate(washPresence));");
             int zoneLook = IndexOf(src, "washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (drainRim ? 1.0 : surfBreaking));");
-            int call = IndexOf(src, "float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);");
+            int call = IndexOf(src, "float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam,\n                                                  washZone > 0.001 || surfBreaking > 0.002 ? 0.0 : 1.0, wakeFresh);");
             int shoulder = IndexOf(src, "washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (surfBreaking > 0.002 ? saturate(_SurfShoreResidue.w) : 0.0));");
-            Assert.That(zone < zoneLook && zoneLook < shoulder && shoulder < call, "the bore's residue reads the same one look");
+            Assert.That(zone < zoneLook && zoneLook < shoulder && shoulder < call, "the bore's residue reads the same one look, and a boat's foam crumbles into flecks only off the beach");
         }
 
         /// <summary>

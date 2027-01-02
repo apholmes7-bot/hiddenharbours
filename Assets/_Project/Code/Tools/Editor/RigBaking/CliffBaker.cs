@@ -188,10 +188,20 @@ namespace HiddenHarbours.Tools.RigBaking
             return result;
         }
 
+        public static string CoastPainter(string rock) => rock switch
+        {
+            DefaultRock => "docs/art/rigs/coast-11/painter/coast11Painter.red.js",
+            OverburdenRock => "docs/art/rigs/coast-11/painter/coast11Painter.soil.js",
+            _ => null
+        };
+
         static void BakeFaces(IRigScriptHost host, bool px, CliffBakeResult result, Stopwatch clock,
                               string outputFolder, string rock, Action<string, float> progress)
         {
             int done = 0, todo = CliffCatalog.Aspects.Length * DefaultBatters.Length;
+            string painter = px ? CoastPainter(rock) : null;
+            if (painter != null)
+                host.Execute(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot, painter)));
             string[] channels = px ? CliffCatalog.PxLiveChannels : CliffCatalog.LiveChannels;
 
             foreach (int batter in DefaultBatters)
@@ -202,7 +212,9 @@ namespace HiddenHarbours.Tools.RigBaking
                     progress?.Invoke($"face {rock} {aspect} {slope}{(px ? " (px)" : "")}", (float)done++ / todo);
 
                     clock.Start();
-                    if (px)
+                    if (painter != null)
+                        CliffFaceStyleBaker.RenderWithPainter(host, rock, aspect, slope, 1, "{}", ResultGlobal);
+                    else if (px)
                         // ⚠ ONE script, face then channels: channels() lights with keyFor(), which reads
                         // the batter face() just set — split them and a later face's batter could win.
                         // {index: true} is what makes it pack the _index the palette relight reads.

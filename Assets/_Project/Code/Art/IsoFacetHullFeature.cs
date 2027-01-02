@@ -512,6 +512,7 @@ namespace HiddenHarbours.Art
                 public bool ReadIsA = true;
                 public Vector2 Origin;          // cell-snapped window corner (world m)
                 public Vector2 DriftResidual;   // sub-cell drift banked for a later whole-cell step
+                public Vector2Int Drifted;      // whole cells drifted in all, round again after 64 m
                 public bool Primed;
                 public readonly FoamHistoryInitialization Initialization = new FoamHistoryInitialization();
                 public bool NeedsClear => !Initialization.Ready;
@@ -1014,6 +1015,8 @@ namespace HiddenHarbours.Art
                     }
                     else driftCells = FoamTransport.DriftCells(state.TransportRoute, ref state.DriftResidual,
                         FoamInjectionRegistry.DriftVelocity, state.Transport != null ? state.Transport.UniformVelocity : Vector2.zero, dt);
+                    const int Round = 64 * (int)FoamBuffer.CellsPerUnit;
+                    state.Drifted = new Vector2Int((state.Drifted.x + driftCells.x) % Round, (state.Drifted.y + driftCells.y) % Round);
                     // Before the first frame there is no previous window to move content between.
                     Vector2Int sourceOffset = state.Primed
                         ? FoamBuffer.SourceOffsetCells(state.Origin, newOrigin, driftCells)
@@ -1168,6 +1171,7 @@ namespace HiddenHarbours.Art
                     // window belongs to the camera, not to any one water renderer. z = extent > 0 is
                     // also the "published at all" flag the water shader tests before sampling.
                     Shader.SetGlobalVector(FoamShaderIds.BufferWorld, foamWorld);
+                    Shader.SetGlobalVector(FoamShaderIds.Drifted, (Vector2)state.Drifted / FoamBuffer.CellsPerUnit + state.DriftResidual);
                     FoamInjectionRegistry.NotePublished();
                     state.ReadIsA = !state.ReadIsA;   // ping-pong for the next frame
                 }
