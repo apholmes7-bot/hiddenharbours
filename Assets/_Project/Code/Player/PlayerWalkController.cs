@@ -1,5 +1,6 @@
 using UnityEngine;
 using HiddenHarbours.Core;
+using HiddenHarbours.Core.Placing;
 
 namespace HiddenHarbours.Player
 {
@@ -35,7 +36,7 @@ namespace HiddenHarbours.Player
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(SpriteRenderer))]
-    public class PlayerWalkController : MonoBehaviour, IConstrainedWalker, IReachingFeet
+    public class PlayerWalkController : MonoBehaviour, IConstrainedWalker, IReachingFeet, IStandsOnGround
     {
         [Tooltip("Walk speed on foot (m/s).")]
         [SerializeField] private float _moveSpeed = 3f;
@@ -548,13 +549,37 @@ namespace HiddenHarbours.Player
 
         private readonly FootPrintTrail _footPrints = new FootPrintTrail();
 
-        private void OnEnable() => OnFootPresences.Register(transform);
+        private void OnEnable()
+        {
+            OnFootPresences.Register(transform);
+            GroundStanders.Join(this);
+        }
+
+        // Under the feet, while this player is on foot: nothing is set down there.
+        bool IStandsOnGround.TryOutline(System.Collections.Generic.List<Vector2> corners)
+        {
+            const float half = 0.15f;
+            Vector2 at = transform.position;
+            corners.Add(at + new Vector2(-half, -half)); corners.Add(at + new Vector2(half, -half));
+            corners.Add(at + new Vector2(half, half)); corners.Add(at + new Vector2(-half, half));
+            return true;
+        }
+
+        bool IStandsOnGround.StandOutside(Rect ground) => false;
+
+        bool IStandsOnGround.StandAt(Vector2 spot)
+        {
+            transform.position = new Vector3(spot.x, spot.y, transform.position.z);
+            if (_rb != null) _rb.position = spot;
+            return true;
+        }
 
         // Re-enabled after a boat or a vehicle: start a fresh trail rather than one stride from the old one.
         private void OnDisable()
         {
             OnFootPresences.Unregister(transform);
             _throughPlants.Reset();
+            GroundStanders.Leave(this);
             _footPrints.Reset();
             LeaveTheWater();
         }

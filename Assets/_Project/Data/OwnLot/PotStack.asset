@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: PotStack
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.pot_stack
+  Kind: 8
+  Name: Pot stack
+  Length: 2
+  Depth: 1
+  Fixed: 0
+  CostBoards: 2
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 6
+  WorkSeconds: 0

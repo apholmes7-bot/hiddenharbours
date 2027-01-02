@@ -189,6 +189,11 @@ namespace HiddenHarbours.Tools.RigBaking
                                label: "the cafe's soup bowls, ladle, spoon and coin",
                                extraSymbols: new[] { "cell", "defaultElev", "KEY", "toneMats" },
                                materialsBuilder: "toneMats"),
+            // The yard's long tools, in both hands of the player's work clips; the same contract as the tavern's.
+            new HeldPropFamily(HeldPropMeshDef.YardFamily, "yardTools", cellPath: "cell",
+                               label: "the axe, the long bar and the scythe",
+                               extraSymbols: new[] { "cell", "defaultElev", "KEY", "toneMats" },
+                               materialsBuilder: "toneMats"),
         };
 
         /// <summary>The tavern props' key in <see cref="RigCatalog"/>.</summary>

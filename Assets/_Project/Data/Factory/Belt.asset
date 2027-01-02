@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afb49599ce0d5fbbe48b190eedec896, type: 3}
+  m_Name: Belt
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.Factory.FactoryPieceDef
+  Id: factorypiece.belt
+  Kind: 1
+  Length: 1
+  Depth: 1
+  Fixed: 0
+  WorkMs: 1000
+  Mouth: 11
+  HasChute: 1
+  HasStandingSquare: 0
+  StandAlong: 0
+  StandSide: 0
+  Holds: 0
+  RunMs: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 1
+    Free:
+    - Use: 1
+      Along: 0
+      Side: 1
+      AnyOf: 1
+      Looks: 3
+      Foot: {x: 0, y: 0}
+    - Use: 1
+      Along: 0
+      Side: -1
+      AnyOf: 1
+      Looks: 1
+      Foot: {x: 0, y: 0}
+  CareAfter: 12
+  MendMs: 3000

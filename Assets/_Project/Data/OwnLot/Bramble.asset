@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: Bramble
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.bramble
+  Kind: 14
+  Name: Bramble
+  Length: 3
+  Depth: 2
+  Fixed: 1
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 8
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 1
+      Side: 2
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+  CarriedAs: 8
+  CarriedCount: 2
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: whole
+      Cells:
+      - {fileID: 597701618671463384, guid: cc9d3c1cb4d02c74eb72b73101e15d4b, type: 3}
+      Shines: {fileID: 0}
+    - Name: half
+      Cells:
+      - {fileID: 2882980730855233043, guid: 92958791f03fb964eae5e2f714edb79f, type: 3}
+      Shines: {fileID: 0}
+    - Name: loose
+      Cells:
+      - {fileID: -6939592296330031456, guid: 2fdd38b4cb3073d4c94d22605412a7e7, type: 3}
+      Shines: {fileID: 0}
+    - Name: gone
+      Cells:
+      - {fileID: -83120588639560625, guid: c739c6c662cac024894996382fd3cf79, type: 3}
+      Shines: {fileID: 0}
+    - Name: carried
+      Cells:
+      - {fileID: -2061793139643455408, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      - {fileID: -1177054882372683854, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      - {fileID: 4208973421614884202, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      - {fileID: 5753937057901392940, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      - {fileID: -6810186093452880120, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      - {fileID: 7884694860173988229, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      - {fileID: 7995567963995439099, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      - {fileID: 1613396450604861661, guid: b66f76def2e84e34dbf62333834acbad, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

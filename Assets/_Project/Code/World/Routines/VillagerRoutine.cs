@@ -1,5 +1,6 @@
 using UnityEngine;
 using HiddenHarbours.Core;
+using HiddenHarbours.Core.Placing;
 
 namespace HiddenHarbours.World
 {
@@ -38,8 +39,21 @@ namespace HiddenHarbours.World
     /// layer that moves people around.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class VillagerRoutine : MonoBehaviour
+    public sealed class VillagerRoutine : MonoBehaviour, IStandsOnGround
     {
+        // The ground under her feet. She is not there while she is indoors, and nobody moves her: she walks by herself.
+        bool IStandsOnGround.TryOutline(System.Collections.Generic.List<Vector2> corners)
+        {
+            if (_renderer == null || !_renderer.enabled) return false;
+            const float half = 0.2f;
+            Vector2 at = transform.position;
+            corners.Add(at + new Vector2(-half, -half)); corners.Add(at + new Vector2(half, -half));
+            corners.Add(at + new Vector2(half, half)); corners.Add(at + new Vector2(-half, half));
+            return true;
+        }
+
+        bool IStandsOnGround.StandOutside(Rect ground) => false;
+
         /// <summary>How often the interior/visibility read happens, in real seconds. Presentation plumbing,
         /// not owner feel — a quarter second is the rate the ambient fleet plans at, and a villager
         /// appearing a fifth of a second after you step through her door is not perceptible.</summary>
@@ -302,11 +316,13 @@ namespace HiddenHarbours.World
             _reported = false;
             _nextShelterCheck = 0f;
             _headingHeld = false;
+            GroundStanders.Join(this);
             WalkerRoster.Join(this);   // so a door she walks up to opens for her (DoorLeaf)
         }
 
         void OnDisable()
         {
+            GroundStanders.Leave(this);
             WalkerRoster.Leave(this);
             // A villager switched off mid-conversation must not come back still standing in it — the
             // overlay is per-conversation state and the conversation is over the moment she is gone.

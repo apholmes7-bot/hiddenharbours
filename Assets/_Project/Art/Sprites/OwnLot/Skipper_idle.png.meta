@@ -1,0 +1,1378 @@
+fileFormatVersion: 2
+guid: 2fc6fb8262b90254abbe0658345d8ec5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1189425971291632757
+    second: Skipper_idle_0
+  - first:
+      213: -8504670547060908048
+    second: Skipper_idle_1
+  - first:
+      213: 3421722616289808329
+    second: Skipper_idle_2
+  - first:
+      213: 691402183259083198
+    second: Skipper_idle_3
+  - first:
+      213: -1090218557863627595
+    second: Skipper_idle_4
+  - first:
+      213: 546998269890363428
+    second: Skipper_idle_5
+  - first:
+      213: -8550421770175099101
+    second: Skipper_idle_6
+  - first:
+      213: -4837317141005161174
+    second: Skipper_idle_7
+  - first:
+      213: -1076556210635836972
+    second: Skipper_idle_8
+  - first:
+      213: 1032586767665718401
+    second: Skipper_idle_9
+  - first:
+      213: 4499021410863236330
+    second: Skipper_idle_10
+  - first:
+      213: 7231453585546540193
+    second: Skipper_idle_11
+  - first:
+      213: -4591806416178550144
+    second: Skipper_idle_12
+  - first:
+      213: -4584858315140480776
+    second: Skipper_idle_13
+  - first:
+      213: -1813170310920870785
+    second: Skipper_idle_14
+  - first:
+      213: -2624420096073982083
+    second: Skipper_idle_15
+  - first:
+      213: -1762731144701543728
+    second: Skipper_idle_16
+  - first:
+      213: 7234238122516589682
+    second: Skipper_idle_17
+  - first:
+      213: -6497845022764021826
+    second: Skipper_idle_18
+  - first:
+      213: 5273461669409380455
+    second: Skipper_idle_19
+  - first:
+      213: 4558042741842509136
+    second: Skipper_idle_20
+  - first:
+      213: 7514219432161479620
+    second: Skipper_idle_21
+  - first:
+      213: 5814552837184672669
+    second: Skipper_idle_22
+  - first:
+      213: 4627605805617004971
+    second: Skipper_idle_23
+  - first:
+      213: -806567833126697177
+    second: Skipper_idle_24
+  - first:
+      213: -695892718803157275
+    second: Skipper_idle_25
+  - first:
+      213: 1873330389212628294
+    second: Skipper_idle_26
+  - first:
+      213: -6545329299181864921
+    second: Skipper_idle_27
+  - first:
+      213: -3471429600073316794
+    second: Skipper_idle_28
+  - first:
+      213: -4297604744705616637
+    second: Skipper_idle_29
+  - first:
+      213: 2892809601445456112
+    second: Skipper_idle_30
+  - first:
+      213: -5957666989875079741
+    second: Skipper_idle_31
+  - first:
+      213: -5276539315633073203
+    second: Skipper_idle_32
+  - first:
+      213: 8606460639292665355
+    second: Skipper_idle_33
+  - first:
+      213: -6341135038432537734
+    second: Skipper_idle_34
+  - first:
+      213: -8724853509572542522
+    second: Skipper_idle_35
+  - first:
+      213: 4320086648972004898
+    second: Skipper_idle_36
+  - first:
+      213: -2158106678301506165
+    second: Skipper_idle_37
+  - first:
+      213: -3914386384022112249
+    second: Skipper_idle_38
+  - first:
+      213: -6587303283336250686
+    second: Skipper_idle_39
+  - first:
+      213: -746987162912316647
+    second: Skipper_idle_40
+  - first:
+      213: -2495259371696855934
+    second: Skipper_idle_41
+  - first:
+      213: -684343439860259400
+    second: Skipper_idle_42
+  - first:
+      213: -4458227091125296523
+    second: Skipper_idle_43
+  - first:
+      213: -4305682210870697002
+    second: Skipper_idle_44
+  - first:
+      213: 6238265137786130579
+    second: Skipper_idle_45
+  - first:
+      213: -1847686514647817631
+    second: Skipper_idle_46
+  - first:
+      213: -9059602211583971240
+    second: Skipper_idle_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Skipper_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 357
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57436797e90b18010800000000000000
+      internalID: 1189425971291632757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_1
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 357
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff15b6723759f980800000000000000
+      internalID: -8504670547060908048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_2
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 357
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfcfd727966c7f20800000000000000
+      internalID: 3421722616289808329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_3
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 357
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1561a5f9a589900800000000000000
+      internalID: 691402183259083198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_4
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 357
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4fff27ff3ced0f0800000000000000
+      internalID: -1090218557863627595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_5
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 357
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42081914704579700800000000000000
+      internalID: 546998269890363428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 306
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f42fcb3bcc65980800000000000000
+      internalID: -8550421770175099101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_7
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 306
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2daa7080b56edcb0800000000000000
+      internalID: -4837317141005161174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_8
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 306
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d17f4c84dd4f01f0800000000000000
+      internalID: -1076556210635836972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_9
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 306
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184eb7eb13c745e00800000000000000
+      internalID: 1032586767665718401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_10
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 306
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae44167e22cbf6e30800000000000000
+      internalID: 4499021410863236330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_11
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 306
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4f930e8b84b5460800000000000000
+      internalID: 7231453585546540193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 255
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a61569460a640c0800000000000000
+      internalID: -4591806416178550144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_13
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 255
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f04e8c67af4f50c0800000000000000
+      internalID: -4584858315140480776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_14
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 255
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74e644753356d6e0800000000000000
+      internalID: -1813170310920870785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_15
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 255
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f1d10d3df249bd0800000000000000
+      internalID: -2624420096073982083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_16
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 255
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dafb8dfc558987e0800000000000000
+      internalID: -1762731144701543728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_17
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 255
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ca0396e3d256460800000000000000
+      internalID: 7234238122516589682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 204
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb74c9cf06403d5a0800000000000000
+      internalID: -6497845022764021826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_19
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 204
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768d8c5c2791f2940800000000000000
+      internalID: 5273461669409380455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_20
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 204
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05df19269bb614f30800000000000000
+      internalID: 4558042741842509136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_21
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 204
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb8252f2ced74860800000000000000
+      internalID: 7514219432161479620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_22
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 204
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93d124aff071b050800000000000000
+      internalID: 5814552837184672669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_23
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 204
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1465c46fe883040800000000000000
+      internalID: 4627605805617004971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 153
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7270a3344de7ec4f0800000000000000
+      internalID: -806567833126697177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_25
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 153
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eef4fd5241b756f0800000000000000
+      internalID: -695892718803157275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_26
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 153
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64586fb40186ff910800000000000000
+      internalID: 1873330389212628294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_27
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 153
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728fe485ea15a25a0800000000000000
+      internalID: -6545329299181864921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_28
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 153
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6468ad0db2103dfc0800000000000000
+      internalID: -3471429600073316794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_29
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 153
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305d9ce1147db54c0800000000000000
+      internalID: -4297604744705616637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 102
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8eef87103552820800000000000000
+      internalID: 2892809601445456112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_31
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 102
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5dc62107d125da0800000000000000
+      internalID: -5957666989875079741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_32
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 102
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3de40e277f5c6b0800000000000000
+      internalID: -5276539315633073203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_33
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 102
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0eab6a3a5a407770800000000000000
+      internalID: 8606460639292665355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_34
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 102
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7312718743cff7a0800000000000000
+      internalID: -6341135038432537734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_35
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 102
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cfbb9495f71be680800000000000000
+      internalID: -8724853509572542522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 51
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e42ee1be704fb30800000000000000
+      internalID: 4320086648972004898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_37
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 51
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85c074096ddc02e0800000000000000
+      internalID: -2158106678301506165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_38
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 51
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7087cb2b25e4da9c0800000000000000
+      internalID: -3914386384022112249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_39
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 51
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca7af890923594a0800000000000000
+      internalID: -6587303283336250686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_40
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 51
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913a5de022b22a5f0800000000000000
+      internalID: -746987162912316647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_41
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 51
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2846b8762de0f5dd0800000000000000
+      internalID: -2495259371696855934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5a2ca6449b086f0800000000000000
+      internalID: -684343439860259400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_43
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 0
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5722471d4123122c0800000000000000
+      internalID: -4458227091125296523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_44
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 0
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3655977d42f34c0800000000000000
+      internalID: -4305682210870697002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_45
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39012705715c29650800000000000000
+      internalID: 6238265137786130579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_46
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162232687e2bb56e0800000000000000
+      internalID: -1847686514647817631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skipper_idle_47
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 0
+        width: 22
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850b134d9c3d54280800000000000000
+      internalID: -9059602211583971240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e5b74fd3ee2c5bf4d82db87997be65a9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Skipper_idle_0: 1189425971291632757
+      Skipper_idle_1: -8504670547060908048
+      Skipper_idle_10: 4499021410863236330
+      Skipper_idle_11: 7231453585546540193
+      Skipper_idle_12: -4591806416178550144
+      Skipper_idle_13: -4584858315140480776
+      Skipper_idle_14: -1813170310920870785
+      Skipper_idle_15: -2624420096073982083
+      Skipper_idle_16: -1762731144701543728
+      Skipper_idle_17: 7234238122516589682
+      Skipper_idle_18: -6497845022764021826
+      Skipper_idle_19: 5273461669409380455
+      Skipper_idle_2: 3421722616289808329
+      Skipper_idle_20: 4558042741842509136
+      Skipper_idle_21: 7514219432161479620
+      Skipper_idle_22: 5814552837184672669
+      Skipper_idle_23: 4627605805617004971
+      Skipper_idle_24: -806567833126697177
+      Skipper_idle_25: -695892718803157275
+      Skipper_idle_26: 1873330389212628294
+      Skipper_idle_27: -6545329299181864921
+      Skipper_idle_28: -3471429600073316794
+      Skipper_idle_29: -4297604744705616637
+      Skipper_idle_3: 691402183259083198
+      Skipper_idle_30: 2892809601445456112
+      Skipper_idle_31: -5957666989875079741
+      Skipper_idle_32: -5276539315633073203
+      Skipper_idle_33: 8606460639292665355
+      Skipper_idle_34: -6341135038432537734
+      Skipper_idle_35: -8724853509572542522
+      Skipper_idle_36: 4320086648972004898
+      Skipper_idle_37: -2158106678301506165
+      Skipper_idle_38: -3914386384022112249
+      Skipper_idle_39: -6587303283336250686
+      Skipper_idle_4: -1090218557863627595
+      Skipper_idle_40: -746987162912316647
+      Skipper_idle_41: -2495259371696855934
+      Skipper_idle_42: -684343439860259400
+      Skipper_idle_43: -4458227091125296523
+      Skipper_idle_44: -4305682210870697002
+      Skipper_idle_45: 6238265137786130579
+      Skipper_idle_46: -1847686514647817631
+      Skipper_idle_47: -9059602211583971240
+      Skipper_idle_5: 546998269890363428
+      Skipper_idle_6: -8550421770175099101
+      Skipper_idle_7: -4837317141005161174
+      Skipper_idle_8: -1076556210635836972
+      Skipper_idle_9: 1032586767665718401
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

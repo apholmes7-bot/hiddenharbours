@@ -117,9 +117,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator AHitchedTrailer_StaysHitched_OverARegionWalkAndALoad()
         {
             yield return Enter(newGame: true);
-            _travel = new GameObject("Travel");
-            Object.DontDestroyOnLoad(_travel);
-            _travel.AddComponent<RegionTravelCoordinator>();
+            BringTravel();
             yield return HitchAndDrawAway();
             Vector2 at = Named<BallTrailer>(Trailer).transform.position;
             float turn = Named<BallTrailer>(Trailer).transform.eulerAngles.z;
@@ -146,6 +144,118 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Enter(newGame: false);
             Assert.IsNull(Ball.Trailer, "let go is let go");
             Assert.Less(Vector2.Distance(at, Named<BallTrailer>(Trailer).transform.position), 0.1f, "and she stands where she was let go");
+        }
+
+        /// <summary>The coordinator he arrives with in the game; it makes the regions' edges known.</summary>
+        void BringTravel()
+        {
+            _travel = new GameObject("Travel");
+            Object.DontDestroyOnLoad(_travel);
+            _travel.AddComponent<RegionTravelCoordinator>();
+        }
+
+        static IEnumerator Settle() { for (int i = 0; i < 5; i++) { yield return new WaitForFixedUpdate(); yield return null; } }
+
+        /// <summary>Water over his head at the lowest tide, everywhere within six metres.</summary>
+        static Vector2 DeepNear(Vector2 home)
+        {
+            TideProfile tide = GameServices.Environment.ActiveTideProfile;
+            float lowest = tide.MeanLevel - Mathf.Abs(tide.Amplitude);
+            bool Deep(Vector2 at)
+            {
+                for (float x = -6f; x <= 6f; x += 1f)
+                    for (float y = -6f; y <= 6f; y += 1f)
+                    {
+                        Vector2 p = at + new Vector2(x, y);
+                        float ground = StandableSurfaces.StandingElevationNow(GameServices.TidalTerrain.ElevationAt(p), p);
+                        if (lowest - ground <= GameServices.Config.SwimLimit + 0.3f) return false;
+                    }
+                return true;
+            }
+            for (float r = 10f; r < 400f; r += 4f)
+                for (int k = 0; k < 48; k++)
+                {
+                    float a = k * Mathf.PI / 24f;
+                    Vector2 p = home + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                    if (Deep(p)) return p;
+                }
+            Assert.Fail("premise: there is no deep water near the wharf");
+            return default;
+        }
+
+        static float BetweenThem => Vector2.Distance(Ball.WorldPosition, Named<BallTrailer>(Trailer).Socket);
+
+        /// <summary>A loose trailer where nobody can fetch her is at home after a load, one past the region's edge is
+        /// inside it, and one he can fetch stays where he left her.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator ALooseTrailer_CanAlwaysBeFetchedAfterALoad()
+        {
+            yield return Enter(newGame: true);
+            Vector2 home = Named<BallTrailer>(Trailer).transform.position, deep = DeepNear(home);
+            void Put(Vector2 at)
+            {
+                Transform t = Named<BallTrailer>(Trailer).transform;
+                t.position = new Vector3(at.x, at.y, t.position.z);
+            }
+            IEnumerator SaveAndLoad()
+            {
+                _save.Save();
+                yield return Leave();
+                BringTravel();
+                yield return Enter(newGame: false);
+                yield return Settle();
+            }
+
+            Put(home + new Vector2(0.5f, 0f));
+            yield return SaveAndLoad();
+            Assert.Less(Vector2.Distance(home + new Vector2(0.5f, 0f), Named<BallTrailer>(Trailer).transform.position), 0.05f, "he can fetch her there");
+
+            Put(deep);
+            yield return SaveAndLoad();
+            Assert.Less(Vector2.Distance(home, Named<BallTrailer>(Trailer).transform.position), 0.05f, "nobody can fetch her from the deep");
+
+            Assert.IsTrue(RegionDriveBounds.TryGet(GameServices.WorldFrame, "region.nine_mile_creek", out Rect bounds), "premise: the region has its edges");
+            foreach (Vector2 past in new[] { new Vector2(bounds.xMax + 30f, home.y), new Vector2(bounds.xMin - 30f, home.y),
+                                             new Vector2(home.x, bounds.yMax + 30f), new Vector2(home.x, bounds.yMin - 30f) })
+            {
+                Put(past);
+                yield return SaveAndLoad();
+                Vector2 at = Named<BallTrailer>(Trailer).transform.position;
+                TestContext.WriteLine($"left at {past}, found at {at}, {Vector2.Distance(at, home):0.0} m from home");
+                Assert.IsTrue(bounds.Contains(at), "she stands past the edge: " + at);
+            }
+        }
+
+        /// <summary>A truck sent home out of deep water takes her trailer along, and a pair found apart in a save is
+        /// still one pair.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator AHitchedPair_StaysOnePair_WhereverALoadPutsTheTruck()
+        {
+            yield return Enter(newGame: true);
+            Vector2 truckHome = Named<ParkedVehicle>(Truck).transform.position, deep = DeepNear(truckHome);
+            yield return HitchAndDrawAway();
+            PutTruck(deep, 0f);
+            yield return null;
+            Assert.IsNotNull(Ball.Trailer, "premise: she went in behind the truck");
+            _save.Save();
+            yield return Leave();
+            yield return Enter(newGame: false);
+            yield return Settle();
+            Assert.Less(Vector2.Distance(truckHome, Named<ParkedVehicle>(Truck).transform.position), 0.5f, "premise: the truck is home");
+            Assert.AreSame(Named<BallTrailer>(Trailer), Ball.Trailer, "sent home: one pair");
+            Assert.Less(BetweenThem, 0.05f);
+
+            _save.Save();
+            yield return Leave();
+            SaveData kept = SaveStore.Read(_file);
+            RoadVehicleRowDto row = kept.RoadVehicles.Single(r => r.VehicleInstanceId == "trailer.nmc_bunk_dory");
+            row.X += 9f;
+            SaveStore.Write(kept, _file);
+            yield return Enter(newGame: false);
+            yield return Settle();
+            Assert.AreSame(Named<BallTrailer>(Trailer), Ball.Trailer, "apart in the save: one pair");
+            Assert.Less(BetweenThem, 0.05f);
+            Assert.Less(Vector2.Distance(truckHome, Named<ParkedVehicle>(Truck).transform.position), 0.5f, "where the truck is");
         }
 
         [UnityTest, Timeout(300000)]

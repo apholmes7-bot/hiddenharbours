@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: LampPost
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.lamp_post
+  Kind: 1
+  Name: Lamp post
+  Length: 1
+  Depth: 1
+  Fixed: 1
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 0
+      Side: 1
+      AnyOf: 1
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+    - Use: 0
+      Along: -1
+      Side: 0
+      AnyOf: 1
+      Looks: 0
+      Foot: {x: 0.15, y: 0}
+    - Use: 0
+      Along: 0
+      Side: -1
+      AnyOf: 1
+      Looks: 1
+      Foot: {x: 0, y: 0.15}
+    - Use: 0
+      Along: 1
+      Side: 0
+      AnyOf: 1
+      Looks: 2
+      Foot: {x: -0.15, y: 0}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: only
+      Cells:
+      - {fileID: -3756372238541431646, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      - {fileID: -1264038442954861372, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      - {fileID: 8524881895073667168, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      - {fileID: 8104627888800779165, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      - {fileID: 7552839076467687711, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      - {fileID: -6561864318058013000, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      - {fileID: -2918915950000189346, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      - {fileID: -5967394162351515263, guid: 085f5e38c398e1141a14a3059310daaf, type: 3}
+      Shines: {fileID: 2800000, guid: 96d57d1f7b818c144a13176907a639c2, type: 3}
+    Lamp: {x: 0.3, y: 0, z: 1.78}
+    LampReach: 3

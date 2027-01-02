@@ -1,0 +1,1794 @@
+fileFormatVersion: 2
+guid: 4cefd5676bd457646987c7357b65a802
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3079607629066269280
+    second: Hand_walk_0
+  - first:
+      213: 345510582816201549
+    second: Hand_walk_1
+  - first:
+      213: 6015606947676140747
+    second: Hand_walk_2
+  - first:
+      213: -6580781129998405302
+    second: Hand_walk_3
+  - first:
+      213: -384648032313450654
+    second: Hand_walk_4
+  - first:
+      213: 829335432543381407
+    second: Hand_walk_5
+  - first:
+      213: 1737072741281685849
+    second: Hand_walk_6
+  - first:
+      213: 2444692635026788968
+    second: Hand_walk_7
+  - first:
+      213: 4981310817795865823
+    second: Hand_walk_8
+  - first:
+      213: -5990138999951527555
+    second: Hand_walk_9
+  - first:
+      213: -217753605305988262
+    second: Hand_walk_10
+  - first:
+      213: 8772337582704335634
+    second: Hand_walk_11
+  - first:
+      213: 5135031116485530950
+    second: Hand_walk_12
+  - first:
+      213: 8147941115417035989
+    second: Hand_walk_13
+  - first:
+      213: 6209558896788730495
+    second: Hand_walk_14
+  - first:
+      213: -1260558742689119149
+    second: Hand_walk_15
+  - first:
+      213: -3815553318720717920
+    second: Hand_walk_16
+  - first:
+      213: -64452930537312834
+    second: Hand_walk_17
+  - first:
+      213: -3312365572200327254
+    second: Hand_walk_18
+  - first:
+      213: 6814322430595095777
+    second: Hand_walk_19
+  - first:
+      213: 6099766965817383090
+    second: Hand_walk_20
+  - first:
+      213: -5234670557495269402
+    second: Hand_walk_21
+  - first:
+      213: -4768806528598233975
+    second: Hand_walk_22
+  - first:
+      213: -6046375034357505100
+    second: Hand_walk_23
+  - first:
+      213: 247747423072438557
+    second: Hand_walk_24
+  - first:
+      213: -8752386344250846577
+    second: Hand_walk_25
+  - first:
+      213: -2597121918721412208
+    second: Hand_walk_26
+  - first:
+      213: -897490578938479410
+    second: Hand_walk_27
+  - first:
+      213: -1742599012975584542
+    second: Hand_walk_28
+  - first:
+      213: -5527386265303445335
+    second: Hand_walk_29
+  - first:
+      213: 8209567362426096675
+    second: Hand_walk_30
+  - first:
+      213: 4959071216837159388
+    second: Hand_walk_31
+  - first:
+      213: -6683160925624626314
+    second: Hand_walk_32
+  - first:
+      213: 5461242488249872277
+    second: Hand_walk_33
+  - first:
+      213: 2762165822984233606
+    second: Hand_walk_34
+  - first:
+      213: -6351590355819970028
+    second: Hand_walk_35
+  - first:
+      213: 3258323514769665541
+    second: Hand_walk_36
+  - first:
+      213: 7367378497740471034
+    second: Hand_walk_37
+  - first:
+      213: 8027502271910658830
+    second: Hand_walk_38
+  - first:
+      213: 3872311384390403815
+    second: Hand_walk_39
+  - first:
+      213: 7286187184497783761
+    second: Hand_walk_40
+  - first:
+      213: -947011524639599435
+    second: Hand_walk_41
+  - first:
+      213: 5948928499194700457
+    second: Hand_walk_42
+  - first:
+      213: -610215748037054412
+    second: Hand_walk_43
+  - first:
+      213: 5276992910745766773
+    second: Hand_walk_44
+  - first:
+      213: -1317412610498832276
+    second: Hand_walk_45
+  - first:
+      213: -8412273809908613664
+    second: Hand_walk_46
+  - first:
+      213: -7909710671996850935
+    second: Hand_walk_47
+  - first:
+      213: 8144849868996987023
+    second: Hand_walk_48
+  - first:
+      213: -2934013681608021410
+    second: Hand_walk_49
+  - first:
+      213: -4136383469016514692
+    second: Hand_walk_50
+  - first:
+      213: -4698182398431759130
+    second: Hand_walk_51
+  - first:
+      213: -3173420645777029795
+    second: Hand_walk_52
+  - first:
+      213: -7868812269062008204
+    second: Hand_walk_53
+  - first:
+      213: 1552314795981849934
+    second: Hand_walk_54
+  - first:
+      213: -8832975126218414385
+    second: Hand_walk_55
+  - first:
+      213: -4991891271480772503
+    second: Hand_walk_56
+  - first:
+      213: 4415943593958668915
+    second: Hand_walk_57
+  - first:
+      213: 8906742272324050949
+    second: Hand_walk_58
+  - first:
+      213: -3643773855970026189
+    second: Hand_walk_59
+  - first:
+      213: 9034628777413474901
+    second: Hand_walk_60
+  - first:
+      213: 4059849520194161897
+    second: Hand_walk_61
+  - first:
+      213: 5589480356019149633
+    second: Hand_walk_62
+  - first:
+      213: -3900698771179452079
+    second: Hand_walk_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hand_walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062f31a72d6fcba20800000000000000
+      internalID: 3079607629066269280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_1
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4bd5e26b008bc400800000000000000
+      internalID: 345510582816201549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4bb9895aabb7350800000000000000
+      internalID: 6015606947676140747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_3
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a41f9d1cd6e5ca4a0800000000000000
+      internalID: -6580781129998405302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_4
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f576e07a479aaf0800000000000000
+      internalID: -384648032313450654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_5
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f97a4609e24628b00800000000000000
+      internalID: 829335432543381407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_6
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951eb1d64725b1810800000000000000
+      internalID: 1737072741281685849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 378
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86219cfbffa4de120800000000000000
+      internalID: 2444692635026788968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc7882fbcb212540800000000000000
+      internalID: 4981310817795865823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_9
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71fca01150cedca0800000000000000
+      internalID: -5990138999951527555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_10
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b0d2bef326afcf0800000000000000
+      internalID: -217753605305988262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_11
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21b96eabd8a9db970800000000000000
+      internalID: 8772337582704335634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_12
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64592b8089b434740800000000000000
+      internalID: 5135031116485530950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_13
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d48b3b564d431170800000000000000
+      internalID: 8147941115417035989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_14
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7275febae8cc2650800000000000000
+      internalID: 6209558896788730495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_15
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 324
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35480839088918ee0800000000000000
+      internalID: -1260558742689119149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abb618e87e6c0bc0800000000000000
+      internalID: -3815553318720717920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_17
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd2792b6640b1ff0800000000000000
+      internalID: -64452930537312834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_18
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa714cecf0d1802d0800000000000000
+      internalID: -3312365572200327254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_19
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ecd8949526519e50800000000000000
+      internalID: 6814322430595095777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_20
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8153accb9b6a450800000000000000
+      internalID: 6099766965817383090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_21
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e76c48ccd6ba57b0800000000000000
+      internalID: -5234670557495269402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_22
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ca65c7abbc1ddb0800000000000000
+      internalID: -4768806528598233975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_23
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 270
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3a45af0f5f61ca0800000000000000
+      internalID: -6046375034357505100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19404af7fc207300800000000000000
+      internalID: 247747423072438557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_25
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82d2f5fdf6498680800000000000000
+      internalID: -8752386344250846577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_26
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093ba34006b25fbd0800000000000000
+      internalID: -2597121918721412208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_27
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eccbc15d2197b83f0800000000000000
+      internalID: -897490578938479410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_28
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ead4ad2e6b01d7e0800000000000000
+      internalID: -1742599012975584542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_29
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a017302a77ca43b0800000000000000
+      internalID: -5527386265303445335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_30
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c4c0d150e3ee170800000000000000
+      internalID: 8209567362426096675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_31
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 216
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd961775ff822d440800000000000000
+      internalID: 4959071216837159388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6739f5b0c84a043a0800000000000000
+      internalID: -6683160925624626314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_33
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f6760bb1b3acb40800000000000000
+      internalID: 5461242488249872277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_34
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68223b17e2f255620800000000000000
+      internalID: 2762165822984233606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_35
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412cd8a393e9ad7a0800000000000000
+      internalID: -6351590355819970028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_36
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ee52d29f3e73d20800000000000000
+      internalID: 3258323514769665541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_37
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afafbaba5bf2e3660800000000000000
+      internalID: 7367378497740471034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_38
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0340e6e8ca676f60800000000000000
+      internalID: 8027502271910658830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_39
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 162
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e68a4e00b63db530800000000000000
+      internalID: 3872311384390403815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d37ef2f3acbd1560800000000000000
+      internalID: 7286187184497783761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_41
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4d7ab290a8bd2f0800000000000000
+      internalID: -947011524639599435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_42
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2a2b483f6de8250800000000000000
+      internalID: 5948928499194700457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_43
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430f6ed92041887f0800000000000000
+      internalID: -610215748037054412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_44
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b8147f715ab3940800000000000000
+      internalID: 5276992910745766773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_45
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68d890f53c97bde0800000000000000
+      internalID: -1317412610498832276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_46
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed331f3a89914b80800000000000000
+      internalID: -8412273809908613664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_47
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 108
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90de28f1d001b3290800000000000000
+      internalID: -7909710671996850935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88c3767dc1580170800000000000000
+      internalID: 8144849868996987023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_49
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a2e950a1a4847d0800000000000000
+      internalID: -2934013681608021410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_50
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ff872862d9896c0800000000000000
+      internalID: -4136383469016514692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_51
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e47b7b2004bcceb0800000000000000
+      internalID: -4698182398431759130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_52
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55c1957cbeb5f3d0800000000000000
+      internalID: -3173420645777029795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_53
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472d25a9eec5cc290800000000000000
+      internalID: -7868812269062008204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_54
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45c41a151eea8510800000000000000
+      internalID: 1552314795981849934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_55
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 54
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6e3ebfbe7fa6580800000000000000
+      internalID: -8832975126218414385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968f306365d39bab0800000000000000
+      internalID: -4991891271480772503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_57
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a71125d45984d30800000000000000
+      internalID: 4415943593958668915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_58
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500a4df18ea1b9b70800000000000000
+      internalID: 8906742272324050949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_59
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d1d09cbf6be6dc0800000000000000
+      internalID: -3643773855970026189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_60
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a704b6103716d70800000000000000
+      internalID: 9034628777413474901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_61
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ec86bce0ab775830800000000000000
+      internalID: 4059849520194161897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_62
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b9b8bf4c2d19d40800000000000000
+      internalID: 5589480356019149633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_walk_63
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 30
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 159cb08622fedd9c0800000000000000
+      internalID: -3900698771179452079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cc539055fb4d9344f803602770ea4e53
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hand_walk_0: 3079607629066269280
+      Hand_walk_1: 345510582816201549
+      Hand_walk_10: -217753605305988262
+      Hand_walk_11: 8772337582704335634
+      Hand_walk_12: 5135031116485530950
+      Hand_walk_13: 8147941115417035989
+      Hand_walk_14: 6209558896788730495
+      Hand_walk_15: -1260558742689119149
+      Hand_walk_16: -3815553318720717920
+      Hand_walk_17: -64452930537312834
+      Hand_walk_18: -3312365572200327254
+      Hand_walk_19: 6814322430595095777
+      Hand_walk_2: 6015606947676140747
+      Hand_walk_20: 6099766965817383090
+      Hand_walk_21: -5234670557495269402
+      Hand_walk_22: -4768806528598233975
+      Hand_walk_23: -6046375034357505100
+      Hand_walk_24: 247747423072438557
+      Hand_walk_25: -8752386344250846577
+      Hand_walk_26: -2597121918721412208
+      Hand_walk_27: -897490578938479410
+      Hand_walk_28: -1742599012975584542
+      Hand_walk_29: -5527386265303445335
+      Hand_walk_3: -6580781129998405302
+      Hand_walk_30: 8209567362426096675
+      Hand_walk_31: 4959071216837159388
+      Hand_walk_32: -6683160925624626314
+      Hand_walk_33: 5461242488249872277
+      Hand_walk_34: 2762165822984233606
+      Hand_walk_35: -6351590355819970028
+      Hand_walk_36: 3258323514769665541
+      Hand_walk_37: 7367378497740471034
+      Hand_walk_38: 8027502271910658830
+      Hand_walk_39: 3872311384390403815
+      Hand_walk_4: -384648032313450654
+      Hand_walk_40: 7286187184497783761
+      Hand_walk_41: -947011524639599435
+      Hand_walk_42: 5948928499194700457
+      Hand_walk_43: -610215748037054412
+      Hand_walk_44: 5276992910745766773
+      Hand_walk_45: -1317412610498832276
+      Hand_walk_46: -8412273809908613664
+      Hand_walk_47: -7909710671996850935
+      Hand_walk_48: 8144849868996987023
+      Hand_walk_49: -2934013681608021410
+      Hand_walk_5: 829335432543381407
+      Hand_walk_50: -4136383469016514692
+      Hand_walk_51: -4698182398431759130
+      Hand_walk_52: -3173420645777029795
+      Hand_walk_53: -7868812269062008204
+      Hand_walk_54: 1552314795981849934
+      Hand_walk_55: -8832975126218414385
+      Hand_walk_56: -4991891271480772503
+      Hand_walk_57: 4415943593958668915
+      Hand_walk_58: 8906742272324050949
+      Hand_walk_59: -3643773855970026189
+      Hand_walk_6: 1737072741281685849
+      Hand_walk_60: 9034628777413474901
+      Hand_walk_61: 4059849520194161897
+      Hand_walk_62: 5589480356019149633
+      Hand_walk_63: -3900698771179452079
+      Hand_walk_7: 2444692635026788968
+      Hand_walk_8: 4981310817795865823
+      Hand_walk_9: -5990138999951527555
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

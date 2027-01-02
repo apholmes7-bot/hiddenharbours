@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HiddenHarbours.Core;
+using HiddenHarbours.Core.Placing;
 using UnityEngine;
 
 namespace HiddenHarbours.Vehicles
@@ -253,9 +254,14 @@ namespace HiddenHarbours.Vehicles
         /// authored angle — her pin reported somewhere she was not, and the tractor parked nose to
         /// nose with her refused the couple.</para>
         /// </summary>
+        internal MachineOnGround Ground => _ground ??= new MachineOnGround(this, () => _mesh,
+            () => CoupledTo != null && CoupledTo.TryGetComponent(out ParkedVehicle tractor) ? tractor.Ground : null, null);
+        private MachineOnGround _ground;
+
         private void OnEnable()
         {
             AdoptTheTransformAndRegister();
+            GroundStanders.Join(Ground);
             if (_doors == null) _doors = GetComponent<VehicleDoors>();
         }
 
@@ -287,6 +293,7 @@ namespace HiddenHarbours.Vehicles
         private void OnDisable()
         {
             Live.Remove(this);
+            GroundStanders.Leave(Ground);
             // A trailer that leaves the world must not leave a tractor thinking she is still on.
             if (CoupledTo != null) CoupledTo.ForgetTrailer(this);
         }

@@ -283,6 +283,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ff5ba7f82890837f659261b23191a820, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: fernand.gave_them_today
     Text: 'One present a day is what a man can carry in his head. I''ll write it down.'
     When:

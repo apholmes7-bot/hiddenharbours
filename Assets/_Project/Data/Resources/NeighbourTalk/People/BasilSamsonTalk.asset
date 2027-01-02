@@ -344,3 +344,4 @@ MonoBehaviour:
     - {fileID: 11400000, guid: cfce09b5872d2cfaa689eb183e165a7b, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1

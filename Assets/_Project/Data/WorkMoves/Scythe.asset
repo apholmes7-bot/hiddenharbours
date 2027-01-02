@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cb68e566a61d3b828dd22ba6c973e11, type: 3}
+  m_Name: Scythe
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.WorkMoveDef
+  Id: workmove.scythe
+  ReadyClip: scytheReady
+  ReadySeconds: 1.52
+  LoopClip: scytheMow
+  LoopSeconds: 1.92
+  ContactSeconds: 0.88
+  StandOffMeters: 0.85
+  StepMeters: 0.3945
+  StrokesAContact: 1
+  ComeLimitSeconds: 0.9
+  NearMeters: 0.12

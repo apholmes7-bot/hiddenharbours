@@ -144,7 +144,11 @@ namespace HiddenHarbours.Tools.RigBaking
         public static bool HoldsClipAddOns(IRigScriptHost host) =>
             host != null && HostsWithAddOns.TryGetValue(host, out _);
 
-        static void Load9(IRigScriptHost host, CharacterRigKit kit, bool addOns)
+        /// <summary>As <see cref="Load9ForSkins"/>, with more clip sets after the kit's own.</summary>
+        public static void Load9ForSkins(IRigScriptHost host, CharacterRigKit kit, CharacterClipAddOn[] more) =>
+            Load9(host, kit, addOns: true, more);
+
+        static void Load9(IRigScriptHost host, CharacterRigKit kit, bool addOns, CharacterClipAddOn[] more = null)
         {
             if (host == null) throw new ArgumentNullException(nameof(host));
             CharacterRigKit held = HostKits.TryGetValue(host, out CharacterRigKit h) ? h : null;
@@ -164,7 +168,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 if (kit == CharacterRigKit.Rig13)
                     host.Execute("(" + ReadRepoText(kit.ScriptPath.Replace(".js", ".castPalette.js")) + ")(" + kit.GlobalName + ");");
                 if (addOns)
-                    foreach (CharacterClipAddOn addOn in kit.ClipAddOns)
+                    foreach (CharacterClipAddOn addOn in System.Linq.Enumerable.Concat(kit.ClipAddOns, more ?? Array.Empty<CharacterClipAddOn>()))
                     {
                         host.Execute(ReadRepoText(addOn.ScriptPath));
                         if (!host.EvaluateBool(addOn.LoadedJs))

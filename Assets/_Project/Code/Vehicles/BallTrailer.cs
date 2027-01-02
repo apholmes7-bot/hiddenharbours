@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using HiddenHarbours.Core;
+using HiddenHarbours.Core.Placing;
 using UnityEngine;
 
 namespace HiddenHarbours.Vehicles
@@ -37,8 +39,13 @@ namespace HiddenHarbours.Vehicles
         public Vector2 Socket => transform.TransformPoint(0, _rating.SocketY, 0);
         public float Heading => BoatKinematics.BearingDegrees(transform.up);
 
+        internal MachineOnGround Ground => _ground ??= new MachineOnGround(this, () => _body,
+            () => Owner != null && Owner.TryGetComponent(out ParkedVehicle truck) ? truck.Ground : null, null);
+        MachineOnGround _ground;
+
         void OnEnable()
         {
+            GroundStanders.Join(Ground);
             _driver = VehicleSkinner.ApplyTowed(gameObject, _body).Driver;
             _jack = GetComponent<VehicleDoors>();
             if (KeptPlace.Keeps(_instanceId, _region))
@@ -46,7 +53,7 @@ namespace HiddenHarbours.Vehicles
                 _place ??= new KeptPlace(transform, _instanceId, _region);
                 EventBus.Subscribe<GameLoaded>(RestorePlace);
                 EventBus.Subscribe<SaveSnapshotting>(WritePlace);
-                if (GameServices.Save?.Current != null) _place.Restore();
+                if (GameServices.Save?.Current != null) Place(fromASave: !_place.IsFromTheGamePlayed);
             }
             ProjectFrom(transform.up);
             Parked.Add(this);
@@ -55,9 +62,39 @@ namespace HiddenHarbours.Vehicles
         void RestorePlace(GameLoaded _)
         {
             if (Owner != null) Owner.Park();
-            _place.Restore();
+            Place(fromASave: true);
             ProjectFrom(transform.up);
             SettleJack();
+        }
+
+        bool _askReach;
+
+        /// <summary>Put her where the game has her. <paramref name="fromASave"/>: this game is being read, and not only
+        /// walked back into; then she is also asked whether anybody can fetch her.</summary>
+        void Place(bool fromASave)
+        {
+            bool here = _place.Restore();
+            _askReach = here && (fromASave || _askReach);
+            if (_askReach && Application.isPlaying) StartCoroutine(HomeIfOutOfReach());
+        }
+
+        /// <summary>Standing loose past an edge of her region she is brought inside it. Where no truck could be backed
+        /// to her, or nobody could work the latch, at every day's low water, she stands at home again. One that hangs on
+        /// a truck goes where the truck goes. Known: she is not kept off what stands there by then.</summary>
+        IEnumerator HomeIfOutOfReach()
+        {
+            yield return new WaitForFixedUpdate();   // the region's ground is there
+            yield return null;                       // and the truck she hung on has taken her again
+            if (!_askReach) yield break;
+            _askReach = false;
+            if (Owner != null) yield break;
+            if (GameServices.WorldFrame != null && RegionDriveBounds.TryGet(GameServices.WorldFrame, _region, out Rect bounds))
+            {
+                Vector2 inside = VehicleEdgeHold.Inside(VehicleEdgeHold.RootRoom(_body, transform.up, bounds), transform.position);
+                transform.position = new Vector3(inside.x, inside.y, transform.position.z);
+            }
+            if (!LowWater.DryAt(Socket) || !LowWater.OnFootNear(Socket, _rating.ReachMeters)) _place.PutHome();
+            ProjectFrom(transform.up);
         }
 
         void WritePlace(SaveSnapshotting _) => _place.Write();
@@ -65,6 +102,7 @@ namespace HiddenHarbours.Vehicles
         void OnDisable()
         {
             Parked.Remove(this);
+            GroundStanders.Leave(Ground);
             if (_place != null)
             {
                 _place.WriteOnLeaving();

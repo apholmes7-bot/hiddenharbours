@@ -1,0 +1,299 @@
+{
+ "Me_idle": {
+  "cell": [
+   20,
+   54
+  ],
+  "pivot": [
+   10,
+   48
+  ],
+  "columns": 6
+ },
+ "Me_walk": {
+  "cell": [
+   32,
+   57
+  ],
+  "pivot": [
+   16,
+   48
+  ],
+  "columns": 8
+ },
+ "Me_idle_tray": {
+  "cell": [
+   32,
+   55
+  ],
+  "pivot": [
+   16,
+   48
+  ],
+  "columns": 6
+ },
+ "Me_walk_tray": {
+  "cell": [
+   34,
+   56
+  ],
+  "pivot": [
+   17,
+   47
+  ],
+  "columns": 8
+ },
+ "Me_lift": {
+  "cell": [
+   36,
+   57
+  ],
+  "pivot": [
+   18,
+   48
+  ],
+  "columns": 9
+ },
+ "Me_place": {
+  "cell": [
+   38,
+   55
+  ],
+  "pivot": [
+   19,
+   48
+  ],
+  "columns": 9
+ },
+ "Me_reach_ground": {
+  "cell": [
+   40,
+   55
+  ],
+  "pivot": [
+   20,
+   48
+  ],
+  "columns": 6
+ },
+ "Me_reach_side": {
+  "cell": [
+   36,
+   54
+  ],
+  "pivot": [
+   18,
+   48
+  ],
+  "columns": 7
+ },
+ "Me_scrub": {
+  "cell": [
+   42,
+   56
+  ],
+  "pivot": [
+   21,
+   49
+  ],
+  "columns": 12
+ },
+ "Me_bench": {
+  "cell": [
+   28,
+   55
+  ],
+  "pivot": [
+   14,
+   49
+  ],
+  "columns": 10
+ },
+ "Me_sleep": {
+  "cell": [
+   62,
+   44
+  ],
+  "pivot": [
+   31,
+   34
+  ],
+  "columns": 6
+ },
+ "Me_dig": {
+  "cell": [
+   72,
+   65
+  ],
+  "pivot": [
+   36,
+   47
+  ],
+  "columns": 10
+ },
+ "Me_chop": {
+  "cell": [
+   42,
+   56
+  ],
+  "pivot": [
+   21,
+   49
+  ],
+  "columns": 8
+ },
+ "Me_split": {
+  "cell": [
+   68,
+   69
+  ],
+  "pivot": [
+   34,
+   60
+  ],
+  "columns": 19
+ },
+ "Me_mow": {
+  "cell": [
+   100,
+   79
+  ],
+  "pivot": [
+   50,
+   48
+  ],
+  "columns": 12
+ },
+ "Me_bar": {
+  "cell": [
+   42,
+   65
+  ],
+  "pivot": [
+   21,
+   51
+  ],
+  "columns": 8
+ },
+ "Me_bar_loose": {
+  "cell": [
+   42,
+   65
+  ],
+  "pivot": [
+   21,
+   51
+  ],
+  "columns": 11
+ },
+ "Me_push": {
+  "cell": [
+   32,
+   55
+  ],
+  "pivot": [
+   16,
+   44
+  ],
+  "columns": 13
+ },
+ "Me_roll_start": {
+  "cell": [
+   42,
+   55
+  ],
+  "pivot": [
+   21,
+   48
+  ],
+  "columns": 7
+ },
+ "Me_roll": {
+  "cell": [
+   46,
+   49
+  ],
+  "pivot": [
+   23,
+   41
+  ],
+  "columns": 8
+ },
+ "Nan_idle": {
+  "cell": [
+   24,
+   47
+  ],
+  "pivot": [
+   12,
+   41
+  ],
+  "columns": 6
+ },
+ "Nan_walk": {
+  "cell": [
+   26,
+   49
+  ],
+  "pivot": [
+   13,
+   41
+  ],
+  "columns": 8
+ },
+ "Hand_idle": {
+  "cell": [
+   18,
+   50
+  ],
+  "pivot": [
+   9,
+   44
+  ],
+  "columns": 6
+ },
+ "Hand_walk": {
+  "cell": [
+   30,
+   54
+  ],
+  "pivot": [
+   15,
+   45
+  ],
+  "columns": 8
+ },
+ "Skipper_idle": {
+  "cell": [
+   22,
+   51
+  ],
+  "pivot": [
+   11,
+   45
+  ],
+  "columns": 6
+ },
+ "Skipper_walk": {
+  "cell": [
+   30,
+   53
+  ],
+  "pivot": [
+   15,
+   45
+  ],
+  "columns": 8
+ },
+ "StoneLarge_rolled": {
+  "cell": [
+   26,
+   25
+  ],
+  "pivot": [
+   13,
+   19
+  ],
+  "columns": 16
+ }
+}

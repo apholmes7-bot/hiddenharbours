@@ -32,11 +32,13 @@ yes/no notes but with a number. Every key belongs to a family in [the register](
 which is append-only. It holds:
 - the prices he pushed down by selling, with the day each market was last settled. Quit and Continue no longer brings
   a fresh price, and a market he is away from recovers by the clock;
-- the day a neighbour last said each line to him;
+- the day a neighbour last said each line to him. A line about one event is said once in a game; ordinary small talk
+  (marked on the line) comes back after 14 days, a number in `NeighbourTalkSettings`;
 - the headlamp, on his head or not, lit or not;
 - the minutes worked on a mending job of the dory that is not finished. He takes the makings in hand again and goes on;
 - which trailer hangs on which truck. Where a trailer stands goes into `RoadVehicles`, under her own key. A region
-  walk no longer parts them;
+  walk no longer parts them. On a load a loose trailer nobody could fetch at a day's low water stands at home again,
+  one past the region's edge is brought inside, and a pair found apart is joined where the truck is;
 - two families for the dirt track, best times and the day its coins were paid, which nothing writes yet.
 
 No row means what the game did before. A key a build does not know is kept. A thing with a place, a list or contents

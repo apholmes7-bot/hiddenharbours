@@ -1,5 +1,6 @@
 using System.Collections;
 using HiddenHarbours.Core;
+using HiddenHarbours.Core.Placing;
 using UnityEngine;
 
 namespace HiddenHarbours.Vehicles
@@ -174,9 +175,16 @@ namespace HiddenHarbours.Vehicles
             return VehiclePaintPick.Choose(named, vehicle.PaintSchemes, worldSeed, key);
         }
 
+        /// <summary>How she stands on the ground, for who lays it out.</summary>
+        internal MachineOnGround Ground => _ground ??= new MachineOnGround(this, () => _vehicle != null ? _vehicle.Mesh : null, null,
+            () => Controller == null ? null : Controller.Ball != null && Controller.Ball.Trailer != null ? Controller.Ball.Trailer.Ground :
+                  Controller.Towed != null ? Controller.Towed.Ground : null);
+        private MachineOnGround _ground;
+
         private void OnEnable()
         {
             Skin();
+            GroundStanders.Join(Ground);
             EventBus.Subscribe<GameLoaded>(RepaintForTheGame);
             StartKeeping();
         }
@@ -239,45 +247,17 @@ namespace HiddenHarbours.Vehicles
             yield return new WaitForFixedUpdate();
             if (!_askReach) yield break;
             _askReach = false;
-            if (!CanBeReachedAtLowWater()) { _place.PutHome(); StandStill(); }
+            if (CanBeReachedAtLowWater()) yield break;
+            _place.PutHome();
+            StandStill();
+            if (Controller.Ball != null) Controller.Ball.BringTrailer();
         }
 
-        /// <summary>Can anybody stand within reach of one of her doors at every day's low water? The neap low is the
-        /// highest of them; the spring low comes only every other week. Known: water he could stand in counts even
-        /// where the deep lies all round it; nobody is told that she went home, and she is not kept off a machine
-        /// that stands there by then.</summary>
-        private bool CanBeReachedAtLowWater()
-        {
-            ITidalTerrain ground = GameServices.TidalTerrain;
-            IEnvironmentService sea = GameServices.Environment;
-            GameConfig config = GameServices.Config;
-            if (ground == null || sea == null || config == null || Door == null) return true;
-            TideProfile tide = sea.ActiveTideProfile;
-            float low = tide.MeanLevel - Mathf.Abs(tide.Amplitude) * config.NeapAmplitudeFraction;
-
-            bool OnFootAt(Vector2 at)
-            {
-                IStillWater pond = GameServices.StillWater;
-                float water = pond != null ? StillWaterLevels.Compose(low, pond.StillLevelAt(at)) : low;
-                float depth = TidalExposure.WaterDepth(water, StandableSurfaces.StandingElevationNow(ground.ElevationAt(at), at));
-                return TidalExposure.IsOnFootTraversable(TidalExposure.BandForDepth(depth, config.WadeDepth, config.SwimLimit));
-            }
-
-            bool OnFootNear(Vector2 door)
-            {
-                if (OnFootAt(door)) return true;
-                const int turns = 16;
-                for (int ring = 1; ring <= 2; ring++)
-                    for (int k = 0; k < turns; k++)
-                    {
-                        float a = k * Mathf.PI * 2f / turns, r = Door.ReachMeters * ring / 2f;
-                        if (OnFootAt(door + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r)) return true;
-                    }
-                return false;
-            }
-
-            return OnFootNear(Door.DoorWorldPosition) || (Door.HasAltDoor && OnFootNear(Door.AltDoorWorldPosition));
-        }
+        /// <summary>Can anybody stand within reach of one of her doors at every day's low water? Known: nobody is told
+        /// that she went home, and she is not kept off a machine that stands there by then.</summary>
+        private bool CanBeReachedAtLowWater() => Door == null
+            || LowWater.OnFootNear(Door.DoorWorldPosition, Door.ReachMeters)
+            || (Door.HasAltDoor && LowWater.OnFootNear(Door.AltDoorWorldPosition, Door.ReachMeters));
 
         internal void WritePose(SaveSnapshotting _) => _place?.Write();
 
@@ -452,6 +432,7 @@ namespace HiddenHarbours.Vehicles
         private void OnDisable()
         {
             EventBus.Unsubscribe<GameLoaded>(RepaintForTheGame);
+            GroundStanders.Leave(Ground);
             StopKeeping();
             _seedWait = null;   // Unity stops a disabled behaviour's coroutines; OnEnable starts a fresh wait
             VehicleSkinner.Remove(gameObject);

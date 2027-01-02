@@ -1,0 +1,1794 @@
+fileFormatVersion: 2
+guid: 291e92ba9d56914468a4ab99b923c6af
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7754824587863965867
+    second: Me_roll_0
+  - first:
+      213: -1193357809763019649
+    second: Me_roll_1
+  - first:
+      213: 4608626752811573626
+    second: Me_roll_2
+  - first:
+      213: 6427803251898998137
+    second: Me_roll_3
+  - first:
+      213: 789836747163296629
+    second: Me_roll_4
+  - first:
+      213: 549056158285288019
+    second: Me_roll_5
+  - first:
+      213: -7192842012661773694
+    second: Me_roll_6
+  - first:
+      213: 1719615088594052715
+    second: Me_roll_7
+  - first:
+      213: -4527079969459022171
+    second: Me_roll_8
+  - first:
+      213: -702393920651930555
+    second: Me_roll_9
+  - first:
+      213: -221606975632388094
+    second: Me_roll_10
+  - first:
+      213: -5709983096516897169
+    second: Me_roll_11
+  - first:
+      213: 947233425708249379
+    second: Me_roll_12
+  - first:
+      213: -8674637883321012497
+    second: Me_roll_13
+  - first:
+      213: 3477714014056864676
+    second: Me_roll_14
+  - first:
+      213: 1650731519103195171
+    second: Me_roll_15
+  - first:
+      213: -4944414155908306763
+    second: Me_roll_16
+  - first:
+      213: 7241017484906937393
+    second: Me_roll_17
+  - first:
+      213: -7511176733839119841
+    second: Me_roll_18
+  - first:
+      213: -1967127285579324987
+    second: Me_roll_19
+  - first:
+      213: 1646776369056213308
+    second: Me_roll_20
+  - first:
+      213: 8386706953990133201
+    second: Me_roll_21
+  - first:
+      213: -7665141224013435721
+    second: Me_roll_22
+  - first:
+      213: 3921678691681501511
+    second: Me_roll_23
+  - first:
+      213: -6411773519238284250
+    second: Me_roll_24
+  - first:
+      213: -2887379921422398880
+    second: Me_roll_25
+  - first:
+      213: -3954109381875480377
+    second: Me_roll_26
+  - first:
+      213: -7604977872630461838
+    second: Me_roll_27
+  - first:
+      213: 5016832579526791022
+    second: Me_roll_28
+  - first:
+      213: 5391174942599076230
+    second: Me_roll_29
+  - first:
+      213: 7761484739137815624
+    second: Me_roll_30
+  - first:
+      213: -4011253543002411140
+    second: Me_roll_31
+  - first:
+      213: 2218366818931398117
+    second: Me_roll_32
+  - first:
+      213: 1330223400148990768
+    second: Me_roll_33
+  - first:
+      213: -2094018491765686813
+    second: Me_roll_34
+  - first:
+      213: 8397331136354355528
+    second: Me_roll_35
+  - first:
+      213: -7807209373730583485
+    second: Me_roll_36
+  - first:
+      213: 1050498000203175304
+    second: Me_roll_37
+  - first:
+      213: 2660517159852796283
+    second: Me_roll_38
+  - first:
+      213: 8888099054563286645
+    second: Me_roll_39
+  - first:
+      213: 3822642693456493494
+    second: Me_roll_40
+  - first:
+      213: -8545621151992654771
+    second: Me_roll_41
+  - first:
+      213: 7708356604455704683
+    second: Me_roll_42
+  - first:
+      213: -1634165498382397618
+    second: Me_roll_43
+  - first:
+      213: 4953482745737176102
+    second: Me_roll_44
+  - first:
+      213: 8906529483328100667
+    second: Me_roll_45
+  - first:
+      213: -103484638061973160
+    second: Me_roll_46
+  - first:
+      213: 8800973540690212214
+    second: Me_roll_47
+  - first:
+      213: -637376936965504346
+    second: Me_roll_48
+  - first:
+      213: -7924889509620764458
+    second: Me_roll_49
+  - first:
+      213: -4679206733918547057
+    second: Me_roll_50
+  - first:
+      213: -3750791234000461523
+    second: Me_roll_51
+  - first:
+      213: -7034466379338214105
+    second: Me_roll_52
+  - first:
+      213: 5730854806982627316
+    second: Me_roll_53
+  - first:
+      213: -2108554135373438335
+    second: Me_roll_54
+  - first:
+      213: 3484660804658444556
+    second: Me_roll_55
+  - first:
+      213: -5590405982251125016
+    second: Me_roll_56
+  - first:
+      213: 6415311696023384978
+    second: Me_roll_57
+  - first:
+      213: 3584166798104806302
+    second: Me_roll_58
+  - first:
+      213: -1607195359742468336
+    second: Me_roll_59
+  - first:
+      213: 988888050862036889
+    second: Me_roll_60
+  - first:
+      213: -5768539474792220334
+    second: Me_roll_61
+  - first:
+      213: -7752052383696567983
+    second: Me_roll_62
+  - first:
+      213: 3712783772527103153
+    second: Me_roll_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_roll_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f37e8cf14516490800000000000000
+      internalID: -7754824587863965867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_1
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74132b0567507fe0800000000000000
+      internalID: -1193357809763019649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7122b73d9125ff30800000000000000
+      internalID: 4608626752811573626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d5a8b6005243950800000000000000
+      internalID: 6427803251898998137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_4
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573e739365016fa00800000000000000
+      internalID: 789836747163296629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_5
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352d55cbaa3ae9700800000000000000
+      internalID: 549056158285288019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_6
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a0acd7c44ed2c90800000000000000
+      internalID: -7192842012661773694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_7
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 343
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66ec0aefcc4dd710800000000000000
+      internalID: 1719615088594052715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6db96d0c49c21c0800000000000000
+      internalID: -4527079969459022171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_9
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544d52b53789046f0800000000000000
+      internalID: -702393920651930555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_10
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 200dea931a1bcecf0800000000000000
+      internalID: -221606975632388094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_11
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6610a260a012c0b0800000000000000
+      internalID: -5709983096516897169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_12
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32177b238cf352d00800000000000000
+      internalID: 947233425708249379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_13
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee21892ece7d9780800000000000000
+      internalID: -8674637883321012497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_14
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4abd1465872534030800000000000000
+      internalID: 3477714014056864676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_15
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 294
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328dfa7129398e610800000000000000
+      internalID: 1650731519103195171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b82ca69589e16bb0800000000000000
+      internalID: -4944414155908306763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_17
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c3548b9034d7460800000000000000
+      internalID: 7241017484906937393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_18
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a27567e80f2c790800000000000000
+      internalID: -7511176733839119841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_19
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1e013f72c53b4e0800000000000000
+      internalID: -1967127285579324987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_20
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c396a16f1668ad610800000000000000
+      internalID: 1646776369056213308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_21
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d551eb3a81936470800000000000000
+      internalID: 8386706953990133201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_22
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bce97d1ba2ff9590800000000000000
+      internalID: -7665141224013435721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_23
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 245
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74105ecfdf99c6630800000000000000
+      internalID: 3921678691681501511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62cbb8d84fdc407a0800000000000000
+      internalID: -6411773519238284250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_25
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ac50c6247fde7d0800000000000000
+      internalID: -2887379921422398880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_26
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8c54a877e2029c0800000000000000
+      internalID: -3954109381875480377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_27
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ac721fae0b57690800000000000000
+      internalID: -7604977872630461838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_28
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f0d4896ae5f9540800000000000000
+      internalID: 5016832579526791022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_29
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 689da9feb0d41da40800000000000000
+      internalID: 5391174942599076230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_30
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 844cce58f3556bb60800000000000000
+      internalID: 7761484739137815624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_31
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 196
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f6059b72a2558c0800000000000000
+      internalID: -4011253543002411140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e55bef4ed839ce10800000000000000
+      internalID: 2218366818931398117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_33
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03bfac57227e57210800000000000000
+      internalID: 1330223400148990768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_34
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edf43db64d80f2e0800000000000000
+      internalID: -2094018491765686813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_35
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8498ab37d20598470800000000000000
+      internalID: 8397331136354355528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_36
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34c40bf507837a390800000000000000
+      internalID: -7807209373730583485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_37
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8855e5b8d5e149e00800000000000000
+      internalID: 1050498000203175304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_38
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b796bd7c24e0ce420800000000000000
+      internalID: 2660517159852796283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_39
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 147
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57edabbbffed85b70800000000000000
+      internalID: 8888099054563286645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb77b6c641cc0530800000000000000
+      internalID: 3822642693456493494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_41
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44d962c6dad76980800000000000000
+      internalID: -8545621151992654771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_42
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b685e9abd7599fa60800000000000000
+      internalID: 7708356604455704683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_43
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fc7bc23274259e0800000000000000
+      internalID: -1634165498382397618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_44
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 624e0b4005e4eb440800000000000000
+      internalID: 4953482745737176102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_45
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39905350695a9b70800000000000000
+      internalID: 8906529483328100667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_46
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8513b9c1549509ef0800000000000000
+      internalID: -103484638061973160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_47
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 98
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 675b3724ec6532a70800000000000000
+      internalID: 8800973540690212214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a205248d059727f0800000000000000
+      internalID: -637376936965504346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_49
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0b5d69af2250290800000000000000
+      internalID: -7924889509620764458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_50
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f835b2a544e101fb0800000000000000
+      internalID: -4679206733918547057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_51
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21e0c6ce3382fbc0800000000000000
+      internalID: -3750791234000461523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_52
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7251e13291e806e90800000000000000
+      internalID: -7034466379338214105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_53
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff0a856516188f40800000000000000
+      internalID: 5730854806982627316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_54
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182a26b7f29ecb2e0800000000000000
+      internalID: -2108554135373438335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_55
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 49
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09b4601a800c5030800000000000000
+      internalID: 3484660804658444556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6f3bdd063ea62b0800000000000000
+      internalID: -5590405982251125016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_57
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293f1ec6ff3c70950800000000000000
+      internalID: 6415311696023384978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_58
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9349c096b48db130800000000000000
+      internalID: 3584166798104806302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_59
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01fd4e9e55812b9e0800000000000000
+      internalID: -1607195359742468336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_60
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9979242617c39bd00800000000000000
+      internalID: 988888050862036889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_61
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259f03429e702ffa0800000000000000
+      internalID: -5768539474792220334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_62
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151cb8ddd6d2b6490800000000000000
+      internalID: -7752052383696567983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_roll_63
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 0
+        width: 46
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc00518b25768330800000000000000
+      internalID: 3712783772527103153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 87696c28ea2e4cc4bb20c4b6114432a2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_roll_0: -7754824587863965867
+      Me_roll_1: -1193357809763019649
+      Me_roll_10: -221606975632388094
+      Me_roll_11: -5709983096516897169
+      Me_roll_12: 947233425708249379
+      Me_roll_13: -8674637883321012497
+      Me_roll_14: 3477714014056864676
+      Me_roll_15: 1650731519103195171
+      Me_roll_16: -4944414155908306763
+      Me_roll_17: 7241017484906937393
+      Me_roll_18: -7511176733839119841
+      Me_roll_19: -1967127285579324987
+      Me_roll_2: 4608626752811573626
+      Me_roll_20: 1646776369056213308
+      Me_roll_21: 8386706953990133201
+      Me_roll_22: -7665141224013435721
+      Me_roll_23: 3921678691681501511
+      Me_roll_24: -6411773519238284250
+      Me_roll_25: -2887379921422398880
+      Me_roll_26: -3954109381875480377
+      Me_roll_27: -7604977872630461838
+      Me_roll_28: 5016832579526791022
+      Me_roll_29: 5391174942599076230
+      Me_roll_3: 6427803251898998137
+      Me_roll_30: 7761484739137815624
+      Me_roll_31: -4011253543002411140
+      Me_roll_32: 2218366818931398117
+      Me_roll_33: 1330223400148990768
+      Me_roll_34: -2094018491765686813
+      Me_roll_35: 8397331136354355528
+      Me_roll_36: -7807209373730583485
+      Me_roll_37: 1050498000203175304
+      Me_roll_38: 2660517159852796283
+      Me_roll_39: 8888099054563286645
+      Me_roll_4: 789836747163296629
+      Me_roll_40: 3822642693456493494
+      Me_roll_41: -8545621151992654771
+      Me_roll_42: 7708356604455704683
+      Me_roll_43: -1634165498382397618
+      Me_roll_44: 4953482745737176102
+      Me_roll_45: 8906529483328100667
+      Me_roll_46: -103484638061973160
+      Me_roll_47: 8800973540690212214
+      Me_roll_48: -637376936965504346
+      Me_roll_49: -7924889509620764458
+      Me_roll_5: 549056158285288019
+      Me_roll_50: -4679206733918547057
+      Me_roll_51: -3750791234000461523
+      Me_roll_52: -7034466379338214105
+      Me_roll_53: 5730854806982627316
+      Me_roll_54: -2108554135373438335
+      Me_roll_55: 3484660804658444556
+      Me_roll_56: -5590405982251125016
+      Me_roll_57: 6415311696023384978
+      Me_roll_58: 3584166798104806302
+      Me_roll_59: -1607195359742468336
+      Me_roll_6: -7192842012661773694
+      Me_roll_60: 988888050862036889
+      Me_roll_61: -5768539474792220334
+      Me_roll_62: -7752052383696567983
+      Me_roll_63: 3712783772527103153
+      Me_roll_7: 1719615088594052715
+      Me_roll_8: -4527079969459022171
+      Me_roll_9: -702393920651930555
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

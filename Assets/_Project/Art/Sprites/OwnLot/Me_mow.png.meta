@@ -1,0 +1,2626 @@
+fileFormatVersion: 2
+guid: adc2586a90e30ce45b6f3f5bc37d5d87
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6919654194860878097
+    second: Me_mow_0
+  - first:
+      213: -1140623386687951122
+    second: Me_mow_1
+  - first:
+      213: -649140293177382970
+    second: Me_mow_2
+  - first:
+      213: -1191489707802107331
+    second: Me_mow_3
+  - first:
+      213: 7553050321984760773
+    second: Me_mow_4
+  - first:
+      213: -2348260493043981406
+    second: Me_mow_5
+  - first:
+      213: -5232262186338293671
+    second: Me_mow_6
+  - first:
+      213: -6537693109237031926
+    second: Me_mow_7
+  - first:
+      213: -982739753991466783
+    second: Me_mow_8
+  - first:
+      213: -8216764652062822260
+    second: Me_mow_9
+  - first:
+      213: -1105348353861089481
+    second: Me_mow_10
+  - first:
+      213: 768355698688038469
+    second: Me_mow_11
+  - first:
+      213: -7748052268515176717
+    second: Me_mow_12
+  - first:
+      213: -4005732350732300525
+    second: Me_mow_13
+  - first:
+      213: -4808337880334641242
+    second: Me_mow_14
+  - first:
+      213: 6104364761393649902
+    second: Me_mow_15
+  - first:
+      213: 5576174394209533031
+    second: Me_mow_16
+  - first:
+      213: -235719077072982862
+    second: Me_mow_17
+  - first:
+      213: 3862202228872164114
+    second: Me_mow_18
+  - first:
+      213: -3631610234529610647
+    second: Me_mow_19
+  - first:
+      213: -7871390149596211710
+    second: Me_mow_20
+  - first:
+      213: -10082097716272597
+    second: Me_mow_21
+  - first:
+      213: -8031307476615036484
+    second: Me_mow_22
+  - first:
+      213: -5072955173321039490
+    second: Me_mow_23
+  - first:
+      213: 7985496803434500803
+    second: Me_mow_24
+  - first:
+      213: -3412660725626691925
+    second: Me_mow_25
+  - first:
+      213: -747070404687934340
+    second: Me_mow_26
+  - first:
+      213: -7164967719417938575
+    second: Me_mow_27
+  - first:
+      213: -7058410346057918860
+    second: Me_mow_28
+  - first:
+      213: 5663264098344043713
+    second: Me_mow_29
+  - first:
+      213: 7254544609081310762
+    second: Me_mow_30
+  - first:
+      213: -5540827241248096781
+    second: Me_mow_31
+  - first:
+      213: -4399675359279919460
+    second: Me_mow_32
+  - first:
+      213: -4065959983449103711
+    second: Me_mow_33
+  - first:
+      213: -4192732463354122542
+    second: Me_mow_34
+  - first:
+      213: -7613319275613763231
+    second: Me_mow_35
+  - first:
+      213: -5772928306772008638
+    second: Me_mow_36
+  - first:
+      213: 7435247307225668369
+    second: Me_mow_37
+  - first:
+      213: 1998695162317680017
+    second: Me_mow_38
+  - first:
+      213: 6381387465757911473
+    second: Me_mow_39
+  - first:
+      213: -8444213479867608338
+    second: Me_mow_40
+  - first:
+      213: -3629815784539000845
+    second: Me_mow_41
+  - first:
+      213: 7255322863106134634
+    second: Me_mow_42
+  - first:
+      213: -2829429199746746141
+    second: Me_mow_43
+  - first:
+      213: -4157170944497870372
+    second: Me_mow_44
+  - first:
+      213: 3426137816032441638
+    second: Me_mow_45
+  - first:
+      213: 8477581176889181679
+    second: Me_mow_46
+  - first:
+      213: -8691763122480548587
+    second: Me_mow_47
+  - first:
+      213: 4346234940995943932
+    second: Me_mow_48
+  - first:
+      213: -4563005483955308688
+    second: Me_mow_49
+  - first:
+      213: -2585310884798367282
+    second: Me_mow_50
+  - first:
+      213: -6021356862833117315
+    second: Me_mow_51
+  - first:
+      213: -4336672174758981372
+    second: Me_mow_52
+  - first:
+      213: 6930153802592277041
+    second: Me_mow_53
+  - first:
+      213: -1813722427324749261
+    second: Me_mow_54
+  - first:
+      213: 1993748726821906060
+    second: Me_mow_55
+  - first:
+      213: 513253331253232767
+    second: Me_mow_56
+  - first:
+      213: 7655582425078814783
+    second: Me_mow_57
+  - first:
+      213: -1763833741663346713
+    second: Me_mow_58
+  - first:
+      213: -35980471326767869
+    second: Me_mow_59
+  - first:
+      213: 5267181418462615899
+    second: Me_mow_60
+  - first:
+      213: -675409833831934552
+    second: Me_mow_61
+  - first:
+      213: 4702596101803083570
+    second: Me_mow_62
+  - first:
+      213: -7536918324004240480
+    second: Me_mow_63
+  - first:
+      213: 4617119550482584675
+    second: Me_mow_64
+  - first:
+      213: 2642092324822008945
+    second: Me_mow_65
+  - first:
+      213: -7966845612317052116
+    second: Me_mow_66
+  - first:
+      213: -4398536477107582954
+    second: Me_mow_67
+  - first:
+      213: 6695470510628611247
+    second: Me_mow_68
+  - first:
+      213: 8066641889993048829
+    second: Me_mow_69
+  - first:
+      213: 286648813557095530
+    second: Me_mow_70
+  - first:
+      213: 6635891865147096500
+    second: Me_mow_71
+  - first:
+      213: 6980934312206099509
+    second: Me_mow_72
+  - first:
+      213: -8893146122286128705
+    second: Me_mow_73
+  - first:
+      213: 2579408871899257989
+    second: Me_mow_74
+  - first:
+      213: -3806703088132320571
+    second: Me_mow_75
+  - first:
+      213: 3562401497721159280
+    second: Me_mow_76
+  - first:
+      213: -7998604721377818031
+    second: Me_mow_77
+  - first:
+      213: -1922775762541459468
+    second: Me_mow_78
+  - first:
+      213: -3648997980060228583
+    second: Me_mow_79
+  - first:
+      213: -7318333300109718887
+    second: Me_mow_80
+  - first:
+      213: 6271903874109869581
+    second: Me_mow_81
+  - first:
+      213: 7825606043524570342
+    second: Me_mow_82
+  - first:
+      213: -5144880613676293595
+    second: Me_mow_83
+  - first:
+      213: -2531631002384431947
+    second: Me_mow_84
+  - first:
+      213: 1572590045364728786
+    second: Me_mow_85
+  - first:
+      213: 8152784536009428636
+    second: Me_mow_86
+  - first:
+      213: -2639566923803032530
+    second: Me_mow_87
+  - first:
+      213: 6289123985522262788
+    second: Me_mow_88
+  - first:
+      213: 6028239705643928649
+    second: Me_mow_89
+  - first:
+      213: 6130094963557686126
+    second: Me_mow_90
+  - first:
+      213: -6087529322534104511
+    second: Me_mow_91
+  - first:
+      213: -1085388753287780680
+    second: Me_mow_92
+  - first:
+      213: -2612504688249051039
+    second: Me_mow_93
+  - first:
+      213: -7076373024436779842
+    second: Me_mow_94
+  - first:
+      213: -1584836236190060043
+    second: Me_mow_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_mow_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe696c2fb2378ff90800000000000000
+      internalID: -6919654194860878097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee26f5b211bb20f0800000000000000
+      internalID: -1140623386687951122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7e4c7b75acdf6f0800000000000000
+      internalID: -649140293177382970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32ebec6c6af67fe0800000000000000
+      internalID: -1191489707802107331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb2d840043d1d860800000000000000
+      internalID: 7553050321984760773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_5
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3a700f58d496fd0800000000000000
+      internalID: -2348260493043981406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958e89363454367b0800000000000000
+      internalID: -5232262186338293671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_7
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c586d51c27545a0800000000000000
+      internalID: -6537693109237031926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e01fa8866b9c52f0800000000000000
+      internalID: -982739753991466783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_9
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c803fce451038fd80800000000000000
+      internalID: -8216764652062822260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_10
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7370c0f478309a0f0800000000000000
+      internalID: -1105348353861089481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_11
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 553
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5469271ef6fb9aa00800000000000000
+      internalID: 768355698688038469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe4ef14383697490800000000000000
+      internalID: -7748052268515176717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_13
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f8f4976a7c868c0800000000000000
+      internalID: -4005732350732300525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_14
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7599a6c2a554db0800000000000000
+      internalID: -4808337880334641242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_15
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8d74e786f07b450800000000000000
+      internalID: 6104364761393649902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_16
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76cfc74511d826d40800000000000000
+      internalID: 5576174394209533031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_17
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc28409fbe8abcf0800000000000000
+      internalID: -235719077072982862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213b5aed67c499530800000000000000
+      internalID: 3862202228872164114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_19
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96480389bbde99dc0800000000000000
+      internalID: -3631610234529610647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_20
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2061fc40d5433c290800000000000000
+      internalID: -7871390149596211710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_21
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22e703b26e2cdff0800000000000000
+      internalID: -10082097716272597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_22
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb10c66d6601b8090800000000000000
+      internalID: -8031307476615036484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_23
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 474
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7128b4c52e3999b0800000000000000
+      internalID: -5072955173321039490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c21bb3a80f22de60800000000000000
+      internalID: 7985496803434500803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_25
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae181ea62bc3a0d0800000000000000
+      internalID: -3412660725626691925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_26
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c4e52dc6fd1a5f0800000000000000
+      internalID: -747070404687934340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_27
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17df3f022dbe09c90800000000000000
+      internalID: -7164967719417938575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_28
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4769644ff2d7b0e90800000000000000
+      internalID: -7058410346057918860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_29
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4050331b4f79e40800000000000000
+      internalID: 5663264098344043713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_30
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e348fb2e15da460800000000000000
+      internalID: 7254544609081310762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_31
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd799b0bf60b13b0800000000000000
+      internalID: -5540827241248096781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_32
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ec41b329631f2c0800000000000000
+      internalID: -4399675359279919460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_33
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2209bffeec297c0800000000000000
+      internalID: -4065959983449103711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_34
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de6783e90c60d5c0800000000000000
+      internalID: -4192732463354122542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_35
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 395
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1694867b47e085690800000000000000
+      internalID: -7613319275613763231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241ae019a4072efa0800000000000000
+      internalID: -5772928306772008638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_37
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b9d54480e4f2760800000000000000
+      internalID: 7435247307225668369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_38
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19dac3c19aaccbb10800000000000000
+      internalID: 1998695162317680017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_39
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b961ae071e3f8850800000000000000
+      internalID: 6381387465757911473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_40
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee21de4549020da80800000000000000
+      internalID: -8444213479867608338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_41
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff627a86cd40adc0800000000000000
+      internalID: -3629815784539000845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_42
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62163224b510b460800000000000000
+      internalID: 7255322863106134634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_43
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e83aff3229dbb8d0800000000000000
+      internalID: -2829429199746746141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_44
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd911a63d03ce46c0800000000000000
+      internalID: -4157170944497870372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_45
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6257524f0361c8f20800000000000000
+      internalID: 3426137816032441638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_46
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe5840b0a2b66a570800000000000000
+      internalID: 8477581176889181679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_47
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 316
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515f4b4bd77a06780800000000000000
+      internalID: -8691763122480548587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd3478c6ade05c30800000000000000
+      internalID: 4346234940995943932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_49
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0773fac20b2fca0c0800000000000000
+      internalID: -4563005483955308688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_50
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec974a5a2712f1cd0800000000000000
+      internalID: -2585310884798367282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_51
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77b8f4f5d7df6ca0800000000000000
+      internalID: -6021356862833117315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_52
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4019b2c32ab01d3c0800000000000000
+      internalID: -4336672174758981372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_53
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132d55a7a2adc2060800000000000000
+      internalID: 6930153802592277041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_54
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a2626df0d54d6e0800000000000000
+      internalID: -1813722427324749261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_55
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c866b9957e73bab10800000000000000
+      internalID: 1993748726821906060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_56
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7482297f217f1700800000000000000
+      internalID: 513253331253232767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_57
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f38db8397a71e3a60800000000000000
+      internalID: 7655582425078814783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_58
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7efde41ae8a9587e0800000000000000
+      internalID: -1763833741663346713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_59
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 237
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30587b3b3fb208ff0800000000000000
+      internalID: -35980471326767869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b599007e799c81940800000000000000
+      internalID: 5267181418462615899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_61
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a554a8a55670a6f0800000000000000
+      internalID: -675409833831934552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_62
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2370c1a3d3af24140800000000000000
+      internalID: 4702596101803083570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_63
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3489477bc776790800000000000000
+      internalID: -7536918324004240480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_64
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3649604c4cd431040800000000000000
+      internalID: 4617119550482584675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_65
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1744dc498f89aa420800000000000000
+      internalID: 2642092324822008945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_66
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2376713024107190800000000000000
+      internalID: -7966845612317052116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_67
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6188766e06245f2c0800000000000000
+      internalID: -4398536477107582954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_68
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa42f1e84f61bec50800000000000000
+      internalID: 6695470510628611247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_69
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2425f5f0872ff60800000000000000
+      internalID: 8066641889993048829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_70
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c9b53c3916af300800000000000000
+      internalID: 286648813557095530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_71
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 158
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd3ffd2e7c671c50800000000000000
+      internalID: 6635891865147096500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534616735c241e060800000000000000
+      internalID: 6980934312206099509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_73
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb12e7d38b2359480800000000000000
+      internalID: -8893146122286128705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_74
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58cdb04e3b6ebc320800000000000000
+      internalID: 2579408871899257989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_75
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c29d7ac5bfdb2bc0800000000000000
+      internalID: -3806703088132320571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_76
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e3dfaa941307130800000000000000
+      internalID: 3562401497721159280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_77
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a4383626f3ff090800000000000000
+      internalID: -7998604721377818031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_78
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f74cfa91ade055e0800000000000000
+      internalID: -1922775762541459468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_79
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914646c9ba72c5dc0800000000000000
+      internalID: -3648997980060228583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_80
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a4c0343ae007a90800000000000000
+      internalID: -7318333300109718887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_81
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e07b1f7574a0750800000000000000
+      internalID: 6271903874109869581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_82
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec9e681c332a9c60800000000000000
+      internalID: 7825606043524570342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_83
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 79
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522e7023756b998b0800000000000000
+      internalID: -5144880613676293595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b482883407dddcd0800000000000000
+      internalID: -2531631002384431947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_85
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3b7477056f2d510800000000000000
+      internalID: 1572590045364728786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_86
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ec3271752842170800000000000000
+      internalID: 8152784536009428636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_87
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2489d92edf5e5bd0800000000000000
+      internalID: -2639566923803032530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_88
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403817191f4774750800000000000000
+      internalID: 6289123985522262788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_89
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ccfc3c21c98a350800000000000000
+      internalID: 6028239705643928649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_90
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b544604e8721550800000000000000
+      internalID: 6130094963557686126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_91
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14294929550c48ba0800000000000000
+      internalID: -6087529322534104511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_92
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6e315fdacefe0f0800000000000000
+      internalID: -1085388753287780680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_93
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1686fd2e3d48ebbd0800000000000000
+      internalID: -2612504688249051039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_94
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb40a4cf93cabcd90800000000000000
+      internalID: -7076373024436779842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_mow_95
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 0
+        width: 100
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39240506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f179ba07d7810ae0800000000000000
+      internalID: -1584836236190060043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2bf6c1aee911a2c42be0b3c83cb15270
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_mow_0: -6919654194860878097
+      Me_mow_1: -1140623386687951122
+      Me_mow_10: -1105348353861089481
+      Me_mow_11: 768355698688038469
+      Me_mow_12: -7748052268515176717
+      Me_mow_13: -4005732350732300525
+      Me_mow_14: -4808337880334641242
+      Me_mow_15: 6104364761393649902
+      Me_mow_16: 5576174394209533031
+      Me_mow_17: -235719077072982862
+      Me_mow_18: 3862202228872164114
+      Me_mow_19: -3631610234529610647
+      Me_mow_2: -649140293177382970
+      Me_mow_20: -7871390149596211710
+      Me_mow_21: -10082097716272597
+      Me_mow_22: -8031307476615036484
+      Me_mow_23: -5072955173321039490
+      Me_mow_24: 7985496803434500803
+      Me_mow_25: -3412660725626691925
+      Me_mow_26: -747070404687934340
+      Me_mow_27: -7164967719417938575
+      Me_mow_28: -7058410346057918860
+      Me_mow_29: 5663264098344043713
+      Me_mow_3: -1191489707802107331
+      Me_mow_30: 7254544609081310762
+      Me_mow_31: -5540827241248096781
+      Me_mow_32: -4399675359279919460
+      Me_mow_33: -4065959983449103711
+      Me_mow_34: -4192732463354122542
+      Me_mow_35: -7613319275613763231
+      Me_mow_36: -5772928306772008638
+      Me_mow_37: 7435247307225668369
+      Me_mow_38: 1998695162317680017
+      Me_mow_39: 6381387465757911473
+      Me_mow_4: 7553050321984760773
+      Me_mow_40: -8444213479867608338
+      Me_mow_41: -3629815784539000845
+      Me_mow_42: 7255322863106134634
+      Me_mow_43: -2829429199746746141
+      Me_mow_44: -4157170944497870372
+      Me_mow_45: 3426137816032441638
+      Me_mow_46: 8477581176889181679
+      Me_mow_47: -8691763122480548587
+      Me_mow_48: 4346234940995943932
+      Me_mow_49: -4563005483955308688
+      Me_mow_5: -2348260493043981406
+      Me_mow_50: -2585310884798367282
+      Me_mow_51: -6021356862833117315
+      Me_mow_52: -4336672174758981372
+      Me_mow_53: 6930153802592277041
+      Me_mow_54: -1813722427324749261
+      Me_mow_55: 1993748726821906060
+      Me_mow_56: 513253331253232767
+      Me_mow_57: 7655582425078814783
+      Me_mow_58: -1763833741663346713
+      Me_mow_59: -35980471326767869
+      Me_mow_6: -5232262186338293671
+      Me_mow_60: 5267181418462615899
+      Me_mow_61: -675409833831934552
+      Me_mow_62: 4702596101803083570
+      Me_mow_63: -7536918324004240480
+      Me_mow_64: 4617119550482584675
+      Me_mow_65: 2642092324822008945
+      Me_mow_66: -7966845612317052116
+      Me_mow_67: -4398536477107582954
+      Me_mow_68: 6695470510628611247
+      Me_mow_69: 8066641889993048829
+      Me_mow_7: -6537693109237031926
+      Me_mow_70: 286648813557095530
+      Me_mow_71: 6635891865147096500
+      Me_mow_72: 6980934312206099509
+      Me_mow_73: -8893146122286128705
+      Me_mow_74: 2579408871899257989
+      Me_mow_75: -3806703088132320571
+      Me_mow_76: 3562401497721159280
+      Me_mow_77: -7998604721377818031
+      Me_mow_78: -1922775762541459468
+      Me_mow_79: -3648997980060228583
+      Me_mow_8: -982739753991466783
+      Me_mow_80: -7318333300109718887
+      Me_mow_81: 6271903874109869581
+      Me_mow_82: 7825606043524570342
+      Me_mow_83: -5144880613676293595
+      Me_mow_84: -2531631002384431947
+      Me_mow_85: 1572590045364728786
+      Me_mow_86: 8152784536009428636
+      Me_mow_87: -2639566923803032530
+      Me_mow_88: 6289123985522262788
+      Me_mow_89: 6028239705643928649
+      Me_mow_9: -8216764652062822260
+      Me_mow_90: 6130094963557686126
+      Me_mow_91: -6087529322534104511
+      Me_mow_92: -1085388753287780680
+      Me_mow_93: -2612504688249051039
+      Me_mow_94: -7076373024436779842
+      Me_mow_95: -1584836236190060043
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

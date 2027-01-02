@@ -70,17 +70,26 @@ namespace HiddenHarbours.Vehicles
             foreach (var t in BallTrailer.Parked)
             {
                 if (t.gameObject.scene != gameObject.scene || SaveNumbers.Get(save, KeyFor(t), 0) <= 0) continue;
-                if (t.Owner == null && System.Array.IndexOf(_drive.Vehicle.BallTrailers, t.Rating) >= 0 &&
-                    Vector2.Distance(WorldPosition, t.Socket) <= RejoinMetres)
+                if (t.Owner == null && System.Array.IndexOf(_drive.Vehicle.BallTrailers, t.Rating) >= 0)
                 {
+                    // One of the two was moved on the way in (an edge, home): they are still one pair, where the truck is.
+                    if (Vector2.Distance(WorldPosition, t.Socket) > RejoinMetres) t.transform.rotation = transform.rotation;
                     Couple(t);
                     t.SettleJack();
                     return;
                 }
                 if (ShellFlow.AtTitle) return;   // nothing is settled behind the title
-                Keep(t, false);                  // they stand apart: a number that no longer holds
+                Keep(t, false);                  // she cannot draw that one, or another has it: a number that no longer holds
                 return;
             }
+        }
+
+        /// <summary>The truck was put somewhere else: what hangs on her stands straight behind her there.</summary>
+        internal void BringTrailer()
+        {
+            if (Trailer == null) return;
+            Trailer.transform.rotation = transform.rotation;
+            Trailer.Follow(WorldPosition, Heading, true);
         }
 
         void Couple(BallTrailer t)

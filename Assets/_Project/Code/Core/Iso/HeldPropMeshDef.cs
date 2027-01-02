@@ -42,6 +42,9 @@ namespace HiddenHarbours.Core
         /// coin. Drawn where each clip frame puts them, as the tavern's.</summary>
         public const string CafeFamily = "cafe";
 
+        /// <summary>The long tools of work out of doors: axe, bar, scythe.</summary>
+        public const string YardFamily = "yard";
+
         /// <summary>Every held-prop id starts here (CLAUDE.md §5: <c>type.snake_case</c>).</summary>
         public const string IdPrefix = "heldprop.";
 

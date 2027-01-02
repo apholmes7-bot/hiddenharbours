@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using HiddenHarbours.Core;
 using HiddenHarbours.Economy;
+using HiddenHarbours.Economy.OwnLot;
 using HiddenHarbours.Environment;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.World;
@@ -151,8 +152,20 @@ namespace HiddenHarbours.Tests.EditMode
             return point;
         }
 
+        // One of each thing the camper lot's list offers. The boards he starts with and the rotten fences' come first.
+        static (int Boards, int Coins) OneOfEachOnTheLot(out int shortOf)
+        {
+            var lot = Asset<OwnLotDef>("OwnLot/StPetersCamperLot.asset");
+            int boards = lot.ToSetDown.Sum(d => d.CostBoards);
+            int found = lot.Start.Sum(s => s.Piece.GivesBoards + (s.Piece.CarriedAs == LotGoods.Planks ? s.Piece.CarriedCount : 0));
+            shortOf = Math.Max(0, boards - lot.FirstBoards - found);
+            return (boards, lot.ToSetDown.Sum(d => d.CostCoins));
+        }
+
         static Inputs ReadInputs()
         {
+            var board = Asset<SupplyDef>("Resources/Catalog/Supplies/Boards.asset");
+            int lotCoins = OneOfEachOnTheLot(out int boughtBoards).Coins + boughtBoards * board.Price;
             var scene = SceneYaml.Parse(File.ReadAllText("Assets/_Project/Scenes/StPeters.unity").Replace("\r", ""));
             Doc One(string name) => scene.Docs.Single(d => d.IsScript(name));
             var env = One("HiddenHarbours.Environment.EnvironmentService");
@@ -218,6 +231,7 @@ namespace HiddenHarbours.Tests.EditMode
                     new Purchase("Shellfish licence", clamLicence.Price, Availability(clamLicence.Catalog)),
                     new Purchase("Rod", rod.Price, Availability(rod.Catalog)),
                     new Purchase("Bait lot", BaitShop.LotPriceOf(bait), "Island shelf"),
+                    new Purchase("Camper lot, one of each", lotCoins, $"The lot's list, {boughtBoards} boards bought"),
                     new Purchase("Dory (proposal)", ProposedDoryPrice, "PR 1539"),
                     new Purchase("Patch plank (proposal)", ProposedPlankPrice, "PR 1508"),
                     new Purchase("Copper nails (proposal)", ProposedNailsPrice, "PR 1508"),
@@ -696,6 +710,17 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(ration.Cost, Is.EqualTo(day == 0 ? 9 : 14));
                 CollectionAssert.AreEqual(day == 0 ? new[] { 0, 0, 3 } : new[] { 0, 1, 4 }, ration.Counts);
             }
+        }
+
+        [Test]
+        public void One_of_each_on_the_camper_lot_needs_no_bought_board_and_the_dory_keeps_her_day()
+        {
+            var data = ReadInputs();
+            var lot = OneOfEachOnTheLot(out int bought);
+            Assert.That((lot.Boards, lot.Coins, bought), Is.EqualTo((17, 5, 0)));
+            var week = Play(data, Strategy.Ordinary);
+            Assert.That(week.BoughtOn[3], Is.EqualTo(3), "the lot's coins");
+            Assert.That(week.BoughtOn[4], Is.EqualTo(6), "the dory");
         }
 
         [Test]
