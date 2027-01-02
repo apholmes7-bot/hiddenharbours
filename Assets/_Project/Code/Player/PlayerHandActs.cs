@@ -32,7 +32,8 @@ namespace HiddenHarbours.Player
 
         // Between a chest and his bucket the hand makes two movements, and what it carries is seen in it from the end of
         // the one to the end of the other.
-        private enum Leg { Only, FromTheBucket, ToTheBucket }
+        // To make room for it, the rod in that hand goes on his back first.
+        private enum Leg { Only, FromTheBucket, ToTheBucket, ToHisBack }
         private Leg _leg;
         private bool _twoLegs, _seenInHand;
         private HandReach _whole;
@@ -76,14 +77,44 @@ namespace HiddenHarbours.Player
             HandActDef def = _def != null ? _def : HandActDef.Shipped;
             if (def == null || _run.Active || !isActiveAndEnabled || atContact == null) return false;
             // A long fish needs both hands free, and hangs from one of them by the jaw: that one takes it.
-            bool both = reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing) && reach.Thing is not CarriableCatch;
+            bool both = NeedsBoth(in reach);
             if (!def.TryRow(reach.Place, both, out HandActDef.Row row)) return false;
+            if (!both && _hands != null && _hands.ArmsFull) return false;
 
             _feet = FeetNow;
+            _again = false;
+            _stoodOn = transform.parent;
+            _beganIn = _region;
+            _stoodAt = _stoodOn != null ? (Vector2)_stoodOn.position : Vector2.zero;
+            _keyStillDown = _feet != null && _feet.AskedMove.sqrMagnitude > 0.0001f;
+            _twoLegs = _seenInHand = false;
+            ICarriable tool = _hands?.GivesWayTo(in reach);
+            if (tool != null && def.TryRow(HandPlace.Back, false, out HandActDef.Row behind))
+            {
+                _whole = reach;
+                _wholeDeed = atContact;
+                _leg = Leg.ToHisBack;
+                var there = new HandReach(HandMove.Put, HandPlace.Back, transform.position, tool);
+                _run.Begin(in there, in behind, _hands.HandFor(in there, Heading), def.ComeLimitSeconds, (in InteractActor _) => _hands.PutOnBack(tool));
+            }
+            else BeginWhole(def, in reach, row, both, atContact);
+            Advance(0f);   // close enough already: he is bending on the frame of the press
+            return true;
+        }
+
+        private void BeginWhole(HandActDef def, in HandReach reach, HandActDef.Row row, bool both, HandDeed atContact)
+        {
             row.ComesToIt |= reach.ComesUp;
             Vector2 to = reach.At - (Vector2)transform.position;
             float toward = to.sqrMagnitude > 0.0025f ? IsoGround.BearingDegrees(to) : Heading;
             CarryHandSide hand = both ? CarryHandSide.Both : _hands != null ? _hands.HandFor(in reach, toward) : CarryHandSide.Right;
+            // Set down low, a load for both arms leaves them when the set-down clip lets go of it.
+            if (both && reach.Stands != null && reach.Place == HandPlace.Ground && reach.Move == HandMove.Put
+                && _hands != null && _hands.TrySetDownRelease(out float lets, out float ends))
+            {
+                row.ContactSeconds = lets;
+                row.FreeSeconds = row.LengthSeconds = ends;
+            }
             _whole = reach;
             _wholeHand = hand;
             _twoLegs = reach.GoesAcross && _hands != null && def.TryRow(HandPlace.OtherHand, false, out _);
@@ -98,14 +129,10 @@ namespace HiddenHarbours.Player
             _wholeDeed = _twoLegs ? (in InteractActor now) => MeetTheChest(atContact, in now) : atContact;
             if (_leg == Leg.FromTheBucket) BeginAcross(def, HandMove.Take, (in InteractActor _) => _seenInHand = true);
             else _run.Begin(in reach, in row, hand, def.ComeLimitSeconds, _wholeDeed);
-            _again = false;
-            _stoodOn = transform.parent;
-            _beganIn = _region;
-            _stoodAt = _stoodOn != null ? (Vector2)_stoodOn.position : Vector2.zero;
-            _keyStillDown = _feet != null && _feet.AskedMove.sqrMagnitude > 0.0001f;
-            Advance(0f);   // close enough already: he is bending on the frame of the press
-            return true;
         }
+
+        private static bool NeedsBoth(in HandReach reach)
+            => reach.BothArms || reach.Thing != null && HandSlots.NeedsBothHands(reach.Thing) && reach.Thing is not CarriableCatch;
 
         private void BeginAcross(HandActDef def, HandMove move, HandDeed atContact)
         {
@@ -124,8 +151,16 @@ namespace HiddenHarbours.Player
         // The movement is over: on to the other half, if there is one and he is staying.
         private bool NextLeg()
         {
-            if (!_twoLegs || Leaving(false)) return false;
+            if ((!_twoLegs && _leg != Leg.ToHisBack) || Leaving(false)) return false;
             HandActDef def = _def != null ? _def : HandActDef.Shipped;
+            if (_leg == Leg.ToHisBack)
+            {
+                bool both = NeedsBoth(in _whole);
+                HandReach whole = _whole;
+                if (!def.TryRow(whole.Place, both, out HandActDef.Row its)) return false;
+                BeginWhole(def, in whole, its, both, _wholeDeed);
+                return true;
+            }
             if (_leg == Leg.FromTheBucket)
             {
                 _leg = Leg.Only;
@@ -180,6 +215,7 @@ namespace HiddenHarbours.Player
             Walk(left);
             if (deed == null) return;
             _metOn = Time.frameCount;
+            if (_run.Reach.Stands != null && _run.Reach.Move == HandMove.Take) _hands?.ComesFrom(_run.Reach.Stands, _run.Row.LieSeconds);
             deed(ActorNow());
         }
 
@@ -229,7 +265,7 @@ namespace HiddenHarbours.Player
         {
             Vector2 to = At - (Vector2)transform.position;
             _bearing = to.sqrMagnitude > 0.0025f ? IsoGround.BearingDegrees(to) : Heading;
-            if (_feet == null || _character == null || _run.Reach.Place == HandPlace.OtherHand) return;
+            if (_feet == null || _character == null || _run.Reach.Place is HandPlace.OtherHand or HandPlace.Back) return;
             float heading = Mathf.Repeat(_bearing - _run.PalmTurnDegrees, 360f);
             if (ReferenceEquals(_feet, _deck))   // aboard, the rider says which way he faces
             {
@@ -276,6 +312,7 @@ namespace HiddenHarbours.Player
         {
             _run.Stop();
             _twoLegs = false;
+            _leg = Leg.Only;
             if (_seenInHand && _hands != null) _hands.HoldBucketPicture(false);
             _seenInHand = false;
             _feet?.EndGuide();
@@ -284,6 +321,8 @@ namespace HiddenHarbours.Player
             if (_faces != null) _faces.EndFaceWork();
             _faces = null;
         }
+
+        internal bool WantsToWalk => FeetNow is { } feet && feet.AskedMove.sqrMagnitude > 0.0001f;
 
         private void PressAgain()
         {
@@ -306,10 +345,20 @@ namespace HiddenHarbours.Player
 
         // ---- the picture ---------------------------------------------------------------------------
 
-        public bool HasBodyPerformance => _run.Bending && !string.IsNullOrEmpty(_run.ClipKey);
+        public bool HasBodyPerformance => _run.Bending && !string.IsNullOrEmpty(_run.ClipKey)
+            // Of both arms one goes to it, and then it is in both.
+            && (_run.Hand != CarryHandSide.Both || _run.Reach.Place == HandPlace.Pour || (_run.Reach.Move == HandMove.Take && _run.Now == HandActRun.Stage.Reaching));
 
         /// <summary>He stands at a load for both his arms and is lifting it or setting it down.</summary>
         internal bool HasBothHandsOnIt => _run.Active && _run.Hand == CarryHandSide.Both && _run.Now != HandActRun.Stage.Coming;
+
+        /// <summary>He bends to set a load on its place with both arms: the body sets it down while it is still his.</summary>
+        internal bool SetsDownBoth => _run.Bending && ToAPlace && _run.Reach.Move == HandMove.Put && _run.Reach.Place == HandPlace.Ground;
+
+        /// <summary>At chest height a load goes between his arms and its place with no lifting from the ground.</summary>
+        internal bool KeepsUpright => _run.Active && (_run.Reach.Place == HandPlace.Pour || (ToAPlace && _run.Reach.Place != HandPlace.Ground));
+
+        private bool ToAPlace => _run.Hand == CarryHandSide.Both && _run.Reach.Stands != null;
 
         /// <summary>The one frame a load is his and the lift is not drawn yet: it still stands where it stood.</summary>
         internal bool OnlyNowTookIt => HasBothHandsOnIt && _run.Reach.Move == HandMove.Take && Time.frameCount == _metOn;

@@ -1681,7 +1681,7 @@ namespace HiddenHarbours.Art
             Vector3 p = _hull.transform.position;
             _props.SetVector(IsoFacetShaderIds.HullOrigin, new Vector4(p.x, p.y, 0f, 0f));
             _props.SetVector(IsoFacetShaderIds.HullShear, _hull.DepthShear);
-            _props.SetFloat(IsoFacetShaderIds.HullId, _hull.HullId / 255f);
+            _props.SetFloat(IsoFacetShaderIds.HullId, _hull.FigureId(_meshChild.position.z));
             _props.SetFloat(IsoFacetFigureShaderIds.FigureAboard, 1f);
             _meshRenderer.SetPropertyBlock(_props);
         }

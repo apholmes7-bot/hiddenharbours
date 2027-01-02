@@ -44,5 +44,8 @@ namespace HiddenHarbours.Player
                  "beside at Ginny's. Read through Core.StorageAccess; a closed rack takes nothing and gives " +
                  "nothing back.")]
         public string DeedHomeId = "";
+
+        [Tooltip("The supplies he may carry out of it by the bag (supply.ice), one row each while he has any.")]
+        public string[] SupplyBagsOut = System.Array.Empty<string>();
     }
 }

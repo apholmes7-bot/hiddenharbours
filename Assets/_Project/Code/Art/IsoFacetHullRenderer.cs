@@ -465,6 +465,9 @@ namespace HiddenHarbours.Art
             set { if (!Mathf.Approximately(_ridePixels, value)) _ridePixels = value; }
         }
 
+        /// <summary>Clear air under her: moves the compositing window like the ride, and leaves the shadow where it was.</summary>
+        public float AirPixels { get; set; }
+
         /// <summary>The flat sea's cut, metres up from the keel (the Core seam's <c>FlatSeaCutMeters</c>):
         /// the facet pass discards her below it. Pushed with the per-draw block every frame. Above 0 it
         /// also turns on her instance material's <c>HH_FLAT_SEA_CUT</c> variant (the discard lives only
@@ -482,6 +485,22 @@ namespace HiddenHarbours.Art
             }
         }
         private bool _flatSeaCutKeywordOn;
+
+        /// <inheritdoc cref="HiddenHarbours.Core.IHullMeshRenderer.StandsOn"/>
+        public Vector2? StandsOn { get; set; }
+
+        /// <inheritdoc cref="HiddenHarbours.Core.IHullMeshRenderer.HeldDepth"/>
+        public float? HeldDepth { get; set; }
+
+        // The figure's own rule (GameConfig.FigureDryStandsAtDeckHeight), asked of the spot she stands on.
+        private float StandingHeight()
+        {
+            HiddenHarbours.Core.GameConfig config = HiddenHarbours.Core.GameServices.Config;
+            if (StandsOn is not Vector2 spot || config == null || !config.FigureDryStandsAtDeckHeight) return 0f;
+            return HiddenHarbours.Core.CharacterFigureWaterline.DeckStandingHeight(
+                HiddenHarbours.Core.FigureWater.Dry, HiddenHarbours.Core.StandableSurfaces.OnFootDepthNow(spot), true,
+                config.FigureDeckClearanceMetres, config.FigureDeckStandingMaxMetres);
+        }
 
         /// <summary>True while her instance material runs the flat-sea-cut variant (tests).</summary>
         internal bool FlatSeaCutVariantOn => _facetMaterial != null &&
@@ -616,6 +635,24 @@ namespace HiddenHarbours.Art
             props.SetVectorArray(IsoFacetShaderIds.DeckOccupant, _deckSlotVectors);
             props.SetFloat(IsoFacetShaderIds.DeckOccupantCount, _publishedDeckOccupants);
         }
+
+        /// <summary>
+        /// The id (over 255) a figure standing on this deck at <paramref name="viewDepth"/> draws with: the band of
+        /// where her FEET are, for all of her, so what stands on the deck behind her is hidden by her and what stands
+        /// in front of her, or is in her own hands, never is. The base id when nothing is behind her.
+        /// </summary>
+        internal float FigureId(float viewDepth)
+        {
+            int n = 0;
+            if (_foreHullId != 0)
+                for (int i = 0; i < DeckOccupantSlots; i++)
+                    if (_deckSlots[i].Active) _activeDepths[n++] = _deckSlots[i].ViewDepth;
+            int band = DeckOccupantPartition.Band(viewDepth + SameSpotMetres, _activeDepths, n);
+            return (band > 0 ? _foreHullId + band - 1 : HullId) / 255f;
+        }
+
+        // Nearer than this in depth is the same place: her own slot, and what lies at her feet.
+        private const float SameSpotMetres = 0.05f;
 
         /// <summary>
         /// The id an occludable sprite should be told to discard against for the SINGLE-OCCUPANT
@@ -1288,11 +1325,12 @@ namespace HiddenHarbours.Art
                 // the compensation here adds back what it will take at THIS hull's drawn root, so
                 // the calibration above survives untouched and only the gradient changes.
                 ReflectionDepthHeave = zHeaveMeters;
-                offset.z = DisplacedWaterMath.HullDepthBias(root.y, zHeaveMeters, in isoFrame)
+                offset.z = DisplacedWaterMath.HullDepthBias(root.y, zHeaveMeters + StandingHeight(), in isoFrame)
                            + DisplacedWaterMath.HullShearCompensation(
                                  root.y, heaveMeters, depthShear.x, in isoFrame)
                            - root.z;
             }
+            if (HeldDepth is float held) offset.z = held - transform.position.z;
             if (_meshChild.localPosition != offset)
                 _meshChild.localPosition = offset;
 
@@ -1323,7 +1361,7 @@ namespace HiddenHarbours.Art
             // to throw it out of frame). Ride 0 ⇒ localPosition 0 ⇒ byte-identical to before.
             if (_overlayChild != null)
             {
-                Vector3 window = IsoFacetMath.HeaveOffset(_ridePixels, _setup.PxPerMetre);
+                Vector3 window = IsoFacetMath.HeaveOffset(_ridePixels + AirPixels, _setup.PxPerMetre);
                 if (_overlayChild.localPosition != window)
                     _overlayChild.localPosition = window;
             }

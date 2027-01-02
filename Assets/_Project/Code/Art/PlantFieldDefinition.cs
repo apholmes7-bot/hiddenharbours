@@ -51,6 +51,8 @@ namespace HiddenHarbours.Art
         [Min(MinUnderWaterSwaySpan)] public float UnderWaterSwayPeriodS = DefaultUnderWaterSwayPeriodS;
         [Tooltip("Metres between weed rocking the same way, along the wind: the surge travels across the bed.")]
         [Min(MinUnderWaterSwaySpan)] public float UnderWaterSwayWavelengthM = DefaultUnderWaterSwayWavelengthM;
+        [Tooltip("How the plants give way to whoever goes through them. None: they only know the wind.")]
+        public PlantGiveDef Give;
     }
 
     [Serializable]

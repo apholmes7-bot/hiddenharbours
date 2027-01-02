@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Vey Corren
   Kind: 0
   Dialogue: {fileID: 11400000, guid: fe043fad2fc47e44897acc448ac1916b, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_vey
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: 939425e5e507d1346b625d3b93fe32b1, type: 2}
   Gifts:

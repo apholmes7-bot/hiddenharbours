@@ -52,6 +52,12 @@ namespace HiddenHarbours.App.Editor
         const string SquareSprite = "Assets/_Project/Art/Sprites/Square.png";
         const string StowageFolder = "Assets/_Project/Data/Stowage";
 
+        /// <summary>The drawn locker, one sheet for each state, eight headings of it (docs/art/rigs/carried-things-1).</summary>
+        public const string LockerArtFolder = "Assets/_Project/Art/Sprites/Fixtures/GearLocker";
+        static readonly string[] LockerStates = { "shut", "open", "openFull" };
+        const int LockerCellW = 58, LockerCellH = 77, LockerFacingSouth = 4;
+        static readonly Vector2 LockerPivot = new Vector2(29f, 61f);
+
         // ---- the lead's route (layout, not balance: where a cable lies on the grass) ----------------------
 
         /// <summary>How far from the cottage's centre, toward the camper, the lead leaves the house. Well inside
@@ -66,10 +72,9 @@ namespace HiddenHarbours.App.Editor
 
         static readonly Color LeadTint = new Color(0.86f, 0.70f, 0.16f);    // a yellow shore cord, read on grass
         static readonly Color RackTint = new Color(0.55f, 0.40f, 0.25f);    // a board of uprights, wood
-        static readonly Color LockerTint = new Color(0.42f, 0.50f, 0.46f);  // a painted steel cabinet
 
-        /// <summary>Drawn height (m) of the greybox rack and locker, standing on their floor point.</summary>
-        const float RackHeightMetres = 1.4f, LockerHeightMetres = 1.8f;
+        /// <summary>Drawn height (m) of the greybox rack, standing on its floor point.</summary>
+        const float RackHeightMetres = 0.7f;
 
         // ---- the sites -------------------------------------------------------------------------------------
 
@@ -167,7 +172,7 @@ namespace HiddenHarbours.App.Editor
             BuildRack(GinnyRodRackPrefab, "GinnyRodRack", "stowage.ginny_rod_rack", HomeStoragePlan.Kind.RodRack,
                       square, RackTint, RackHeightMetres);
             BuildRack(GinnyGearLockerPrefab, "GinnyGearLocker", "stowage.ginny_gear_locker", HomeStoragePlan.Kind.GearLocker,
-                      square, LockerTint, LockerHeightMetres);
+                      null, Color.white, 0f, LockerPictures());
 
             if (TryShoreLeadPath(out List<Vector2> path))
                 BuildLead(path, square);
@@ -178,8 +183,31 @@ namespace HiddenHarbours.App.Editor
             Debug.Log($"[HomeStoragePlacement] Built the storage prefabs in {PrefabFolder}.");
         }
 
+        /// <summary>The locker shut, open, and open with gear in it, its door to the room.</summary>
+        static Sprite[] LockerPictures()
+        {
+            var faces = new Sprite[LockerStates.Length];
+            for (int i = 0; i < faces.Length; i++)
+            {
+                string path = $"{LockerArtFolder}/GearLocker_{LockerStates[i]}.png", stem = $"GearLocker_{LockerStates[i]}_";
+                if (!Art.Editor.ApplianceSheetSlicer.Slice(path, 2, 4, LockerCellW, LockerCellH, LockerPivot, 32,
+                                                           (r, c) => stem + (r * 4 + c)))
+                    throw new System.InvalidOperationException($"Slicing {path} failed; see above.");
+                faces[i] = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First(s => s.name == stem + LockerFacingSouth);
+            }
+            return faces;
+        }
+
+        // How big one local metre must be scaled for `picture` to be drawn that long: a sprite is not one metre across.
+        static Vector3 ScaleTo(Sprite picture, float across, float up)
+        {
+            Vector2 size = picture != null ? (Vector2)picture.bounds.size : Vector2.one;
+            return new Vector3(across / size.x, up / size.y, 1f);
+        }
+
+        // `doored`: shut, open, open with gear, drawn at their own size from the foot; else the square, scaled.
         static void BuildRack(string prefabPath, string name, string defId, HomeStoragePlan.Kind kind, Sprite square,
-                              Color tint, float height)
+                              Color tint, float height, Sprite[] doored = null)
         {
             StowageDef def = FindStowageDef(defId);
             if (def == null) Debug.LogWarning($"[HomeStoragePlacement] No StowageDef '{defId}' in {StowageFolder}: {name} is inert.");
@@ -190,9 +218,9 @@ namespace HiddenHarbours.App.Editor
                 var art = new GameObject("Art");
                 art.transform.SetParent(go.transform, false);
                 art.transform.localPosition = new Vector3(0f, height * 0.5f, 0f);
-                art.transform.localScale = new Vector3(footprint.x, height, 1f);
+                if (doored == null) art.transform.localScale = ScaleTo(square, footprint.x, height);
                 var sr = art.AddComponent<SpriteRenderer>();
-                sr.sprite = square;
+                sr.sprite = doored != null ? doored[0] : square;
                 sr.color = tint;
                 var sort = art.AddComponent<YSortSprite>();
                 using (var so = new SerializedObject(sort))
@@ -202,7 +230,16 @@ namespace HiddenHarbours.App.Editor
                 }
                 var box = go.AddComponent<BoxCollider2D>();
                 box.size = footprint;
-                go.AddComponent<StowageRack>().Configure(def, null, "");
+                var rack = go.AddComponent<StowageRack>();
+                rack.Configure(def, null, "");
+                if (doored != null)
+                {
+                    var picture = art.AddComponent<StowagePicture>();
+                    picture.Configure(doored[0], doored[1], doored[2]);
+                    using var wired = new SerializedObject(rack);
+                    wired.FindProperty("_picture").objectReferenceValue = picture;
+                    wired.ApplyModifiedPropertiesWithoutUndo();
+                }
                 PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
             }
             finally { Object.DestroyImmediate(go); }
@@ -223,7 +260,7 @@ namespace HiddenHarbours.App.Editor
                     seg.transform.localPosition = new Vector3((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f, 0f);
                     seg.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(run.y, run.x) * Mathf.Rad2Deg);
                     // a hair longer than the run so the corners join without a gap
-                    seg.transform.localScale = new Vector3(run.magnitude + LeadThicknessMetres, LeadThicknessMetres, 1f);
+                    seg.transform.localScale = ScaleTo(square, run.magnitude + LeadThicknessMetres, LeadThicknessMetres);
                     var sr = seg.AddComponent<SpriteRenderer>();
                     sr.sprite = square;
                     sr.color = LeadTint;
@@ -243,7 +280,8 @@ namespace HiddenHarbours.App.Editor
             var runs = new List<(Vector2, Vector2)>();
             foreach (Transform seg in prefab.transform)
             {
-                float half = (seg.localScale.x - LeadThicknessMetres) * 0.5f;
+                float drawn = seg.localScale.x * seg.GetComponent<SpriteRenderer>().sprite.bounds.size.x;
+                float half = (drawn - LeadThicknessMetres) * 0.5f;
                 Vector2 dir = seg.localRotation * Vector3.right;
                 Vector2 mid = (Vector2)seg.localPosition + origin;
                 runs.Add((mid - dir * half, mid + dir * half));

@@ -1,6 +1,6 @@
 # Placeholder square census
 
-The Nine Mile Creek plant and hall released 50 and 22 layout squares respectively, including disabled markers. The two wholesalers retain their disabled references. **44 explicit SpriteRenderer references in five prefabs** remain for `Assets/_Project/Art/Sprites/Square.png`, GUID `0c1634d5861312443ac89b42a97625b6`.
+The Nine Mile Creek plant and hall released 50 and 22 layout squares respectively, including disabled markers. The two wholesalers retain their disabled references. **43 explicit SpriteRenderer references in four prefabs** remain for `Assets/_Project/Art/Sprites/Square.png`, GUID `0c1634d5861312443ac89b42a97625b6`.
 
 ## Scope and maintenance
 
@@ -8,7 +8,7 @@ The Nine Mile Creek plant and hall released 50 and 22 layout squares respectivel
 - Tint is the serialized `m_Color` RGBA value. Scale is the same object's serialized `m_LocalScale` XYZ, not accumulated parent/world scale or visible dimensions. Values retain their source precision.
 - Disabled renderers and inactive objects are included: they still carry the reference. Runtime reassignment and scene overrides are not measured.
 - This is a census of explicit references in each prefab file, not expanded nested/variant inheritance. A new explicit `m_Sprite` override referencing Square fails the guard for deliberate resolution, rather than disappearing from the scan.
-- `PlaceholderSquareCensusTests` holds the five-prefab allowlist and reads the rows below as the per-renderer baseline. A new prefab or renderer fails. When a renderer stops using Square, **delete its row**. When the last one goes, **delete the prefab line from `KnownSquarePrefabs`** and remove its section/summary row here.
+- `PlaceholderSquareCensusTests` holds the four-prefab allowlist and reads the rows below as the per-renderer baseline. A new prefab or renderer fails. When a renderer stops using Square, **delete its row**. When the last one goes, **delete the prefab line from `KnownSquarePrefabs`** and remove its section/summary row here.
 - For an intentional object name, tint or local-scale change, update the corresponding row after reviewing the change. Do not add placeholders to make the test green.
 
 ## Prefabs
@@ -18,7 +18,6 @@ The Nine Mile Creek plant and hall released 50 and 22 layout squares respectivel
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab` | 15 |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab` | 24 |
 | `Assets/_Project/Prefabs/Props/Storage/CamperShoreLead.prefab` | 3 |
-| `Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab` | 1 |
 | `Assets/_Project/Prefabs/Props/Storage/GinnyRodRack.prefab` | 1 |
 
 ## Renderer rows
@@ -76,18 +75,12 @@ The Nine Mile Creek plant and hall released 50 and 22 layout squares respectivel
 
 | Renderer fileID | Object name | Tint RGBA | Local scale XYZ |
 | --- | --- | --- | --- |
-| 4895106647942165336 | Run0 | {r: 0.86, g: 0.7, b: 0.16, a: 1} | {x: 11.195862, y: 0.08, z: 1} |
-| 6414638449624088705 | Run1 | {r: 0.86, g: 0.7, b: 0.16, a: 1} | {x: 2.7920017, y: 0.08, z: 1} |
-| 8231050914704565214 | Run2 | {r: 0.86, g: 0.7, b: 0.16, a: 1} | {x: 2.6900005, y: 0.08, z: 1} |
-
-### `Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab`
-
-| Renderer fileID | Object name | Tint RGBA | Local scale XYZ |
-| --- | --- | --- | --- |
-| 4673724462723122298 | Art | {r: 0.42, g: 0.5, b: 0.46, a: 1} | {x: 0.6, y: 1.8, z: 1} |
+| 4895106647942165336 | Run0 | {r: 0.86, g: 0.7, b: 0.16, a: 1} | {x: 22.391724, y: 0.16, z: 1} |
+| 6414638449624088705 | Run1 | {r: 0.86, g: 0.7, b: 0.16, a: 1} | {x: 5.5840034, y: 0.16, z: 1} |
+| 8231050914704565214 | Run2 | {r: 0.86, g: 0.7, b: 0.16, a: 1} | {x: 5.380001, y: 0.16, z: 1} |
 
 ### `Assets/_Project/Prefabs/Props/Storage/GinnyRodRack.prefab`
 
 | Renderer fileID | Object name | Tint RGBA | Local scale XYZ |
 | --- | --- | --- | --- |
-| 7072931822352091966 | Art | {r: 0.55, g: 0.4, b: 0.25, a: 1} | {x: 0.9, y: 1.4, z: 1} |
+| 7072931822352091966 | Art | {r: 0.55, g: 0.4, b: 0.25, a: 1} | {x: 1.8, y: 1.4, z: 1} |

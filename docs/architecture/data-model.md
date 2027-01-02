@@ -597,6 +597,10 @@ the fallback if the support is missing or invalid. Goods remain on the same row.
 `SaveData.RoadVehicles` contains `RoadVehicleRowDto` rows with `VehicleInstanceId`, `Region`,
 `X`, `Y` (world metres) and `Bearing` (Z rotation in degrees). One key per persistent placement
 across the world. The v32 upgrade starts the list empty, leaving each vehicle at its authored pose.
+Every machine the player may take has a key (2026-12-31): the quad, trike and dirt bike at St Peters, and the
+borrowed cars, trucks, tractor and eight-wheeler at Nine Mile Creek and Finnigan's Landing. A machine driven by a
+`ScheduledTrip` has none: its place is worked out from the clock. A machine never moved writes no row. The row is
+also written when her region is switched off, so a save made in another region holds where she was left.
 An older build loses vehicle poses and returns supported pallets to the ground.
 
 ### Save schema v35 (ADR 0071)

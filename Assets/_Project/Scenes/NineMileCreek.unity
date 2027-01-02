@@ -26024,6 +26024,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: 402a3a434bc74bf6898b8d334894184e, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_otter
+  _region: region.nine_mile_creek
 --- !u!50 &194637443
 Rigidbody2D:
   serializedVersion: 5
@@ -44913,6 +44915,8 @@ MonoBehaviour:
   _drivable: 1
   _lent: 1
   _cargoKey: deck.nmc_tow_loan
+  _instanceId: vehicle.nmc_tow_loan
+  _region: region.nine_mile_creek
   _paint: {fileID: 11400000, guid: cc63ad3c93a04f5eb84662ae8663e5ae, type: 2}
 --- !u!50 &1867304306
 Rigidbody2D:
@@ -45286,6 +45290,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: c16d5c8b7a91f5043924c580c9e0e487, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_park_modern3500
+  _region: region.nine_mile_creek
 --- !u!50 &324925306
 Rigidbody2D:
   serializedVersion: 5
@@ -306628,6 +306634,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: f4c436d86442a524693608ba796489be, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_park_dually
+  _region: region.nine_mile_creek
 --- !u!50 &1809494774
 Rigidbody2D:
   serializedVersion: 5
@@ -374009,6 +374017,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: 1825f967802c5cd41a0c6ce1d4f1c693, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_lot_a
+  _region: region.nine_mile_creek
 --- !u!1 &1058170827
 GameObject:
   m_ObjectHideFlags: 0
@@ -374105,6 +374115,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: c16d5c8b7a91f5043924c580c9e0e487, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_lot_c
+  _region: region.nine_mile_creek
 --- !u!1 &983099953
 GameObject:
   m_ObjectHideFlags: 0
@@ -374201,6 +374213,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: 1825f967802c5cd41a0c6ce1d4f1c693, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_pickup_leo
+  _region: region.nine_mile_creek
 --- !u!1 &511595638
 GameObject:
   m_ObjectHideFlags: 0
@@ -374251,6 +374265,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: 44b1877c02967b34fa43964bbb98a772, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_pickup_ross
+  _region: region.nine_mile_creek
 --- !u!1 &633351791
 GameObject:
   m_ObjectHideFlags: 0
@@ -374301,6 +374317,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: 1825f967802c5cd41a0c6ce1d4f1c693, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_pickup_marie
+  _region: region.nine_mile_creek
 --- !u!1 &110266995
 GameObject:
   m_ObjectHideFlags: 0
@@ -382885,6 +382903,8 @@ MonoBehaviour:
   _vehicle: {fileID: 11400000, guid: c16d5c8b7a91f5043924c580c9e0e487, type: 2}
   _drivable: 1
   _lent: 1
+  _instanceId: vehicle.nmc_ramp_pickup
+  _region: region.nine_mile_creek
 --- !u!50 &1790938328
 Rigidbody2D:
   serializedVersion: 5

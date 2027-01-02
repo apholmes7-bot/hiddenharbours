@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Elsi Brindle
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 0d348933d096f884e831b3464f6b5636, type: 2}
-  CompletionFlag: 
+  CompletionFlag: met_elsi
   Voice: {fileID: 0}
   Build: {fileID: 11400000, guid: 2e147e3333fb1ba45998f7ce86e43e24, type: 2}
   Gifts:

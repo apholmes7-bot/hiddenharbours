@@ -68,6 +68,20 @@ namespace HiddenHarbours.Vehicles
                  "paint (nothing is saved, so that is a look change, not a broken save).")]
         public VehiclePaintSchemeDef[] PaintSchemes = System.Array.Empty<VehiclePaintSchemeDef>();
 
+        [Header("Sat astride")]
+        [Tooltip("The front of her rider's clip names on the figure's skin (ride_bike, ride_trike, ride_quad). Empty: nobody " +
+                 "sits astride her, and an open machine's driver keeps the seated drive pose.")]
+        public string RideClips = "";
+
+        [Tooltip("The most she leans into a bend, degrees. 0 on anything that stands on three wheels or four.")]
+        [Range(0f, 45f)] public float LeanMostDegrees;
+
+        [Tooltip("How far she is laid down in her hardest slide, degrees.")]
+        [Range(0f, 45f)] public float LeanSlidingDegrees;
+
+        [Tooltip("How fast she leans over and comes up again, degrees a second.")]
+        [Min(1f)] public float LeanDegreesPerSecond = 90f;
+
         [Header("Mass & power")]
         [Tooltip("Kerb mass. Not yet used by the kinematic drive model — recorded because the ferry, " +
                  "the wharf crane and any future load limit will all ask, and because a one-tonne " +
@@ -152,6 +166,10 @@ namespace HiddenHarbours.Vehicles
                  "side. A dirt bike's box is as wide as her grips all the way to the front wheel; a quad's is " +
                  "nearly all tyre. Rounder slides off a gate post, squarer catches on it.")]
         [Min(0f)] public float SolidCornerMeters = 0.15f;
+
+        [Tooltip("How a tree trunk or a stump sends her back. Every machine the player drives meets wood, also one " +
+                 "that drives through walls.")]
+        public WoodBumpFeel WoodBump = WoodBumpFeel.Default;
 
         [Header("Skid steer (a machine with no steering axle — SkidSteerMath)")]
         [Tooltip("How fast she spins ON THE SPOT at full stick, degrees per second, on the ground. " +

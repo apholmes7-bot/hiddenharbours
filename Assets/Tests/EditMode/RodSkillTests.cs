@@ -314,7 +314,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void OldSave_LoadsWithSkillZero_AndTheSaveFormatIsUntouched()
+        public void OldSave_LoadsWithSkillZero_AndEarningTouchesOnlyItsOwnRow()
         {
             var old = new SaveData { SchemaVersion = 23, WorldSeed = 7 };
             SaveData migrated = SaveMigration.Migrate(old);
@@ -333,7 +333,10 @@ namespace HiddenHarbours.Tests.EditMode
 
             string before = JsonUtility.ToJson(reloaded);
             skill.RecordLanded(1f);
-            Assert.AreEqual(before, JsonUtility.ToJson(reloaded), "earning skill writes nothing to the save");
+            Assert.AreEqual(skill.Experience, PlayerSkillRows.Experience(reloaded, RodSkillBook.LocalPlayerKey, def.Id));
+            Assert.AreEqual(1, reloaded.PlayerSkills.Count);
+            reloaded.PlayerSkills.Clear();
+            Assert.AreEqual(before, JsonUtility.ToJson(reloaded), "earning skill touches nothing else in the save");
         }
 
         [Test]

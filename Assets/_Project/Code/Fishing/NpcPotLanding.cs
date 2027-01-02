@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Fishing
@@ -118,6 +119,20 @@ namespace HiddenHarbours.Fishing
         public static Vector2 CrateWorld(NpcPotDayDef def, int grade)
             => ToWorld(def, def.CrateLocalMeters + grade * def.CrateStepLocalMeters);
 
+        /// <summary>Where she stands to put the crate for <paramref name="grade"/> down at the buyer's: level with its
+        /// place in the row, so it lands where her hands leave it.</summary>
+        public static Vector2 CounterStand(NpcPotDayDef def, int grade)
+            => def.LandingRoute[def.LandingRoute.Length - 1]
+               + Vector2.right * ((grade - (GradesOf(def) - 1) * 0.5f) * def.CounterCrateSpacingMeters);
+
+        /// <summary>The place of the crate for <paramref name="grade"/> at the buyer's, world metres: the offset is measured
+        /// on the ground, and the camera draws the way north shorter, as it draws her own reach.</summary>
+        public static Vector2 CounterCrate(NpcPotDayDef def, int grade)
+            => CounterStand(def, grade) + Vector2.Scale(def.CounterCrateOffsetMeters, new Vector2(1f, IsoGround.GroundDepthScale));
+
+        /// <summary>Which way she faces as she puts a crate down there.</summary>
+        public static float CounterHeading(NpcPotDayDef def) => NpcPotDay.Bearing(Vector2.zero, def.CounterCrateOffsetMeters, 0f);
+
         /// <summary>A hull-local point (x starboard, y bow) on a boat lying at the Def's berth, world metres.</summary>
         public static Vector2 ToWorld(NpcPotDayDef def, Vector2 localMeters)
             => def.BerthPosition
@@ -221,14 +236,19 @@ namespace HiddenHarbours.Fishing
                 Walk(ref t, ref at, route[0], def.LadderSeconds, NpcLandingStep.Climbing, g, true, ladder: true);
                 Dwell(ref t, at, def.CrateLiftSeconds, NpcLandingStep.LiftingOnWharf, g, true, WharfLiftHeading);
                 for (int i = 1; i < route.Length; i++)
-                    Walk(ref t, ref at, route[i], Seconds(at, route[i], def.LandingWalkSpeed), NpcLandingStep.Carrying, g, true);
-                Dwell(ref t, at, def.CrateSetDownSeconds, NpcLandingStep.SettingDown, g, true);
+                {
+                    Vector2 to = i < route.Length - 1 ? route[i] : CounterStand(def, g);
+                    Walk(ref t, ref at, to, Seconds(at, to, def.LandingWalkSpeed), NpcLandingStep.Carrying, g, true);
+                }
+                float came = _keys[_keys.Count - 1].Heading;
+                Dwell(ref t, at, def.CrateSetDownSeconds, NpcLandingStep.SettingDown, g, true, CounterHeading(def));
                 downAt[g] = t;
                 TripCount++;
 
                 if (g == last)
                 {
-                    Dwell(ref t, at, def.SaleSeconds, NpcLandingStep.Selling, -1, true);
+                    Walk(ref t, ref at, CounterPosition, Seconds(at, CounterPosition, def.LandingWalkSpeed), NpcLandingStep.WalkingBack, -1, true);
+                    Dwell(ref t, at, def.SaleSeconds, NpcLandingStep.Selling, -1, true, came);
                     sold = t;
                 }
                 for (int i = route.Length - 2; i >= 0; i--)

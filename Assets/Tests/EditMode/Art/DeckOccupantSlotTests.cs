@@ -329,6 +329,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string facet = ReadShader(FacetShader);
             string overlay = ReadShader(OverlayShader);
             string sprite = ReadShader(SpriteShader);
+            string affordance = ReadShader("Assets/_Project/Art/Shaders/HiddenHarboursInteractAffordance.shader");
 
             foreach (var (source, where, prop) in new[]
             {
@@ -340,6 +341,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 (overlay, "the overlay quad", "_HullIdForeSpan"),
                 (sprite, "the occluded sprite", "_HHDeckOccluderId"),
                 (sprite, "the occluded sprite", "_HHDeckOccluderIdTop"),
+                (affordance, "the light on a thing he can touch", "_HHDeckOccluderId"),
+                (affordance, "the light on a thing he can touch", "_HHDeckOccluderIdTop"),
             })
             {
                 Assert.IsTrue(Regex.IsMatch(source, $@"(^|[^\w]){Regex.Escape(prop)}([^\w]|$)",

@@ -32,6 +32,9 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The placed object's name, so a rebuild can find and replace it.</summary>
         public const string OtterName = "OtterAtTheRamp";
 
+        /// <summary>Her stable key in the save (append-only): she stays where she was left.</summary>
+        public const string InstanceId = "vehicle.nmc_otter";
+
         /// <summary>Repo path of the def she carries — the asset #581 baked.</summary>
         public const string OtterDefPath = "Assets/_Project/Data/Vehicles/Otter8x8.asset";
 
@@ -57,7 +60,9 @@ namespace HiddenHarbours.App.Editor
             // at play — a machine must not fall south through a top-down world.
             otterGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
 
-            otterGo.AddComponent<ParkedVehicle>().Configure(otter, drivable: true);
+            var parked = otterGo.AddComponent<ParkedVehicle>();
+            parked.Configure(otter, drivable: true);
+            parked.ConfigureKeeping(InstanceId, "region.nine_mile_creek");
             return otterGo;
         }
     }

@@ -4,11 +4,12 @@ using UnityEngine;
 namespace HiddenHarbours.Core
 {
     /// <summary>
-    /// <b>The demo ends at an islander's word.</b> The one listener to <see cref="StoryWordGiven"/> that
-    /// ends anything, and only in the demo configuration (<see cref="DemoBuild.Enabled"/>): it records
-    /// the ending in the save's existing flag list, which writes the demo's own save file, then raises
-    /// <see cref="DemoEnded"/> for whoever shows the closing card. In the full game it does nothing at
-    /// all: the word is just a word.
+    /// <b>How the demo ends</b>, and only in the demo configuration (<see cref="DemoBuild.Enabled"/>). Where
+    /// the ferry stands (<see cref="DemoFerry.Stands"/>) it ends when the player goes aboard
+    /// (<see cref="Board"/>), on whatever day that is, and the word is just a word. Where she does not, it
+    /// ends at the islander's word (<see cref="StoryWordGiven"/>). Either way the ending is recorded in the
+    /// save's existing flag list and <see cref="DemoEnded"/> is raised for whoever shows it. In the full
+    /// game nothing here does anything.
     ///
     /// <para><b>The ending is the household's.</b> The word is heard by whoever talked to her; the
     /// ending is raised for everyone. Only the host owns the save, so only the host writes
@@ -27,12 +28,23 @@ namespace HiddenHarbours.Core
         /// session with guests assigns this; a guest then never writes the ending.</summary>
         public static Func<bool> IsHost { get; set; }
 
+        /// <summary>
+        /// True from "yes, cast off" until the title is back. Nothing is written in between
+        /// (<see cref="SaveService.Save"/>), whichever way the player leaves, so the game opens again on the
+        /// morning she was boarded.
+        /// </summary>
+        public static bool Sailing { get; private set; }
+
+        /// <summary>The title is up, or a fixture is done: saves may be written again.</summary>
+        public static void EndSailing() => Sailing = false;
+
         private static bool HostHere => IsHost == null || IsHost();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Install()
         {
             IsHost = null;
+            EndSailing();
             Listen();
         }
 
@@ -65,7 +77,7 @@ namespace HiddenHarbours.Core
         /// </summary>
         public static bool OnWord(in StoryWordGiven word)
         {
-            if (!DemoBuild.Enabled || !word.EndsDemo) return false;
+            if (!DemoBuild.Enabled || !word.EndsDemo || DemoFerry.Stands) return false;
 
             if (HostHere)
             {
@@ -74,7 +86,32 @@ namespace HiddenHarbours.Core
                 save.SetFlag(EndedKey, true);   // the flag write is the save: the demo's own file
             }
 
-            EventBus.Publish(new DemoEnded());
+            EventBus.Publish(new DemoEnded(false));
+            return true;
+        }
+
+        /// <summary>
+        /// Go aboard: write the game once with the ending in it, hold every later write, and raise the
+        /// ending. False when she cannot be boarded now. A game that ended before, at the word or aboard,
+        /// ends again: the scene and the card are shown each time.
+        /// </summary>
+        public static bool Board()
+        {
+            if (Sailing || !DemoFerry.BoardingNow) return false;
+
+            if (HostHere)
+            {
+                ISaveService save = GameServices.Save;
+                if (save == null || save.Current == null) return false;
+                using (save.DeferWrites())
+                {
+                    if (!save.GetFlag(EndedKey)) save.SetFlag(EndedKey, true);
+                    save.Save();    // a second boarding changes no flag, and is still this morning's save
+                }
+            }
+
+            Sailing = true;
+            EventBus.Publish(new DemoEnded(true));
             return true;
         }
     }

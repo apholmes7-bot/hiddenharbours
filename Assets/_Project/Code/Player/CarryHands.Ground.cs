@@ -39,18 +39,6 @@ namespace HiddenHarbours.Player
                 X = at.x, Y = at.y, Bearing = bearing, Litres = LitresIn(thing),
             };
 
-        // The tool tucked under his arm has no hand to be saved in: after a load it lies at his feet, not back
-        // where the region first put it. Afloat there is no ground to name, so there it does go home.
-        private void WriteSlungAtHisFeet(SaveData save)
-        {
-            string region = _groundRegion;   // the region KeepGround last found him in, for this same game
-            if (!(Slung is ISavedCarriable slung) || string.IsNullOrEmpty(slung.SaveInstanceId) ||
-                string.IsNullOrEmpty(region) || !ReferenceEquals(save, _groundSave)) return;
-            Vector2 feet = transform.position;
-            if (TryDeckUnderfoot(out _, out _, out _) || !TidalWalkability.IsWalkableNow(feet)) return;
-            GroundItemRows.Put(save, RowFor(slung, region, feet, DrawnHeadingDegrees));
-        }
-
         private static void NoteTakenUp(ICarriable thing)
         {
             if (!(thing is ISavedCarriable saved)) return;
@@ -76,7 +64,7 @@ namespace HiddenHarbours.Player
                 if (thing.AwayFromItsSpot) save.GroundItems.RemoveAt(i);
                 else if (SavedCarriables.IsSetDown(thing)) row.Litres = LitresIn(thing);
             }
-            WriteSlungAtHisFeet(save);
+            WriteBackToolAshore(save);
         }
 
         /// <summary>Put back what the save says lies ashore, when something that matters has changed since the
