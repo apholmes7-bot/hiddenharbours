@@ -231,6 +231,7 @@ namespace HiddenHarbours.Tests.Audio
             public void PlayScheduled(double dsp) { Scheduled = true; StartDsp = dsp; Starts++; Log.Add($"play {Clip?.name} @{TimeSamples} t={dsp:R}"); }
             public void SetScheduledEndTime(double dsp) { EndDsp = dsp; Log.Add($"end t={dsp:R}"); }
             public void Stop() { if (Scheduled) Stops++; Scheduled = false; Log.Add("stop"); }
+            public VoiceStart StartedOnTime(double dspNow) => dspNow < StartDsp ? VoiceStart.Waiting : VoiceStart.OnTime;
         }
 
         private static RegionThemeFrame Frame(double dsp, float hour, bool wanted = true, float venueYield = 0f, float dt = 1f / 60f)
