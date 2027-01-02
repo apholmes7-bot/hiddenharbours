@@ -1,6 +1,6 @@
-# Harbour Mouth, pass 2: the edges and the shores
+# Harbour Mouth, pass 2
 
-The region between St Peters and the city, 1900 x 438 m, its middle at (1330, 279) in the shared world. This folder follows `harbour-mouth-1`, which stays as it was. Steps 1 and 2 are here: the edges measured again and the shores drawn anew. What a player does here, the lots, the night and the hand-over come after the look at these pictures.
+The region between St Peters and the city, 1900 x 438 m, its middle at (1330, 279) in the shared world. This folder follows `harbour-mouth-1`, which stays as it was. Steps 1 to 3 are here: the edges, the shores and what a player does on the water. The lots, the rooms, the night and the hand-over follow.
 
 Look first: `review/01-seams.png`, `02-region-west.png`, `03-region-east.png`.
 
@@ -11,6 +11,9 @@ Look first: `review/01-seams.png`, `02-region-west.png`, `03-region-east.png`.
 | `ground/plan.json`, `seams.json`, `surface-rules.json` | every line and place, the edges with their table, the rules |
 | `ground/walls.json` | the banks and the red cliff as running walls, one row an asset in the game's own form (`CliffWallDef`): brow, toe, drop and height of the foot every quarter metre |
 | `ground/shore-pieces.json`, `stones.json` | the falls of stone at the foot, the steps, and the stones of `coast-11`, each with its place |
+| `src/places.cjs` | the twenty places: what one does, when, what the game has, what is missing |
+| `src/ways.cjs` | the six ways, the boats' speeds from the game's own numbers, the times |
+| `sea/rig.cjs`, `sea/things.cjs` | what stands in the open water, drawn and placed: tide pole, weir, old ribs, perch, floats, finds, seals |
 | `src/lines.cjs` | the one source of every line; `src/neighbours.cjs` reads the neighbours' ground as the game has it today |
 
 Build: `node ground/build.cjs`, `node ground/pieces.cjs`, then `node scenes/look.cjs seams|west|east|before|cliff|brook|point`. The pictures the scripts read must be there: `git lfs pull`. The same files come out every time.

@@ -134,6 +134,7 @@ for (let r = 0; r < CH; r++) { const y = yOf(r); for (let c = 0; c < CW; c++) { 
   else if (L.FIELDS.some(f => inside(f.poly, x + 1.5 * w, y + 1.5 * w))) k = 'grass';
   else k = woodAt(x, y) > .42 + .3 * (A - .5) ? 'woodsfloor' : !west && blot(x, y, 15, 52) > .72 ? 'heath' : 'grass';
   const n = over(x, y); if (n && (z > .2 ? dryKind : wetKind).has(n[0]) && !(x > 190 && x < 226 && y > 205)) k = n[0];
+  /* the Hen is bare rock to its top */ if ((k === 'sand' || k === 'silt') && Math.abs(x + 800) < 14 && Math.abs(y - 11) < 10) k = 'shelf';
   kind[q] = K[k]; } }
 
 /* ---- the files */
