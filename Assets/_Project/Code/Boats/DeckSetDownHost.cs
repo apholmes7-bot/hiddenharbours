@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Boats
@@ -504,7 +505,14 @@ namespace HiddenHarbours.Boats
             EventBus.Subscribe<SaveSnapshotting>(OnSaveSnapshotting);
         }
 
-        private void OnGameLoaded(GameLoaded _) => RestoreFromSave(GameServices.Save?.Current);
+        private void OnGameLoaded(GameLoaded _)
+        {
+            // The fleet answers the same signal and may not have changed the hull yet: hers are the things of the boat
+            // in the save, whichever of the two is first.
+            SaveData save = GameServices.Save?.Current;
+            BoatHullDef next = string.IsNullOrEmpty(_configuredKey) && TryGetComponent(out OwnedFleet fleet) ? fleet.SavedHull(save) : null;
+            RestoreFromSave(save, next != null ? next.Id : DeckKey);
+        }
 
         private void OnSaveSnapshotting(SaveSnapshotting _) => WriteRows(GameServices.Save?.Current);
 
@@ -540,7 +548,7 @@ namespace HiddenHarbours.Boats
         /// </summary>
         public void WriteRows(SaveData save)
         {
-            if (save == null) return;
+            if (save == null || _closed) return;
             string key = DeckKey;
             if (string.IsNullOrEmpty(key)) return;
             var rows = new List<DeckItemDto>(_entries.Count + _waiting.Count);
@@ -579,12 +587,15 @@ namespace HiddenHarbours.Boats
         /// thing that is in a hand or on another deck is let go (the load repair already gave a hand the win); a
         /// thing not loaded yet waits. Public so a test drives it without a load.
         /// </summary>
-        public void RestoreFromSave(SaveData save)
+        public void RestoreFromSave(SaveData save) => RestoreFromSave(save, DeckKey);
+
+        private void RestoreFromSave(SaveData save, string key)
         {
+            if (_closed) return;
             _restored = true;
             _waiting.Clear();
             if (save == null) return;
-            List<DeckItemDto> rows = CarriedItemRows.OnDeck(save, DeckKey);
+            List<DeckItemDto> rows = CarriedItemRows.OnDeck(save, key);
             for (int i = 0; i < rows.Count; i++)
                 if (!TryRestoreRow(rows[i])) _waiting.Add(Copy(rows[i]));
         }
@@ -603,9 +614,32 @@ namespace HiddenHarbours.Boats
             if (thing is not IDeckSetDownItem item || item.Transform == null) return true;
             if (Holds(item) || thing.AwayFromItsSpot) return true;
             thing.LoadContents(row.Catch, row.Litres);
-            Restore(item, new Vector3(row.X, row.Y, row.Z), row.Bearing, item.Transform.parent);
+            Restore(item, OnThisDeck(new Vector3(row.X, row.Y, row.Z)), row.Bearing, item.Transform.parent);
             return true;
         }
+
+        /// <summary>A saved spot as it is, or, if it is off this deck (the row came from a bigger boat), the nearest
+        /// free one aboard. With none free the thing still stands aboard: it is never left over the side.</summary>
+        private Vector3 OnThisDeck(Vector3 saved)
+        {
+            BoatDeckDef deck = Deck();
+            if (deck == null || !deck.HasWalkableDeck()) return saved;
+            int hint = -1;
+            Vector2 near = deck.ClampToWalkable(new Vector2(saved.x, saved.y), ref hint, out float height, includeWashboards: true);
+            if (Vector2.Distance(near, new Vector2(saved.x, saved.y)) <= OffTheDeckMeters &&
+                Mathf.Abs(height - saved.z) <= Tuning().FloorToleranceMeters) return saved;
+            const int turns = 12, rings = 24;
+            for (int ring = 0; ring <= rings; ring++)
+                for (int k = 0; k < (ring == 0 ? 1 : turns); k++)
+                {
+                    float a = k * Mathf.PI * 2f / turns, r = ring * FreeSpotStepMeters;
+                    var feet = new Vector3(near.x + r * Mathf.Cos(a), near.y + r * Mathf.Sin(a), height);
+                    if (Decide(feet, out Vector3 free) == DeckSetDownRefusal.None) return free;
+                }
+            return new Vector3(near.x, near.y, height);
+        }
+
+        private const float OffTheDeckMeters = 0.05f, FreeSpotStepMeters = 0.2f;
 
         /// <summary>
         /// Stand <paramref name="item"/> at a SAVED deck spot: <see cref="TryPlace"/> without the placement rule
@@ -636,6 +670,60 @@ namespace HiddenHarbours.Boats
             _entries.Add(e);
             item.OnSetDownOnDeck(this);
             Draw();
+        }
+
+        /// <summary>
+        /// Everything standing on this deck, and every saved thing still waiting for its region, goes to the same
+        /// spots on <paramref name="to"/>, and both decks are written. For two drawings of one boat changing places.
+        /// </summary>
+        public void HandAllTo(DeckSetDownHost to) => HandAll(to);
+
+        /// <summary>This deck is about to go: what stands on it goes back to where its own scene keeps it, so that
+        /// it is not destroyed with her, and this deck answers no save or load any more. Its rows stay as written.</summary>
+        public void LetAllGo()
+        {
+            _closed = true;
+            DropDestroyed();
+            var leaving = new List<Entry>(_entries);
+            _entries.Clear();
+            _waiting.Clear();
+            for (int i = 0; i < leaving.Count; i++)
+            {
+                Hand(leaving[i]);
+                leaving[i].Transform.SetParent(leaving[i].HomeParent, worldPositionStays: true);
+                IntoTheRegion(leaving[i].Transform);
+                leaving[i].Item.OnSetDownOnDeck(null);
+            }
+        }
+
+        // With no parent of its own left it would stay in the scene the boats travel in, which outlives the region:
+        // loaded again, the region would bring a second one.
+        private static void IntoTheRegion(Transform thing)
+        {
+            if (!Application.isPlaying || thing.parent != null) return;
+            Scene region = SceneManager.GetActiveScene();
+            if (region.isLoaded && thing.gameObject.scene != region) SceneManager.MoveGameObjectToScene(thing.gameObject, region);
+        }
+
+        private bool _closed;
+
+        private void HandAll(DeckSetDownHost to)
+        {
+            if (to == null || to == this) return;
+            DropDestroyed();
+            var leaving = new List<Entry>(_entries);
+            _entries.Clear();
+            for (int i = 0; i < leaving.Count; i++)
+            {
+                Entry e = leaving[i];
+                Hand(e);
+                to.Restore(e.Item, e.Spot, e.Bearing, e.HomeParent);
+            }
+            to._waiting.AddRange(_waiting);
+            _waiting.Clear();
+            to._restored = true;
+            _restored = true;
+            to.WriteRows(GameServices.Save?.Current);
         }
 
         /// <summary>The bearing a thing on this deck was set down at, off the bow. For tests and tooling.</summary>

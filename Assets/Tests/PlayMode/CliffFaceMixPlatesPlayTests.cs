@@ -38,8 +38,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const string CleanupSceneName = "CliffFaceMixCleanup";
         const string PlateDirName = "CliffFaceMixPlates";
         const string PlateEnv = "HH_CLIFF_MIX_PLATES";
-        const int PlateWidthPx = 1920;
-        const int PlateHeightPx = CameraFollow.DesignScreenHeightPx;
+        int PlateWidthPx = 1920;
+        int PlateHeightPx = CameraFollow.DesignScreenHeightPx;
         const float WideFactor = 2f;
         const float Noon = 13f, Dusk = 20.5f;
 
@@ -112,8 +112,147 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
         }
 
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CoastSurvey()
+        {
+            PlateWidthPx = 960;
+            PlateHeightPx = 540;
+            yield return LoadCoast();
+            var clock = GameServices.Clock;
+            var env = GameServices.Environment;
+            var cfg = GameServices.Config;
+            double day = cfg.SecondsPerDay;
+            var days = Enumerable.Range(0, GameServices.DaysPerSeason);
+            var tides = days.OrderBy(d => env.WaterLevelAt((d + .5) * day)).ToArray();
+            int rain = 0;
+            float worst = -1;
+            foreach (int d in days)
+            {
+                clock.SeekTo((d + .5) * day);
+                var sample = env.Sample();
+                float severity = sample.SeaState01 - sample.Visibility;
+                if (severity > worst) { worst = severity; rain = d; }
+            }
+            var east = new Vector2(106,-71);
+            var head = new Vector2(212,54);
+            var run = new Vector2(72,-71);
+            int low = tides.First(), high = tides.Last();
+            var log = new StringBuilder();
+            foreach (var (label, at, boat, date, hour) in new[] {
+                ("head", head, true, low, 12f),
+                ("east-low", east, false, low, 12f),
+                ("east-high", east, false, high, 12f),
+                ("pier", new Vector2(196,-5), true, low, 12f),
+                ("change", new Vector2(187,-18), false, low, 12f),
+                ("run", run, false, low, 12f),
+                ("sunset", run, true, low, Dusk),
+                ("night", east, true, low, 23f),
+                ("rain", run, false, rain, 12f),
+                ("west", new Vector2(-33,-43), true, low, 12f),
+                ("west-gap", new Vector2(-12,-57), false, low, 12f),
+                ("bend", new Vector2(132,-66), true, low, 12f),
+                ("outer", new Vector2(178,-38), true, low, 12f),
+                ("snow", run, false, 3 * GameServices.DaysPerSeason + 13 - cfg.StartDayOfYear, 12f)
+            })
+            {
+                yield return PinTheHour(hour, date);
+                FoliageSnowBridge.PublishFromClock();
+                yield return FrameOn(at, boat, true);
+                for (int i = 0; i < 3; i++) yield return null;
+                if (label == "run")
+                {
+                    var ms = new List<float>();
+                    for (int i = 0; i < 61; i++) { yield return null; ms.Add(Time.unscaledDeltaTime * 1000); }
+                    ms.Sort();
+                    log.AppendLine($"Median {ms[30]} ms, p95 {ms[57]} ms, {SystemInfo.graphicsDeviceName}");
+                }
+                SavePlate(label + ".png", Capture());
+                log.AppendLine($"{label} {date} {hour} {_cam.transform.position} height {_cam.orthographicSize * 2} tide {env.WaterLevelAt(clock.TotalSeconds)} rain {VisibleRain.Intensity01} snow {FoliageSnowBridge.Published}");
+                File.WriteAllText(Path.Combine(PlateDir(), "survey.txt"), log.ToString());
+            }
+        }
+
         [UnityTest]
         public IEnumerator StPeters_TheCliffMix_BeforeAndAfter_AtNoonAndDusk()
+        {
+            yield return LoadCoast();
+            var walls = Object.FindObjectsByType<CliffWallSurface>();
+            int withMix = walls.Count(w => w.FaceMix != null);
+            var log = new StringBuilder();
+            log.AppendLine($"St Peters cliff mix plates: {walls.Length} walls, {withMix} built with '{walls.First(w => w.FaceMix != null).FaceMix.Id}', " +
+                           $"{_mixed.Count} band renderers carry the variant palette. Unity {Application.unityVersion}, " +
+                           $"{SystemInfo.graphicsDeviceName}.");
+            int changedFrames = 0;
+            foreach (float hours in new[] { Noon, Dusk })
+            {
+                yield return PinTheHour(hours);
+                foreach (var fr in Frames)
+                    foreach (bool wide in fr.wide && hours == Noon ? new[] { false, true } : new[] { false })
+                    {
+                        yield return FrameOn(fr.at, wide);
+                        string stem = $"{fr.shot}_{Hhmm(hours)}{(wide ? "_wide" : "")}";
+                        SetVariant(false);
+                        byte[] before = Capture();
+                        SetVariant(true);
+                        byte[] after = Capture();
+                        SavePlate(stem + "_before.png", before);
+                        SavePlate(stem + "_after.png", after);
+                        double changed = ChangedShare(before, after);
+                        if (changed > 0.001) changedFrames++;
+                        log.AppendLine($"{stem}: camera ({_cam.transform.position.x:0.##}, {_cam.transform.position.y:0.##}), " +
+                                       $"{_cam.orthographicSize * 2f:0.##} m tall; {changed:P2} of pixels changed by the mix");
+                    }
+            }
+            File.WriteAllText(Path.Combine(PlateDir(), "plates.txt"), log.ToString(), new UTF8Encoding(false));
+            Debug.Log("[cliff-mix-plates] " + log);
+            Assert.Greater(changedFrames, 0, "the mix changed no pixel in any frame: the variant palette never drew");
+        }
+
+        // Start with the previous treatment on the new art. Each frame changes one effect.
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CoastEffects()
+        {
+            PlateWidthPx = 960;
+            PlateHeightPx = 540;
+            yield return LoadCoast();
+            var cfg = GameServices.Config;
+            int low = Enumerable.Range(0, GameServices.DaysPerSeason)
+                .OrderBy(d => GameServices.Environment.WaterLevelAt((d + .5) * cfg.SecondsPerDay)).First();
+            yield return PinTheHour(12, low);
+            yield return FrameOn(new Vector2(106, -71), false);
+            var walls = Object.FindObjectsByType<CliffWallSurface>();
+            var mix = walls.First(w => w.FaceMix != null).FaceMix;
+            var original = JsonUtility.ToJson(mix);
+            var names = new[] { "original", "ledges", "tide", "buttresses", "cracks", "offsets", "floor" };
+            try
+            {
+                Time.timeScale = 1f;
+                for (int step = 0; step < names.Length; ++step)
+                {
+                    mix.LedgeTierCount = step >= 1 ? 0 : 3;
+                    mix.TideMarkTexels = step >= 2 ? 0 : 2;
+                    mix.TideZoneShare = step >= 2 ? .2f : .35f;
+                    mix.ButtressPitchTexels = step >= 3 ? 0 : 112;
+                    mix.FaultCrackShare = step >= 4 ? 0 : .35f;
+                    mix.FaultThrowTexels = step >= 5 ? 0 : 1;
+                    mix.FaultSlideTexels = step >= 5 ? 0 : 2;
+                    mix.LedgeSaturationKeep = step >= 6 ? 1 : .8f;
+                    mix.LedgeContrastKeep = step >= 6 ? 1 : .85f;
+                    foreach (var wall in walls) wall.enabled = false;
+                    yield return null;
+                    foreach (var wall in walls) wall.enabled = true;
+                    for (int i = 0; i < 6; ++i) yield return null;
+                    var band = walls.SelectMany(w => w.GetComponentsInChildren<MeshRenderer>())
+                        .First(r => { r.GetPropertyBlock(_mpb); return _mpb.GetVector("_Tide").w > 0; });
+                    band.GetPropertyBlock(_mpb);
+                    Assert.AreEqual(mix.TideMarkTexels, _mpb.GetVector("_Tide").z);
+                    SavePlate(step + "-" + names[step] + ".png", Capture());
+                }
+            }
+            finally { JsonUtility.FromJsonOverwrite(original, mix); }
+        }
+
+        IEnumerator LoadCoast()
         {
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
                 Assert.Ignore("SKIPPED, NOT VERIFIED: no graphics device, so nothing rendered.");
@@ -145,34 +284,6 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             Assert.IsNotEmpty(_mixed, "no cliff band carries the mix's palette");
 
-            var log = new StringBuilder();
-            log.AppendLine($"St Peters cliff mix plates: {walls.Length} walls, {withMix} built with '{walls.First(w => w.FaceMix != null).FaceMix.Id}', " +
-                           $"{_mixed.Count} band renderers carry the variant palette. Unity {Application.unityVersion}, " +
-                           $"{SystemInfo.graphicsDeviceName}.");
-            int changedFrames = 0;
-            foreach (float hours in new[] { Noon, Dusk })
-            {
-                yield return PinTheHour(hours);
-                foreach (var fr in Frames)
-                    foreach (bool wide in fr.wide && hours == Noon ? new[] { false, true } : new[] { false })
-                    {
-                        yield return FrameOn(fr.at, wide);
-                        string stem = $"{fr.shot}_{Hhmm(hours)}{(wide ? "_wide" : "")}";
-                        SetVariant(false);
-                        byte[] before = Capture();
-                        SetVariant(true);
-                        byte[] after = Capture();
-                        SavePlate(stem + "_before.png", before);
-                        SavePlate(stem + "_after.png", after);
-                        double changed = ChangedShare(before, after);
-                        if (changed > 0.001) changedFrames++;
-                        log.AppendLine($"{stem}: camera ({_cam.transform.position.x:0.##}, {_cam.transform.position.y:0.##}), " +
-                                       $"{_cam.orthographicSize * 2f:0.##} m tall; {changed:P2} of pixels changed by the mix");
-                    }
-            }
-            File.WriteAllText(Path.Combine(PlateDir(), "plates.txt"), log.ToString(), new UTF8Encoding(false));
-            Debug.Log("[cliff-mix-plates] " + log);
-            Assert.Greater(changedFrames, 0, "the mix changed no pixel in any frame: the variant palette never drew");
         }
 
         void SetVariant(bool on)
@@ -186,12 +297,12 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
-        IEnumerator PinTheHour(float hours)
+        IEnumerator PinTheHour(float hours, int date = 1)
         {
             IGameClock clock = GameServices.Clock;
             GameConfig config = GameServices.Config;
             Assert.IsNotNull(clock, "no clock"); Assert.IsNotNull(config, "no GameConfig");
-            double t = (1.0 + hours / 24.0) * config.SecondsPerDay;
+            double t = (date + hours / 24.0) * config.SecondsPerDay;
             Time.timeScale = 1f;
             clock.SeekTo(t);
             clock.TimeScale = 0f;
@@ -207,7 +318,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
-        IEnumerator FrameOn(Vector2 at, bool wide)
+        IEnumerator FrameOn(Vector2 at, bool wide, bool survey = false)
         {
             if (_follow == null)
             {
@@ -221,18 +332,19 @@ namespace HiddenHarbours.Tests.PlayMode
             _follow.Smooth = 1000f;
             if (_rt == null) { _rt = new RenderTexture(PlateWidthPx, PlateHeightPx, 24, RenderTextureFormat.ARGBHalf); _rt.Create(); }
             _cam.targetTexture = _rt;
-            float height = _follow.WorldHeightFor(CameraFraming.OnFoot) * (wide ? WideFactor : 1f);
+            float height = survey && wide ? _follow.WorldHeightFor(CameraFraming.Boat) :
+                _follow.WorldHeightFor(CameraFraming.OnFoot) * (wide ? WideFactor : 1f);
             _follow.SetFraming(height, 0f);
             if (GameServices.PixelGridSnap) at = PixelGrid.Snap(at, _follow.WorldUnitsPerRenderedPixel);
             _anchor.transform.position = new Vector3(at.x, at.y, 0f);
             _cam.transform.position = new Vector3(at.x, at.y, _cam.transform.position.z);
-            for (int i = 0; i < 2; i++) yield return null;
+            for (int i = 0; i < 3; i++) yield return null;
             Time.timeScale = 1f;
             float start = Time.time;
             while (Time.time - start < 1.5f || (Vector2.Distance(_cam.transform.position, at) > 0.01f && Time.time - start < 6f))
                 yield return null;
             Time.timeScale = 0f;
-            for (int i = 0; i < 2; i++) yield return null;
+            for (int i = 0; i < 3; i++) yield return null;
         }
 
         static CameraFollow FindPersistentFollow()
@@ -287,7 +399,7 @@ namespace HiddenHarbours.Tests.PlayMode
             return dir;
         }
 
-        static void SavePlate(string name, byte[] rgbaBottomLeft)
+        void SavePlate(string name, byte[] rgbaBottomLeft)
         {
             var tex = new Texture2D(PlateWidthPx, PlateHeightPx, TextureFormat.RGBA32, false);
             tex.LoadRawTextureData(rgbaBottomLeft);

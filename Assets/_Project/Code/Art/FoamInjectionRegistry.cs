@@ -669,6 +669,8 @@ namespace HiddenHarbours.Art
         /// published" and the water shader treats that as no foam. This is what makes the read
         /// WORLD-anchored — the crawl law (see <see cref="FoamBuffer.WorldCellOrigin"/>).</summary>
         public static readonly int BufferWorld = Shader.PropertyToID("_HHFoamBufferWorld");
+        /// <summary>xy = how far the foam has drifted in all (m, round again after 64), so a fleck keeps its place in it.</summary>
+        public static readonly int Drifted = Shader.PropertyToID("_HHFoamDrifted");
 
         /// <summary>Advect pass: the previous frame's buffer (the ping-pong read side).</summary>
         public static readonly int Prev = Shader.PropertyToID("_HHFoamPrev");

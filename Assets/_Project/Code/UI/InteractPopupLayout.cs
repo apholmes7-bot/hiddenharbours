@@ -85,7 +85,7 @@ namespace HiddenHarbours.UI
         /// CAP on authored copy, not a layout engine: a label that needs trimming is a label that wanted
         /// rewriting, and the cut is what makes that obvious in the build rather than in a review.</para>
         /// </summary>
-        public const int MaxCharacters = 28;
+        public const int MaxCharacters = 31;   // "Sailing dinghy, ₲480. Ask Rene."
 
         /// <summary>What a cut label ends with. Three full stops, not "…": the face has no ellipsis
         /// glyph, and a missing glyph draws nothing.</summary>

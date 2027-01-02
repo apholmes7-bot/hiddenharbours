@@ -287,9 +287,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // (ADR 0015), or dusk and night wear a white veil instead of moonlit churn. Composing the
             // buffer BEFORE PaletteGrade is what makes that true for free — and it is a one-line
             // mistake to "fix" a too-dim wake by moving it after the grade.
-            string src = Read(WaterShaderPath);
+            string src = Read(WaterShaderPath).Replace("\r\n", "\n");
             // (The run-up wash v4 takes the read without its Bayer across the wash; ShoreRunUpWashTests pins the call.)
-            int composeAt = src.IndexOf("float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);",
+            int composeAt = src.IndexOf("float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam,\n                                                  washZone > 0.001 || surfBreaking > 0.002 ? 0.0 : 1.0, wakeFresh);",
                                         System.StringComparison.Ordinal);
             int gradeAt = src.IndexOf("col.rgb = PaletteGrade(col.rgb, dayNightLuma);",
                                       System.StringComparison.Ordinal);

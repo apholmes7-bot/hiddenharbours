@@ -139,6 +139,26 @@ MonoBehaviour:
     Unless:
     - {fileID: 11400000, guid: 09918db719c9745ba02d8cb0ed468f06, type: 2}
     AgainAfterDays: 0
+  - Id: rene.dinghy_bought
+    Text: 'She''s yours. The wind does the work, and you take the credit.'
+    When:
+      Days: 0
+      Seasons: 0
+      FirstDay: 0
+      LastDay: 0
+      FromHour: 0
+      ToHour: 0
+      Tide: 0
+      Sky: 0
+      Wind: 0
+      FogEarlierFrom: 0
+      FogEarlierTo: 0
+      FogGoneBy: 0
+    Stations: []
+    Needs:
+    - {fileID: 11400000, guid: 98e3c2cc82eb45ef8af8e007c8f6a725, type: 2}
+    Unless: []
+    AgainAfterDays: 0
   - Id: rene.plank_hung
     Text: 'I had a look at that plank of yours. Armand would have found something wrong with it, and I couldn''t.'
     When:

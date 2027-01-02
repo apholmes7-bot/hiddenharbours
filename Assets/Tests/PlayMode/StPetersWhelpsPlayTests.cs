@@ -237,6 +237,18 @@ namespace HiddenHarbours.Tests.PlayMode
                 body.linearVelocity = Vector2.zero;
                 Physics2D.SyncTransforms();
             }
+            // He reads the stick once in a drawn frame and moves on every physics step. On a slow machine several steps
+            // fall in one frame, and the first of a new walk would still go the way the last one went. So he lets go,
+            // stands again once that is read, and the walk is measured from where the new heading is read.
+            IEnumerator SetOff(Vector2 at, Vector2 heading)
+            {
+                held.Release();
+                yield return null;
+                Stand(at);
+                held.Walk(heading);
+                yield return null;
+                Assert.That(Vector2.Distance(Feet(), at), Is.LessThan(0.001f), "he stood still until he read the new heading");
+            }
             // The figure is drawn at the order of the picture it sorts by.
             YSortSprite sorter = player.GetComponentInChildren<YSortSprite>();
             Assert.That(sorter, Is.Not.Null, "the walker sorts by where he stands");
@@ -260,14 +272,13 @@ namespace HiddenHarbours.Tests.PlayMode
                     (west, east, "west to east on the keys", true), (east, west, "east to west on the keys", true),
                 })
                 {
-                    Stand(from);
-                    yield return new WaitForFixedUpdate();
                     Vector2 run = (to - from).normalized;
+                    // The stick holds the bridge's own heading; the keys hold the nearest of their eight, all the way.
+                    Vector2 input = keyboard ? Key(run) : run;
+                    yield return SetOff(from, input);
                     int onDeck = 0, frames = 0;
                     float lowest = float.MaxValue, highest = float.MinValue, freeStep = 0f;
                     Vector2 was = Feet();
-                    // The stick holds the bridge's own heading; the keys hold the nearest of their eight, all the way.
-                    Vector2 input = keyboard ? Key(run) : run;
                     while (Vector2.Dot(Feet() - to, run) < -BridgeArriveMetres && frames++ < BridgeWalkFrames)
                     {
                         held.Walk(input);
@@ -306,8 +317,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 // From the middle of the deck neither rail lets him step off into the stream.
                 foreach ((Vector2 push, string side) in new[] { (-across, "near"), (across, "far") })
                 {
-                    Stand(bridge.At);
-                    yield return new WaitForFixedUpdate();
+                    yield return SetOff(bridge.At, push);
                     for (int i = 0; i < RailPushFrames; i++)
                     {
                         held.Walk(push);

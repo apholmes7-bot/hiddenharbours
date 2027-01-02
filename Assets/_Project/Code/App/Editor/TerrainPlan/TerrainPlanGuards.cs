@@ -2329,6 +2329,13 @@ namespace HiddenHarbours.App.Editor
                 foreach (var id in Toes.Keys) if (!Defs.ContainsKey(id)) unlisted.Add(id);
                 unlisted.Sort(StringComparer.Ordinal);
                 Ids.AddRange(unlisted);
+                // A wall measured on the ground as it lies (the light's head) needs no section to lay a toe for it.
+                var measured = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var d in StPetersCliffWalls.LoadDefs())
+                    if (d.IsLive && string.IsNullOrEmpty(d.SplitFrom) && d.ToeFrom.Length > 0 &&
+                        Array.TrueForAll(d.ToeFrom, f => f == CliffStationSource.Measured) &&
+                        Array.TrueForAll(d.BrowFrom, f => f == CliffStationSource.Measured)) measured.Add(d.RealId);
+                unlisted.RemoveAll(measured.Contains);
                 var unpaired = new List<string>();
                 foreach (var id in Ids) if (!Brows.TryGetValue(id, out var b) || b.Count != Toes[id].Count) unpaired.Add(id);
                 var problems = new List<string>();

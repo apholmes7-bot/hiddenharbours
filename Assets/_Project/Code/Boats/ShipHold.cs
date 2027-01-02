@@ -81,6 +81,9 @@ namespace HiddenHarbours.Boats
 
         private void OnGameLoaded(GameLoaded _)
         {
+            if (LaidUp) return;   // whoever draws her at rest puts her own catch back
+            _rowKey = "";          // the boat in use after a load is the one he sailed last
+            SailedLast = null;
             ISaveService save = GameServices.Save;
             if (save == null || save.Current == null) return;
             var restored = new List<CatchItem>();
@@ -96,13 +99,81 @@ namespace HiddenHarbours.Boats
             if (units + released.Count < saved)
                 Debug.LogWarning($"[ShipHold] Restored {units}/{saved} held catch — some species ids " +
                                  "no longer resolve (skipped, never a crash).", this);
+            // After the catch, which may lie on it. The fleet answers the same signal and may not have changed the hull yet.
+            BoatHullDef sailed = TryGetComponent(out OwnedFleet fleet) ? fleet.SavedHull(save.Current) : null;
+            RestoreIce(save.Current, sailed != null ? sailed : _hull);
+        }
+
+        private void RestoreIce(SaveData save, BoatHullDef hull)
+        {
+            if (hull != null && TryGetComponent(out DeckIceBox ice)) ice.RestoreFromSave(save, hull.Id);
         }
 
         private void SyncToSave()
         {
             ISaveService save = GameServices.Save;
             if (save == null || save.Current == null) return;
-            HoldCatchCodec.Capture(_items, save.Current.BoatHoldCatch ??= new List<HeldCatchDto>());
+            if (_rowKey.Length > 0) StoredContainers.WriteCatch(save.Current, _rowKey, _hull != null ? _hull.Id : "", _items);
+            else HoldCatchCodec.Capture(_items, save.Current.BoatHoldCatch ??= new List<HeldCatchDto>());
+        }
+
+        // ---- a boat that is not in use ----------------------------------------------------------------
+
+        private string _rowKey = "";
+
+        /// <summary>True for the hold of a boat that is not the one in use: she stands where she was left, and
+        /// whoever draws her there puts her catch back.</summary>
+        public bool LaidUp { get; private set; }
+
+        /// <summary>On a boat that is not in use: the hold of the one that is.</summary>
+        public ShipHold InUse { get; set; }
+
+        /// <summary>On the hull he can board, while he only stands beside her: the hold of the boat he sailed last.
+        /// That one is his boat to a buyer, until he steps aboard this one. Null at any other time.</summary>
+        public ShipHold SailedLast { get; set; }
+
+        /// <summary>This is the hold of a boat not in use. <see cref="KeepIn"/> says where her catch is saved.</summary>
+        public void LayUp(string key, BoatHullDef hull)
+        {
+            LaidUp = true;
+            _rowKey = key ?? "";
+            _hull = hull;
+        }
+
+        /// <summary>Empty the row of her own that her catch was in, before <see cref="KeepIn"/> names another: left there, it
+        /// would be read back as more fish. All the holds that change rows let go first and are kept after, so that
+        /// none empties a row another has just written.</summary>
+        public void LetGoOfHerRow()
+        {
+            SaveData save = GameServices.Save?.Current;
+            if (_rowKey.Length > 0 && save != null) StoredContainers.WriteCatch(save, _rowKey, "", null);
+            _rowKey = "";
+        }
+
+        /// <summary>Which row of the save her catch is in: that of the boat he sailed last ("") or one of her own.
+        /// The row is written at once.</summary>
+        public void KeepIn(string key)
+        {
+            _rowKey = key ?? "";
+            SyncToSave();
+        }
+
+        /// <summary>Read back the catch and the ice a boat not in use was saved with.</summary>
+        public void RestoreLaidUp(SaveData save)
+        {
+            RestoreCatchLaidUp(save);
+            RestoreIce(save, _hull);
+        }
+
+        private void RestoreCatchLaidUp(SaveData save)
+        {
+            IReadOnlyList<HeldCatchDto> rows = _rowKey.Length > 0 ? StoredContainers.CatchIn(save, _rowKey) : null;
+            if (rows == null || rows.Count == 0) return;
+            var restored = new List<CatchItem>();
+            var released = new List<CatchItem>();
+            HoldCatchCodec.Restore(rows, GameServices.CatchFactory, GameServices.FishConservation, restored, released);
+            ReplaceAll(restored);
+            HoldCatchCodec.PublishReleased(released);
         }
 
         private static int CountUnits(List<HeldCatchDto> records)
@@ -155,6 +226,10 @@ namespace HiddenHarbours.Boats
         /// already aboard is kept (buying up the ladder grows the hold, 6→14). A small public setter
         /// so the swapper doesn't reach into the private serialized field.
         /// </summary>
-        public void SetHull(BoatHullDef hull) => _hull = hull;
+        public void SetHull(BoatHullDef hull)
+        {
+            _hull = hull;
+            if (TryGetComponent(out DeckIceBox ice)) ice.WriteToSave();   // the ice aboard is this boat's now
+        }
     }
 }

@@ -13,21 +13,21 @@ MonoBehaviour:
   m_Name: CliffTurfLip_StPetersBank
   m_EditorClassIdentifier: 
   Id: clifflip.st_peters_bank
-  PainterScriptPath: docs/art/rigs/px-cliff-styles/pxCliffTurfLip.js
+  PainterScriptPath: docs/art/rigs/coast-11/lip11.js
   OutputPath: Assets/_Project/Art/Terrain/CliffStyles/TurfLip/TurfLip_Bank.png
   Strip: {fileID: 2800000, guid: ac64fe83084e6642920a88c348e2cef8, type: 3}
   StripTexels: {x: 2048, y: 128}
   LineRow: 10
   Seed: 9127
-  Fringe: {x: 1, y: 6}
+  Fringe: {x: 1, y: 9}
   FringeShare: 0.55
-  Sod: {x: 4, y: 8}
+  Sod: {x: 1, y: 5}
   TornShare: 0.1
   Shade: {x: 5, y: 11}
   ClumpGap: {x: 8, y: 26}
   ClumpHalf: {x: 4, y: 11}
   Hang: {x: 12, y: 34}
-  Short: {x: 3, y: 8}
+  Short: {x: 1, y: 2}
   Apron: {x: 22, y: 38}
   StoneShare: 0.012
   RootShare: 0.06
@@ -65,7 +65,7 @@ MonoBehaviour:
   RockLedgeRun: {x: 10, y: 34}
   RockLedgeShare: 0.75
   RockTierBackShare: 0.45
-  RiserFadeMetres: 0.9
+  RiserFadeMetres: 0.45
   InlandShiftRows: 38
   Why: 'Owner 11 27: the light station. Overnight round (owner 11 27, keep verticality near the lighthouse by
     stacking): the soil apron stands on a riser about three times as tall, in the cliff''s own sandstone, cut

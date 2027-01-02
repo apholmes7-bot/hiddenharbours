@@ -127,6 +127,19 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void ABeachInFrontBuriesTheFoot_AndTheSlopeUnderAFaceDoesNot()
+        {
+            Assert.IsTrue(CliffWaterlineMath.Buried(-3f, 0.6f, 0.2f, 1f), "a fan of gravel lies on in front");
+            Assert.IsFalse(CliffWaterlineMath.Buried(1.2f, 2f, -0.4f, 0f), "the slope under a face falls away in front");
+            Assert.IsFalse(CliffWaterlineMath.Buried(-1f, -0.95f, -0.8f, 0f), "a toe that stands on its ground is not cut");
+            Assert.IsFalse(CliffWaterlineMath.Buried(4f, 5.5f, 5.5f, 0f), "a face turned sideways keeps its brow");
+            string src = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursCliffFace.shader");
+            foreach (var (name, v) in new[] { ("AHEAD", CliffWaterlineMath.BuriedAhead), ("LEAST", CliffWaterlineMath.BuriedLeast),
+                                              ("RAGGED", CliffWaterlineMath.BuriedRagged), ("TOP", CliffWaterlineMath.BuriedTop) })
+                StringAssert.Contains("#define CLIFF_BURIED_" + name + " " + v.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), src);
+        }
+
+        [Test]
         public void TheShader_GatesTheLineAndTheFootOnTheDrawnSea()
         {
             string src = ShaderSource();

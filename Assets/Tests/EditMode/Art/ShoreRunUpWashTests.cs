@@ -740,7 +740,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
             // v9: and on the shore surf's zone, where the bore's deposited cells drew the band's seaward stair.
             int zone = IndexOf(src, "float washZone = max(saturate(washOnSand), surfShore * saturate(washPresence));");
-            int call = IndexOf(src, "float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);");
+            int call = IndexOf(src, "float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam,\n                                                  washZone > 0.001 || surfBreaking > 0.002 ? 0.0 : 1.0, wakeFresh);");
             int swap = IndexOf(src, "wakeFoam  = lerp(wakeFoam, WashResidueCoverage(worldXY, washFresh), washZone);");
             int fresh = IndexOf(src, "wakeFresh = lerp(wakeFresh, washFresh, washZone);");
             Assert.That(zone < call && call < swap && swap < fresh,

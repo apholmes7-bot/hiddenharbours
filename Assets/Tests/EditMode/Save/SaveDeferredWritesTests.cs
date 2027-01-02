@@ -1,8 +1,13 @@
 using System;
 using System.IO;
 using HiddenHarbours.Core;
+using System.Linq;
+using System.Text.RegularExpressions;
+using HiddenHarbours.Economy;
+using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.EditMode
@@ -133,5 +138,165 @@ namespace HiddenHarbours.Tests.EditMode
             _service.Save();
             Assert.AreEqual(2, _writes);
         }
+
+        private sealed class Purse : IWallet
+        {
+            public int Money { get; private set; } = 100000;
+            public void Add(int amount) => Money += amount;
+            public bool TrySpend(int amount)
+            {
+                if (amount > Money) return false;
+                Money -= amount;
+                _save.Current.Money = Money;
+                return true;
+            }
+            private readonly SaveService _save;
+            public Purse(SaveService save) => _save = save;
+        }
+
+        // The repair of old saves takes a skipper's boat off him unless she was bought, which is known by her mark.
+        [Test]
+        public void ASkippersBoatBought_IsHis_InEveryFileTheSaleWrites()
+        {
+            const string boat = "boat.cape_islander";
+            _service.Current.Money = 100000;
+            _service.Save();
+            _writes = 0;
+            var heard = (Action<BoatPurchased>)Delegate.CreateDelegate(typeof(Action<BoatPurchased>), _service,
+                typeof(SaveService).GetMethod("OnBoatPurchased", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic));
+            var files = new System.Collections.Generic.List<string>();
+            SaveStore.BeforeReplaceForTests = path => { if (path != _path) return; _writes++; files.Add(File.ReadAllText(path + ".tmp")); };
+            var offer = ScriptableObject.CreateInstance<ShipwrightOffer>();
+            var yard = new GameObject("Yard");
+            EventBus.Subscribe(heard);
+            try
+            {
+                offer.BoatId = boat;
+                offer.DisplayName = boat;
+                offer.Price = 500;
+                Assert.IsTrue(yard.AddComponent<Shipwright>().TryBuy(offer, new Purse(_service)));
+            }
+            finally
+            {
+                EventBus.Unsubscribe(heard);
+                Object.DestroyImmediate(yard);
+                Object.DestroyImmediate(offer);
+            }
+            Assert.IsNotEmpty(files, "the sale is written");
+            foreach (string file in files)
+            {
+                SaveData read = SaveSerialization.FromJson(file);
+                SkippersBoatRepair.Apply(read);
+                CollectionAssert.Contains(read.OwnedBoats, boat, "bought, she stays his");
+                Assert.AreEqual(boat, read.ActiveHullId);
+                Assert.AreEqual(99500, read.Money, "and is paid for");
+            }
+            Assert.AreEqual(1, _writes, "one sale, one file");
+        }
+
+        private sealed class PurseThatSaves : IWallet
+        {
+            private readonly ISaveService _save;
+            public PurseThatSaves(ISaveService save) => _save = save;
+            public int Money => _save.Current.Money;
+            public void Add(int amount) => _save.Current.Money += amount;
+            public bool TrySpend(int amount)
+            {
+                if (amount > Money) return false;
+                _save.Current.Money -= amount;
+                _save.Save();
+                return true;
+            }
+        }
+
+        /// <summary>One of the three sales of a boat, ready to be pressed as often as the test likes.</summary>
+        private void WithASale(string which, Action<Func<bool>, string, int> test)
+        {
+            _service.Current.Money = 100000;
+            var purse = new PurseThatSaves(_service);
+            if (which == "slip")
+            {
+                var slip = UnityEditor.AssetDatabase.LoadAssetAtPath<SlipBoatSaleDef>(
+                    "Assets/_Project/Data/Regions/StPetersVillage/slipsale.basils_dory.asset");
+                SlipDoryStory.BeginForNewGame(_service);
+                Assert.IsTrue(SlipDoryStory.IsOnTheSlip(_service));
+                _service.Save();
+                _writes = 0;
+                test(() => SlipBoatSale.TryBuy(slip, _service, purse) == SlipBoatSaleResult.Bought, slip.BoatId, slip.Price);
+                return;
+            }
+            if (which == "sign")
+            {
+                BoatForSaleDef sign = Resources.LoadAll<BoatForSaleDef>(BoatForSaleDef.ResourcesFolder).First();
+                _service.Save();
+                _writes = 0;
+                test(() => BoatForSale.TryBuy(sign, _service, purse), sign.BoatId, sign.Price);
+                return;
+            }
+            var heard = (Action<BoatPurchased>)Delegate.CreateDelegate(typeof(Action<BoatPurchased>), _service,
+                typeof(SaveService).GetMethod("OnBoatPurchased", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic));
+            var offer = ScriptableObject.CreateInstance<ShipwrightOffer>();
+            var yard = new GameObject("Yard");
+            EventBus.Subscribe(heard);
+            try
+            {
+                offer.BoatId = "boat.cape_islander";
+                offer.DisplayName = offer.BoatId;
+                offer.Price = 500;
+                Shipwright counter = yard.AddComponent<Shipwright>();
+                _service.Save();
+                _writes = 0;
+                test(() => counter.TryBuy(offer, purse), offer.BoatId, offer.Price);
+            }
+            finally
+            {
+                EventBus.Unsubscribe(heard);
+                Object.DestroyImmediate(yard);
+                Object.DestroyImmediate(offer);
+            }
+        }
+
+        [Test]
+        public void ASaleOfABoat_IsOneFile_WithThePriceAndTheBoatInIt([Values("yard", "slip", "sign")] string which) =>
+            WithASale(which, (press, boat, price) =>
+            {
+                Assert.IsTrue(press());
+                Assert.AreEqual(1, _writes, "one sale, one file");
+                SaveData read = SaveStore.Read(_path);
+                Assert.AreEqual(100000 - price, read.Money);
+                CollectionAssert.Contains(read.OwnedBoats, boat);
+            });
+
+        [Test]
+        public void ABoatHeHas_IsNotSoldToHimAgain([Values("yard", "slip", "sign")] string which) =>
+            WithASale(which, (press, boat, price) =>
+            {
+                Assert.IsTrue(press());
+                Assert.IsFalse(press(), "she is his");
+                Assert.AreEqual(100000 - price, _service.Current.Money, "and he paid once");
+                Assert.AreEqual(1, _service.Current.OwnedBoats.Count(b => b == boat));
+            });
+
+        [Test]
+        public void AFileThatCannotBeWritten_IsLogged_AndTheSaleStands([Values("yard", "slip", "sign")] string which) =>
+            WithASale(which, (press, boat, price) =>
+            {
+                bool full = true;
+                SaveStore.BeforeReplaceForTests = path =>
+                {
+                    if (path == _path && full) throw new IOException("the disk is full");
+                };
+                LogAssert.Expect(LogType.Exception, new Regex("the disk is full"));
+                Assert.IsTrue(press(), "the money is paid and she is his");
+                CollectionAssert.Contains(_service.Current.OwnedBoats, boat);
+                Assert.IsFalse(press(), "a second press sells him nothing");
+                Assert.AreEqual(100000 - price, _service.Current.Money, "and takes nothing");
+
+                full = false;
+                _service.Save();
+                SaveData read = SaveStore.Read(_path);
+                Assert.AreEqual(100000 - price, read.Money, "the next write has the sale in it");
+                CollectionAssert.Contains(read.OwnedBoats, boat);
+            });
     }
 }

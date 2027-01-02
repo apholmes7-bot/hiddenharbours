@@ -1,0 +1,257 @@
+{
+    "SchemaVersion": 35,
+    "WorldSeed": 12345,
+    "GameTimeSeconds": 0.8393419086933136,
+    "Money": 433,
+    "DayIndex": 0,
+    "OwnedBoats": [
+        "boat.dory"
+    ],
+    "ActiveHullId": "boat.dory",
+    "OnboardingFlags": [
+        {
+            "Key": "arrived_st_peters",
+            "Value": true
+        },
+        {
+            "Key": "st_peters_starting_gear_granted",
+            "Value": true
+        },
+        {
+            "Key": "trap_starting_bait_granted",
+            "Value": true
+        },
+        {
+            "Key": "ginny_fronted_clam_fee",
+            "Value": true
+        },
+        {
+            "Key": "pot_starter_kit_granted",
+            "Value": true
+        }
+    ],
+    "OwnedLicenses": [],
+    "RepairedBoats": [
+        "boat.dory"
+    ],
+    "OwnedGear": [
+        "gear.shovel",
+        "gear.bucket"
+    ],
+    "PlacedTraps": [],
+    "BaitStock": [
+        {
+            "BaitId": "bait.shucked_clam",
+            "Count": 3
+        },
+        {
+            "BaitId": "bait.herring",
+            "Count": 6
+        },
+        {
+            "BaitId": "bait.fish_scrap",
+            "Count": 6
+        }
+    ],
+    "PotStock": [
+        {
+            "TrapDefId": "trap.lobster",
+            "Count": 5
+        },
+        {
+            "TrapDefId": "trap.crab",
+            "Count": 1
+        }
+    ],
+    "PlacedLonglines": [],
+    "TubStock": [],
+    "BoatHoldCatch": [
+        {
+            "SpeciesId": "fish.atlantic_cod",
+            "Quantity": 2,
+            "SpoilAccrued": 0.0001848156243795529,
+            "LastSettleGameSeconds": 0.443557514809072,
+            "Mode": 3
+        }
+    ],
+    "BucketCatch": [],
+    "FreezerCatch": [],
+    "SupplyStock": [
+        {
+            "SupplyId": "supply.ice",
+            "Count": 2
+        }
+    ],
+    "HullInstruments": [],
+    "HullSounderPrefs": [],
+    "HullFuel": [],
+    "NavWaypoints": [],
+    "NavRoute": [],
+    "NavTrack": [],
+    "PlayerNotes": [
+        {
+            "Text": "good clams here",
+            "IsTask": false,
+            "Done": false
+        }
+    ],
+    "WornOutfitId": "",
+    "HullChartplotterPrefs": [],
+    "HullRadarPrefs": [],
+    "RestRegion": "",
+    "RestPosX": 0.0,
+    "RestPosY": 0.0,
+    "RestLevel": 0,
+    "RestBedId": "",
+    "RestWokeAtSeconds": 0.0,
+    "RestAboard": false,
+    "RestBoatHullId": "",
+    "RestBoatRegion": "",
+    "RestBoatPosX": 0.0,
+    "RestBoatPosY": 0.0,
+    "RestBoatRotation": 0.0,
+    "PlayerRecipe": {
+        "SchemaVersion": 1,
+        "BuildId": "",
+        "FitId": "",
+        "Shape": "",
+        "Age": "",
+        "Height": "",
+        "Weight": "",
+        "Head": "",
+        "Skin": "",
+        "Hair": "",
+        "HairStyle": "",
+        "Beard": "",
+        "Eyes": "",
+        "EyeShape": "",
+        "Garment": "",
+        "Outfit": "",
+        "Shirt": "",
+        "Hat": "",
+        "HatCol": "",
+        "ApronCol": "",
+        "Bottom": "",
+        "Sex": "",
+        "Frame": ""
+    },
+    "PlayerName": "",
+    "SpentClamHoles": [],
+    "PlayerTraits": [],
+    "PlayerNeeds": {
+        "Hunger": {
+            "Level": 0.0,
+            "SinceGameSeconds": -1.0
+        },
+        "Tiredness": {
+            "Level": 0.0,
+            "SinceGameSeconds": -1.0
+        }
+    },
+    "PlayerBody": {
+        "Frame": -1.0,
+        "HeightScale": -1.0,
+        "ShapeChosen": false,
+        "MassKg": -1.0,
+        "MassSinceGameSeconds": 0.8393419086933136,
+        "StomachMeals": 0.0,
+        "StomachSinceGameSeconds": -1.0,
+        "Grip": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Back": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Legs": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Cardio": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        }
+    },
+    "Messes": [],
+    "NextMessSerial": 0,
+    "PlayerCleanliness": {
+        "Dirt": 0.0,
+        "SinceGameSeconds": -1.0,
+        "Activity": 0,
+        "WashStationId": "",
+        "StretchSinceGameSeconds": -1.0
+    },
+    "KitchenStores": [],
+    "CaughtSpecies": [],
+    "NpcGiftDays": [],
+    "CookJobs": [],
+    "HullLoranWaypoints": [],
+    "StoredContainers": [],
+    "StorePurchases": [],
+    "SpecialOrders": [],
+    "NextSpecialOrderNumber": 1,
+    "ShoppingBags": [],
+    "PlayerClothing": [],
+    "ClothingRackSales": [],
+    "PlayerSkills": [],
+    "RodFittings": [],
+    "Photos": [],
+    "RelationshipPairs": [],
+    "HeldItems": [
+        {
+            "PlayerKey": "player.local",
+            "Hand": 1,
+            "KindId": "tool.shovel",
+            "InstanceId": "tool.st_peters.shovel",
+            "Catch": [],
+            "Litres": 0.0
+        }
+    ],
+    "DeckItems": [
+        {
+            "DeckKey": "boat.dory",
+            "KindId": "container.bucket",
+            "InstanceId": "container.st_peters.bucket",
+            "X": 0.0,
+            "Y": -0.5400000214576721,
+            "Z": 0.09000000357627869,
+            "Bearing": 0.0,
+            "Catch": [
+                {
+                    "SpeciesId": "fish.atlantic_cod",
+                    "Quantity": 1,
+                    "SpoilAccrued": 0.0,
+                    "LastSettleGameSeconds": 0.0,
+                    "Mode": 0
+                }
+            ],
+            "Litres": 0.0
+        }
+    ],
+    "PickingBeds": [],
+    "Pallets": [],
+    "PotStacks": [],
+    "RoadVehicles": [
+        {
+            "VehicleInstanceId": "vehicle.st_peters_quad",
+            "Region": "region.st_peters",
+            "X": 8.0,
+            "Y": 36.941776275634769,
+            "Bearing": 270.0
+        }
+    ],
+    "GroundItems": []
+}

@@ -125,7 +125,16 @@ Shader "HiddenHarbours/CliffFace"
         [HideInInspector] _JointB ("Joints: lit edge, on", Vector) = (0, 0, 0, 0)
         [HideInInspector] _FaceRamp ("Face ramp: top share, foot share, jitter, on", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Buttress ("Buttresses: pitch, shade min, shade max, on", Vector) = (0, 0, 0, 0)
-        [HideInInspector] _ButtressB ("Buttresses: bed rows, jog, ramp deep share", Vector) = (18, 0, 0, 0)
+        [HideInInspector] _ButtressB ("Buttresses: bed rows, jog, ramp deep share, ramp run", Vector) = (18, 0, 0, 0)
+        // Two skins meet on a line in a gully (on, half width min, half width max), and snow caps from the art.
+        [HideInInspector] _SkinLine ("Skin line: on, gully min, gully max, snow caps", Vector) = (0, 3, 9, 0)
+        // The two rocks reach past that gully into each other in courses (shortest, longest, course height). 0 = a line.
+        [HideInInspector] _SkinTeeth ("Skin teeth: min, max, course", Vector) = (0, 0, 0, 0)
+        // Rock edges cut in solid blocks of this size (0 = the pixel dissolve); z 1 on a bank piece, whose index
+        // texel may say that its colour is given outright by _UnlitVariant (flag 128: grass, wood, trodden earth).
+        // z 2 is a loose stone among the banks: all its texels are such, and with the sun down it takes the rock's step.
+        // z 3 is a brook over its ledges: its rock steps down by itself, its water takes the same step with it.
+        [HideInInspector] _SolidEdge ("Solid edge: block x, block y, bank piece, cut above the brow", Vector) = (0, 0, 0, 0)
         // A: tide zone share of the face, mark pitch, mark rows, on.
         [HideInInspector] _Tide ("Tide marks: zone share, pitch, rows, on", Vector) = (0, 0, 0, 0)
         // Broken ledges down the face (CliffLedge): count, jitter, share, on; run min, run max, lit rows, shade rows.
@@ -203,12 +212,23 @@ Shader "HiddenHarbours/CliffFace"
         [Header(Sprite common)]
         _Color ("Tint", Color) = (1, 1, 1, 1)
         _AlphaClip ("Alpha clip threshold", Range(0, 1)) = 0.01
+        // THE CALM MIRROR'S CLASS (HiddenHarboursCalmMirror reads the colour target's alpha: over 0.75 stands, 0.5 is
+        // ground and is not mirrored). A bank piece is whole pixels, so it is drawn opaque (blend One Zero) and writes
+        // its own class: standing between x and y (world x), and there only up to w metres above
+        // its foot (z, world y) for each metre in from them, so its reflection comes down in steps toward a dry end instead of stopping at an upright line.
+        // w 0 = off: blended as ever, all of it stands.
+        _MirrorSpan ("Mirrored from x, to x, foot y, rise per metre", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _SrcBlend ("Source blend", Float) = 5
+        [HideInInspector] _DstBlend ("Destination blend", Float) = 10
+        // The same two for the alpha channel, which the calm water reads as "stands" or "lies": a lip on the grass takes Zero One.
+        [HideInInspector] _SrcBlendAlpha ("Source blend, alpha", Float) = 5
+        [HideInInspector] _DstBlendAlpha ("Destination blend, alpha", Float) = 10
     }
 
     SubShader
     {
         Tags { "RenderType"="Transparent" "Queue"="Transparent" "RenderPipeline"="UniversalPipeline" "IgnoreProjector"="True" }
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend [_SrcBlend] [_DstBlend], [_SrcBlendAlpha] [_DstBlendAlpha]
         Cull Off
         ZWrite Off
 
@@ -303,6 +323,9 @@ Shader "HiddenHarbours/CliffFace"
             //      there is no sea here: an art scene or a stopped play session would otherwise draw
             //      every cliff drowned to its brow.
             float4 _HHSeaLevelWorld;
+            // The same coverage and linear palette as the ground (FoliageSnowBridge).
+            float _FoliageSnow;
+            float4 _SnowDusk, _SnowShade, _SnowLight;
 
             // THE SEABED THE WATER IS DRAWING (SeabedGlobals, published by WaterSurface with its own _HeightTex),
             // so the rock asks the same question the sea answers: is water drawn at this point of the screen?
@@ -378,6 +401,9 @@ Shader "HiddenHarbours/CliffFace"
                 float4 _Buttress;
                 float4 _ButtressB;
                 float4 _Tide;
+                float4 _SkinLine;
+                float4 _SkinTeeth;
+                float4 _SolidEdge;
             float4 _Ledge;
             float4 _LedgeB;
             float4 _Growth;
@@ -387,6 +413,7 @@ Shader "HiddenHarbours/CliffFace"
             float4 _GrowthWeedGreen;
             float4 _GrowthMussel;
             float4 _GrowthBarnacle;
+            float4 _MirrorSpan;
             CBUFFER_END
 
             // The shared field's HEIGHT at a plan position, transcribed from the water shader's
@@ -455,6 +482,11 @@ Shader "HiddenHarbours/CliffFace"
             #define CLIFF_PX_BANDS        5.0
             #define CLIFF_PX_LUT_W        8.0
             #define CLIFF_PX_LUT_H        32.0
+            // A loose stone is painted in the main colour (band 2) of this row, and takes its night step over this
+            // much of the sun's last way down to the horizon (SIN of the elevation), so that it has it when the cliff does,
+            // at sunset. With the sun any higher it is drawn as painted.
+            #define CLIFF_PX_STONE_ROW    3.0
+            #define CLIFF_PX_STONE_DUSK   0.08
 
             // The px rig's key at this wall's batter, in the frame _Normal is packed in. The rig tips its
             // key by the slope before it bakes (PxCliffFace.keyFor after setSlope, clamped 30 to 90), and
@@ -604,9 +636,13 @@ Shader "HiddenHarbours/CliffFace"
                 return 0.0;
             }
 
+            // The run of columns one step of the ramp's edge is held for. Twin: CliffHeightMath.RampRun.
+            float CliffRampRun(float x) { return _ButtressB.w > 1.5 ? floor(x / _ButtressB.w) : x; }
+
             // The band step at whole face depth t (0 brow, 1 foot) in cell column x. Twin: CliffHeightMath.RampShift.
             float CliffRampShift(float t, float x)
             {
+                x = CliffRampRun(x);
                 float wander = (CliffHash(float2(x, 2.0), 46.0) - 0.5) * 2.0 * _FaceRamp.z;
                 if (_FaceRamp.x > 0.0 && t < _FaceRamp.x + wander) return 1.0;
                 if (_FaceRamp.y > 0.0 && t > 1.0 - _FaceRamp.y + wander) return -1.0;
@@ -617,6 +653,7 @@ Shader "HiddenHarbours/CliffFace"
             float CliffRampDeep(float t, float x)
             {
                 if (_ButtressB.z <= 0.0) return 0.0;
+                x = CliffRampRun(x);
                 float wander = (CliffHash(float2(x, 3.0), 46.0) - 0.5) * 2.0 * _FaceRamp.z;
                 return t > 1.0 - _ButtressB.z + wander ? 1.0 : 0.0;
             }
@@ -694,6 +731,27 @@ Shader "HiddenHarbours/CliffFace"
                 return bed < seaElevation;
             }
 
+            // THE FOOT GOES INTO THE BEACH. A face is built down to its toe's depth, but where a beach or a fan of
+            // gravel lies against it the ground drawn at that screen point stands higher than the rock there: that rock
+            // is buried, and drawing it hangs a point of cliff over the beach. Asked again CLIFF_BURIED_AHEAD metres
+            // down the screen, so the slope under a face (which falls away there) never counts, only ground that lies
+            // on in front. Only rock below CLIFF_BURIED_TOP, where beaches lie: a face turned sideways has ground as high as its
+            // own brow in front of it. The edge steps in the rock's own blocks. Twin: CliffWaterlineMath.Buried.
+            #define CLIFF_BURIED_AHEAD 1.5
+            #define CLIFF_BURIED_LEAST 0.1
+            #define CLIFF_BURIED_RAGGED 0.3
+            #define CLIFF_BURIED_TOP 1.5
+            bool CliffBuried(float2 worldXY, float rockElevation)
+            {
+                if (_HHSeabedRange.w < 0.5 || rockElevation >= CLIFF_BURIED_TOP) return false;
+                float2 wc = floor(worldXY * CLIFF_TEXELS_PER_METRE);
+                float2 block = floor(wc / max(_SolidEdge.xy, float2(1.0, 1.0)));
+                float2 centre = (block + 0.5) * max(_SolidEdge.xy, float2(1.0, 1.0)) / CLIFF_TEXELS_PER_METRE;
+                float need = CLIFF_BURIED_LEAST + CLIFF_BURIED_RAGGED * CliffHash(block, 91.0);
+                return !CliffSeaDrawnAt(centre, rockElevation + need)
+                    && !CliffSeaDrawnAt(centre - float2(0.0, CLIFF_BURIED_AHEAD), rockElevation);
+            }
+
             // The screen step (pixels) from a fragment to where its column's elevation equals the sea, given
             // the elevation's screen gradient and how far under the sea the fragment is. Zero on a flat
             // gradient (no elevation change across the screen), so the line is then judged where the cell is.
@@ -720,6 +778,53 @@ Shader "HiddenHarbours/CliffFace"
                 if (alpha <= 0.0) return 0.0;
                 float th = frac(CliffBayer4(cell) + 0.5 * CliffHash(floor(cell / 2.0), 6.0));
                 return alpha > th ? 1.0 : 0.0;
+            }
+
+            // The same soft edge cut in solid blocks (_SolidEdge.xy, ground texels), in courses laid like brick so no
+            // upright line runs through them: a block is there or it is not, never a speck.
+            float CliffSolidEdge(float alpha, float2 wc)
+            {
+                if (alpha >= 0.999) return 1.0;
+                if (alpha <= 0.0) return 0.0;
+                float course = floor(wc.y / max(_SolidEdge.y, 1.0));
+                float2 block = float2(floor((wc.x + floor(CliffHash(float2(course, 1.0), 76.0) * _SolidEdge.x)) / _SolidEdge.x), course);
+                return alpha > 0.3 + 0.4 * CliffHash(block, 77.0) ? 1.0 : 0.0;
+            }
+
+            // THE GULLY AT A CHANGE OF SKIN. d is how far (ground texels, across the shore, plus to the right on the
+            // screen) the cell lies from the change; row its texel row. Returns x: which side of the broken line it is
+            // on (minus 1 or 1); y: 0 outside the gully, 1 its dark back, 2 the side that looks right, 3 the side that
+            // looks left. The line and both edges step in runs of rows, so the cut has corners and no smooth side.
+            float2 CliffSkinGully(float d, float row, float faceT)
+            {
+                float slow = floor((row + 5.0) / 19.0), mid = floor(row / 8.0), fast = floor((row + 3.0) / 5.0);
+                float line0 = round((CliffHash(float2(slow, 1.0), 70.0) - 0.5) * 9.0)
+                            + round((CliffHash(float2(mid, 2.0), 71.0) - 0.5) * 4.0);
+                float u     = d - line0;
+                float deep  = lerp(0.75, 1.1, saturate(faceT));
+                float left  = round(lerp(_SkinLine.y, _SkinLine.z, CliffHash(float2(mid, 3.0), 72.0)) * deep
+                                  + (CliffHash(float2(fast, 4.0), 73.0) - 0.5) * 2.0);
+                float right = round(lerp(_SkinLine.y, _SkinLine.z, CliffHash(float2(floor((row + 4.0) / 9.0), 5.0), 74.0)) * deep
+                                  + (CliffHash(float2(fast, 6.0), 75.0) - 0.5) * 2.0);
+                float part  = 0.0;
+                if (u >= -left && u <= right)
+                    part = u < -left * 0.45 ? 2.0 : (u > right * 0.5 ? 3.0 : 1.0);
+                // Past the gully the two rocks interlock: a course of one runs on into the other for a block or two, and
+                // ends at an upright joint. Pairs of courses share a height, cut at an uneven row.
+                float tooth = 0.0;
+                if (_SkinTeeth.y > 0.0)
+                {
+                    float pair  = max(_SkinTeeth.z, 4.0) * 2.0;
+                    float k     = floor(row / pair);
+                    float split = floor((k + 0.3 + 0.4 * CliffHash(float2(k, 7.0), 78.0)) * pair);
+                    float c     = 2.0 * k + (row >= split ? 1.0 : 0.0);
+                    float side  = CliffHash(float2(k, 8.0), 79.0) < 0.5 ? 1.0 : -1.0;
+                    tooth = (row >= split ? side : -side) * (CliffHash(float2(c, 9.0), 80.0) < 0.2 ? 0.0 : 1.0)
+                          * round(lerp(_SkinTeeth.x, _SkinTeeth.y, CliffHash(float2(c, 10.0), 81.0)));
+                }
+                float end = floor(u) - tooth;
+                if (part == 0.0 && tooth != 0.0 && end == 0.0) part = 1.0;
+                return float2(end >= 0.0 ? 1.0 : -1.0, part);
             }
 
             // ---- THE FAULTED BEDDING (owner 11 26: rough and jagged, no mixels) -------------------------
@@ -792,6 +897,12 @@ Shader "HiddenHarbours/CliffFace"
                 // The whole face's depth at the cell's centre, for the ramp (0 where the mesh carries none).
                 float  cellFaceT     = IN.band.w + ddx(IN.band.w) * gridS.x + ddy(IN.band.w) * gridS.y;
 
+                // A stepped wall counts its rows down from a level its brow may climb over. Above that level the tile would
+                // start again from its foot, a sliver of bare rock over the turf: there is no wall there.
+                if (_SolidEdge.w > 0.5 && cellUv.y < 0.0) discard;
+                if (_SolidEdge.x > 0.5 && _SolidEdge.z < 0.5 && _PxDecal < 0.5 && cellWaterline.z > 0.5
+                    && CliffBuried(gridW + gridD, cellWaterline.x)) discard;
+
                 // A BAND'S EDGES, CUT ON THE CELLS. A wall on the screen grid lays each band a little past its
                 // top and foot; a cell is drawn only when the band's parameter at the cell's CENTRE is inside
                 // the band, so a cell is wholly one band or wholly the next and no edge is a smooth diagonal.
@@ -829,6 +940,26 @@ Shader "HiddenHarbours/CliffFace"
                 float2 mixBlk  = max(_VariantBlock.xy, float2(1.0, 1.0));
                 bool   variant = _VariantOn > 0.5 && cellMix.y > 0.5
                               && (mixW >= 0.999 || (mixW > 0.0 && mixW > CliffHash(floor(cell / mixBlk), 8.0)));
+                // THE HARD CHANGE OF SKIN: the weight is then a distance (CliffFaceMixMath.LineWeight), turned into
+                // ground texels by its own slope across the screen, and the two skins meet inside a gully.
+                float  gully = 0.0;
+                if (_SkinLine.x > 0.5 && _VariantOn > 0.5 && cellMix.y > 0.5)
+                {
+                    float2 mixS = float2(ddx(IN.mix.x), ddy(IN.mix.x));
+                    float2 mixG = abs(gridDet) > 1e-12
+                                ? float2(mixS.x * gridWy.y - mixS.y * gridWx.y, gridWx.x * mixS.y - gridWy.x * mixS.x)
+                                  / (gridDet * CLIFF_TEXELS_PER_METRE) : float2(0.0, 0.0);
+                    float  slope = length(mixG);
+                    variant = mixW > 0.5;
+                    if (slope > 1e-5 && mixW > 0.0 && mixW < 1.0)
+                    {
+                        float  toRight = mixG.x >= 0.0 ? 1.0 : -1.0;
+                        float2 cut = CliffSkinGully((mixW - 0.5) / slope * toRight, floor(gridW.y * CLIFF_TEXELS_PER_METRE),
+                                                    cellFaceT);
+                        variant = cut.x * toRight > 0.0;
+                        gully   = cut.y;
+                    }
+                }
                 bool   variantFace = variant && _VariantFaceOn > 0.5;
 
                 float2 faceUv     = cellUv;
@@ -940,6 +1071,73 @@ Shader "HiddenHarbours/CliffFace"
                     lit = CliffPxRelight(unlit, -1.0, 1.0, 0.0, variant);
                 else if (joint > 1.5)
                     lit = CliffPxRelightShift(unlit, 1.0, 1.0, 1.0, variant, rampShift);
+                // The gully's back is the same rock two tiers down; its two sides are flat planes that turn with the sun.
+                if (gully > 1.5)
+                {
+                    float3 side = normalize(float3(gully > 2.5 ? -0.75 : 0.75, 0.0, 0.66));
+                    float  sideL = (cycleOn && e <= 0.0) ? 0.0 : dot(side, L);
+                    lit = CliffPxRelightShift(unlit, sideL, 1.0, 1.0, variant,
+                                              rampShift + float4(0.0, sideL > CLIFF_PX_BAND_UP ? 0.0 : 1.0, 0.0, 0.0));
+                }
+                else if (gully > 0.5)
+                    lit = CliffPxRelightShift(unlit, -1.0, 1.0, 1.0, variant, rampShift + float4(0.0, 2.0, 0.0, 0.0));
+                // A bank piece's grass, wood and trodden earth carry their own colour, as a decal does.
+                bool ownColour = _SolidEdge.z > 0.5 && unlit.b > 0.25 && unlit.b < 0.75;
+                if (ownColour)
+                    lit = SAMPLE_TEXTURE2D_LOD(_UnlitVariant, sampler_UnlitVariant, faceUv, 0).rgb;
+                // A loose stone's colour knows no sun, so from sunset on it stood bright beside a cliff that had gone one
+                // band down. It goes down by the same step, read from the rock's own palette.
+                [branch] if (_SolidEdge.z > 1.5 && ownColour && cycleOn && e < CLIFF_PX_STONE_DUSK)
+                {
+                    float4 asDay   = float4(CLIFF_PX_STONE_ROW / 255.0, 2.0 / 255.0, 0.0, 1.0);
+                    float4 asNight = float4(CLIFF_PX_STONE_ROW / 255.0, 1.0 / 255.0, 0.0, 1.0);
+                    float3 down = CliffPxRelight(asNight, 0.5, 1.0, 1.0, variant)
+                                / max(CliffPxRelight(asDay, 0.5, 1.0, 1.0, variant), 1e-3);
+                    lit *= lerp(float3(1, 1, 1), down, saturate(1.0 - e / CLIFF_PX_STONE_DUSK));
+                }
+
+                // Grass in winter: straw, and on a lip's own strip the top three to five rows lie under snow (a bank
+                // piece has them in its art). Green is told by its colour, so roots, wood and stones are left alone.
+                [branch] if (_FoliageSnow > 0 && _SolidEdge.x > 0.5 && (_PxDecal > 0.5 || _SolidEdge.z > 0.5)
+                             && lit.g > lit.r * 1.04 && lit.g > lit.b * 1.04)
+                {
+                    float grey = dot(lit, float3(0.299, 0.587, 0.114));
+                    lit = lerp(lit, grey * float3(1.36, 0.95, 0.56), saturate(_FoliageSnow * 1.5) * 0.85);
+                    if (_PxDecal > 0.5)
+                    {
+                        uint w, h; _Unlit.GetDimensions(w, h);
+                        float rows = 3.0 + floor(CliffHash(float2(floor(heightCell.x / 5.0), 3.0), 79.0) * 3.0);
+                        if (SAMPLE_TEXTURE2D_LOD(_Unlit, sampler_Unlit, baseUv + float2(0, rows / h), 0).a < 0.5
+                            && CliffHash(float2(floor(heightCell.x / 24.0), 4.0), 78.0) < _FoliageSnow * 1.25)
+                            lit = _SnowLight.rgb * lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * e));
+                    }
+                }
+
+                // Coast 11 encodes a shelf in the up component. V grows down a face,
+                // so checking the next row also gives the snow one pixel of depth.
+                // Where the art says where its snow lies (_SkinLine.w), a cap is whole or not there: each comes with
+                // its own share of the winter, and none hangs in a gully.
+                [branch] if (_FoliageSnow > 0 && faceMass && _SkinLine.w > 0.5)
+                {
+                    if (cellWaterline.x > cellWaterline.y && msk.b > 0.98 && gully < 0.5
+                        && CliffHash(floor(heightCell / float2(24.0, 12.0)), 78.0) < _FoliageSnow * 1.25)
+                    {
+                        float3 cap = lerp(_SnowShade.rgb, _SnowLight.rgb, ndl > CLIFF_PX_BAND_DOWN ? 1.0 : 0.0);
+                        lit = cap * lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * e));
+                    }
+                }
+                else if (_FoliageSnow > 0 && faceMass && cellWaterline.x > cellWaterline.y)
+                {
+                    float2 below = float2(0, rcp(_TileMetresT * CLIFF_TEXELS_PER_METRE));
+                    float up = variantFace
+                        ? SAMPLE_TEXTURE2D_LOD(_NormalVariant, sampler_NormalVariant, faceUv + below, 0).g
+                        : SAMPLE_TEXTURE2D_LOD(_Normal, sampler_Normal, baseUv + below, 0).g;
+                    if (max(up, nrm.g) > (136.5 / 255.0) && CliffHash(cell, 0.0) < _FoliageSnow)
+                    {
+                        float3 snow = lerp(_SnowShade.rgb, _SnowLight.rgb, saturate(ndl));
+                        lit = snow * lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * e));
+                    }
+                }
             #else
                 float3 L = cycleOn
                          ? float3(dot(S, Ts), dot(S, Up), dot(S, Nw))
@@ -1099,8 +1297,21 @@ Shader "HiddenHarbours/CliffFace"
                 // Coverage rides in mask.A — full on a face, meaningful on the brow and toe decals. The
                 // wall's soft edges (seam feathers, tapered run ends, the brow's fade) arrive in vertex
                 // alpha and are drawn as a PIXEL DISSOLVE, never as glass.
-                half4 col = half4(lit * IN.color.rgb, unlit.a * msk.a * CliffDissolve(cellAlpha, cell) * keep);
+                // A turf lip is there or it is not: where it fades beside a step it stops, and leaves no dotted column.
+                float edge = _SolidEdge.x > 0.5 ? (_PxDecal > 0.5 ? step(0.5, cellAlpha) : CliffSolidEdge(cellAlpha, heightCell))
+                                                : CliffDissolve(cellAlpha, cell);
+                half4 col = half4(lit * IN.color.rgb, unlit.a * msk.a * edge * keep);
                 clip(col.a - _AlphaClip);
+                // Which part of a bank piece the calm mirror may show (see _MirrorSpan), in blocks of four ground texels.
+                if (_MirrorSpan.w > 0.0)
+                {
+                    clip(col.a - 0.5);   // drawn opaque: a pixel is there or it is not
+                    float2 block = floor(IN.world * 8.0);
+                    float  inside = (min(block.x + 0.5 - _MirrorSpan.x * 8.0, _MirrorSpan.y * 8.0 - block.x - 0.5)) * 0.125;
+                    float  above = (block.y + 0.5) * 0.125 - _MirrorSpan.z;
+                    float  step2 = floor(inside * 4.0 + CliffHash(float2(floor(block.y * 0.5), 3.0), 91.0)) * 0.25;
+                    col.a = above < step2 * _MirrorSpan.w ? 1.0 : 0.5;
+                }
                 return col;
             }
             ENDHLSL
