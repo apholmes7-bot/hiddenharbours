@@ -2,7 +2,7 @@
 /* The region's ground from one source (src/lines.cjs): node ground/build.cjs [outDir]
    Writes the height sheet, the still-water sheet, six splat sheets, plan.json, surface-rules.json and seams.json.
    Heights are metres about mean sea level; a texel's middle is x = -950 + (col + .5)/2, y = 219 - (row + .5)/2. */
-const fs = require('fs'), path = require('path'), P = require('../lib/png.cjs'), L = require('../src/lines.cjs');
+const fs = require('fs'), path = require('path'), P = require('../lib/png.cjs'), L = require('../src/lines.cjs'), LD = require('../src/land.cjs');
 const { clamp, ss, lerp, soft, hash, near, inside, woodAt } = L, OUT = process.argv[2] || __dirname, CW = 3800, CH = 876, LO = -13, RG = 25, N = CW * CH;
 const NB = require('../src/neighbours.cjs'), city = NB.of('city'), cmb = NB.of('cumberland'), creek = NB.of('creek'), stp = NB.of('stpeters');
 const xOf = c => -950 + (c + .5) / 2, yOf = r => 219 - (r + .5) / 2;
@@ -78,7 +78,7 @@ for (let r = 0; r < CH; r++) { const y = yOf(r); for (let c = 0; c < CW; c++) { 
   if (x < 60 && x > -110 && y > 60) { const [a, b, u, v] = L.BERTH.pocket, e = Math.hypot(Math.max(a - x, x - u, 0), Math.max(b - y, y - v, 0)); if (d <= 0) z = Math.min(z, L.FERRY.bed - .1 + Math.max(0, e - .5) / L.BERTH.side); }
   h[q] = z; } }
 /* the road and lane: level across, on a bed smoothed along their length */
-for (const [S, dd, w] of [[L.ROAD.line, dRoad, 3.4], [L.LANE.line, dLane, 2.4]]) { const raw = []; const len = L.lengthOf(S); for (let s = 0; s <= len; s += 2) { const p = L.along(S, s), c = clamp(Math.round((p.x + 950) * 2 - .5), 0, CW - 1), r = clamp(Math.round((219 - p.y) * 2 - .5), 0, CH - 1); raw.push(h[r * CW + c]); } const sm = raw.map((_, i) => { let a = 0, n = 0; for (let k = -9; k <= 9; k++) if (raw[i + k] !== undefined) { a += raw[i + k]; n++; } return a / n; });
+for (const [S, dd, w] of [[L.ROAD.line, dRoad, 3.4], [L.LANE.line, dLane, 2.4]]) { const raw = []; const len = L.lengthOf(S); for (let s = 0; s <= len; s += 2) { const p = L.along(S, s), c = clamp(Math.round((p.x + 950) * 2 - .5), 0, CW - 1), r = clamp(Math.round((219 - p.y) * 2 - .5), 0, CH - 1); raw.push(h[r * CW + c]); } const sm = raw.map((_, i) => { let a = 0, n = 0; for (let k = -9; k <= 9; k++) if (raw[i + k] !== undefined) { a += raw[i + k]; n++; } return Math.max(2.55, a / n); /* never under the highest tide */ });
   for (let r = 0; r < CH; r++) for (let c = 0; c < CW; c++) { const q = r * CW + c; if (dd[q] < w + 6) { const n = near(S, xOf(c), yOf(r)), z = sm[Math.min(sm.length - 1, Math.round(n.s / 2))]; if (sd[q] > 0) h[q] = lerp(z, h[q], ss(w, w + 6, dd[q])); } } }
 /* the cutting for the steps up the red cliff: from the foot of the face to its brow, as far up the screen as the face is tall */
 const brow = { x: -700, y: 0, z: 0 }; for (let r = CH - 1; r >= 0; r--) { const y = yOf(r), z = h[r * CW + 500]; if (y > 160 && z > top(-700) + .6) { brow.y = y; brow.z = z; break; } } L.LANDING.brow = brow;
@@ -133,6 +133,7 @@ for (let r = 0; r < CH; r++) { const y = yOf(r); for (let c = 0; c < CW; c++) { 
   else if (west && blot(x, y, 24, 51) > .68) k = 'heath';
   else if (L.FIELDS.some(f => inside(f.poly, x + 1.5 * w, y + 1.5 * w))) k = 'grass';
   else k = woodAt(x, y) > .42 + .3 * (A - .5) ? 'woodsfloor' : !west && blot(x, y, 15, 52) > .72 ? 'heath' : 'grass';
+  { const t = LD.onPath(x, y) + .5 * (A - .5) + .25 * w; if (t < 0 && z > 2 && /grass|lawn|heath|woodsfloor|marram/.test(k)) k = t < -.35 || A > .45 ? 'dirt' : k; }
   const n = over(x, y); if (n && (z > .2 ? dryKind : wetKind).has(n[0]) && !(x > 190 && x < 226 && y > 205)) k = n[0];
   /* the Hen is bare rock to its top */ if ((k === 'sand' || k === 'silt') && Math.abs(x + 800) < 14 && Math.abs(y - 11) < 10) k = 'shelf';
   kind[q] = K[k]; } }

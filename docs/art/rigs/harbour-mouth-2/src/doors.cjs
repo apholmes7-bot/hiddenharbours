@@ -1,0 +1,6 @@
+'use strict';
+/* every door of the waiting room and the four shore houses, read off the outsides the rooms were laid to. at: region metres on the map, at the sill (the house is one standing
+   picture, so its depth counts .643 on the map); out: the way one steps out; stand: one metre out, where a person stands to open it */
+const L = require('./lines.cjs'), T = require('./terminal.cjs'), R = require('../rooms/plans.cjs'), P = require('../../cumberland-rooms-1/lib/plan.cjs'), OUT = { N: [0, 1], S: [0, -1], E: [1, 0], W: [-1, 0] }, NAME = { N: 'north', S: 'south', E: 'east', W: 'west' }, r2 = v => +v.toFixed(2);
+let D = null; const doors = () => D || (D = R.all.flatMap(b => { const at = b.id === 'waiting_room' ? T.toRegion(T.ROOM.at) : L.HOUSES[+b.id.slice(-1) - 1].at; return P.level(b, 'ground').openings.doors.filter(d => !d.shut).map((d, i) => { const ns = d.wall === 'N' || d.wall === 'S', e = ns ? d.c : d.at, n = ns ? d.at : d.c, o = OUT[d.wall], p = [r2(at[0] + e), r2(at[1] + n * .643)]; return { id: `door.hbm_${b.id}_${i + 1}`, of: b.record, onScreen: NAME[d.wall], at: p, out: o, stand: [r2(p[0] + o[0]), r2(p[1] + o[1])], width: d.clear || d.w }; }); }));
+module.exports = { doors };

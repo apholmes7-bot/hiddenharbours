@@ -59,7 +59,7 @@ const FISH = [
   { id: 'fishing.hbm_middle_gravel', name: 'the gravel inside the ferry’s loop', at: [-62, 44], r: [42, 24], bed: -4.6, kind: 'shingle', what: 'a gravel hump; she goes round it, never over it' },
   { id: 'fishing.hbm_eelgrass', name: 'the eelgrass off the beach', at: [215, 14], r: [60, 15], bed: -2.9, kind: 'eelgrass', what: 'eelgrass on sand along the quiet shore' },
   { id: 'fishing.hbm_soft_hole', name: 'the soft hole', at: [330, -186], r: [52, 20], bed: -5.8, kind: 'mud', what: 'soft mud south of the fairway, on the way in from the East Water' }];
-const BIGHT = { at: [536, 66], moorings: [[516, 62], [552, 76]], stage: { from: [483, 113], to: [497, 88] }, lamp: [484, 115] };
+const BIGHT = { at: [536, 66], moorings: [[516, 62], [552, 76]], stage: { from: [475.8, 118.6], to: [497, 88] }, lamp: [471.8, 114] };
 
 /* the neighbours in the shared world, middle and size. The East Water stays where it is and gives up its northern 40 m (see seams.json) */
 const ORIGIN = [1330, 279];

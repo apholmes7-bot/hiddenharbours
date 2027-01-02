@@ -4800,14 +4800,14 @@
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -597,
-     87
+     -595,
+     87.5
     ],
     "way": "small",
     "side": "stbd",
     "winter": "Spar",
     "what": "the west way",
-    "bed": -4.055
+    "bed": -3.988
    },
    {
     "id": "mark.hbm_east_1",
@@ -9125,24 +9125,24 @@
   "stillTexels": 991,
   "dryM2": {
    "spring_low": 168065.25,
-   "mean": 125118.75,
-   "spring_high": 104188.75
+   "mean": 125119,
+   "spring_high": 104740.75
   },
   "kindsM2": {
-   "grass": 67404.5,
-   "lawn": 3640.25,
-   "sand": 14066.25,
+   "grass": 67310.75,
+   "lawn": 3629,
+   "sand": 14030.5,
    "foreshore": 8946.75,
    "mud": 133850.25,
    "silt": 460135.25,
-   "ripple": 41497.5,
-   "shingle": 13432.5,
-   "dirt": 8397.5,
-   "heath": 7667.5,
-   "woodsfloor": 17117.25,
+   "ripple": 41497.25,
+   "shingle": 13423,
+   "dirt": 8700.25,
+   "heath": 7686.75,
+   "woodsfloor": 17080.5,
    "marsh": 649.25,
    "sedge": 247,
-   "marram": 4355.5,
+   "marram": 4220.75,
    "rockweed": 10144.5,
    "eelgrass": 8480.75,
    "talus": 1976.75,
@@ -9158,9 +9158,9 @@
    "file": "ground/HarbourMouthSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 3800 x 876, codes big-endian, filter 0, deflate 9",
    "decode": "height = -13 + 25 x code / 65535",
-   "fileBytes": 4349247,
-   "fileSha256": "3b4b4dcb14224db1c7a32e99d984ad1108e25e30841362100d13845c6dc6ba2f",
-   "pixelsSha256": "6669a23fca7664ad3d7bd21f0626fe4e69394babf12a73026c8e3d61f5c0c21e"
+   "fileBytes": 4348656,
+   "fileSha256": "f172471e2ee1121e8b7d32c3dae00fd74126029bda8711f83ec018d5e076f1e0",
+   "pixelsSha256": "a4bd5ae0711e296cf8cde8d4377e976d5e88be5acf6f8a3bf812df2ab0372c1b"
   },
   "still": {
    "file": "ground/HarbourMouthSeabed_StillTex_plan.png",
@@ -9174,17 +9174,17 @@
    "file": "ground/HarbourMouthSplatA.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = grass, marram, sand, shingle",
-   "fileBytes": 48334,
-   "fileSha256": "2f861e4058bbb81e190a5832400fae8a2fc9f8b313e4307b4004070422c5e3b9",
-   "pixelsSha256": "fe03c68369573754ef4cdf947ac16d8238009e4e9c442a2f08da438052b36f20"
+   "fileBytes": 48634,
+   "fileSha256": "c2e072db90e032916554d0265988d1b438e4321f036cb1b1644428c3599668c9",
+   "pixelsSha256": "d9f827be8524d0a1bd4cee8e2eccc1f8bec7a60aa049f929c5cda1144c62b09c"
   },
   "splatB": {
    "file": "ground/HarbourMouthSplatB.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = ripple, shelf, silt, dirt",
-   "fileBytes": 64964,
-   "fileSha256": "f99b1fd3582ae4ed083642b583cf549bde587cea68d342ff15c80e9c958ff02e",
-   "pixelsSha256": "6852ab3e8e07d99b6e2572a2a878e03b8ccb51e1dc9307f04ca54a628fac2d27"
+   "fileBytes": 65442,
+   "fileSha256": "6366a40dc84f4172c343daa100e8b4568e7efbf9a8a97f94318f1145e22ef1b4",
+   "pixelsSha256": "3f2f20be6610623a82a277f9cbd5e5b6e96751ea46e93a7473f5d072568ecd56"
   },
   "splatC": {
    "file": "ground/HarbourMouthSplatC.png",
@@ -9206,17 +9206,17 @@
    "file": "ground/HarbourMouthSplatE.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = eelgrass, irishmoss, lawn, mud",
-   "fileBytes": 34510,
-   "fileSha256": "510bbd811b20d6e9ec5b04c67a7c55c37cb6550a40a7ba8153f688ad06c2fc62",
-   "pixelsSha256": "66814cf2a3ce6a23ea4cb2d0a525c851073525bade65e92df1844497a8f2a410"
+   "fileBytes": 34545,
+   "fileSha256": "37f1ea57696bffcf87ea65e328f25a0e951bbbd4c467978c2915c1013f0d3af0",
+   "pixelsSha256": "38fbf04b6789b317044ca5f21850b11d570ebc22eda4aee9d56d4d171d27c70e"
   },
   "splatF": {
    "file": "ground/HarbourMouthSplatF.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = path, woodsfloor, heath, tilled",
-   "fileBytes": 20389,
-   "fileSha256": "aa0cd47352ae8444b4ff485586168b0bd5a2fcc6f411bfc1706a3987aa9dbd03",
-   "pixelsSha256": "fade8855effeb6a02d1d9044c39ed37c613f6cd1dc4ae790ed031ff671992c7c"
+   "fileBytes": 20431,
+   "fileSha256": "af39db1efafb21e03c5a731921756726cb699494929ea12a3aa035d0e0587825",
+   "pixelsSha256": "8a7f2bbe0fd9b6519a7350766a8ac16b2dcc12a2bd941f6aaf046122350825f2"
   }
  }
 }

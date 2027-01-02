@@ -236,7 +236,7 @@
 {"form":"slab","stone":"granite","variant":3,"mirror":false,"x":587.73,"y":91.46,"bed":-0.97},
 {"form":"slab","stone":"sandstone","variant":0,"mirror":false,"x":605.33,"y":90.97,"bed":-0.33},
 {"form":"cloven","stone":"granite","variant":2,"mirror":false,"x":598.39,"y":90.19,"bed":-0.52},
-{"form":"cobbles","stone":"granite","variant":2,"mirror":false,"x":464.44,"y":89.95,"bed":0.02},
+{"form":"cobbles","stone":"granite","variant":2,"mirror":false,"x":464.44,"y":89.95,"bed":0.05},
 {"form":"fin","stone":"granite","variant":0,"mirror":true,"x":610.31,"y":87.72,"bed":-0.94},
 {"form":"skerry","stone":"sandstone","variant":1,"mirror":true,"x":71.53,"y":80.83,"bed":-0.66},
 {"form":"slab","stone":"sandstone","variant":1,"mirror":true,"x":88.79,"y":78.58,"bed":-0.45},
