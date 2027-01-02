@@ -1,0 +1,10 @@
+'use strict';
+/* boats and ships of the fleet as sprites on the water, cut at the line they float on. Pivot: the hull's middle on the water */
+const K = require('../src/kits.cjs'), { Group } = require('../src/scene.cjs'), F = require('../ferry/assemble.cjs');
+const HULL = { cargo_ship: ['cargo-fleet-1/hull-rigs/cargoShipIsoRig.js', 'CargoShipIso', 3900], coastal_packet: ['cargo-fleet-1/hull-rigs/coastalPacketIsoRig.js', 'CoastalPacketIso', 2300], dory: ['doryIsoRig.js', 'DoryIso', 400] }, CUT = { lobster: ['lobsterBoatIsoRig.js', 'LobsterBoatIso', 1.0], cape: ['capeIslanderIsoRig.js', 'CapeIslanderIso', 1.0] };
+const ship = (k, heading, o = {}) => K.once(['hull', k, heading, JSON.stringify(o)].join(), () => { const [f, g, size] = HULL[k], R = K.once('hr' + k, () => K.room([f])[g]), m = R.matsFor(o.scheme || R.defaultScheme), G = new Group(size, Math.round(size * .8), size >> 1, Math.round(size * .5)); G.add(R.faceList({}).concat(R.doorFaces ? R.doorFaces(0) : []), { mats: m.MATS || m, heading, at: [0, 0, -(R.DWL || .11)] }); return G.drown(0).tidy().trim(); });
+/* the small boats' rigs give pictures only: cut on a straight line, so they are shown on west and east headings */
+const small = (k, heading, o = {}) => K.once(['small', k, heading, JSON.stringify(o)].join(), () => { const [f, g, dwl] = CUT[k], R = K.once('hr' + k, () => K.room([f])[g]), px = R.render(K.dirOf(heading / 45), o), s = K.crop(R.W, R.H, px.rgba || px, R.pivot.x, R.pivot.y), up = Math.round(dwl * .766 * 32), h = Math.min(s.h, s.py - up + 40); return { w: s.w, h, d: s.d.slice(0, h * s.w * 4), px: s.px, py: s.py - up }; });
+const ferry = o => K.once('ferrysea' + JSON.stringify(o), () => { const G = new Group(2300, 1900, 1150, 1000); F.board(G, o); return G.drown(0).tidy().trim(); });
+const gull = (heading = 90) => K.once('gull' + heading, () => { const R = K.room(['seagullIsoRig.js']).SeagullIso; let r = null; try { r = R.render(K.dirOf(heading / 45), {}); } catch (e) { r = null; } return r ? K.crop(R.W, R.H, r.rgba || r, R.pivot.x, R.pivot.y) : { w: 1, h: 1, d: new Uint8ClampedArray(4), px: 0, py: 0 }; });
+module.exports = { ship, small, ferry, gull };

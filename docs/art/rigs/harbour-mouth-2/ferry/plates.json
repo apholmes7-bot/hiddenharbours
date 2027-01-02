@@ -1,0 +1,74 @@
+{
+ "schema": "hidden-harbours/ferry-plates@1",
+ "rule": "Both ships carry blank plates. A name is laid on the board as a picture of its own, so it can be swapped. The names are the director's to choose.",
+ "board": {
+  "width_m": 3.2,
+  "height_m": 0.62,
+  "px": [
+   102,
+   15
+  ],
+  "letters": "capitals 5 blocks high, 2 px a block; at most 12 letters"
+ },
+ "places": [
+  {
+   "id": "port_bow",
+   "side": "port",
+   "y": 21.5,
+   "z": 4.61,
+   "on": "hull side",
+   "faces": "outboard"
+  },
+  {
+   "id": "port_stern",
+   "side": "port",
+   "y": -21.5,
+   "z": 4.61,
+   "on": "hull side",
+   "faces": "outboard"
+  },
+  {
+   "id": "starboard_bow",
+   "side": "starboard",
+   "y": 21.5,
+   "z": 4.61,
+   "on": "hull side",
+   "faces": "outboard"
+  },
+  {
+   "id": "starboard_stern",
+   "side": "starboard",
+   "y": -21.5,
+   "z": 4.61,
+   "on": "hull side",
+   "faces": "outboard"
+  }
+ ],
+ "paint": {
+  "island_ferry": {
+   "board": "house paint",
+   "edge": "black",
+   "letters": "black"
+  },
+  "island_ferry_2": {
+   "board": "dark slate",
+   "edge": "house paint",
+   "letters": "house paint"
+  }
+ },
+ "name_proposals": [
+  [
+   "EARLY TIDE",
+   "LATE TIDE"
+  ],
+  [
+   "LONG SWELL",
+   "SHORT SWELL"
+  ],
+  [
+   "SALT HAY",
+   "SWEET HAY"
+  ]
+ ],
+ "names_checked": "one plain web search found no ferry by any of the six; no ship register was searched"
+}
