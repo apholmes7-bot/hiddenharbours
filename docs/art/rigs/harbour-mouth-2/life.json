@@ -1,0 +1,300 @@
+{
+ "schema": "hidden-harbours/hbm-life@1",
+ "note": "proposals in the region’s own metres. Nobody is named: names, faces and words are the director’s. Hours are the game’s clock",
+ "region": {
+  "Id": "region.harbour_mouth",
+  "DisplayName": "Harbour Mouth",
+  "SceneName": "HarbourMouth",
+  "WorldOrigin": { "x": 1330, "y": 279 },
+  "WorldCenter": { "x": 0, "y": 0 },
+  "WorldSizeMeters": { "x": 1900, "y": 438 },
+  "SeabedPixelsPerMetre": 2,
+  "IsDeepHarbour": 1,
+  "HarbourDepthMeters": 8,
+  "TideMeanLevel": 0,
+  "TideAmplitude": 2.2,
+  "TidePhaseHours": 1,
+  "SwellShelter": {
+   "Cove": { "x": 528, "y": 72, "z": 90, "w": 70 },
+   "FeatherMeters": 32,
+   "why": "the bight lies quiet behind its hook; everywhere else the swell runs"
+  }
+ },
+ "stations": [
+  { "id": "station.hbm_ticket_booth", "at": [ 159, 131.6 ] },
+  { "id": "station.hbm_lane_foot", "at": [ 93.4, 131 ] },
+  { "id": "station.hbm_quay_edge", "at": [ 62.7, 140.2 ] },
+  { "id": "station.hbm_waiting_stove", "at": [ 77.4, 161.4 ] },
+  { "id": "station.hbm_bus_stop", "at": [ 134.4, 162.9 ] },
+  { "id": "station.hbm_house_1_door", "at": [ 246, 103.2 ] },
+  { "id": "station.hbm_house_1_line", "at": [ 262, 108 ] },
+  { "id": "station.hbm_house_2_door", "at": [ 276.6, 106.3 ] },
+  { "id": "station.hbm_house_2_chairs", "at": [ 268, 101.8 ] },
+  { "id": "station.hbm_house_3_door", "at": [ 304, 107.6 ] },
+  { "id": "station.hbm_house_3_cradle", "at": [ 298, 103 ] },
+  { "id": "station.hbm_house_4_door", "at": [ 399.4, 101.39 ] },
+  { "id": "station.hbm_house_4_chairs", "at": [ 404, 92.8 ] },
+  { "id": "station.hbm_hay_wagon", "at": [ 262.5, 148.2 ] },
+  { "id": "station.hbm_bight_stage", "at": [ 495.8, 90 ] },
+  { "id": "station.hbm_beach", "at": [ 326, 58.6 ] },
+  { "id": "station.hbm_weir_scow", "at": [ -522, 126 ] }
+ ],
+ "routines": [
+  {
+   "Id": "routine.hbm_ticket_seller",
+   "RegionId": "region.harbour_mouth",
+   "who": "sells tickets in the booth",
+   "lives": "shore house 1",
+   "entries": [
+    { "StartHour": 5, "StationId": "station.hbm_ticket_booth", "Why": "opens the lanes for the morning boat" },
+    { "StartHour": 7.5, "StationId": "station.hbm_house_1_door", "Why": "home once she has gone" },
+    { "StartHour": 10, "StationId": "station.hbm_house_1_line", "Why": "the wash" },
+    { "StartHour": 15.5, "StationId": "station.hbm_ticket_booth", "Why": "back for the evening boat" },
+    { "StartHour": 18.5, "StationId": "station.hbm_house_1_door", "Why": "home" }
+   ]
+  },
+  {
+   "Id": "routine.hbm_bus_driver",
+   "RegionId": "region.harbour_mouth",
+   "who": "drives the bus",
+   "lives": "shore house 2",
+   "entries": [
+    { "StartHour": 5.2, "StationId": "station.hbm_bus_stop", "Why": "first bus down" },
+    { "StartHour": 7.6, "StationId": "station.hbm_house_2_door", "Why": "home for breakfast" },
+    { "StartHour": 13, "StationId": "station.hbm_house_2_chairs", "Why": "sits out" },
+    { "StartHour": 16.8, "StationId": "station.hbm_bus_stop", "Why": "waits for the boat" },
+    { "StartHour": 19, "StationId": "station.hbm_house_2_door", "Why": "home" }
+   ]
+  },
+  {
+   "Id": "routine.hbm_lane_hand",
+   "RegionId": "region.harbour_mouth",
+   "who": "waves the cars aboard; keeps the weir besides",
+   "lives": "shore house 3",
+   "entries": [
+    { "StartHour": 5.4, "StationId": "station.hbm_lane_foot", "Why": "loads her" },
+    { "StartHour": 7.4, "StationId": "station.hbm_house_3_cradle", "Why": "at the boat" },
+    { "StartHour": 11, "StationId": "station.hbm_weir_scow", "Why": "dips the weir when the tide is low, May to August; otherwise at the cradle" },
+    { "StartHour": 16.9, "StationId": "station.hbm_lane_foot", "Why": "brings her off" },
+    { "StartHour": 18.6, "StationId": "station.hbm_house_3_door", "Why": "home" }
+   ]
+  },
+  {
+   "Id": "routine.hbm_old_pilot",
+   "RegionId": "region.harbour_mouth",
+   "who": "watches every ship and knows them all",
+   "lives": "shore house 4",
+   "entries": [
+    { "StartHour": 6.6, "StationId": "station.hbm_bight_stage", "Why": "sees her go out" },
+    { "StartHour": 9, "StationId": "station.hbm_house_4_chairs", "Why": "the morning’s ships" },
+    { "StartHour": 13.5, "StationId": "station.hbm_beach", "Why": "a walk" },
+    { "StartHour": 16.3, "StationId": "station.hbm_house_4_chairs", "Why": "sees her come in" },
+    { "StartHour": 20, "StationId": "station.hbm_house_4_door", "Why": "in" }
+   ]
+  }
+ ],
+ "gale": "in a gale and in fog everybody is at home or in the waiting room",
+ "parked": [
+  { "id": "vehicle.hbm_house_1_car", "form": "sedan4door, cream", "at": [ 254.4, 106 ], "heading": 180 },
+  { "id": "vehicle.hbm_house_2_truck", "form": "regular_long", "at": [ 283.4, 103 ], "heading": 180 },
+  { "id": "vehicle.hbm_house_3_car", "form": "suv4door, blue", "at": [ 312.8, 113 ], "heading": 0 },
+  { "id": "vehicle.hbm_bay_2", "form": "suv4door, maroon", "at": [ 130.8, 192.6 ], "heading": 180 },
+  { "id": "vehicle.hbm_bay_5", "form": "crew_short", "at": [ 139.2, 192.6 ], "heading": 180 }
+ ],
+ "birds": [
+  {
+   "Id": "birdhaunt.hbm_hen",
+   "name": "the Hen and its perch",
+   "RegionId": "region.harbour_mouth",
+   "Centre": [ -800, 11 ],
+   "HalfSize": [ 4, 4 ],
+   "Birds": [
+    { "SpeciesId": "bird.cormorant", "Capacity": 5, "Typical": 3, "not_in_the_game_yet": "drawn in docs/art/rigs/birds-2; needs its species first" }
+   ],
+   "why": "a roost: wings out to dry"
+  },
+  {
+   "Id": "birdhaunt.hbm_ledge",
+   "name": "the ledge",
+   "RegionId": "region.harbour_mouth",
+   "Centre": [ -450, -40 ],
+   "HalfSize": [ 24, 12 ],
+   "Birds": [
+    { "SpeciesId": "bird.herring_gull", "Capacity": 6, "Typical": 2 },
+    { "SpeciesId": "bird.cormorant", "Capacity": 3, "Typical": 1, "not_in_the_game_yet": "drawn in docs/art/rigs/birds-2; needs its species first" }
+   ],
+   "why": "HasTide: opens below -1.6"
+  },
+  {
+   "Id": "birdhaunt.hbm_weir",
+   "name": "the weir",
+   "RegionId": "region.harbour_mouth",
+   "Centre": [ -533, 120 ],
+   "HalfSize": [ 9, 9 ],
+   "Birds": [
+    { "SpeciesId": "bird.herring_gull", "Capacity": 8, "Typical": 3 }
+   ],
+   "why": "busy an hour each side of low water, May to August"
+  },
+  {
+   "Id": "birdhaunt.hbm_quay",
+   "name": "the terminal quay",
+   "RegionId": "region.harbour_mouth",
+   "Centre": [ 63, 131 ],
+   "HalfSize": [ 3, 20 ],
+   "Birds": [
+    { "SpeciesId": "bird.herring_gull", "Capacity": 4, "Typical": 2 }
+   ],
+   "why": "busiest when she comes in, from 16.5 to 18.5"
+  },
+  {
+   "Id": "birdhaunt.hbm_tide_line",
+   "name": "the tide line",
+   "RegionId": "region.harbour_mouth",
+   "Centre": [ -346, -84 ],
+   "HalfSize": [ 9, 6 ],
+   "Birds": [
+    { "SpeciesId": "bird.common_tern", "Capacity": 8, "Typical": 4, "not_in_the_game_yet": "drawn in docs/art/rigs/birds-2; needs its species first" }
+   ],
+   "why": "July to September, two hours each side of half tide; needs birds over fish"
+  },
+  {
+   "Id": "birdhaunt.hbm_beach",
+   "name": "the small beach",
+   "RegionId": "region.harbour_mouth",
+   "Centre": [ 335, 56 ],
+   "HalfSize": [ 30, 8 ],
+   "Birds": [
+    { "SpeciesId": "bird.sandpiper", "Capacity": 6, "Typical": 3, "not_in_the_game_yet": "drawn in docs/art/rigs/birds-2; needs its species first" }
+   ],
+   "why": "HasTide: opens below 0"
+  },
+  {
+   "Id": "birdhaunt.hbm_hook",
+   "name": "the point of the hook",
+   "RegionId": "region.harbour_mouth",
+   "Centre": [ 556, 30 ],
+   "HalfSize": [ 12, 8 ],
+   "Birds": [
+    { "SpeciesId": "bird.common_tern", "Capacity": 6, "Typical": 3, "not_in_the_game_yet": "drawn in docs/art/rigs/birds-2; needs its species first" }
+   ],
+   "why": "sits out high water"
+  }
+ ],
+ "seals": {
+  "Id": "haulout.harbour_mouth.ledge",
+  "RegionId": "region.harbour_mouth",
+  "rule": "watched and photographed only; they slip off when a boat comes within 18 m, or under power within 35",
+  "Spots": [
+   { "Id": "hbm_1", "At": [ -454, -41 ], "LieMetres": -1.87, "Facing": 2 },
+   { "Id": "hbm_2", "At": [ -450, -39.6 ], "LieMetres": -1.61, "Facing": 6 },
+   { "Id": "hbm_3", "At": [ -445.6, -38 ], "LieMetres": -1.83, "Facing": 3 },
+   { "Id": "hbm_4", "At": [ -452.6, -43.6 ], "LieMetres": -1.9, "Facing": 5 },
+   { "Id": "hbm_5", "At": [ -447.4, -42 ], "LieMetres": -1.76, "Facing": 1 }
+  ]
+ },
+ "porpoises": {
+  "Id": "swimplace.hbm_porpoise",
+  "RegionId": "region.harbour_mouth",
+  "rule": "watched and photographed only",
+  "Loop": [
+   [ -612, 2 ],
+   [ -606.16, -2.06 ],
+   [ -597.75, -4.75 ],
+   [ -588.47, -6.06 ],
+   [ -580, -6 ],
+   [ -571.97, -4.33 ],
+   [ -563.75, -1.13 ],
+   [ -556.66, 3.14 ],
+   [ -552, 8 ],
+   [ -550.07, 16.37 ],
+   [ -551.7, 26.07 ],
+   [ -556, 34 ],
+   [ -561.31, 38.14 ],
+   [ -568.5, 41.38 ],
+   [ -576.44, 43.42 ],
+   [ -584, 44 ],
+   [ -591.66, 42.97 ],
+   [ -599.75, 40.5 ],
+   [ -606.97, 36.78 ],
+   [ -612, 32 ],
+   [ -614.72, 25.25 ],
+   [ -615.75, 16.75 ],
+   [ -614.91, 8.38 ]
+  ],
+  "months": "April to September, calm mornings"
+ },
+ "pot_days": [
+  { "Id": "potday.hbm_1", "StringStart": [ -358, -181 ], "pots": [ [ -358, -181 ], [ -356, -170 ], [ -354, -159 ], [ -352, -148 ] ], "from": "St Peters", "rule": "not the player’s to haul" },
+  { "Id": "potday.hbm_2", "StringStart": [ -325, -178 ], "pots": [ [ -325, -178 ], [ -327, -167 ], [ -329, -156 ], [ -331, -145 ] ], "from": "St Peters", "rule": "not the player’s to haul" }
+ ],
+ "fishing": [
+  {
+   "Id": "fishing_ground.hbm_mussel_bank",
+   "Center": [ -640, 78 ],
+   "half_size": [ 34, 17 ],
+   "Bottom": "musselbed",
+   "bed": -3.21,
+   "water": { "spring_low": 1.01, "mean": 3.21, "spring_high": 5.41 },
+   "FishIds": [ "fish.winter_flounder", "fish.cunner" ],
+   "when": "the rising tide"
+  },
+  {
+   "Id": "fishing_ground.hbm_middle_gravel",
+   "Center": [ -62, 44 ],
+   "half_size": [ 42, 24 ],
+   "Bottom": "shingle",
+   "bed": -4.63,
+   "water": { "spring_low": 2.43, "mean": 4.63, "spring_high": 6.83 },
+   "FishIds": [ "fish.atlantic_cod", "fish.pollock", "fish.mackerel" ],
+   "when": "cod in the cold months, mackerel over it in summer"
+  },
+  {
+   "Id": "fishing_ground.hbm_soft_hole",
+   "Center": [ 330, -186 ],
+   "half_size": [ 52, 20 ],
+   "Bottom": "mud",
+   "bed": -5.7,
+   "water": { "spring_low": 3.5, "mean": 5.7, "spring_high": 7.9 },
+   "FishIds": [ "fish.winter_flounder" ],
+   "when": "spring to autumn"
+  },
+  {
+   "Id": "fishing_ground.hbm_eelgrass",
+   "Center": [ 215, 14 ],
+   "half_size": [ 60, 15 ],
+   "Bottom": "eelgrass",
+   "bed": -2.71,
+   "water": { "spring_low": 0.51, "mean": 2.71, "spring_high": 4.91 },
+   "FishIds": [ "fish.rainbow_smelt", "fish.atlantic_tomcod" ],
+   "when": "summer and autumn"
+  }
+ ],
+ "finds": [
+  { "id": "find.hbm_beach_1", "at": [ 305, 66 ], "what": "shell", "ground": 0.03 },
+  { "id": "find.hbm_beach_2", "at": [ 316, 63.5 ], "what": "glass_float", "ground": -0.21 },
+  { "id": "find.hbm_beach_3", "at": [ 327, 67.5 ], "what": "rope", "ground": 0.09 },
+  { "id": "find.hbm_beach_4", "at": [ 338, 62 ], "what": "shell", "ground": -0.2 },
+  { "id": "find.hbm_beach_5", "at": [ 349, 66.5 ], "what": "bottle", "ground": 0.21 },
+  { "id": "find.hbm_beach_6", "at": [ 359, 70 ], "what": "block", "ground": 0.64 },
+  { "id": "find.hbm_wreck_1", "at": [ 482.4, -14.6 ], "what": "block", "ground": -1.51 },
+  { "id": "find.hbm_wreck_2", "at": [ 488.6, -13.1 ], "what": "rope", "ground": -1.41 },
+  { "id": "find.hbm_wreck_3", "at": [ 493, -11.8 ], "what": "bottle", "ground": -1.23 },
+  { "id": "find.hbm_landing_1", "at": [ -712, 168 ], "what": "glass_float", "ground": 0.47 },
+  { "id": "find.hbm_landing_2", "at": [ -690, 165.6 ], "what": "shell", "ground": 1.61 }
+ ],
+ "night_walk": {
+  "Id": "night_walk.harbour_mouth",
+  "RegionId": "region.harbour_mouth",
+  "Ways": [
+   { "Id": "walk.hbm_terminal", "Lit": true, "Why": "the walk from the bus stop past the waiting room to the quay" },
+   { "Id": "walk.hbm_road", "Lit": true, "Why": "the road from the city’s edge to the gate and the lane" },
+   { "Id": "walk.hbm_lane", "Lit": true, "Why": "the lane past the four houses to the landing stage" },
+   { "Id": "walk.hbm_stage", "Lit": true, "Why": "the landing stage, lit at its foot" },
+   { "Id": "walk.hbm_cliff_steps", "Lit": true, "Why": "the top of the steps" },
+   { "Id": "walk.hbm_lots", "Lit": false, "Why": "the lots: nobody lives there yet" },
+   { "Id": "walk.hbm_beach", "Lit": false, "Why": "an empty beach stays dark" }
+  ]
+ },
+ "sounds": [ "the bell, louder as you come near: 250 m in still air, 400 m in fog", "the ferry’s horn at leaving and at the half circle", "the span’s chains", "halyards at the flagpole", "waves on shingle under the cliff" ]
+}

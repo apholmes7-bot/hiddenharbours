@@ -1,0 +1,1200 @@
+{
+ "about": "Pictures 32 px to the metre; pivot in pixels from the upper left is the building’s own ground point lifted by its floor. A strip is a partition that stands before whoever is behind it: it sorts at sortsAt metres up the screen. Plan files: house metres, as cumberland-rooms-1.",
+ "rooms": {
+  "HbmRoom_waiting_room": {
+   "building": "structure.hbm_waiting_room",
+   "storey": "ground",
+   "file": "rooms/sheets/HbmRoom_waiting_room.png",
+   "sha256": "8917e0273aea92a7255b5d41283c2b6ebe7cedb6b11728c9ca2c6289f2c0249d",
+   "size": [
+    580,
+    285
+   ],
+   "pivot": [
+    290,
+    179
+   ],
+   "strips": {
+    "file": "rooms/sheets/HbmRoom_waiting_room_parts.png",
+    "sha256": "e9a07bbf2708a8612087e0c7c446362d43425dbf9b26b45cb08a880a82a94f43",
+    "size": [
+     239,
+     83
+    ],
+    "pieces": [
+     {
+      "id": "part7",
+      "rect": [
+       0,
+       0,
+       4,
+       83
+      ],
+      "pivot": [
+       -30,
+       120
+      ],
+      "sortsAt": 1.8
+     },
+     {
+      "id": "part5",
+      "rect": [
+       5,
+       0,
+       4,
+       61
+      ],
+      "pivot": [
+       181,
+       120
+      ],
+      "sortsAt": 1.8
+     },
+     {
+      "id": "part6",
+      "rect": [
+       10,
+       0,
+       4,
+       61
+      ],
+      "pivot": [
+       79,
+       120
+      ],
+      "sortsAt": 1.8
+     },
+     {
+      "id": "part1",
+      "rect": [
+       15,
+       0,
+       15,
+       28
+      ],
+      "pivot": [
+       282,
+       63
+      ],
+      "sortsAt": 1.74
+     },
+     {
+      "id": "part2",
+      "rect": [
+       31,
+       0,
+       67,
+       28
+      ],
+      "pivot": [
+       238,
+       63
+      ],
+      "sortsAt": 1.74
+     },
+     {
+      "id": "part3",
+      "rect": [
+       99,
+       0,
+       112,
+       28
+      ],
+      "pivot": [
+       142,
+       63
+      ],
+      "sortsAt": 1.74
+     },
+     {
+      "id": "part4",
+      "rect": [
+       212,
+       0,
+       27,
+       28
+      ],
+      "pivot": [
+       -5,
+       63
+      ],
+      "sortsAt": 1.74
+     }
+    ]
+   },
+   "plan": "rooms/plan/waiting_room.plan.json"
+  },
+  "HbmRoom_shore_house_1": {
+   "building": "structure.hbm_shore_house_1",
+   "storey": "ground",
+   "file": "rooms/sheets/HbmRoom_shore_house_1.png",
+   "sha256": "f564037e7e78706f56250237ca64fe006d18f32dbb2281bc78002e72aaa366a9",
+   "size": [
+    356,
+    270
+   ],
+   "pivot": [
+    178,
+    178
+   ],
+   "strips": {
+    "file": "rooms/sheets/HbmRoom_shore_house_1_parts.png",
+    "sha256": "4cca316d3c48e8f6a9c1bc61e1e8c10445b98a55a53635a7679ecfc5677659b2",
+    "size": [
+     459,
+     90
+    ],
+    "pieces": [
+     {
+      "id": "stairRail",
+      "rect": [
+       0,
+       0,
+       122,
+       90
+      ],
+      "pivot": [
+       20,
+       147
+      ],
+      "sortsAt": 2.82
+     },
+     {
+      "id": "part3",
+      "rect": [
+       123,
+       0,
+       6,
+       70
+      ],
+      "pivot": [
+       -48,
+       47
+      ],
+      "sortsAt": -1.05
+     },
+     {
+      "id": "part2",
+      "rect": [
+       130,
+       0,
+       6,
+       53
+      ],
+      "pivot": [
+       -48,
+       -23
+      ],
+      "sortsAt": -3.8
+     },
+     {
+      "id": "part8",
+      "rect": [
+       137,
+       0,
+       6,
+       47
+      ],
+      "pivot": [
+       86,
+       100
+      ],
+      "sortsAt": 2.55
+     },
+     {
+      "id": "part5",
+      "rect": [
+       144,
+       0,
+       106,
+       28
+      ],
+      "pivot": [
+       170,
+       49
+      ],
+      "sortsAt": 1.04
+     },
+     {
+      "id": "part6",
+      "rect": [
+       251,
+       0,
+       81,
+       28
+      ],
+      "pivot": [
+       32,
+       49
+      ],
+      "sortsAt": 1.04
+     },
+     {
+      "id": "part4",
+      "rect": [
+       333,
+       0,
+       119,
+       25
+      ],
+      "pivot": [
+       -51,
+       48
+      ],
+      "sortsAt": 1.14
+     },
+     {
+      "id": "part7",
+      "rect": [
+       453,
+       0,
+       6,
+       8
+      ],
+      "pivot": [
+       86,
+       53
+      ],
+      "sortsAt": 1.1
+     }
+    ]
+   },
+   "plan": "rooms/plan/shore_house_1.plan.json"
+  },
+  "HbmRoom_shore_house_1_upper": {
+   "building": "structure.hbm_shore_house_1",
+   "storey": "upper",
+   "file": "rooms/sheets/HbmRoom_shore_house_1_upper.png",
+   "sha256": "d67f1a81bf2f2ba05d7620b7c519b6ae8facb400e3238406c9102a9aa4583d6e",
+   "size": [
+    356,
+    215
+   ],
+   "pivot": [
+    178,
+    130
+   ],
+   "strips": {
+    "file": "rooms/sheets/HbmRoom_shore_house_1_upper_parts.png",
+    "sha256": "2ceaffe77e0ebfb1398323dc1bfa1d1c6d1ef49026d536c0514976bed8760ad9",
+    "size": [
+     410,
+     130
+    ],
+    "pieces": [
+     {
+      "id": "part5",
+      "rect": [
+       0,
+       0,
+       4,
+       130
+      ],
+      "pivot": [
+       -4,
+       54
+      ],
+      "sortsAt": -3.8
+     },
+     {
+      "id": "part2",
+      "rect": [
+       5,
+       0,
+       79,
+       28
+      ],
+      "pivot": [
+       170,
+       59
+      ],
+      "sortsAt": 1.54
+     },
+     {
+      "id": "part3",
+      "rect": [
+       85,
+       0,
+       188,
+       28
+      ],
+      "pivot": [
+       62,
+       59
+      ],
+      "sortsAt": 1.54
+     },
+     {
+      "id": "part4",
+      "rect": [
+       274,
+       0,
+       15,
+       28
+      ],
+      "pivot": [
+       -155,
+       59
+      ],
+      "sortsAt": 1.54
+     },
+     {
+      "id": "rail1",
+      "rect": [
+       290,
+       0,
+       120,
+       24
+      ],
+      "pivot": [
+       18,
+       82
+      ],
+      "sortsAt": 2.8
+     }
+    ]
+   }
+  },
+  "HbmRoom_shore_house_2": {
+   "building": "structure.hbm_shore_house_2",
+   "storey": "ground",
+   "file": "rooms/sheets/HbmRoom_shore_house_2.png",
+   "sha256": "a293811212ec8ae37aed4055db02161042c0c00ccce5becac08beb0b23c57bf7",
+   "size": [
+    388,
+    244
+   ],
+   "pivot": [
+    194,
+    155
+   ],
+   "strips": {
+    "file": "rooms/sheets/HbmRoom_shore_house_2_parts.png",
+    "sha256": "8c13d5c1938aafa270cef9cbbf156f1ff1458dda5e1ac2082b93981c674e48a0",
+    "size": [
+     339,
+     71
+    ],
+    "pieces": [
+     {
+      "id": "part7",
+      "rect": [
+       0,
+       0,
+       6,
+       71
+      ],
+      "pivot": [
+       -58,
+       -9
+      ],
+      "sortsAt": -4
+     },
+     {
+      "id": "part8",
+      "rect": [
+       7,
+       0,
+       6,
+       57
+      ],
+      "pivot": [
+       -58,
+       48
+      ],
+      "sortsAt": -0.5
+     },
+     {
+      "id": "part4",
+      "rect": [
+       14,
+       0,
+       4,
+       54
+      ],
+      "pivot": [
+       98,
+       103
+      ],
+      "sortsAt": 1.3
+     },
+     {
+      "id": "part6",
+      "rect": [
+       19,
+       0,
+       6,
+       45
+      ],
+      "pivot": [
+       -74,
+       103
+      ],
+      "sortsAt": 2.8
+     },
+     {
+      "id": "part1",
+      "rect": [
+       26,
+       0,
+       58,
+       28
+      ],
+      "pivot": [
+       186,
+       53
+      ],
+      "sortsAt": 1.24
+     },
+     {
+      "id": "part2",
+      "rect": [
+       85,
+       0,
+       89,
+       28
+      ],
+      "pivot": [
+       99,
+       53
+      ],
+      "sortsAt": 1.24
+     },
+     {
+      "id": "part3",
+      "rect": [
+       175,
+       0,
+       157,
+       28
+      ],
+      "pivot": [
+       -29,
+       53
+      ],
+      "sortsAt": 1.24
+     },
+     {
+      "id": "part5",
+      "rect": [
+       333,
+       0,
+       6,
+       8
+      ],
+      "pivot": [
+       -74,
+       58
+      ],
+      "sortsAt": 1.3
+     }
+    ]
+   },
+   "plan": "rooms/plan/shore_house_2.plan.json"
+  },
+  "HbmRoom_shore_house_3": {
+   "building": "structure.hbm_shore_house_3",
+   "storey": "ground",
+   "file": "rooms/sheets/HbmRoom_shore_house_3.png",
+   "sha256": "b09eb877b0690af15fd68a8642209e22f6050d986e1ea9d069fd285b7b877b95",
+   "size": [
+    338,
+    354
+   ],
+   "pivot": [
+    169,
+    178
+   ],
+   "strips": {
+    "file": "rooms/sheets/HbmRoom_shore_house_3_parts.png",
+    "sha256": "e9d4877e81feaa6fa69055e2145570bc717d3dfac1a60846956ffbde42b8fa00",
+    "size": [
+     505,
+     90
+    ],
+    "pieces": [
+     {
+      "id": "stairRail",
+      "rect": [
+       0,
+       0,
+       106,
+       90
+      ],
+      "pivot": [
+       -25,
+       147
+      ],
+      "sortsAt": 2.82
+     },
+     {
+      "id": "part5",
+      "rect": [
+       107,
+       0,
+       5,
+       51
+      ],
+      "pivot": [
+       73,
+       99
+      ],
+      "sortsAt": 2.3
+     },
+     {
+      "id": "part2",
+      "rect": [
+       113,
+       0,
+       216,
+       29
+      ],
+      "pivot": [
+       160,
+       37
+      ],
+      "sortsAt": 0.44
+     },
+     {
+      "id": "part3",
+      "rect": [
+       330,
+       0,
+       69,
+       29
+      ],
+      "pivot": [
+       -91,
+       37
+      ],
+      "sortsAt": 0.44
+     },
+     {
+      "id": "part6",
+      "rect": [
+       400,
+       0,
+       49,
+       28
+      ],
+      "pivot": [
+       70,
+       -54
+      ],
+      "sortsAt": -3.96
+     },
+     {
+      "id": "part7",
+      "rect": [
+       450,
+       0,
+       49,
+       28
+      ],
+      "pivot": [
+       -21,
+       -54
+      ],
+      "sortsAt": -3.96
+     },
+     {
+      "id": "part4",
+      "rect": [
+       500,
+       0,
+       5,
+       14
+      ],
+      "pivot": [
+       73,
+       48
+      ],
+      "sortsAt": 0.5
+     }
+    ]
+   },
+   "plan": "rooms/plan/shore_house_3.plan.json"
+  },
+  "HbmRoom_shore_house_3_upper": {
+   "building": "structure.hbm_shore_house_3",
+   "storey": "upper",
+   "file": "rooms/sheets/HbmRoom_shore_house_3_upper.png",
+   "sha256": "f37ffbc6a0ff94e45d8412cf933f5e8ea7d83eb587ff2b2b85b78468a45d9adc",
+   "size": [
+    338,
+    215
+   ],
+   "pivot": [
+    169,
+    130
+   ],
+   "strips": {
+    "file": "rooms/sheets/HbmRoom_shore_house_3_upper_parts.png",
+    "sha256": "c38bf2b85d5d627ed923e821440da1f8acd48684fe73eb5646d473b96b63c193",
+    "size": [
+     374,
+     129
+    ],
+    "pieces": [
+     {
+      "id": "part5",
+      "rect": [
+       0,
+       0,
+       4,
+       129
+      ],
+      "pivot": [
+       -24,
+       53
+      ],
+      "sortsAt": -3.8
+     },
+     {
+      "id": "part2",
+      "rect": [
+       5,
+       0,
+       139,
+       28
+      ],
+      "pivot": [
+       160,
+       58
+      ],
+      "sortsAt": 1.49
+     },
+     {
+      "id": "part3",
+      "rect": [
+       145,
+       0,
+       29,
+       28
+      ],
+      "pivot": [
+       -8,
+       58
+      ],
+      "sortsAt": 1.49
+     },
+     {
+      "id": "part4",
+      "rect": [
+       175,
+       0,
+       94,
+       28
+      ],
+      "pivot": [
+       -66,
+       58
+      ],
+      "sortsAt": 1.49
+     },
+     {
+      "id": "rail1",
+      "rect": [
+       270,
+       0,
+       104,
+       24
+      ],
+      "pivot": [
+       -27,
+       82
+      ],
+      "sortsAt": 2.8
+     }
+    ]
+   }
+  },
+  "HbmRoom_shore_house_4": {
+   "building": "structure.hbm_shore_house_4",
+   "storey": "ground",
+   "file": "rooms/sheets/HbmRoom_shore_house_4.png",
+   "sha256": "309103283c48d9d9291134ccdad24f80f5d0d13f4cd12d22e84935a7b1f62d43",
+   "size": [
+    332,
+    288
+   ],
+   "pivot": [
+    214,
+    190
+   ],
+   "strips": {
+    "file": "rooms/sheets/HbmRoom_shore_house_4_parts.png",
+    "sha256": "0d21e71ee62f232d165e7db2ff8e9813228825849bb872caf2c41a9f2b91f9d1",
+    "size": [
+     364,
+     53
+    ],
+    "pieces": [
+     {
+      "id": "part8",
+      "rect": [
+       0,
+       0,
+       6,
+       53
+      ],
+      "pivot": [
+       115,
+       4
+      ],
+      "sortsAt": -2.35
+     },
+     {
+      "id": "part4",
+      "rect": [
+       7,
+       0,
+       4,
+       51
+      ],
+      "pivot": [
+       -17,
+       141
+      ],
+      "sortsAt": 3.3
+     },
+     {
+      "id": "part7",
+      "rect": [
+       12,
+       0,
+       6,
+       38
+      ],
+      "pivot": [
+       115,
+       -50
+      ],
+      "sortsAt": -4.4
+     },
+     {
+      "id": "part1",
+      "rect": [
+       19,
+       0,
+       71,
+       28
+      ],
+      "pivot": [
+       109,
+       94
+      ],
+      "sortsAt": 3.24
+     },
+     {
+      "id": "part5",
+      "rect": [
+       91,
+       0,
+       71,
+       28
+      ],
+      "pivot": [
+       109,
+       -10
+      ],
+      "sortsAt": -1.81
+     },
+     {
+      "id": "part2",
+      "rect": [
+       163,
+       0,
+       63,
+       28
+      ],
+      "pivot": [
+       10,
+       94
+      ],
+      "sortsAt": 3.24
+     },
+     {
+      "id": "part6",
+      "rect": [
+       227,
+       0,
+       109,
+       28
+      ],
+      "pivot": [
+       0,
+       -10
+      ],
+      "sortsAt": -1.81
+     },
+     {
+      "id": "part3",
+      "rect": [
+       337,
+       0,
+       27,
+       28
+      ],
+      "pivot": [
+       -82,
+       94
+      ],
+      "sortsAt": 3.24
+     }
+    ]
+   },
+   "plan": "rooms/plan/shore_house_4.plan.json"
+  }
+ },
+ "pieces": {
+  "rf_pew_E": {
+   "file": "rooms/pieces/rf_pew_E.png",
+   "sha256": "e2bf1ed5f63d224eb5a6aa6f42730b7623e5210c7e947897a196d1a3f371053e",
+   "size": [
+    19,
+    81
+   ],
+   "pivot": [
+    9,
+    52
+   ]
+  },
+  "rf_pew_W": {
+   "file": "rooms/pieces/rf_pew_W.png",
+   "sha256": "0d965a65104a3ca6d5cea5f1c2cd013889e0e68e6bbf1c659ec61e9aa33020b8",
+   "size": [
+    19,
+    81
+   ],
+   "pivot": [
+    10,
+    52
+   ]
+  },
+  "rf_pew_N": {
+   "file": "rooms/pieces/rf_pew_N.png",
+   "sha256": "8595c3615c37f0c8b64e87e096aab595aa71a933e3a1c9854785300f340c9ba5",
+   "size": [
+    88,
+    30
+   ],
+   "pivot": [
+    44,
+    24
+   ]
+  },
+  "rf_woodStack_87d16_S": {
+   "file": "rooms/pieces/rf_woodStack_87d16_S.png",
+   "sha256": "34898a1d999aeacab838ac5f6f1ccba2391317c1a8b8780f4d3ee78a19507020",
+   "size": [
+    34,
+    38
+   ],
+   "pivot": [
+    17,
+    32
+   ]
+  },
+  "rf_pew_S": {
+   "file": "rooms/pieces/rf_pew_S.png",
+   "sha256": "2271950eb4baeb2fb27663aa5b95dfb27f551c60ed448f7665bcac4bcd96760f",
+   "size": [
+    88,
+    37
+   ],
+   "pivot": [
+    44,
+    30
+   ]
+  },
+  "rf_luggageStand_N": {
+   "file": "rooms/pieces/rf_luggageStand_N.png",
+   "sha256": "dcb356135442c71fc79f4b51489b5bc602099eabe51c01e565d63516aa1cd6d4",
+   "size": [
+    36,
+    32
+   ],
+   "pivot": [
+    18,
+    26
+   ]
+  },
+  "rf_hatchCounter_S": {
+   "file": "rooms/pieces/rf_hatchCounter_S.png",
+   "sha256": "3677e0004bc2ea4ee1d539e25f0981282de5599030dbbd9261fcc1298651a4cf",
+   "size": [
+    86,
+    41
+   ],
+   "pivot": [
+    43,
+    35
+   ]
+  },
+  "rf_sinkRun_5f1ad_S": {
+   "file": "rooms/pieces/rf_sinkRun_5f1ad_S.png",
+   "sha256": "62089cf69310d7205d6e09de1d28d8346a82fe5f2b3f85a30787ddddc6cbb7e8",
+   "size": [
+    54,
+    39
+   ],
+   "pivot": [
+    27,
+    33
+   ]
+  },
+  "rf_basinRow_c3e35_S": {
+   "file": "rooms/pieces/rf_basinRow_c3e35_S.png",
+   "sha256": "42a77958193fd5b595df85949e27fb3f6bd720d161fd22649065c6dbff1e56f0",
+   "size": [
+    26,
+    56
+   ],
+   "pivot": [
+    13,
+    51
+   ]
+  },
+  "rf_shopShelf_S": {
+   "file": "rooms/pieces/rf_shopShelf_S.png",
+   "sha256": "ecc4037f765a0958079227b4435765b37e72aa4f4559e0e44c572444351343d2",
+   "size": [
+    68,
+    52
+   ],
+   "pivot": [
+    34,
+    47
+   ]
+  },
+  "rf_goods_c0965_S": {
+   "file": "rooms/pieces/rf_goods_c0965_S.png",
+   "sha256": "e6a630a1ab37c9588f0dff9cce6a04f3ed23ebbd1fab8f2307e4605950e77276",
+   "size": [
+    18,
+    10
+   ],
+   "pivot": [
+    9,
+    8
+   ]
+  },
+  "rf_sinkRun_0dec9_S": {
+   "file": "rooms/pieces/rf_sinkRun_0dec9_S.png",
+   "sha256": "01084ac095533c6366daa85b2b5eba6424e062ea323f371e8f11f1784ad7dd8e",
+   "size": [
+    44,
+    39
+   ],
+   "pivot": [
+    22,
+    33
+   ]
+  },
+  "rf_hearthBrick_96a03_S": {
+   "file": "rooms/pieces/rf_hearthBrick_96a03_S.png",
+   "sha256": "32c5c143ea9f92fb4413602eedefb17c913e21ce110f25aaae78d6bfaa079d89",
+   "size": [
+    62,
+    81
+   ],
+   "pivot": [
+    31,
+    71
+   ]
+  },
+  "rf_hearthBrick_96a03_S_lit": {
+   "file": "rooms/pieces/rf_hearthBrick_96a03_S_lit.png",
+   "sha256": "ec2a89b5220393aa6d0cd11527dab4da8066d64d018b1f0d307478ec5e55bd65",
+   "size": [
+    62,
+    81
+   ],
+   "pivot": [
+    31,
+    71
+   ]
+  },
+  "rf_sinkRun_b4798_S": {
+   "file": "rooms/pieces/rf_sinkRun_b4798_S.png",
+   "sha256": "4740e204746bdc8dd8955ff673ad0926cac7e53580d26c947c2aa0bbd45fd173",
+   "size": [
+    50,
+    39
+   ],
+   "pivot": [
+    25,
+    33
+   ]
+  },
+  "rf_basinRow_350b3_S": {
+   "file": "rooms/pieces/rf_basinRow_350b3_S.png",
+   "sha256": "60de71b5f6f10913dae6981c25efb3f870fadb5641bbd7c025e5f24d983e9d21",
+   "size": [
+    26,
+    35
+   ],
+   "pivot": [
+    13,
+    30
+   ]
+  },
+  "rf_hearthStone_41e4c_S": {
+   "file": "rooms/pieces/rf_hearthStone_41e4c_S.png",
+   "sha256": "4d23fae57778d0e7b115969d1dd29ba47fee51c2afb68e470a7f5bc9e409996d",
+   "size": [
+    68,
+    86
+   ],
+   "pivot": [
+    34,
+    76
+   ]
+  },
+  "rf_hearthStone_41e4c_S_lit": {
+   "file": "rooms/pieces/rf_hearthStone_41e4c_S_lit.png",
+   "sha256": "6ddd10b96b3eb6e2dc44916025748fa209e55e203e708c09ac8caffa66c9b4e9",
+   "size": [
+    68,
+    86
+   ],
+   "pivot": [
+    34,
+    76
+   ]
+  },
+  "rf_sinkRun_bf698_S": {
+   "file": "rooms/pieces/rf_sinkRun_bf698_S.png",
+   "sha256": "108f29fcf49766c0c212343d2618f3f2bf2b6593b42a74729043bddd1435b4ff",
+   "size": [
+    44,
+    39
+   ],
+   "pivot": [
+    22,
+    33
+   ]
+  },
+  "rf_castRange_393f3_E": {
+   "file": "rooms/pieces/rf_castRange_393f3_E.png",
+   "sha256": "e26cd3daafb12ab79091c6f0c20d28459b8e8443ac6d568f3f87793fee55d530",
+   "size": [
+    26,
+    70
+   ],
+   "pivot": [
+    13,
+    60
+   ]
+  },
+  "rf_castRange_393f3_E_lit": {
+   "file": "rooms/pieces/rf_castRange_393f3_E_lit.png",
+   "sha256": "e26cd3daafb12ab79091c6f0c20d28459b8e8443ac6d568f3f87793fee55d530",
+   "size": [
+    26,
+    70
+   ],
+   "pivot": [
+    13,
+    60
+   ]
+  },
+  "rf_wingChair_7f5f6_E": {
+   "file": "rooms/pieces/rf_wingChair_7f5f6_E.png",
+   "sha256": "e0ef2cb2795f85c52c426c87d7ec1cb70e7bfc479ffc893373c48f7bddd62b0c",
+   "size": [
+    29,
+    46
+   ],
+   "pivot": [
+    15,
+    37
+   ]
+  },
+  "rf_lowTable_E": {
+   "file": "rooms/pieces/rf_lowTable_E.png",
+   "sha256": "99758d434e026cded1979a9c86467546ffd9c62259b120647f803c7960a92ea1",
+   "size": [
+    22,
+    35
+   ],
+   "pivot": [
+    11,
+    23
+   ]
+  },
+  "rf_loungeSofa_39d99_S": {
+   "file": "rooms/pieces/rf_loungeSofa_39d99_S.png",
+   "sha256": "7b4bdb6a7e2fe4d25fa89845f826564f7ae3b98dec85f4261d45ffed0fe9f040",
+   "size": [
+    54,
+    43
+   ],
+   "pivot": [
+    27,
+    33
+   ]
+  },
+  "rf_chartTable_S": {
+   "file": "rooms/pieces/rf_chartTable_S.png",
+   "sha256": "5cb43a9454346daa9d56f7a1423873c33b1168d38d28a783ec9eab8b92eeaaae",
+   "size": [
+    60,
+    41
+   ],
+   "pivot": [
+    30,
+    33
+   ]
+  },
+  "rf_chartCabinet_E": {
+   "file": "rooms/pieces/rf_chartCabinet_E.png",
+   "sha256": "79491c07dcb053134291008d1838164468fb0a92792464c76453721ed75b5282",
+   "size": [
+    26,
+    59
+   ],
+   "pivot": [
+    13,
+    44
+   ]
+  },
+  "rf_radioDesk_N": {
+   "file": "rooms/pieces/rf_radioDesk_N.png",
+   "sha256": "9ebfe2993f3e5a92208e9b88bba9c50c315e1e774cae44616e4b379141c545e5",
+   "size": [
+    56,
+    39
+   ],
+   "pivot": [
+    28,
+    32
+   ]
+  },
+  "rf_radioDesk_N_lit": {
+   "file": "rooms/pieces/rf_radioDesk_N_lit.png",
+   "sha256": "9ebfe2993f3e5a92208e9b88bba9c50c315e1e774cae44616e4b379141c545e5",
+   "size": [
+    56,
+    39
+   ],
+   "pivot": [
+    28,
+    32
+   ]
+  },
+  "rf_sinkRun_a7e5b_S": {
+   "file": "rooms/pieces/rf_sinkRun_a7e5b_S.png",
+   "sha256": "f46b21b4c1c6406c368e71fca051a33d7e1b615c8d2cb28fc1eecda59a788667",
+   "size": [
+    44,
+    39
+   ],
+   "pivot": [
+    22,
+    33
+   ]
+  }
+ }
+}

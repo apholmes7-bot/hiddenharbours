@@ -1,0 +1,169 @@
+{
+ "schema": "hidden-harbours/ferry-lamps@1",
+ "kit": "boat-lamp-kit",
+ "rule": "one fitting at every lamp point of her walk file, its lens on the point. Running lights change ends when she does: `going +y` or `going -y`",
+ "lamps": [
+  { "id": "nav_port", "kind": "sidelightPort", "at": [ -2.62, 7, 14.3 ], "heading": 0, "when": "going +y", "colour": "red"
+  },
+  { "id": "nav_star", "kind": "sidelightStar", "at": [ 2.62, 7, 14.3 ], "heading": 0, "when": "going +y", "colour": "green"
+  },
+  { "id": "nav_stern", "kind": "lantern", "at": [ 0, -8.68, 14.26 ], "heading": 180, "when": "going +y", "colour": "white"
+  },
+  { "id": "nav_mast", "kind": "lantern", "at": [ 0, 0.16, 16.6 ], "heading": 0, "when": "going +y", "colour": "white"
+  },
+  { "id": "rev_port", "kind": "sidelightPort", "at": [ 2.62, -7, 14.3 ], "heading": 180, "when": "going -y", "colour": "red"
+  },
+  { "id": "rev_star", "kind": "sidelightStar", "at": [ -2.62, -7, 14.3 ], "heading": 180, "when": "going -y", "colour": "green"
+  },
+  { "id": "rev_stern", "kind": "lantern", "at": [ 0, 8.68, 14.26 ], "heading": 0, "when": "going -y", "colour": "white"
+  },
+  { "id": "rev_mast", "kind": "lantern", "at": [ 0, -0.16, 16.6 ], "heading": 180, "when": "going -y", "colour": "white"
+  },
+  { "id": "ramp_flood_1", "kind": "poleFlood", "at": [ -1.6, 8.68, 14.26 ], "heading": 0, "when": "at work", "colour": "warm", "reach": 16
+  },
+  { "id": "ramp_flood_2", "kind": "poleFlood", "at": [ 1.6, 8.68, 14.26 ], "heading": 0, "when": "at work", "colour": "warm", "reach": 16
+  },
+  { "id": "ramp_flood_3", "kind": "poleFlood", "at": [ -1.6, -8.68, 14.26 ], "heading": 180, "when": "at work", "colour": "warm", "reach": 16
+  },
+  { "id": "ramp_flood_4", "kind": "poleFlood", "at": [ 1.6, -8.68, 14.26 ], "heading": 180, "when": "at work", "colour": "warm", "reach": 16
+  },
+  { "id": "searchlight_1", "kind": "searchlight", "at": [ 1.5, 6.9, 14.6 ], "heading": 0, "when": "when asked", "colour": "warm", "reach": 60
+  },
+  { "id": "searchlight_2", "kind": "searchlight", "at": [ 1.5, -6.9, 14.6 ], "heading": 180, "when": "when asked", "colour": "warm", "reach": 60
+  },
+  { "id": "car_deck_1", "kind": "deckLight", "at": [ 0, -9, 8.75 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 9, "hung": true
+  },
+  { "id": "car_deck_2", "kind": "deckLight", "at": [ 0, -3, 8.75 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 9, "hung": true
+  },
+  { "id": "car_deck_3", "kind": "deckLight", "at": [ 0, 3, 8.75 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 9, "hung": true
+  },
+  { "id": "car_deck_4", "kind": "deckLight", "at": [ 0, 9, 8.75 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 9, "hung": true
+  },
+  { "id": "lounge_1", "kind": "deckLight", "at": [ 0, -6, 11.45 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 7, "hung": true, "inside": true
+  },
+  { "id": "lounge_2", "kind": "deckLight", "at": [ 0, -2, 11.45 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 7, "hung": true, "inside": true
+  },
+  { "id": "lounge_3", "kind": "deckLight", "at": [ 0, 2, 11.45 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 7, "hung": true, "inside": true
+  },
+  { "id": "lounge_4", "kind": "deckLight", "at": [ 0, 6, 11.45 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 7, "hung": true, "inside": true
+  },
+  { "id": "wheelhouse", "kind": "deckLight", "at": [ 0, 6.6, 13.99 ], "heading": 0, "when": "dim, dusk to dawn", "colour": "red", "reach": 3, "hung": true, "inside": true
+  },
+  { "id": "mess", "kind": "deckLight", "at": [ 3.5, -1.5, 3.8 ], "heading": 0, "when": "dusk to dawn", "colour": "warm", "reach": 6, "hung": true, "inside": true
+  }
+ ],
+ "festive": [
+  { "x": 0, "y": -0.704, "z": 15.351, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": -1.358, "z": 15.302, "colour": "red", "reach": 1.2
+  },
+  { "x": 0, "y": -2.013, "z": 15.253, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": -2.667, "z": 15.203, "colour": "green", "reach": 1.2
+  },
+  { "x": 0, "y": -3.321, "z": 15.154, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": -3.975, "z": 15.105, "colour": "amber", "reach": 1.2
+  },
+  { "x": 0, "y": -4.629, "z": 15.056, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": -5.283, "z": 15.007, "colour": "red", "reach": 1.2
+  },
+  { "x": 0, "y": -5.937, "z": 14.958, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": -6.592, "z": 14.908, "colour": "green", "reach": 1.2
+  },
+  { "x": 0, "y": -7.246, "z": 14.859, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": 0.704, "z": 15.351, "colour": "amber", "reach": 1.2
+  },
+  { "x": 0, "y": 1.358, "z": 15.302, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": 2.013, "z": 15.253, "colour": "red", "reach": 1.2
+  },
+  { "x": 0, "y": 2.667, "z": 15.203, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": 3.321, "z": 15.154, "colour": "green", "reach": 1.2
+  },
+  { "x": 0, "y": 3.975, "z": 15.105, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": 4.629, "z": 15.056, "colour": "amber", "reach": 1.2
+  },
+  { "x": 0, "y": 5.283, "z": 15.007, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": 5.938, "z": 14.958, "colour": "red", "reach": 1.2
+  },
+  { "x": 0, "y": 6.592, "z": 14.908, "colour": "warm", "reach": 1.2
+  },
+  { "x": 0, "y": 7.246, "z": 14.859, "colour": "green", "reach": 1.2
+  },
+  { "x": -7.3, "y": -12.4, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": -10.85, "z": 9.98, "colour": "amber", "reach": 1.2
+  },
+  { "x": -7.3, "y": -9.3, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": -7.75, "z": 9.98, "colour": "red", "reach": 1.2
+  },
+  { "x": -7.3, "y": -6.2, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": -4.65, "z": 9.98, "colour": "green", "reach": 1.2
+  },
+  { "x": -7.3, "y": -3.1, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": -1.55, "z": 9.98, "colour": "amber", "reach": 1.2
+  },
+  { "x": -7.3, "y": 0, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": 1.55, "z": 9.98, "colour": "red", "reach": 1.2
+  },
+  { "x": -7.3, "y": 3.1, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": 4.65, "z": 9.98, "colour": "green", "reach": 1.2
+  },
+  { "x": -7.3, "y": 6.2, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": 7.75, "z": 9.98, "colour": "amber", "reach": 1.2
+  },
+  { "x": -7.3, "y": 9.3, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": -7.3, "y": 10.85, "z": 9.98, "colour": "red", "reach": 1.2
+  },
+  { "x": -7.3, "y": 12.4, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": -12.4, "z": 9.98, "colour": "green", "reach": 1.2
+  },
+  { "x": 7.3, "y": -10.85, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": -9.3, "z": 9.98, "colour": "amber", "reach": 1.2
+  },
+  { "x": 7.3, "y": -7.75, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": -6.2, "z": 9.98, "colour": "red", "reach": 1.2
+  },
+  { "x": 7.3, "y": -4.65, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": -3.1, "z": 9.98, "colour": "green", "reach": 1.2
+  },
+  { "x": 7.3, "y": -1.55, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": 0, "z": 9.98, "colour": "amber", "reach": 1.2
+  },
+  { "x": 7.3, "y": 1.55, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": 3.1, "z": 9.98, "colour": "red", "reach": 1.2
+  },
+  { "x": 7.3, "y": 4.65, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": 6.2, "z": 9.98, "colour": "green", "reach": 1.2
+  },
+  { "x": 7.3, "y": 7.75, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": 9.3, "z": 9.98, "colour": "amber", "reach": 1.2
+  },
+  { "x": 7.3, "y": 10.85, "z": 9.98, "colour": "warm", "reach": 1.2
+  },
+  { "x": 7.3, "y": 12.4, "z": 9.98, "colour": "red", "reach": 1.2
+  }
+ ]
+}
