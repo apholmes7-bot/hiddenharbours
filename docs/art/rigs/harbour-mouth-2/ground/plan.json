@@ -5802,14 +5802,43 @@
    "id": "path.hbm_beach",
    "name": "the way to the beach",
    "cls": "footpath",
+   "width": 1.3,
    "pts": [
     [
      330,
      98
     ],
     [
+     330.54,
+     96.06
+    ],
+    [
+     331.31,
+     93.31
+    ],
+    [
+     332.21,
+     90.13
+    ],
+    [
+     333.14,
+     86.9
+    ],
+    [
      334,
      84
+    ],
+    [
+     335.09,
+     80.58
+    ],
+    [
+     336.25,
+     77.13
+    ],
+    [
+     337.28,
+     74.11
     ],
     [
      338,
@@ -5819,20 +5848,301 @@
   },
   {
    "id": "path.hbm_cliff_steps",
-   "name": "the steps up the cliff",
+   "name": "from the steps up the cliff to the city’s edge",
    "cls": "footpath",
+   "width": 1.2,
    "pts": [
     [
      -700,
      168
     ],
     [
+     -699.86,
+     169.99
+    ],
+    [
+     -699.56,
+     172.85
+    ],
+    [
+     -699.25,
+     176.19
+    ],
+    [
+     -699.11,
+     179.59
+    ],
+    [
+     -699.31,
+     182.66
+    ],
+    [
      -700,
      185
     ],
     [
+     -702.16,
+     186.88
+    ],
+    [
+     -705.25,
+     187.69
+    ],
+    [
+     -708.72,
+     188.4
+    ],
+    [
      -712,
      190
+    ],
+    [
+     -713.98,
+     191.8
+    ],
+    [
+     -715.93,
+     193.96
+    ],
+    [
+     -717.88,
+     196.38
+    ],
+    [
+     -719.85,
+     198.93
+    ],
+    [
+     -721.88,
+     201.5
+    ],
+    [
+     -724,
+     204
+    ],
+    [
+     -726.02,
+     206.22
+    ],
+    [
+     -728.26,
+     208.65
+    ],
+    [
+     -730.59,
+     211.15
+    ],
+    [
+     -732.87,
+     213.57
+    ],
+    [
+     -734.96,
+     215.78
+    ],
+    [
+     -736.72,
+     217.64
+    ],
+    [
+     -738,
+     219
+    ]
+   ]
+  },
+  {
+   "id": "path.hbm_bight_lot",
+   "name": "the cart track round the bight",
+   "cls": "track",
+   "width": 2.3,
+   "pts": [
+    [
+     473.4,
+     120.6
+    ],
+    [
+     474.84,
+     122.37
+    ],
+    [
+     477.01,
+     124.9
+    ],
+    [
+     480,
+     127.5
+    ],
+    [
+     482.28,
+     128.99
+    ],
+    [
+     484.92,
+     130.55
+    ],
+    [
+     487.83,
+     132.11
+    ],
+    [
+     490.89,
+     133.61
+    ],
+    [
+     494,
+     135
+    ],
+    [
+     496.67,
+     136.07
+    ],
+    [
+     499.48,
+     137.09
+    ],
+    [
+     502.38,
+     138.06
+    ],
+    [
+     505.3,
+     138.97
+    ],
+    [
+     508.19,
+     139.82
+    ],
+    [
+     511,
+     140.6
+    ],
+    [
+     514.3,
+     141.44
+    ],
+    [
+     517.57,
+     142.17
+    ],
+    [
+     520.79,
+     142.82
+    ],
+    [
+     523.94,
+     143.42
+    ],
+    [
+     527,
+     144
+    ],
+    [
+     529.91,
+     144.55
+    ],
+    [
+     532.7,
+     145.05
+    ],
+    [
+     535.42,
+     145.51
+    ],
+    [
+     538.17,
+     145.96
+    ],
+    [
+     541,
+     146.4
+    ],
+    [
+     544.18,
+     146.87
+    ],
+    [
+     547.65,
+     147.36
+    ],
+    [
+     551.03,
+     147.83
+    ],
+    [
+     553.94,
+     148.22
+    ],
+    [
+     556,
+     148.5
+    ]
+   ]
+  },
+  {
+   "id": "path.hbm_wood_lot",
+   "name": "the track off the road",
+   "cls": "track",
+   "width": 2.3,
+   "pts": [
+    [
+     199.4,
+     201
+    ],
+    [
+     201.58,
+     200.87
+    ],
+    [
+     204.71,
+     200.68
+    ],
+    [
+     208,
+     200.4
+    ],
+    [
+     211.23,
+     199.9
+    ],
+    [
+     214.61,
+     199.32
+    ],
+    [
+     218,
+     199
+    ],
+    [
+     221.7,
+     199.19
+    ],
+    [
+     225.41,
+     199.65
+    ],
+    [
+     228,
+     200
+    ]
+   ]
+  },
+  {
+   "id": "path.hbm_lane_lot",
+   "name": "the gap in the verge",
+   "cls": "track",
+   "width": 2.3,
+   "pts": [
+    [
+     371,
+     97
+    ],
+    [
+     371.5,
+     99.5
+    ],
+    [
+     372,
+     102
     ]
    ]
   }
@@ -5904,7 +6214,7 @@
   }
  ],
  "lots": {
-  "rule": "at is the middle of the footprint; faces is the side its door looks to; true footprints, rooms later",
+  "rule": "at is the middle of the footprint; faces is the side its door looks to; true footprints; the houses’ doors, rooms and what they block stand in ../plan.json",
   "shore": [
    {
     "id": "lot.hbm_shore_house_1",
@@ -9001,10 +9311,10 @@
    {
     "id": "keyscene.hbm_terminal",
     "box": [
-     44,
-     100,
-     184,
-     204
+     6,
+     92,
+     206,
+     196
     ]
    },
    {
@@ -9125,24 +9435,24 @@
   "stillTexels": 991,
   "dryM2": {
    "spring_low": 168065.25,
-   "mean": 125119,
-   "spring_high": 104740.75
+   "mean": 125119.5,
+   "spring_high": 104802.5
   },
   "kindsM2": {
-   "grass": 67310.75,
+   "grass": 67325.75,
    "lawn": 3629,
-   "sand": 14030.5,
+   "sand": 13981.25,
    "foreshore": 8946.75,
    "mud": 133850.25,
    "silt": 460135.25,
-   "ripple": 41497.25,
-   "shingle": 13423,
-   "dirt": 8700.25,
+   "ripple": 41496.75,
+   "shingle": 13422,
+   "dirt": 8745.75,
    "heath": 7686.75,
    "woodsfloor": 17080.5,
    "marsh": 649.25,
    "sedge": 247,
-   "marram": 4220.75,
+   "marram": 4211,
    "rockweed": 10144.5,
    "eelgrass": 8480.75,
    "talus": 1976.75,
@@ -9158,9 +9468,9 @@
    "file": "ground/HarbourMouthSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 3800 x 876, codes big-endian, filter 0, deflate 9",
    "decode": "height = -13 + 25 x code / 65535",
-   "fileBytes": 4348656,
-   "fileSha256": "f172471e2ee1121e8b7d32c3dae00fd74126029bda8711f83ec018d5e076f1e0",
-   "pixelsSha256": "a4bd5ae0711e296cf8cde8d4377e976d5e88be5acf6f8a3bf812df2ab0372c1b"
+   "fileBytes": 4347617,
+   "fileSha256": "6e4c7e13f8a3a2ec80f9f901af0ed2e83712401a01215785a204b4496e49e64a",
+   "pixelsSha256": "d443db2acb0d5a89e19e95acc8f9aeca0c38224f8a44441a1ff98e11b27da419"
   },
   "still": {
    "file": "ground/HarbourMouthSeabed_StillTex_plan.png",
@@ -9174,17 +9484,17 @@
    "file": "ground/HarbourMouthSplatA.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = grass, marram, sand, shingle",
-   "fileBytes": 48634,
-   "fileSha256": "c2e072db90e032916554d0265988d1b438e4321f036cb1b1644428c3599668c9",
-   "pixelsSha256": "d9f827be8524d0a1bd4cee8e2eccc1f8bec7a60aa049f929c5cda1144c62b09c"
+   "fileBytes": 48422,
+   "fileSha256": "65e02b7bb1b8eca4f56a3644a4c204a7512513c9e44009e186d9dc6723ffe6fe",
+   "pixelsSha256": "9e3f857bbe6bfc95a6d90f9e89a380c87ca990426d829a8bc4882ff433862f1e"
   },
   "splatB": {
    "file": "ground/HarbourMouthSplatB.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = ripple, shelf, silt, dirt",
-   "fileBytes": 65442,
-   "fileSha256": "6366a40dc84f4172c343daa100e8b4568e7efbf9a8a97f94318f1145e22ef1b4",
-   "pixelsSha256": "3f2f20be6610623a82a277f9cbd5e5b6e96751ea46e93a7473f5d072568ecd56"
+   "fileBytes": 65443,
+   "fileSha256": "89ff25c233cc75509a8f5681d4462d5518d21b7c3fd7ec0f18ae007bde00e699",
+   "pixelsSha256": "580d82c4232a740665c1c76682b2766b31d6db8167860ee2bd9b67592378bf19"
   },
   "splatC": {
    "file": "ground/HarbourMouthSplatC.png",

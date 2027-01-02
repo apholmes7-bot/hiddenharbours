@@ -76,6 +76,7 @@ for (let r = 0; r < CH; r++) { const y = yOf(r); for (let c = 0; c < CW; c++) { 
   if (dShip[q] < 86) z = smin(z, L.SHIP.bed - .1 + wander(x, y, dShip[q] - L.SHIP.half - 1) / (L.SHIP.side - 1.2), 1.1), z = Math.max(z, L.SHIP.bed - .1);
   if (dFerry[q] < 76 && d <= 2) z = smin(z, L.FERRY.bed - .1 + wander(x, y, dFerry[q] - L.FERRY.half - 1) / (L.FERRY.side - 1.2), 1.1), z = Math.max(z, L.FERRY.bed - .1);
   if (x < 60 && x > -110 && y > 60) { const [a, b, u, v] = L.BERTH.pocket, e = Math.hypot(Math.max(a - x, x - u, 0), Math.max(b - y, y - v, 0)); if (d <= 0) z = Math.min(z, L.FERRY.bed - .1 + Math.max(0, e - .5) / L.BERTH.side); }
+  if (x > 59 && x < 190 && y > 88 && yardIn(x, y) > 0) z = 3.4; // the quay is level to its very edge: no dug way bites into it
   h[q] = z; } }
 /* the road and lane: level across, on a bed smoothed along their length */
 for (const [S, dd, w] of [[L.ROAD.line, dRoad, 3.4], [L.LANE.line, dLane, 2.4]]) { const raw = []; const len = L.lengthOf(S); for (let s = 0; s <= len; s += 2) { const p = L.along(S, s), c = clamp(Math.round((p.x + 950) * 2 - .5), 0, CW - 1), r = clamp(Math.round((219 - p.y) * 2 - .5), 0, CH - 1); raw.push(h[r * CW + c]); } const sm = raw.map((_, i) => { let a = 0, n = 0; for (let k = -9; k <= 9; k++) if (raw[i + k] !== undefined) { a += raw[i + k]; n++; } return Math.max(2.55, a / n); /* never under the highest tide */ });
