@@ -1,0 +1,1378 @@
+fileFormatVersion: 2
+guid: f38ade45607072345a4f82f59a36a70a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8196373438984394059
+    second: Hand_idle_0
+  - first:
+      213: 4512393518715657235
+    second: Hand_idle_1
+  - first:
+      213: 4194156155398045035
+    second: Hand_idle_2
+  - first:
+      213: -2942408594165451204
+    second: Hand_idle_3
+  - first:
+      213: -3092493512960167204
+    second: Hand_idle_4
+  - first:
+      213: -448681205168887762
+    second: Hand_idle_5
+  - first:
+      213: 3520580927267306779
+    second: Hand_idle_6
+  - first:
+      213: 8649617402655466280
+    second: Hand_idle_7
+  - first:
+      213: 4831050410881661104
+    second: Hand_idle_8
+  - first:
+      213: -5312962797460114192
+    second: Hand_idle_9
+  - first:
+      213: 2220999252130794359
+    second: Hand_idle_10
+  - first:
+      213: -3743758695009792540
+    second: Hand_idle_11
+  - first:
+      213: 4150606022327516390
+    second: Hand_idle_12
+  - first:
+      213: -8742300151080409831
+    second: Hand_idle_13
+  - first:
+      213: -4711767440569619261
+    second: Hand_idle_14
+  - first:
+      213: -1334804608960302025
+    second: Hand_idle_15
+  - first:
+      213: -3924051218668787937
+    second: Hand_idle_16
+  - first:
+      213: 5913803915937148929
+    second: Hand_idle_17
+  - first:
+      213: -4943794149968330707
+    second: Hand_idle_18
+  - first:
+      213: 5862362240481936307
+    second: Hand_idle_19
+  - first:
+      213: -671713725298164803
+    second: Hand_idle_20
+  - first:
+      213: 4871050477520622450
+    second: Hand_idle_21
+  - first:
+      213: 3577656510064123511
+    second: Hand_idle_22
+  - first:
+      213: 3644494383802994344
+    second: Hand_idle_23
+  - first:
+      213: 4913125201382404297
+    second: Hand_idle_24
+  - first:
+      213: -7480759854069737509
+    second: Hand_idle_25
+  - first:
+      213: 343064051299382945
+    second: Hand_idle_26
+  - first:
+      213: -8173482444264043409
+    second: Hand_idle_27
+  - first:
+      213: 3157872074456137661
+    second: Hand_idle_28
+  - first:
+      213: 3664058194148365333
+    second: Hand_idle_29
+  - first:
+      213: -3176779240694851946
+    second: Hand_idle_30
+  - first:
+      213: -456159622403381236
+    second: Hand_idle_31
+  - first:
+      213: 5990871209087219796
+    second: Hand_idle_32
+  - first:
+      213: -5792517014649263861
+    second: Hand_idle_33
+  - first:
+      213: -632344030239826904
+    second: Hand_idle_34
+  - first:
+      213: -6271554641088751232
+    second: Hand_idle_35
+  - first:
+      213: -2079594827516644276
+    second: Hand_idle_36
+  - first:
+      213: 6315678693109394775
+    second: Hand_idle_37
+  - first:
+      213: -9063798299761577261
+    second: Hand_idle_38
+  - first:
+      213: 929866596316901421
+    second: Hand_idle_39
+  - first:
+      213: -9172896127065491681
+    second: Hand_idle_40
+  - first:
+      213: -5059609657858985352
+    second: Hand_idle_41
+  - first:
+      213: -2235531769772712048
+    second: Hand_idle_42
+  - first:
+      213: -4465170925015148575
+    second: Hand_idle_43
+  - first:
+      213: 6387872827461147867
+    second: Hand_idle_44
+  - first:
+      213: -4453926986617400039
+    second: Hand_idle_45
+  - first:
+      213: 4620487054090579164
+    second: Hand_idle_46
+  - first:
+      213: -5849325794026386889
+    second: Hand_idle_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hand_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 350
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba63e298c1a04e80800000000000000
+      internalID: -8196373438984394059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_1
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 350
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c52d16ffd3f9e30800000000000000
+      internalID: 4512393518715657235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_2
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 350
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6db40f3dc2a43a30800000000000000
+      internalID: 4194156155398045035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_3
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 350
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3636b029f67a27d0800000000000000
+      internalID: -2942408594165451204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_4
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 350
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd23fc1e8814515d0800000000000000
+      internalID: -3092493512960167204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_5
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 350
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28a38432d6f5c9f0800000000000000
+      internalID: -448681205168887762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d78c453bd9bd030800000000000000
+      internalID: 3520580927267306779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_7
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 300
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823e058333d990870800000000000000
+      internalID: 8649617402655466280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_8
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 300
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b83b90b0c65b0340800000000000000
+      internalID: 4831050410881661104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_9
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 300
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f436882c709446b0800000000000000
+      internalID: -5312962797460114192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_10
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 300
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b0aad6d0392de10800000000000000
+      internalID: 2220999252130794359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_11
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 300
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed492b5d4f7b0cc0800000000000000
+      internalID: -3743758695009792540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 250
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecbd6bbf2ae99930800000000000000
+      internalID: 4150606022327516390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_13
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 250
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915220fc45c1da680800000000000000
+      internalID: -8742300151080409831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_14
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 250
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cca8901a707c9eb0800000000000000
+      internalID: -4711767440569619261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_15
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 250
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734fd5eb742d97de0800000000000000
+      internalID: -1334804608960302025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_16
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 250
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17eec60538fa89c0800000000000000
+      internalID: -3924051218668787937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_17
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 250
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1007fb0345d021250800000000000000
+      internalID: 5913803915937148929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20cb78f96d146bb0800000000000000
+      internalID: -4943794149968330707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_19
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 200
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3c698c56b4b5150800000000000000
+      internalID: 5862362240481936307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_20
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 200
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb39dcfce79da6f0800000000000000
+      internalID: -671713725298164803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_21
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 200
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2731d93f992799340800000000000000
+      internalID: 4871050477520622450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_22
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 200
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e5cb204a366a130800000000000000
+      internalID: 3577656510064123511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_23
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 200
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aecb7c2558d39230800000000000000
+      internalID: 3644494383802994344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 150
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0fa6df65dee2440800000000000000
+      internalID: 4913125201382404297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_25
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 150
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd79b282c800f2890800000000000000
+      internalID: -7480759854069737509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_26
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 150
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6f7e0efeec2c400800000000000000
+      internalID: 343064051299382945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_27
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 150
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c00cb9505f19e80800000000000000
+      internalID: -8173482444264043409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_28
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 150
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf751cabe303db20800000000000000
+      internalID: 3157872074456137661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_29
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 150
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 514929ab38959d230800000000000000
+      internalID: 3664058194148365333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6965c84ac10d9e3d0800000000000000
+      internalID: -3176779240694851946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_31
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 100
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0825c18d356ba9f0800000000000000
+      internalID: -456159622403381236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_32
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 100
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45832c8af99d32350800000000000000
+      internalID: 5990871209087219796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_33
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 100
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09ac6a1778dc9fa0800000000000000
+      internalID: -5792517014649263861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_34
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 100
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c57bd64767937f0800000000000000
+      internalID: -632344030239826904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_35
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 100
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089d3743846f6f8a0800000000000000
+      internalID: -6271554641088751232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 50
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c447125c58bc323e0800000000000000
+      internalID: -2079594827516644276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_37
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 50
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75de94a3f4cc5a750800000000000000
+      internalID: 6315678693109394775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_38
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 50
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2fbeae77be63280800000000000000
+      internalID: -9063798299761577261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_39
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 50
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2078f12ebc87ec00800000000000000
+      internalID: 929866596316901421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_40
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 50
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1774b0929353b080800000000000000
+      internalID: -9172896127065491681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_41
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 50
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 872fd29b2d7a8c9b0800000000000000
+      internalID: -5059609657858985352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fd89223bbc9f0e0800000000000000
+      internalID: -2235531769772712048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_43
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7d11183b68802c0800000000000000
+      internalID: -4465170925015148575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_44
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 0
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc113ffd7846a850800000000000000
+      internalID: 6387872827461147867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_45
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 0
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 915d42be0097032c0800000000000000
+      internalID: -4453926986617400039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_46
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc2c5cce744f1040800000000000000
+      internalID: 4620487054090579164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hand_idle_47
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 18
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a078f6e2503dea0800000000000000
+      internalID: -5849325794026386889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: de845077db9954a4b883116108f3a496
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hand_idle_0: -8196373438984394059
+      Hand_idle_1: 4512393518715657235
+      Hand_idle_10: 2220999252130794359
+      Hand_idle_11: -3743758695009792540
+      Hand_idle_12: 4150606022327516390
+      Hand_idle_13: -8742300151080409831
+      Hand_idle_14: -4711767440569619261
+      Hand_idle_15: -1334804608960302025
+      Hand_idle_16: -3924051218668787937
+      Hand_idle_17: 5913803915937148929
+      Hand_idle_18: -4943794149968330707
+      Hand_idle_19: 5862362240481936307
+      Hand_idle_2: 4194156155398045035
+      Hand_idle_20: -671713725298164803
+      Hand_idle_21: 4871050477520622450
+      Hand_idle_22: 3577656510064123511
+      Hand_idle_23: 3644494383802994344
+      Hand_idle_24: 4913125201382404297
+      Hand_idle_25: -7480759854069737509
+      Hand_idle_26: 343064051299382945
+      Hand_idle_27: -8173482444264043409
+      Hand_idle_28: 3157872074456137661
+      Hand_idle_29: 3664058194148365333
+      Hand_idle_3: -2942408594165451204
+      Hand_idle_30: -3176779240694851946
+      Hand_idle_31: -456159622403381236
+      Hand_idle_32: 5990871209087219796
+      Hand_idle_33: -5792517014649263861
+      Hand_idle_34: -632344030239826904
+      Hand_idle_35: -6271554641088751232
+      Hand_idle_36: -2079594827516644276
+      Hand_idle_37: 6315678693109394775
+      Hand_idle_38: -9063798299761577261
+      Hand_idle_39: 929866596316901421
+      Hand_idle_4: -3092493512960167204
+      Hand_idle_40: -9172896127065491681
+      Hand_idle_41: -5059609657858985352
+      Hand_idle_42: -2235531769772712048
+      Hand_idle_43: -4465170925015148575
+      Hand_idle_44: 6387872827461147867
+      Hand_idle_45: -4453926986617400039
+      Hand_idle_46: 4620487054090579164
+      Hand_idle_47: -5849325794026386889
+      Hand_idle_5: -448681205168887762
+      Hand_idle_6: 3520580927267306779
+      Hand_idle_7: 8649617402655466280
+      Hand_idle_8: 4831050410881661104
+      Hand_idle_9: -5312962797460114192
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

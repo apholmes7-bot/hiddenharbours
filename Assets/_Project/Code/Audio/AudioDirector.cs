@@ -1201,12 +1201,8 @@ namespace HiddenHarbours.Audio
                 default:
                     return;
             }
-            // The incoming tune has just been scheduled on its bar line: the outgoing ones hold to it.
-            if (leads && _handOverPending && !wasPlaying && nowPlaying)
-            {
-                _holdUntilDsp = entry;
-                _handOverPending = false;
-            }
+            // The incoming tune has been scheduled on its bar line: the outgoing ones hold to it.
+            if (leads) _holdUntilDsp = ScoreThemeLogic.HandOverHold(_holdUntilDsp, _handOverPending, wasPlaying, nowPlaying, entry);
         }
 
         /// <summary>The release at a doorway: the place tune's own (the incoming one's when both are places).</summary>

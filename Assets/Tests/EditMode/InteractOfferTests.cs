@@ -389,6 +389,30 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void EveryAuthoredSignAndLocker_IsReadWhole()
+        {
+            var words = new List<string>();
+            foreach (var sale in Resources.LoadAll<HiddenHarbours.World.BoatForSaleDef>(HiddenHarbours.World.BoatForSaleDef.ResourcesFolder))
+                words.Add(sale.SignWords);
+            CollectionAssert.Contains(words, "Sailing dinghy, ₲480. Ask Rene.");
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:StowageDef", new[] { "Assets/_Project/Data" }))
+            {
+                string what = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Player.StowageDef>(
+                    UnityEditor.AssetDatabase.GUIDToAssetPath(guid)).DisplayName;
+                words.Add("Stow it in the " + what);
+                words.Add("Take one from the " + what);
+            }
+            CollectionAssert.Contains(words, "Take one from the gear locker");
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:SlipBoatSaleDef", new[] { "Assets/_Project/Data" }))
+            {
+                var sale = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.SlipBoatSaleDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                words.Add(sale.WithPrice(sale.BuyLabel));
+                words.Add(sale.WithPrice(sale.OwnedLabel));
+            }
+            foreach (string s in words) Assert.AreEqual(s, InteractPopupLayout.Fit(s), $"{s.Length} characters");
+        }
+
+        [Test]
         public void TheOfferLabelNeverNamesAKey()
         {
             // The whole point of the ruling: the popup says what you will DO. "E: Talk to Aunt Ginny" was

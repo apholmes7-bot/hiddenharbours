@@ -56,7 +56,7 @@ namespace HiddenHarbours.Core
         {
             if (InteractionGate.IsBlocked) return false;
             if (InteractActionClaim.IsClaimed) return false;
-            if (HandActs.Remembers(actor, facingArcDegrees)) return true;
+            if (WorkActs.IsBusy(actor) || HandActs.Remembers(actor, facingArcDegrees)) return true;
             if (!InteractResolver.TryResolveNow(actor, facingArcDegrees, out IInteractable best)) return false;
 
             return Perform(best, -1, actor);
@@ -80,6 +80,7 @@ namespace HiddenHarbours.Core
             if (InteractActionClaim.IsClaimed) return false;
             // The press that just picked from (or put down) the list is still "pressed this frame".
             if (InteractChooser.ClosedThisFrame) return false;
+            if (WorkActs.IsBusy(actor)) return true;                        // both hands on a tool
             if (HandActs.Remembers(actor, facingArcDegrees)) return true;   // his hands are busy: next, not lost
 
             BuildFor(PressList, actor, facingArcDegrees);
@@ -151,7 +152,7 @@ namespace HiddenHarbours.Core
         {
             string id = null;
             IInteractable best = null;
-            if (!InteractionGate.IsBlocked && !InteractActionClaim.IsClaimed)
+            if (!InteractionGate.IsBlocked && !InteractActionClaim.IsClaimed && !WorkActs.IsBusy(actor))
             {
                 // The same default the press acts on — the resolver's winner, with the free bunk swapped
                 // in for a taken one. Rows are not built here: the highlight needs one answer, not a list.

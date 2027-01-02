@@ -600,14 +600,37 @@ namespace HiddenHarbours.Boats
         /// </summary>
         private SeakeepingResponse ResolveHullCharacter()
         {
+            BoatHullDef hull = HullAfloat();
+            return hull != null ? BoatController.ResponseFor(hull) : new SeakeepingResponse(1f, 0f);
+        }
+
+        private BoatHullDef _ridesAs;
+
+        /// <summary>A boat with no helm of her own (one of the player's, lying where he left her) rides the sea as
+        /// <paramref name="hull"/>, with that hull's weight, exactly as she does while he uses her.</summary>
+        public void RideAs(BoatHullDef hull) => _ridesAs = hull;
+
+        /// <summary>Go on from where <paramref name="from"/> was drawn, the same boat in the same place: her rise and
+        /// her rocking do not begin again.</summary>
+        public void TakeOver(BoatWaveMotion from)
+        {
+            if (from == null) return;
+            _smoothedPitch = from._smoothedPitch;
+            _smoothedRoll = from._smoothedRoll;
+            _smoothedBob = from._smoothedBob;
+            _heaveWeight = from._heaveWeight;
+            _lastTimeSeconds = from._lastTimeSeconds;
+            _hasLastTime = from._hasLastTime;
+        }
+
+        private BoatHullDef HullAfloat()
+        {
             if (!_controllerResolved)
             {
                 _controller = GetComponent<BoatController>();
                 _controllerResolved = true;
             }
-            return _controller != null && _controller.Hull != null
-                ? BoatController.ResponseFor(_controller.Hull)
-                : new SeakeepingResponse(1f, 0f);
+            return _controller != null ? _controller.Hull : _ridesAs;
         }
 
         /// <summary>
@@ -642,9 +665,10 @@ namespace HiddenHarbours.Boats
                 _controller = GetComponent<BoatController>();
                 _controllerResolved = true;
             }
-            if (_controller == null) return 0f;
-            int owner = HullWaves.OwnerOf(_controller.gameObject);
-            float half = _controller.Hull != null ? 0.5f * Mathf.Max(_controller.Hull.LengthMeters, 0f) : 0f;
+            BoatHullDef hull = HullAfloat();
+            if (_controller == null && hull == null) return 0f;
+            int owner = HullWaves.OwnerOf(gameObject);
+            float half = hull != null ? 0.5f * Mathf.Max(hull.LengthMeters, 0f) : 0f;
             Vector2 centre = transform.position;
             Vector2 along = (Vector2)transform.up * half;
             float h = HullWaves.HeightAt(centre, owner);
@@ -681,13 +705,8 @@ namespace HiddenHarbours.Boats
         /// </summary>
         private HullHeaveResponse ResolveHeaveResponse(float gravity, in HullWeightSettings settings)
         {
-            if (!_controllerResolved)
-            {
-                _controller = GetComponent<BoatController>();
-                _controllerResolved = true;
-            }
-            if (_controller == null || _controller.Hull == null) return HullHeaveResponse.Bolted;
-            BoatHullDef hull = _controller.Hull;
+            BoatHullDef hull = HullAfloat();
+            if (hull == null) return HullHeaveResponse.Bolted;
             return HullHeaveResponseMath.Resolve(hull.LengthMeters, HullPresence.HalfBeamOf(hull),
                                                  hull.DraughtMeters, hull.SeakeepingDamping,
                                                  gravity, in settings);

@@ -1,0 +1,1378 @@
+fileFormatVersion: 2
+guid: 864491d0dfa1377438b585f86e5c1be7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7899280318899732638
+    second: Me_idle_0
+  - first:
+      213: 5123509103187340692
+    second: Me_idle_1
+  - first:
+      213: 2988106295442015239
+    second: Me_idle_2
+  - first:
+      213: -2925558894616396345
+    second: Me_idle_3
+  - first:
+      213: 8974778834843539643
+    second: Me_idle_4
+  - first:
+      213: 5333785141661327497
+    second: Me_idle_5
+  - first:
+      213: -8019634546159787644
+    second: Me_idle_6
+  - first:
+      213: 6923690818669926753
+    second: Me_idle_7
+  - first:
+      213: 4415225105089222472
+    second: Me_idle_8
+  - first:
+      213: -4780760996089537720
+    second: Me_idle_9
+  - first:
+      213: -1622094176234452363
+    second: Me_idle_10
+  - first:
+      213: 7550929234188256023
+    second: Me_idle_11
+  - first:
+      213: -1053054664350460676
+    second: Me_idle_12
+  - first:
+      213: -2104328316956561418
+    second: Me_idle_13
+  - first:
+      213: -6543450784206047412
+    second: Me_idle_14
+  - first:
+      213: 8270706639076667631
+    second: Me_idle_15
+  - first:
+      213: -4002320170415529230
+    second: Me_idle_16
+  - first:
+      213: 3196840772646683649
+    second: Me_idle_17
+  - first:
+      213: -6640877497803810261
+    second: Me_idle_18
+  - first:
+      213: 2474691947562915988
+    second: Me_idle_19
+  - first:
+      213: 8330396867360190492
+    second: Me_idle_20
+  - first:
+      213: -8963243080472258876
+    second: Me_idle_21
+  - first:
+      213: 8744631003856052520
+    second: Me_idle_22
+  - first:
+      213: 9162757557977070358
+    second: Me_idle_23
+  - first:
+      213: -3670716767088795483
+    second: Me_idle_24
+  - first:
+      213: -8167947695572028665
+    second: Me_idle_25
+  - first:
+      213: -4512061010570984843
+    second: Me_idle_26
+  - first:
+      213: 4733811974684447426
+    second: Me_idle_27
+  - first:
+      213: -6254838885199833353
+    second: Me_idle_28
+  - first:
+      213: 1147973432592880261
+    second: Me_idle_29
+  - first:
+      213: -2799974108109097745
+    second: Me_idle_30
+  - first:
+      213: -6763206016216213020
+    second: Me_idle_31
+  - first:
+      213: -8737193995531718265
+    second: Me_idle_32
+  - first:
+      213: 7494807132619681343
+    second: Me_idle_33
+  - first:
+      213: -4741152569459708996
+    second: Me_idle_34
+  - first:
+      213: 4191369780906675115
+    second: Me_idle_35
+  - first:
+      213: 4397142018049267453
+    second: Me_idle_36
+  - first:
+      213: 781870942257377880
+    second: Me_idle_37
+  - first:
+      213: 6011658662497028916
+    second: Me_idle_38
+  - first:
+      213: 3544075650915446675
+    second: Me_idle_39
+  - first:
+      213: 3410638906767894530
+    second: Me_idle_40
+  - first:
+      213: -7582145252828996023
+    second: Me_idle_41
+  - first:
+      213: 1631193224821335466
+    second: Me_idle_42
+  - first:
+      213: -9008937584780024577
+    second: Me_idle_43
+  - first:
+      213: -4293535168366468882
+    second: Me_idle_44
+  - first:
+      213: -183932155674630900
+    second: Me_idle_45
+  - first:
+      213: -5997927541937429728
+    second: Me_idle_46
+  - first:
+      213: 706358245411245309
+    second: Me_idle_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 378
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f3fb2f66e106290800000000000000
+      internalID: -7899280318899732638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 378
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d26f2426c5a1740800000000000000
+      internalID: 5123509103187340692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_2
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 378
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7040ee218d2e77920800000000000000
+      internalID: 2988106295442015239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_3
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 378
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cdb7e48fa35667d0800000000000000
+      internalID: -2925558894616396345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_4
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 378
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb81b84ccc1dc8c70800000000000000
+      internalID: 8974778834843539643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_5
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 378
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 980eaf4a359650a40800000000000000
+      internalID: 5333785141661327497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481e1bfbed884b090800000000000000
+      internalID: -8019634546159787644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_7
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 324
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1695475cd14e51060800000000000000
+      internalID: 6923690818669926753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_8
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 324
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847da3817d7064d30800000000000000
+      internalID: 4415225105089222472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_9
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 324
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b5a00243357adb0800000000000000
+      internalID: -4780760996089537720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 324
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ac051e0f92d79e0800000000000000
+      internalID: -1622094176234452363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_11
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 324
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71347e7c12a4ac860800000000000000
+      internalID: 7550929234188256023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 270
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf49252bc5cc261f0800000000000000
+      internalID: -1053054664350460676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_13
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 270
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff22018b8cebc2e0800000000000000
+      internalID: -2104328316956561418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_14
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 270
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47b5223e2ef035a0800000000000000
+      internalID: -6543450784206047412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_15
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 270
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe031af3ed377c270800000000000000
+      internalID: 8270706639076667631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_16
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 270
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2600d9207e478c0800000000000000
+      internalID: -4002320170415529230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_17
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 270
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1044711ceb57d5c20800000000000000
+      internalID: 3196840772646683649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ad482c91dd6d3a0800000000000000
+      internalID: -6640877497803810261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_19
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 216
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498d10ff63fd75220800000000000000
+      internalID: 2474691947562915988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_20
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 216
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10f70580d38b9370800000000000000
+      internalID: 8330396867360190492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_21
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 216
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c619f858e92c9380800000000000000
+      internalID: -8963243080472258876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 216
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82125b4219b2b5970800000000000000
+      internalID: 8744631003856052520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_23
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 216
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61bbf3ed377a82f70800000000000000
+      internalID: 9162757557977070358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a02a927c8efe0dc0800000000000000
+      internalID: -3670716767088795483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_25
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 162
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7037575b8de95ae80800000000000000
+      internalID: -8167947695572028665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_26
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 162
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 572c604ba60f161c0800000000000000
+      internalID: -4512061010570984843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_27
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 162
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c29e8009e0e1b140800000000000000
+      internalID: 4733811974684447426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_28
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 162
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f61d586c295239a0800000000000000
+      internalID: -6254838885199833353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_29
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 162
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582d84531cb6eef00800000000000000
+      internalID: 1147973432592880261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4bdd1326e7429d0800000000000000
+      internalID: -2799974108109097745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_31
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 108
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9d5a416f34422a0800000000000000
+      internalID: -6763206016216213020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_32
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 108
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781f7aa4a504fb680800000000000000
+      internalID: -8737193995531718265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_33
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 108
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e2cdfb067e20860800000000000000
+      internalID: 7494807132619681343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_34
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 108
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb6c679bda043eb0800000000000000
+      internalID: -4741152569459708996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_35
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 108
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babcf31eb9cba2a30800000000000000
+      internalID: 4191369780906675115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 54
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df655cc4e59c50d30800000000000000
+      internalID: 4397142018049267453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_37
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 54
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 852737dba73c9da00800000000000000
+      internalID: 781870942257377880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_38
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 54
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b0901d3b3bd6350800000000000000
+      internalID: 6011658662497028916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_39
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 54
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f2de5f6061f2130800000000000000
+      internalID: 3544075650915446675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_40
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 54
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208e60fe306055f20800000000000000
+      internalID: 3410638906767894530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_41
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 54
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e96b1801fc6c690800000000000000
+      internalID: -7582145252828996023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5ef75789923a610800000000000000
+      internalID: 1631193224821335466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_43
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 0
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4658f7ff2d9f280800000000000000
+      internalID: -9008937584780024577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_44
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0aed2338c4a64c0800000000000000
+      internalID: -4293535168366468882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_45
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05ed3ecdaa827df0800000000000000
+      internalID: -183932155674630900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023a942dda413cca0800000000000000
+      internalID: -5997927541937429728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_idle_47
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 20
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfcc7ede41d7dc900800000000000000
+      internalID: 706358245411245309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9f21061d4339efb4d84b96af5fdd0d88
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_idle_0: -7899280318899732638
+      Me_idle_1: 5123509103187340692
+      Me_idle_10: -1622094176234452363
+      Me_idle_11: 7550929234188256023
+      Me_idle_12: -1053054664350460676
+      Me_idle_13: -2104328316956561418
+      Me_idle_14: -6543450784206047412
+      Me_idle_15: 8270706639076667631
+      Me_idle_16: -4002320170415529230
+      Me_idle_17: 3196840772646683649
+      Me_idle_18: -6640877497803810261
+      Me_idle_19: 2474691947562915988
+      Me_idle_2: 2988106295442015239
+      Me_idle_20: 8330396867360190492
+      Me_idle_21: -8963243080472258876
+      Me_idle_22: 8744631003856052520
+      Me_idle_23: 9162757557977070358
+      Me_idle_24: -3670716767088795483
+      Me_idle_25: -8167947695572028665
+      Me_idle_26: -4512061010570984843
+      Me_idle_27: 4733811974684447426
+      Me_idle_28: -6254838885199833353
+      Me_idle_29: 1147973432592880261
+      Me_idle_3: -2925558894616396345
+      Me_idle_30: -2799974108109097745
+      Me_idle_31: -6763206016216213020
+      Me_idle_32: -8737193995531718265
+      Me_idle_33: 7494807132619681343
+      Me_idle_34: -4741152569459708996
+      Me_idle_35: 4191369780906675115
+      Me_idle_36: 4397142018049267453
+      Me_idle_37: 781870942257377880
+      Me_idle_38: 6011658662497028916
+      Me_idle_39: 3544075650915446675
+      Me_idle_4: 8974778834843539643
+      Me_idle_40: 3410638906767894530
+      Me_idle_41: -7582145252828996023
+      Me_idle_42: 1631193224821335466
+      Me_idle_43: -9008937584780024577
+      Me_idle_44: -4293535168366468882
+      Me_idle_45: -183932155674630900
+      Me_idle_46: -5997927541937429728
+      Me_idle_47: 706358245411245309
+      Me_idle_5: 5333785141661327497
+      Me_idle_6: -8019634546159787644
+      Me_idle_7: 6923690818669926753
+      Me_idle_8: 4415225105089222472
+      Me_idle_9: -4780760996089537720
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

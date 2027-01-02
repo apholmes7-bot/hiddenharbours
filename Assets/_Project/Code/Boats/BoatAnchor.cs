@@ -162,6 +162,30 @@ namespace HiddenHarbours.Boats
             if (_rb == null) _rb = GetComponent<Rigidbody2D>();
         }
 
+        // ---- how she lies, for the save and for a boat not in use ----------------------------------
+
+        /// <summary>Write into <paramref name="row"/> that her anchor holds her, when it does.</summary>
+        public void WriteLie(BoatPlaceDto row)
+        {
+            if (row == null || !IsDown) return;
+            row.Lies = (int)BoatLie.Anchored;
+            row.HeldX = DropPoint.x;
+            row.HeldY = DropPoint.y;
+        }
+
+        /// <summary>Her anchor is down where <paramref name="row"/> says, or up: without a word.</summary>
+        public void RestoreLie(BoatPlaceDto row)
+        {
+            EnsureRefs();
+            bool down = row != null && row.Lie == BoatLie.Anchored;
+            if (down) DropPoint = new Vector2(row.HeldX, row.HeldY);
+            SetState(down ? AnchorState.Set : AnchorState.Stowed);
+            UpdateRodeVisual();
+        }
+
+        /// <summary>Draw her rode again: the tide has moved her and nothing else will.</summary>
+        internal void RedrawLine() => UpdateRodeVisual();
+
         // ---- the verbs -------------------------------------------------------------------------------
 
         /// <summary>

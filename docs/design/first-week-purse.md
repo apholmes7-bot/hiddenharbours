@@ -8,13 +8,13 @@ These are conditional cash budgets for one carried pail per visited tide, not a 
 
 | Day | Visits | Refused | Clams sold | Income | Food paid | Food unfunded | Purchases / earmarks | End purse |
 |---|---:|---:|---:|---:|---:|---:|---|---:|
-| 1 | 2 | 0 | 40 | 92 | 9 | 0 | Shellfish licence; Rod; Bait lot | 8 |
-| 2 | 2 | 0 | 40 | 80 | 14 | 0 | - | 74 |
-| 3 | 2 | 0 | 40 | 80 | 14 | 0 | Dory (proposal); Patch plank (proposal); Copper nails (proposal); Oakum (proposal); Paint (proposal) | 0 |
-| 4 | 2 | 0 | 40 | 80 | 14 | 0 | Cod licence | 6 |
-| 5 | 2 | 0 | 40 | 80 | 14 | 0 | - | 72 |
-| 6 | 2 | 0 | 40 | 80 | 14 | 0 | - | 138 |
-| 7 | 1 | 0 | 20 | 40 | 14 | 0 | - | 164 |
+| 1 | 2 | 0 | 40 | 92 | 9 | 0 | Shellfish licence; Rod; Bait lot; Camper lot, one of each | 3 |
+| 2 | 2 | 0 | 40 | 80 | 14 | 0 | - | 69 |
+| 3 | 2 | 0 | 40 | 80 | 14 | 0 | Dory (proposal); Patch plank (proposal); Copper nails (proposal); Oakum (proposal) | 11 |
+| 4 | 2 | 0 | 40 | 80 | 14 | 0 | Paint (proposal); Cod licence | 1 |
+| 5 | 2 | 0 | 40 | 80 | 14 | 0 | - | 67 |
+| 6 | 2 | 0 | 40 | 80 | 14 | 0 | - | 133 |
+| 7 | 1 | 0 | 20 | 40 | 14 | 0 | - | 159 |
 
 Seven-day income: 532. Food paid: 93. Unfunded planned hunger relief: 0. Remaining cash shortfall, including missed food: 0.
 
@@ -24,13 +24,13 @@ Seven-day income: 532. Food paid: 93. Unfunded planned hunger relief: 0. Remaini
 |---|---:|---:|---:|---:|---:|---:|---|---:|
 | 1 | 1 | 0 | 20 | 52 | 9 | 0 | Shellfish licence | 48 |
 | 2 | 1 | 0 | 20 | 40 | 14 | 0 | Rod | 14 |
-| 3 | 1 | 0 | 20 | 40 | 14 | 0 | Bait lot | 20 |
-| 4 | 1 | 0 | 20 | 40 | 14 | 0 | - | 46 |
-| 5 | 1 | 0 | 20 | 40 | 14 | 0 | - | 72 |
-| 6 | 1 | 0 | 20 | 40 | 14 | 0 | Dory (proposal) | 18 |
-| 7 | 1 | 0 | 20 | 40 | 14 | 0 | Patch plank (proposal); Copper nails (proposal); Oakum (proposal) | 0 |
+| 3 | 1 | 0 | 20 | 40 | 14 | 0 | Bait lot; Camper lot, one of each | 15 |
+| 4 | 1 | 0 | 20 | 40 | 14 | 0 | - | 41 |
+| 5 | 1 | 0 | 20 | 40 | 14 | 0 | - | 67 |
+| 6 | 1 | 0 | 20 | 40 | 14 | 0 | Dory (proposal) | 13 |
+| 7 | 1 | 0 | 20 | 40 | 14 | 0 | Patch plank (proposal); Copper nails (proposal) | 7 |
 
-Seven-day income: 292. Food paid: 93. Unfunded planned hunger relief: 0. Remaining cash shortfall, including missed food: 76.
+Seven-day income: 292. Food paid: 93. Unfunded planned hunger relief: 0. Remaining cash shortfall, including missed food: 81.
 
 ## Careless
 
@@ -44,7 +44,7 @@ Seven-day income: 292. Food paid: 93. Unfunded planned hunger relief: 0. Remaini
 | 6 | 1 | 1 | 0 | 0 | 0 | 14 | - | 0 |
 | 7 | 1 | 1 | 0 | 0 | 0 | 14 | - | 0 |
 
-Seven-day income: 132. Food paid: 57. Unfunded planned hunger relief: 3.95. Remaining cash shortfall, including missed food: 256.
+Seven-day income: 132. Food paid: 57. Unfunded planned hunger relief: 3.95. Remaining cash shortfall, including missed food: 261.
 
 ## First affordable purchase in the spending order
 
@@ -55,14 +55,15 @@ Food is budgeted each day before progression purchases. Days below include all e
 | Shellfish licence | 15 | Island counter | 1 | 1 | 1 |
 | Rod | 60 | Island counter | 1 | 2 | 4 |
 | Bait lot | 20 | Island shelf | 1 | 3 | - |
+| Camper lot, one of each | 5 | The lot's list, 0 boards bought | 1 | 3 | - |
 | Dory (proposal) | 80 | PR 1539 | 3 | 6 | - |
 | Patch plank (proposal) | 24 | PR 1508 | 3 | 7 | - |
 | Copper nails (proposal) | 8 | PR 1508 | 3 | 7 | - |
-| Oakum (proposal) | 12 | PR 1508 | 3 | 7 | - |
-| Paint (proposal) | 16 | PR 1508 | 3 | - | - |
+| Oakum (proposal) | 12 | PR 1508 | 3 | - | - |
+| Paint (proposal) | 16 | PR 1508 | 4 | - | - |
 | Cod licence | 60 | Island counter | 4 | - | - |
 
-Purchase list: 295 coins. Starting purse plus the one-time fronted fee: 20. Seven-day full ration budget: 93. The careful route needs 0 more coins at day 7; at the current one-coin clam price, that is the same number of additional saleable clams. Repeated trips within a tide could change this result; this model does not claim they are impossible.
+Purchase list: 300 coins. Starting purse plus the one-time fronted fee: 20. Seven-day full ration budget: 93. The careful route needs 0 more coins at day 7; at the current one-coin clam price, that is the same number of additional saleable clams. Repeated trips within a tide could change this result; this model does not claim they are impossible.
 
 ## The three written strategies
 

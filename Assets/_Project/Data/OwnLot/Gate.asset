@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: Gate
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.gate
+  Kind: 21
+  Name: Gate
+  Length: 2
+  Depth: 1
+  Fixed: 0
+  CostBoards: 2
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 5
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 1
+      Side: 1
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: -0.5, y: -0.2}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: white_shut
+      Cells:
+      - {fileID: 2469105107144114113, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      - {fileID: 3316044021506144515, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      - {fileID: 5685684853666368724, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      - {fileID: 708795394125775267, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      - {fileID: 5273720009451115850, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      - {fileID: 993548939746355473, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      - {fileID: 3499666920324613890, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      - {fileID: -5242614554098336689, guid: 2a5ce232aef174f45ad9857ff5b30d85, type: 3}
+      Shines: {fileID: 0}
+    - Name: white_open
+      Cells:
+      - {fileID: 4851697417729715932, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      - {fileID: -86128174058017421, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      - {fileID: -2764716921928137089, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      - {fileID: -4690965889500759759, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      - {fileID: -1987383277546408366, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      - {fileID: 3658359038124717918, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      - {fileID: -1964003959485462093, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      - {fileID: 8186803629882992047, guid: 175daabcbe6677243b677e2e88826b33, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

@@ -280,6 +280,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d67db55e06c15985de492c98f89ec6dd, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: raymond.photo_taken
     Text: 'Did you get one of the hens? The brown one has a good side.'
     When:
@@ -300,6 +301,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c8ccbc5516e012749a1f744dbfeae397, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: raymond.gave_them_today
     Text: 'You''ve given me one thing today and I''ve given you none. I''ll owe you an egg.'
     When:

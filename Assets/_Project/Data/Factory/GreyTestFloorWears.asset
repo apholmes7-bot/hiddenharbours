@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ff76c18ad0017dd82da9fc2f8d3c050, type: 3}
+  m_Name: GreyTestFloorWears
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.Factory.FactoryFloorDef
+  Id: factoryfloor.grey_test_wears
+  Cols: 12
+  Rows: 5
+  StepMs: 50
+  ReachSquares: 1
+  ChangeJobMs: 1500
+  WalkMsASquare: 600
+  ShakeMs: 1500
+  Wears: 1
+  ShippingRoom: 12
+  HoldSeconds: 0.2
+  TrayKg: 15
+  Tote: {fileID: 11400000, guid: 4507cafd1073fb144de74912a4883b67, type: 2}
+  Start:
+  - Piece: {fileID: 11400000, guid: 4263059590545b46f16242b64ae2c8ad, type: 2}
+    Col: 1
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 025b8151f44211dde2ebe13bef11fbf1, type: 2}
+    Col: 3
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 025b8151f44211dde2ebe13bef11fbf1, type: 2}
+    Col: 4
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 025b8151f44211dde2ebe13bef11fbf1, type: 2}
+    Col: 5
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 025b8151f44211dde2ebe13bef11fbf1, type: 2}
+    Col: 6
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 025b8151f44211dde2ebe13bef11fbf1, type: 2}
+    Col: 7
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 3a9fd3009783aa968a8776c8e598a693, type: 2}
+    Col: 8
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 3cbb1f4da87b19fa9ce3ac96a1f144dd, type: 2}
+    Col: 10
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 7daeac0f245e4113fe658cc0da6782d2, type: 2}
+    Col: 11
+    Row: 0
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: e1d9a35cdc05fa4ca4ce40d968e75738, type: 2}
+    Col: 7
+    Row: 3
+    Facing: 0
+  DoorMarks: []

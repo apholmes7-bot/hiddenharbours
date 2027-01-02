@@ -84,6 +84,15 @@ namespace HiddenHarbours.Tests.EditMode
                                 $"'{day.Blocks[i].StationId}'.");
                 }
 
+                if (day.Weekly.Length > 0)
+                {
+                    Assert.That(asset.WeeklyDays.Select(w => w.Weekday), Is.EqualTo(day.Weekly.Select(w => w.Weekday)), day.RoutineId);
+                    for (int w = 0; w < day.Weekly.Length; w++)
+                        Assert.That(asset.WeeklyDays[w].Entries.Select(e => (e.StartHour, e.StationId, e.ArriveByStartHour)),
+                                    Is.EqualTo(day.Weekly[w].Entries.Select(e => (e.StartHour, e.StationId, e.ArriveByStartHour))),
+                                    $"'{day.RoutineId}': its {day.Weekly[w].Weekday} is not the roster's");
+                }
+
                 Assert.That(asset.WalkSpeedMetresPerSecond, Is.EqualTo(day.WalkSpeed).Within(1e-4f),
                             $"'{day.RoutineId}': walk speed differs between asset and roster — and it is " +
                             "what every travel-time argument on this island is computed from.");
@@ -239,6 +248,21 @@ namespace HiddenHarbours.Tests.EditMode
         {
             StPetersRoutines.LaneTable t = StPetersRoutines.BuildLaneTable();
 
+            // The slip hangs off The Big Pot's door yard, whose own edge comes down to the road and runs on: together the
+            // painter's line, with the foot of that yard's path a point ON it and not a bend of it.
+            int slip = t.IndexOf(StPetersRoutines.LaneSlipHead), pot = t.IndexOf(StPetersRoutines.LaneBigPot);
+            Assert.That(t.Parents[slip], Is.EqualTo(pot));
+            Assert.That(t.Parents[pot], Is.EqualTo(t.IndexOf(StPetersRoutines.LaneGreen)));
+            Vector2 foot = t.Via[t.ViaStart[slip] + t.ViaCount[slip] - 1], last = t.Via[t.ViaStart[slip] + t.ViaCount[slip] - 2],
+                    on = t.Via[t.ViaStart[pot] + 1];
+            Assert.That(t.Via[t.ViaStart[pot]], Is.EqualTo(foot), "going by, one would step up to the cafe's door");
+            Assert.That(Vector2.Distance(last, foot) + Vector2.Distance(foot, on), Is.EqualTo(Vector2.Distance(last, on)).Within(1e-3f));
+            int joined = t.ViaCount[slip] + t.ViaCount[pot] - 2;
+            Vector2[] via = t.Via.Skip(t.ViaStart[slip]).Take(t.ViaCount[slip] - 1)
+                             .Concat(t.Via.Skip(t.ViaStart[pot] + 1).Take(t.ViaCount[pot] - 1)).Concat(t.Via).ToArray();
+            int[] starts = t.ViaStart.Select((s, i) => i == slip ? 0 : s + joined).ToArray();
+            int[] counts = t.ViaCount.Select((c, i) => i == slip ? joined : c).ToArray();
+            t = new StPetersRoutines.LaneTable(t.Names, t.Positions, t.Parents, starts, counts, via);
             AssertPaintedEdge(t, StPetersRoutines.LaneSlipHead,
                               StPetersStarterSplat.VillageToSlipPath().Take(4).Concat(new[] {
                                   new Vector2(181, 3), new Vector2(182, 4), new Vector2(183, 4.4f),
@@ -354,40 +378,44 @@ namespace HiddenHarbours.Tests.EditMode
         {
             RoutineDef[] routines = Routines();
 
-            // Every (station, window) any villager occupies. A window runs from the block's departure to
-            // the next block's, wrapping midnight — the same tiling GapHours describes.
-            var occupancy = new List<(string station, string who, float from, float to)>();
-            foreach (RoutineDef r in routines)
+            for (int weekday = 0; weekday < 7; weekday++)
             {
-                var hours = r.Entries.Select(e => e.StartHour).ToArray();
-                for (int i = 0; i < r.Entries.Length; i++)
+                // Every (station, window) any villager occupies. A window runs from the block's departure to
+                // the next block's, wrapping midnight — the same tiling GapHours describes.
+                var occupancy = new List<(string station, string who, float from, float to)>();
+                foreach (RoutineDef r in routines)
                 {
-                    float from = hours[i];
-                    float to = from + RoutineSchedule.GapHours(hours, i);
-                    // A block whose activity places her at her own spot measured from the station (a band part)
-                    // stands there, not on the station: that spot is its own place (the band's tests keep the
-                    // spots apart).
-                    RoutineEntry e = r.Entries[i];
-                    string place = e.Doing != null && e.Doing.TryPlaceAt(default, out _, out _)
-                        ? e.StationId + " @ " + e.Doing.name : e.StationId;
-                    occupancy.Add((place, r.Id, from, to));
+                    RoutineEntry[] today = RoutineLegs.EntriesFor(r, weekday, 7, out _);
+                    var hours = today.Select(e => e.StartHour).ToArray();
+                    for (int i = 0; i < today.Length; i++)
+                    {
+                        float from = hours[i];
+                        float to = from + RoutineSchedule.GapHours(hours, i);
+                        // A block whose activity places her at her own spot measured from the station (a band part)
+                        // stands there, not on the station: that spot is its own place (the band's tests keep the
+                        // spots apart).
+                        RoutineEntry e = today[i];
+                        string place = e.Doing != null && e.Doing.TryPlaceAt(default, out _, out _)
+                            ? e.StationId + " @ " + e.Doing.name : e.StationId;
+                        occupancy.Add((place, r.Id, from, to));
+                    }
                 }
-            }
 
-            for (int a = 0; a < occupancy.Count; a++)
-                for (int b = a + 1; b < occupancy.Count; b++)
-                {
-                    if (occupancy[a].who == occupancy[b].who) continue;
-                    if (occupancy[a].station != occupancy[b].station) continue;
-                    Assert.That(WindowsOverlap(occupancy[a].from, occupancy[a].to,
-                                               occupancy[b].from, occupancy[b].to), Is.False,
-                                $"'{occupancy[a].who}' and '{occupancy[b].who}' are both at " +
-                                $"'{occupancy[a].station}' between " +
-                                $"{Mathf.Max(occupancy[a].from, occupancy[b].from):0.00} and " +
-                                $"{Mathf.Min(occupancy[a].to, occupancy[b].to):0.00} — they would stand " +
-                                "inside each other. Give one of them another slot (the counter and the " +
-                                "green both have several).");
-                }
+                for (int a = 0; a < occupancy.Count; a++)
+                    for (int b = a + 1; b < occupancy.Count; b++)
+                    {
+                        if (occupancy[a].who == occupancy[b].who) continue;
+                        if (occupancy[a].station != occupancy[b].station) continue;
+                        Assert.That(WindowsOverlap(occupancy[a].from, occupancy[a].to,
+                                                   occupancy[b].from, occupancy[b].to), Is.False,
+                                    $"'{occupancy[a].who}' and '{occupancy[b].who}' are both at " +
+                                    $"'{occupancy[a].station}' between " +
+                                    $"{Mathf.Max(occupancy[a].from, occupancy[b].from):0.00} and " +
+                                    $"{Mathf.Min(occupancy[a].to, occupancy[b].to):0.00} — they would stand " +
+                                    "inside each other. Give one of them another slot (the counter and the " +
+                                    "green both have several).");
+                    }
+            }
         }
 
         /// <summary>Do two midnight-wrapping windows overlap? Both are unrolled onto a two-day line so the
@@ -509,7 +537,8 @@ namespace HiddenHarbours.Tests.EditMode
             var ginny = RoutineDefsBuilder.Roster.First(d => d.NpcAsset == "AuntGinny");
 
             // The block running at 06:00 is the last one whose departure hour is at or before it.
-            var running = ginny.Blocks
+            // A new game's first morning is a Monday, the day The Big Pot is shut.
+            var running = MondayOf(ginny)
                                .Where(b => b.StartHour <= GameStartHour)
                                .OrderBy(b => b.StartHour)
                                .LastOrDefault();
@@ -537,6 +566,8 @@ namespace HiddenHarbours.Tests.EditMode
                       $"{travelHours:0.00} game hours; departs {running.StartHour:0.00}, on the mark by " +
                       $"{arrival:0.00}, game starts {GameStartHour:0.0}.");
         }
+
+        static RoutineEntry[] MondayOf(RoutineDefsBuilder.Day day) => day.Weekly.Single(d => d.Weekday == HiddenHarbours.Core.Weekday.Monday).Entries;
 
         /// <summary>
         /// Sabotage for the test above: prove the arrival check BITES. Her old 6.50 departure — the hour
@@ -631,43 +662,49 @@ namespace HiddenHarbours.Tests.EditMode
             var nodePath = new int[t.Count * 2 + 2];
             var poly = new Vector2[t.Count + t.Via.Length + 8];
             var checkedLegs = new List<string>();
+            var lanesObject = new GameObject("lanes");
+            var lanes = lanesObject.AddComponent<RoutineLanes>();
+            lanes.Configure(t.Positions, t.Parents, t.Names, t.ViaStart, t.ViaCount, t.Via);
+            lanes.ConfigureFootpath(StPetersRoutines.LaneGinnyPlot, StPetersRoutines.LaneBigPot, StPetersBigPot.FootpathBends);
 
             foreach (RoutineDef r in Routines())
             {
-                var hours = r.Entries.Select(e => e.StartHour).ToArray();
-                for (int i = 0; i < r.Entries.Length; i++)
+                foreach (RoutineEntry[] day in (r.WeeklyDays ?? new RoutineWeeklyDay[0]).Where(w => !r.SpansRegionsIn(w.Entries)).Select(w => w.Entries).Prepend(r.Entries))
                 {
-                    int from = (i - 1 + r.Entries.Length) % r.Entries.Length;
-                    string a = r.Entries[from].StationId, b = r.Entries[i].StationId;
-                    if (indoorish.Contains(a) || indoorish.Contains(b)) continue;
+                    var hours = day.Select(e => e.StartHour).ToArray();
+                    for (int i = 0; i < day.Length; i++)
+                    {
+                        int from = (i - 1 + day.Length) % day.Length;
+                        string a = day[from].StationId, b = day[i].StationId;
+                        if (indoorish.Contains(a) || indoorish.Contains(b)) continue;
 
-                    int na = t.IndexOf(LaneNodeFor(a)), nb = t.IndexOf(LaneNodeFor(b));
-                    Assert.That(na, Is.GreaterThanOrEqualTo(0), $"no lane node for '{a}'");
-                    Assert.That(nb, Is.GreaterThanOrEqualTo(0), $"no lane node for '{b}'");
+                        int na = t.IndexOf(LaneNodeFor(a)), nb = t.IndexOf(LaneNodeFor(b));
+                        Assert.That(na, Is.GreaterThanOrEqualTo(0), $"no lane node for '{a}'");
+                        Assert.That(nb, Is.GreaterThanOrEqualTo(0), $"no lane node for '{b}'");
 
-                    int count = RoutineLaneTree.WriteNodePath(t.Parents, na, nb, nodePath);
-                    int pc = RoutineLaneTree.WritePolyline(t.Parents, t.Positions, t.ViaStart, t.ViaCount,
-                                                           t.Via, nodePath, count, poly);
-                    Assert.That(pc, Is.GreaterThan(0));
+                        int pc = lanes.WriteWalk(na, nb, nodePath, poly);
+                        Assert.That(pc, Is.GreaterThan(0));
 
-                    // The lane distance is the bulk of it; the station's own offset from its node adds a
-                    // few metres, so the bound is generous by design — it is looking for a leg that cannot
-                    // possibly fit, not for a tight one.
-                    float metres = RoutineLaneTree.PolylineLength(poly, 0, pc);
-                    float travel = RoutineSchedule.TravelHours(metres, r.WalkSpeedMetresPerSecond,
-                                                               secondsPerGameHour);
-                    // An arrive-by block walks BEFORE its hour, inside the block before it.
-                    float block = RoutineSchedule.GapHours(hours, r.Entries[i].ArriveByStartHour ? from : i);
+                        // The lane distance is the bulk of it; the station's own offset from its node adds a
+                        // few metres, so the bound is generous by design — it is looking for a leg that cannot
+                        // possibly fit, not for a tight one.
+                        float metres = RoutineLaneTree.PolylineLength(poly, 0, pc);
+                        float travel = RoutineSchedule.TravelHours(metres, r.WalkSpeedMetresPerSecond,
+                                                                   secondsPerGameHour);
+                        // An arrive-by block walks BEFORE its hour, inside the block before it.
+                        float block = RoutineSchedule.GapHours(hours, day[i].ArriveByStartHour ? from : i);
 
-                    Assert.That(travel, Is.LessThan(block),
-                                $"'{r.Id}' block {i} ({a} → {b}) is {metres:0} m, which is " +
-                                $"{travel:0.00} game h at {r.WalkSpeedMetresPerSecond:0.00} m/s, inside a " +
-                                $"{block:0.00} h block. They would still be walking when the next block " +
-                                "began. Give the block more hours, shorten the walk, or walk them faster.");
-                    checkedLegs.Add($"{r.Id}#{i} {metres:0}m/{travel:0.00}h in {block:0.00}h");
+                        Assert.That(travel, Is.LessThan(block),
+                                    $"'{r.Id}' block {i} ({a} → {b}) is {metres:0} m, which is " +
+                                    $"{travel:0.00} game h at {r.WalkSpeedMetresPerSecond:0.00} m/s, inside a " +
+                                    $"{block:0.00} h block. They would still be walking when the next block " +
+                                    "began. Give the block more hours, shorten the walk, or walk them faster.");
+                        checkedLegs.Add($"{r.Id}#{i} {metres:0}m/{travel:0.00}h in {block:0.00}h");
+                    }
                 }
             }
 
+            Object.DestroyImmediate(lanesObject);
             Assert.That(checkedLegs.Count, Is.GreaterThan(5),
                         "this test has to actually check some legs, or it passes vacuously: " +
                         string.Join(", ", checkedLegs));
@@ -749,6 +786,7 @@ namespace HiddenHarbours.Tests.EditMode
                 stationId == StPetersRoutines.StationFlatsDig ||
                 stationId == StPetersRoutines.StationFlatsDigBeside) return StPetersRoutines.LaneFlatsHead;
             if (stationId == StPetersRoutines.StationSlipHead) return StPetersRoutines.LaneSlipHead;
+            if (System.Array.IndexOf(StPetersBigPot.StationIds, stationId) >= 0) return StPetersRoutines.LaneBigPot;
             if (stationId == StPetersRoutines.StationWharfHead) return StPetersRoutines.LaneWharfHead;
             // The tavern's seats are indoors but hang off its door-yard junction, so the walk TO the tavern is
             // measured here (Basil's 200-odd metres from the wharf is the one that could fail to fit).

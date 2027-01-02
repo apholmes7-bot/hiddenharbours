@@ -1908,6 +1908,7 @@ Shader "HiddenHarbours/Water"
             // belongs to the CAMERA, not to any one water renderer. UNSET reads as all-zero, and
             // z <= 0 is the "never published" branch — no foam, never a grey wash.
             float4 _HHFoamBufferWorld;
+            float4 _HHFoamDrifted;   // xy = how far the foam has drifted in all, round again after 64 m
 
             // ---- THE WAKE LIFT's per-hull state (water PR F, register row 27) ----------------------
             // One slot per hull making way, published by FoamInjectionRegistry.PublishWakeLift from the
@@ -6039,7 +6040,43 @@ Shader "HiddenHarbours/Water"
                              + SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp, uv + float2(-o, -o), 0).rg);
             }
 
-            float WakeFoamCoverage(float2 worldXY, float bayer, float crestStored, out float freshness)
+            // OLD FOAM CRUMBLES (owner: the drawn ferry film's wake): as it ages a boat's churn breaks up into single
+            // flecks of a pixel or two, thrown a little further aside the older they are, fewer as it thins. They sit
+            // on the shown art grid and keep their place in the drifting foam, clustered by the sheet's own lace.
+            // On whole pixels the plain hash comes round again every 50 by 20 of them; scaled so, it does not.
+            float FleckHash(float2 at) { return Hash21(at * float2(0.0618034, 0.0754878)); }
+
+            // x = is a fleck here, y = how far the foam here has crumbled, z = how fresh the fleck is.
+            float3 FoamFlecks(float2 worldXY, float stored, float age01, bool crest)
+            {
+                float2 at = floor((worldXY - _HHFoamDrifted.xy) * 32.0);
+                at -= 2048.0 * floor(at / 2048.0);
+                float2 lump = (at + 0.5) / 32.0;
+                float size = FleckHash(float2(floor((at.x + 4.0 * FleckHash(at.yy + 1.9)) / 4.0), at.y) + 5.3);
+                float wide = size < 0.25 ? 4.0 : size < 0.55 ? 3.0 : size < 0.85 ? 2.0 : 1.0;   // flat dashes, lying on the water
+                at.x = floor((at.x + 4.0 * FleckHash(at.yy + 1.9)) / wide) * wide;
+                float2 aside = float2(FleckHash(at + 11.3), FleckHash(at + 57.9)) * 2.0 - 1.0;
+                float2 thrown = SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_LinearClamp,
+                    (worldXY + aside * 0.9 - _HHFoamBufferWorld.xy) * _HHFoamBufferWorld.w, 0).rg;
+                float dense = max(stored, thrown.x);
+                thrown *= step(length(aside), 1.3 * (1.0 - thrown.y));   // the older, the further
+                float thr = saturate(_WakeFoamThreshold);
+                float amount = max(stored, thrown.x);
+                if (amount <= thr * 0.6) return float3(0.0, 1.0, 0.0);
+                float fresh = max(1.0 - age01, thrown.y);
+                // Half open water at her stern, and thinner by the metre: what is left long after is a few specks.
+                float clump = 0.45 * FoamSheetLace(worldXY) + 0.55 * ValueNoise(lump * 3.0);
+                float chance = smoothstep(thr * 0.6, 0.6, amount) * lerp(0.1, 0.95, smoothstep(0.3, 0.65, clump))
+                             * (0.04 + 0.86 * fresh * fresh * fresh * sqrt(fresh));
+                // A breaking crest is flecks alone. A full churn is flecks from the first; a thin one (an oar's, a rowed hull's) is a patch until it ages.
+                float crumbled = stored > thr && !crest ? step(FleckHash(at + 23.1), max(smoothstep(0.1, 0.5, age01), smoothstep(0.26, 0.36, dense))) : 1.0;
+                // Near white only right at the stern or where the crest stands full; the rest is the water's own pale blue grey.
+                float lit = FleckHash(at + 71.9);
+                float tone = crest ? (lit < 0.3 ? 0.75 : 0.5) : lit < fresh * fresh * fresh * 0.8 ? 0.85 : lit < fresh ? 0.58 : 0.38;
+                return float3(tone * step(FleckHash(at + 91.7), chance), crumbled, fresh);
+            }
+
+            float WakeFoamCoverage(float2 worldXY, float bayer, float crestStored, float flecks, out float freshness)
             {
                 freshness = 0.0;
                 if (_WakeFoamStrength <= 0.001) return 0.0;
@@ -6066,7 +6103,7 @@ Shader "HiddenHarbours/Water"
                     : SAMPLE_TEXTURE2D_LOD(_HHFoamBufferTex, sampler_HHFoamBufferTex, uv, 0).rg;
                 float stored = max(buffered.x, crestStored);
                 // A breaking crest's foam is churned right now: as fresh as its own strength.
-                freshness = max(buffered.y, crestStored);
+                freshness = max(buffered.y, saturate(2.5 * crestStored));
 
                 // ---- LACE (2026-08-05, the owner's "it needs another pass") -------------------------
                 // TEAR the stored coverage before it is thresholded. The buffer records how much churn
@@ -6088,13 +6125,20 @@ Shader "HiddenHarbours/Water"
                 // are the sheet's shared steps below, the SAME steps the shore line, the caps, the surf, the
                 // storm streaks and the convergence foam take; the wake's arithmetic is unchanged by the move.
                 // It only takes foam away, and the cover below is 0 at or under the threshold: no lace is read there.
-                [branch] if (stored > saturate(_WakeFoamThreshold))
+                float3 fleck = 0.0;
+                [branch] if (flecks * _HHHullWaveFoamAge.w > 0.001)
+                {
+                    fleck = FoamFlecks(worldXY, stored, 1.0 - freshness, crestStored > buffered.x);
+                    fleck.y *= flecks * _HHHullWaveFoamAge.w;
+                }
+                [branch] if (stored > saturate(_WakeFoamThreshold) && fleck.y < 0.999)
                     stored = FoamSheetTear(stored, FoamSheetLace(worldXY), 1.0 - freshness, _HHHullWaveFoamAge.z);
+                freshness = max(freshness, fleck.z * fleck.y);
 
                 // A trail's fringe holds a lot of very faint foam; drawn in full it reads as a grey wash
                 // over the sea rather than as churn. Threshold it, soften the edge, and band it: the
                 // cells are already 4 screen px, so the bands posterize VALUE, solid tones of churn.
-                return saturate(FoamSheetCover(stored, bayer) * _WakeFoamStrength);
+                return saturate(lerp(FoamSheetCover(stored, bayer), fleck.x, fleck.y) * _WakeFoamStrength);
             }
 
             // THE WASH'S RESIDUE (owner clip review 2026-11-15): the same buffer read where the bore's
@@ -9476,6 +9520,10 @@ Shader "HiddenHarbours/Water"
                         float hwSteep = saturate((length(hullWaveSlope) - _HHHullWaveFoamAge.x)
                                                  / max(_HHHullWaveFoamAge.y, 1e-3));
                         hullCrestFoam = max(hwTall, hwSteep) * _HHHullWaveShade.w * hullWaveShore;
+                        // The waves of a motored hull's V break all along their crests while they are high: a soft
+                        // broken line to each side of her churn that thins out as the wave runs down.
+                        hullCrestFoam = max(hullCrestFoam, _HHHullWaveFoam.w * hullWaveVFrac * hullWaveShore
+                                          * smoothstep(0.4, 1.0, hullWaveH / max(_HHHullWaveV2.w, 1e-3)));
                     }
                 }
 
@@ -10947,7 +10995,8 @@ Shader "HiddenHarbours/Water"
                 washZone = max(washZone, surfLook * saturate(_SurfShoreLook) * (surfBreaking > 0.002 ? saturate(_SurfShoreResidue.w) : 0.0));
                 // v4: across the hand-off the open-water read is taken WITHOUT its Bayer, so the blend of the
                 // two reads never shows a checker (the owner's "screen door" band in the wash).
-                float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam, wakeFresh);
+                float wakeFoam = WakeFoamCoverage(worldXY, washZone > 0.001 ? 0.5 : sheetBay, hullCrestFoam,
+                                                  washZone > 0.001 || surfBreaking > 0.002 ? 0.0 : 1.0, wakeFresh);
                 if (washZone > 0.001)
                 {
                     float washFresh;

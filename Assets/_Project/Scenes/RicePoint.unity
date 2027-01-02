@@ -3459,17 +3459,17 @@ MonoBehaviour:
   _heightTexture: {fileID: 2800000, guid: 01590abc852a49e89f547ddc4fa1e0ab, type: 3}
   _heightMin: -10
   _heightMax: 6
-  _detailArray256: {fileID: 2729896900585281598, guid: 9eb63aa02acc68540b3b7a835b4d8d47, type: 3}
+  _detailArray256: {fileID: 2729896900585281598, guid: 9df7595346b23118c2c2240de0985ebb, type: 3}
   _splatA: {fileID: 2800000, guid: fa029db1ad6e4aa3bc1af0117887cd4e, type: 3}
   _splatB: {fileID: 2800000, guid: 016b72cfcf124afdaece745e9d5fec80, type: 3}
   _splatC: {fileID: 2800000, guid: 7b422e66235f487b956bf19ce8aea06d, type: 3}
   _splatD: {fileID: 2800000, guid: c5d3b109d01249229aa4def46a8cb9ec, type: 3}
   _splatE: {fileID: 2800000, guid: ed7f10d544584c1d81b9e47f53be37ac, type: 3}
   _splatF: {fileID: 2800000, guid: bfd4fb4e5b714b72b22f141d7d41ec95, type: 3}
-  _relightNormal: {fileID: -1596345207730608404, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightLight: {fileID: -6137966094195317750, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightDetail: {fileID: -505627373956257286, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightRamp: {fileID: 1993451843571538555, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
+  _relightNormal: {fileID: -1596345207730608404, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightLight: {fileID: -6137966094195317750, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightDetail: {fileID: -505627373956257286, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightRamp: {fileID: 1993451843571538555, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
   _floorPaint: -10
   _floorRipple: -2.2
   _floorSand: 0

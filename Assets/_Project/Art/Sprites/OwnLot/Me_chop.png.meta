@@ -1,0 +1,1794 @@
+fileFormatVersion: 2
+guid: d4c3393cd305a1c4fb0281f45840912d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4368195408516824326
+    second: Me_chop_0
+  - first:
+      213: -4797679753777753195
+    second: Me_chop_1
+  - first:
+      213: 5055550877574271287
+    second: Me_chop_2
+  - first:
+      213: -606958445862950461
+    second: Me_chop_3
+  - first:
+      213: 3024492519455152889
+    second: Me_chop_4
+  - first:
+      213: -1562849574935840652
+    second: Me_chop_5
+  - first:
+      213: -3697394552253835014
+    second: Me_chop_6
+  - first:
+      213: -4781906642207598980
+    second: Me_chop_7
+  - first:
+      213: 7168996269903924851
+    second: Me_chop_8
+  - first:
+      213: -6662082205432246539
+    second: Me_chop_9
+  - first:
+      213: 29119486646988860
+    second: Me_chop_10
+  - first:
+      213: 1353658685024466857
+    second: Me_chop_11
+  - first:
+      213: -1684090210399735338
+    second: Me_chop_12
+  - first:
+      213: -6981174759009441639
+    second: Me_chop_13
+  - first:
+      213: 6183806975248677783
+    second: Me_chop_14
+  - first:
+      213: -3675182660490390777
+    second: Me_chop_15
+  - first:
+      213: -4205280130686927380
+    second: Me_chop_16
+  - first:
+      213: 4736086257250366203
+    second: Me_chop_17
+  - first:
+      213: 5360203736844748814
+    second: Me_chop_18
+  - first:
+      213: 7476394554973855783
+    second: Me_chop_19
+  - first:
+      213: 6402556143844609192
+    second: Me_chop_20
+  - first:
+      213: 8013713317182357340
+    second: Me_chop_21
+  - first:
+      213: -5098316944732359656
+    second: Me_chop_22
+  - first:
+      213: -6896460445875571872
+    second: Me_chop_23
+  - first:
+      213: 5268999871326727853
+    second: Me_chop_24
+  - first:
+      213: 2023284269209524732
+    second: Me_chop_25
+  - first:
+      213: 3169165074395237329
+    second: Me_chop_26
+  - first:
+      213: 2238747514220300795
+    second: Me_chop_27
+  - first:
+      213: 8930743688605098340
+    second: Me_chop_28
+  - first:
+      213: 815637063357088046
+    second: Me_chop_29
+  - first:
+      213: 49482969770602794
+    second: Me_chop_30
+  - first:
+      213: 124142564937430828
+    second: Me_chop_31
+  - first:
+      213: -3401440214353749148
+    second: Me_chop_32
+  - first:
+      213: -9199615473572783494
+    second: Me_chop_33
+  - first:
+      213: -6140684627191752441
+    second: Me_chop_34
+  - first:
+      213: -738883823998800699
+    second: Me_chop_35
+  - first:
+      213: -3403479971197729630
+    second: Me_chop_36
+  - first:
+      213: 748985351752148467
+    second: Me_chop_37
+  - first:
+      213: -4575243464571994167
+    second: Me_chop_38
+  - first:
+      213: -3933525333253377506
+    second: Me_chop_39
+  - first:
+      213: -8774341641781612033
+    second: Me_chop_40
+  - first:
+      213: -5946120230302357220
+    second: Me_chop_41
+  - first:
+      213: -4870349619987832171
+    second: Me_chop_42
+  - first:
+      213: 8334718341671594695
+    second: Me_chop_43
+  - first:
+      213: -5678211558975443916
+    second: Me_chop_44
+  - first:
+      213: -7938998801636547152
+    second: Me_chop_45
+  - first:
+      213: -142651520447738115
+    second: Me_chop_46
+  - first:
+      213: 8535238574332656473
+    second: Me_chop_47
+  - first:
+      213: -4192088465187457760
+    second: Me_chop_48
+  - first:
+      213: -3901013845581938501
+    second: Me_chop_49
+  - first:
+      213: -5867697938137988580
+    second: Me_chop_50
+  - first:
+      213: -5074000649763540421
+    second: Me_chop_51
+  - first:
+      213: -2201586171883243913
+    second: Me_chop_52
+  - first:
+      213: 5701904558239581028
+    second: Me_chop_53
+  - first:
+      213: 7258410462267088984
+    second: Me_chop_54
+  - first:
+      213: -3134914739215442421
+    second: Me_chop_55
+  - first:
+      213: 3471061730854355603
+    second: Me_chop_56
+  - first:
+      213: -7699974450610534512
+    second: Me_chop_57
+  - first:
+      213: 5719787656041473523
+    second: Me_chop_58
+  - first:
+      213: 6749202303964113752
+    second: Me_chop_59
+  - first:
+      213: 3236390602683542809
+    second: Me_chop_60
+  - first:
+      213: 670039109048042571
+    second: Me_chop_61
+  - first:
+      213: 4458647814217625193
+    second: Me_chop_62
+  - first:
+      213: 1403243465245601366
+    second: Me_chop_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_chop_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d33229492fe9c30800000000000000
+      internalID: 4368195408516824326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5935ef1eea73b6db0800000000000000
+      internalID: -4797679753777753195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_2
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7319ab9dcbce82640800000000000000
+      internalID: 5055550877574271287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_3
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c96ae06286a397f0800000000000000
+      internalID: -606958445862950461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_4
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa53f70ce729f920800000000000000
+      internalID: 3024492519455152889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_5
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47834988794af4ae0800000000000000
+      internalID: -1562849574935840652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_6
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8127e8e3730bcc0800000000000000
+      internalID: -3697394552253835014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_7
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 392
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c76922a9e3143adb0800000000000000
+      internalID: -4781906642207598980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e49bfdf146d7360800000000000000
+      internalID: 7168996269903924851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_9
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe82c808878b83a0800000000000000
+      internalID: -6662082205432246539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_10
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30b2a1d404776000800000000000000
+      internalID: 29119486646988860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_11
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a7710ce66929c210800000000000000
+      internalID: 1353658685024466857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_12
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1396750e8e0a8e0800000000000000
+      internalID: -1684090210399735338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_13
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998a1566b82ed1f90800000000000000
+      internalID: -6981174759009441639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_14
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79bb7474eab41d550800000000000000
+      internalID: 6183806975248677783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_15
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 336
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7039bcc97d02ffcc0800000000000000
+      internalID: -3675182660490390777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cedb56d6008d3a5c0800000000000000
+      internalID: -4205280130686927380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_17
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2740dab55f9b140800000000000000
+      internalID: 4736086257250366203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_18
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e084a5a26e4436a40800000000000000
+      internalID: 5360203736844748814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_19
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720a1e17c3d71c760800000000000000
+      internalID: 7476394554973855783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_20
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac4a5004e27ad850800000000000000
+      internalID: 6402556143844609192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_21
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fb872bdcd663f60800000000000000
+      internalID: 8013713317182357340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_22
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8147fd430c32f39b0800000000000000
+      internalID: -5098316944732359656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_23
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 280
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063fd0473c9da40a0800000000000000
+      internalID: -6896460445875571872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae2204777f3f1940800000000000000
+      internalID: 5268999871326727853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_25
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf99ed1b256241c10800000000000000
+      internalID: 2023284269209524732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_26
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db07ed18d22bfb20800000000000000
+      internalID: 3169165074395237329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_27
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9c3e6b001a11f10800000000000000
+      internalID: 2238747514220300795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_28
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4616e53511060fb70800000000000000
+      internalID: 8930743688605098340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_29
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21ca037699b15b00800000000000000
+      internalID: 815637063357088046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_30
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21bb93bf7ccfa000800000000000000
+      internalID: 49482969770602794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_31
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 224
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27f99c410b09b100800000000000000
+      internalID: 124142564937430828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b57ba8528abc0d0800000000000000
+      internalID: -3401440214353749148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_33
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ad18be776645080800000000000000
+      internalID: -9199615473572783494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_34
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7099886cdd7e7caa0800000000000000
+      internalID: -6140684627191752441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_35
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cce44ca315feb5f0800000000000000
+      internalID: -738883823998800699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_36
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a44a94aff864c0d0800000000000000
+      internalID: -3403479971197729630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_37
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f56829853ee46a00800000000000000
+      internalID: 748985351752148467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_38
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf32454f487180c0800000000000000
+      internalID: -4575243464571994167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_39
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 168
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12be64dc8f4969c0800000000000000
+      internalID: -3933525333253377506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff170b7e3c64b3680800000000000000
+      internalID: -8774341641781612033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_41
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19601987232b7da0800000000000000
+      internalID: -5946120230302357220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_42
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592aaa823da096cb0800000000000000
+      internalID: -4870349619987832171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_43
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7caa44a2c2edaa370800000000000000
+      internalID: 8334718341671594695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_44
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c60cbeba0f231b0800000000000000
+      internalID: -5678211558975443916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_45
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5a33c07a203d190800000000000000
+      internalID: -7938998801636547152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_46
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe0b0da233350ef0800000000000000
+      internalID: -142651520447738115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_47
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 112
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b3f400342437670800000000000000
+      internalID: 8535238574332656473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0253d7560c5b2d5c0800000000000000
+      internalID: -4192088465187457760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_49
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0453e6390dcd9c0800000000000000
+      internalID: -3901013845581938501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_50
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c124efb40dfb19ea0800000000000000
+      internalID: -5867697938137988580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_51
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b323eb0da478599b0800000000000000
+      internalID: -5074000649763540421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_52
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776bc7a8a056271e0800000000000000
+      internalID: -2201586171883243913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_53
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4630d095cfb312f40800000000000000
+      internalID: 5701904558239581028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_54
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850a865dbdd0bb460800000000000000
+      internalID: 7258410462267088984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_55
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 56
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e5de777ab8e74d0800000000000000
+      internalID: -3134914739215442421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 392c605f040bb2030800000000000000
+      internalID: 3471061730854355603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_57
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09786cb8802342590800000000000000
+      internalID: -7699974450610534512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_58
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f524058194c06f40800000000000000
+      internalID: 5719787656041473523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_59
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b67059cbbf9ad50800000000000000
+      internalID: 6749202303964113752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_60
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d6d532b18f9ec20800000000000000
+      internalID: 3236390602683542809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_61
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b448d6805057c4900800000000000000
+      internalID: 670039109048042571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_62
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e6309609c40ed30800000000000000
+      internalID: 4458647814217625193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_chop_63
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e2a573f72597310800000000000000
+      internalID: 1403243465245601366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 69bad33f79a86e44a8bae4d03330ebcf
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_chop_0: 4368195408516824326
+      Me_chop_1: -4797679753777753195
+      Me_chop_10: 29119486646988860
+      Me_chop_11: 1353658685024466857
+      Me_chop_12: -1684090210399735338
+      Me_chop_13: -6981174759009441639
+      Me_chop_14: 6183806975248677783
+      Me_chop_15: -3675182660490390777
+      Me_chop_16: -4205280130686927380
+      Me_chop_17: 4736086257250366203
+      Me_chop_18: 5360203736844748814
+      Me_chop_19: 7476394554973855783
+      Me_chop_2: 5055550877574271287
+      Me_chop_20: 6402556143844609192
+      Me_chop_21: 8013713317182357340
+      Me_chop_22: -5098316944732359656
+      Me_chop_23: -6896460445875571872
+      Me_chop_24: 5268999871326727853
+      Me_chop_25: 2023284269209524732
+      Me_chop_26: 3169165074395237329
+      Me_chop_27: 2238747514220300795
+      Me_chop_28: 8930743688605098340
+      Me_chop_29: 815637063357088046
+      Me_chop_3: -606958445862950461
+      Me_chop_30: 49482969770602794
+      Me_chop_31: 124142564937430828
+      Me_chop_32: -3401440214353749148
+      Me_chop_33: -9199615473572783494
+      Me_chop_34: -6140684627191752441
+      Me_chop_35: -738883823998800699
+      Me_chop_36: -3403479971197729630
+      Me_chop_37: 748985351752148467
+      Me_chop_38: -4575243464571994167
+      Me_chop_39: -3933525333253377506
+      Me_chop_4: 3024492519455152889
+      Me_chop_40: -8774341641781612033
+      Me_chop_41: -5946120230302357220
+      Me_chop_42: -4870349619987832171
+      Me_chop_43: 8334718341671594695
+      Me_chop_44: -5678211558975443916
+      Me_chop_45: -7938998801636547152
+      Me_chop_46: -142651520447738115
+      Me_chop_47: 8535238574332656473
+      Me_chop_48: -4192088465187457760
+      Me_chop_49: -3901013845581938501
+      Me_chop_5: -1562849574935840652
+      Me_chop_50: -5867697938137988580
+      Me_chop_51: -5074000649763540421
+      Me_chop_52: -2201586171883243913
+      Me_chop_53: 5701904558239581028
+      Me_chop_54: 7258410462267088984
+      Me_chop_55: -3134914739215442421
+      Me_chop_56: 3471061730854355603
+      Me_chop_57: -7699974450610534512
+      Me_chop_58: 5719787656041473523
+      Me_chop_59: 6749202303964113752
+      Me_chop_6: -3697394552253835014
+      Me_chop_60: 3236390602683542809
+      Me_chop_61: 670039109048042571
+      Me_chop_62: 4458647814217625193
+      Me_chop_63: 1403243465245601366
+      Me_chop_7: -4781906642207598980
+      Me_chop_8: 7168996269903924851
+      Me_chop_9: -6662082205432246539
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

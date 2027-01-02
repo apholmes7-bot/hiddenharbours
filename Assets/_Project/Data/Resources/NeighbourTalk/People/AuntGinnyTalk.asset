@@ -53,6 +53,9 @@ MonoBehaviour:
       FogGoneBy: 0
     Stations:
     - station.st_peters.ginny_village_mark
+    - station.st_peters.big_pot_counter
+    - station.st_peters.big_pot_range
+    - station.st_peters.big_pot_sink
     Needs: []
     Unless: []
     AgainAfterDays: 7
@@ -73,6 +76,9 @@ MonoBehaviour:
       FogGoneBy: 0
     Stations:
     - station.st_peters.ginny_village_mark
+    - station.st_peters.big_pot_counter
+    - station.st_peters.big_pot_range
+    - station.st_peters.big_pot_sink
     Needs: []
     Unless: []
     AgainAfterDays: 7
@@ -93,6 +99,9 @@ MonoBehaviour:
       FogGoneBy: 0
     Stations:
     - station.st_peters.ginny_village_mark
+    - station.st_peters.big_pot_counter
+    - station.st_peters.big_pot_range
+    - station.st_peters.big_pot_sink
     Needs: []
     Unless: []
     AgainAfterDays: 7
@@ -113,6 +122,9 @@ MonoBehaviour:
       FogGoneBy: 0
     Stations:
     - station.st_peters.ginny_village_mark
+    - station.st_peters.big_pot_counter
+    - station.st_peters.big_pot_range
+    - station.st_peters.big_pot_sink
     Needs: []
     Unless: []
     AgainAfterDays: 7
@@ -133,6 +145,9 @@ MonoBehaviour:
       FogGoneBy: 0
     Stations:
     - station.st_peters.ginny_village_mark
+    - station.st_peters.big_pot_counter
+    - station.st_peters.big_pot_range
+    - station.st_peters.big_pot_sink
     Needs: []
     Unless: []
     AgainAfterDays: 7
@@ -153,6 +168,9 @@ MonoBehaviour:
       FogGoneBy: 0
     Stations:
     - station.st_peters.ginny_village_mark
+    - station.st_peters.big_pot_counter
+    - station.st_peters.big_pot_range
+    - station.st_peters.big_pot_sink
     Needs: []
     Unless: []
     AgainAfterDays: 7

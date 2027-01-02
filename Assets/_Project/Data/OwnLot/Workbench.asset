@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: Workbench
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.workbench
+  Kind: 5
+  Name: Workbench
+  Length: 2
+  Depth: 1
+  Fixed: 0
+  CostBoards: 3
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 2
+  WorkSeconds: 2
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 1
+      Side: 1
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: -0.5, y: -0.15}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: only
+      Cells:
+      - {fileID: 5682839796978562485, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      - {fileID: 513548848414761377, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      - {fileID: 3090106686315602130, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      - {fileID: -5711134310648832390, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      - {fileID: -6926522413834574119, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      - {fileID: 5780680588100620563, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      - {fileID: -929806377500587349, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      - {fileID: -7410378855894705977, guid: c3277d17dd651674a8582fa80e68b8c5, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

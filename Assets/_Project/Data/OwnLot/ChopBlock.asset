@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: ChopBlock
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.chop_block
+  Kind: 18
+  Name: Chopping block
+  Length: 1
+  Depth: 1
+  Fixed: 0
+  CostBoards: 1
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 12
+  WorkSeconds: 1.2
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 0
+      Side: 1
+      AnyOf: 1
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+    - Use: 0
+      Along: -1
+      Side: 0
+      AnyOf: 1
+      Looks: 0
+      Foot: {x: 0.15, y: 0}
+    - Use: 0
+      Along: 0
+      Side: -1
+      AnyOf: 1
+      Looks: 1
+      Foot: {x: 0, y: 0.15}
+    - Use: 0
+      Along: 1
+      Side: 0
+      AnyOf: 1
+      Looks: 2
+      Foot: {x: -0.15, y: 0}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: only
+      Cells:
+      - {fileID: 989759681389093751, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      - {fileID: 4571206068523378716, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      - {fileID: -4872363278932000716, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      - {fileID: -2564113533443146361, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      - {fileID: 5695687021105308505, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      - {fileID: -3163974354545477265, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      - {fileID: 1083984850093874532, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      - {fileID: -8700721643756522231, guid: 7c6c67d387e005847b6f0a12601b099a, type: 3}
+      Shines: {fileID: 0}
+    - Name: billet
+      Cells:
+      - {fileID: -3433240165189545970, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      - {fileID: -8109223425883533705, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      - {fileID: 7164906340533449778, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      - {fileID: -5650495451955901169, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      - {fileID: -2537475086762127204, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      - {fileID: 5318961072585894712, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      - {fileID: 1524929332890386621, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      - {fileID: 9160163142823262996, guid: 8511413abf3523842b734dfef8b10ee2, type: 3}
+      Shines: {fileID: 0}
+    - Name: split
+      Cells:
+      - {fileID: -6618118195449721735, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      - {fileID: -4190713148814222484, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      - {fileID: -5720023769318680401, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      - {fileID: -3600922106470400506, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      - {fileID: -7429503802608818115, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      - {fileID: 7545010376285895397, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      - {fileID: -4026753644357547340, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      - {fileID: -7222230274675888904, guid: 26b870392e52e664faff7a0d362baab2, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

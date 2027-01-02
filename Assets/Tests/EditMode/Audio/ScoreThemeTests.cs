@@ -413,6 +413,15 @@ namespace HiddenHarbours.Tests.Audio
             public void PlayScheduled(double dsp) { Scheduled = true; StartDsp = dsp; Starts++; }
             public void SetScheduledEndTime(double dsp) { EndDsp = dsp; }
             public void Stop() { Scheduled = false; }
+            /// <summary>How many of the coming starts are missed.</summary>
+            public int Misses;
+            public VoiceStart StartedOnTime(double dspNow)
+            {
+                if (dspNow < StartDsp) return VoiceStart.Waiting;
+                if (Misses <= 0) return VoiceStart.OnTime;
+                Misses--;
+                return VoiceStart.Late;
+            }
         }
 
         private static ScoreThemeDef PlaceDef(PlaceMixRule rule, bool withAlternate = true)
@@ -556,6 +565,157 @@ namespace HiddenHarbours.Tests.Audio
                 Assert.That(p.Gain(1), Is.EqualTo(1f).Within(1e-4f), "the blend finished within its time");
                 Assert.That(p.VoiceOn(0), Is.False, "calm's stream stopped once silent");
                 Assert.That(v[0].Starts, Is.EqualTo(1), "and was never restarted");
+            }
+            finally { Destroy(def); }
+        }
+
+        private static ThemeFrame PlaceFrame(double t, bool wanted, int state, ThemeHandOver handOver = default, float dt = 1f / 60f)
+            => new ThemeFrame { Wanted = wanted, State = state, DspNow = t, DeltaSeconds = dt, MusicBus = 1f, Volume = 1f, HandOver = handOver };
+
+        [Test]
+        public void AMissedStart_IsScheduledAgain_AtThePlayheadsPlace_PastTheLongFrame()
+        {
+            var def = PlaceDef(PlaceMixRule.AlternateAtNight);
+            var a = new FakeVoice { Misses = 1 }; var b = new FakeVoice();
+            try
+            {
+                var p = new RegionThemePlayer(def, a, b);
+                p.Tick(PlaceFrame(100.0, true, 0));
+                double missed = p.EntryDsp;
+                p.Tick(PlaceFrame(100.6, true, 0, dt: 0.6f));   // the frame outran the lead
+                Assert.That(a.Starts, Is.EqualTo(2));
+                Assert.That(p.EntryDsp, Is.GreaterThan(missed).And.GreaterThan(100.6 + 0.6), "past another frame as long");
+                Assert.That(a.TimeSamples, Is.EqualTo(RegionThemeLogic.LoopFrame(RegionThemeLogic.AbsoluteFrame(a.StartDsp, Rate), def.LoopFrames)));
+                Assert.That(p.Fade, Is.EqualTo(0f), "the fade in begins again with it");
+                for (double t = 100.7; t < 104.0; t += 1.0 / 60.0) p.Tick(PlaceFrame(t, true, 0));
+                Assert.That(a.Starts, Is.EqualTo(2), "once is enough");
+                Assert.That(p.Fade, Is.EqualTo(1f));
+            }
+            finally { Destroy(def); }
+        }
+
+        [Test]
+        public void AMissedChangeOfMix_WaitsForALaterBar_AndTheOldMixPlaysOn()
+        {
+            var def = PlaceDef(PlaceMixRule.AlternateAtNight);
+            var a = new FakeVoice(); var b = new FakeVoice { Misses = 1 };
+            try
+            {
+                var p = new RegionThemePlayer(def, a, b);
+                double t = 100.0;
+                for (; t < 105.0; t += 1.0 / 60.0) p.Tick(PlaceFrame(t, true, 0));
+                p.Tick(PlaceFrame(t, true, 1));
+                double missed = p.SwitchDsp;
+                t = missed + 0.1;
+                p.Tick(PlaceFrame(t, true, 1, dt: 0.6f));
+                Assert.That(p.SwitchDsp, Is.GreaterThan(t));
+                Assert.That(def.BarStartFrames, Does.Contain(b.TimeSamples), "on a bar line again");
+                Assert.That(b.Volume, Is.EqualTo(0f), "the late one is never heard");
+                for (; t < p.SwitchDsp - 0.02; t += 1.0 / 60.0)
+                {
+                    p.Tick(PlaceFrame(t, true, 1));
+                    Assert.That(a.Scheduled && a.Volume > 0.99f, Is.True, "no gap");
+                }
+                for (double end = t + 0.5; t < end; t += 1.0 / 60.0) p.Tick(PlaceFrame(t, true, 1));
+                Assert.That(p.StateIndex, Is.EqualTo(1));
+                Assert.That(a.Starts, Is.EqualTo(1));
+                Assert.That(b.Starts, Is.EqualTo(2));
+            }
+            finally { Destroy(def); }
+        }
+
+        [Test]
+        public void AMissedCut_BringsTheNewMixInAgain_AsTheOldOneHasEnded()
+        {
+            var def = PlaceDef(PlaceMixRule.AlternateAtNight);
+            def.CrossfadeSeconds = 0f;
+            var a = new FakeVoice(); var b = new FakeVoice { Misses = 1 };
+            try
+            {
+                var p = new RegionThemePlayer(def, a, b);
+                double t = 100.0;
+                for (; t < 105.0; t += 1.0 / 60.0) p.Tick(PlaceFrame(t, true, 0));
+                p.Tick(PlaceFrame(t, true, 1));
+                t = p.SwitchDsp + 0.1;
+                p.Tick(PlaceFrame(t, true, 1));
+                Assert.That(p.StateIndex, Is.EqualTo(1));
+                Assert.That(p.ActiveVoice, Is.EqualTo(1));
+                Assert.That(a.Scheduled, Is.False);
+                Assert.That(b.StartDsp, Is.EqualTo(p.EntryDsp).And.GreaterThan(t));
+                Assert.That(b.Volume, Is.GreaterThan(0.99f));
+            }
+            finally { Destroy(def); }
+        }
+
+        [Test]
+        public void AMissedHandOver_WaitsForALaterBar_AndTheTuneGivingWayHoldsToIt()
+        {
+            var def = PlaceDef(PlaceMixRule.AlternateAtNight);
+            var old = new FakeVoice(); var fresh = new FakeVoice { Misses = 1 };
+            try
+            {
+                var outgoing = new RegionThemePlayer(def, old, new FakeVoice());
+                var incoming = new RegionThemePlayer(def, fresh, new FakeVoice());
+                double t = 100.0, hold = 0;
+                for (; t < 105.0; t += 1.0 / 60.0) outgoing.Tick(PlaceFrame(t, true, 0));
+
+                void Both(float dt, ThemeHandOver enter)
+                {
+                    bool was = incoming.Playing;
+                    incoming.Tick(PlaceFrame(t, true, 0, enter, dt));
+                    hold = ScoreThemeLogic.HandOverHold(hold, !was, was, incoming.Playing, incoming.EntryDsp);
+                    outgoing.Tick(PlaceFrame(t, false, 0, new ThemeHandOver { HoldUntilDsp = hold, ReleaseSeconds = 0.15f }, dt));
+                }
+                Both(1f / 60f, new ThemeHandOver { EnterAtBar = true, EnterAtFull = true });
+                double missed = hold;
+                t = missed + 0.1;
+                Both(0.6f, default);
+                Assert.That(hold, Is.GreaterThan(t), "the hold moves with the bar line");
+                Assert.That(def.BarStartFrames, Does.Contain(fresh.TimeSamples));
+                for (; t < hold - 0.02; t += 1.0 / 60.0)
+                {
+                    Both(1f / 60f, default);
+                    Assert.That(old.Scheduled && old.Volume > 0.99f, Is.True, "no gap");
+                }
+                Assert.That(fresh.Volume, Is.GreaterThan(0.99f), "heard at full from its first sample");
+                for (double end = t + 0.5; t < end; t += 1.0 / 60.0) Both(1f / 60f, default);
+                Assert.That(outgoing.Playing, Is.False);
+                Assert.That(fresh.Starts, Is.EqualTo(2));
+            }
+            finally { Destroy(def); }
+        }
+
+        [Test]
+        public void TheSea_MissingAStart_SchedulesItAgain_AndCrossesOnlyOnceItSounds()
+        {
+            var def = SeaDef();
+            var v = new[] { new FakeVoice { Misses = 1 }, new FakeVoice(), new FakeVoice { Misses = 1 } };
+            try
+            {
+                var p = new SeaThemePlayer(def, v.Cast<IThemeVoice>().ToArray());
+                void Tick(double at, float sea, float dt = 1f / 60f)
+                    => p.Tick(new SeaThemeFrame { Wanted = true, SeaState01 = sea, DspNow = at, DeltaSeconds = dt, MusicBus = 1f });
+                Tick(10.0, 0.05f);
+                Tick(10.6, 0.05f, 0.6f);
+                Assert.That(v[0].Starts, Is.EqualTo(2));
+                Assert.That(p.EntryDsp, Is.EqualTo(v[0].StartDsp).And.GreaterThan(10.6));
+                Assert.That(p.Fade, Is.EqualTo(0f));
+                double t = 10.7;
+                for (; t < 30.0; t += 1.0 / 60.0) Tick(t, 0.05f);
+
+                Tick(t, 0.95f);
+                t += 0.6;
+                Tick(t, 0.95f, 0.6f);
+                Assert.That(v[2].Starts, Is.EqualTo(2));
+                Assert.That(v[2].StartDsp, Is.GreaterThan(t));
+                Assert.That(p.Gain(0), Is.EqualTo(1f), "the calm mix plays on alone until then");
+                Assert.That(v[0].Starts, Is.EqualTo(2));
+                for (double end = t + def.BlendSeconds + 2.0; t < end; t += 1.0 / 60.0)
+                {
+                    Tick(t, 0.95f);
+                    Assert.That(p.Gain(0) + p.Gain(1) + p.Gain(2), Is.EqualTo(1f).Within(1e-4f));
+                }
+                Assert.That(p.Gain(2), Is.EqualTo(1f).Within(1e-4f));
             }
             finally { Destroy(def); }
         }

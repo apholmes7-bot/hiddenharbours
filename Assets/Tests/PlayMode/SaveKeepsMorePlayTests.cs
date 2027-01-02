@@ -175,8 +175,8 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>The amphibian quit afloat: nobody is aboard after a load and nobody can walk to her, so she is home
-        /// again. Walking out of the region and back leaves her where she lies, and so does a load when he can get to
-        /// her at low water.</summary>
+        /// again, also where he could only get to her at a spring low. Walking out of the region and back leaves her
+        /// where she lies, and so does a load when he can get to her at every low water.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator TheOtterLeftInDeepWater_IsHomeAfterALoad_AndStaysWhereHeCanReachHer()
         {
@@ -185,7 +185,9 @@ namespace HiddenHarbours.Tests.PlayMode
             Pose home = PoseOf(Otter);
             TideProfile tide = GameServices.Environment.ActiveTideProfile;
             float lowest = tide.MeanLevel - Mathf.Abs(tide.Amplitude), swim = GameServices.Config.SwimLimit;
-            Assert.Greater(Mathf.Abs(tide.Amplitude), 0f, "premise: the creek has its tide");
+            // How much higher low water stands at neaps than at springs.
+            float neap = Mathf.Abs(tide.Amplitude) * (1f - GameServices.Config.NeapAmplitudeFraction);
+            Assert.Greater(neap, 0.7f, "premise: the creek has its tide, and it goes to springs and neaps");
             // Shallowest and deepest water within four metres, at the lowest tide.
             (float, float) Water(Vector2 at)
             {
@@ -216,7 +218,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 return default;
             }
             Vector2 deep = Nearest((least, most) => least > swim + 0.3f, "deep water");
-            Vector2 near = Nearest((least, most) => least > 0.2f && most < swim - 0.3f, "water he can swim at low tide");
+            Vector2 springs = Nearest((least, most) => most < swim - 0.1f && least + neap > swim + 0.1f, "water he can swim at a spring low only");
+            Vector2 near = Nearest((least, most) => least > -0.4f && most + neap < swim - 0.1f, "water he can swim at every low tide");
 
             void Put(Vector2 at)
             {
@@ -254,12 +257,19 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Less(Vector2.Distance(now.At, home.At), 0.1f, "she is where nobody can get to her");
             Assert.Less(Mathf.Abs(Mathf.DeltaAngle(now.Turn, home.Turn)), 2f);
 
+            Put(springs);
+            _save.Save();
+            yield return Leave();
+            yield return Enter(Creek, newGame: false);
+            yield return Settle();
+            Assert.Less(Vector2.Distance(PoseOf(Otter).At, home.At), 0.1f, "he could not get to her for days");
+
             Put(near);
             _save.Save();
             yield return Leave();
             yield return Enter(Creek, newGame: false);
             yield return Settle();
-            Assert.Less(Vector2.Distance(PoseOf(Otter).At, near), 1f, "he can get to her there at low water, so there she stays");
+            Assert.Less(Vector2.Distance(PoseOf(Otter).At, near), 1f, "he can get to her there at every low water, so there she stays");
         }
 
         /// <summary>A region switched off after another game took the save's place writes nothing into that game.</summary>

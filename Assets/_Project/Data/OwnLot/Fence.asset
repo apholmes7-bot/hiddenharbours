@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: Fence
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.fence
+  Kind: 20
+  Name: Fence
+  Length: 1
+  Depth: 1
+  Fixed: 0
+  CostBoards: 1
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free: []
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: white
+      Cells:
+      - {fileID: 2019732107448166103, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      - {fileID: -5270609609353610191, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      - {fileID: 6640505038112980624, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      - {fileID: 5101700625128524571, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      - {fileID: -6628106183903814457, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      - {fileID: 6829462479622678153, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      - {fileID: 3247028270474325078, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      - {fileID: 8275103854527025713, guid: 0a52d419c92292d48850a0580f7f7608, type: 3}
+      Shines: {fileID: 0}
+    - Name: corner
+      Cells:
+      - {fileID: 3803609870227860612, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      - {fileID: 4556058384552565958, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      - {fileID: -5556265111604224937, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      - {fileID: 1111136489992342683, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      - {fileID: 8859030113123934249, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      - {fileID: 7447762850916254246, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      - {fileID: 5777759583079126092, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      - {fileID: -6068071594212616226, guid: 689ea4bf043bf714bb7febb07ea00863, type: 3}
+      Shines: {fileID: 0}
+    - Name: end
+      Cells:
+      - {fileID: -8909819025105708336, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      - {fileID: -1886238500778467914, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      - {fileID: -877778046826788867, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      - {fileID: 7049191787118629813, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      - {fileID: 7677930000920200115, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      - {fileID: 3966110440304334985, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      - {fileID: -5635240231901085325, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      - {fileID: 8209017805218522642, guid: 93c45c03635c9424e888a722ba3f596d, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

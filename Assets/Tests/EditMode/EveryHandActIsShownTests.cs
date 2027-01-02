@@ -17,7 +17,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>Nothing changes place by hand: doors, seats, talk, switches, getting aboard.</summary>
         private static readonly string[] NotByHand =
         {
-            "BallHitch", "BoatBunk", "BoatCabinDoor", "CabinDoorOffer", "CabinLightSwitch",
+            "BallHitch", "BoatBunk", "BoatCabinDoor", "BoatForSale", "BoatQuestion", "CabinDoorOffer", "CabinLightSwitch",
             "CrewStepAshoreOffer", "FerryBoarding", "FerryQuestion", "HomeQuestion", "InteriorBed", "InteriorStair", "InteriorWardrobe", "KnockDoor", "SitPoint", "SlipDory",
             "StepAboardOffer", "StepAshoreOffer", "VehicleDoor", "AltMountSide", "VehicleDoorHandle", "VehicleHitch",
             "WashStationPoint",

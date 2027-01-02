@@ -172,13 +172,23 @@ namespace HiddenHarbours.Player
         {
             meters = turnDegrees = 0f;
             bool left = hand == CarryHandSide.Left;
-            if (skin == null || hand == CarryHandSide.Both || row.LengthSeconds <= 0f
+            bool both = hand == CarryHandSide.Both;
+            // For a load in both arms the row's own number holds; a bowl set before somebody goes by his hands.
+            if (skin == null || (both && string.IsNullOrEmpty(row.Way)) || row.LengthSeconds <= 0f
                 || !skin.TryGetClip(left ? row.ClipLeft : row.ClipRight, out CharacterSkinDef.SkinClip clip)) return false;
             int bone = skin.IndexOfBone(left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool);
             if (bone < 0) return false;
             if (world == null || world.Length < skin.BoneCount) world = new Matrix4x4[skin.BoneCount];
             CharacterSkinPose.ComposeWorld(clip, HandActRun.FrameAt(row.ContactSeconds, row.LengthSeconds, clip.FrameCount), skin.Bones, world);
             Vector3 palm = world[bone].MultiplyPoint3x4(Vector3.zero);   // x to his right, y ahead, z up
+            if (both)
+            {
+                int other = skin.IndexOfBone(HeldPropSockets.LeftHandTool);
+                if (other < 0) return false;
+                palm = (palm + world[other].MultiplyPoint3x4(Vector3.zero)) * 0.5f;   // what they hold is between them
+                meters = palm.y;
+                return true;
+            }
             meters = new Vector2(palm.x, palm.y).magnitude;
             turnDegrees = Mathf.Atan2(left ? -palm.x : palm.x, palm.y) * Mathf.Rad2Deg;
             return true;

@@ -1,5 +1,6 @@
 using UnityEngine;
 using HiddenHarbours.Core;
+using HiddenHarbours.Core.Placing;
 
 namespace HiddenHarbours.World
 {
@@ -38,8 +39,21 @@ namespace HiddenHarbours.World
     /// layer that moves people around.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class VillagerRoutine : MonoBehaviour
+    public sealed class VillagerRoutine : MonoBehaviour, IStandsOnGround
     {
+        // The ground under her feet. She is not there while she is indoors, and nobody moves her: she walks by herself.
+        bool IStandsOnGround.TryOutline(System.Collections.Generic.List<Vector2> corners)
+        {
+            if (_renderer == null || !_renderer.enabled) return false;
+            const float half = 0.2f;
+            Vector2 at = transform.position;
+            corners.Add(at + new Vector2(-half, -half)); corners.Add(at + new Vector2(half, -half));
+            corners.Add(at + new Vector2(half, half)); corners.Add(at + new Vector2(-half, half));
+            return true;
+        }
+
+        bool IStandsOnGround.StandOutside(Rect ground) => false;
+
         /// <summary>How often the interior/visibility read happens, in real seconds. Presentation plumbing,
         /// not owner feel — a quarter second is the rate the ambient fleet plans at, and a villager
         /// appearing a fifth of a second after you step through her door is not perceptible.</summary>
@@ -96,6 +110,9 @@ namespace HiddenHarbours.World
         private RoutinePlan _legPlan;
         private BuildingInterior[] _legInteriors = System.Array.Empty<BuildingInterior>();
         private int _legPlanFor = int.MinValue;
+        // Which day the plan above is: the ordinary one, or one of the routine's weekdays (its row).
+        private int _weekdayAskedFor = int.MinValue;
+        private int _plannedWeekly = -1;
         private bool _legDayLeaves;
         private bool _legsToday;
         private bool _away;
@@ -299,11 +316,13 @@ namespace HiddenHarbours.World
             _reported = false;
             _nextShelterCheck = 0f;
             _headingHeld = false;
+            GroundStanders.Join(this);
             WalkerRoster.Join(this);   // so a door she walks up to opens for her (DoorLeaf)
         }
 
         void OnDisable()
         {
+            GroundStanders.Leave(this);
             WalkerRoster.Leave(this);
             // A villager switched off mid-conversation must not come back still standing in it — the
             // overlay is per-conversation state and the conversation is over the moment she is gone.
@@ -330,6 +349,7 @@ namespace HiddenHarbours.World
 
             if (!_planned) TryPlan();
             bool visitor = IsVisitor;
+            if (!visitor) RefreshWeekday(clock.DayIndex);
             if (_plan == null && !visitor) return;
 
             float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
@@ -444,16 +464,8 @@ namespace HiddenHarbours.World
             // Resolve, then build — the two halves of RoutinePlanner.Build, kept apart here so the
             // resolved stops are on hand for a day source to vary (the hours in them are already this
             // person's own, so a varied day keeps every untouched block exactly where it was).
-            _stops = RoutinePlanner.ResolveStops(_routine, _stations, _lanes, _plannedSeed,
-                                                 out string problem);
-            if (_stops != null)
-                _plan = RoutinePlanner.BuildFromStops(_routine.Id, _stops, _lanes,
-                                                      _routine.WalkSpeedMetresPerSecond,
-                                                      _routine.CatchUpSpeedMetresPerSecond,
-                                                      out _blockInteriors, out problem,
-                                                      GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay);
-            else
-                _stops = System.Array.Empty<RoutineStop>();
+            _weekdayAskedFor = int.MinValue;
+            PlanDay(null, -1, 0, out string problem);
 
             // A routine that ever leaves this region gets the cross-region resolver; one that never does
             // gets nothing new at all.
@@ -475,6 +487,52 @@ namespace HiddenHarbours.World
                     "builder placed them on, which is what an islander without a routine already does — " +
                     "fix the content rather than the placement.", this);
             }
+        }
+
+        /// <summary>Plan the ordinary day (<paramref name="weekly"/> -1) or one of the routine's weekdays, whose own hours
+        /// may move from week to week (<see cref="RoutineLegs.DepartureHours"/>).</summary>
+        void PlanDay(RoutineEntry[] entries, int weekly, int dayIndex, out string problem)
+        {
+            _plannedWeekly = weekly;
+            _stops = RoutinePlanner.ResolveStops(_routine, entries, _stations, _lanes, _plannedSeed, out problem);
+            if (_stops == null)
+            {
+                _plan = null;
+                _stops = System.Array.Empty<RoutineStop>();
+                return;
+            }
+            if (weekly >= 0)
+            {
+                var hours = new float[entries.Length];
+                RoutineLegs.DepartureHours(_routine, entries, weekly, dayIndex, _plannedSeed, hours);
+                for (int i = 0; i < hours.Length; i++) _stops[i].DepartureHour = RoutineSchedule.Wrap24(hours[i]);
+            }
+            _plan = RoutinePlanner.BuildFromStops(_routine.Id, _stops, _lanes,
+                                                  _routine.WalkSpeedMetresPerSecond,
+                                                  _routine.CatchUpSpeedMetresPerSecond,
+                                                  out _blockInteriors, out problem,
+                                                  GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay);
+        }
+
+        /// <summary>
+        /// Once per game day: is today a weekday the routine writes for itself (Ginny's Monday), and lived in this
+        /// region? Then the day planned is that one; otherwise the ordinary one. A weekday that leaves the region is
+        /// <see cref="RefreshLegDay"/>'s. Every day of a routine ends where its ordinary day does, so the change of plan
+        /// at midnight moves nobody (StPetersRoutineContentTests).
+        /// </summary>
+        void RefreshWeekday(int dayIndex)
+        {
+            if (_routine == null || dayIndex == _weekdayAskedFor || _routine.WeeklyDays == null || _routine.WeeklyDays.Length == 0) return;
+            if (_plan == null && _weekdayAskedFor == int.MinValue) return;   // the ordinary day cannot be walked: said once already
+            _weekdayAskedFor = dayIndex;
+            RoutineEntry[] entries = RoutineLegs.EntriesFor(_routine, dayIndex, DaysPerWeek(), out int weekly);
+            if (weekly >= 0 && _routine.SpansRegionsIn(entries)) weekly = -1;
+            bool moves = weekly >= 0 && _routine.WeeklyDays[weekly].DayJitterMinutes > 0f;
+            if (weekly == _plannedWeekly && !moves) return;
+            PlanDay(weekly >= 0 ? entries : null, weekly, dayIndex, out string problem);
+            _dayAsked = false;   // a varied day is made of these stops
+            if (_plan == null)
+                Debug.LogWarning($"[VillagerRoutine] {name}: day {dayIndex} cannot be walked ({problem}).", this);
         }
 
         void ResetLegs()

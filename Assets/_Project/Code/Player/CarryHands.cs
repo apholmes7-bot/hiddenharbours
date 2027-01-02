@@ -317,6 +317,7 @@ namespace HiddenHarbours.Player
             GameServices.Hands = this;
             GameServices.CatchHands = this;
             if (Application.isPlaying && !TryGetComponent(out _acts)) _acts = gameObject.AddComponent<PlayerHandActs>();
+            if (Application.isPlaying && !TryGetComponent(out _work)) _work = gameObject.AddComponent<PlayerWorkActs>();
             GameServices.BagHands = this;
             SubscribeBagSignals();
             SubscribeSaveSignals();

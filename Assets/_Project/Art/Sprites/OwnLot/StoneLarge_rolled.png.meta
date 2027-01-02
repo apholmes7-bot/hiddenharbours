@@ -1,0 +1,3458 @@
+fileFormatVersion: 2
+guid: 3132ba2d0ad4e3841bc241f7cfd92b07
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6863708110673379325
+    second: StoneLarge_rolled_0
+  - first:
+      213: 469418889991771871
+    second: StoneLarge_rolled_1
+  - first:
+      213: -3787719262429443090
+    second: StoneLarge_rolled_2
+  - first:
+      213: -7228380539250411206
+    second: StoneLarge_rolled_3
+  - first:
+      213: -499258740491112841
+    second: StoneLarge_rolled_4
+  - first:
+      213: 272851498195182101
+    second: StoneLarge_rolled_5
+  - first:
+      213: -4154810294402974505
+    second: StoneLarge_rolled_6
+  - first:
+      213: 5811462276266720308
+    second: StoneLarge_rolled_7
+  - first:
+      213: -4444358647066576231
+    second: StoneLarge_rolled_8
+  - first:
+      213: 2962197012027645364
+    second: StoneLarge_rolled_9
+  - first:
+      213: 6878018639157455240
+    second: StoneLarge_rolled_10
+  - first:
+      213: -7306629954333872762
+    second: StoneLarge_rolled_11
+  - first:
+      213: -811413186279188847
+    second: StoneLarge_rolled_12
+  - first:
+      213: -6650098560742764087
+    second: StoneLarge_rolled_13
+  - first:
+      213: 5393455850432562989
+    second: StoneLarge_rolled_14
+  - first:
+      213: 7005975615045256811
+    second: StoneLarge_rolled_15
+  - first:
+      213: 6818147800447761051
+    second: StoneLarge_rolled_16
+  - first:
+      213: 8236621453865730178
+    second: StoneLarge_rolled_17
+  - first:
+      213: 3479248900734589461
+    second: StoneLarge_rolled_18
+  - first:
+      213: -7737521764269490962
+    second: StoneLarge_rolled_19
+  - first:
+      213: 7481316229784322411
+    second: StoneLarge_rolled_20
+  - first:
+      213: -7667113780974966078
+    second: StoneLarge_rolled_21
+  - first:
+      213: 378720916382642150
+    second: StoneLarge_rolled_22
+  - first:
+      213: 4746649042157692496
+    second: StoneLarge_rolled_23
+  - first:
+      213: -3562011555881016448
+    second: StoneLarge_rolled_24
+  - first:
+      213: -8637393443303059607
+    second: StoneLarge_rolled_25
+  - first:
+      213: -780575975766397751
+    second: StoneLarge_rolled_26
+  - first:
+      213: 2349898930964462035
+    second: StoneLarge_rolled_27
+  - first:
+      213: -3919333923513976429
+    second: StoneLarge_rolled_28
+  - first:
+      213: 5258516677674497037
+    second: StoneLarge_rolled_29
+  - first:
+      213: 1477059909420962535
+    second: StoneLarge_rolled_30
+  - first:
+      213: -4436887969193032457
+    second: StoneLarge_rolled_31
+  - first:
+      213: -6269086685209997992
+    second: StoneLarge_rolled_32
+  - first:
+      213: 7441100718783969709
+    second: StoneLarge_rolled_33
+  - first:
+      213: 8801050248418558603
+    second: StoneLarge_rolled_34
+  - first:
+      213: 1181501930910600044
+    second: StoneLarge_rolled_35
+  - first:
+      213: 1450831638913737557
+    second: StoneLarge_rolled_36
+  - first:
+      213: -59816389334696398
+    second: StoneLarge_rolled_37
+  - first:
+      213: -6482640149675989546
+    second: StoneLarge_rolled_38
+  - first:
+      213: 4402965997758668021
+    second: StoneLarge_rolled_39
+  - first:
+      213: -7468260532930991594
+    second: StoneLarge_rolled_40
+  - first:
+      213: -2447440367174040522
+    second: StoneLarge_rolled_41
+  - first:
+      213: 3912579713542106325
+    second: StoneLarge_rolled_42
+  - first:
+      213: -1218162162213704406
+    second: StoneLarge_rolled_43
+  - first:
+      213: 3326718981274823874
+    second: StoneLarge_rolled_44
+  - first:
+      213: 8486848299857667587
+    second: StoneLarge_rolled_45
+  - first:
+      213: 1185516129498114399
+    second: StoneLarge_rolled_46
+  - first:
+      213: 7243563609484988123
+    second: StoneLarge_rolled_47
+  - first:
+      213: 8465646412140263909
+    second: StoneLarge_rolled_48
+  - first:
+      213: 14107543108691553
+    second: StoneLarge_rolled_49
+  - first:
+      213: -7566929996472963009
+    second: StoneLarge_rolled_50
+  - first:
+      213: 394418984754932255
+    second: StoneLarge_rolled_51
+  - first:
+      213: 5392001896898650264
+    second: StoneLarge_rolled_52
+  - first:
+      213: -8078832189973677513
+    second: StoneLarge_rolled_53
+  - first:
+      213: 2193650346870084796
+    second: StoneLarge_rolled_54
+  - first:
+      213: 2587379093440795966
+    second: StoneLarge_rolled_55
+  - first:
+      213: -6014695967292687442
+    second: StoneLarge_rolled_56
+  - first:
+      213: -3084490312612372482
+    second: StoneLarge_rolled_57
+  - first:
+      213: 1162646972354242867
+    second: StoneLarge_rolled_58
+  - first:
+      213: -7765552336112621243
+    second: StoneLarge_rolled_59
+  - first:
+      213: 2398558798317347704
+    second: StoneLarge_rolled_60
+  - first:
+      213: 7078575333049074707
+    second: StoneLarge_rolled_61
+  - first:
+      213: 3950216236302442793
+    second: StoneLarge_rolled_62
+  - first:
+      213: 4002456062223494820
+    second: StoneLarge_rolled_63
+  - first:
+      213: 4957333754278926157
+    second: StoneLarge_rolled_64
+  - first:
+      213: 5335544942010717522
+    second: StoneLarge_rolled_65
+  - first:
+      213: 2412300130764793082
+    second: StoneLarge_rolled_66
+  - first:
+      213: -6921779136370803005
+    second: StoneLarge_rolled_67
+  - first:
+      213: 7637963492860944457
+    second: StoneLarge_rolled_68
+  - first:
+      213: -5943933343810094607
+    second: StoneLarge_rolled_69
+  - first:
+      213: -7138976748316411104
+    second: StoneLarge_rolled_70
+  - first:
+      213: -7852169750287132173
+    second: StoneLarge_rolled_71
+  - first:
+      213: -5998466842824503863
+    second: StoneLarge_rolled_72
+  - first:
+      213: 8672877245040515064
+    second: StoneLarge_rolled_73
+  - first:
+      213: 6023234590265730236
+    second: StoneLarge_rolled_74
+  - first:
+      213: -2484275396948670422
+    second: StoneLarge_rolled_75
+  - first:
+      213: 6029973509452820667
+    second: StoneLarge_rolled_76
+  - first:
+      213: -5153238976668155880
+    second: StoneLarge_rolled_77
+  - first:
+      213: 3304027815659895579
+    second: StoneLarge_rolled_78
+  - first:
+      213: -3415176199846040924
+    second: StoneLarge_rolled_79
+  - first:
+      213: 71329221725957923
+    second: StoneLarge_rolled_80
+  - first:
+      213: 401308159891349463
+    second: StoneLarge_rolled_81
+  - first:
+      213: 7174769224385524979
+    second: StoneLarge_rolled_82
+  - first:
+      213: -8464020074004937347
+    second: StoneLarge_rolled_83
+  - first:
+      213: 5927486171432499224
+    second: StoneLarge_rolled_84
+  - first:
+      213: -3483382776311794894
+    second: StoneLarge_rolled_85
+  - first:
+      213: 1824390143904979143
+    second: StoneLarge_rolled_86
+  - first:
+      213: 3924687332432275219
+    second: StoneLarge_rolled_87
+  - first:
+      213: 4615068417375047244
+    second: StoneLarge_rolled_88
+  - first:
+      213: -7260654590227817054
+    second: StoneLarge_rolled_89
+  - first:
+      213: 7636812863707856736
+    second: StoneLarge_rolled_90
+  - first:
+      213: -6189980313555973618
+    second: StoneLarge_rolled_91
+  - first:
+      213: -4432558806018335883
+    second: StoneLarge_rolled_92
+  - first:
+      213: -8714046384100777478
+    second: StoneLarge_rolled_93
+  - first:
+      213: 1085212692008055398
+    second: StoneLarge_rolled_94
+  - first:
+      213: 7966355666877696445
+    second: StoneLarge_rolled_95
+  - first:
+      213: 8275892331409581040
+    second: StoneLarge_rolled_96
+  - first:
+      213: 42786424850883727
+    second: StoneLarge_rolled_97
+  - first:
+      213: -6220020421892470550
+    second: StoneLarge_rolled_98
+  - first:
+      213: -8751251708827033611
+    second: StoneLarge_rolled_99
+  - first:
+      213: -7716373604781500057
+    second: StoneLarge_rolled_100
+  - first:
+      213: 7949929778009158658
+    second: StoneLarge_rolled_101
+  - first:
+      213: 382525051797330228
+    second: StoneLarge_rolled_102
+  - first:
+      213: -8745214754522595078
+    second: StoneLarge_rolled_103
+  - first:
+      213: -8242877899680774447
+    second: StoneLarge_rolled_104
+  - first:
+      213: -4985131320818470190
+    second: StoneLarge_rolled_105
+  - first:
+      213: -1258773443828185548
+    second: StoneLarge_rolled_106
+  - first:
+      213: -6676274920606834049
+    second: StoneLarge_rolled_107
+  - first:
+      213: 1184270392626840582
+    second: StoneLarge_rolled_108
+  - first:
+      213: -2997265370993950956
+    second: StoneLarge_rolled_109
+  - first:
+      213: 2668824102515159980
+    second: StoneLarge_rolled_110
+  - first:
+      213: 3028703418164738524
+    second: StoneLarge_rolled_111
+  - first:
+      213: 3371109579745818034
+    second: StoneLarge_rolled_112
+  - first:
+      213: -2325538680883412817
+    second: StoneLarge_rolled_113
+  - first:
+      213: -4436392615470199850
+    second: StoneLarge_rolled_114
+  - first:
+      213: -6378328076289265504
+    second: StoneLarge_rolled_115
+  - first:
+      213: 5978469377316730278
+    second: StoneLarge_rolled_116
+  - first:
+      213: 6933367064426105312
+    second: StoneLarge_rolled_117
+  - first:
+      213: -3937023325053002347
+    second: StoneLarge_rolled_118
+  - first:
+      213: -7546168828748359386
+    second: StoneLarge_rolled_119
+  - first:
+      213: 5386828551167411339
+    second: StoneLarge_rolled_120
+  - first:
+      213: -2765527746611239239
+    second: StoneLarge_rolled_121
+  - first:
+      213: -3236736917971225925
+    second: StoneLarge_rolled_122
+  - first:
+      213: 6746082784021233497
+    second: StoneLarge_rolled_123
+  - first:
+      213: 1795379813935472733
+    second: StoneLarge_rolled_124
+  - first:
+      213: 6342924901715654417
+    second: StoneLarge_rolled_125
+  - first:
+      213: -3435396480333537485
+    second: StoneLarge_rolled_126
+  - first:
+      213: -4387527525594107993
+    second: StoneLarge_rolled_127
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StoneLarge_rolled_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300885db6d53fb0a0800000000000000
+      internalID: -6863708110673379325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd651dc4ef5b38600800000000000000
+      internalID: 469418889991771871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_2
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb0df526615f6bc0800000000000000
+      internalID: -3787719262429443090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_3
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39f1a87232afab90800000000000000
+      internalID: -7228380539250411206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_4
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ea40a12d64219f0800000000000000
+      internalID: -499258740491112841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_5
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5126b52fdfc59c300800000000000000
+      internalID: 272851498195182101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_6
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc79f4ec062756c0800000000000000
+      internalID: -4154810294402974505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_7
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43cf57a562676a050800000000000000
+      internalID: 5811462276266720308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_8
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a39239b577252c0800000000000000
+      internalID: -4444358647066576231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_9
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd91a0fc76db1920800000000000000
+      internalID: 2962197012027645364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_10
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889ee71d281a37f50800000000000000
+      internalID: 6878018639157455240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_11
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d63bac4c2a99a90800000000000000
+      internalID: -7306629954333872762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_12
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196d2c191084db4f0800000000000000
+      internalID: -811413186279188847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_13
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1579db79a16b3a0800000000000000
+      internalID: -6650098560742764087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_14
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2709cc258769da40800000000000000
+      internalID: 5393455850432562989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_15
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 175
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6642dfd3b93a3160800000000000000
+      internalID: 7005975615045256811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9abcc7ec4dee9e50800000000000000
+      internalID: 6818147800447761051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_17
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2804703a29b5e4270800000000000000
+      internalID: 8236621453865730178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_18
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a147df076c84030800000000000000
+      internalID: 3479248900734589461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_19
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecfcd653fcce9490800000000000000
+      internalID: -7737521764269490962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_20
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b61c8a82979f2d760800000000000000
+      internalID: 7481316229784322411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_21
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca2c7863a0f89590800000000000000
+      internalID: -7667113780974966078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_22
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef6ff9baac714500800000000000000
+      internalID: 378720916382642150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_23
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056e14fa72c7fd140800000000000000
+      internalID: 4746649042157692496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_24
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08320edbc51319ec0800000000000000
+      internalID: -3562011555881016448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_25
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f02aa1d60d12880800000000000000
+      internalID: -8637393443303059607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_26
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc6d342946da25f0800000000000000
+      internalID: -780575975766397751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_27
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9f43e90a48c9020800000000000000
+      internalID: 2349898930964462035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_28
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399bfc4ef8abb99c0800000000000000
+      internalID: -3919333923513976429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_29
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04714abe010af840800000000000000
+      internalID: 5258516677674497037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_30
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2d10d69229f7410800000000000000
+      internalID: 1477059909420962535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_31
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 150
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f48b0056e10d62c0800000000000000
+      internalID: -4436887969193032457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d4de5ffdabff8a0800000000000000
+      internalID: -6269086685209997992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_33
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9b509dda9144760800000000000000
+      internalID: 7441100718783969709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_34
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b820a5b229c932a70800000000000000
+      internalID: 8801050248418558603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_35
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b4d5d0fb9856010800000000000000
+      internalID: 1181501930910600044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_36
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553e95250b3622410800000000000000
+      internalID: 1450831638913737557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_37
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23e75f19f4d7b2ff0800000000000000
+      internalID: -59816389334696398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_38
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5a0ef51290906a0800000000000000
+      internalID: -6482640149675989546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_39
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc578e3f3a7a1d30800000000000000
+      internalID: 4402965997758668021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_40
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a24942d986b5890800000000000000
+      internalID: -7468260532930991594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_41
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634c3a104f1f80ed0800000000000000
+      internalID: -2447440367174040522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_42
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dca31d05864c4630800000000000000
+      internalID: 3912579713542106325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_43
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d2e62b7f7381fe0800000000000000
+      internalID: -1218162162213704406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_44
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc6f6aa941ea2e20800000000000000
+      internalID: 3326718981274823874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_45
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306e4af309757c570800000000000000
+      internalID: 8486848299857667587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_46
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f592b3e73acc37010800000000000000
+      internalID: 1185516129498114399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_47
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 125
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde8c4b89be468460800000000000000
+      internalID: 7243563609484988123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e93ea51f840c7570800000000000000
+      internalID: 8465646412140263909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_49
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166a5a75cbe123000800000000000000
+      internalID: 14107543108691553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_50
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f303bff624ddcf690800000000000000
+      internalID: -7566929996472963009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_51
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1aecf61af1497500800000000000000
+      internalID: 394418984754932255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_52
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89060ec382d34da40800000000000000
+      internalID: 5392001896898650264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_53
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ab0ac3de832ef80800000000000000
+      internalID: -8078832189973677513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_54
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb49a963e59617e10800000000000000
+      internalID: 2193650346870084796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_55
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e359fc3b39738e320800000000000000
+      internalID: 2587379093440795966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_56
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab7b8d82e1878ca0800000000000000
+      internalID: -6014695967292687442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_57
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff1b9b2760b135d0800000000000000
+      internalID: -3084490312612372482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_58
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339ab5ae24d822010800000000000000
+      internalID: 1162646972354242867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_59
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5496d414b473b3490800000000000000
+      internalID: -7765552336112621243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_60
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873e79ad484694120800000000000000
+      internalID: 2398558798317347704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_61
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3148b32f2c62c3260800000000000000
+      internalID: 7078575333049074707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_62
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921a9cedcbcf1d630800000000000000
+      internalID: 3950216236302442793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_63
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 100
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aea0f925949b8730800000000000000
+      internalID: 4002456062223494820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4759d0d8ccfbc440800000000000000
+      internalID: 4957333754278926157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_65
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2555ea71bd9ab0a40800000000000000
+      internalID: 5335544942010717522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_66
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af42dd120363a7120800000000000000
+      internalID: 2412300130764793082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_67
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce78e27c86e0ff90800000000000000
+      internalID: -6921779136370803005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_68
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940e06f345f7ff960800000000000000
+      internalID: 7637963492860944457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_69
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f97999bd18e28da0800000000000000
+      internalID: -5943933343810094607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_70
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02bb3d8a8724dec90800000000000000
+      internalID: -7138976748316411104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_71
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f95116f63d770390800000000000000
+      internalID: -7852169750287132173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_72
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd8c7c003a21cca0800000000000000
+      internalID: -5998466842824503863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_73
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7553b47ef3c5870800000000000000
+      internalID: 8672877245040515064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_74
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb462a782f3d69350800000000000000
+      internalID: 6023234590265730236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_75
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28c1a050b4168dd0800000000000000
+      internalID: -2484275396948670422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_76
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb073fb65f4cea350800000000000000
+      internalID: 6029973509452820667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_77
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8104ff824740c78b0800000000000000
+      internalID: -5153238976668155880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_78
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1bfa68fac34add20800000000000000
+      internalID: 3304027815659895579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_79
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 75
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aaeec2375bda90d0800000000000000
+      internalID: -3415176199846040924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32fa41b9c896df000800000000000000
+      internalID: 71329221725957923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_81
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df1acb25abb19500800000000000000
+      internalID: 401308159891349463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_82
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f477e49896e19360800000000000000
+      internalID: 7174769224385524979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_83
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7509254692c98a80800000000000000
+      internalID: -8464020074004937347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_84
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818364b8449a24250800000000000000
+      internalID: 5927486171432499224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_85
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233b83912d988afc0800000000000000
+      internalID: -3483382776311794894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_86
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c81e2b7b29815910800000000000000
+      internalID: 1824390143904979143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_87
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 317e910c55a477630800000000000000
+      internalID: 3924687332432275219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_88
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e83cf16440c0040800000000000000
+      internalID: 4615068417375047244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_89
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad59a86e19fc3b90800000000000000
+      internalID: -7260654590227817054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_90
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fb07586d86bf960800000000000000
+      internalID: 7636812863707856736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_91
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ac5d363b5c81aa0800000000000000
+      internalID: -6189980313555973618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_92
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b5f3920436c72c0800000000000000
+      internalID: -4432558806018335883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_93
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1656f8bfc711780800000000000000
+      internalID: -8714046384100777478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_94
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 662b2e491337f0f00800000000000000
+      internalID: 1085212692008055398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_95
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 50
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db94aae754e2e8e60800000000000000
+      internalID: 7966355666877696445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f32c055a30e9d270800000000000000
+      internalID: 8275892331409581040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_97
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f842276d602089000800000000000000
+      internalID: 42786424850883727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_98
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae88c61a16c0ea9a0800000000000000
+      internalID: -6220020421892470550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_99
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff955bdfee4d8680800000000000000
+      internalID: -8751251708827033611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_100
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7695ccce61fe9e490800000000000000
+      internalID: -7716373604781500057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_101
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20439873303d35e60800000000000000
+      internalID: 7949929778009158658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_102
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439511602800f4500800000000000000
+      internalID: 382525051797330228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_103
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af00d20d381c2a680800000000000000
+      internalID: -8745214754522595078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_104
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d60c9e093a6b9d80800000000000000
+      internalID: -8242877899680774447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_105
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2f0ffd97141dab0800000000000000
+      internalID: -4985131320818470190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_106
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4360debd830f78ee0800000000000000
+      internalID: -1258773443828185548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_107
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f726166055b1953a0800000000000000
+      internalID: -6676274920606834049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_108
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6040986c5af5f6010800000000000000
+      internalID: 1184270392626840582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_109
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f735876039766d0800000000000000
+      internalID: -2997265370993950956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_110
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca3ba669161990520800000000000000
+      internalID: 2668824102515159980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_111
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 25
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd978b946bd180a20800000000000000
+      internalID: 3028703418164738524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b57aa74d4698ce20800000000000000
+      internalID: 3371109579745818034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_113
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0838614e60abfd0800000000000000
+      internalID: -2325538680883412817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_114
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db8bb6db64ce62c0800000000000000
+      internalID: -4436392615470199850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_115
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0b0ef8860ab77a0800000000000000
+      internalID: -6378328076289265504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_116
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5b38f293ac7f250800000000000000
+      internalID: 5978469377316730278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_117
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9c28c4c94483060800000000000000
+      internalID: 6933367064426105312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_118
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59dd9c52522ec59c0800000000000000
+      internalID: -3937023325053002347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_119
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629145b7e6f964790800000000000000
+      internalID: -7546168828748359386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_120
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b840442d60cd1ca40800000000000000
+      internalID: 5386828551167411339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_121
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b620c6ba2fde99d0800000000000000
+      internalID: -2765527746611239239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_122
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2beec0cecc413d0800000000000000
+      internalID: -3236736917971225925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_123
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95fb6febc86ee9d50800000000000000
+      internalID: 6746082784021233497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_124
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50e78ead687ae810800000000000000
+      internalID: 1795379813935472733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_125
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117bdb38798960850800000000000000
+      internalID: 6342924901715654417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_126
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f97174a150350d0800000000000000
+      internalID: -3435396480333537485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneLarge_rolled_127
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 0
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.24}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afe6ba26fe5c13c0800000000000000
+      internalID: -4387527525594107993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5cbb72c50820f784f892e02266261697
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StoneLarge_rolled_0: -6863708110673379325
+      StoneLarge_rolled_1: 469418889991771871
+      StoneLarge_rolled_10: 6878018639157455240
+      StoneLarge_rolled_100: -7716373604781500057
+      StoneLarge_rolled_101: 7949929778009158658
+      StoneLarge_rolled_102: 382525051797330228
+      StoneLarge_rolled_103: -8745214754522595078
+      StoneLarge_rolled_104: -8242877899680774447
+      StoneLarge_rolled_105: -4985131320818470190
+      StoneLarge_rolled_106: -1258773443828185548
+      StoneLarge_rolled_107: -6676274920606834049
+      StoneLarge_rolled_108: 1184270392626840582
+      StoneLarge_rolled_109: -2997265370993950956
+      StoneLarge_rolled_11: -7306629954333872762
+      StoneLarge_rolled_110: 2668824102515159980
+      StoneLarge_rolled_111: 3028703418164738524
+      StoneLarge_rolled_112: 3371109579745818034
+      StoneLarge_rolled_113: -2325538680883412817
+      StoneLarge_rolled_114: -4436392615470199850
+      StoneLarge_rolled_115: -6378328076289265504
+      StoneLarge_rolled_116: 5978469377316730278
+      StoneLarge_rolled_117: 6933367064426105312
+      StoneLarge_rolled_118: -3937023325053002347
+      StoneLarge_rolled_119: -7546168828748359386
+      StoneLarge_rolled_12: -811413186279188847
+      StoneLarge_rolled_120: 5386828551167411339
+      StoneLarge_rolled_121: -2765527746611239239
+      StoneLarge_rolled_122: -3236736917971225925
+      StoneLarge_rolled_123: 6746082784021233497
+      StoneLarge_rolled_124: 1795379813935472733
+      StoneLarge_rolled_125: 6342924901715654417
+      StoneLarge_rolled_126: -3435396480333537485
+      StoneLarge_rolled_127: -4387527525594107993
+      StoneLarge_rolled_13: -6650098560742764087
+      StoneLarge_rolled_14: 5393455850432562989
+      StoneLarge_rolled_15: 7005975615045256811
+      StoneLarge_rolled_16: 6818147800447761051
+      StoneLarge_rolled_17: 8236621453865730178
+      StoneLarge_rolled_18: 3479248900734589461
+      StoneLarge_rolled_19: -7737521764269490962
+      StoneLarge_rolled_2: -3787719262429443090
+      StoneLarge_rolled_20: 7481316229784322411
+      StoneLarge_rolled_21: -7667113780974966078
+      StoneLarge_rolled_22: 378720916382642150
+      StoneLarge_rolled_23: 4746649042157692496
+      StoneLarge_rolled_24: -3562011555881016448
+      StoneLarge_rolled_25: -8637393443303059607
+      StoneLarge_rolled_26: -780575975766397751
+      StoneLarge_rolled_27: 2349898930964462035
+      StoneLarge_rolled_28: -3919333923513976429
+      StoneLarge_rolled_29: 5258516677674497037
+      StoneLarge_rolled_3: -7228380539250411206
+      StoneLarge_rolled_30: 1477059909420962535
+      StoneLarge_rolled_31: -4436887969193032457
+      StoneLarge_rolled_32: -6269086685209997992
+      StoneLarge_rolled_33: 7441100718783969709
+      StoneLarge_rolled_34: 8801050248418558603
+      StoneLarge_rolled_35: 1181501930910600044
+      StoneLarge_rolled_36: 1450831638913737557
+      StoneLarge_rolled_37: -59816389334696398
+      StoneLarge_rolled_38: -6482640149675989546
+      StoneLarge_rolled_39: 4402965997758668021
+      StoneLarge_rolled_4: -499258740491112841
+      StoneLarge_rolled_40: -7468260532930991594
+      StoneLarge_rolled_41: -2447440367174040522
+      StoneLarge_rolled_42: 3912579713542106325
+      StoneLarge_rolled_43: -1218162162213704406
+      StoneLarge_rolled_44: 3326718981274823874
+      StoneLarge_rolled_45: 8486848299857667587
+      StoneLarge_rolled_46: 1185516129498114399
+      StoneLarge_rolled_47: 7243563609484988123
+      StoneLarge_rolled_48: 8465646412140263909
+      StoneLarge_rolled_49: 14107543108691553
+      StoneLarge_rolled_5: 272851498195182101
+      StoneLarge_rolled_50: -7566929996472963009
+      StoneLarge_rolled_51: 394418984754932255
+      StoneLarge_rolled_52: 5392001896898650264
+      StoneLarge_rolled_53: -8078832189973677513
+      StoneLarge_rolled_54: 2193650346870084796
+      StoneLarge_rolled_55: 2587379093440795966
+      StoneLarge_rolled_56: -6014695967292687442
+      StoneLarge_rolled_57: -3084490312612372482
+      StoneLarge_rolled_58: 1162646972354242867
+      StoneLarge_rolled_59: -7765552336112621243
+      StoneLarge_rolled_6: -4154810294402974505
+      StoneLarge_rolled_60: 2398558798317347704
+      StoneLarge_rolled_61: 7078575333049074707
+      StoneLarge_rolled_62: 3950216236302442793
+      StoneLarge_rolled_63: 4002456062223494820
+      StoneLarge_rolled_64: 4957333754278926157
+      StoneLarge_rolled_65: 5335544942010717522
+      StoneLarge_rolled_66: 2412300130764793082
+      StoneLarge_rolled_67: -6921779136370803005
+      StoneLarge_rolled_68: 7637963492860944457
+      StoneLarge_rolled_69: -5943933343810094607
+      StoneLarge_rolled_7: 5811462276266720308
+      StoneLarge_rolled_70: -7138976748316411104
+      StoneLarge_rolled_71: -7852169750287132173
+      StoneLarge_rolled_72: -5998466842824503863
+      StoneLarge_rolled_73: 8672877245040515064
+      StoneLarge_rolled_74: 6023234590265730236
+      StoneLarge_rolled_75: -2484275396948670422
+      StoneLarge_rolled_76: 6029973509452820667
+      StoneLarge_rolled_77: -5153238976668155880
+      StoneLarge_rolled_78: 3304027815659895579
+      StoneLarge_rolled_79: -3415176199846040924
+      StoneLarge_rolled_8: -4444358647066576231
+      StoneLarge_rolled_80: 71329221725957923
+      StoneLarge_rolled_81: 401308159891349463
+      StoneLarge_rolled_82: 7174769224385524979
+      StoneLarge_rolled_83: -8464020074004937347
+      StoneLarge_rolled_84: 5927486171432499224
+      StoneLarge_rolled_85: -3483382776311794894
+      StoneLarge_rolled_86: 1824390143904979143
+      StoneLarge_rolled_87: 3924687332432275219
+      StoneLarge_rolled_88: 4615068417375047244
+      StoneLarge_rolled_89: -7260654590227817054
+      StoneLarge_rolled_9: 2962197012027645364
+      StoneLarge_rolled_90: 7636812863707856736
+      StoneLarge_rolled_91: -6189980313555973618
+      StoneLarge_rolled_92: -4432558806018335883
+      StoneLarge_rolled_93: -8714046384100777478
+      StoneLarge_rolled_94: 1085212692008055398
+      StoneLarge_rolled_95: 7966355666877696445
+      StoneLarge_rolled_96: 8275892331409581040
+      StoneLarge_rolled_97: 42786424850883727
+      StoneLarge_rolled_98: -6220020421892470550
+      StoneLarge_rolled_99: -8751251708827033611
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

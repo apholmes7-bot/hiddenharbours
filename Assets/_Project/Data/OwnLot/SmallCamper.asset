@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: SmallCamper
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.small_camper
+  Kind: 0
+  Name: Old camper
+  Length: 6
+  Depth: 2
+  Fixed: 1
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 2
+      Side: 2
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: 0.18, y: 0.45}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 10
+  PaintStrokes: 12
+  PaintCoins: 6
+  Picture:
+    States:
+    - Name: rundown
+      Cells:
+      - {fileID: 5479611717913343967, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      - {fileID: -4312188578550784136, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      - {fileID: -530331150246477289, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      - {fileID: 3315034516973506116, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      - {fileID: -5588536115873687941, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      - {fileID: 3534854143338566896, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      - {fileID: -8826483644657824933, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      - {fileID: 8231002221011498590, guid: 52cdc2246d624484b98dc5628d415719, type: 3}
+      Shines: {fileID: 0}
+    - Name: clean
+      Cells:
+      - {fileID: 1728523016593265133, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      - {fileID: 1311393503933183479, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      - {fileID: 4648635053817054941, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      - {fileID: 8873117984103506795, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      - {fileID: 1673026769762881802, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      - {fileID: 6499478406943606255, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      - {fileID: 403644176430673994, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      - {fileID: 797189908408546424, guid: 61872785835974e418ab0113db4e28a8, type: 3}
+      Shines: {fileID: 2800000, guid: 19451af3fa710d94ca2f081ea41e7fc4, type: 3}
+    - Name: home_sea
+      Cells:
+      - {fileID: -8067273245618005074, guid: 934935babb751494cb5be5578130edff, type: 3}
+      - {fileID: 4972349195096784219, guid: 934935babb751494cb5be5578130edff, type: 3}
+      - {fileID: -4443731682808016306, guid: 934935babb751494cb5be5578130edff, type: 3}
+      - {fileID: 3585149215860097862, guid: 934935babb751494cb5be5578130edff, type: 3}
+      - {fileID: -6982291650023071297, guid: 934935babb751494cb5be5578130edff, type: 3}
+      - {fileID: -3887577162718763189, guid: 934935babb751494cb5be5578130edff, type: 3}
+      - {fileID: -5270402923624021563, guid: 934935babb751494cb5be5578130edff, type: 3}
+      - {fileID: -1135674790158406160, guid: 934935babb751494cb5be5578130edff, type: 3}
+      Shines: {fileID: 2800000, guid: c4650fed34c370c4a80f8ed42748d00b, type: 3}
+    Lamp: {x: -0.86, y: -1.2, z: 1.82}
+    LampReach: 2.3

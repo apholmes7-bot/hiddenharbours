@@ -26,6 +26,8 @@ namespace HiddenHarbours.Audio
     /// and the gains cross to it over the def's blend time, always summing to 1, so the material the mixes share
     /// stays at one level. A mix whose gain has fallen to nothing is stopped, and started again (at the running
     /// position, a lead ahead) when the sea calls for it, so in a steady sea only one stream decodes.
+    /// A start whose moment was missed (a frame longer than the lead) is scheduled again at once, as in
+    /// <see cref="RegionThemePlayer"/>; a mix coming in waits, unheard, and the old one plays on.
     /// </summary>
     public sealed class SeaThemePlayer
     {
@@ -34,12 +36,14 @@ namespace HiddenHarbours.Audio
         private readonly float[] _gains;
         private readonly bool[] _on;
         private readonly double[] _onDsp;
+        private readonly bool[] _check;      // started, and not yet known to have sounded on time
 
         private int _band = -1;
         private bool _playing;
         private float _fade01;
         private float _audible01;
         private double _entryDsp;
+        private ThemeHandOver _entered;      // how the last start came in, to do it again the same way
 
         public SeaThemePlayer(ScoreThemeDef def, IThemeVoice[] voices)
         {
@@ -48,6 +52,7 @@ namespace HiddenHarbours.Audio
             _gains = new float[_voices.Length];
             _on = new bool[_voices.Length];
             _onDsp = new double[_voices.Length];
+            _check = new bool[_voices.Length];
         }
 
         public ScoreThemeDef Def => _def;
@@ -72,9 +77,11 @@ namespace HiddenHarbours.Audio
             if (_def == null || _voices.Length == 0) return;
             _band = ScoreThemeLogic.SeaBand(frame.SeaState01, _band, _def);
             int target = Mathf.Clamp(_band, 0, _voices.Length - 1);
+            float dt = frame.DeltaSeconds;
+            if (_playing && MendLateStarts(frame.Wanted, frame.DspNow, dt)) dt = 0f;   // the fade begins with the new start
 
             if (RegionThemeLogic.ShouldStart(frame.Wanted, _playing, 0f) && _def.ClipFor(target) != null)
-                Start(target, frame.DspNow, frame.HandOver);
+                Start(target, frame.DspNow, frame.HandOver, _def.ScheduleLeadSeconds);
 
             if (_playing)
             {
@@ -82,14 +89,14 @@ namespace HiddenHarbours.Audio
                     StartVoice(target, RegionThemeLogic.AbsoluteFrame(frame.DspNow + _def.ScheduleLeadSeconds, _def.SampleRate));
                 // The gains move only once the incoming mix is sounding, so they always sum to 1 in the air.
                 if (_on[target] && frame.DspNow >= _onDsp[target])
-                    ScoreThemeLogic.StepGains(_gains, target, frame.DeltaSeconds, _def.BlendSeconds);
+                    ScoreThemeLogic.StepGains(_gains, target, dt, _def.BlendSeconds);
                 for (int i = 0; i < _voices.Length; i++)
                     if (i != target && _on[i] && _gains[i] <= 0f) StopVoice(i);
             }
 
             bool held = RegionThemeLogic.Held(frame.Wanted, frame.DspNow, frame.HandOver.HoldUntilDsp);
             float fadeOut = frame.HandOver.ReleaseSeconds > 0f ? frame.HandOver.ReleaseSeconds : _def.FadeOutSeconds;
-            _fade01 = VenueMusicLogic.StepFade(_fade01, frame.Wanted || held, frame.DeltaSeconds, _def.FadeInSeconds, fadeOut);
+            _fade01 = VenueMusicLogic.StepFade(_fade01, frame.Wanted || held, dt, _def.FadeInSeconds, fadeOut);
             _audible01 = _playing ? Mathf.Clamp01(_fade01) : 0f;
 
             for (int i = 0; i < _voices.Length; i++)
@@ -101,16 +108,43 @@ namespace HiddenHarbours.Audio
                 StopAll();
         }
 
-        private void Start(int target, double dspNow, in ThemeHandOver handOver)
+        /// <summary>Schedules every missed start again, the lead and the last frame's length ahead. True when the
+        /// theme itself was started again.</summary>
+        private bool MendLateStarts(bool wanted, double dspNow, float dt)
         {
-            long leadFrames = RegionThemeLogic.AbsoluteFrame(_def.ScheduleLeadSeconds, _def.SampleRate);
+            float lead = _def.ScheduleLeadSeconds + Mathf.Max(0f, dt);
+            bool again = false;
+            for (int i = 0; i < _voices.Length; i++)
+            {
+                if (!_on[i] || !_check[i]) continue;
+                VoiceStart start = _voices[i].StartedOnTime(dspNow);
+                _check[i] = start != VoiceStart.OnTime;
+                if (start != VoiceStart.Late) continue;
+                if (_onDsp[i] != _entryDsp)
+                {
+                    StartVoice(i, RegionThemeLogic.AbsoluteFrame(dspNow + lead, _def.SampleRate));
+                    continue;
+                }
+                float fade = _fade01;
+                for (int j = 0; j < _voices.Length; j++) if (j != i && _on[j]) StopVoice(j);
+                Start(i, dspNow, _entered, lead);
+                if (!wanted) _fade01 = Mathf.Min(_fade01, fade);   // on its way out: no louder than it was
+                again = true;
+            }
+            return again;
+        }
+
+        private void Start(int target, double dspNow, in ThemeHandOver handOver, float leadSeconds)
+        {
+            long leadFrames = RegionThemeLogic.AbsoluteFrame(leadSeconds, _def.SampleRate);
             long startAbs = handOver.EnterAtBar
                 ? RegionThemeLogic.NextBarAbsolute(RegionThemeLogic.AbsoluteFrame(dspNow, _def.SampleRate),
                                                    _def.BarStartFrames, _def.LoopFrames, leadFrames, out _)
-                : RegionThemeLogic.AbsoluteFrame(dspNow + _def.ScheduleLeadSeconds, _def.SampleRate);
+                : RegionThemeLogic.AbsoluteFrame(dspNow + leadSeconds, _def.SampleRate);
             ScoreThemeLogic.SetGains(_gains, target);
             StartVoice(target, startAbs);
             _entryDsp = _onDsp[target];
+            _entered = handOver;
             _playing = true;
             _fade01 = handOver.EnterAtFull ? 1f : 0f;
         }
@@ -125,6 +159,7 @@ namespace HiddenHarbours.Audio
             _onDsp[i] = RegionThemeLogic.DspAtFrame(startAbs, _def.SampleRate);
             voice.PlayScheduled(_onDsp[i]);
             _on[i] = true;
+            _check[i] = true;
         }
 
         private void StopVoice(int i)

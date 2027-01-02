@@ -207,16 +207,19 @@ namespace HiddenHarbours.Tests
         }
 
         [Test]
-        public void StPeters_FaultsItsBedding_InWholeTexels()
+        public void StPeters_KeepsFacetLightingWithoutCuttingPaintedBlocks()
         {
             CliffFaceMixDef.ClearCache();
             CliffFaceMixDef mix = CliffFaceMixDef.ForScene("StPeters");
             Assert.IsNotNull(mix, "St Peters has a cliff mix");
             CliffFault f = CliffFault.From(mix);
             Assert.IsTrue(f.On, "St Peters' walls on the screen grid must be faulted, or they read as plank siding");
-            Assert.Greater(f.ThrowTexels, 0);
-            Assert.Greater(f.SlideTexels, 0);
-            Assert.Greater(f.CrackShare, 0f);
+            Assert.AreEqual(0, f.ThrowTexels);
+            Assert.AreEqual(0, f.SlideTexels);
+            Assert.AreEqual(0f, f.CrackShare);
+            Assert.AreEqual(0f, f.ShaderA.z);
+            Assert.AreEqual(0f, f.ShaderA.w);
+            Assert.AreEqual(0f, f.ShaderB(true).y);
             Assert.Greater(f.FacetDegrees, 0f);
         }
 

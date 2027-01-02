@@ -140,6 +140,9 @@ namespace HiddenHarbours.Tests.EditMode
             Dictionary<string, CliffWallDef> live = defs.Where(d => d.IsLive).ToDictionary(d => d.RealId);
             _ownerOf = new Dictionary<string, Wall>();
             _pieces = _before.ToDictionary(w => w.RealId, w => new List<Wall>());
+            // The light's head (079 to 146) was built after the cut, on its own line: no wall before it to lay slices of.
+            _now.RemoveAll(w => live.TryGetValue(w.RealId, out CliffWallDef own) && string.IsNullOrEmpty(own.SplitFrom) &&
+                                !_beforeById.ContainsKey(w.RealId));
             foreach (Wall w in _now)
             {
                 Assert.IsTrue(live.TryGetValue(w.RealId, out CliffWallDef d), $"{w.Name} has no live Def");

@@ -1,0 +1,161 @@
+{
+    "SchemaVersion": 35,
+    "WorldSeed": 0,
+    "GameTimeSeconds": 0.0,
+    "Money": 0,
+    "DayIndex": 0,
+    "OwnedBoats": [
+        "boat.dory",
+        "boat.lobster_inshore_hardtop_northumberland"
+    ],
+    "ActiveHullId": "boat.lobster_inshore_hardtop_northumberland",
+    "OnboardingFlags": [
+        {
+            "Key": "arrived_st_peters",
+            "Value": true
+        }
+    ],
+    "OwnedLicenses": [],
+    "RepairedBoats": [
+        "boat.dory"
+    ],
+    "OwnedGear": [],
+    "PlacedTraps": [],
+    "BaitStock": [],
+    "PotStock": [],
+    "PlacedLonglines": [],
+    "TubStock": [],
+    "BoatHoldCatch": [],
+    "BucketCatch": [],
+    "FreezerCatch": [],
+    "SupplyStock": [],
+    "HullInstruments": [],
+    "HullSounderPrefs": [],
+    "HullFuel": [],
+    "NavWaypoints": [],
+    "NavRoute": [],
+    "NavTrack": [],
+    "PlayerNotes": [],
+    "WornOutfitId": "",
+    "HullChartplotterPrefs": [],
+    "HullRadarPrefs": [],
+    "RestRegion": "",
+    "RestPosX": 0.0,
+    "RestPosY": 0.0,
+    "RestLevel": 0,
+    "RestBedId": "",
+    "RestWokeAtSeconds": 0.0,
+    "RestAboard": false,
+    "RestBoatHullId": "",
+    "RestBoatRegion": "",
+    "RestBoatPosX": 0.0,
+    "RestBoatPosY": 0.0,
+    "RestBoatRotation": 0.0,
+    "PlayerRecipe": {
+        "SchemaVersion": 1,
+        "BuildId": "",
+        "FitId": "",
+        "Shape": "",
+        "Age": "",
+        "Height": "",
+        "Weight": "",
+        "Head": "",
+        "Skin": "",
+        "Hair": "",
+        "HairStyle": "",
+        "Beard": "",
+        "Eyes": "",
+        "EyeShape": "",
+        "Garment": "",
+        "Outfit": "",
+        "Shirt": "",
+        "Hat": "",
+        "HatCol": "",
+        "ApronCol": "",
+        "Bottom": "",
+        "Sex": "",
+        "Frame": ""
+    },
+    "PlayerName": "",
+    "SpentClamHoles": [],
+    "PlayerTraits": [],
+    "PlayerNeeds": {
+        "Hunger": {
+            "Level": 0.0,
+            "SinceGameSeconds": -1.0
+        },
+        "Tiredness": {
+            "Level": 0.0,
+            "SinceGameSeconds": -1.0
+        }
+    },
+    "PlayerBody": {
+        "Frame": -1.0,
+        "HeightScale": -1.0,
+        "ShapeChosen": false,
+        "MassKg": -1.0,
+        "MassSinceGameSeconds": -1.0,
+        "StomachMeals": 0.0,
+        "StomachSinceGameSeconds": -1.0,
+        "Grip": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Back": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Legs": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        },
+        "Cardio": {
+            "Level": 0.0,
+            "Peak": 0.0,
+            "SinceGameSeconds": -1.0,
+            "MaintainedAtGameSeconds": -1.0,
+            "PendingDose": 0.0
+        }
+    },
+    "Messes": [],
+    "NextMessSerial": 0,
+    "PlayerCleanliness": {
+        "Dirt": 0.0,
+        "SinceGameSeconds": -1.0,
+        "Activity": 0,
+        "WashStationId": "",
+        "StretchSinceGameSeconds": -1.0
+    },
+    "KitchenStores": [],
+    "CaughtSpecies": [],
+    "NpcGiftDays": [],
+    "CookJobs": [],
+    "HullLoranWaypoints": [],
+    "StoredContainers": [],
+    "StorePurchases": [],
+    "SpecialOrders": [],
+    "NextSpecialOrderNumber": 1,
+    "ShoppingBags": [],
+    "PlayerClothing": [],
+    "ClothingRackSales": [],
+    "PlayerSkills": [],
+    "RodFittings": [],
+    "Photos": [],
+    "RelationshipPairs": [],
+    "HeldItems": [],
+    "DeckItems": [],
+    "PickingBeds": [],
+    "Pallets": [],
+    "PotStacks": [],
+    "RoadVehicles": [],
+    "GroundItems": []
+}

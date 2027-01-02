@@ -1,0 +1,6759 @@
+{
+ "schema": "shops-you-fit-out-1/people@1",
+ "rig": "characterIsoRig12 12.4, tavern clips 1.2.0",
+ "frame": "metres from the person's feet: x to their right, y ahead, z up",
+ "tunables": {
+  "tableZ": 0.76,
+  "counterZ": 0.95,
+  "reachRef": 0.635,
+  "palmUp": 0.012,
+  "leanMost": 52,
+  "eat": {
+   "bowl": [0, 0.4],
+   "rim": 0.05,
+   "spoonAt": [0.2, 0.36],
+   "palmL": [-0.2, 0.33],
+   "lean": 9,
+   "look": 13,
+   "scoop": 0.035,
+   "dip": [-0.1, 0.12, -0.1],
+   "mouth": [-0.75, -0.65, 0.02],
+   "mouthAt": [0, 0.03, -0.005],
+   "arc": 0.03,
+   "sit": 0.45,
+   "clock": {
+    "scoop": [0, 0.16],
+    "lift": [0.16, 0.42],
+    "bite": [0.36, 0.54],
+    "lower": [0.54, 0.8]
+   },
+   "elBowl": [0.5, -0.7, -0.5],
+   "elMouth": [0.5, 0.05, -0.85],
+   "elL": [0.45, -0.8, -0.4]
+  },
+  "dish": {
+   "ahead": 0.44,
+   "under": 0.045,
+   "apart": 0.14,
+   "edge": 0.22,
+   "lean": 15,
+   "el": [0.75, -0.6, -0.4]
+  },
+  "pour": {
+   "cup": [-0.02, 0.44],
+   "cupTop": 0.09,
+   "over": 0.1,
+   "tilt": 58,
+   "lean": 9,
+   "clock": {
+    "up": [0.02, 0.32],
+    "tip": [0.32, 0.44],
+    "back": [0.66, 0.76],
+    "down": [0.74, 0.98]
+   },
+   "el": [0.75, -0.45, -0.45]
+  },
+  "wipe": {
+   "at": [0.06, 0.37],
+   "r": [0.19, 0.06],
+   "turns": 1,
+   "palmL": [-0.22, 0.29],
+   "lean": 15,
+   "sway": 4,
+   "el": [0.7, -0.7, -0.3]
+  },
+  "coins": {
+   "pocket": [0.17, 0.1, -0.03],
+   "at": [0.08, 0.42],
+   "lean": 7,
+   "clock": {
+    "pocket": [0, 0.24],
+    "out": [0.32, 0.6],
+    "open": 0.64,
+    "home": [0.72, 1]
+   },
+   "el": [0.7, -0.8, -0.2],
+   "seatAt": [0.2, 0.4]
+  },
+  "mood": {
+   "inOut": [0.14, 0.86],
+   "wait": {
+    "chest": 14,
+    "neck": 14,
+    "head": 30,
+    "up": 4,
+    "keys": [
+     [0, 0],
+     [0.12, -1],
+     [0.36, -1],
+     [0.54, 1],
+     [0.8, 1],
+     [0.94, 0],
+     [1, 0]
+    ]
+   },
+   "drum": {
+    "lean": 15,
+    "chin": [-0.035, 0.045, -0.105],
+    "palm": [0.2, 0.36],
+    "lift": 0.05,
+    "beats": 7,
+    "roll": -9,
+    "elL": [0.25, 0.35, -1],
+    "elR": [0.5, -0.7, -0.5],
+    "toe": 16
+   },
+   "tap": {
+    "back": 4,
+    "L": [0.12, 0.165, -0.13],
+    "R": [-0.13, 0.2, -0.09],
+    "el": [0.9, -0.1, -0.5],
+    "beats": 6,
+    "toe": 20,
+    "look": 18,
+    "hip": 0.02
+   },
+   "pat": {
+    "back": 13,
+    "belly": [0.02, 0.155, -0.26],
+    "out": 0.06,
+    "beats": 3,
+    "el": [0.8, -0.3, -0.5]
+   },
+   "wave": {
+    "at": [0.36, 0.3, 0.3],
+    "swing": 0.08,
+    "beats": 2,
+    "el": [0.25, -0.35, -1],
+    "nod": 7
+   }
+  },
+  "cloth": {
+   "t": 0.014
+  },
+  "jug": {
+   "spout": [0, 0.132, 0.1]
+  },
+  "spoon": {
+   "bowl": 0.15
+  },
+  "notFor": {
+   "serve": {
+    "ages": [
+     "child"
+    ],
+    "why": "a child does not wait on tables here, and the counter is at a child's chin"
+   }
+  }
+ },
+ "clips": {
+  "spoonUp": {
+   "group": "eat",
+   "base": "seat",
+   "frames": 9,
+   "ms": 100,
+   "loop": false,
+   "startsOn": "sitIdle f0",
+   "endsOn": "eatSeated f0",
+   "props": [
+    "tableSpoon"
+   ],
+   "notFor": [],
+   "cell": [38, 52],
+   "pivot": [19, 45],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 569088
+  },
+  "eatSeated": {
+   "group": "eat",
+   "base": "seat",
+   "frames": 20,
+   "ms": 110,
+   "loop": true,
+   "startsOn": "eatSeated f0",
+   "endsOn": "eatSeated f0",
+   "props": [
+    "tableSpoon"
+   ],
+   "notFor": [],
+   "cell": [35, 51],
+   "pivot": [17, 44],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 1142400
+  },
+  "spoonDown": {
+   "group": "eat",
+   "base": "seat",
+   "frames": 9,
+   "ms": 100,
+   "loop": false,
+   "startsOn": "eatSeated f0",
+   "endsOn": "sitIdle f0",
+   "props": [
+    "tableSpoon"
+   ],
+   "notFor": [],
+   "cell": [38, 52],
+   "pivot": [19, 45],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 569088
+  },
+  "dishSet": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 12,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "twoHandIdle f0",
+   "endsOn": "idle f0",
+   "props": [
+    "dish"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [42, 52],
+   "pivot": [21, 46],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 838656
+  },
+  "dishTake": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 12,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "twoHandIdle f0",
+   "props": [
+    "dish"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [42, 52],
+   "pivot": [21, 46],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 838656
+  },
+  "dishSetCounter": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 12,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "twoHandIdle f0",
+   "endsOn": "idle f0",
+   "props": [
+    "dish"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [42, 52],
+   "pivot": [21, 46],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 838656
+  },
+  "dishTakeCounter": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 12,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "twoHandIdle f0",
+   "props": [
+    "dish"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [42, 52],
+   "pivot": [21, 46],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 838656
+  },
+  "pourAtTable": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 26,
+   "ms": 100,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "idle f0",
+   "props": [
+    "jugBlue",
+    "cup",
+    "stream"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [32, 52],
+   "pivot": [16, 46],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 1384448
+  },
+  "wipeStart": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 8,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "wipeTable f0",
+   "props": [
+    "cloth"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [32, 53],
+   "pivot": [16, 47],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 434176
+  },
+  "wipeTable": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 16,
+   "ms": 90,
+   "loop": true,
+   "startsOn": "wipeTable f0",
+   "endsOn": "wipeTable f0",
+   "props": [
+    "cloth"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [34, 53],
+   "pivot": [17, 47],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 922624
+  },
+  "wipeEnd": {
+   "group": "serve",
+   "base": "stand",
+   "frames": 8,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "wipeTable f0",
+   "endsOn": "idle f0",
+   "props": [
+    "cloth"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [32, 53],
+   "pivot": [16, 47],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 434176
+  },
+  "coinsGive": {
+   "group": "pay",
+   "base": "stand",
+   "frames": 18,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "idle f0",
+   "props": [
+    "coin"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [33, 50],
+   "pivot": [17, 44],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 950400
+  },
+  "coinsTake": {
+   "group": "pay",
+   "base": "stand",
+   "frames": 18,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "idle f0",
+   "props": [
+    "coin"
+   ],
+   "notFor": [
+    "child"
+   ],
+   "cell": [33, 50],
+   "pivot": [17, 44],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 950400
+  },
+  "coinsSeated": {
+   "group": "pay",
+   "base": "seat",
+   "frames": 18,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "sitIdle f0",
+   "endsOn": "sitIdle f0",
+   "props": [
+    "coin"
+   ],
+   "notFor": [],
+   "cell": [40, 52],
+   "pivot": [20, 45],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 1198080
+  },
+  "waitSeated": {
+   "group": "mood",
+   "base": "seat",
+   "frames": 28,
+   "ms": 130,
+   "loop": true,
+   "startsOn": "waitSeated f0",
+   "endsOn": "waitSeated f0",
+   "props": [],
+   "notFor": [],
+   "cell": [40, 53],
+   "pivot": [20, 46],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 1899520
+  },
+  "impatientSeated": {
+   "group": "mood",
+   "base": "seat",
+   "frames": 32,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "sitIdle f0",
+   "endsOn": "sitIdle f0",
+   "props": [],
+   "notFor": [],
+   "cell": [38, 52],
+   "pivot": [19, 45],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 2023424
+  },
+  "impatientStanding": {
+   "group": "mood",
+   "base": "stand",
+   "frames": 32,
+   "ms": 90,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "idle f0",
+   "props": [],
+   "notFor": [],
+   "cell": [18, 50],
+   "pivot": [9, 44],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 921600
+  },
+  "happySeated": {
+   "group": "mood",
+   "base": "seat",
+   "frames": 26,
+   "ms": 100,
+   "loop": false,
+   "startsOn": "sitIdle f0",
+   "endsOn": "sitIdle f0",
+   "props": [],
+   "notFor": [],
+   "cell": [46, 55],
+   "pivot": [23, 48],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 2104960
+  },
+  "happyStanding": {
+   "group": "mood",
+   "base": "stand",
+   "frames": 20,
+   "ms": 100,
+   "loop": false,
+   "startsOn": "idle f0",
+   "endsOn": "idle f0",
+   "props": [],
+   "notFor": [],
+   "cell": [30, 53],
+   "pivot": [15, 47],
+   "headings": 8,
+   "mirrored": "none: the working hand is the right one",
+   "bytesInMemory": 1017600
+  }
+ },
+ "people": {
+  "fisher": {
+   "age": "adult",
+   "seatBehindFeet": 0.37,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.03, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.03, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22,
+     "dish": [0, 0.44, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.22,
+     "dish": [0, 0.44, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22,
+     "cup": [-0.02, 0.44, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.08, 0.42, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.08, 0.42, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.03, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "ginny": {
+   "age": "adult",
+   "seatBehindFeet": 0.348,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.052, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.052, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.202,
+     "dish": [0, 0.404, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.202,
+     "dish": [0, 0.404, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.202,
+     "cup": [-0.02, 0.404, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.202
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.202
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.073, 0.385, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.073, 0.385, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.052, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "skipper": {
+   "age": "elder",
+   "seatBehindFeet": 0.329,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.071, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.071, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.207,
+     "dish": [0, 0.413, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.207,
+     "dish": [0, 0.413, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.207,
+     "cup": [-0.02, 0.413, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.207
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.207
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.075, 0.395, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.075, 0.395, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.071, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "nan": {
+   "age": "elder",
+   "seatBehindFeet": 0.315,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.085, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.085, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.186,
+     "dish": [0, 0.372, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.186,
+     "dish": [0, 0.372, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.186,
+     "cup": [-0.02, 0.372, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.186
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.186
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.068, 0.355, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.068, 0.355, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.085, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "deckboss": {
+   "age": "adult",
+   "seatBehindFeet": 0.394,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.006, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.006, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22,
+     "dish": [0, 0.44, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.22,
+     "dish": [0, 0.44, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22,
+     "cup": [-0.02, 0.44, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.22
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.08, 0.42, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.08, 0.42, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.006, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "packer": {
+   "age": "adult",
+   "seatBehindFeet": 0.342,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.058, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.058, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.199,
+     "dish": [0, 0.398, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.199,
+     "dish": [0, 0.398, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.199,
+     "cup": [-0.02, 0.398, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.199
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.199
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.072, 0.38, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.072, 0.38, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.058, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "cutter": {
+   "age": "youth",
+   "seatBehindFeet": 0.315,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.085, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.085, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.181,
+     "dish": [0, 0.361, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.181,
+     "dish": [0, 0.361, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.181,
+     "cup": [-0.02, 0.361, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.181
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.181
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.066, 0.345, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.066, 0.345, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.085, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "hand": {
+   "age": "youth",
+   "seatBehindFeet": 0.352,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.048, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.048, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "dishSet": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.206,
+     "dish": [0, 0.412, 0.76]
+    }
+   },
+   "dishSetCounter": {
+    "top": {
+     "z": 0.95,
+     "edge": 0.206,
+     "dish": [0, 0.412, 0.95]
+    }
+   },
+   "pourAtTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.206,
+     "cup": [-0.02, 0.412, 0.76]
+    }
+   },
+   "wipeStart": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.206
+    }
+   },
+   "wipeTable": {
+    "top": {
+     "z": 0.76,
+     "edge": 0.206
+    }
+   },
+   "coinsGive": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.075, 0.393, 0.95]
+    }
+   },
+   "coinsTake": {
+    "top": {
+     "z": 0.95,
+     "coins": [0.075, 0.393, 0.95]
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.048, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "boy": {
+   "age": "child",
+   "seatBehindFeet": 0.189,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.211, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.211, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.211, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  },
+  "girl": {
+   "age": "child",
+   "seatBehindFeet": 0.189,
+   "spoonUp": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.211, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "eatSeated": {
+    "table": {
+     "z": 0.76,
+     "dish": [0, 0.211, 0.76]
+    },
+    "seat": {
+     "z": 0.45
+    }
+   },
+   "coinsSeated": {
+    "top": {
+     "z": 0.76,
+     "coins": [0.2, 0.211, 0.76]
+    }
+   },
+   "impatientSeated": {
+    "table": {
+     "z": 0.76
+    }
+   }
+  }
+ },
+ "frames": {
+  "spoonUp": {
+   "person": "fisher",
+   "frames": [
+    {
+     "phase": "reach",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "reach",
+     "handL": [-0.131, -0.13, 0.59],
+     "handR": [0.143, -0.107, 0.625],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "reach",
+     "handL": [-0.138, -0.119, 0.611],
+     "handR": [0.171, -0.06, 0.701],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "reach",
+     "handL": [-0.154, -0.099, 0.652],
+     "handR": [0.195, -0.019, 0.766],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.172, -0.075, 0.7],
+     "handR": [0.2, -0.01, 0.78],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.2, -0.01, 0.78]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.189, -0.054, 0.744],
+     "handR": [0.185, -0.017, 0.794],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.185, -0.017, 0.794]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.185, -0.017, 0.794],
+       "turn": [0.998, -0.069, -0.005, 0.069, 0.995, 0.069, 0, -0.069, 0.998]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.199, -0.041, 0.769],
+     "handR": [0.144, -0.036, 0.832],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.144, -0.036, 0.832]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.144, -0.036, 0.832],
+       "turn": [0.957, -0.278, -0.081, 0.29, 0.919, 0.266, 0, -0.278, 0.96]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.101, -0.057, 0.872],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.101, -0.057, 0.872]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.101, -0.057, 0.872],
+       "turn": [0.844, -0.472, -0.253, 0.536, 0.744, 0.399, 0, -0.472, 0.881]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.081, -0.067, 0.891],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.081, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.081, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    }
+   ]
+  },
+  "eatSeated": {
+   "person": "fisher",
+   "frames": [
+    {
+     "phase": "scoop",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.081, -0.067, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.081, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.081, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "scoop",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.116, -0.098, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.116, -0.098, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.116, -0.098, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "scoop",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.049, -0.116, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.049, -0.116, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.049, -0.116, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "scoop",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.078, -0.067, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.078, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.078, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "lift",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.088, -0.069, 0.912],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.088, -0.069, 0.912]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.088, -0.069, 0.912],
+       "turn": [0.714, -0.59, -0.376, 0.7, 0.602, 0.384, 0, -0.538, 0.843]
+      }
+     ]
+    },
+    {
+     "phase": "lift",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.117, -0.071, 0.979],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.117, -0.071, 0.979]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.117, -0.071, 0.979],
+       "turn": [0.432, -0.78, -0.452, 0.902, 0.374, 0.216, 0, -0.501, 0.865]
+      }
+     ]
+    },
+    {
+     "phase": "lift",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.141, -0.066, 1.053],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.141, -0.066, 1.053]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.141, -0.066, 1.053],
+       "turn": [-0.119, -0.939, -0.321, 0.993, -0.112, -0.038, 0, -0.324, 0.946]
+      }
+     ]
+    },
+    {
+     "phase": "lift",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.129, -0.096, 1.119],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.129, -0.096, 1.119]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.129, -0.096, 1.119],
+       "turn": [-0.508, -0.858, -0.082, 0.862, -0.505, -0.048, 0, -0.095, 0.995]
+      }
+     ]
+    },
+    {
+     "phase": "bite",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.115, -0.139, 1.167],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.115, -0.139, 1.167]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.115, -0.139, 1.167],
+       "turn": [-0.644, -0.765, 0.008, 0.765, -0.644, 0.007, 0, 0.011, 1]
+      }
+     ]
+    },
+    {
+     "phase": "bite",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.113, -0.144, 1.172],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.113, -0.144, 1.172]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.113, -0.144, 1.172],
+       "turn": [-0.655, -0.756, 0.015, 0.756, -0.655, 0.013, 0, 0.02, 1]
+      }
+     ]
+    },
+    {
+     "phase": "bite",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.113, -0.144, 1.172],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.113, -0.144, 1.172]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.113, -0.144, 1.172],
+       "turn": [-0.655, -0.756, 0.015, 0.756, -0.655, 0.013, 0, 0.02, 1]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.114, -0.143, 1.171],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.114, -0.143, 1.171]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.114, -0.143, 1.171],
+       "turn": [-0.652, -0.758, 0.013, 0.758, -0.652, 0.012, 0, 0.018, 1]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.125, -0.106, 1.131],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.125, -0.106, 1.131]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.125, -0.106, 1.131],
+       "turn": [-0.55, -0.833, -0.053, 0.835, -0.549, -0.035, 0, -0.064, 0.998]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.141, -0.068, 1.067],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.141, -0.068, 1.067]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.141, -0.068, 1.067],
+       "turn": [-0.222, -0.938, -0.266, 0.975, -0.213, -0.061, 0, -0.273, 0.962]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.124, -0.07, 0.995],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.124, -0.07, 0.995]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.124, -0.07, 0.995],
+       "turn": [0.335, -0.826, -0.452, 0.942, 0.294, 0.161, 0, -0.48, 0.877]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.093, -0.07, 0.922],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.093, -0.07, 0.922]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.093, -0.07, 0.922],
+       "turn": [0.681, -0.618, -0.392, 0.732, 0.575, 0.365, 0, -0.535, 0.845]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.081, -0.067, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.081, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.081, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.081, -0.067, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.081, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.081, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.081, -0.067, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.081, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.081, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "chew",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.081, -0.067, 0.891],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.2, -0.04, 0.772]
+      },
+      "R": {
+       "on": "spoon",
+       "at": [0.081, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.081, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    }
+   ]
+  },
+  "spoonDown": {
+   "person": "fisher",
+   "frames": [
+    {
+     "phase": "carry",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.081, -0.067, 0.891],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.081, -0.067, 0.891]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.081, -0.067, 0.891],
+       "turn": [0.768, -0.539, -0.345, 0.64, 0.647, 0.414, 0, -0.539, 0.842]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.2, -0.04, 0.772],
+     "handR": [0.101, -0.057, 0.872],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.101, -0.057, 0.872]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.101, -0.057, 0.872],
+       "turn": [0.844, -0.472, -0.253, 0.536, 0.744, 0.399, 0, -0.472, 0.881]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.199, -0.041, 0.769],
+     "handR": [0.144, -0.036, 0.832],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.144, -0.036, 0.832]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.144, -0.036, 0.832],
+       "turn": [0.957, -0.278, -0.081, 0.29, 0.919, 0.266, 0, -0.278, 0.96]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.189, -0.054, 0.744],
+     "handR": [0.185, -0.017, 0.794],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.185, -0.017, 0.794]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.185, -0.017, 0.794],
+       "turn": [0.998, -0.069, -0.005, 0.069, 0.995, 0.069, 0, -0.069, 0.998]
+      }
+     ]
+    },
+    {
+     "phase": "carry",
+     "handL": [-0.172, -0.075, 0.7],
+     "handR": [0.2, -0.01, 0.78],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "spoon",
+       "at": [0.2, -0.01, 0.78]
+      }
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": "R",
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "reach",
+     "handL": [-0.154, -0.099, 0.652],
+     "handR": [0.195, -0.019, 0.766],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "reach",
+     "handL": [-0.138, -0.119, 0.611],
+     "handR": [0.171, -0.06, 0.701],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "reach",
+     "handL": [-0.131, -0.13, 0.59],
+     "handR": [0.143, -0.107, 0.625],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "reach",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "tableSpoon",
+       "hand": null,
+       "at": [0.2, -0.01, 0.78],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "dishSet": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.312, 1.016],
+     "handR": [0.133, 0.31, 1.014],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.312, 1.016]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.31, 1.014]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.311, 0.97],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.321, 0.987],
+     "handR": [0.133, 0.319, 0.984],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.321, 0.987]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.319, 0.984]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.32, 0.94],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.131, 0.342, 0.918],
+     "handR": [0.132, 0.34, 0.916],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.131, 0.342, 0.918]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.132, 0.34, 0.916]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.341, 0.872],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.13, 0.367, 0.854],
+     "handR": [0.13, 0.366, 0.853],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.13, 0.367, 0.854]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.13, 0.366, 0.853]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.366, 0.808],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.129, 0.391, 0.817],
+     "handR": [0.129, 0.391, 0.816],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.129, 0.391, 0.817]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.129, 0.391, 0.816]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.391, 0.771],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "set",
+     "handL": [-0.128, 0.404, 0.805],
+     "handR": [0.128, 0.404, 0.805],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.128, 0.404, 0.805]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.128, 0.404, 0.805]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.134, 0.404, 0.805],
+     "handR": [0.134, 0.404, 0.805],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.18, 0.38, 0.803],
+     "handR": [0.179, 0.38, 0.802],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.186, 0.273, 0.789],
+     "handR": [0.183, 0.275, 0.787],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.194, 0.145, 0.766],
+     "handR": [0.188, 0.149, 0.763],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.201, 0.05, 0.747],
+     "handR": [0.193, 0.057, 0.743],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "dishTake": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "stand",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.201, 0.05, 0.747],
+     "handR": [0.193, 0.057, 0.743],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.194, 0.145, 0.766],
+     "handR": [0.188, 0.149, 0.763],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.186, 0.273, 0.789],
+     "handR": [0.183, 0.275, 0.787],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.18, 0.38, 0.803],
+     "handR": [0.179, 0.38, 0.802],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.134, 0.404, 0.805],
+     "handR": [0.134, 0.404, 0.805],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "set",
+     "handL": [-0.128, 0.404, 0.805],
+     "handR": [0.128, 0.404, 0.805],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.128, 0.404, 0.805]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.128, 0.404, 0.805]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.129, 0.391, 0.817],
+     "handR": [0.129, 0.391, 0.816],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.129, 0.391, 0.817]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.129, 0.391, 0.816]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.391, 0.771],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.13, 0.367, 0.854],
+     "handR": [0.13, 0.366, 0.853],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.13, 0.367, 0.854]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.13, 0.366, 0.853]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.366, 0.808],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.131, 0.342, 0.918],
+     "handR": [0.132, 0.34, 0.916],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.131, 0.342, 0.918]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.132, 0.34, 0.916]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.341, 0.872],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.321, 0.987],
+     "handR": [0.133, 0.319, 0.984],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.321, 0.987]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.319, 0.984]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.32, 0.94],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.312, 1.016],
+     "handR": [0.133, 0.31, 1.014],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.312, 1.016]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.31, 1.014]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.311, 0.97],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "dishSetCounter": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.312, 1.016],
+     "handR": [0.133, 0.31, 1.014],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.312, 1.016]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.31, 1.014]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.311, 0.97],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.321, 1.008],
+     "handR": [0.133, 0.319, 1.006],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.321, 1.008]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.319, 1.006]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.32, 0.962],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.131, 0.343, 0.991],
+     "handR": [0.132, 0.341, 0.989],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.131, 0.343, 0.991]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.132, 0.341, 0.989]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.342, 0.945],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.13, 0.368, 0.983],
+     "handR": [0.13, 0.367, 0.982],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.13, 0.368, 0.983]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.13, 0.367, 0.982]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.368, 0.937],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.129, 0.392, 0.989],
+     "handR": [0.129, 0.392, 0.988],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.129, 0.392, 0.989]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.129, 0.392, 0.988]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.392, 0.944],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "set",
+     "handL": [-0.128, 0.404, 0.995],
+     "handR": [0.128, 0.404, 0.995],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.128, 0.404, 0.995]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.128, 0.404, 0.995]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.134, 0.404, 0.995],
+     "handR": [0.134, 0.404, 0.995],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.18, 0.381, 0.983],
+     "handR": [0.179, 0.382, 0.982],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.186, 0.279, 0.923],
+     "handR": [0.183, 0.281, 0.922],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.194, 0.153, 0.842],
+     "handR": [0.188, 0.157, 0.838],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.201, 0.054, 0.769],
+     "handR": [0.193, 0.06, 0.765],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "dishTakeCounter": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "stand",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.201, 0.054, 0.769],
+     "handR": [0.193, 0.06, 0.765],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.194, 0.153, 0.842],
+     "handR": [0.188, 0.157, 0.838],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "stand",
+     "handL": [-0.186, 0.279, 0.923],
+     "handR": [0.183, 0.281, 0.922],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.18, 0.381, 0.983],
+     "handR": [0.179, 0.382, 0.982],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.134, 0.404, 0.995],
+     "handR": [0.134, 0.404, 0.995],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "set",
+     "handL": [-0.128, 0.404, 0.995],
+     "handR": [0.128, 0.404, 0.995],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.128, 0.404, 0.995]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.128, 0.404, 0.995]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.129, 0.392, 0.989],
+     "handR": [0.129, 0.392, 0.988],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.129, 0.392, 0.989]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.129, 0.392, 0.988]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.392, 0.944],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.13, 0.368, 0.983],
+     "handR": [0.13, 0.367, 0.982],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.13, 0.368, 0.983]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.13, 0.367, 0.982]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.368, 0.937],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.131, 0.343, 0.991],
+     "handR": [0.132, 0.341, 0.989],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.131, 0.343, 0.991]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.132, 0.341, 0.989]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0, 0.342, 0.945],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.321, 1.008],
+     "handR": [0.133, 0.319, 1.006],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.321, 1.008]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.319, 1.006]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.32, 0.962],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "lower",
+     "handL": [-0.132, 0.312, 1.016],
+     "handR": [0.133, 0.31, 1.014],
+     "contact": {
+      "L": {
+       "on": "dish",
+       "at": [-0.132, 0.312, 1.016]
+      },
+      "R": {
+       "on": "dish",
+       "at": [0.133, 0.31, 1.014]
+      }
+     },
+     "props": [
+      {
+       "piece": "dish",
+       "hand": "LR",
+       "at": [0.001, 0.311, 0.97],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "pourAtTable": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "hold",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.195, 0.022, 0.735]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.195, 0.022, 0.735],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hold",
+     "handL": [-0.204, 0.013, 0.739],
+     "handR": [0.192, 0.024, 0.736],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.192, 0.024, 0.736]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.192, 0.024, 0.736],
+       "turn": [1, -0.02, 0, 0.02, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, 0.008, 0.739],
+     "handR": [0.176, 0.043, 0.746],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.176, 0.043, 0.746]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.176, 0.043, 0.746],
+       "turn": [0.987, -0.163, 0, 0.163, 0.987, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, 0, 0.739],
+     "handR": [0.158, 0.078, 0.764],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.158, 0.078, 0.764]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.158, 0.078, 0.764],
+       "turn": [0.918, -0.396, 0, 0.396, 0.918, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, -0.011, 0.739],
+     "handR": [0.145, 0.134, 0.786],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.145, 0.134, 0.786]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.145, 0.134, 0.786],
+       "turn": [0.76, -0.65, 0, 0.65, 0.76, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, -0.022, 0.74],
+     "handR": [0.141, 0.211, 0.809],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.141, 0.211, 0.809]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.141, 0.211, 0.809],
+       "turn": [0.525, -0.851, 0, 0.851, 0.525, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, -0.032, 0.742],
+     "handR": [0.139, 0.299, 0.83],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.139, 0.299, 0.83]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.139, 0.299, 0.83],
+       "turn": [0.272, -0.962, 0, 0.962, 0.272, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, -0.039, 0.743],
+     "handR": [0.135, 0.373, 0.845],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.135, 0.373, 0.845]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.135, 0.373, 0.845],
+       "turn": [0.076, -0.997, 0, 0.997, 0.076, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.132, 0.404, 0.85],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.132, 0.404, 0.85]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.132, 0.404, 0.85],
+       "turn": [0, -1, 0, 1, 0, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.153, 0.404, 0.888],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.153, 0.404, 0.888]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.153, 0.404, 0.888],
+       "turn": [0, -0.966, -0.259, 1, 0, 0, 0, -0.259, 0.966]
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.165, 0.404, 0.967],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.165, 0.404, 0.967]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.165, 0.404, 0.967],
+       "turn": [0, -0.732, -0.682, 1, 0, 0, 0, -0.682, 0.732]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.155, 0.404, 1.009],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.155, 0.404, 1.009]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.155, 0.404, 1.009],
+       "turn": [0, -0.53, -0.848, 1, 0, 0, 0, -0.848, 0.53]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.155, 0.404, 1.009],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.155, 0.404, 1.009]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.155, 0.404, 1.009],
+       "turn": [0, -0.53, -0.848, 1, 0, 0, 0, -0.848, 0.53]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.155, 0.404, 1.009],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.155, 0.404, 1.009]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.155, 0.404, 1.009],
+       "turn": [0, -0.53, -0.848, 1, 0, 0, 0, -0.848, 0.53]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.155, 0.404, 1.009],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.155, 0.404, 1.009]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.155, 0.404, 1.009],
+       "turn": [0, -0.53, -0.848, 1, 0, 0, 0, -0.848, 0.53]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.155, 0.404, 1.009],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.155, 0.404, 1.009]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.155, 0.404, 1.009],
+       "turn": [0, -0.53, -0.848, 1, 0, 0, 0, -0.848, 0.53]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.155, 0.404, 1.009],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.155, 0.404, 1.009]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.155, 0.404, 1.009],
+       "turn": [0, -0.53, -0.848, 1, 0, 0, 0, -0.848, 0.53]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "pour",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.16, 0.404, 0.992],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.16, 0.404, 0.992]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.16, 0.404, 0.992],
+       "turn": [0, -0.616, -0.788, 1, 0, 0, 0, -0.788, 0.616]
+      },
+      {
+       "piece": "stream",
+       "hand": null,
+       "at": [0, 0.404, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+       "len": 0.12
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, -0.042, 0.743],
+     "handR": [0.159, 0.404, 0.902],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.159, 0.404, 0.902]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.159, 0.404, 0.902],
+       "turn": [0, -0.937, -0.349, 1, 0, 0, 0, -0.349, 0.937]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, -0.041, 0.743],
+     "handR": [0.133, 0.391, 0.848],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.133, 0.391, 0.848]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.133, 0.391, 0.848],
+       "turn": [0.031, -1, 0, 1, 0.031, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, -0.033, 0.742],
+     "handR": [0.138, 0.309, 0.832],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.138, 0.309, 0.832]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.138, 0.309, 0.832],
+       "turn": [0.243, -0.97, 0, 0.97, 0.243, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, -0.021, 0.74],
+     "handR": [0.141, 0.201, 0.806],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.141, 0.201, 0.806]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.141, 0.201, 0.806],
+       "turn": [0.557, -0.83, 0, 0.83, 0.557, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, -0.007, 0.739],
+     "handR": [0.149, 0.111, 0.778],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.149, 0.111, 0.778]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.149, 0.111, 0.778],
+       "turn": [0.83, -0.557, 0, 0.557, 0.83, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, 0.005, 0.739],
+     "handR": [0.169, 0.054, 0.752],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.169, 0.054, 0.752]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.169, 0.054, 0.752],
+       "turn": [0.97, -0.243, 0, 0.243, 0.97, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hold",
+     "handL": [-0.204, 0.013, 0.739],
+     "handR": [0.191, 0.025, 0.737],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.191, 0.025, 0.737]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.191, 0.025, 0.737],
+       "turn": [1, -0.031, 0, 0.031, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hold",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "jug",
+       "at": [0.195, 0.022, 0.735]
+      }
+     },
+     "props": [
+      {
+       "piece": "cup",
+       "hand": null,
+       "at": [-0.02, 0.404, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      },
+      {
+       "piece": "jugBlue",
+       "hand": "R",
+       "at": [0.195, 0.022, 0.735],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "wipeStart": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "down",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.195, 0.022, 0.735]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.195, 0.022, 0.735],
+       "turn": [1, 0, 0, 0, 0.259, 0.966, 0, -0.966, 0.259]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, 0.018, 0.741],
+     "handR": [0.177, 0.031, 0.737],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.177, 0.031, 0.737]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.177, 0.031, 0.737],
+       "turn": [1, 0, 0, 0, 0.328, 0.945, 0, -0.945, 0.328]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.204, 0.034, 0.747],
+     "handR": [0.132, 0.058, 0.745],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.132, 0.058, 0.745]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.132, 0.058, 0.745],
+       "turn": [1, 0, 0, 0, 0.498, 0.867, 0, -0.867, 0.498]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.203, 0.068, 0.757],
+     "handR": [0.071, 0.107, 0.757],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.071, 0.107, 0.757]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.071, 0.107, 0.757],
+       "turn": [1, 0, 0, 0, 0.701, 0.713, 0, -0.713, 0.701]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.202, 0.122, 0.768],
+     "handR": [0.004, 0.175, 0.771],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.004, 0.175, 0.771]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.004, 0.175, 0.771],
+       "turn": [1, 0, 0, 0, 0.87, 0.493, 0, -0.493, 0.87]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.202, 0.187, 0.773],
+     "handR": [-0.057, 0.251, 0.781],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [-0.057, 0.251, 0.781]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.057, 0.251, 0.781],
+       "turn": [1, 0, 0, 0, 0.967, 0.257, 0, -0.257, 0.967]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.202, 0.243, 0.773],
+     "handR": [-0.102, 0.314, 0.785],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [-0.102, 0.314, 0.785]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.102, 0.314, 0.785],
+       "turn": [1, 0, 0, 0, 0.997, 0.072, 0, -0.072, 0.997]
+      }
+     ]
+    },
+    {
+     "phase": "down",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.119, 0.339, 0.786],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [-0.119, 0.339, 0.786]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.119, 0.339, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "wipeTable": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.119, 0.339, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [-0.119, 0.339, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.119, 0.339, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.106, 0.36, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [-0.106, 0.36, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.106, 0.36, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.068, 0.378, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [-0.068, 0.378, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.068, 0.378, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.012, 0.39, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [-0.012, 0.39, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.012, 0.39, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.055, 0.394, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.055, 0.394, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.055, 0.394, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.122, 0.39, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.122, 0.39, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.122, 0.39, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.178, 0.378, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.178, 0.378, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.178, 0.378, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.216, 0.36, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.216, 0.36, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.216, 0.36, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.229, 0.339, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.229, 0.339, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.229, 0.339, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.216, 0.318, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.216, 0.318, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.216, 0.318, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.178, 0.3, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.178, 0.3, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.178, 0.3, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.122, 0.288, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.122, 0.288, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.122, 0.288, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [0.055, 0.284, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [0.055, 0.284, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.055, 0.284, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.012, 0.288, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [-0.012, 0.288, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.012, 0.288, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.068, 0.3, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [-0.068, 0.3, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.068, 0.3, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "wipe",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.106, 0.318, 0.786],
+     "contact": {
+      "L": {
+       "on": "table",
+       "at": [-0.202, 0.266, 0.772]
+      },
+      "R": {
+       "on": "cloth on table",
+       "at": [-0.106, 0.318, 0.76]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.106, 0.318, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "wipeEnd": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "up",
+     "handL": [-0.202, 0.266, 0.772],
+     "handR": [-0.119, 0.339, 0.786],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [-0.119, 0.339, 0.786]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.119, 0.339, 0.786],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.202, 0.243, 0.773],
+     "handR": [-0.102, 0.314, 0.785],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [-0.102, 0.314, 0.785]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.102, 0.314, 0.785],
+       "turn": [1, 0, 0, 0, 0.997, 0.072, 0, -0.072, 0.997]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.202, 0.187, 0.773],
+     "handR": [-0.057, 0.251, 0.781],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [-0.057, 0.251, 0.781]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [-0.057, 0.251, 0.781],
+       "turn": [1, 0, 0, 0, 0.967, 0.257, 0, -0.257, 0.967]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.202, 0.122, 0.768],
+     "handR": [0.004, 0.175, 0.771],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.004, 0.175, 0.771]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.004, 0.175, 0.771],
+       "turn": [1, 0, 0, 0, 0.87, 0.493, 0, -0.493, 0.87]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.203, 0.068, 0.757],
+     "handR": [0.071, 0.107, 0.757],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.071, 0.107, 0.757]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.071, 0.107, 0.757],
+       "turn": [1, 0, 0, 0, 0.701, 0.713, 0, -0.713, 0.701]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, 0.034, 0.747],
+     "handR": [0.132, 0.058, 0.745],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.132, 0.058, 0.745]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.132, 0.058, 0.745],
+       "turn": [1, 0, 0, 0, 0.498, 0.867, 0, -0.867, 0.498]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, 0.018, 0.741],
+     "handR": [0.177, 0.031, 0.737],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.177, 0.031, 0.737]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.177, 0.031, 0.737],
+       "turn": [1, 0, 0, 0, 0.328, 0.945, 0, -0.945, 0.328]
+      }
+     ]
+    },
+    {
+     "phase": "up",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "cloth",
+       "at": [0.195, 0.022, 0.735]
+      }
+     },
+     "props": [
+      {
+       "piece": "cloth",
+       "hand": "R",
+       "at": [0.195, 0.022, 0.735],
+       "turn": [1, 0, 0, 0, 0.259, 0.966, 0, -0.966, 0.259]
+      }
+     ]
+    }
+   ]
+  },
+  "coinsGive": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.189, 0.032, 0.751],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.176, 0.056, 0.787],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.163, 0.08, 0.824],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.156, 0.092, 0.842],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.156, 0.092, 0.842],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, 0.013, 0.739],
+     "handR": [0.153, 0.103, 0.854],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.153, 0.103, 0.854]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.153, 0.103, 0.854],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, 0.006, 0.739],
+     "handR": [0.135, 0.166, 0.916],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.135, 0.166, 0.916]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.135, 0.166, 0.916],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, -0.004, 0.739],
+     "handR": [0.11, 0.255, 0.977],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.11, 0.255, 0.977]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.11, 0.255, 0.977],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, -0.013, 0.739],
+     "handR": [0.086, 0.339, 0.995],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.086, 0.339, 0.995]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.086, 0.339, 0.995],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, -0.018, 0.74],
+     "handR": [0.074, 0.384, 0.995],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.074, 0.384, 0.995]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.074, 0.384, 0.995],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.019, 0.74],
+     "handR": [0.073, 0.385, 0.995],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.019, 0.74],
+     "handR": [0.073, 0.385, 0.995],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.016, 0.74],
+     "handR": [0.082, 0.358, 0.977],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.009, 0.739],
+     "handR": [0.111, 0.266, 0.914],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, 0.002, 0.739],
+     "handR": [0.148, 0.152, 0.834],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, 0.011, 0.739],
+     "handR": [0.181, 0.06, 0.764],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "coinsTake": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "let go",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, 0.011, 0.739],
+     "handR": [0.181, 0.06, 0.764],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, 0.002, 0.739],
+     "handR": [0.148, 0.152, 0.834],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.009, 0.739],
+     "handR": [0.111, 0.266, 0.914],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.016, 0.74],
+     "handR": [0.082, 0.358, 0.977],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.019, 0.74],
+     "handR": [0.073, 0.385, 0.995],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.204, -0.019, 0.74],
+     "handR": [0.073, 0.385, 0.995],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.073, 0.385, 0.95],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, -0.018, 0.74],
+     "handR": [0.074, 0.384, 0.995],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.074, 0.384, 0.995]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.074, 0.384, 0.995],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, -0.013, 0.739],
+     "handR": [0.086, 0.339, 0.995],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.086, 0.339, 0.995]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.086, 0.339, 0.995],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, -0.004, 0.739],
+     "handR": [0.11, 0.255, 0.977],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.11, 0.255, 0.977]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.11, 0.255, 0.977],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, 0.006, 0.739],
+     "handR": [0.135, 0.166, 0.916],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.135, 0.166, 0.916]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.135, 0.166, 0.916],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.204, 0.013, 0.739],
+     "handR": [0.153, 0.103, 0.854],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.153, 0.103, 0.854]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.153, 0.103, 0.854],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.156, 0.092, 0.842],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.156, 0.092, 0.842],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.163, 0.08, 0.824],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.176, 0.056, 0.787],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.189, 0.032, 0.751],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    }
+   ]
+  },
+  "coinsSeated": {
+   "person": "fisher",
+   "frames": [
+    {
+     "phase": "pocket",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.136, -0.151, 0.578],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.149, -0.198, 0.551],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.163, -0.246, 0.524],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.17, -0.27, 0.51],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pocket",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.17, -0.27, 0.51],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.171, -0.258, 0.527],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.171, -0.258, 0.527]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.171, -0.258, 0.527],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.178, -0.194, 0.62],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.178, -0.194, 0.62]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.178, -0.194, 0.62],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.187, -0.103, 0.724],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.187, -0.103, 0.724]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.187, -0.103, 0.724],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.195, -0.017, 0.782],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.195, -0.017, 0.782]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.195, -0.017, 0.782],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "hand",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.2, 0.029, 0.804],
+     "contact": {
+      "L": null,
+      "R": {
+       "on": "coin",
+       "at": [0.2, 0.029, 0.804]
+      }
+     },
+     "props": [
+      {
+       "piece": "coin",
+       "hand": "R",
+       "at": [0.2, 0.029, 0.804],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.2, 0.03, 0.805],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.2, 0.03, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.2, 0.03, 0.805],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.2, 0.03, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.195, 0.019, 0.79],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.2, 0.03, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.178, -0.019, 0.738],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.2, 0.03, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.157, -0.069, 0.672],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.2, 0.03, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.138, -0.112, 0.614],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.2, 0.03, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    },
+    {
+     "phase": "let go",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": [
+      {
+       "piece": "coins",
+       "hand": null,
+       "at": [0.2, 0.03, 0.76],
+       "turn": [1, 0, 0, 0, 1, 0, 0, 0, 1]
+      }
+     ]
+    }
+   ]
+  },
+  "waitSeated": {
+   "person": "fisher",
+   "frames": [
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "look",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    }
+   ]
+  },
+  "impatientSeated": {
+   "person": "fisher",
+   "frames": [
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.117, -0.147, 0.656],
+     "handR": [0.14, -0.114, 0.616],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.09, -0.17, 0.803],
+     "handR": [0.161, -0.077, 0.677],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.061, -0.168, 0.954],
+     "handR": [0.184, -0.037, 0.742],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.044, -0.153, 1.044],
+     "handR": [0.199, -0.012, 0.784],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.817],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.837],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.812],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.809],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.837],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.82],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.801],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.835],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.826],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.792],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": {
+       "on": "table",
+       "at": [0.2, -0.01, 0.787]
+      }
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.831],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.831],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.792],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": {
+       "on": "table",
+       "at": [0.2, -0.01, 0.787]
+      }
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.826],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.835],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.801],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.82],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.837],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.809],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.812],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.837],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "drum",
+     "handL": [-0.043, -0.151, 1.051],
+     "handR": [0.2, -0.01, 0.817],
+     "contact": {
+      "L": {
+       "on": "chin",
+       "at": [-0.043, -0.151, 1.051]
+      },
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.044, -0.153, 1.044],
+     "handR": [0.199, -0.012, 0.784],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.061, -0.168, 0.954],
+     "handR": [0.184, -0.037, 0.742],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.09, -0.17, 0.803],
+     "handR": [0.161, -0.077, 0.677],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.117, -0.147, 0.656],
+     "handR": [0.14, -0.114, 0.616],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    }
+   ]
+  },
+  "impatientStanding": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.164, 0.032, 0.769],
+     "handR": [0.155, 0.042, 0.773],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.073, 0.07, 0.839],
+     "handR": [0.064, 0.086, 0.86],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [0.025, 0.107, 0.917],
+     "handR": [-0.035, 0.129, 0.957],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [0.087, 0.129, 0.967],
+     "handR": [-0.097, 0.154, 1.019],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "tap",
+     "handL": [0.092, 0.131, 0.971],
+     "handR": [-0.102, 0.156, 1.024],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [0.087, 0.129, 0.967],
+     "handR": [-0.097, 0.154, 1.019],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [0.025, 0.107, 0.917],
+     "handR": [-0.035, 0.129, 0.957],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.073, 0.07, 0.839],
+     "handR": [0.064, 0.086, 0.86],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.164, 0.032, 0.769],
+     "handR": [0.155, 0.042, 0.773],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    }
+   ]
+  },
+  "happySeated": {
+   "person": "fisher",
+   "frames": [
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.108, -0.15, 0.569],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.063, -0.18, 0.536],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.025, -0.195, 0.52],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.183, 0.523],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.159, 0.53],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.145, 0.534],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.145, 0.534],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.159, 0.53],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.183, 0.523],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.183, 0.523],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.159, 0.53],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.145, 0.534],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.145, 0.534],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.159, 0.53],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.183, 0.523],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.183, 0.523],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.159, 0.53],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.145, 0.534],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.145, 0.534],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.159, 0.53],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "pat",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.019, -0.183, 0.523],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.025, -0.195, 0.52],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.063, -0.18, 0.536],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.108, -0.15, 0.569],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.13, -0.13, 0.59],
+     "handR": [0.13, -0.13, 0.59],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    }
+   ]
+  },
+  "happyStanding": {
+   "person": "ginny",
+   "frames": [
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.206, 0.048, 0.828],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.232, 0.107, 1.042],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.261, 0.175, 1.283],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.282, 0.223, 1.456],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.319, 0.232, 1.487],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.346, 0.231, 1.487],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.288, 0.232, 1.487],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.227, 0.232, 1.488],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.249, 0.232, 1.488],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.323, 0.232, 1.487],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.345, 0.231, 1.487],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.283, 0.232, 1.487],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.226, 0.232, 1.488],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "wave",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.253, 0.232, 1.488],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.282, 0.223, 1.456],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.261, 0.175, 1.283],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.232, 0.107, 1.042],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.206, 0.048, 0.828],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    },
+    {
+     "phase": "turn",
+     "handL": [-0.204, 0.014, 0.739],
+     "handR": [0.195, 0.022, 0.735],
+     "contact": {
+      "L": null,
+      "R": null
+     },
+     "props": []
+    }
+   ]
+  }
+ }
+}

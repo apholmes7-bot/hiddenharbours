@@ -212,6 +212,7 @@ namespace HiddenHarbours.Art
             if (him == null) { OwnsDecorLight = false; return; }
             if (_lantern == null || _headlamp == null) Build(him);
 
+            TakeUpTheLamp();
             bool onFoot = WalksHisOwnBeam;
             bool headlampHis = InteractActorProbe.Has &&
                                HeadlampIsHis(InteractActorProbe.Current.Context,
@@ -236,6 +237,7 @@ namespace HiddenHarbours.Art
                                              Time.unscaledTime - _pressedAt, hold, _headlamp.IsWorn, ref _pressAnswered));
             }
             else _pressAnswered = true;   // a press that leaves his feet is spent, not carried aboard
+            KeepTheLamp();
 
             // Both lamps are his only while he is on his own two feet ashore. On a deck or at a wheel
             // the boat's own lights are the picture (boat-lights PR 2a-2c), and a carried pool on a lit
@@ -268,6 +270,33 @@ namespace HiddenHarbours.Art
         /// <para>⚠️ <c>!= null</c> and not <c>?.</c> — a destroyed Unity object is fake-null, and the
         /// null-conditional operator does not see it (<c>GameServices.PlayerTransform</c>'s own note).</para>
         /// </summary>
+        // ---- kept in the save: on his head or in his pocket, lit or not -------------------------------
+
+        private SaveData _lampOf;   // the game the lamp was last set from
+        private bool _keptWorn, _keptLit;
+
+        /// <summary>Another game is being played: the lamp as it was there. No number: in his pocket, and off.</summary>
+        private void TakeUpTheLamp()
+        {
+            SaveData game = GameServices.Save?.Current;
+            if (game == null || _headlamp == null || ReferenceEquals(game, _lampOf)) return;
+            _lampOf = game;
+            _keptWorn = SaveNumbers.Get(game, SaveNumberKeys.HeadlampWorn(SavePlayerKeys.Local), 0d) > 0d;
+            _keptLit = _keptWorn && SaveNumbers.Get(game, SaveNumberKeys.HeadlampLit(SavePlayerKeys.Local), 0d) > 0d;
+            _headlamp.SetWorn(_keptWorn);
+            if (_keptWorn) _headlamp.SetOn(_keptLit);
+        }
+
+        private void KeepTheLamp()
+        {
+            if (_headlamp == null || _lampOf == null || !ReferenceEquals(_lampOf, GameServices.Save?.Current)) return;
+            if (_headlamp.IsWorn == _keptWorn && _headlamp.IsOn == _keptLit) return;
+            _keptWorn = _headlamp.IsWorn;
+            _keptLit = _headlamp.IsOn;
+            SaveNumbers.Set(_lampOf, SaveNumberKeys.HeadlampWorn(SavePlayerKeys.Local), _keptWorn ? 1d : 0d);
+            SaveNumbers.Set(_lampOf, SaveNumberKeys.HeadlampLit(SavePlayerKeys.Local), _keptLit ? 1d : 0d);
+        }
+
         private static Transform FindWalker()
         {
             Transform t = GameServices.PlayerTransform;
@@ -300,6 +329,7 @@ namespace HiddenHarbours.Art
                 go.transform.SetParent(him, worldPositionStays: false);
                 _headlamp = go.AddComponent<Headlamp>();
                 _headlamp.Configure(HeadlampLiftMetres);
+                _lampOf = null;   // a new lamp: set it from the save
             }
         }
     }

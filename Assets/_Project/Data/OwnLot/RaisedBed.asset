@@ -1,0 +1,210 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: RaisedBed
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.raised_bed
+  Kind: 9
+  Name: Raised bed
+  Length: 3
+  Depth: 1
+  Fixed: 0
+  CostBoards: 2
+  CostCoins: 1
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 1
+      Side: 1
+      AnyOf: 1
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+    - Use: 0
+      Along: 3
+      Side: 0
+      AnyOf: 1
+      Looks: 2
+      Foot: {x: -0.15, y: 0}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: bare
+      Cells:
+      - {fileID: 2509283461468164508, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      - {fileID: -3453202993653879329, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      - {fileID: -3602861571855937370, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      - {fileID: 1863361152428257203, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      - {fileID: 7328200659033137636, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      - {fileID: 424248079588157019, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      - {fileID: 4993318568751441084, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      - {fileID: 4967698554196220213, guid: b50ab0800b6f9434d9bca6c1dc469d69, type: 3}
+      Shines: {fileID: 0}
+    - Name: sown
+      Cells:
+      - {fileID: 8595073921655446305, guid: f58a768404e359248901cd87a4487628, type: 3}
+      - {fileID: 6076248881176847894, guid: f58a768404e359248901cd87a4487628, type: 3}
+      - {fileID: -2222263755683891610, guid: f58a768404e359248901cd87a4487628, type: 3}
+      - {fileID: -6956948812750685357, guid: f58a768404e359248901cd87a4487628, type: 3}
+      - {fileID: -1655719105494719539, guid: f58a768404e359248901cd87a4487628, type: 3}
+      - {fileID: 316179394124094785, guid: f58a768404e359248901cd87a4487628, type: 3}
+      - {fileID: 7379899215566326839, guid: f58a768404e359248901cd87a4487628, type: 3}
+      - {fileID: 6578115802710351365, guid: f58a768404e359248901cd87a4487628, type: 3}
+      Shines: {fileID: 0}
+    - Name: potato_s1
+      Cells:
+      - {fileID: 6657024080857617612, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      - {fileID: 4517526977099724590, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      - {fileID: -1769166985960286, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      - {fileID: 4075955729504486432, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      - {fileID: -4339784974171102491, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      - {fileID: 2459548784564611120, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      - {fileID: 6197946640199682910, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      - {fileID: -1678630901942186645, guid: 698bdafde2ec6044897e447063ab060f, type: 3}
+      Shines: {fileID: 0}
+    - Name: potato_s2
+      Cells:
+      - {fileID: 1463128209994424644, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      - {fileID: -1961734590958617085, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      - {fileID: -7688921027111968471, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      - {fileID: 2106728614897019578, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      - {fileID: -4770820753159317537, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      - {fileID: -7915854932669168053, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      - {fileID: -5547241347778814681, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      - {fileID: 854915556789332194, guid: a844cb7592b43204aa5b624d5f4d496c, type: 3}
+      Shines: {fileID: 0}
+    - Name: potato_s3
+      Cells:
+      - {fileID: 6756104231332138079, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      - {fileID: 6636899303386612607, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      - {fileID: -8751258044202510470, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      - {fileID: 1799942654074946514, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      - {fileID: 2232986605280831407, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      - {fileID: -1816105910639825237, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      - {fileID: 4064521783620785951, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      - {fileID: -3955720128500852381, guid: 6c19cd1b8dc33af4bb20afa38e0fa552, type: 3}
+      Shines: {fileID: 0}
+    - Name: potato_ripe
+      Cells:
+      - {fileID: -950833827839938159, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      - {fileID: 5259435893677711976, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      - {fileID: 926540351585565087, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      - {fileID: 3760859407436356557, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      - {fileID: -543508140014189576, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      - {fileID: 812619232707766496, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      - {fileID: 2127185341228123235, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      - {fileID: 7715803887899413086, guid: d4c9c0d0507780b4faf19252baa22301, type: 3}
+      Shines: {fileID: 0}
+    - Name: carrot_s1
+      Cells:
+      - {fileID: 4159699193131345826, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      - {fileID: 2998508448459212626, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      - {fileID: -7704826493875730864, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      - {fileID: -5557967086596777624, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      - {fileID: -216660055301782157, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      - {fileID: 5951291906906589939, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      - {fileID: -4436621164785337382, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      - {fileID: 4449863238157344894, guid: 5638c75e33119314d859c9de67f4547c, type: 3}
+      Shines: {fileID: 0}
+    - Name: carrot_s2
+      Cells:
+      - {fileID: 7728080761183178462, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      - {fileID: 8639097851597910250, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      - {fileID: -7657744448305298041, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      - {fileID: 25617818389951160, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      - {fileID: 4813862093731331786, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      - {fileID: 1342897118273903911, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      - {fileID: 7808638763866451603, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      - {fileID: 3695515593387886100, guid: 34ab62047ac81874d9e3e7182fa0f8f3, type: 3}
+      Shines: {fileID: 0}
+    - Name: carrot_s3
+      Cells:
+      - {fileID: -7256275442612877253, guid: c79092927441a894f89274795fe4737f, type: 3}
+      - {fileID: -5269233651843767446, guid: c79092927441a894f89274795fe4737f, type: 3}
+      - {fileID: 8682378410184294413, guid: c79092927441a894f89274795fe4737f, type: 3}
+      - {fileID: -3155030446321988136, guid: c79092927441a894f89274795fe4737f, type: 3}
+      - {fileID: -4982686138548793738, guid: c79092927441a894f89274795fe4737f, type: 3}
+      - {fileID: 1235749025742568347, guid: c79092927441a894f89274795fe4737f, type: 3}
+      - {fileID: -3207669810592375799, guid: c79092927441a894f89274795fe4737f, type: 3}
+      - {fileID: -8137672727105518239, guid: c79092927441a894f89274795fe4737f, type: 3}
+      Shines: {fileID: 0}
+    - Name: carrot_ripe
+      Cells:
+      - {fileID: 7400891325103430048, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      - {fileID: -7784015035952880886, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      - {fileID: 1528410178353075908, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      - {fileID: 3704111659724252979, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      - {fileID: 1126472285526217009, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      - {fileID: -7807742474619511034, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      - {fileID: -7695641678623107706, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      - {fileID: 3229151711399701787, guid: c9bd05279ededf141b2d5387c59d5488, type: 3}
+      Shines: {fileID: 0}
+    - Name: cabbage_s1
+      Cells:
+      - {fileID: -1347048960209383668, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      - {fileID: 5737186663222111187, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      - {fileID: -498818866211072918, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      - {fileID: 4804717158218236092, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      - {fileID: 6792268905164243655, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      - {fileID: 1515119578714015603, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      - {fileID: -5262605157534384415, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      - {fileID: -4170662476028755486, guid: 51443c24ea30d90468aa648b0dd5b1f4, type: 3}
+      Shines: {fileID: 0}
+    - Name: cabbage_s2
+      Cells:
+      - {fileID: 4868250449835051397, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      - {fileID: -6749524560523270579, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      - {fileID: 8064122487891395277, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      - {fileID: -5142439242915881622, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      - {fileID: -7457000035773156936, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      - {fileID: 745935943110316735, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      - {fileID: 2444454454059154896, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      - {fileID: -4316798466610502865, guid: 4d5f32cc766c7bd4a9bde38e4d2c763f, type: 3}
+      Shines: {fileID: 0}
+    - Name: cabbage_s3
+      Cells:
+      - {fileID: 6468154717516589871, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      - {fileID: -3971687568731395507, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      - {fileID: 4369595984662244920, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      - {fileID: -4836803510353605226, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      - {fileID: 6850802176584318425, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      - {fileID: 1608477859158028633, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      - {fileID: -242510336347922173, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      - {fileID: 5632781098374204611, guid: f6fe8ba678e87cf478de7fd7a89c3199, type: 3}
+      Shines: {fileID: 0}
+    - Name: cabbage_ripe
+      Cells:
+      - {fileID: -7980100890400162886, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      - {fileID: -5622427017083522677, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      - {fileID: 7654099966465108621, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      - {fileID: -7535821689499128719, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      - {fileID: 568610203281990749, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      - {fileID: 3628707969194782822, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      - {fileID: 6824204352953267854, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      - {fileID: 3123794819113584777, guid: 6fb725611004b724fb9595fe993055f8, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

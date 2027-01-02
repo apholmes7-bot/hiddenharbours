@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: WoodPile
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.wood_pile
+  Kind: 17
+  Name: Wood pile
+  Length: 2
+  Depth: 1
+  Fixed: 0
+  CostBoards: 2
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 18
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 1
+      Side: 1
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: -0.5, y: -0.15}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: fill0
+      Cells:
+      - {fileID: -398099082797023849, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      - {fileID: -9170692625302769226, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      - {fileID: 8921239665745145370, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      - {fileID: 3712051009437639751, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      - {fileID: 8194509622729885851, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      - {fileID: 7102994317066394273, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      - {fileID: 21023021, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      - {fileID: -1713385351, guid: 2571bca245fe5ca44b2aaea52ebb5eb2, type: 3}
+      Shines: {fileID: 0}
+    - Name: fill1
+      Cells:
+      - {fileID: -2563977047902693222, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      - {fileID: -2692863543648229664, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      - {fileID: -7889383219445056080, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      - {fileID: -3534706784792285441, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      - {fileID: -5641153892936917483, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      - {fileID: 3246852925768232614, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      - {fileID: -5632707837641466618, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      - {fileID: 2111908300847205737, guid: 0442b254e82af03488eaa7d5914e775c, type: 3}
+      Shines: {fileID: 0}
+    - Name: fill2
+      Cells:
+      - {fileID: -6346631937444283973, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      - {fileID: 5254764931943088100, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      - {fileID: 1976607447685953642, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      - {fileID: 722401762461413117, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      - {fileID: 3407254201301091983, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      - {fileID: -2872755765835214666, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      - {fileID: -1517690683841867222, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      - {fileID: 4208798812546684286, guid: 173a4d924ff01804db301d1a0258d337, type: 3}
+      Shines: {fileID: 0}
+    - Name: fill3
+      Cells:
+      - {fileID: 523742470213872761, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      - {fileID: 3617823966335989749, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      - {fileID: 6205342343995705268, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      - {fileID: -7788865708620128566, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      - {fileID: -4813001853598171001, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      - {fileID: -1791001848071358141, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      - {fileID: -6296517744970228584, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      - {fileID: -4640882002789443077, guid: 1732db9045edb0145bef17b3ea547e47, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

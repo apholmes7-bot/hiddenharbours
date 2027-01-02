@@ -57,7 +57,7 @@ MonoBehaviour:
     Unless: []
     AgainAfterDays: 7
   - Id: paul.wednesday
-    Text: 'Rene wants the leak over Dougie''s bed left alone. I''ve not told Dougie.'
+    Text: "Ren\xE9 wants the leak over Dougie's bed left alone. I've not told Dougie."
     When:
       Days: 4
       Seasons: 0

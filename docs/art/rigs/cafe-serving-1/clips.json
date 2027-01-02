@@ -1,0 +1,327 @@
+{
+ "spoonUp": {
+  "frames": 9,
+  "ms": 100,
+  "seconds": 0.9,
+  "loops": false,
+  "from": "sitIdle f0",
+  "to": "eatSeated f0",
+  "things": {
+   "tableSpoon": [
+    [0, "put down"],
+    [4, "right hand"]
+   ]
+  }
+ },
+ "eatSeated": {
+  "frames": 20,
+  "ms": 110,
+  "seconds": 2.2,
+  "loops": true,
+  "things": {
+   "tableSpoon": [
+    [0, "right hand"],
+    [4, "right hand, soup in it"],
+    [10, "right hand"]
+   ]
+  }
+ },
+ "soupRest": {
+  "frames": 22,
+  "ms": 110,
+  "seconds": 2.42,
+  "loops": false,
+  "from": "eatSeated f0",
+  "to": "eatSeated f0",
+  "things": {
+   "tableSpoon": [
+    [0, "right hand"]
+   ]
+  }
+ },
+ "spoonDown": {
+  "frames": 9,
+  "ms": 100,
+  "seconds": 0.9,
+  "loops": false,
+  "from": "eatSeated f0",
+  "to": "sitIdle f0",
+  "things": {
+   "tableSpoon": [
+    [0, "right hand"],
+    [5, "put down"]
+   ]
+  }
+ },
+ "coinsSeated": {
+  "frames": 18,
+  "ms": 90,
+  "seconds": 1.62,
+  "loops": false,
+  "from": "sitIdle f0",
+  "to": "sitIdle f0",
+  "things": {
+   "coin": [
+    [6, "right hand"]
+   ],
+   "coins": [
+    [11, "put down"]
+   ]
+  }
+ },
+ "dishSet": {
+  "frames": 12,
+  "ms": 90,
+  "seconds": 1.08,
+  "loops": false,
+  "from": "twoHandIdle f0",
+  "to": "idle f0",
+  "things": {
+   "dish": [
+    [0, "both hands"],
+    [6, "put down"]
+   ]
+  }
+ },
+ "dishTake": {
+  "frames": 12,
+  "ms": 90,
+  "seconds": 1.08,
+  "loops": false,
+  "from": "idle f0",
+  "to": "twoHandIdle f0",
+  "things": {
+   "dish": [
+    [0, "put down"],
+    [6, "both hands"]
+   ]
+  }
+ },
+ "dishSetCounter": {
+  "frames": 12,
+  "ms": 90,
+  "seconds": 1.08,
+  "loops": false,
+  "from": "twoHandIdle f0",
+  "to": "idle f0",
+  "things": {
+   "dish": [
+    [0, "both hands"],
+    [6, "put down"]
+   ]
+  }
+ },
+ "dishTakeCounter": {
+  "frames": 12,
+  "ms": 90,
+  "seconds": 1.08,
+  "loops": false,
+  "from": "idle f0",
+  "to": "twoHandIdle f0",
+  "things": {
+   "dish": [
+    [0, "put down"],
+    [6, "both hands"]
+   ]
+  }
+ },
+ "bowlIdle": {
+  "frames": 6,
+  "ms": 170,
+  "seconds": 1.02,
+  "loops": true,
+  "things": {
+   "bowl": [
+    [0, "left hand"]
+   ]
+  }
+ },
+ "bowlWalk": {
+  "frames": 8,
+  "ms": 110,
+  "seconds": 0.88,
+  "loops": true,
+  "things": {
+   "bowl": [
+    [0, "left hand"]
+   ]
+  }
+ },
+ "bowlBoth": {
+  "frames": 8,
+  "ms": 80,
+  "seconds": 0.64,
+  "loops": false,
+  "from": "bowlIdle f0",
+  "to": "twoHandIdle f0",
+  "things": {
+   "bowl": [
+    [0, "left hand"],
+    [4, "both hands"]
+   ]
+  }
+ },
+ "bowlOne": {
+  "frames": 8,
+  "ms": 80,
+  "seconds": 0.64,
+  "loops": false,
+  "from": "twoHandIdle f0",
+  "to": "bowlIdle f0",
+  "things": {
+   "bowl": [
+    [0, "both hands"],
+    [4, "left hand"]
+   ]
+  }
+ },
+ "ladleBowl": {
+  "frames": 32,
+  "ms": 80,
+  "seconds": 2.56,
+  "loops": false,
+  "from": "twoHandIdle f0",
+  "to": "twoHandIdle f0",
+  "things": {
+   "bowl": [
+    [0, "both hands"],
+    [2, "left hand"],
+    [20, "left hand, full"],
+    [29, "both hands, full"]
+   ],
+   "ladle": [
+    [0, "put down"],
+    [6, "right hand"],
+    [11, "right hand, soup in it"],
+    [20, "right hand"],
+    [26, "put down"]
+   ],
+   "soupStream": [
+    [19, "put down"]
+   ]
+  }
+ },
+ "washBowl": {
+  "frames": 32,
+  "ms": 80,
+  "seconds": 2.56,
+  "loops": false,
+  "from": "twoHandIdle f0",
+  "to": "idle f0",
+  "things": {
+   "bowl": [
+    [0, "both hands, used"],
+    [7, "put down, used"],
+    [8, "put down, used, suds"],
+    [10, "put down, suds"],
+    [20, "both hands, suds"],
+    [22, "both hands, wet"],
+    [23, "right hand, wet"],
+    [27, "put down"]
+   ],
+   "cloth": [
+    [5, "put down"],
+    [8, "right hand"],
+    [22, "put down"]
+   ]
+  }
+ },
+ "bowlTake": {
+  "frames": 16,
+  "ms": 80,
+  "seconds": 1.28,
+  "loops": false,
+  "from": "idle f0",
+  "to": "twoHandIdle f0",
+  "things": {
+   "bowl": [
+    [0, "put down"],
+    [7, "right hand"],
+    [13, "both hands"]
+   ]
+  }
+ },
+ "eatStanding": {
+  "frames": 58,
+  "ms": 110,
+  "seconds": 6.38,
+  "loops": false,
+  "from": "twoHandIdle f0",
+  "to": "twoHandIdle f0",
+  "things": {
+   "bowl": [
+    [0, "both hands, full"],
+    [2, "left hand, full"],
+    [47, "left hand, used"],
+    [56, "both hands, used"]
+   ],
+   "tableSpoon": [
+    [6, "right hand"],
+    [11, "right hand, soup in it"],
+    [14, "right hand"],
+    [22, "right hand, soup in it"],
+    [25, "right hand"],
+    [33, "right hand, soup in it"],
+    [36, "right hand"],
+    [44, "right hand, soup in it"],
+    [47, "right hand"]
+   ]
+  }
+ },
+ "cupSet": {
+  "frames": 14,
+  "ms": 80,
+  "seconds": 1.12,
+  "loops": false,
+  "from": "idle f0",
+  "to": "idle f0",
+  "things": {
+   "cup": [
+    [0, "right hand"],
+    [8, "put down"]
+   ]
+  }
+ },
+ "cupTake": {
+  "frames": 14,
+  "ms": 80,
+  "seconds": 1.12,
+  "loops": false,
+  "from": "idle f0",
+  "to": "idle f0",
+  "things": {
+   "cup": [
+    [0, "put down"],
+    [6, "right hand"]
+   ]
+  }
+ },
+ "cupSetSeated": {
+  "frames": 14,
+  "ms": 80,
+  "seconds": 1.12,
+  "loops": false,
+  "from": "sitIdle f0",
+  "to": "sitIdle f0",
+  "things": {
+   "cup": [
+    [0, "right hand"],
+    [8, "put down"]
+   ]
+  }
+ },
+ "cupTakeSeated": {
+  "frames": 14,
+  "ms": 80,
+  "seconds": 1.12,
+  "loops": false,
+  "from": "sitIdle f0",
+  "to": "sitIdle f0",
+  "things": {
+   "cup": [
+    [0, "put down"],
+    [6, "right hand"]
+   ]
+  }
+ }
+}

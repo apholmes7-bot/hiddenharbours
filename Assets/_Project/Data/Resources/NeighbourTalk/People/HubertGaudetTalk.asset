@@ -222,6 +222,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4be3984de59b0868c0dc8cb96901a8db, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: hubert.seals_done
     Text: 'You''ve been out with Odile. She came in here once, in the spring, to get out of the hail.'
     When:

@@ -46,6 +46,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a074dc415eaf441784a59a2242b0766b, type: 2}
   - {fileID: 11400000, guid: cc3aa34922a246b7980539c609d416a0, type: 2}
   - {fileID: 11400000, guid: 4ecceca1b74a4240b9a7c8696dfac52e, type: 2}
+  - {fileID: 11400000, guid: 0d5ba5ea0df6d9d362aa8e856ef462f8, type: 2}
+  - {fileID: 11400000, guid: dcf2ccc0dd794ac7bd32c052eab49455, type: 2}
+  - {fileID: 11400000, guid: 75c73bd48e7a4cb0a449c8b010d2cd4e, type: 2}
   KeptWalls:
   - 000
   - 001

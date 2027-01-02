@@ -1,0 +1,1586 @@
+fileFormatVersion: 2
+guid: fc155e4bbfa27c9449cdf4d324deac30
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1685670081376446292
+    second: Me_reach_side_0
+  - first:
+      213: -7289988515866818825
+    second: Me_reach_side_1
+  - first:
+      213: -9053679217201130156
+    second: Me_reach_side_2
+  - first:
+      213: 1101634517603418184
+    second: Me_reach_side_3
+  - first:
+      213: 7221944896100407773
+    second: Me_reach_side_4
+  - first:
+      213: 4541874684340450241
+    second: Me_reach_side_5
+  - first:
+      213: 8419191254252511612
+    second: Me_reach_side_6
+  - first:
+      213: -7170585903045427736
+    second: Me_reach_side_7
+  - first:
+      213: 1267499616286688850
+    second: Me_reach_side_8
+  - first:
+      213: -7680680290511567745
+    second: Me_reach_side_9
+  - first:
+      213: 4826461699381098148
+    second: Me_reach_side_10
+  - first:
+      213: 1871414221152066505
+    second: Me_reach_side_11
+  - first:
+      213: -4600852243790973261
+    second: Me_reach_side_12
+  - first:
+      213: 2673987889473738053
+    second: Me_reach_side_13
+  - first:
+      213: 9209148420768643631
+    second: Me_reach_side_14
+  - first:
+      213: -1693003349316432851
+    second: Me_reach_side_15
+  - first:
+      213: 7953819816950547554
+    second: Me_reach_side_16
+  - first:
+      213: 7282746395747707740
+    second: Me_reach_side_17
+  - first:
+      213: 2672841436099444386
+    second: Me_reach_side_18
+  - first:
+      213: 3636262304063074863
+    second: Me_reach_side_19
+  - first:
+      213: 5934844452259737488
+    second: Me_reach_side_20
+  - first:
+      213: -4099456341554793879
+    second: Me_reach_side_21
+  - first:
+      213: 845040983985005802
+    second: Me_reach_side_22
+  - first:
+      213: -1196527860528504698
+    second: Me_reach_side_23
+  - first:
+      213: 6001690007302116725
+    second: Me_reach_side_24
+  - first:
+      213: 5917117734760206227
+    second: Me_reach_side_25
+  - first:
+      213: -8944809863217695300
+    second: Me_reach_side_26
+  - first:
+      213: -7343670148301779259
+    second: Me_reach_side_27
+  - first:
+      213: -6196438089056235808
+    second: Me_reach_side_28
+  - first:
+      213: -3005828797891518971
+    second: Me_reach_side_29
+  - first:
+      213: 261553451989031087
+    second: Me_reach_side_30
+  - first:
+      213: -7649150088908839318
+    second: Me_reach_side_31
+  - first:
+      213: -612468460038592013
+    second: Me_reach_side_32
+  - first:
+      213: -783950829641937289
+    second: Me_reach_side_33
+  - first:
+      213: -9022656265308712939
+    second: Me_reach_side_34
+  - first:
+      213: -7339536429140565295
+    second: Me_reach_side_35
+  - first:
+      213: 2727894277456510301
+    second: Me_reach_side_36
+  - first:
+      213: -903656899473395375
+    second: Me_reach_side_37
+  - first:
+      213: 3153616920355964169
+    second: Me_reach_side_38
+  - first:
+      213: 1358458221799568798
+    second: Me_reach_side_39
+  - first:
+      213: -1430825778756656203
+    second: Me_reach_side_40
+  - first:
+      213: -7961407322633874327
+    second: Me_reach_side_41
+  - first:
+      213: 3030773568412013703
+    second: Me_reach_side_42
+  - first:
+      213: -1424091463622695682
+    second: Me_reach_side_43
+  - first:
+      213: -9089473371504368110
+    second: Me_reach_side_44
+  - first:
+      213: -4196454430540790841
+    second: Me_reach_side_45
+  - first:
+      213: 4915593939556083789
+    second: Me_reach_side_46
+  - first:
+      213: -5350250189020568012
+    second: Me_reach_side_47
+  - first:
+      213: 2241533091273822552
+    second: Me_reach_side_48
+  - first:
+      213: 7774269276122353470
+    second: Me_reach_side_49
+  - first:
+      213: 408522827007250328
+    second: Me_reach_side_50
+  - first:
+      213: 6665940309643278450
+    second: Me_reach_side_51
+  - first:
+      213: -5809277605349679530
+    second: Me_reach_side_52
+  - first:
+      213: 5727254097271136331
+    second: Me_reach_side_53
+  - first:
+      213: 63562771861295961
+    second: Me_reach_side_54
+  - first:
+      213: 8795654803058389143
+    second: Me_reach_side_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_reach_side_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 378
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45762f80204b46710800000000000000
+      internalID: 1685670081376446292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_1
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 378
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f6c41f9112c4da90800000000000000
+      internalID: -7289988515866818825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_2
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 378
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455d36c68beda5280800000000000000
+      internalID: -9053679217201130156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_3
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 378
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8408f0ec1cac94f00800000000000000
+      internalID: 1101634517603418184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_4
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 378
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd992879e90893460800000000000000
+      internalID: 7221944896100407773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_5
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 378
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3b37626faf70f30800000000000000
+      internalID: 4541874684340450241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_6
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 378
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71ebc5c6d9f6d470800000000000000
+      internalID: 8419191254252511612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edbd81dc16fc7c90800000000000000
+      internalID: -7170585903045427736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_8
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 324
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25646bd7f20179110800000000000000
+      internalID: 1267499616286688850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_9
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 324
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74c6b248fdb86590800000000000000
+      internalID: -7680680290511567745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_10
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 324
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a673a908590bf240800000000000000
+      internalID: 4826461699381098148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_11
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 324
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb1267a15998f910800000000000000
+      internalID: 1871414221152066505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_12
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 324
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6b7c8b24d7620c0800000000000000
+      internalID: -4600852243790973261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_13
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 324
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54557cd61d9eb1520800000000000000
+      internalID: 2673987889473738053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 270
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ab3cf42b77dcf70800000000000000
+      internalID: 9209148420768643631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_15
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 270
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c82787c6e3188e0800000000000000
+      internalID: -1693003349316432851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_16
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 270
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264cccc7bf4a16e60800000000000000
+      internalID: 7953819816950547554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_17
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 270
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b6cc3e243811560800000000000000
+      internalID: 7282746395747707740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_18
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 270
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aef6a3ff17d71520800000000000000
+      internalID: 2672841436099444386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_19
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 270
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22b2dfbc49967230800000000000000
+      internalID: 3636262304063074863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_20
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 270
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fa32ec59dcc5250800000000000000
+      internalID: 5934844452259737488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962776d5d2ecb17c0800000000000000
+      internalID: -4099456341554793879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_22
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 216
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae4a2173c403abb00800000000000000
+      internalID: 845040983985005802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_23
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 216
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68027551044156fe0800000000000000
+      internalID: -1196527860528504698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_24
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 216
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575114963494a4350800000000000000
+      internalID: 6001690007302116725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_25
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 216
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fcb82ca33dd1250800000000000000
+      internalID: 5917117734760206227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_26
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 216
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5bf7f22d6add380800000000000000
+      internalID: -8944809863217695300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_27
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 216
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce05d698ea061a90800000000000000
+      internalID: -7343670148301779259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee4a1d5364d10aa0800000000000000
+      internalID: -6196438089056235808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_29
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 162
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e590642a62946d0800000000000000
+      internalID: -3005828797891518971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_30
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 162
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa855939a7931a300800000000000000
+      internalID: 261553451989031087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_31
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 162
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66e0f46582c8d590800000000000000
+      internalID: -7649150088908839318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_32
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 162
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9e44b3e231087f0800000000000000
+      internalID: -612468460038592013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_33
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 162
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ec1ddbfd8de15f0800000000000000
+      internalID: -783950829641937289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_34
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 162
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51052d74ee519c280800000000000000
+      internalID: -9022656265308712939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2a905118ab42a90800000000000000
+      internalID: -7339536429140565295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_36
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 108
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5dbd90746d6bd520800000000000000
+      internalID: 2727894277456510301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_37
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 108
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151be0476d09573f0800000000000000
+      internalID: -903656899473395375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_38
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 108
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9058a7761e5e3cb20800000000000000
+      internalID: 3153616920355964169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_39
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 108
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9572982e863ad210800000000000000
+      internalID: 1358458221799568798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_40
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 108
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3ecb9f88fa42ce0800000000000000
+      internalID: -1430825778756656203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_41
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 108
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964d63ea836638190800000000000000
+      internalID: -7961407322633874327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 54
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78457d3b0887f0a20800000000000000
+      internalID: 3030773568412013703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_43
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 54
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef46a17eb5c9c3ce0800000000000000
+      internalID: -1424091463622695682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_44
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 54
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2162c107024bbd180800000000000000
+      internalID: -9089473371504368110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_45
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 54
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3808fdde233c5c0800000000000000
+      internalID: -4196454430540790841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_46
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 54
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d48ad43e4a2b73440800000000000000
+      internalID: 4915593939556083789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_47
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 54
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43666f7ccc710c5b0800000000000000
+      internalID: -5350250189020568012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_48
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 54
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 851d8a968768b1f10800000000000000
+      internalID: 2241533091273822552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f818f77b0c3eb60800000000000000
+      internalID: 7774269276122353470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_50
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 0
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89fc762c85d5ba500800000000000000
+      internalID: 408522827007250328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_51
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278be3ad46d228c50800000000000000
+      internalID: 6665940309643278450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_52
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 0
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e108bfbcc416fa0800000000000000
+      internalID: -5809277605349679530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_53
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b402f36d14b4b7f40800000000000000
+      internalID: 5727254097271136331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_54
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9535bb51102d1e000800000000000000
+      internalID: 63562771861295961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_side_55
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 0
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 790f0472171701a70800000000000000
+      internalID: 8795654803058389143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 220c24166b58a4345a02df6dc06cad6a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_reach_side_0: 1685670081376446292
+      Me_reach_side_1: -7289988515866818825
+      Me_reach_side_10: 4826461699381098148
+      Me_reach_side_11: 1871414221152066505
+      Me_reach_side_12: -4600852243790973261
+      Me_reach_side_13: 2673987889473738053
+      Me_reach_side_14: 9209148420768643631
+      Me_reach_side_15: -1693003349316432851
+      Me_reach_side_16: 7953819816950547554
+      Me_reach_side_17: 7282746395747707740
+      Me_reach_side_18: 2672841436099444386
+      Me_reach_side_19: 3636262304063074863
+      Me_reach_side_2: -9053679217201130156
+      Me_reach_side_20: 5934844452259737488
+      Me_reach_side_21: -4099456341554793879
+      Me_reach_side_22: 845040983985005802
+      Me_reach_side_23: -1196527860528504698
+      Me_reach_side_24: 6001690007302116725
+      Me_reach_side_25: 5917117734760206227
+      Me_reach_side_26: -8944809863217695300
+      Me_reach_side_27: -7343670148301779259
+      Me_reach_side_28: -6196438089056235808
+      Me_reach_side_29: -3005828797891518971
+      Me_reach_side_3: 1101634517603418184
+      Me_reach_side_30: 261553451989031087
+      Me_reach_side_31: -7649150088908839318
+      Me_reach_side_32: -612468460038592013
+      Me_reach_side_33: -783950829641937289
+      Me_reach_side_34: -9022656265308712939
+      Me_reach_side_35: -7339536429140565295
+      Me_reach_side_36: 2727894277456510301
+      Me_reach_side_37: -903656899473395375
+      Me_reach_side_38: 3153616920355964169
+      Me_reach_side_39: 1358458221799568798
+      Me_reach_side_4: 7221944896100407773
+      Me_reach_side_40: -1430825778756656203
+      Me_reach_side_41: -7961407322633874327
+      Me_reach_side_42: 3030773568412013703
+      Me_reach_side_43: -1424091463622695682
+      Me_reach_side_44: -9089473371504368110
+      Me_reach_side_45: -4196454430540790841
+      Me_reach_side_46: 4915593939556083789
+      Me_reach_side_47: -5350250189020568012
+      Me_reach_side_48: 2241533091273822552
+      Me_reach_side_49: 7774269276122353470
+      Me_reach_side_5: 4541874684340450241
+      Me_reach_side_50: 408522827007250328
+      Me_reach_side_51: 6665940309643278450
+      Me_reach_side_52: -5809277605349679530
+      Me_reach_side_53: 5727254097271136331
+      Me_reach_side_54: 63562771861295961
+      Me_reach_side_55: 8795654803058389143
+      Me_reach_side_6: 8419191254252511612
+      Me_reach_side_7: -7170585903045427736
+      Me_reach_side_8: 1267499616286688850
+      Me_reach_side_9: -7680680290511567745
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

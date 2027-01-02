@@ -26,7 +26,19 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 7.25
+    EarlyMinutes: 0
+  - StartHour: 8.35
+    StationId: station.st_peters.big_pot_window_west
+    Activity: 2
+    Why: a bowl of chowder at The Big Pot on her way down
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: d939e7de7f3945ce8b9e8639f12aa213, type: 2}
+    ArriveByStartHour: 1
+    EarlyMinutes: 0
+  - StartHour: 9.1
     StationId: station.st_peters.wharf_stage_b
     Activity: 1
     Why: down the island to the wharf stage, splitting and salting
@@ -36,6 +48,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 15
     StationId: station.st_peters.home_cream_b
     Activity: 0
@@ -46,6 +59,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 19.5
     StationId: station.st_peters.cream_dooryard_b
     Activity: 0
@@ -56,6 +70,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 21.5
     StationId: station.st_peters.home_cream_b
     Activity: 0
@@ -66,9 +81,69 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   WalkSpeedMetresPerSecond: 1.05
   ScheduleJitterMinutes: 5
   CatchUpSpeedMultiplier: 1.6
-  WeeklyDays: []
+  WeeklyDays:
+  - Weekday: 0
+    Why: 'The Big Pot is shut: straight to the stage'
+    DayJitterMinutes: 0
+    Entries:
+    - StartHour: 6.25
+      StationId: station.st_peters.cream_dooryard_b
+      Activity: 0
+      Why: out on the step beside Angus before work
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 7.25
+      StationId: station.st_peters.wharf_stage_b
+      Activity: 1
+      Why: down the island to the wharf stage, splitting and salting
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 15
+      StationId: station.st_peters.home_cream_b
+      Activity: 0
+      Why: home off the stage to get the supper on
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 19.5
+      StationId: station.st_peters.cream_dooryard_b
+      Activity: 0
+      Why: out on the step with Angus in the evening
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 21.5
+      StationId: station.st_peters.home_cream_b
+      Activity: 0
+      Why: in for the night
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
   Crossings: []
   Passages: []

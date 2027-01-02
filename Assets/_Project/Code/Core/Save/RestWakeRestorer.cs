@@ -101,10 +101,6 @@ namespace HiddenHarbours.Core
             // before v20. The save keeps the place for the step that can honour it.
             if (place.Aboard)
             {
-                Debug.LogWarning(
-                    $"[RestWakeRestorer] You last slept aboard ({place}). Waking aboard needs the boat " +
-                    "placed and the player boarded, which nothing does on load yet; waking at the spawn. " +
-                    "The place is kept.");
                 EventBus.Publish(new SleepPlaceWakeRequested(place, otherRegion: false));
                 return RestAnchor.None;
             }

@@ -25,7 +25,7 @@ namespace HiddenHarbours.Tests.EditMode
                 @"(?m)^  _detailArray256: \{fileID: (?<id>-?\d+), guid: (?<guid>[a-f0-9]{32}), type: (?<type>\d+)\}\r?$");
             Assert.AreEqual(1, fields.Count, path + ": expected exactly one detail reference.");
             Match field = fields[0];
-            var imported = TerrainArrayAssets.LoadDetailRequired();
+            var imported = TerrainArrayAssets.LoadDetailRequired(TerrainArrayAssets.DetailRecipeFor(scene));
             Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(imported, out string guid, out long localId));
             Assert.AreEqual("3", field.Groups["type"].Value, path + ": native reference was not migrated.");
             Assert.AreEqual(guid, field.Groups["guid"].Value, path);

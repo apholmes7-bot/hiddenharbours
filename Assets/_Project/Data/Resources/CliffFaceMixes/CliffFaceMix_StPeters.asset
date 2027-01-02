@@ -18,13 +18,44 @@ MonoBehaviour:
   VariantSkin: {fileID: 11400000, guid: f3028f8aa3c24d2cb2c11afe9b18a5e1, type: 2}
   VariantShare: 0.5
   RunMetres: 10
-  BlendMetres: 6
+  BlendMetres: 0
   BlendBlockTexels: {x: 12, y: 6}
+  SkinLineReachMetres: 1.5
+  SkinGullyTexels: {x: 3, y: 9}
+  SkinTeethTexels: {x: 12, y: 32, z: 15}
+  SolidEdgeTexels: {x: 8, y: 5}
+  SnowCapsInArt: 1
+  WallStops:
+  - {x: -4.472, y: -54.773}
+  - {x: 69.141, y: -69.999}
+  - {x: 217.74, y: 60.34}
+  - {x: 185.32, y: 41.32}
+  - {x: 153.68, y: -50.17}
+  - {x: 168.31, y: -40.14}
+  - {x: -40.1, y: -27.8}
+  FootBreaks:
+  - {x: -27.41, y: -51.25, z: 1, w: 0.35}
+  - {x: -27, y: -49.91, z: 1.5, w: 0.6}
+  - {x: -35.59, y: -43.13, z: 1, w: 0.35}
+  - {x: -35.63, y: -40.5, z: 1, w: -0.35}
+  - {x: -30, y: -46.97, z: 1, w: -0.35}
+  - {x: -29.06, y: -45.25, z: 1, w: 0.35}
+  - {x: -34.41, y: -41.25, z: 1, w: 0.6}
+  - {x: -26.19, y: -47.22, z: 1, w: -0.35}
+  - {x: 190.66, y: -17.69, z: 1, w: 0.35}
+  - {x: 189, y: -15.34, z: 1, w: 0.35}
+  - {x: 181.91, y: -29.53, z: 1, w: -0.35}
+  - {x: 142.13, y: -65.06, z: 1, w: 0.35}
+  - {x: 124.19, y: -71.38, z: 1, w: 0.35}
+  - {x: 218.97, y: 51.16, z: 1, w: 0.35}
+  - {x: 190.13, y: -15.13, z: 1, w: 0.35}
+  - {x: 125.72, y: -69.31, z: 1, w: 0.35}
+  - {x: 125.75, y: -69.66, z: 0.6, w: 0.9}
   Seed: 6
-  BaseFaceTexelScale: 2
+  BaseFaceTexelScale: 1
   TurfLip: {fileID: 11400000, guid: 8966ff608426408e8281a6f1a2e5712a, type: 2}
   ShoreBrowMaterial: {fileID: 2100000, guid: c11ff0ace5ba1000000000000000d002, type: 2}
-  ShoreBrowReachMetres: 4
+  ShoreBrowReachMetres: 0
   ShoreBrowMinFacing: 0.5
   ShoreBrowMinRunMetres: 2
   ShoreBrowInsetMetres: 0.15
@@ -44,10 +75,10 @@ MonoBehaviour:
   FacingCornerReachMetres: 16
   FacingCornerDegrees: 20
   FaultBlockTexels: {x: 12, y: 30}
-  FaultThrowTexels: 1
-  FaultSlideTexels: 2
+  FaultThrowTexels: 0
+  FaultSlideTexels: 0
   FaultCrackRunTexels: 6
-  FaultCrackShare: 0.35
+  FaultCrackShare: 0
   FaultFacetDegrees: 30
   FaultVariantBlockScale: 1
   FaultVariantThrowScale: 1
@@ -59,35 +90,37 @@ MonoBehaviour:
   FaceRampTopShare: 0.2
   FaceRampFootShare: 0.35
   FaceRampJitter: 0.06
+  FaceRampRunTexels: 9
   FaceRampDeepShare: 0.25
-  ButtressPitchTexels: 112
+  ButtressPitchTexels: 0
   ButtressShadeShare: {x: 0.3, y: 0.55}
   ButtressBedTexels: 18
   ButtressJogTexels: 3
   HeightOnShearedWalls: 1
+  RockDrawsItsFoot: 1
   StepShearedWalls: 1
   ColumnTurfLips: 1
   ColumnTurfLipDownShare: 0.5
-  StepRunTexels: {x: 12, y: 40}
-  StepJogTexels: 3
+  StepRunTexels: {x: 28, y: 72}
+  StepJogTexels: 6
   NoFaultOnSteppedWalls: 1
-  TideZoneShare: 0.35
+  TideZoneShare: 0.2
   TideMarkPitchTexels: 9
-  TideMarkTexels: 2
-  LedgeTierCount: 3
+  TideMarkTexels: 0
+  LedgeTierCount: 0
   LedgeTierJitter: 0.04
   LedgeTierShare: 0.6
   LedgeTierRunTexels: {x: 10, y: 40}
   LedgeTierLitRows: 2
-  LedgeTierShadeRows: 4
-  LedgeTierShadeTiers: 2
+  LedgeTierShadeRows: 2
+  LedgeTierShadeTiers: 1
   ShoreBrowTurfLip: {fileID: 11400000, guid: 9ef327013cc946668fd59e961c5346c5, type: 2}
   ShoreBrowEdgeTurfLip: {fileID: 11400000, guid: 9ca82b47c7a646a1a852281d9b6ca5cf, type: 2}
   ShoreBrowEdgeAcross: 0
   ShearedTurfLip: {fileID: 0}
   LedgeCalm: 1
-  LedgeSaturationKeep: 0.8
-  LedgeContrastKeep: 0.85
+  LedgeSaturationKeep: 1
+  LedgeContrastKeep: 1
   LedgeCalmPivot: 0.08
   GrowthFacingDegrees: {x: 45, y: 135}
   GrowthFootMetres: -4
@@ -103,4 +136,4 @@ MonoBehaviour:
   GrowthWeedGreenColour: {r: 0.22, g: 0.33, b: 0.17, a: 1}
   GrowthMusselColour: {r: 0.17, g: 0.19, b: 0.27, a: 1}
   GrowthBarnacleColour: {r: 0.74, g: 0.73, b: 0.67, a: 1}
-  Why: 'Owner 11 25: a mix of our current cliffs and the boards'' cliffs, for variance. About half the coast wears the boards'' cliffs (their coursed faces and their colours), in stretches of ten to a few tens of metres, short enough that no long wall is all one skin (pass 2: run 10 m and seed 6, chosen by simulation over the live St Peters toes so each of the seven framed stretches shows at least a quarter of each skin), changing over about six metres as the rock''s own blocks give way (pass 3: doubled so no join reads as a cut). The skin choice is presentation only. Rough edges (owner 11 26, "where the jaggedness and rough edges"): the brow and the foot broken at three scales; the foot''s blockers stand on the same broken line, closed over a 1 m bite so no walker wedges in a notch.'
+  Why: 'Coast 11 sandstone shares bed heights across the red and tan skins. Meet on a line under placed joins. Keep the stepped bends, rough brow and foot, growth and wet ramp. The painted blocks supply the joints and shadows.'
