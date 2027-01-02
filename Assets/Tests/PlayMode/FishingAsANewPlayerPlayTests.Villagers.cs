@@ -149,6 +149,52 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return WatchHer("raymond-goes", raymond, home + 2f / PerHour, His, Things, MostOfItself);
         }
 
+        /// <summary>Theresa and two fish: out of the box, under the knife on the table, along to the barrel and salted under.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator Seen_TheresasFish()
+        {
+            yield return Begin(onTheSlip: true);
+            VillagerRoutine theresa = Villager("routine.theresa_gillis");
+            yield return AtHour(0, 9f);
+            NpcChoreographyProps hers = theresa.GetComponent<NpcChoreographyProps>();
+            Assert.IsNotNull(hers, "she has her table and barrel");
+            RoutinePlan plan = theresa.Today;
+            int work = -1;
+            for (int b = 0; b < plan.BlockCount; b++) if (plan.DoingAt(b) is NpcChoreographyActivityDef) work = b;
+            Assert.GreaterOrEqual(work, 0);
+            float from = plan.ArrivalHour(work, PerHour);
+            yield return AtHour(0, from - 1f / PerHour);
+            bool fish = false;
+            SpriteRenderer[] Things()
+            {
+                fish |= hers.Pictures.Any(p => p.name.EndsWith("prop.salt_fish") && p.gameObject.activeInHierarchy);
+                return hers.Pictures.ToArray();
+            }
+            yield return WatchHer("theresa-splits", theresa, from + 30f / PerHour, () => hers.Hands, Things, MostOfItself);
+            Assert.IsTrue(fish, "a fish came out of the box");
+        }
+
+        /// <summary>Dougie and Theresa talk about the whistle from where their work has them, within a few steps.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator Seen_TheWhistle()
+        {
+            yield return Begin(onTheSlip: true);
+            VillagerRoutine theresa = Villager("routine.theresa_gillis"), dougie = Villager("routine.dougie_macneil");
+            yield return AtHour(0, 13.3f);
+            yield return StandAt(new Vector2(194.2f, 3.6f));
+            NpcConversationDirector director = NpcConversationDirector.Instance;
+            Assert.IsNotNull(director);
+            bool Talking() => director.Running != null && director.Running.Id == "conversation.the_whistle";
+            for (float t = 0f; t < 120f && !Talking(); t += Time.deltaTime) yield return null;
+            Assert.IsTrue(Talking(), "they talk while he stands by");
+            float apart = Vector2.Distance(theresa.transform.position, dougie.transform.position);
+            Say($"Theresa at {(Vector2)theresa.transform.position}, Dougie at {(Vector2)dougie.transform.position}, {apart:0.0} m apart");
+            Assert.Less(apart, 5f, "near enough for words");
+            Film("the-whistle");
+            for (float t = 0f; t < 40f && Talking(); t += Time.deltaTime) yield return null;
+            StopFilm();
+        }
+
         /// <summary>Monique's first crate of the day: up off the wharf, along it in her arms, and down at the buyer's.</summary>
         [UnityTest, Timeout(1_800_000)]
         public IEnumerator Seen_MoniquesCrate()

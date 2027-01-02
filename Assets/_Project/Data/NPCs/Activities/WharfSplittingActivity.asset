@@ -1,0 +1,274 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa39f725e3445b1ae3e83611868fc03, type: 3}
+  m_Name: WharfSplittingActivity
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcChoreographyActivityDef
+  Id: npc_activity.wharf_splitting
+  StartAt: {x: -3.6, y: 1.2}
+  StartFacingDegrees: 90
+  Opening:
+  - Note: "round the end of the table, behind the box"
+    Walk: 1
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  Loop:
+  - Note: "stoops to the box and takes a fish up in both hands"
+    Walk: 0
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 270
+    Seconds: 0.84
+    State: lift
+    ClipSeconds: 0.84
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.salt_fish
+    Action: 5
+    ActAtSeconds: 0.42
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "lays it on the table"
+    Walk: 0
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 180
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.salt_fish
+    Action: 4
+    ActAtSeconds: 0.5
+    PlaceAt: {x: -2.2, y: 0.39}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "splits it (eight strokes)"
+    Walk: 0
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 180
+    Seconds: 6.72
+    State: chop
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "takes it up off the table"
+    Walk: 0
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 180
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.salt_fish
+    Action: 2
+    ActAtSeconds: 0.5
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "two steps along to the barrel with it"
+    Walk: 1
+    At: {x: -1.65, y: 0.95}
+    FacingDegrees: 0
+    Seconds: 0
+    State: twoHandWalk
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "lays it in the barrel"
+    Walk: 0
+    At: {x: -1.65, y: 0.95}
+    FacingDegrees: 90
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.salt_fish
+    Action: 4
+    ActAtSeconds: 0.5
+    PlaceAt: {x: -1.1, y: 1.13}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "throws the salt over it, and it is under"
+    Walk: 0
+    At: {x: -1.65, y: 0.95}
+    FacingDegrees: 90
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.salt_fish
+    Action: 3
+    ActAtSeconds: 0.5
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "back to the table"
+    Walk: 1
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "a breath before the next"
+    Walk: 0
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 180
+    Seconds: 1.4
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  Closing:
+  - Note: "wipes down and looks about until her hour (takes up the slack)"
+    Walk: 0
+    At: {x: -2.3, y: 0.95}
+    FacingDegrees: 180
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 1
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  - Note: "out round the end of the table"
+    Walk: 1
+    At: {x: -3.6, y: 1.2}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+    Shown: {fileID: 0}
+    ShownFromSeconds: 0
+    ShownUntilSeconds: 0
+    ShownPassesAtSeconds: 0
+  StoreFrontId: 
+  TurnsToOpen: 0
+  Props:
+  - Id: prop.splitting_table
+    SpritesByFill:
+    - {fileID: -8551241612364206220, guid: 57619b4816bf7784688e2f1711a50eb5, type: 3}
+    FillsPerPicture: 1
+    At: {x: -1.6, y: 0.4}
+    CarriedOffset: {x: 0, y: 0.3, z: 0.75}
+    GripAboveFootMetres: 0
+    BothHands: 0
+    Stays: 1
+    RestsAboveGroundMetres: 0
+    SolidMetres: {x: 2.1, y: 0.6}
+  - Id: prop.salt_barrel
+    SpritesByFill:
+    - {fileID: 1117828748, guid: f4d8ca191efc1cd468f1d24851137312, type: 3}
+    FillsPerPicture: 1
+    At: {x: -1.1, y: 1.15}
+    CarriedOffset: {x: 0, y: 0.3, z: 0.75}
+    GripAboveFootMetres: 0
+    BothHands: 0
+    Stays: 1
+    RestsAboveGroundMetres: 0
+    SolidMetres: {x: 0.5, y: 0.3}
+  - Id: prop.fish_box
+    SpritesByFill:
+    - {fileID: -2141127251, guid: 3de0f9b46cd81c943b3d7adaab9f98e2, type: 3}
+    FillsPerPicture: 1
+    At: {x: -3, y: 0.8}
+    CarriedOffset: {x: 0, y: 0.3, z: 0.75}
+    GripAboveFootMetres: 0
+    BothHands: 0
+    Stays: 1
+    RestsAboveGroundMetres: 0
+    SolidMetres: {x: 0.6, y: 0.35}
+  - Id: prop.salt_fish
+    SpritesByFill:
+    - {fileID: -1956734648, guid: eb3a56e1cac94314ca8e4990cdb7f78e, type: 3}
+    FillsPerPicture: 1
+    At: {x: -2.2, y: 0.39}
+    CarriedOffset: {x: 0, y: 0.3, z: 0.75}
+    GripAboveFootMetres: 0
+    BothHands: 1
+    Stays: 0
+    RestsAboveGroundMetres: 0.72
+    SolidMetres: {x: 0, y: 0}
+  CarryWalkState: 
+  HandOverSeconds: 0.15
+  HandOverReachMetres: 1

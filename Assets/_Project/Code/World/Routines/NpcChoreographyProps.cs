@@ -21,6 +21,7 @@ namespace HiddenHarbours.World
         private SpriteRenderer _carrierSprite;
         private RoutinePlan _plan;
         private readonly List<string> _ids = new List<string>();
+        private readonly List<Vector2> _solids = new List<Vector2>();
         private readonly List<SpriteRenderer> _pictures = new List<SpriteRenderer>();
         private Material _material;
         private CarriedByHand _hands;
@@ -90,6 +91,7 @@ namespace HiddenHarbours.World
                 else
                 {
                     CarriedDressing.Stand(picture, home);
+                    picture.transform.position += Vector3.up * prop.RestsAboveGroundMetres;
                     _hands?.Stand(i, picture);
                 }
             }
@@ -156,10 +158,22 @@ namespace HiddenHarbours.World
             return sr;
         }
 
+        private static void MakeSolid(SpriteRenderer picture, Vector2 size)
+        {
+            bool has = picture.TryGetComponent(out BoxCollider2D box);
+            bool wanted = size.x > 0f && size.y > 0f;
+            if (!has && !wanted) return;
+            if (!has) box = picture.gameObject.AddComponent<BoxCollider2D>();
+            box.enabled = wanted;
+            box.offset = Vector2.zero;
+            if (wanted) box.size = size;
+        }
+
         private void Rebuild(RoutinePlan plan)
         {
             _plan = plan;
             _ids.Clear();
+            _solids.Clear();
             if (plan == null) { Hide(); return; }
             for (int b = 0; b < plan.BlockCount; b++)
             {
@@ -169,6 +183,7 @@ namespace HiddenHarbours.World
                     string id = acted.Props[p].Id;
                     if (string.IsNullOrEmpty(id) || _ids.Contains(id)) continue;
                     _ids.Add(id);
+                    _solids.Add(acted.Props[p].SolidMetres);
                     _hands ??= CarriedByHand.For(this, _carrierSprite, acted.HandOverSeconds, acted.HandOverReachMetres);
                 }
             }
@@ -176,6 +191,7 @@ namespace HiddenHarbours.World
             for (int i = 0; i < _pictures.Count; i++)
             {
                 if (_pictures[i] == null) continue;
+                MakeSolid(_pictures[i], i < _solids.Count ? _solids[i] : Vector2.zero);
                 _pictures[i].gameObject.name = i < _ids.Count ? $"{name}.{_ids[i]}" : "prop (unused)";
                 if (i >= _ids.Count) _pictures[i].gameObject.SetActive(false);
             }
@@ -279,6 +295,12 @@ namespace HiddenHarbours.World
             {
                 if (!(plan.DoingAt(b) is NpcChoreographyActivityDef work) || !work.TryProp(id, out ChoreoProp found)) continue;
                 if (!any) { prop = found; any = true; }
+                if (found.Stays)
+                {
+                    where = ChoreoPieceWhere.AtHome;
+                    home = StationOf(plan, b, work) + found.At;
+                    continue;
+                }
                 NpcChoreographyActivityDef.Window(plan, b, 0f, secondsPerGameHour, out _, out double whole);
                 ChoreoPieceWhere left = work.PieceAt(id, whole, whole, plan.WalkSpeedMetresPerSecond, out _, out _,
                                                      out bool placed, out Vector2 at);

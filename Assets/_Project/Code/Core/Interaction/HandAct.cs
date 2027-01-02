@@ -22,6 +22,8 @@ namespace HiddenHarbours.Core
         Back = 4,
         /// <summary>Over the rim of an open box, where what both arms hold is emptied into it.</summary>
         Pour = 5,
+        /// <summary>Nowhere near: what is in the hand is thrown there, and leaves the hand at the contact.</summary>
+        Throw = 6,
     }
 
     /// <summary>Where a load for both arms stands when it is not in them: on a stack, on a truck. In the picture, foot of

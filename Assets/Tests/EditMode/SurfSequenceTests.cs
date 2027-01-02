@@ -39,7 +39,7 @@ namespace HiddenHarbours.Tests.EditMode
             // and rain rings had all but gone from the sea. Exactly these values are authorized.
             new[] { "    - _RipplePatch: {r: 1, g: 0.72, b: 0.4, a: 0.12}\n", "    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n" },
             new[] { "    - _SurfaceBreak: {r: 1, g: 1.2, b: 2.5, a: 1}\n", "    - _SurfaceBreak: {r: 1, g: 2.35, b: 3, a: 1}\n" },
-            new[] { "    - _SlowBow: {r: 0.44, g: 1, b: 0.07, a: 0.34}\n", "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n" },
+            new[] { "    - _SlowBow: {r: 0.13, g: 1.4, b: 0.07, a: 0.45}\n", "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n" },
             new[] { "    - _MoonGlitter: 2\n", "    - _MoonGlitter: 1\n" },
             new[] { "    - _MoonStrength: 1.8\n", "    - _MoonStrength: 0.9\n" },
             new[] { "    - _RainSpeckSoft: {r: 0.45, g: 0, b: 0, a: 0}\n", "    - _RainSpeckSoft: {r: 0.75, g: 0, b: 0, a: 0}\n" },
@@ -92,7 +92,7 @@ namespace HiddenHarbours.Tests.EditMode
         // bounds and the same arithmetic in them: the compiler is done in two thirds of the time. No term moved.
         // The boats' wake: old wake foam crumbles into flecks (FoamFlecks) and a motor boat's V breaks along its crests
         // (MotorVCrestFoam). Both are off wherever the surf rules. No surf, bore, march, clip or clock term moved.
-        const string BaseWaterHash = "a254c301a4255f6259a9fa26a1bcf528c2a4132bb743a12cf7705edbcf16f431";
+        const string BaseWaterHash = "c03a498857ae447231b73030c79749e1a522d19fe5086f879277c321f41ac533";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -620,8 +620,8 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfaceBreak: {r: 1, g: 2.35, b: 3, a: 1}\n",
                                  "    - _RippleDitherWin: 0\n",
                                  "    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}\n",
-                                 // _SlowBowBreak broadens a bigger hull's slow bow crest so it breaks into pieces. Never in the surf.
-                                 "    - _SlowBowBreak: {r: 0.13, g: 1.25, b: 1.4, a: 0.9}\n",
+                                 // _SlowBowBreak broadens a hull's slow bow crest by her size so it breaks into pieces. Never in the surf.
+                                 "    - _SlowBowBreak: {r: 0.14, g: 0.7, b: 1, a: 1.2}\n",
                                  "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n",
                                  "    - _ShelteredGrain: {r: 0.15, g: 0.66, b: 3.4, a: 0.36}\n",
                                  "    - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}\n",
