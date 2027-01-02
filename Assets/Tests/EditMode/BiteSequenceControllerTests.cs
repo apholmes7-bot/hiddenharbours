@@ -372,6 +372,45 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(2, TackleBox.BaitCount(save, "bait.herring"), "result/reset must not charge again");
         }
 
+        /// <summary>A cast from somebody else's deck is a cast, and what it lands is his to carry: in his hand,
+        /// else in his bucket, never in the hold of his own boat, which may lie in another harbour.</summary>
+        [Test]
+        public void OnSomebodyElsesDeck_TheFishGoesToHisHand_ElseHisBucket_NeverHisOwnBoatsHold(
+            [Values] bool handsFull, [Values] bool onDeck)
+        {
+            var hold = new FakeHold();
+            var bucket = new FakeHold();
+            var hands = new FakeHands { Accept = !handsFull };
+            GameServices.CatchHands = hands;
+            GameServices.PlayerHold = bucket;
+            var (c, _) = BaitedRig(true, 42, stock: 3, fish: FishForFight(false), hold: hold);
+            c.OnCarriedAboardChanged(new CarriedAboardChanged(true));
+            if (onDeck) c.OnControlModeChanged(new ControlModeChanged(ControlMode.OnDeck));
+            string hull = "none";
+            System.Action<FreshCatchKept> kept = k => hull = k.LandingHullId;
+            EventBus.Subscribe(kept);
+            Hook(c, false, autoHook: false);
+            FinishFight(c, win: true);
+            EventBus.Unsubscribe(kept);
+            Assert.AreEqual(FishingPhase.Landed, c.Phase);
+            Assert.AreEqual(handsFull ? 0 : 1, hands.Landed);
+            Assert.AreEqual(handsFull ? 1 : 0, bucket.UsedUnits);
+            Assert.AreEqual(0, hold.UsedUnits, "nothing crosses the harbour to his own boat");
+            Assert.IsNull(hull, "and the log does not say his own boat landed it");
+        }
+
+        [Test]
+        public void SteppingOffSomebodyElsesDeck_BringsTheLineIn()
+        {
+            GameServices.PlayerHold = new FakeHold();
+            var (c, _) = BaitedRig(true, 42, stock: 3);
+            c.OnCarriedAboardChanged(new CarriedAboardChanged(true));
+            FlickGestures.CastLine(c);
+            Assert.AreNotEqual(FishingPhase.Idle, c.Phase, "premise: the line is out");
+            c.OnCarriedAboardChanged(new CarriedAboardChanged(false));
+            Assert.AreEqual(FishingPhase.Idle, c.Phase);
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void UnlicensedRelease_ChargesOnlyInOffMode(bool catchOnly)

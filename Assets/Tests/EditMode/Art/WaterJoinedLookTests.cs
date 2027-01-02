@@ -153,46 +153,67 @@ namespace HiddenHarbours.Tests.EditMode
             StringAssert.Contains("* (lerp(lapBroad, lapFine, saturate(_EnvelopeEdgeLap.w)) - 0.5));", shader);
         }
 
+        // The owner, 01-01: the dory's bow wake stood "way wider than its hull". It was a blunt curve ahead of her stem.
         [Test]
-        public void SlowBow_OpensAheadOfTheStemAndNarrowsToTheTrailingTangent()
+        public void SlowBow_StartsAtTheStemAndKeepsToHerSide()
         {
-            Vector4 bow = Water().GetVector("_SlowBow");
-            Assert.Greater(bow.x, 0f);
-            Assert.Greater(bow.z, 0f);
-            // In half-beams, measured aft from the stem. Check both the lead
-            // and the decreasing slope as the pressure ridge falls astern.
-            const float lengthToBeam = 3f;
-            float Span(float aft)
+            Vector4 bow = Water().GetVector("_SlowBow"), broad = Water().GetVector("_SlowBowBreak");
+            foreach (string hull in new[] { "Dory", "Punt", "OysterSkiff", "Console", "CapeIslander" })
             {
-                float x = aft + lengthToBeam * bow.x * 0.5f;
-                return Mathf.Sqrt(x * (2f + bow.x * bow.x * x));
+                Vector2 halves = Halves(hull);
+                float halfBeam = halves.x, halfLength = halves.y;
+                float Side(float aft)   // her own half-width there
+                {
+                    float fore = Mathf.Clamp01(aft / halfLength);
+                    return halfBeam * fore * (2f - fore);
+                }
+                float Crest(float aft)   // the middle of the crest, across from her centreline
+                {
+                    float fore = Mathf.Clamp01(aft / halfLength), slope = 2f * halfBeam * (1f - fore) / halfLength + bow.x;
+                    return Side(aft) + bow.x * aft + Mathf.Max(broad.x * Size(hull), bow.z) * Mathf.Sqrt(1f + slope * slope);
+                }
+                Assert.Less(Crest(0f), 0.5f * halfBeam, hull + ": at the stem the crest is at the stem");
+                for (float aft = 0f; aft <= halfLength; aft += 0.1f)
+                {
+                    Assert.Greater(Crest(aft), Side(aft), hull + ": outside her side, " + aft + " m aft");
+                    Assert.Less(Crest(aft) - Side(aft), 0.65f * halfBeam, hull + ": never far from her side, " + aft + " m aft");
+                }
             }
-            Assert.Greater(Span(0), 0.75f);
-            Assert.Greater(Span(1), 1.5f);
-            Assert.Greater(Span(1) - Span(0), Span(2) - Span(1));
-            Assert.Greater(Span(2) - Span(1), bow.x);
-            // Two shoulders, never an arc drawn across her path: nothing inside 0.45 of a half-beam, all of it past 1.05.
             string shader = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
-            StringAssert.Contains("float shoulder = smoothstep(0.45, 1.05, abs(local.x));", shader);
+            StringAssert.Contains("float sideAt = halfBeam * fore * (2.0 - fore) + bow.x * max(aft, 0.0);", shader);
+            StringAssert.Contains("float arm = (span - sideAt) * rsqrt(1.0 + sideSlope * sideSlope);", shader);
+            StringAssert.Contains("* saturate(1.0 + aft / width);", shader, "nothing ahead of the stem");
+            // Two shoulders, never an arc drawn across her path.
+            StringAssert.Contains("float shoulder = smoothstep(0.0, width, span);", shader);
             StringAssert.Contains("ripple = max(ripple, hull.y * trail * ridge * shoulder);", shader);
         }
 
+        // Her half-beam and half-length on the water, metres.
+        static Vector2 Halves(string hull)
+        {
+            var o = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/_Project/Data/Boats/HullMeshes/" + hull + "IsoHullMesh.asset"));
+            return new Vector2(o.FindProperty("WatertightHalfBeamMeters").floatValue, o.FindProperty("WakeSternOffsetMeters").floatValue);
+        }
+
+        // Her size as the shader takes it: the root of half-beam x half-length on the drawn plane.
+        static float Size(string hull)
+        {
+            var o = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/_Project/Data/Boats/HullMeshes/" + hull + "IsoHullMesh.asset"));
+            Vector2 halves = Halves(hull);
+            return Mathf.Sqrt(halves.x * halves.y * Mathf.Sin(o.FindProperty("ElevationDeg").floatValue * Mathf.Deg2Rad));
+        }
+
         [Test]
-        public void SlowBow_OnABiggerHull_IsBroadEnoughToBreak_AndTheRowedDorysIsUntouched()
+        public void SlowBow_IsBroadEnoughToBreak_OnEveryHull()
         {
             Vector4 bow = Water().GetVector("_SlowBow"), broad = Water().GetVector("_SlowBowBreak");
-            float Size(string hull)
-            {
-                var o = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/_Project/Data/Boats/HullMeshes/" + hull + "IsoHullMesh.asset"));
-                return Mathf.Sqrt(o.FindProperty("WatertightHalfBeamMeters").floatValue * o.FindProperty("WakeSternOffsetMeters").floatValue
-                                  * Mathf.Sin(o.FindProperty("ElevationDeg").floatValue * Mathf.Deg2Rad));
-            }
+            Assert.Greater(broad.x, 0f);
             float Thin(float across) => 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Abs(across) / bow.z));
             float Ridge(float across, float size)
             {
                 float off = across / Mathf.Max(broad.x * size, bow.z);
                 float full = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(broad.y, broad.z, size));
-                return broad.x <= 0f ? Thin(across) : Mathf.Lerp(Thin(across), broad.w * Mathf.Clamp01(1f - off * off), full);
+                return Mathf.Lerp(Thin(across), broad.w * Mathf.Clamp01(1f - off * off), full);
             }
             // How broad the crest is, in art pixels, where strong lace can still light it.
             float Breadth(float size)
@@ -201,12 +222,10 @@ namespace HiddenHarbours.Tests.EditMode
                 for (int i = -1000; i <= 1000; i++) if (Ridge(i * 0.001f, size) * 0.75f >= 0.46f) lit++;
                 return lit * 0.001f * 32f;
             }
-            foreach (string hull in new[] { "OysterSkiff", "Console", "CapeIslander" })
+            foreach (string hull in new[] { "Dory", "Punt", "OysterSkiff", "Console", "CapeIslander" })
                 Assert.GreaterOrEqual(Breadth(Size(hull)), 6f, hull + ": broader than one piece of the lace, so it breaks both ways and is no pencil line");
-            float dory = Size("Dory");
-            Assert.Less(dory, broad.y, "the rowed dory is below the start");
-            for (int i = -300; i <= 300; i++) Assert.AreEqual(Thin(i * 0.001f), Ridge(i * 0.001f, dory), "her approved bow ripple is as it was");
             string shader = System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
+            StringAssert.Contains("float off = (arm - broad) / broad;", shader);
             StringAssert.Contains("ridge = lerp(ridge, hhSlowBowBreak.w * saturate(1.0 - off * off),", shader);
             StringAssert.Contains("hhSlowBowBreak = _SlowBowBreak;", shader);
             StringAssert.Contains("w crest height\", Vector) = (0,0,0,0)", shader);

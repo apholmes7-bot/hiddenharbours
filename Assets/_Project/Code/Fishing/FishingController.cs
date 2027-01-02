@@ -169,15 +169,8 @@ namespace HiddenHarbours.Fishing
         private bool _hasFightAnchor;
 
         // ---- flick-cast gesture state (see the class doc; the maths is FlickCastMath) --------
-        // A preallocated RING of gesture samples — no per-frame GC in the input path (rule 7). The
-        // capacity is a performance bound, not a feel dial (≈4 s of gesture at 60 Hz; a stationary
-        // pointer keeps re-recording its position, so the wind-back apex is never aged out of a live
-        // gesture by holding still).
-        private const int GestureCapacity = 256;
-        private readonly FlickSample[] _gestureRing = new FlickSample[GestureCapacity];
-        private readonly FlickSample[] _gestureScratch = new FlickSample[GestureCapacity]; // linearized for Evaluate
-        private int _gestureHead;      // next write slot in the ring
-        private int _gestureCount;     // how many valid entries the ring holds (≤ capacity)
+        // Kept by time, not by frames, and without per-frame garbage (rule 7): see FlickMemory.
+        private readonly FlickMemory _gesture = new FlickMemory();
         private float _gestureClock;   // seconds since the wind-back began (integrated from injected dt)
         private FlickCastResult _lastCast;
 
@@ -243,7 +236,7 @@ namespace HiddenHarbours.Fishing
 
         private ShoreSpotDef LocalShore()
         {
-            if (_mode != ControlMode.OnFoot || _spots == null) return null;
+            if (_mode != ControlMode.OnFoot || _carried || _spots == null) return null;
             foreach (var spot in _spots.Spots)
                 if (spot != null && spot.PlayerShore && spot.RegionId == EffectiveRegionId && spot.Gear == _gear)
                     return spot;
@@ -288,7 +281,10 @@ namespace HiddenHarbours.Fishing
             _byWater = wet;
         }
 
-        private IHold LandingHold => _shoreCast != null ? ShoreCatchHandOver.CarriedHold() : _hold;
+        // On somebody else's boat the fish is his to carry: his hand or his bucket, never her hold, and never
+        // the hold of his own boat wherever she lies.
+        private bool _carried;
+        private IHold LandingHold => _shoreCast != null || _carried ? ShoreCatchHandOver.CarriedHold() : _hold;
 
         private void Awake()
         {
@@ -314,7 +310,9 @@ namespace HiddenHarbours.Fishing
         private void OnEnable()
         {
             InstallSchoolModel();
+            _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             EventBus.Subscribe<InnerVoiceCueSpoken>(OnInnerVoiceCueSpoken);
         }
 
@@ -325,6 +323,14 @@ namespace HiddenHarbours.Fishing
             if (_mode != e.Mode && _phase != FishingPhase.Idle && (_shoreCast != null || e.Mode == ControlMode.OnFoot))
                 ToIdle();
             _mode = e.Mode;
+        }
+
+        /// <summary>Stepping onto or off somebody else's boat brings the line in. Public so a test, and the
+        /// travel code that wakes the shore rod for the ride, can say it the way the bus does.</summary>
+        public void OnCarriedAboardChanged(CarriedAboardChanged e)
+        {
+            if (_carried != e.Carried && _phase != FishingPhase.Idle) ToIdle();
+            _carried = e.Carried;
         }
 
         /// <summary>Offer the fish to her hands. False = no hands published, or hands already full of a
@@ -338,12 +344,13 @@ namespace HiddenHarbours.Fishing
         private void OnDisable()
         {
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             EventBus.Unsubscribe<InnerVoiceCueSpoken>(OnInnerVoiceCueSpoken);
 
             // Only clear what we still own — a later producer may already have taken over (the
             // GameServices.CurrentRegionBounds discipline). Assigning null is what turns the accessor back
             // into EmptyFishSchools, so a torn-down region leaves an honest empty sea, never a dead model.
-            if (_shoreCast != null && _phase != FishingPhase.Idle) ToIdle();
+            if ((_shoreCast != null || _carried) && _phase != FishingPhase.Idle) ToIdle();
             if (ReferenceEquals(GameServices.FishSchools, _schoolModel)) GameServices.FishSchools = null;
             _schoolModel = null;
         }
@@ -367,8 +374,8 @@ namespace HiddenHarbours.Fishing
         /// the gesture then can't start, and a wind-back in progress simply records nothing.</param>
         public void Tick(float dt, bool actionHeld, Vector2 pointerWorld, bool pointerValid)
         {
-            if (_shoreCast != null && _phase != FishingPhase.Idle &&
-                (PlayerStorey.Indoors || _shoreCast.RegionId != EffectiveRegionId ||
+            if ((_shoreCast != null || _carried) && _phase != FishingPhase.Idle &&
+                ((_shoreCast != null && (PlayerStorey.Indoors || _shoreCast.RegionId != EffectiveRegionId)) ||
                  (_lastCast.IsCast && _phase != FishingPhase.WindBack &&
                   (_lastCast.LandingPoint - AnglerPosition).sqrMagnitude > _rod.LineMetres * _rod.LineMetres)))
             {
@@ -491,8 +498,7 @@ namespace HiddenHarbours.Fishing
             _phase = FishingPhase.Idle;
             _state = FishingState.Idle;
             _actionWasHeld = false;
-            _gestureHead = 0;
-            _gestureCount = 0;
+            _gesture.Clear();
             _gestureClock = 0f;
             _lastPointerValid = false;
             _castFlightSeconds = 0f;
@@ -539,7 +545,7 @@ namespace HiddenHarbours.Fishing
         {
             EnsureHold();
             _shoreCast = LocalShore();
-            if (_shoreOnly && _shoreCast == null) return;
+            if (_shoreOnly && _shoreCast == null && !_carried) return;
             if (_shoreCast != null && (PlayerStorey.Indoors || GameServices.TidalTerrain == null ||
                 GameServices.Environment == null || (ShoreCatchHandOver.TryGetCatchHands(out var hands)
                 && hands.TryPeekHand(out _)))) return;
@@ -549,8 +555,9 @@ namespace HiddenHarbours.Fishing
             {
                 // Refused BEFORE the line is wet: nothing is hooked, fought and then lost for want of
                 // room. Told to the player on the one feedback channel, not only to the console.
-                Debug.Log($"[Fishing] {FishingStrings.HoldFull}");
-                EventBus.Publish(new DevNotice(FishingStrings.HoldFull));
+                string full = _carried ? FishingStrings.PailFull : FishingStrings.HoldFull;
+                Debug.Log($"[Fishing] {full}");
+                EventBus.Publish(new DevNotice(full));
                 return; // stay Idle; nothing to cast into
             }
 
@@ -589,8 +596,7 @@ namespace HiddenHarbours.Fishing
                 return;
             }
 
-            _gestureHead = 0;
-            _gestureCount = 0;
+            _gesture.Clear();
             _gestureClock = 0f;
             _lastPointerValid = false;
             // Records the first sample AND publishes WindBack (the rod rig / Fisher_castBack sheet
@@ -598,8 +604,8 @@ namespace HiddenHarbours.Fishing
             RecordGestureSample(0f, pointerWorld, pointerValid: true);
         }
 
-        /// <summary>One tick of the held drag: advance the gesture clock and record the pointer into the
-        /// ring (overwrite-oldest — see the capacity note on the field). An invalid pointer records
+        /// <summary>One tick of the held drag: advance the gesture clock and record the pointer
+        /// (<see cref="FlickMemory"/> forgets the oldest). An invalid pointer records
         /// nothing but keeps time, so a hiccup mid-gesture degrades, never corrupts. Publishes the
         /// wind-back every tick so presentation scrubs the castBack sheets on the live charge.</summary>
         private void RecordGestureSample(float dt, Vector2 pointerWorld, bool pointerValid)
@@ -609,29 +615,23 @@ namespace HiddenHarbours.Fishing
             {
                 _lastPointerWorld = pointerWorld;
                 _lastPointerValid = true;
-                _gestureRing[_gestureHead] = new FlickSample(pointerWorld, _gestureClock);
-                _gestureHead = (_gestureHead + 1) % GestureCapacity;
-                if (_gestureCount < GestureCapacity) _gestureCount++;
+                _gesture.Add(new FlickSample(pointerWorld, _gestureClock));
             }
             Emit(FishingPhase.WindBack, 0f, 0f);
         }
 
-        /// <summary>The release edge: linearize the ring and resolve the whole gesture through the pure
+        /// <summary>The release edge: resolve the whole gesture through the pure
         /// <see cref="FlickCastMath"/>. A gesture that never became a cast (no wind-back / a twitch) is
         /// the cozy nothing — back to Idle, recast at will. A cast flies the line (Cast phase) for
         /// distance/flight-speed seconds, then touches down into the waiting flow.</summary>
         private void ReleaseFlick()
         {
-            int start = _gestureCount < GestureCapacity ? 0 : _gestureHead; // oldest entry in the ring
-            for (int i = 0; i < _gestureCount; i++)
-                _gestureScratch[i] = _gestureRing[(start + i) % GestureCapacity];
-
             FlickCastSettings s = _config != null ? _config.FlickCast : FlickCastSettings.Default;
             float cap = _rod.CastMetres;
 
             FlickCastResult cast = FlickCastMath.Evaluate(
-                _gestureScratch, _gestureCount, AnglerPosition, in s, cap);
-            _gestureCount = 0;
+                _gesture.InOrder(), _gesture.Count, AnglerPosition, in s, cap);
+            _gesture.Clear();
 
             if (!cast.IsCast)
             {
@@ -687,7 +687,7 @@ namespace HiddenHarbours.Fishing
         public void CancelCastGesture()
         {
             if (_phase != FishingPhase.WindBack) return;
-            _gestureCount = 0;
+            _gesture.Clear();
             ToIdle();
         }
 
@@ -948,7 +948,7 @@ namespace HiddenHarbours.Fishing
 
             // Capture origin before delivery or presentation subscribers can change the occupied hull
             // or repair ledger. Only a successful keep below publishes this moment; later stows do not.
-            string landingHullId = _shoreCast != null ? null : GameServices.Helm.PlayersBoatId;
+            string landingHullId = _shoreCast != null || _carried ? null : GameServices.Helm.PlayersBoatId;
             bool hullWasRepaired = !string.IsNullOrEmpty(landingHullId)
                 && GameServices.Save?.Current?.RepairedBoats?.Contains(landingHullId) == true;
             var landing = new FreshCatchKept(item, landingHullId, hullWasRepaired);
@@ -968,7 +968,7 @@ namespace HiddenHarbours.Fishing
             Vector2 exit = !_depthGame && _lastCast.IsCast ? _lastCast.LandingPoint : AnglerPosition;
             EventBus.Publish(new JuiceMomentCue(JuiceMoment.Landing, exit, _pendingWeight));
 
-            if (_landInHandOnFoot && _mode == ControlMode.OnFoot && TryLandInHand(item))
+            if (_landInHandOnFoot && (_mode == ControlMode.OnFoot || _carried) && TryLandInHand(item))
             {
                 EventBus.Publish(landing);
                 Debug.Log($"[Fishing] Landed {item} — it's in your hand.");

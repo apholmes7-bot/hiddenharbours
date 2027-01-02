@@ -77,10 +77,8 @@ namespace HiddenHarbours.Player
         [Min(0.05f)] [SerializeField] private float _castOffHoldSeconds = 0.6f;
 
         // ---- gesture state (the same shape FishingController keeps; the maths is FlickCastMath) -------
-        // Allocated once and reused — a gesture must not allocate per frame (rule 7).
-        private const int MaxSamples = 128;
-        private readonly FlickSample[] _samples = new FlickSample[MaxSamples];
-        private int _sampleCount;
+        // Kept by time, not by frames, and without per-frame garbage (rule 7): see FlickMemory.
+        private readonly FlickMemory _gesture = new FlickMemory();
         private float _gestureSeconds;
         private bool _actionWasHeld;
 
@@ -230,7 +228,7 @@ namespace HiddenHarbours.Player
             if (_phase == MooringPhase.WindBack)
             {
                 _gestureSeconds += Mathf.Max(0f, dt);
-                if (pointerValid) Record(pointerWorld);
+                if (pointerValid) _gesture.Add(new FlickSample(pointerWorld, _gestureSeconds));
                 if (!actionHeld) ReleaseToss();
                 return;
             }
@@ -244,22 +242,24 @@ namespace HiddenHarbours.Player
             // release: a player who drifts off the fitting mid-gesture is still throwing the line they
             // took a turn around, and re-reading would either lose it or silently swap it for a neighbour.
             _fromCleat = _nearCleat;
-            _sampleCount = 0;
+            _gesture.Clear();
             _gestureSeconds = 0f;
-            Record(pointerWorld);
+            _gesture.Add(new FlickSample(pointerWorld, _gestureSeconds));
         }
 
-        /// <summary>Record one gesture point. The buffer is fixed and reused; when it is full the OLDEST
-        /// sample is dropped rather than the newest, so a long slow wind-up still resolves off the part of
-        /// the gesture that mattered (the sweep and the release).</summary>
-        private void Record(Vector2 pointerWorld)
+        /// <summary>How far back a toss looks: the 128 samples a 60 Hz screen used to keep, the edge laid between
+        /// two of them so that rounding never decides. Half of what the rod remembers.</summary>
+        public const float RememberedSeconds = 127.5f / 60f;
+
+        /// <summary>The throw in the last <see cref="RememberedSeconds"/> of this gesture, so a long slow wind-up
+        /// still resolves off the part that mattered (the sweep and the release). The same on every screen.</summary>
+        public static FlickCastResult Resolve(FlickMemory gesture, Vector2 hand, in FlickCastSettings cast)
         {
-            if (_sampleCount == MaxSamples)
-            {
-                System.Array.Copy(_samples, 1, _samples, 0, MaxSamples - 1);
-                _sampleCount = MaxSamples - 1;
-            }
-            _samples[_sampleCount++] = new FlickSample(pointerWorld, _gestureSeconds);
+            FlickSample[] samples = gesture.InOrder();
+            int count = gesture.Count, from = 0;
+            while (from < count - 1 && samples[count - 1].Time - samples[from].Time > RememberedSeconds) from++;
+            if (from > 0) System.Array.Copy(samples, from, samples, 0, count - from);
+            return FlickCastMath.Evaluate(samples, count - from, hand, cast, cast.MaxCastDistanceMetres);
         }
 
         /// <summary>
@@ -273,8 +273,7 @@ namespace HiddenHarbours.Player
                 ? GameServices.Config.FlickCast
                 : FlickCastSettings.Default;
 
-            FlickCastResult result = FlickCastMath.Evaluate(_samples, _sampleCount, HandPosition,
-                                                            cast, cast.MaxCastDistanceMetres);
+            FlickCastResult result = Resolve(_gesture, HandPosition, cast);
             IMooringCleat near = _fromCleat;      // read before the reset clears it
             ResetGesture();
             _phase = MooringPhase.Idle;
@@ -300,7 +299,7 @@ namespace HiddenHarbours.Player
 
         private void ResetGesture()
         {
-            _sampleCount = 0;
+            _gesture.Clear();
             _gestureSeconds = 0f;
             _fromCleat = null;
         }

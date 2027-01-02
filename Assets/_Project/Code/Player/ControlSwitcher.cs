@@ -1302,6 +1302,17 @@ namespace HiddenHarbours.Player
             return InteractActor.For(pos, facing, Mode);
         }
 
+        private DockLineHands _dockLines;
+
+        private bool WorkTheDockLines(bool pressed)
+        {
+            if (Player == null) return false;
+            if (_dockLines == null && !Player.TryGetComponent(out _dockLines))
+                _dockLines = Player.gameObject.AddComponent<DockLineHands>();
+            return _dockLines.Tick(IsBoardingMove ? ControlMode.Driving : Mode, _boatController, Mooring, DeckWalk,
+                                   pressed, Time.deltaTime);
+        }
+
         // ---- rope: hold / root (the mooring mechanic — the owner's refinement) --------------
 
         /// <summary>
@@ -3597,7 +3608,9 @@ namespace HiddenHarbours.Player
             var kb = Keyboard.current;
             if ((kb != null && kb.eKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Interact)) BeginInteract();
             // Q holds/roots the rope of a moored boat you're standing by (the mooring interaction).
-            if ((kb != null && kb.qKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Rope)) ToggleMooring();
+            // Beside a cleat the same button is for the dock line that belongs there (DockLineHands).
+            bool rope = (kb != null && kb.qKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Rope);
+            if (!WorkTheDockLines(rope) && rope) ToggleMooring();
 
             // ⭐ WHO IS REACHING, published for anyone outside this lane who needs it. WorldInteractor's
             // facing filter is the first customer: it lives in HiddenHarbours.World, which may not name a

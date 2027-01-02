@@ -53,6 +53,7 @@ namespace HiddenHarbours.App.Editor
         // lifts a clam out and puts it in the bucket beside him, again and again, and at his hour carries the bucket
         // up to the barrel, tips the clams in and leaves it there (his Wednesday afternoon names the same work).
         const string FlatsDig = "FlatsDigBucketActivity";
+        const string WharfSplitting = "WharfSplittingActivity";
         // His father beside him for part of the afternoon tide (2026-12-20, the director chose Raymond): he brings the
         // farmhouse's own bucket down, sets it beside him at his spot two strides east of Junior's, digs toward his son,
         // lifts each clam into it, and at his hour carries it home up the hill for the supper.
@@ -469,7 +470,7 @@ namespace HiddenHarbours.App.Editor
                         At(8.35f, StPetersBigPot.StationWindowWest, RoutineActivity.Errand,
                            "a bowl of chowder at The Big Pot on her way down", BigPotSeat, arriveBy: true),
                         At(9.1f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work,
-                           "down the island to the wharf stage, splitting and salting"),
+                           "down the island to the wharf stage, splitting and salting", WharfSplitting),
                         At(15.00f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home,
                            "home off the stage to get the supper on"),
                         At(19.50f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
@@ -479,7 +480,7 @@ namespace HiddenHarbours.App.Editor
                         At(6.25f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
                            "out on the step beside Angus before work"),
                         At(7.25f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work,
-                           "down the island to the wharf stage, splitting and salting"),
+                           "down the island to the wharf stage, splitting and salting", WharfSplitting),
                         At(15.00f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home,
                            "home off the stage to get the supper on"),
                         At(19.50f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
@@ -548,6 +549,8 @@ namespace HiddenHarbours.App.Editor
                            "his breakfast at The Big Pot, across the table from Rene", BigPotSeat, arriveBy: true),
                         At(8.82f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work,
                            "down the island to the wharf stage, his dinner eaten on the stage"),
+                        At(13.00f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work, "along to Theresa at her table"),
+                        At(14.75f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work, "back to his own end of the stage"),
                         At(15.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
                            "home off the stage, the flakes covered"),
                         At(18.50f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for his supper"),
@@ -558,6 +561,8 @@ namespace HiddenHarbours.App.Editor
                         At(5.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home, "out early on the step"),
                         At(6.50f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work,
                            "down the island to the wharf stage, his dinner eaten on the stage"),
+                        At(13.00f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work, "along to Theresa at her table"),
+                        At(14.75f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work, "back to his own end of the stage"),
                         At(15.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
                            "home off the stage, the flakes covered"),
                         At(18.50f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for his supper"),

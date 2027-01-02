@@ -46,7 +46,7 @@ MonoBehaviour:
     RegionId: 
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
-    Doing: {fileID: 0}
+    Doing: {fileID: 11400000, guid: e83de005db0bf1c934240eb79cf7598e, type: 2}
     ArriveByStartHour: 0
     EarlyMinutes: 0
   - StartHour: 15
@@ -109,7 +109,7 @@ MonoBehaviour:
       RegionId: 
       CrossingCarrierId: 
       CrossingSpeedMetresPerSecond: 0
-      Doing: {fileID: 0}
+      Doing: {fileID: 11400000, guid: e83de005db0bf1c934240eb79cf7598e, type: 2}
       ArriveByStartHour: 0
       EarlyMinutes: 0
     - StartHour: 15

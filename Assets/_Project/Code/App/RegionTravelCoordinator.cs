@@ -47,6 +47,7 @@ namespace HiddenHarbours.App
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
             EventBus.Subscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Subscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
+            EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
         }
 
         // A new game keeps the sailing boat out of the world until the slip dory is launched
@@ -67,6 +68,7 @@ namespace HiddenHarbours.App
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
             EventBus.Unsubscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Unsubscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
+            EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
             _boundVehicle?.LetGo();
             _boundVehicle = null;
@@ -961,19 +963,34 @@ namespace HiddenHarbours.App
         }
 
         private GameObject _shoreRod;
+        private bool _carriedAboard;
+
+        // The cast keys live on his own boat. With her in another harbour the shore rod is his while somebody
+        // else's boat carries him, so he may cast from her deck as from any other.
+        void OnCarriedAboardChanged(CarriedAboardChanged e)
+        {
+            _carriedAboard = e.Carried;
+            if (_boat != null && !_boatWithheld) ShowBoat(_boat.gameObject.activeSelf);
+        }
 
         void ShowBoat(bool present)
         {
             if (_boatWithheld) present = false;
             if (_boat == null) return;
             // Only one input reader and school model may run. The sailing rig resumes both at launch.
-            if (!_boatWithheld && _shoreRod != null) _shoreRod.SetActive(false);
+            bool lendTheRod = _boatWithheld || (_carriedAboard && !present);
+            if (!lendTheRod && _shoreRod != null) _shoreRod.SetActive(false);
             if (_boat.gameObject.activeSelf != present) _boat.gameObject.SetActive(present);
-            if (_boatWithheld && _player != null)
+            if (lendTheRod && _player != null)
             {
                 if (_shoreRod == null && _boat.TryGetComponent(out FishingController fishing))
                     _shoreRod = fishing.CreateShoreRig(_player);
-                if (_shoreRod != null) _shoreRod.SetActive(true);
+                if (_shoreRod != null && !_shoreRod.activeSelf)
+                {
+                    _shoreRod.SetActive(true);
+                    // Woken in the middle of a ride: it was not listening when he was taken aboard.
+                    if (_carriedAboard) _shoreRod.GetComponent<FishingController>().OnCarriedAboardChanged(new CarriedAboardChanged(true));
+                }
             }
         }
 

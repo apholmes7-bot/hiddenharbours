@@ -92,9 +92,6 @@ namespace HiddenHarbours.Fishing
         /// <inheritdoc cref="NoticeCastAtHelm"/>
         public const string NoticeCastHandsFull = "Put one thing down first. Your rod is on your back.";
 
-        /// <inheritdoc cref="NoticeCastAtHelm"/>
-        public const string NoticeCastOnAnothersDeck = "No casting from somebody else's boat.";
-
         /// <summary>The handline FSM this drives (required sibling). Resolved lazily + cached so it works
         /// whether Awake has run (play mode) or not (EditMode AddComponent doesn't fire Awake).</summary>
         private FishingController Fishing => _fishing != null ? _fishing : (_fishing = GetComponent<FishingController>());
@@ -124,25 +121,19 @@ namespace HiddenHarbours.Fishing
             _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
-            LiveCount++;
         }
-
-        /// <summary>How many of these are awake. With none (his boat withheld, or in another region) nothing
-        /// here can say why a cast is refused; <see cref="AnothersDeckCastRefusal"/> then does.</summary>
-        public static int LiveCount { get; private set; }
 
         private void OnDisable()
         {
-            LiveCount--;
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
         }
 
-        // On somebody else's deck the mode reads OnDeck, but a fish landed from here would go into HIS boat's
-        // hold, wherever she lies. The rod stands down there, as the pot and haul keys do.
+        // On somebody else's deck one may cast as on any other (the owner's rule, 2027-01-01); where the fish
+        // goes is FishingController's to know. Here it only keeps the rod advice quiet for a passenger.
         private bool _carried;
 
-        /// <summary>Public so tests can drive the carried gate through the same path the bus uses.</summary>
+        /// <summary>Public so tests can drive the carried fact through the same path the bus uses.</summary>
         public void OnCarriedAboardChanged(CarriedAboardChanged e) => _carried = e.Carried;
 
         /// <summary>Public so tests can drive the mode gate through the same path the bus uses.</summary>
@@ -154,7 +145,7 @@ namespace HiddenHarbours.Fishing
         /// the cast gesture throws a mooring line, not a handline — see <see cref="CastActionClaim"/>).
         /// Public + input-free so the gate itself is EditMode-testable.</summary>
         public bool FishingLive => (_mode == ControlMode.OnFoot || _mode == ControlMode.OnDeck)
-                                   && !_carried
+                                   && !GameServices.OpeningCinematicRunning   // the lesson there has its own line and keys
                                    && !InteractionGate.IsBlocked
                                    && !CastActionClaim.IsClaimed
                                    && !(Haul != null && Haul.IsHauling)
@@ -226,7 +217,8 @@ namespace HiddenHarbours.Fishing
                        || (_rodToolId == "tool.rod" && back.OnBack is IRodFishingEquipment { IsFishingRod: true }));
         }
 
-        private bool CastWouldBeLive => (_mode == ControlMode.OnFoot || _mode == ControlMode.OnDeck) && !_carried
+        private bool CastWouldBeLive => (_mode == ControlMode.OnFoot || _mode == ControlMode.OnDeck)
+            && !GameServices.OpeningCinematicRunning
             && !InteractionGate.IsBlocked && !ShellFlow.WorldInputBlocked && !CastActionClaim.IsClaimed
             && !(Haul != null && Haul.IsHauling) && !(DeckWork != null && DeckWork.HasPotAboard)
             && !(_requireRodOwnership && !OwnsRod());
@@ -371,11 +363,7 @@ namespace HiddenHarbours.Fishing
             if (InteractionGate.IsBlocked || ShellFlow.WorldInputBlocked || CastActionClaim.IsClaimed) return;
 
             bool rodInHand = RodInHand || RodOnBack(out _);
-            if (_carried)
-            {
-                if (rodInHand) EventBus.Publish(new DevNotice(NoticeCastOnAnothersDeck));
-                return;
-            }
+            if (GameServices.OpeningCinematicRunning || (_carried && !rodInHand)) return;   // a passenger's press
             if (_mode == ControlMode.Aboard)
             {
                 if (rodInHand) EventBus.Publish(new DevNotice(KeyNames.Pick(NoticeCastAtHelm, PadNoticeCastAtHelm)));

@@ -455,6 +455,28 @@ MonoBehaviour:
     WorkingLoadFactor: 1.25
     SlipGraceSeconds: 2
     BerthGlideMetresPerSecond: 1
+  DockLines:
+    ReachMetres: 9
+    SpringFromLengthMetres: 15
+    WrongWayCost: 0.5
+    SharedCleatCost: 6
+    PlayMetres: 0.2
+    HaulMetresPerSecond: 0.3
+    HaulFromMetres: 3
+    LiesShortSeconds: 1
+    StraightenDegreesPerSecond: 3
+    FirstSlackMetres: 0.3
+    WalkMetresPerSecond: 2.4
+    ClimbSeconds: 0.7
+    StandOffMetres: 0.45
+    ThrowSeconds: 0.8
+    ReleaseAt01: 0.6
+    FlightSeconds: 0.5
+    FlightRiseMetres: 0.9
+    BerthedWithinMetres: 4
+    HandReachMetres: 1.3
+    PullFreeSeconds: 4
+    MakeFastSeconds: 0.7
   LadderBoarding:
     BoardClampMetres: 1.2
     LadderReachMetres: 4

@@ -1255,6 +1255,11 @@ namespace HiddenHarbours.Core
         public static LadderBoardingSettings LadderBoarding =>
             Config != null ? Config.LadderBoarding : LadderBoardingSettings.Default;
 
+        /// <summary>The DOCK-LINE policy (reach, slack, the throw, the haul-in), same contract as
+        /// <see cref="Anchor"/>. Numbers from the config, the same for everybody: no player's state.</summary>
+        public static DockLineSettings DockLines =>
+            Config != null ? Config.DockLines.OrDefault() : DockLineSettings.Default;
+
         /// <summary>The FUEL curve — how thirst rises with throttle, with the catch aboard and with the
         /// sea (<c>fuel-and-refuelling.md</c> §9.6.1). Same contract as <see cref="Anchor"/>, including
         /// the <c>Config != null</c> discipline (never <c>?.</c>/<c>??</c> on a <c>UnityEngine.Object</c>)
