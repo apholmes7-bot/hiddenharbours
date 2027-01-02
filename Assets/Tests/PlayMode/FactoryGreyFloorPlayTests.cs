@@ -13,6 +13,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
@@ -252,7 +253,9 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator EightyMachinesWithTraysMovingMakeNoGarbage()
         {
             const int Settle = 120, Frames = 600;
-            var target = new RenderTexture(1280, 720, 24);
+            // Without a graphics device the picture is left out; what the moving itself costs is counted all the same.
+            bool draws = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+            var target = draws ? new RenderTexture(1280, 720, 24) : null;
             var dot = new Texture2D(1, 1, TextureFormat.RGB24, false);
             int sync = QualitySettings.vSyncCount, rate = Application.targetFrameRate;
             QualitySettings.vSyncCount = 0;
@@ -284,12 +287,15 @@ namespace HiddenHarbours.Tests.PlayMode
                         watch.Stop();
                         garbage += probe.End();
                         // Without a window nothing draws by itself, so the picture is asked for and waited for.
-                        draw.Start();
-                        _place.Pictures.Camera.Render();
-                        RenderTexture.active = target;
-                        dot.ReadPixels(new Rect(0, 0, 1, 1), 0, 0);
-                        RenderTexture.active = null;
-                        draw.Stop();
+                        if (draws)
+                        {
+                            draw.Start();
+                            _place.Pictures.Camera.Render();
+                            RenderTexture.active = target;
+                            dot.ReadPixels(new Rect(0, 0, 1, 1), 0, 0);
+                            RenderTexture.active = null;
+                            draw.Stop();
+                        }
                         yield return null;
                     }
                     frame[full] = (Time.realtimeSinceStartupAsDouble - began) * 1000.0 / Frames;
@@ -309,8 +315,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 _place.Pictures.Camera.targetTexture = null;
                 _place.Pictures.Camera.enabled = true;
-                target.Release();
-                Object.Destroy(target);
+                if (draws) { target.Release(); Object.Destroy(target); }
                 Object.Destroy(dot);
                 QualitySettings.vSyncCount = sync;
                 Application.targetFrameRate = rate;
