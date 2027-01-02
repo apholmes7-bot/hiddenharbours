@@ -18,9 +18,13 @@ What is cleared does not turn into goods, as on the camper lot. "Gone" leaves a 
 - **Landing stand** moved to 27.3, 46 and is 8 x 12. As listed (26, 46 and 10 x 12) it lay over the ditch and shoulder of the bar road by up to 1.4 m.
 - The sign stands just outside the string, on the side of the road, facing the player.
 
+- **Point Landing** keeps "The city does the lights". At night, when the player stands at the shore, the game pulls the view back until the city shows, as on sheet 10.
+- **Quay End** stays the size it is. A path of 16 m, 3 m wide, comes with buying the pier. It is laid from the pieces of the drive.
+- **Ox Field and Back Nine** stay quiet: big empty fields where a works will stand.
+
 ## To know before building it
 - **The city's lights cannot be seen from Point Landing in the player's window.** The water begins about 40 m of map north of the lot and the far shore lies 115 away; the window is 14 high. Straight across stands a wood; the lit street is to the north east. Sheet 10 shows it from high up.
-- **Quay End and its deep pier are not next to each other.** About 16 m of open ground lie between the lot and the water.
+- **Quay End and its deep pier are not next to each other.** About 16 m of open ground lie between the lot and the water; the path crosses it.
 - **Landing stand and its pier** have the shore path between them. The pier's deck lies 2.8 m below the bank, so it starts with a stair.
 - The sea floor falls steeply at Quay End: 9.2 m below mean water already 3.5 m out, 10.1 m at the end. All deep piles go to 10.3 m.
 - A drive that runs north and south covers more squares than its length on the map: 7 on the map is 11 squares.
