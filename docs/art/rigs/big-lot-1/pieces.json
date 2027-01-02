@@ -1,0 +1,828 @@
+{
+ "units": "metres on the piece's own floor: e east, n north, z up, from the middle of its squares, show face south. For the dock, z 0 is the top of the deck and n runs out over the water",
+ "pieces": {
+  "windfall": {
+   "name": "Windfall",
+   "squares": [
+    6,
+    2
+   ],
+   "height": 1.5,
+   "headings": 8,
+   "states": [
+    "green",
+    "old"
+   ],
+   "blocks": [
+    [
+     -2.9,
+     2.8,
+     -0.45,
+     0.4
+    ]
+   ],
+   "reachesOver": 0.2,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    193,
+    146
+   ],
+   "bytesOneState": 436976
+  },
+  "boulder": {
+   "name": "Boulder",
+   "squares": [
+    3,
+    2
+   ],
+   "height": 1.1,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [
+    [
+     -1.3,
+     1.3,
+     -0.8,
+     0.75
+    ]
+   ],
+   "reachesOver": 0.1,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    82,
+    71
+   ],
+   "bytesOneState": 119060
+  },
+  "stumpBig": {
+   "name": "Large stump",
+   "squares": [
+    2,
+    2
+   ],
+   "height": 0.6,
+   "headings": 8,
+   "states": [
+    "fresh",
+    "grey",
+    "half",
+    "gone"
+   ],
+   "blocks": [
+    [
+     -0.5,
+     0.5,
+     -0.45,
+     0.45
+    ]
+   ],
+   "reachesOver": 0,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.25
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    50,
+    37
+   ],
+   "bytesOneState": 53324
+  },
+  "logPile": {
+   "name": "Log pile",
+   "squares": [
+    4,
+    2
+   ],
+   "height": 1.3,
+   "headings": 8,
+   "states": [
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -1.95,
+     1.95,
+     -0.7,
+     0.7
+    ]
+   ],
+   "reachesOver": 0.1,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    126,
+    94
+   ],
+   "bytesOneState": 277520
+  },
+  "plankPile": {
+   "name": "Plank pile",
+   "squares": [
+    4,
+    2
+   ],
+   "height": 1.2,
+   "headings": 8,
+   "states": [
+    "low",
+    "half",
+    "full"
+   ],
+   "blocks": [
+    [
+     -1.95,
+     1.95,
+     -0.62,
+     0.62
+    ]
+   ],
+   "reachesOver": 0.1,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    124,
+    88
+   ],
+   "bytesOneState": 213440
+  },
+  "blankBoard": {
+   "name": "Board on two posts, nothing on it",
+   "squares": [
+    2,
+    1
+   ],
+   "height": 1.6,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [
+    [
+     -0.75,
+     0.75,
+     -0.12,
+     0.12
+    ]
+   ],
+   "reachesOver": 0,
+   "reachesBelowDeck": false,
+   "stand": {
+    "read": {
+     "at": [
+      0,
+      -0.9
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    54,
+    68
+   ],
+   "bytesOneState": 65784
+  },
+  "lotStake": {
+   "name": "Corner stake of a large lot",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1.4,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [
+    [
+     -0.1,
+     0.1,
+     -0.1,
+     0.1
+    ]
+   ],
+   "reachesOver": 0,
+   "reachesBelowDeck": false,
+   "stand": {},
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    20,
+    41
+   ],
+   "bytesOneState": 20128
+  },
+  "tarpPile": {
+   "name": "Plank pile, covered and roped down",
+   "squares": [
+    4,
+    2
+   ],
+   "height": 1.35,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [
+    [
+     -1.95,
+     1.95,
+     -0.7,
+     0.7
+    ]
+   ],
+   "reachesOver": 0.1,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": [
+    0,
+    -0.62,
+    0.9
+   ],
+   "lamp": null,
+   "largest": [
+    126,
+    107
+   ],
+   "bytesOneState": 320572
+  },
+  "boatSnug": {
+   "name": "Boat keel up, roped down",
+   "squares": [
+    4,
+    2
+   ],
+   "height": 0.85,
+   "headings": 8,
+   "states": [
+    "yellow",
+    "red"
+   ],
+   "blocks": [
+    [
+     -1.85,
+     1.85,
+     -0.7,
+     0.7
+    ]
+   ],
+   "reachesOver": 0.1,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": [
+    0,
+    -0.7,
+    0.4
+   ],
+   "lamp": null,
+   "largest": [
+    118,
+    82
+   ],
+   "bytesOneState": 198224
+  },
+  "dockFender": {
+   "name": "Old tyre on the dock's side",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 0.4,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [],
+   "reachesOver": 0.5,
+   "reachesBelowDeck": true,
+   "stand": {
+    "hang": {
+     "at": [
+      -0.1,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "hand": [
+    0.45,
+    0,
+    0.2
+   ],
+   "lamp": null,
+   "largest": [
+    26,
+    40
+   ],
+   "bytesOneState": 25240
+  },
+  "dockRoot": {
+   "name": "Dock, where it leaves the land",
+   "squares": [
+    3,
+    3
+   ],
+   "height": 0.5,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [
+    [
+     -1.5,
+     -1.3,
+     -1.5,
+     1.5
+    ],
+    [
+     1.3,
+     1.5,
+     -1.5,
+     1.5
+    ]
+   ],
+   "reachesOver": 0.35,
+   "reachesBelowDeck": true,
+   "stand": {},
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    138,
+    147
+   ],
+   "bytesOneState": 492948
+  },
+  "dockBay": {
+   "name": "Dock, a length of it",
+   "squares": [
+    3,
+    4
+   ],
+   "height": 0.5,
+   "headings": 8,
+   "states": [
+    "shallow",
+    "middle",
+    "deep"
+   ],
+   "blocks": [
+    [
+     -1.5,
+     -1.3,
+     -2,
+     2
+    ],
+    [
+     1.3,
+     1.5,
+     -2,
+     2
+    ]
+   ],
+   "reachesOver": 0.35,
+   "reachesBelowDeck": true,
+   "stand": {},
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    160,
+    228
+   ],
+   "bytesOneState": 938328
+  },
+  "dockEnd": {
+   "name": "Dock, its outer end",
+   "squares": [
+    3,
+    4
+   ],
+   "height": 0.5,
+   "headings": 8,
+   "states": [
+    "shallow",
+    "middle",
+    "deep"
+   ],
+   "blocks": [
+    [
+     -1.5,
+     -1.3,
+     -2,
+     2
+    ],
+    [
+     1.3,
+     1.5,
+     -2,
+     2
+    ],
+    [
+     -1.5,
+     1.5,
+     1.82,
+     2
+    ]
+   ],
+   "reachesOver": 0.35,
+   "reachesBelowDeck": true,
+   "stand": {},
+   "hand": null,
+   "lamp": null,
+   "largest": [
+    162,
+    238
+   ],
+   "bytesOneState": 993584
+  },
+  "dockLadder": {
+   "name": "Ladder down to the boats",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1,
+   "headings": 8,
+   "states": [
+    "beach",
+    "shallow",
+    "middle",
+    "deep"
+   ],
+   "blocks": [],
+   "reachesOver": 0.35,
+   "reachesBelowDeck": true,
+   "stand": {
+    "climb": {
+     "at": [
+      -0.25,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "hand": [
+    0.56,
+    0,
+    0.75
+   ],
+   "lamp": null,
+   "largest": [
+    24,
+    123
+   ],
+   "bytesOneState": 76868
+  },
+  "mooringPost": {
+   "name": "Mooring post",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 1,
+   "headings": 8,
+   "states": [
+    "free",
+    "tied"
+   ],
+   "blocks": [
+    [
+     -0.16,
+     0.16,
+     -0.16,
+     0.16
+    ]
+   ],
+   "reachesOver": 0,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      -0.8,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "hand": [
+    0,
+    0,
+    0.6
+   ],
+   "lamp": null,
+   "largest": [
+    20,
+    26
+   ],
+   "bytesOneState": 13312
+  },
+  "dockLamp": {
+   "name": "Dock lamp on its bracket",
+   "squares": [
+    1,
+    1
+   ],
+   "height": 2.7,
+   "headings": 8,
+   "states": [
+    "only"
+   ],
+   "blocks": [
+    [
+     -0.16,
+     0.16,
+     -0.16,
+     0.16
+    ]
+   ],
+   "reachesOver": 0,
+   "reachesBelowDeck": false,
+   "stand": {
+    "stand": {
+     "at": [
+      -0.8,
+      0
+     ],
+     "face": "e"
+    }
+   },
+   "hand": [
+    0.42,
+    0,
+    1.95
+   ],
+   "lamp": [
+    0.42,
+    0,
+    2.08
+   ],
+   "largest": [
+    25,
+    77
+   ],
+   "bytesOneState": 49280
+  }
+ },
+ "dock": {
+  "deckOverMeanTide": 3.2,
+  "tide": [
+   -2.2,
+   2.2
+  ],
+  "pileFootUnderDeck": {
+   "shallow": -5.3,
+   "middle": -6.5,
+   "deep": -7.9
+  },
+  "stages": {
+   "stage": {
+    "name": "Landing stage",
+    "long": 7,
+    "parts": [
+     [
+      "dockRoot",
+      1.5,
+      0
+     ],
+     [
+      "dockEnd",
+      5,
+      0
+     ]
+    ]
+   },
+   "pier": {
+    "name": "Pier",
+    "long": 23,
+    "parts": [
+     [
+      "dockRoot",
+      1.5,
+      0
+     ],
+     [
+      "dockBay",
+      5,
+      0
+     ],
+     [
+      "dockBay",
+      9,
+      1
+     ],
+     [
+      "dockBay",
+      13,
+      1
+     ],
+     [
+      "dockBay",
+      17,
+      2
+     ],
+     [
+      "dockEnd",
+      21,
+      2
+     ]
+    ]
+   }
+  },
+  "onTop": {
+   "stage": [
+    [
+     "dockLadder",
+     1,
+     4.5,
+     {
+      "deep": "beach"
+     },
+     4
+    ],
+    [
+     "mooringPost",
+     1,
+     5.5,
+     {
+      "tied": 1
+     },
+     4
+    ],
+    [
+     "dockLamp",
+     -1,
+     5.5,
+     {},
+     4
+    ],
+    [
+     "mooringPost",
+     -1,
+     2.5,
+     {},
+     4
+    ]
+   ],
+   "pier": [
+    [
+     "dockLadder",
+     1,
+     7.5,
+     {},
+     4
+    ],
+    [
+     "dockLadder",
+     1,
+     17.5,
+     {
+      "deep": 2
+     },
+     4
+    ],
+    [
+     "mooringPost",
+     1,
+     5.5,
+     {
+      "tied": 1
+     },
+     4
+    ],
+    [
+     "mooringPost",
+     1,
+     11.5,
+     {
+      "tied": 1
+     },
+     4
+    ],
+    [
+     "mooringPost",
+     1,
+     15.5,
+     {},
+     4
+    ],
+    [
+     "mooringPost",
+     1,
+     21.5,
+     {},
+     4
+    ],
+    [
+     "mooringPost",
+     -1,
+     9.5,
+     {},
+     4
+    ],
+    [
+     "mooringPost",
+     -1,
+     18.5,
+     {},
+     4
+    ],
+    [
+     "dockLamp",
+     -1,
+     5.5,
+     {},
+     4
+    ],
+    [
+     "dockLamp",
+     -1,
+     14.5,
+     {},
+     4
+    ],
+    [
+     "dockLamp",
+     -1,
+     21.5,
+     {},
+     4
+    ]
+   ]
+  }
+ },
+ "lot": {
+  "columns": 40,
+  "rows": 30,
+  "trees": 122
+ }
+}
