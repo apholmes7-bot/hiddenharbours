@@ -3,12 +3,12 @@
    Pier pieces: z 0 is the top of the deck, 3.2 m above the middle of the tide. Bank pieces: z 0 is the lower ground, the floor of squares lies at the top */
 const A = '../../a-place-of-your-own-1/lib/', K = require(A + 'kit.cjs'), { F, box, stick, cyl, hsh, def } = K, DK = require('../../big-lot-1/lib/dock.cjs'), { HIGH, LOW, FOOT } = DK, land = { stand: { at: [0, -1.2], face: 'n' } };
 /* a sea floor 9.7 m below the middle of the tide, and half way there */
-FOOT[3] = -6.8 - 3.2; FOOT[4] = -9.9 - 3.2; const NS = K.NS;
+FOOT[3] = -6.8 - 3.2; FOOT[4] = -10.3 - 3.2; const NS = K.NS;
 const again = (C, key, o) => { const c = { out: [], lamps: [], st: [], s: { o, weather: 0 }, dims: {}, win: 0 }; NS.B[K.PRE + key](c); for (const f of c.out) C.out.push(f); };
 const side = (n0, n1) => [[-1.5, -1.3, n0, n1], [1.3, 1.5, n0, n1]];
 const BAND = [[0.1, HIGH - 0.1, 'dkPile'], [HIGH - 0.1, HIGH - 1.1, 'dkWet'], [HIGH - 1.1, LOW + 0.5, 'dkWeed'], [LOW + 0.5, -99, 'dkWet']];
 /* a stout outer pile, leaning outward, and the cross timbers that stiffen long legs */
-const raker = (C, s, n, o) => { const foot = Math.max(FOOT[o.deep], o.cut != null ? o.cut : -99), x = (z) => s * (1.86 + (-z) * 0.055); for (const [a, b, m] of BAND) { const z1 = Math.min(-0.2, a), z0 = Math.max(foot, b); if (z1 > z0) stick(C, [x(z1), n, z1], [x(z0), n, z0], 0.26, m, { b: 0 }); } };
+const raker = (C, s, n, o) => { const foot = Math.max(FOOT[o.deep], o.cut != null ? o.cut : -99), x = (z) => s * (1.86 + (-z) * 0.045); for (const [a, b, m] of BAND) { const z1 = Math.min(-0.2, a), z0 = Math.max(foot, b); if (z1 > z0) stick(C, [x(z1), n, z1], [x(z0), n, z0], 0.26, m, { b: 0 }); } };
 const cross = (C, n, o) => { const cut = o.cut != null ? o.cut : -99, L = [-0.7, -3.4, -6.1, -8.8]; for (let i = 0; i + 1 < L.length; i++) { const a = L[i], b = L[i + 1]; if (b < Math.max(FOOT[o.deep], cut)) break; const m = a > HIGH - 1 ? 'dkPile' : a > LOW ? 'dkWeed' : 'dkWet'; stick(C, [-1.6, n - 0.2, a], [1.6, n - 0.2, b], 0.13, m, { b: 1 }); stick(C, [1.6, n - 0.26, a], [-1.6, n - 0.26, b], 0.13, m); } };
 const deep = (key, name, ns, solid) => def(key + 'Deep', { name, sq: [5, 4], h: 0.5, over: 0.9, below: true, group: 'dock', solid, states: ['middle', 'deep'] }, (C, o) => { o = Object.assign({ deep: 3 }, o); again(C, key, o); for (const n of ns) { for (const s of [-1, 1]) raker(C, s, n, o); cross(C, n, o); } });
 deep('dockBay', 'Pier over deep water, a length of it', [1, -1], side(-2, 2)); deep('dockEnd', 'Pier over deep water, its outer end', [1.7, -0.6], side(-2, 2).concat([[-1.5, 1.5, 1.82, 2]]));

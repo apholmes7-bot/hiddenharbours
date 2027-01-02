@@ -1,42 +1,62 @@
 # Lots for sale in every region
 
-Fourteen approved lots in four regions. This folder draws the ground as you find it, the sign, and later the drives, piers and banks. What was decided and what is open: `docs/design/lots-all-regions-art.md`.
+Fourteen approved lots in four regions: the ground as you find it, the sign, what lies there to be cleared, the drive, two piers, a low bank, and `lots.json` for the game side. What was decided and what is open: `docs/design/lots-all-regions-art.md`.
 
-**State: step 1 only.** One sheet, four lots as found. The pieces are drawn whole; half cleared and gone, and the signs "sold" and "waiting", come later.
-
-## Look at it
-- `review/01-four-lots-as-you-find-them.png`: Village Corner (Cumberland), Wharf Hill (Rice Point), Landing stand (Nine Mile Creek), Back Lane (the city). 32 px per metre, so 1:1 with the game.
+## Look at it, in `review/`
+| Sheet | What it shows |
+|---|---|
+| `01` to `04` | all fourteen lots as you find them, each in its real place, 32 px per metre |
+| `05-the-sign-and-the-pieces` | four signs, each for sale, sold and waiting; every piece whole, half cleared and gone |
+| `06-the-drive` | the drive at Ox Field, its pieces, the bend at eight headings |
+| `07-the-two-piers` | the small and the deep pier at the highest and the lowest tide |
+| `08-the-low-bank` | Marina Bank in stone, Stream House lot in timber |
+| `09-four-key-scenes` | a shop, a works, an evening at the pier, a home at night, in the player's window |
+| `10-the-city-lights` | Point Landing and the city across the water, at a third of the size |
 
 ## Make it again
 Node only, no packages. The pictures it reads come through Git LFS.
 ```
-node sheets.cjs                 the sheet
+node sheets.cjs                 every sheet (a few minutes; each can run by its number)
 node sheets.cjs 01 wharf_hill   one lot alone, into the temp folder
-node check.cjs                  the checks
+node lib/city-cells.cjs 0/4     for sheet 10: a share of the city's pictures, four can run at once
+node lib/keys.cjs 0/4           for sheet 10: a share of its bands, after that
+node bake.cjs                   sheets/ and manifest.json
+node lots-json.cjs              lots.json
+node check.cjs                  twelve checks
 node check.cjs --spoil          each check spoilt once, to see that it notices
 ```
 
-## Files
-| File | What it holds |
-|---|---|
-| `lib/lots.cjs` | the 14 lots: id, region, middle, size on the map, height |
-| `lib/place.cjs` | the game's own ground, heights, water, roads and standing things for a window of a region |
-| `lib/rough.cjs` | the sign in four looks and the 12 new pieces that lie on the lots |
-| `lib/found.cjs` | the four lots of the sheet |
-| `tools/extract.cjs`, `data/today/` | what stands near the lots in the scenes today, read from the scene files |
+## For the game
+- `lots.json`: one entry a lot: id, middle, size on the map, squares, height, road side, drive, pier, bank, sign (office, words, place, states), when it opens.
+- `sheets/` and `sheets/manifest.json`: 45 pieces at eight headings. Cell k faces 45 k degrees clockwise from north, four across; one pivot for all headings and states. Each entry has squares, pivot, what blocks walking, where a person stands, memory.
+- All states together take 45 MB uncompressed. Load only the pieces a region uses.
 
-## Pieces (pivot in the middle of the squares, cell 4 faces the player, all eight headings)
-| Piece | Squares | Blocks walking |
+| Piece | Squares | States |
 |---|---|---|
-| `sign_wharf`, `sign_farm`, `sign_village`, `sign_city` | 2 x 1 | the board; read it from 0.9 m in front, facing it |
-| `oldTraps`, `rockPile`, `brickHeap`, `doorStep` | 3 x 2 | yes |
-| `oldFloats` | 2 x 1 | no |
-| `driftLog` | 4 x 1 | yes |
-| `hayCock` | 2 x 2 | yes |
-| `hayRake` | 4 x 2 | yes |
-| `oldPicket` | 3 x 1 | yes |
-| `birdBath` | 1 x 1 | yes |
-| `wallStub` | 4 x 2 | the two walls, not the corner between them |
-| `rustRail` | 6 x 2 | no |
+| `sign_wharf`, `sign_farm`, `sign_village`, `sign_city` | 2 x 1 | sale, sold, waiting; read from 0.9 m in front |
+| `oldTraps`, `rockPile`, `brickHeap`, `doorStep` | 3 x 2 | whole, half, gone |
+| `hayRake`, `wallStub` | 4 x 2 | whole, half, gone |
+| `rustRail` | 6 x 2 | whole, half, gone |
+| `hayCock`, `oldBoxes`, `shellHeap`, `leafHeap`, `ironScrap` | 2 x 2 | whole, half, gone |
+| `driftLog`, `wrack` | 4 x 1 | whole, half, gone |
+| `oldPicket`, `oldTrough`, `oldSleepers` | 3 x 1 | whole, half, gone |
+| `oldFloats`, `oldBench`, `golfBalls` | 2 x 1 | whole, half, gone |
+| `birdBath` | 1 x 1 | whole, half, gone |
+| `driveStraight`, `driveShort`, `driveEnd` | 3 x 3, 3 x 1, 3 x 3 | flat on the ground, one picture each |
+| `driveBend`, `driveMouth`, `parkSquare` | 9 x 9, 7 x 3, 3 x 5 | flat on the ground, one picture each |
+| `pierStair`, `dockOne` | 3 x 3, 3 x 1 | one; the pivot is on top of the deck |
+| `dockBayDeep`, `dockEndDeep` | 5 x 4 | piles to 6.8 m or 10.3 m below mean water |
+| `bankStone`, `bankTimber`, `bankOne...`, `bankCorner...`, `bankStep...` | 3 x 1, 1 x 1, 1 x 1, 3 x 2 | low (0.5 m), high (1 m) |
+| `bankEnd...` | 3 x 1 | low, high, and both running out the other way |
 
-Used again as they are: string, string stakes, rotten fence, rust barrel and old net from `a-place-of-your-own-1`; the tall corner stake and the boulder from `big-lot-1`; the plants of `plants-land-6`; the game's own grass tufts; the apple tree; the city's buildings and street things from `main-port-city-kit`.
+Rules that go with them:
+- "Gone" is a bare place in the grass and blocks nothing, whatever the manifest lists for the piece.
+- A road lies over the drive's mouth: leave out the part of the drive that reaches under the hard top.
+- A truck with 4.4 m between its axles gets round the bend with 5 cm to spare; one with 5.2 m does not.
+- Water is not drawn on the piers. The game hides what is under it.
+- No picture may be mirrored: the light comes from the upper left.
+
+## Used again as it is
+String, stakes, rotten fence, rust barrel, old net, lamp post, tables, beds and fences from `a-place-of-your-own-1`; corner stake, boulder and dock pieces from `big-lot-1`; plants of `plants-land-6`; the game's own grass tufts; boats of `new-scotland-1`; buildings, vehicles and people of `main-port-city-kit`.
+
+`data/buildings/` holds four pictures made from open drafts, so that sheet 9 can be drawn: the shop and the home from the building maker (pull request 2045), the Plant from the working floor (2043). `tools/borrow.cjs` made them. They are for the sheets only, not for the game.

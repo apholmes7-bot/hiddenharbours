@@ -1,26 +1,35 @@
 # Lots for sale in every region: the drawings
 
-Fourteen places are chosen and approved. You buy at the sign, which names an office and not a person. Every sign stands from the first visit. All of it comes into the game after the demo.
+Fourteen places are chosen and approved, and all fourteen are drawn. You buy at the sign, which names an office and not a person. Every sign stands from the first visit; Siding Yard and Quay End wait until the player's own boats may enter the city. All of it comes into the game after the demo. Files: `docs/art/rigs/lots-all-regions-1/`.
 
-## Step 1, drawn: four lots as you find them
-| Lot | What says where you are |
-|---|---|
-| Village Corner, Cumberland | mown grass right up to the string, the village hall next door, two paved roads; inside, a garden gone wild: the steps of a house that is gone, a bird bath, picket fence, roses, two apple trees |
-| Wharf Hill, Rice Point | old hay rows, haycocks, field stones in piles, a rusted hay rake, a rotten fence, the gravel lane below |
-| Landing stand, Nine Mile Creek | the bar road, red earth path and beach; old lobster traps, net floats, driftwood, sand blown in |
-| Back Lane, the city | a stone lane in front, a gravel lane behind, brick roofs; broken brick, the corner of a wall, a piece of rusted rail, fireweed |
+## What says where you are
+| Region | The sign | What lies there |
+|---|---|---|
+| Nine Mile Creek | driftwood posts, blue, a float on a rope | lobster traps, net floats, fish boxes, driftwood, seaweed, rotten fence, old net |
+| Rice Point | brown farm posts, barn red | haycocks, field stones, a hay rake, a cattle trough, clam shells, seaweed |
+| Cumberland | white posts under a small green roof | picket fence, the steps of a house that is gone, a bird bath, a bench, cut grass, golf balls |
+| The city | iron posts, a dark green plate | broken brick, the corner of a wall, old iron, sleepers, a piece of rail |
 
-The sign is one board of one size with one pair of words. Only its posts, colours and one thing of its own change: driftwood posts with a rope and a float; brown farm posts and barn red; white posts under a small green roof; iron posts and a dark green plate.
+The sign is one board of one size. "Waiting" is the same board with canvas roped over it. The long words are for a card in the game; no price is painted anywhere.
 
-## Found while drawing
-- **Landing stand lies partly on the road.** At 26, 46 with 10 x 12 its west side covers the ditch of the bar road, the shoulder and, at the north end, a little of the road itself: 1.4 m at most. Between the ditch and the footpath there is room for 8 m. Middle 27.3, 46 and 8 x 12 lies clear of both by half a metre. The sheet shows it where it was approved.
-- The other 13 lie clear of every road, shoulder and ditch in the region's road data, and all 14 have the height the list gives.
+What is cleared does not turn into goods, as on the camper lot. "Gone" leaves a bare place, and grass grows over it.
 
-## Stand-ins on the sheet
-- The shore at Landing stand is today's; the new shoreline is not in.
-- The city's brick houses are from the city's plan; they are not in the game yet.
-- The paved roads at Cumberland and the lane at Rice Point follow the region's own lines but are drawn here by hand.
-- The mown grass round Village Corner is drawn; in the game it is the ordinary grass.
+## Settled while drawing
+- **Landing stand** moved to 27.3, 46 and is 8 x 12. As listed (26, 46 and 10 x 12) it lay over the ditch and shoulder of the bar road by up to 1.4 m.
+- The sign stands just outside the string, on the side of the road, facing the player.
 
-## Still to come, after the sheet is answered
-Signs for "sold" and "waiting"; six to eight pieces for each region as whole, half cleared and gone; the drive and parking square; the two piers; the low bank for the two sloping lots; four key scenes; `lots.json`.
+## To know before building it
+- **The city's lights cannot be seen from Point Landing in the player's window.** The water begins about 40 m of map north of the lot and the far shore lies 115 away; the window is 14 high. Straight across stands a wood; the lit street is to the north east. Sheet 10 shows it from high up.
+- **Quay End and its deep pier are not next to each other.** About 16 m of open ground lie between the lot and the water.
+- **Landing stand and its pier** have the shore path between them. The pier's deck lies 2.8 m below the bank, so it starts with a stair.
+- The sea floor falls steeply at Quay End: 9.2 m below mean water already 3.5 m out, 10.1 m at the end. All deep piles go to 10.3 m.
+- A drive that runs north and south covers more squares than its length on the map: 7 on the map is 11 squares.
+- The bend needs 9 x 9 squares for a truck. The longest lorry does not get round it.
+- Stream House lot slopes only at its north east corner; a short timber bank is enough there. Marina Bank is low along its whole south side.
+
+## Stand-ins on the sheets
+- Shores are today's. Landing stand, Strand Bank, Marina Bank, Quay End and Point Landing are looked at again when the new shorelines are in.
+- The city's houses, street lamps, trees and vehicles are from the city's plan; most are not in the game yet.
+- Roads at Cumberland and Rice Point follow the region's own lines but are drawn here. So are the mown grass and the rails at Siding Yard.
+- Shop, Plant and home are from drafts that are still open. Evening light and lamp pools are the sheets' own.
+- The slope itself cannot be seen in this view; only the bank shows it.

@@ -1,0 +1,2384 @@
+{
+ "pixelsPerMetre": 32,
+ "cells": "cell k faces 45 k degrees clockwise from north; four across",
+ "pivot": "pixels from the top left of a cell; the middle of the piece's squares, on the ground. For the dock pieces and the pier stair: on top of the deck. No picture may be mirrored: the light comes from the upper left",
+ "pieces": {
+  "sign_wharf": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    72,
+    86
+   ],
+   "pivot": [
+    36,
+    70
+   ],
+   "pivotUnity": [
+    0.5,
+    0.186047
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    288,
+    172
+   ],
+   "states": {
+    "sale": {
+     "colour": "SignWharf_sale.png",
+     "snow": "SignWharf_sale_snow.png"
+    },
+    "sold": {
+     "colour": "SignWharf_sold.png",
+     "snow": "SignWharf_sold_snow.png"
+    },
+    "waiting": {
+     "colour": "SignWharf_waiting.png",
+     "snow": "SignWharf_waiting_snow.png"
+    }
+   },
+   "bytesAllStates": 743040,
+   "bytesOneState": 247680,
+   "blocks": [
+    [
+     -0.9,
+     0.9,
+     -0.12,
+     0.16
+    ]
+   ],
+   "stand": {
+    "read": {
+     "at": [
+      0,
+      -0.9
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 2.3
+  },
+  "sign_farm": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    68,
+    86
+   ],
+   "pivot": [
+    34,
+    70
+   ],
+   "pivotUnity": [
+    0.5,
+    0.186047
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    272,
+    172
+   ],
+   "states": {
+    "sale": {
+     "colour": "SignFarm_sale.png",
+     "snow": "SignFarm_sale_snow.png"
+    },
+    "sold": {
+     "colour": "SignFarm_sold.png",
+     "snow": "SignFarm_sold_snow.png"
+    },
+    "waiting": {
+     "colour": "SignFarm_waiting.png",
+     "snow": "SignFarm_waiting_snow.png"
+    }
+   },
+   "bytesAllStates": 701760,
+   "bytesOneState": 233920,
+   "blocks": [
+    [
+     -0.9,
+     0.9,
+     -0.12,
+     0.16
+    ]
+   ],
+   "stand": {
+    "read": {
+     "at": [
+      0,
+      -0.9
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 2.3
+  },
+  "sign_village": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    66,
+    96
+   ],
+   "pivot": [
+    33,
+    78
+   ],
+   "pivotUnity": [
+    0.5,
+    0.1875
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    264,
+    192
+   ],
+   "states": {
+    "sale": {
+     "colour": "SignVillage_sale.png",
+     "snow": "SignVillage_sale_snow.png"
+    },
+    "sold": {
+     "colour": "SignVillage_sold.png",
+     "snow": "SignVillage_sold_snow.png"
+    },
+    "waiting": {
+     "colour": "SignVillage_waiting.png",
+     "snow": "SignVillage_waiting_snow.png"
+    }
+   },
+   "bytesAllStates": 760320,
+   "bytesOneState": 253440,
+   "blocks": [
+    [
+     -0.9,
+     0.9,
+     -0.12,
+     0.16
+    ]
+   ],
+   "stand": {
+    "read": {
+     "at": [
+      0,
+      -0.9
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 2.3
+  },
+  "sign_city": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    62,
+    94
+   ],
+   "pivot": [
+    31,
+    74
+   ],
+   "pivotUnity": [
+    0.5,
+    0.212766
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    248,
+    188
+   ],
+   "states": {
+    "sale": {
+     "colour": "SignCity_sale.png",
+     "snow": "SignCity_sale_snow.png"
+    },
+    "sold": {
+     "colour": "SignCity_sold.png",
+     "snow": "SignCity_sold_snow.png"
+    },
+    "waiting": {
+     "colour": "SignCity_waiting.png",
+     "snow": "SignCity_waiting_snow.png"
+    }
+   },
+   "bytesAllStates": 699360,
+   "bytesOneState": 233120,
+   "blocks": [
+    [
+     -0.9,
+     0.9,
+     -0.12,
+     0.16
+    ]
+   ],
+   "stand": {
+    "read": {
+     "at": [
+      0,
+      -0.9
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 2.3
+  },
+  "oldTraps": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    98,
+    74
+   ],
+   "pivot": [
+    49,
+    43
+   ],
+   "pivotUnity": [
+    0.5,
+    0.418919
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    392,
+    148
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldTraps_whole.png",
+     "snow": "OldTraps_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldTraps_half.png",
+     "snow": "OldTraps_half_snow.png"
+    },
+    "gone": {
+     "colour": "OldTraps_gone.png"
+    }
+   },
+   "bytesAllStates": 812224,
+   "bytesOneState": 290080,
+   "blocks": [
+    [
+     -1.35,
+     1.3,
+     -0.7,
+     0.7
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 1.1
+  },
+  "oldFloats": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    66,
+    48
+   ],
+   "pivot": [
+    33,
+    27
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4375
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    264,
+    96
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldFloats_whole.png",
+     "snow": "OldFloats_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldFloats_half.png",
+     "snow": "OldFloats_half_snow.png"
+    },
+    "gone": {
+     "colour": "OldFloats_gone.png"
+    }
+   },
+   "bytesAllStates": 354816,
+   "bytesOneState": 126720,
+   "blocks": [],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.35
+  },
+  "driftLog": {
+   "squares": [
+    4,
+    1
+   ],
+   "cell": [
+    131,
+    93
+   ],
+   "pivot": [
+    65,
+    52
+   ],
+   "pivotUnity": [
+    0.496183,
+    0.44086
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    524,
+    186
+   ],
+   "states": {
+    "whole": {
+     "colour": "DriftLog_whole.png",
+     "snow": "DriftLog_whole_snow.png"
+    },
+    "half": {
+     "colour": "DriftLog_half.png",
+     "snow": "DriftLog_half_snow.png"
+    },
+    "gone": {
+     "colour": "DriftLog_gone.png"
+    }
+   },
+   "bytesAllStates": 1364496,
+   "bytesOneState": 487320,
+   "blocks": [
+    [
+     -1.8,
+     1.7,
+     -0.25,
+     0.25
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.5
+  },
+  "rockPile": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    88,
+    61
+   ],
+   "pivot": [
+    44,
+    33
+   ],
+   "pivotUnity": [
+    0.5,
+    0.459016
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    352,
+    122
+   ],
+   "states": {
+    "whole": {
+     "colour": "RockPile_whole.png",
+     "snow": "RockPile_whole_snow.png"
+    },
+    "half": {
+     "colour": "RockPile_half.png",
+     "snow": "RockPile_half_snow.png"
+    },
+    "gone": {
+     "colour": "RockPile_gone.png"
+    }
+   },
+   "bytesAllStates": 601216,
+   "bytesOneState": 214720,
+   "blocks": [
+    [
+     -1.35,
+     1.3,
+     -0.75,
+     0.75
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.9
+  },
+  "hayCock": {
+   "squares": [
+    2,
+    2
+   ],
+   "cell": [
+    78,
+    69
+   ],
+   "pivot": [
+    39,
+    44
+   ],
+   "pivotUnity": [
+    0.5,
+    0.362319
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    312,
+    138
+   ],
+   "states": {
+    "whole": {
+     "colour": "HayCock_whole.png",
+     "snow": "HayCock_whole_snow.png"
+    },
+    "half": {
+     "colour": "HayCock_half.png",
+     "snow": "HayCock_half_snow.png"
+    },
+    "gone": {
+     "colour": "HayCock_gone.png"
+    }
+   },
+   "bytesAllStates": 602784,
+   "bytesOneState": 215280,
+   "blocks": [
+    [
+     -0.8,
+     0.8,
+     -0.7,
+     0.7
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 1.2
+  },
+  "hayRake": {
+   "squares": [
+    4,
+    2
+   ],
+   "cell": [
+    112,
+    101
+   ],
+   "pivot": [
+    56,
+    65
+   ],
+   "pivotUnity": [
+    0.5,
+    0.356436
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    448,
+    202
+   ],
+   "states": {
+    "whole": {
+     "colour": "HayRake_whole.png",
+     "snow": "HayRake_whole_snow.png"
+    },
+    "half": {
+     "colour": "HayRake_half.png",
+     "snow": "HayRake_half_snow.png"
+    },
+    "gone": {
+     "colour": "HayRake_gone.png"
+    }
+   },
+   "bytesAllStates": 1266944,
+   "bytesOneState": 452480,
+   "blocks": [
+    [
+     -1.7,
+     1.7,
+     -0.35,
+     0.6
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 1.3
+  },
+  "oldPicket": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    96,
+    86
+   ],
+   "pivot": [
+    48,
+    55
+   ],
+   "pivotUnity": [
+    0.5,
+    0.360465
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    384,
+    172
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldPicket_whole.png",
+     "snow": "OldPicket_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldPicket_half.png",
+     "snow": "OldPicket_half_snow.png"
+    },
+    "gone": {
+     "colour": "OldPicket_gone.png"
+    }
+   },
+   "bytesAllStates": 924672,
+   "bytesOneState": 330240,
+   "blocks": [
+    [
+     -1.45,
+     1.45,
+     -0.12,
+     0.2
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 1.1
+  },
+  "birdBath": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    42,
+    42
+   ],
+   "pivot": [
+    21,
+    29
+   ],
+   "pivotUnity": [
+    0.5,
+    0.309524
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    168,
+    84
+   ],
+   "states": {
+    "whole": {
+     "colour": "BirdBath_whole.png",
+     "snow": "BirdBath_whole_snow.png"
+    },
+    "half": {
+     "colour": "BirdBath_half.png",
+     "snow": "BirdBath_half_snow.png"
+    },
+    "gone": {
+     "colour": "BirdBath_gone.png"
+    }
+   },
+   "bytesAllStates": 197568,
+   "bytesOneState": 70560,
+   "blocks": [
+    [
+     -0.3,
+     0.3,
+     -0.25,
+     0.25
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -0.85
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.9
+  },
+  "doorStep": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    100,
+    67
+   ],
+   "pivot": [
+    50,
+    35
+   ],
+   "pivotUnity": [
+    0.5,
+    0.477612
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    400,
+    134
+   ],
+   "states": {
+    "whole": {
+     "colour": "DoorStep_whole.png",
+     "snow": "DoorStep_whole_snow.png"
+    },
+    "half": {
+     "colour": "DoorStep_half.png",
+     "snow": "DoorStep_half_snow.png"
+    },
+    "gone": {
+     "colour": "DoorStep_gone.png"
+    }
+   },
+   "bytesAllStates": 750400,
+   "bytesOneState": 268000,
+   "blocks": [
+    [
+     -0.95,
+     0.95,
+     -0.4,
+     0.55
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.45
+  },
+  "brickHeap": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    90,
+    65
+   ],
+   "pivot": [
+    45,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.446154
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    360,
+    130
+   ],
+   "states": {
+    "whole": {
+     "colour": "BrickHeap_whole.png",
+     "snow": "BrickHeap_whole_snow.png"
+    },
+    "half": {
+     "colour": "BrickHeap_half.png",
+     "snow": "BrickHeap_half_snow.png"
+    },
+    "gone": {
+     "colour": "BrickHeap_gone.png"
+    }
+   },
+   "bytesAllStates": 655200,
+   "bytesOneState": 234000,
+   "blocks": [
+    [
+     -1.2,
+     1.2,
+     -0.65,
+     0.65
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.75
+  },
+  "wallStub": {
+   "squares": [
+    4,
+    2
+   ],
+   "cell": [
+    120,
+    113
+   ],
+   "pivot": [
+    60,
+    74
+   ],
+   "pivotUnity": [
+    0.5,
+    0.345133
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    480,
+    226
+   ],
+   "states": {
+    "whole": {
+     "colour": "WallStub_whole.png",
+     "snow": "WallStub_whole_snow.png"
+    },
+    "half": {
+     "colour": "WallStub_half.png",
+     "snow": "WallStub_half_snow.png"
+    },
+    "gone": {
+     "colour": "WallStub_gone.png"
+    }
+   },
+   "bytesAllStates": 1518720,
+   "bytesOneState": 542400,
+   "blocks": [
+    [
+     -1.8,
+     1.6,
+     0.3,
+     0.75
+    ],
+    [
+     -1.8,
+     -1.35,
+     -0.8,
+     0.75
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 1.5
+  },
+  "rustRail": {
+   "squares": [
+    6,
+    2
+   ],
+   "cell": [
+    192,
+    128
+   ],
+   "pivot": [
+    96,
+    69
+   ],
+   "pivotUnity": [
+    0.5,
+    0.460938
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    768,
+    256
+   ],
+   "states": {
+    "whole": {
+     "colour": "RustRail_whole.png",
+     "snow": "RustRail_whole_snow.png"
+    },
+    "half": {
+     "colour": "RustRail_half.png",
+     "snow": "RustRail_half_snow.png"
+    },
+    "gone": {
+     "colour": "RustRail_gone.png"
+    }
+   },
+   "bytesAllStates": 2752512,
+   "bytesOneState": 983040,
+   "blocks": [],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.3
+  },
+  "wrack": {
+   "squares": [
+    4,
+    1
+   ],
+   "cell": [
+    128,
+    83
+   ],
+   "pivot": [
+    64,
+    42
+   ],
+   "pivotUnity": [
+    0.5,
+    0.493976
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    512,
+    166
+   ],
+   "states": {
+    "whole": {
+     "colour": "Wrack_whole.png",
+     "snow": "Wrack_whole_snow.png"
+    },
+    "half": {
+     "colour": "Wrack_half.png",
+     "snow": "Wrack_half_snow.png"
+    },
+    "gone": {
+     "colour": "Wrack_gone.png"
+    }
+   },
+   "bytesAllStates": 1189888,
+   "bytesOneState": 424960,
+   "blocks": [],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.25
+  },
+  "oldBoxes": {
+   "squares": [
+    2,
+    2
+   ],
+   "cell": [
+    68,
+    55
+   ],
+   "pivot": [
+    34,
+    33
+   ],
+   "pivotUnity": [
+    0.5,
+    0.4
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    272,
+    110
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldBoxes_whole.png",
+     "snow": "OldBoxes_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldBoxes_half.png",
+     "snow": "OldBoxes_half_snow.png"
+    },
+    "gone": {
+     "colour": "OldBoxes_gone.png"
+    }
+   },
+   "bytesAllStates": 418880,
+   "bytesOneState": 149600,
+   "blocks": [
+    [
+     -0.8,
+     0.8,
+     -0.6,
+     0.6
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.7
+  },
+  "shellHeap": {
+   "squares": [
+    2,
+    2
+   ],
+   "cell": [
+    62,
+    43
+   ],
+   "pivot": [
+    31,
+    23
+   ],
+   "pivotUnity": [
+    0.5,
+    0.465116
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    248,
+    86
+   ],
+   "states": {
+    "whole": {
+     "colour": "ShellHeap_whole.png",
+     "snow": "ShellHeap_whole_snow.png"
+    },
+    "half": {
+     "colour": "ShellHeap_half.png",
+     "snow": "ShellHeap_half_snow.png"
+    },
+    "gone": {
+     "colour": "ShellHeap_gone.png"
+    }
+   },
+   "bytesAllStates": 298592,
+   "bytesOneState": 106640,
+   "blocks": [
+    [
+     -0.8,
+     0.8,
+     -0.6,
+     0.6
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.5
+  },
+  "oldTrough": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    88,
+    69
+   ],
+   "pivot": [
+    44,
+    40
+   ],
+   "pivotUnity": [
+    0.5,
+    0.42029
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    352,
+    138
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldTrough_whole.png",
+     "snow": "OldTrough_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldTrough_half.png",
+     "snow": "OldTrough_half_snow.png"
+    },
+    "gone": {
+     "colour": "OldTrough_gone.png"
+    }
+   },
+   "bytesAllStates": 680064,
+   "bytesOneState": 242880,
+   "blocks": [
+    [
+     -1.2,
+     1.2,
+     -0.35,
+     0.35
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.6
+  },
+  "oldBench": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    54,
+    54
+   ],
+   "pivot": [
+    27,
+    38
+   ],
+   "pivotUnity": [
+    0.5,
+    0.296296
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    216,
+    108
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldBench_whole.png",
+     "snow": "OldBench_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldBench_half.png",
+     "snow": "OldBench_half_snow.png"
+    },
+    "gone": {
+     "colour": "OldBench_gone.png"
+    }
+   },
+   "bytesAllStates": 326592,
+   "bytesOneState": 116640,
+   "blocks": [
+    [
+     -0.8,
+     0.8,
+     -0.25,
+     0.3
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.9
+  },
+  "leafHeap": {
+   "squares": [
+    2,
+    2
+   ],
+   "cell": [
+    72,
+    50
+   ],
+   "pivot": [
+    36,
+    27
+   ],
+   "pivotUnity": [
+    0.5,
+    0.46
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    288,
+    100
+   ],
+   "states": {
+    "whole": {
+     "colour": "LeafHeap_whole.png",
+     "snow": "LeafHeap_whole_snow.png"
+    },
+    "half": {
+     "colour": "LeafHeap_half.png",
+     "snow": "LeafHeap_half_snow.png"
+    },
+    "gone": {
+     "colour": "LeafHeap_gone.png"
+    }
+   },
+   "bytesAllStates": 403200,
+   "bytesOneState": 144000,
+   "blocks": [
+    [
+     -0.8,
+     0.8,
+     -0.6,
+     0.6
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.6
+  },
+  "golfBalls": {
+   "squares": [
+    2,
+    1
+   ],
+   "cell": [
+    54,
+    37
+   ],
+   "pivot": [
+    27,
+    19
+   ],
+   "pivotUnity": [
+    0.5,
+    0.486486
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    216,
+    74
+   ],
+   "states": {
+    "whole": {
+     "colour": "GolfBalls_whole.png",
+     "snow": "GolfBalls_whole_snow.png"
+    },
+    "half": {
+     "colour": "GolfBalls_half.png",
+     "snow": "GolfBalls_half_snow.png"
+    },
+    "gone": {
+     "colour": "GolfBalls_gone.png"
+    }
+   },
+   "bytesAllStates": 223776,
+   "bytesOneState": 79920,
+   "blocks": [],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.12
+  },
+  "oldSleepers": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    84,
+    66
+   ],
+   "pivot": [
+    42,
+    39
+   ],
+   "pivotUnity": [
+    0.5,
+    0.409091
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    336,
+    132
+   ],
+   "states": {
+    "whole": {
+     "colour": "OldSleepers_whole.png",
+     "snow": "OldSleepers_whole_snow.png"
+    },
+    "half": {
+     "colour": "OldSleepers_half.png",
+     "snow": "OldSleepers_half_snow.png"
+    },
+    "gone": {
+     "colour": "OldSleepers_gone.png"
+    }
+   },
+   "bytesAllStates": 620928,
+   "bytesOneState": 221760,
+   "blocks": [
+    [
+     -1.3,
+     1.3,
+     -0.45,
+     0.45
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.6
+  },
+  "ironScrap": {
+   "squares": [
+    2,
+    2
+   ],
+   "cell": [
+    62,
+    55
+   ],
+   "pivot": [
+    31,
+    35
+   ],
+   "pivotUnity": [
+    0.5,
+    0.363636
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    248,
+    110
+   ],
+   "states": {
+    "whole": {
+     "colour": "IronScrap_whole.png",
+     "snow": "IronScrap_whole_snow.png"
+    },
+    "half": {
+     "colour": "IronScrap_half.png",
+     "snow": "IronScrap_half_snow.png"
+    },
+    "gone": {
+     "colour": "IronScrap_gone.png"
+    }
+   },
+   "bytesAllStates": 381920,
+   "bytesOneState": 136400,
+   "blocks": [
+    [
+     -0.8,
+     0.8,
+     -0.6,
+     0.6
+    ]
+   ],
+   "stand": {
+    "stand": {
+     "at": [
+      0,
+      -1.35
+     ],
+     "face": "n"
+    }
+   },
+   "hand": null,
+   "height": 0.9
+  },
+  "dockBayDeep": {
+   "squares": [
+    5,
+    4
+   ],
+   "cell": [
+    170,
+    442
+   ],
+   "pivot": [
+    85,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    0.873303
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    680,
+    884
+   ],
+   "states": {
+    "deep3": {
+     "colour": "DockBayDeep_deep3.png",
+     "snow": "DockBayDeep_deep3_snow.png"
+    },
+    "deep4": {
+     "colour": "DockBayDeep_deep4.png",
+     "snow": "DockBayDeep_deep4_snow.png"
+    }
+   },
+   "bytesAllStates": 6011200,
+   "bytesOneState": 3005600,
+   "blocks": [
+    [
+     -1.5,
+     -1.3,
+     -2,
+     2
+    ],
+    [
+     1.3,
+     1.5,
+     -2,
+     2
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 0.5
+  },
+  "dockEndDeep": {
+   "squares": [
+    5,
+    4
+   ],
+   "cell": [
+    202,
+    467
+   ],
+   "pivot": [
+    101,
+    71
+   ],
+   "pivotUnity": [
+    0.5,
+    0.847966
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    808,
+    934
+   ],
+   "states": {
+    "deep3": {
+     "colour": "DockEndDeep_deep3.png",
+     "snow": "DockEndDeep_deep3_snow.png"
+    },
+    "deep4": {
+     "colour": "DockEndDeep_deep4.png",
+     "snow": "DockEndDeep_deep4_snow.png"
+    }
+   },
+   "bytesAllStates": 7546720,
+   "bytesOneState": 3773360,
+   "blocks": [
+    [
+     -1.5,
+     -1.3,
+     -2,
+     2
+    ],
+    [
+     1.3,
+     1.5,
+     -2,
+     2
+    ],
+    [
+     -1.5,
+     1.5,
+     1.82,
+     2
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 0.5
+  },
+  "dockOne": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    98,
+    73
+   ],
+   "pivot": [
+    49,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.506849
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    392,
+    146
+   ],
+   "states": {
+    "only": {
+     "colour": "DockOne.png",
+     "snow": "DockOne_snow.png"
+    }
+   },
+   "bytesAllStates": 286160,
+   "bytesOneState": 286160,
+   "blocks": [
+    [
+     -1.5,
+     -1.3,
+     -0.5,
+     0.5
+    ],
+    [
+     1.3,
+     1.5,
+     -0.5,
+     0.5
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 0.3
+  },
+  "pierStair": {
+   "squares": [
+    3,
+    3
+   ],
+   "cell": [
+    136,
+    188
+   ],
+   "pivot": [
+    68,
+    133
+   ],
+   "pivotUnity": [
+    0.5,
+    0.292553
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    544,
+    376
+   ],
+   "states": {
+    "only": {
+     "colour": "PierStair.png",
+     "snow": "PierStair_snow.png"
+    }
+   },
+   "bytesAllStates": 1022720,
+   "bytesOneState": 1022720,
+   "blocks": [
+    [
+     -1.5,
+     -1.3,
+     -1.5,
+     1.5
+    ],
+    [
+     1.3,
+     1.5,
+     -1.5,
+     1.5
+    ]
+   ],
+   "stand": {
+    "down": {
+     "at": [
+      0,
+      -1.9
+     ],
+     "face": "n"
+    },
+    "up": {
+     "at": [
+      0,
+      1.9
+     ],
+     "face": "s"
+    }
+   },
+   "hand": null,
+   "height": 3.8
+  },
+  "bankStone": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    98,
+    88
+   ],
+   "pivot": [
+    49,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    0.363636
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    392,
+    176
+   ],
+   "states": {
+    "low": {
+     "colour": "BankStone_low.png",
+     "snow": "BankStone_low_snow.png"
+    },
+    "high": {
+     "colour": "BankStone_high.png",
+     "snow": "BankStone_high_snow.png"
+    }
+   },
+   "bytesAllStates": 689920,
+   "bytesOneState": 344960,
+   "blocks": [
+    [
+     -1.5,
+     1.5,
+     -0.35,
+     0.35
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankOneStone": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    46,
+    52
+   ],
+   "pivot": [
+    23,
+    39
+   ],
+   "pivotUnity": [
+    0.5,
+    0.25
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    184,
+    104
+   ],
+   "states": {
+    "low": {
+     "colour": "BankOneStone_low.png",
+     "snow": "BankOneStone_low_snow.png"
+    },
+    "high": {
+     "colour": "BankOneStone_high.png",
+     "snow": "BankOneStone_high_snow.png"
+    }
+   },
+   "bytesAllStates": 191360,
+   "bytesOneState": 95680,
+   "blocks": [
+    [
+     -0.5,
+     0.5,
+     -0.35,
+     0.35
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankEndStone": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    98,
+    87
+   ],
+   "pivot": [
+    49,
+    55
+   ],
+   "pivotUnity": [
+    0.5,
+    0.367816
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    392,
+    174
+   ],
+   "states": {
+    "low": {
+     "colour": "BankEndStone_low.png",
+     "snow": "BankEndStone_low_snow.png"
+    },
+    "high": {
+     "colour": "BankEndStone_high.png",
+     "snow": "BankEndStone_high_snow.png"
+    },
+    "lowLeft": {
+     "colour": "BankEndStone_lowLeft.png",
+     "snow": "BankEndStone_lowLeft_snow.png"
+    },
+    "highLeft": {
+     "colour": "BankEndStone_highLeft.png",
+     "snow": "BankEndStone_highLeft_snow.png"
+    }
+   },
+   "bytesAllStates": 1364160,
+   "bytesOneState": 341040,
+   "blocks": [
+    [
+     -1.5,
+     1.5,
+     -0.35,
+     0.35
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankCornerStone": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    46,
+    52
+   ],
+   "pivot": [
+    23,
+    39
+   ],
+   "pivotUnity": [
+    0.5,
+    0.25
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    184,
+    104
+   ],
+   "states": {
+    "low": {
+     "colour": "BankCornerStone_low.png",
+     "snow": "BankCornerStone_low_snow.png"
+    },
+    "high": {
+     "colour": "BankCornerStone_high.png",
+     "snow": "BankCornerStone_high_snow.png"
+    }
+   },
+   "bytesAllStates": 191360,
+   "bytesOneState": 95680,
+   "blocks": [
+    [
+     -0.5,
+     0.35,
+     -0.35,
+     0.5
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankStepStone": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    116,
+    96
+   ],
+   "pivot": [
+    58,
+    61
+   ],
+   "pivotUnity": [
+    0.5,
+    0.364583
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    464,
+    192
+   ],
+   "states": {
+    "low": {
+     "colour": "BankStepStone_low.png",
+     "snow": "BankStepStone_low_snow.png"
+    },
+    "high": {
+     "colour": "BankStepStone_high.png",
+     "snow": "BankStepStone_high_snow.png"
+    }
+   },
+   "bytesAllStates": 890880,
+   "bytesOneState": 445440,
+   "blocks": [
+    [
+     -1.5,
+     -0.7,
+     0.15,
+     0.85
+    ],
+    [
+     0.7,
+     1.5,
+     0.15,
+     0.85
+    ]
+   ],
+   "stand": {
+    "up": {
+     "at": [
+      0,
+      -1.3
+     ],
+     "face": "n"
+    },
+    "down": {
+     "at": [
+      0,
+      1.3
+     ],
+     "face": "s"
+    }
+   },
+   "hand": null,
+   "height": 1.1
+  },
+  "bankTimber": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    98,
+    88
+   ],
+   "pivot": [
+    49,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    0.363636
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    392,
+    176
+   ],
+   "states": {
+    "low": {
+     "colour": "BankTimber_low.png",
+     "snow": "BankTimber_low_snow.png"
+    },
+    "high": {
+     "colour": "BankTimber_high.png",
+     "snow": "BankTimber_high_snow.png"
+    }
+   },
+   "bytesAllStates": 689920,
+   "bytesOneState": 344960,
+   "blocks": [
+    [
+     -1.5,
+     1.5,
+     -0.35,
+     0.35
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankOneTimber": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    46,
+    50
+   ],
+   "pivot": [
+    23,
+    39
+   ],
+   "pivotUnity": [
+    0.5,
+    0.22
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    184,
+    100
+   ],
+   "states": {
+    "low": {
+     "colour": "BankOneTimber_low.png",
+     "snow": "BankOneTimber_low_snow.png"
+    },
+    "high": {
+     "colour": "BankOneTimber_high.png",
+     "snow": "BankOneTimber_high_snow.png"
+    }
+   },
+   "bytesAllStates": 184000,
+   "bytesOneState": 92000,
+   "blocks": [
+    [
+     -0.5,
+     0.5,
+     -0.35,
+     0.35
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankEndTimber": {
+   "squares": [
+    3,
+    1
+   ],
+   "cell": [
+    98,
+    88
+   ],
+   "pivot": [
+    49,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    0.363636
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    392,
+    176
+   ],
+   "states": {
+    "low": {
+     "colour": "BankEndTimber_low.png",
+     "snow": "BankEndTimber_low_snow.png"
+    },
+    "high": {
+     "colour": "BankEndTimber_high.png",
+     "snow": "BankEndTimber_high_snow.png"
+    },
+    "lowLeft": {
+     "colour": "BankEndTimber_lowLeft.png",
+     "snow": "BankEndTimber_lowLeft_snow.png"
+    },
+    "highLeft": {
+     "colour": "BankEndTimber_highLeft.png",
+     "snow": "BankEndTimber_highLeft_snow.png"
+    }
+   },
+   "bytesAllStates": 1379840,
+   "bytesOneState": 344960,
+   "blocks": [
+    [
+     -1.5,
+     1.5,
+     -0.35,
+     0.35
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankCornerTimber": {
+   "squares": [
+    1,
+    1
+   ],
+   "cell": [
+    46,
+    52
+   ],
+   "pivot": [
+    23,
+    39
+   ],
+   "pivotUnity": [
+    0.5,
+    0.25
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    184,
+    104
+   ],
+   "states": {
+    "low": {
+     "colour": "BankCornerTimber_low.png",
+     "snow": "BankCornerTimber_low_snow.png"
+    },
+    "high": {
+     "colour": "BankCornerTimber_high.png",
+     "snow": "BankCornerTimber_high_snow.png"
+    }
+   },
+   "bytesAllStates": 191360,
+   "bytesOneState": 95680,
+   "blocks": [
+    [
+     -0.5,
+     0.35,
+     -0.35,
+     0.5
+    ]
+   ],
+   "stand": {},
+   "hand": null,
+   "height": 1.1
+  },
+  "bankStepTimber": {
+   "squares": [
+    3,
+    2
+   ],
+   "cell": [
+    116,
+    93
+   ],
+   "pivot": [
+    58,
+    61
+   ],
+   "pivotUnity": [
+    0.5,
+    0.344086
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    464,
+    186
+   ],
+   "states": {
+    "low": {
+     "colour": "BankStepTimber_low.png",
+     "snow": "BankStepTimber_low_snow.png"
+    },
+    "high": {
+     "colour": "BankStepTimber_high.png",
+     "snow": "BankStepTimber_high_snow.png"
+    }
+   },
+   "bytesAllStates": 863040,
+   "bytesOneState": 431520,
+   "blocks": [
+    [
+     -1.5,
+     -0.7,
+     0.15,
+     0.85
+    ],
+    [
+     0.7,
+     1.5,
+     0.15,
+     0.85
+    ]
+   ],
+   "stand": {
+    "up": {
+     "at": [
+      0,
+      -1.3
+     ],
+     "face": "n"
+    },
+    "down": {
+     "at": [
+      0,
+      1.3
+     ],
+     "face": "s"
+    }
+   },
+   "hand": null,
+   "height": 1.1
+  },
+  "driveStraight": {
+   "squares": [
+    3,
+    3
+   ],
+   "flat": "lies on the ground, under everything; a road lies over it",
+   "cell": [
+    140,
+    92
+   ],
+   "pivot": [
+    70,
+    46
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    560,
+    184
+   ],
+   "states": {
+    "only": {
+     "colour": "DriveStraight.png"
+    }
+   },
+   "bytesAllStates": 412160,
+   "bytesOneState": 412160
+  },
+  "driveShort": {
+   "squares": [
+    3,
+    1
+   ],
+   "flat": "lies on the ground, under everything; a road lies over it",
+   "cell": [
+    100,
+    66
+   ],
+   "pivot": [
+    50,
+    33
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    400,
+    132
+   ],
+   "states": {
+    "only": {
+     "colour": "DriveShort.png"
+    }
+   },
+   "bytesAllStates": 211200,
+   "bytesOneState": 211200
+  },
+  "driveBend": {
+   "squares": [
+    9,
+    9
+   ],
+   "flat": "lies on the ground, under everything; a road lies over it",
+   "cell": [
+    412,
+    266
+   ],
+   "pivot": [
+    206,
+    133
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    1648,
+    532
+   ],
+   "states": {
+    "only": {
+     "colour": "DriveBend.png"
+    }
+   },
+   "bytesAllStates": 3506944,
+   "bytesOneState": 3506944
+  },
+  "driveMouth": {
+   "squares": [
+    7,
+    3
+   ],
+   "flat": "lies on the ground, under everything; a road lies over it",
+   "cell": [
+    232,
+    150
+   ],
+   "pivot": [
+    116,
+    75
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    928,
+    300
+   ],
+   "states": {
+    "only": {
+     "colour": "DriveMouth.png"
+    }
+   },
+   "bytesAllStates": 1113600,
+   "bytesOneState": 1113600
+  },
+  "driveEnd": {
+   "squares": [
+    3,
+    3
+   ],
+   "flat": "lies on the ground, under everything; a road lies over it",
+   "cell": [
+    140,
+    92
+   ],
+   "pivot": [
+    70,
+    46
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    560,
+    184
+   ],
+   "states": {
+    "only": {
+     "colour": "DriveEnd.png"
+    }
+   },
+   "bytesAllStates": 412160,
+   "bytesOneState": 412160
+  },
+  "parkSquare": {
+   "squares": [
+    3,
+    5
+   ],
+   "flat": "lies on the ground, under everything; a road lies over it",
+   "cell": [
+    186,
+    122
+   ],
+   "pivot": [
+    93,
+    61
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "columns": 4,
+   "headings": 8,
+   "sheet": [
+    744,
+    244
+   ],
+   "states": {
+    "only": {
+     "colour": "ParkSquare.png"
+    }
+   },
+   "bytesAllStates": 726144,
+   "bytesOneState": 726144
+  }
+ }
+}
