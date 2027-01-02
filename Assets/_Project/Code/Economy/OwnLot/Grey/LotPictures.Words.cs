@@ -3,6 +3,7 @@ using System;
 using HiddenHarbours.Core;
 using HiddenHarbours.Economy.Factory;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace HiddenHarbours.Economy.OwnLot
 {
@@ -108,6 +109,7 @@ namespace HiddenHarbours.Economy.OwnLot
         /// <summary>Keeps a picture of the whole place without its words: first as it was given, later as it is.</summary>
         internal void Photograph(bool first)
         {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;   // nothing can be drawn on such a machine
             RenderTexture page = first ? _then : _now;
             if (page == null)
             {

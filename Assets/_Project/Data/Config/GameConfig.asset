@@ -1201,6 +1201,7 @@ MonoBehaviour:
   HeldFishHandSwapDepthMeters: 0.05
   HeldRodGripToleranceMetres: 0.02
   MeshHandToolInHand: 1
+  CamperLotInGame: 0
   MeshPailInHand: 1
   HeldShovelShaftHandToleranceMetres: 0.06
   HeldShovelGroundToleranceMetres: 0.1
