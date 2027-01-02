@@ -338,10 +338,47 @@ namespace HiddenHarbours.Tests.EditMode
                                   new[] { "GullFlock", "SpriteRenderer", "SpriteShadow" });
             // Carried props are child sprites with nothing a trigger can feel. Check their creator too.
             AssertNothingPhysical(new[] { "World/Routines/VillagerRoutine.cs" }, new[] { "NpcChoreographyProps" });
-            AssertNothingPhysical(new[] { "World/Routines/NpcChoreographyProps.cs" }, new[] { "SpriteRenderer" });
+            AssertNothingPhysical(new[] { "World/Routines/NpcChoreographyProps.cs" }, new[] { "SpriteRenderer", "GroundSolid" });
+            // A work table or a barrel is solid ground to a walker (GroundSolid), on the thing itself and never on the
+            // person. A door fires for a collider with a body behind it, and this one has none; it is given only to what
+            // stays where it stands; and where it stands is the island's length from the door.
+            string solid = CodeOf("World/Routines/GroundSolid.cs");
+            Assert.That(Added(solid), Is.EqualTo(new[] { "BoxCollider2D" }), "a solid thing is one box and nothing else");
+            Assert.That(Regex.IsMatch(solid, @"Rigidbody|isTrigger|\.position|\.parent"), Is.False, "a solid thing has no body, is no trigger and never moves");
+            Assert.That(CodeOf("World/Routines/NpcChoreographyProps.cs"), Does.Contain("Props[p].Stays ? acted.Props[p].SolidMetres : Vector2.zero"),
+                "what a villager carries is never solid");
+            AssertTheSolidThingsStandFarFromTheDoor();
             AssertNothingPhysical(new[] { "World/Routines/RoutineLanes.cs" }, new string[0]);
             Assert.That(Added(CodeOf("Art/GullFlock.cs")), Has.Member("SpriteRenderer"),
                 "control: the scan reads the flock's own AddComponent calls");
+        }
+
+        static void AssertTheSolidThingsStandFarFromTheDoor()
+        {
+            string island = File.ReadAllText(StPetersLayerRefresh.ScenePath).Replace("\r\n", "\n");
+            int found = 0;
+            foreach (string meta in Directory.GetFiles(Path.Combine("Assets", "_Project", "Data", "NPCs", "Activities"), "*.asset.meta"))
+            {
+                string work = File.ReadAllText(meta.Substring(0, meta.Length - ".meta".Length));
+                if (!Regex.IsMatch(work, @"SolidMetres: \{x: (?!0[,}])")) continue;
+                string guid = Regex.Match(File.ReadAllText(meta), @"guid: ([0-9a-f]{32})").Groups[1].Value;
+                foreach (string day in Directory.GetFiles(Path.Combine("Assets", "_Project", "Data", "Routines"), "*.asset"))
+                {
+                    string routine = File.ReadAllText(day).Replace("\r\n", "\n");
+                    if (!routine.Contains("\n  RegionId: region.st_peters\n")) continue;
+                    foreach (Match at in Regex.Matches(routine, @"StationId: (\S+)(?:(?!StationId:)[\s\S])*?Doing: \{[^}]*guid: " + guid))
+                    {
+                        string station = at.Groups[1].Value;
+                        Match place = Regex.Match(island, @"Id: " + Regex.Escape(station) + @"\n\s+Position: \{x: ([-\d.]+), y: ([-\d.]+)");
+                        Assert.That(place.Success, Is.True, $"the island places {station}");
+                        var ground = new Vector2(ParseFloat(place.Groups[1].Value), ParseFloat(place.Groups[2].Value));
+                        found++;
+                        TestContext.WriteLine($"{Path.GetFileName(day)} works at {station}, {At2(ground)}, {Shown(GapTo(TheDoor, ground))} m from the door");
+                        Assert.That(GapTo(TheDoor, ground), Is.GreaterThanOrEqualTo(FarFromTheDoor), $"{station} holds solid things by the crossing door");
+                    }
+                }
+            }
+            Assert.That(found, Is.GreaterThan(0), "control: the scan finds the splitting table");
         }
 
         // ---- helpers: the scene ----------------------------------------------------------------------------------

@@ -29,8 +29,8 @@ MonoBehaviour:
   RegionId: region.st_peters
   StationId: station.st_peters.wharf_stage_b
   RadiusMetres: 3
-  EarliestHour: 10.5833
-  LatestHour: 14.75
+  EarliestHour: 13
+  LatestHour: 14.7
   When:
     Days: 0
     Seasons: 0

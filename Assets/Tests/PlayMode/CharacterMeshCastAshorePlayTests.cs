@@ -618,6 +618,12 @@ namespace HiddenHarbours.Tests.PlayMode
         /// turn, or a beach outing's work) rather than the clip her gait maps to.</summary>
         private static bool AtAStationClip(IsoCharacterSprite villager)
         {
+            // Work that plays a clip now and then, with rests between: whether it plays one this instant is the moment's
+            // luck, and a villager taken for a plain stander in a rest would show the next clip at every held speed.
+            if (villager.TryGetComponent(out VillagerRoutine routine) && routine.Today != null && !routine.Pose.Walking
+                && routine.Pose.BlockIndex >= 0 && routine.IsLiving && Shows(villager)
+                && routine.Today.DoingAt(routine.Pose.BlockIndex) is NpcStandingActivityDef { Rotation: not null }
+                    or NpcBarKeeperActivityDef or NpcChoreographyActivityDef) return true;
             if (!villager.TryGetComponent(out NpcFigureStand stand)) return false;
             if (stand.TryGetFigureWork(out string work, out _) && !string.IsNullOrEmpty(work)) return true;
             return stand.TryGetFigureBeat(out string beat, out _, out _, out _) && !string.IsNullOrEmpty(beat);

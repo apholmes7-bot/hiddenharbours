@@ -130,7 +130,7 @@ namespace HiddenHarbours.World
                  "ground still decides what it is drawn in front of.")]
         [Min(0f)] public float RestsAboveGroundMetres;
 
-        [Tooltip("The ground it takes up (metres across, metres deep), which nobody walks through. Zero = none.")]
+        [Tooltip("The ground it takes up (metres across, metres deep), which nobody walks through. Only for a thing that Stays. Zero = none.")]
         public Vector2 SolidMetres;
     }
 

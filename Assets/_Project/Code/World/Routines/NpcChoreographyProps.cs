@@ -160,13 +160,12 @@ namespace HiddenHarbours.World
 
         private static void MakeSolid(SpriteRenderer picture, Vector2 size)
         {
-            bool has = picture.TryGetComponent(out BoxCollider2D box);
-            bool wanted = size.x > 0f && size.y > 0f;
-            if (!has && !wanted) return;
-            if (!has) box = picture.gameObject.AddComponent<BoxCollider2D>();
-            box.enabled = wanted;
-            box.offset = Vector2.zero;
-            if (wanted) box.size = size;
+            if (!picture.TryGetComponent(out GroundSolid solid))
+            {
+                if (size == Vector2.zero) return;
+                solid = picture.gameObject.AddComponent<GroundSolid>();
+            }
+            solid.Take(size);
         }
 
         private void Rebuild(RoutinePlan plan)
@@ -183,7 +182,7 @@ namespace HiddenHarbours.World
                     string id = acted.Props[p].Id;
                     if (string.IsNullOrEmpty(id) || _ids.Contains(id)) continue;
                     _ids.Add(id);
-                    _solids.Add(acted.Props[p].SolidMetres);
+                    _solids.Add(acted.Props[p].Stays ? acted.Props[p].SolidMetres : Vector2.zero);   // never what she carries
                     _hands ??= CarriedByHand.For(this, _carrierSprite, acted.HandOverSeconds, acted.HandOverReachMetres);
                 }
             }
