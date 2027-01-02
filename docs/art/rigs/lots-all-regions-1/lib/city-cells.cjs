@@ -1,0 +1,10 @@
+'use strict';
+/* city-cells.cjs: what the city's own plan (docs/art/rigs/main-port-city-kit) sets on the shore across from Point Landing, in its evening picture. Each cell is
+   drawn once and kept in the system's temp folder.   node lib/city-cells.cjs 0/4   draws the first of four shares, so that four can run at once */
+const fs = require('fs'), os = require('os'), path = require('path'), DIR = path.join(os.tmpdir(), 'hh-lot-city'), FROM = [-420, 98];
+const plan = () => { const R = require('../../main-port-city-kit/scene/plan.cjs').region; return [...R.items, ...R.water].map(i => ({ c: i.eve || i.c, x: i.x + FROM[0], y: FROM[1] - i.y })); };
+const within = (V) => plan().filter(i => Math.abs(i.x - V.c[0]) < V.w / 2 + 8 && i.y < V.c[1] + V.h / 2 + 2 && i.y > V.c[1] - V.h / 2 - 14);
+function cell(c) { const f = path.join(DIR, c + '.bin'); if (!fs.existsSync(f)) { fs.mkdirSync(DIR, { recursive: true }); const q = require('../../main-port-city-kit/scene/scene.cjs').draw(c), h = Buffer.from(JSON.stringify({ w: q.w, h: q.h, px: q.px, py: q.front != null ? q.front : q.py, lamps: (q.lamps || []).map(l => [l.x - q.px, l.y - q.py, l.kind]) })), n = Buffer.alloc(4); n.writeUInt32LE(h.length); const d = Buffer.from(q.dusk); for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) d[i + k] = Math.min(255, Math.round(d[i + k] * 0.74 + (q.glow && q.glow[i + 3] ? q.glow[i + k] : 0))); fs.writeFileSync(f + process.pid, Buffer.concat([n, h, d])); fs.renameSync(f + process.pid, f); } const b = fs.readFileSync(f), n = b.readUInt32LE(0); return Object.assign(JSON.parse(b.subarray(4, 4 + n)), { rgba: new Uint8Array(b.subarray(4 + n)) }); }
+const VIEW = { c: [-380, -194], w: 150, h: 180 };
+module.exports = { within, cell, VIEW };
+if (require.main === module) { const [i, n] = (process.argv[2] || '0/1').split('/').map(Number), t = Date.now(); for (const c of [...new Set(within(VIEW).map(q => q.c))].sort().filter((_, k) => k % n === i)) { if (Date.now() - t > 50000) { console.log('more to draw: run again'); break; } cell(c); } console.log('share', i, Math.round((Date.now() - t) / 1000) + ' s'); }

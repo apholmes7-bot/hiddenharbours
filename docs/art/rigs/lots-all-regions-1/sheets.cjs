@@ -10,5 +10,5 @@ const LOTSHEETS = { '01-four-lots-as-you-find-them': ONE,
 const SHEETS = {};
 for (const [name, L] of Object.entries(LOTSHEETS)) SHEETS[name] = (only) => { const D = L.filter(q => !only || q[0].includes(only)).map(q => [q, ALL.find(s => s.key === q[0]).draw()]); if (only) { if (D[0]) save(path.join(require('os').tmpdir(), 'hh-lot-' + only + '.png'), D[0][1]); return null; }
   const sh = SC.sheet(1600, D.reduce((a, [, v]) => a + v.h + 72, 0), BG); let y = 0; for (const [q, v] of D) { SC.text(sh, q[1], 20, y + 16, '#f2ecd4', 8); SC.blit(sh, v, 0, y + 72); if (q[2]) { const s = S2.up2(K.sprite('sign_' + q[2], {}, 4), 4), a = SC.sheet(s.w + 24, s.h + 24, '#f2ecd4'); SC.blit(a, SC.sheet(s.w + 16, s.h + 16, '#4f6a3a'), 4, 4); SC.blit(a, s, 12, 12); SC.blit(sh, a, q[3], y + 72 + q[4]); } y += v.h + 72; } return sh; };
-try { Object.assign(SHEETS, require('./lib/more-sheets.cjs')); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
+Object.assign(SHEETS, require('./lib/more-sheets.cjs'), require('./lib/keys.cjs'));
 for (const k of Object.keys(SHEETS)) if (!process.argv[2] || k.includes(process.argv[2])) { const s = SHEETS[k](process.argv[3]); if (s) save(path.join(__dirname, 'review', k + '.png'), s); }

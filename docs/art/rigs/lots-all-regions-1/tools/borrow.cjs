@@ -1,0 +1,11 @@
+'use strict';
+/* borrow.cjs: makes data/buildings/ from the drafts of pull requests 2043, 2044 and 2045, so that the key scenes can be drawn without them.
+   node tools/borrow.cjs <folder with docs/art/rigs/building-maker-1 and docs/art/rigs/working-floor-1 unpacked from those branches> */
+const fs = require('fs'), path = require('path'), H = require('../../st-peters-village-1/lib/host.cjs'), from = path.resolve(process.argv[2], 'docs/art/rigs'), OUT = path.join(__dirname, '../data/buildings'), M = {};
+const save = (n, s, what) => { fs.writeFileSync(path.join(OUT, n + '.png'), H.png(s.w, s.h, s.rgba)); M[n] = { w: s.w, h: s.h, px: s.px, py: s.py, from: what }; }, LISTS = require('./buildings.json');
+const BM = require(path.join(from, 'building-maker-1/buildingMaker.js'));
+for (const [n, q] of Object.entries(LISTS)) { const p = BM.pictures(q.list, 4), what = 'the building maker, pull request 2045'; if (p.problems && p.problems.length) throw new Error(n + ': ' + p.problems); save(n, { w: p.w, h: p.h, px: Math.round(p.px), py: Math.round(p.py), rgba: p.whole }, what); save(n + '_light', { w: p.w, h: p.h, px: Math.round(p.px), py: Math.round(p.py), rgba: p.night }, what); }
+const W = path.join(from, 'working-floor-1'), J = JSON.parse(fs.readFileSync(path.join(W, 'data/building_plant16.json'), 'utf8'));
+/* the Plant as it stands with its roof on and its goods doors open: the draft's own layers, laid in the draft's own order */
+{ const F = J.pictures.S ? J.pictures.S.files : J.pictures.files, L = ['floor', 'far', 'front', 'near', 'open', 'roof'], up = {}, B = L.map(l => { const q = F[l], p = H.unpng(fs.readFileSync(path.join(W, q.file)), q.file); return { l, p, x: -q.pivot.x, y: -q.pivot.y + (up[l] || 0) }; }), x0 = Math.min(...B.map(b => b.x)), y0 = Math.min(...B.map(b => b.y)), w = Math.max(...B.map(b => b.x + b.p.w)) - x0, h = Math.max(...B.map(b => b.y + b.p.h)) - y0, o = new Uint8Array(w * h * 4); for (const b of B) for (let y = 0; y < b.p.h; y++) for (let x = 0; x < b.p.w; x++) { const i = (y * b.p.w + x) * 4; if (b.p.rgba[i + 3]) o.set(b.p.rgba.subarray(i, i + 4), ((y + b.y - y0) * w + x + b.x - x0) * 4); } save('plant', { w, h, px: -x0, py: -y0, rgba: o }, 'the working floor, pull request 2043'); }
+fs.writeFileSync(path.join(OUT, 'buildings.json'), JSON.stringify(M, null, 1) + '\n');

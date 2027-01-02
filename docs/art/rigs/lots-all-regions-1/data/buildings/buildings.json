@@ -1,0 +1,37 @@
+{
+ "shop": {
+  "w": 320,
+  "h": 313,
+  "px": 160,
+  "py": 229,
+  "from": "the building maker, pull request 2045"
+ },
+ "shop_light": {
+  "w": 320,
+  "h": 313,
+  "px": 160,
+  "py": 229,
+  "from": "the building maker, pull request 2045"
+ },
+ "home": {
+  "w": 320,
+  "h": 295,
+  "px": 160,
+  "py": 213,
+  "from": "the building maker, pull request 2045"
+ },
+ "home_light": {
+  "w": 320,
+  "h": 295,
+  "px": 160,
+  "py": 213,
+  "from": "the building maker, pull request 2045"
+ },
+ "plant": {
+  "w": 552,
+  "h": 367,
+  "px": 276,
+  "py": 222,
+  "from": "the working floor, pull request 2043"
+ }
+}
