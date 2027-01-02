@@ -174,6 +174,9 @@ namespace HiddenHarbours.Tests.RigBaking
             var kit = new Dictionary<string, string>(StringComparer.Ordinal);   // guid -> asset path
             foreach (var (asset, guid) in KitMetas(CliffCatalog.BakeRoot).Values)
                 if (guid != null && File.Exists(Full(asset))) kit[guid] = asset;
+            // The faces the other regions keep from before the coast of St Peters was drawn again.
+            foreach (string meta in Directory.GetFiles(Full(HiddenHarbours.Art.Editor.TerrainArrayAssets.ShoreV1Dir + "/Faces"), "*.png.meta"))
+                if (File.Exists(meta.Substring(0, meta.Length - 5))) kit[CliffBaker.MetaGuid(meta)] = Repo(meta.Substring(0, meta.Length - 5));
 
             IEnumerable<string> sources = Directory.GetFiles(Full("Assets"), "*.unity", SearchOption.AllDirectories)
                 .Concat(Directory.GetFiles(Full("Assets"), "*.prefab", SearchOption.AllDirectories))

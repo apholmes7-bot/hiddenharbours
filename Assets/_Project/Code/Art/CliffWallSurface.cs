@@ -310,6 +310,9 @@ namespace HiddenHarbours.Art
         private static readonly int IdButtress = Shader.PropertyToID("_Buttress");
         private static readonly int IdButtressB = Shader.PropertyToID("_ButtressB");
         private static readonly int IdTide = Shader.PropertyToID("_Tide");
+        private static readonly int IdSkinLine = Shader.PropertyToID("_SkinLine");
+        private static readonly int IdSkinTeeth = Shader.PropertyToID("_SkinTeeth");
+        private static readonly int IdSolidEdge = Shader.PropertyToID("_SolidEdge");
         private static readonly int IdLedge = Shader.PropertyToID("_Ledge");
         private static readonly int IdLedgeB = Shader.PropertyToID("_LedgeB");
         private static readonly int IdGrowth = Shader.PropertyToID("_Growth");
@@ -655,6 +658,7 @@ namespace HiddenHarbours.Art
             {
                 reach = CliffWallGeometry.RunReachOf(brows, drops, me);
                 columns.Keep = KeepFor(columns, reach);
+                StopAtPieces(columns, reach, _mix != null ? CliffWallGeometry.StopsOf(brows, me, _mix.WallStops) : CliffWallGeometry.NoStops);
                 // The mapping is decided along the run (CliffJagMath.PlanarInRun): one wall, one mapping.
                 _runFacing = new CliffRun(brows, i => CliffJagMath.MeanFacing(
                     BuildSamples(run[i]._browPlan, run[i]._toePlan, run[i]._dropMetres, run[i]._toeElevations)));
@@ -694,12 +698,10 @@ namespace HiddenHarbours.Art
             // Where the region's mix names a turf lip, that generated strip is the clifftop's edge and the kit's
             // brow strip is not drawn (owner 11 26: the brow strip stretched its grass and mixed texel sizes).
             // A wall not laid on the screen grid (a stepped, sheared wall) hangs its own strip where the mix names one.
-            CliffTurfLipDef lip = _mix == null ? null
-                : !_planarFace && _mix.ShearedTurfLip != null && _mix.ShearedTurfLip.IsDrawable ? _mix.ShearedTurfLip
-                : _mix.TurfLip;
-            if (lip != null && lip.IsDrawable) BuildTurfLip(columns, lip);
+            CliffTurfLipDef lip = LipNow();
+            if (lip != null) BuildTurfLip(columns, lip, _alongOffsetMetres, TurfLipChildName, LipPastJoins(run, brows, drops, reach, columns, lip, occluders));
             else if (_browDecal != null) BuildDecal(columns, _browDecal, brow: true, BrowChildName);
-            if (_toeDecal != null) BuildDecal(columns, _toeDecal, brow: false, ToeChildName);
+            if (ToeStripNow() != null) BuildDecal(columns, _toeDecal, brow: false, ToeChildName);
 
             if (run != null) BuildJoins(run, reach, samples, columns, rows, occluders);
         }
@@ -887,6 +889,41 @@ namespace HiddenHarbours.Art
             return keep;
         }
 
+        /// <summary>
+        /// A run that stops where another piece stands on its end (<see cref="CliffFaceMixDef.WallStops"/>): full height
+        /// up to the stop, no taper and no fade, and nothing of the face past it. The last column drawn is the first one
+        /// past the stop, so the piece's edge laps the wall's.
+        /// </summary>
+        public static void StopAtPieces(CliffWallColumns columns, CliffWallGeometry.RunReach reach, CliffWallGeometry.RunStops stops)
+        {
+            bool atStart = !float.IsNaN(stops.FromStart), atEnd = !float.IsNaN(stops.FromEnd);
+            if (!atStart && !atEnd) return;
+            float[] arc = ArcOf(columns.Whole, null);
+            float first = StationArc(columns, arc, 0), last = StationArc(columns, arc, columns.Gap.Length - 1);
+            int n = arc.Length;
+            // The other end of a short run keeps its own taper.
+            CliffWallGeometry.RunReach open = reach;
+            if (atStart) open.StartDistance = float.PositiveInfinity;
+            if (atEnd) open.EndDistance = float.PositiveInfinity;
+            columns.Keep = KeepFor(columns, open);
+            var shown = new bool[n];
+            for (int c = 0; c < n; c++)
+                shown[c] = (!atStart || stops.StartDistance + (arc[c] - first) >= stops.FromStart - StopSlackMetres) &&
+                           (!atEnd || stops.EndDistance + (last - arc[c]) >= stops.FromEnd - StopSlackMetres);
+            columns.Alpha ??= Ones(n);
+            for (int c = 0; c < n; c++)
+                if (!shown[c]) columns.Alpha[c] = 0f;
+        }
+
+        private const float StopSlackMetres = 0.05f;
+
+        private static float[] Ones(int n)
+        {
+            var one = new float[n];
+            for (int i = 0; i < n; i++) one[i] = 1f;
+            return one;
+        }
+
         /// <summary>Cumulative distance (m) along whole columns: along the brows, or along <paramref name="along"/>.</summary>
         private static float[] ArcOf(CliffWallSample[] whole, Vector2[] along)
         {
@@ -1050,9 +1087,12 @@ namespace HiddenHarbours.Art
                 Emit(JoinChildPrefix + what + "_" + label, m.Verts, m.Uvs, m.Tris, _bands[b].Unlit, _bands[b].Normal,
                      _bands[b].Mask, localOrder: 0, m.ElevationUv, m.SeaPlanUv, decal: false, m.Colors, m.BandUv);
             }
-            for (int d = 0; d < 2; d++)
+            // Past its own stations the clifftop's edge is the same strip as on them: the turf lip where the mix names one.
+            CliffTurfLipDef lip = LipNow();
+            if (lip != null) BuildTurfLip(ext, lip, alongOffsetMetres, JoinChildPrefix + what + "_Lip");
+            for (int d = lip != null ? 1 : 0; d < 2; d++)
             {
-                Texture2D strip = d == 0 ? _browDecal : _toeDecal;
+                Texture2D strip = d == 0 ? _browDecal : ToeStripNow();
                 if (strip == null) continue;
                 CliffWallMeshData m = DecalMesh(ext, d == 0, _stripMetresT, _browLineAt, _subdivideMetres,
                                                 alongOffsetMetres, _faceMetresS, ProfileAt, elevationValid,
@@ -1251,16 +1291,112 @@ namespace HiddenHarbours.Art
                  m.ElevationUv, m.SeaPlanUv, decal: true, m.Colors);
         }
 
-        private void BuildTurfLip(CliffWallColumns columns, CliffTurfLipDef lip)
+        /// <summary>The kit's foot strip, or null where the region's painted rock draws its own foot.</summary>
+        private Texture2D ToeStripNow() => _mix != null && _mix.RockDrawsItsFoot ? null : _toeDecal;
+
+        /// <summary>The turf lip this wall's clifftop wears, or null where the kit's brow strip is its edge.</summary>
+        private CliffTurfLipDef LipNow()
         {
-            float elevationValid = HasToeElevations ? 1f : 0f;
-            CliffWallMeshData m = TurfLipMesh(columns, lip.StripMetresS, lip.InlandMetres, lip.FaceMetres,
-                                              _alongOffsetMetres, _faceMetresS, ProfileAt, elevationValid,
-                                              transform.position, _ribWarp, _jag, lip.RiserFadeMetres,
-                                              CellCoverMetres, ScreenGrid && _mix != null && _mix.ColumnTurfLips,
-                                              lip.StripTexels, lip.MeshLineRow, _mix != null ? _mix.ColumnTurfLipDownShare : 1f);
+            CliffTurfLipDef lip = _mix == null ? null
+                : !_planarFace && _mix.ShearedTurfLip != null && _mix.ShearedTurfLip.IsDrawable ? _mix.ShearedTurfLip
+                : _mix.TurfLip;
+            return lip != null && lip.IsDrawable ? lip : null;
+        }
+
+        /// <summary>
+        /// The neighbours' own lips over the first metre and a half past each join where this chunk stands in front.
+        /// A chunk's end column runs down the screen at a slant, so a few texels of its face stand past its last
+        /// brow point, over the neighbour's lip: bare soil up through the grass, a brown spike at every join of a
+        /// wall that turns. The same lip drawn once more over it, by the neighbour's own numbers, is the same pixels.
+        /// </summary>
+        private List<CliffWallMeshData> LipPastJoins(List<CliffWallSurface> run, List<Vector2[]> brows,
+                                                     List<float[]> drops, CliffWallGeometry.RunReach reach,
+                                                     CliffWallColumns mine, CliffTurfLipDef lip, List<CliffWallGeometry.BrowEdge> occluders)
+        {
+            if (run == null || _mix == null || !_mix.ColumnTurfLips || !ScreenGrid) return null;
+            // Not inside a taper: the neighbour's face is shortened there and a whole lip would hang in the air.
+            for (int c = 0; c < mine.Whole.Length; c++) if (KeepAt(mine, c) < 0.999f) return null;
+            var past = new List<CliffWallMeshData>();
+            void Add(int neighbour, bool ahead)
+            {
+                if (neighbour < 0) return;
+                CliffWallSurface other = run[neighbour];
+                CliffWallSample[] theirs = BuildSamples(other._browPlan, other._toePlan, other._dropMetres, other._toeElevations);
+                if (theirs.Length < 2 || !DrawsInFrontOf(theirs, ahead)) return;
+                CliffWallColumns whole = Unsliced(theirs);
+                // Where the neighbour itself ends, at a taper or under another piece, it has no lip to carry on: only its
+                // whole stations from the join on.
+                CliffWallGeometry.RunReach theirReach = CliffWallGeometry.RunReachOf(brows, drops, neighbour);
+                whole.Keep = KeepFor(whole, theirReach);
+                StopAtPieces(whole, theirReach, CliffWallGeometry.StopsOf(brows, neighbour, _mix.WallStops));
+                int shown = 0;
+                bool Whole(int c) => KeepAt(whole, c) >= 0.999f && (whole.Alpha == null || whole.Alpha[c] >= 0.999f);
+                while (shown < theirs.Length && Whole(ahead ? shown : theirs.Length - 1 - shown)) shown++;
+                // Stopped right at the join: the first step past it still covers this face's slanting end.
+                if (shown == 1) shown = 2;
+                var standing = new CliffWallSample[shown];
+                System.Array.Copy(theirs, ahead ? 0 : theirs.Length - shown, standing, 0, shown);
+                CliffWallColumns columns = FeatherColumns(standing, fromFirst: ahead, out float length);
+                if (columns == null) return;
+                columns.Alpha = null;
+                if (occluders != null) columns.Clip = ClipFor(columns, occluders, HasToeElevations, false, default, false, default);
+                float[] arc = ArcOf(whole.Whole, whole.AlongBrow);
+                float offset = other._alongOffsetMetres + (ahead ? 0f : arc[arc.Length - 1] - length);
+                past.Add(LipMesh(columns, lip, offset, other.ProfileAt));
+            }
+            // Two chunks each way: a chunk can be shorter than the slant of the one in front of it. The farther first,
+            // so the nearer lies on top.
+            if (reach.JoinedAfter >= 0) Add(CliffWallGeometry.RunReachOf(brows, drops, reach.JoinedAfter).JoinedAfter, true);
+            if (reach.JoinedBefore >= 0) Add(CliffWallGeometry.RunReachOf(brows, drops, reach.JoinedBefore).JoinedBefore, false);
+            Add(reach.JoinedAfter, true);
+            Add(reach.JoinedBefore, false);
+            return past;
+        }
+
+        private CliffWallMeshData LipMesh(CliffWallColumns columns, CliffTurfLipDef lip, float alongOffsetMetres,
+                                          System.Func<float, float, float> profile) =>
+            TurfLipMesh(columns, lip.StripMetresS, lip.InlandMetres, lip.FaceMetres,
+                        alongOffsetMetres, _faceMetresS, profile, HasToeElevations ? 1f : 0f,
+                        transform.position, _ribWarp, _jag, lip.RiserFadeMetres,
+                        CellCoverMetres, ScreenGrid && _mix != null && _mix.ColumnTurfLips,
+                        lip.StripTexels, lip.MeshLineRow, _mix != null ? _mix.ColumnTurfLipDownShare : 1f);
+
+        /// <summary>One lip mesh after another, in one: the later ones draw over the earlier. A mesh laid the other
+        /// way (rigid against columns) carries other channels and is left out. Pure.</summary>
+        public static CliffWallMeshData JoinLips(CliffWallMeshData first, List<CliffWallMeshData> more)
+        {
+            if (more == null) return first;
+            foreach (CliffWallMeshData m in more)
+            {
+                if (m.Verts.Length == 0 || (m.BandUv == null) != (first.BandUv == null)) continue;
+                int start = first.Verts.Length;
+                T[] Both<T>(T[] a, T[] b)
+                {
+                    if (a == null || b == null) return a;
+                    var all = new T[a.Length + b.Length];
+                    a.CopyTo(all, 0);
+                    b.CopyTo(all, a.Length);
+                    return all;
+                }
+                var tris = (int[])m.Tris.Clone();
+                for (int i = 0; i < tris.Length; i++) tris[i] += start;
+                first.Verts = Both(first.Verts, m.Verts);
+                first.Uvs = Both(first.Uvs, m.Uvs);
+                first.ElevationUv = Both(first.ElevationUv, m.ElevationUv);
+                first.SeaPlanUv = Both(first.SeaPlanUv, m.SeaPlanUv);
+                first.Colors = Both(first.Colors, m.Colors);
+                first.BandUv = Both(first.BandUv, m.BandUv);
+                first.Tris = Both(first.Tris, tris);
+            }
+            return first;
+        }
+
+        private void BuildTurfLip(CliffWallColumns columns, CliffTurfLipDef lip, float alongOffsetMetres, string childName,
+                                  List<CliffWallMeshData> past = null)
+        {
+            CliffWallMeshData m = JoinLips(LipMesh(columns, lip, alongOffsetMetres, ProfileAt), past);
             if (m.Verts.Length == 0) return;
-            Emit(TurfLipChildName, m.Verts, m.Uvs, m.Tris, lip.Strip, null, null, localOrder: 1,
+            Emit(childName, m.Verts, m.Uvs, m.Tris, lip.Strip, null, null, localOrder: 1,
                  m.ElevationUv, m.SeaPlanUv, decal: true, m.Colors, m.BandUv);
         }
 
@@ -1716,7 +1852,9 @@ namespace HiddenHarbours.Art
                 for (int c = 0; c < stations; c++)
                 {
                     browY[c] = samples[c].BrowPlan.y;
-                    alongAt[c] = c == 0 ? 0f : alongAt[c - 1] + Vector2.Distance(columns.AlongBrow[c - 1], columns.AlongBrow[c]);
+                    // Counted across the SCREEN: where the brow runs up or down it, a run counted along the ground is a
+                    // sliver a texel or two wide, and the drawn blocks are shredded into streaks.
+                    alongAt[c] = c == 0 ? 0f : alongAt[c - 1] + Mathf.Abs(samples[c].BrowPlan.x - samples[c - 1].BrowPlan.x);
                 }
                 stepBrow = CliffWallGeometry.SteppedBrowY(browY, alongAt, stepRun.x, stepRun.y, stepRun.z);
             }
@@ -1824,7 +1962,77 @@ namespace HiddenHarbours.Art
                               faceMetresS, faceMetresT, origin, planar && !stepped);
             CliffWallMeshData mesh = Laid(columns, rows, verts, uvs, elevationUv, seaPlanUv, colors, bandUv);
             if (bandUv != null) CoverTheEnds(mesh, columns, rows, coverMetres, faceMetresS, faceMetresT, origin, planar && !stepped);
+            if (stepBrow != null) HoldLevels(mesh, stepBrow, origin, faceMetresS, faceMetresT);
             return mesh;
+        }
+
+        /// <summary>
+        /// Between two stations with different bed levels the texture was drawn from one level to the other, so the
+        /// painted rock was pulled out into streaks across that gap. Each such triangle takes ONE of its two levels
+        /// whole (the higher), so the drawing is never sheared and the change of level is a clean upright joint. Only
+        /// the triangles of such a gap get vertices of their own; nothing moves.
+        /// </summary>
+        public static void HoldLevels(CliffWallMeshData m, float[] levels, Vector3 origin, float faceMetresS, float faceMetresT)
+        {
+            if (m == null || m.Verts.Length == 0 || faceMetresT <= 0f) return;
+            const float Same = 1e-3f;
+            float LevelOf(int v) => m.Uvs[v].y * faceMetresT + m.Verts[v].y + origin.y;
+            float Nearest(float level, out float off)
+            {
+                float best = levels[0]; off = float.MaxValue;
+                foreach (float l in levels)
+                {
+                    float d = Mathf.Abs(l - level);
+                    if (d < off) { off = d; best = l; }
+                }
+                return best;
+            }
+            var made = new Dictionary<(int, float), int>();
+            var from = new List<int>();
+            var uvs = new List<Vector2>();
+            for (int i = 0; i < m.Tris.Length; i += 3)
+            {
+                float a = LevelOf(m.Tris[i]), b = LevelOf(m.Tris[i + 1]), c = LevelOf(m.Tris[i + 2]);
+                if (Mathf.Abs(a - b) < Same && Mathf.Abs(b - c) < Same) continue;
+                float held = float.MinValue, close = float.MinValue, closest = float.MaxValue;
+                foreach (float l in new[] { a, b, c })
+                {
+                    float level = Nearest(l, out float off);
+                    if (off < Same) held = Mathf.Max(held, level);
+                    if (off < closest) { closest = off; close = level; }
+                }
+                if (held == float.MinValue) held = close;
+                for (int k = 0; k < 3; k++)
+                {
+                    int v = m.Tris[i + k];
+                    if (Mathf.Abs(LevelOf(v) - held) < Same) continue;
+                    if (!made.TryGetValue((v, held), out int own))
+                    {
+                        own = m.Verts.Length + from.Count;
+                        made[(v, held)] = own;
+                        from.Add(v);
+                        uvs.Add(CliffWallGeometry.SteppedUv(m.Verts[v] + origin, held, faceMetresS, faceMetresT));
+                    }
+                    m.Tris[i + k] = own;
+                }
+            }
+            if (from.Count == 0) return;
+            T[] With<T>(T[] all)
+            {
+                if (all == null) return null;
+                var more = new T[all.Length + from.Count];
+                System.Array.Copy(all, more, all.Length);
+                for (int k = 0; k < from.Count; k++) more[all.Length + k] = all[from[k]];
+                return more;
+            }
+            int first = m.Uvs.Length;
+            m.Uvs = With(m.Uvs);
+            for (int k = 0; k < uvs.Count; k++) m.Uvs[first + k] = uvs[k];
+            m.Verts = With(m.Verts);
+            m.ElevationUv = With(m.ElevationUv);
+            m.SeaPlanUv = With(m.SeaPlanUv);
+            m.Colors = With(m.Colors);
+            m.BandUv = With(m.BandUv);
         }
 
         /// <summary>
@@ -2266,6 +2474,12 @@ namespace HiddenHarbours.Art
             // elevation is REAL); uv2 = the station's TOE PLAN, which is where the sea actually is — the
             // DRAWN toe has already been pushed down-screen by the drop, so sampling the wave field at it
             // would read the swell several metres from the wall it belongs to.
+            if (elevationUv != null && _mix != null && _mix.FootBreaks != null && _mix.FootBreaks.Length > 0)
+            {
+                Vector2 origin = transform.position;
+                elevationUv = (Vector2[])elevationUv.Clone();
+                for (int i = 0; i < elevationUv.Length; i++) elevationUv[i].x -= _mix.FootBreakAt(origin + (Vector2)verts[i]);
+            }
             if (elevationUv != null) mesh.SetUVs(1, elevationUv);
             if (seaPlanUv != null) mesh.SetUVs(2, seaPlanUv);
             // uv3 = (the mix's variant weight at the station's toe, 1 if the mix is real). From the toe plan, so
@@ -2273,7 +2487,7 @@ namespace HiddenHarbours.Art
             if (_mix != null && !decal && seaPlanUv != null)
             {
                 var mixUv = new Vector2[seaPlanUv.Length];
-                for (int i = 0; i < seaPlanUv.Length; i++) mixUv[i] = new Vector2(_mix.VariantWeightAt(seaPlanUv[i]), 1f);
+                for (int i = 0; i < seaPlanUv.Length; i++) mixUv[i] = new Vector2(_mix.MeshWeightAt(seaPlanUv[i]), 1f);
                 mesh.SetUVs(3, mixUv);
             }
             // uv4 = (the band's parameter, 1 when the band's edges are cut on the ground's cells): CoverTheCells.
@@ -2381,6 +2595,12 @@ namespace HiddenHarbours.Art
             _mpb.SetVector(IdButtressB, height.ShaderButtressB);
             // Tide marks low on the face, and no blue basalt above them (CliffTide), on the same faces as the mass.
             _mpb.SetVector(IdTide, CliffTide.From(_mix).Shader(mass));
+            _mpb.SetVector(IdSkinLine, SkinLineOf(_mix, variant));
+            _mpb.SetVector(IdSkinTeeth, _mix != null ? (Vector4)_mix.SkinTeethTexels : Vector4.zero);
+            // On a stepped wall a cell above its run's level has no rock painted for it: it is cut (w).
+            Vector4 solid = SolidEdgeOf(_mix, bankPiece: false);
+            solid.w = Stepped && !decal ? 1f : 0f;
+            _mpb.SetVector(IdSolidEdge, solid);
             // Broken ledges down the face (CliffLedge, owner 11 27: keep the verticality), on the same faces.
             CliffLedge ledge = CliffLedge.From(_mix);
             _mpb.SetVector(IdLedge, ledge.ShaderA(mass));
@@ -2408,6 +2628,17 @@ namespace HiddenHarbours.Art
 
             renderer.SetPropertyBlock(_mpb);
         }
+
+        /// <summary>The shader's _SkinLine: on, the gully's half widths, whether the art carries its snow caps.</summary>
+        internal static Vector4 SkinLineOf(CliffFaceMixDef mix, bool skins) => mix == null
+            ? Vector4.zero
+            : new Vector4(skins && mix.SkinLineReachMetres > 0f ? 1f : 0f, Mathf.Max(1f, mix.SkinGullyTexels.x),
+                          Mathf.Max(mix.SkinGullyTexels.x, mix.SkinGullyTexels.y), mix.SnowCapsInArt ? 1f : 0f);
+
+        /// <summary>The shader's _SolidEdge: the block a rock edge is cut in, and whether this is a bank piece.</summary>
+        internal static Vector4 SolidEdgeOf(CliffFaceMixDef mix, bool bankPiece) => mix == null
+            ? new Vector4(0f, 0f, bankPiece ? 1f : 0f, 0f)
+            : new Vector4(Mathf.Max(0, mix.SolidEdgeTexels.x), Mathf.Max(0, mix.SolidEdgeTexels.y), bankPiece ? 1f : 0f, 0f);
 
         private static void DestroyGo(GameObject go)
         {

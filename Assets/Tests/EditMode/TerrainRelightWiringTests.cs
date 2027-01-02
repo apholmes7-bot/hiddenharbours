@@ -83,6 +83,10 @@ namespace HiddenHarbours.Tests.EditMode
             finally { Object.DestroyImmediate(go); }   // the maps are the recipe's imported objects: never destroyed here
         }
 
+        /// <summary>The island asks for the kit's own recipe; a region that keeps the old shore names it by its scene.</summary>
+        static string Recipe(string kind) =>
+            @"(?:\s*(?:\w+\.)*TerrainArrayAssets\." + kind + @"RecipeFor\(""\w+""\))?";
+
         /// <summary>The builders are never run by a test (St Peters' would wipe the hand-authored scene), so
         /// their wiring is read from their source: the loader's set, handed to the surface right after its
         /// detail array (comments between allowed), and the relight configured nowhere else.</summary>
@@ -93,9 +97,9 @@ namespace HiddenHarbours.Tests.EditMode
             string path = BuildersRoot + builder + ".cs";
             string src = File.ReadAllText(path);
             Match wired = Regex.Match(src,
-                @"(?<splat>\w+)\.ConfigureDetail\(\s*(?:\w+\.)*TerrainArrayAssets\.LoadDetailRequired\(\),\s*null\);" +
+                @"(?<splat>\w+)\.ConfigureDetail\(\s*(?:\w+\.)*TerrainArrayAssets\.LoadDetailRequired\(" + Recipe("Detail") + @"\),\s*null\);" +
                 @"(?:\s*//[^\r\n]*)*" +
-                @"\s*var (?<set>\w+) = (?:\w+\.)*TerrainArrayAssets\.LoadRelightRequired\(\);" +
+                @"\s*var (?<set>\w+) = (?:\w+\.)*TerrainArrayAssets\.LoadRelightRequired\(" + Recipe("Relight") + @"\);" +
                 @"\s*\k<splat>\.ConfigureRelight\(\k<set>\.Normal, \k<set>\.Light, \k<set>\.Detail, \k<set>\.Ramp\);");
             Assert.IsTrue(wired.Success, path + " does not hand its surface the loader's relight set right after the " +
                                          "detail array: a region it builds would come out unrelit");

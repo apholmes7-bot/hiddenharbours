@@ -1077,6 +1077,15 @@ MonoBehaviour:
     MotorVSlowFullSpeed: 3
     MotorVSlowTrail: 0.5
     MotorVSlowTrailFullSpeed: 1.5
+    MotorVTrailCover: 0.8
+    MotorVTrailFan: 0.35
+    MotorVSmallHullTrail: 0.85
+    MotorVSmallHullMetres: 7.5
+    SailTrailWidth: 0.35
+    MotorVWavelengthPerMetreLength: 0.18
+    MotorVCrestFoam: 0.4
+    MotorVCrestFoamMetres: 0.03
+    FoamFlecks: 1
   FoamSheet:
     Shore: 1
     ShoreLineSharpness: 2.5

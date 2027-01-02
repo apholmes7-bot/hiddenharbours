@@ -1331,6 +1331,10 @@ namespace HiddenHarbours.Boats
                 Vector2 bow = _host.transform.up;
                 float speed = Boat != null ? (Boat.Velocity - current).magnitude : SourceSpeed(Source, current);
                 bool aground = Boat != null && Boat.IsAground;
+                // Sails drawing and no screw turning: the water lays her a thin trail (HullWaveSettings.SailTrailWidth).
+                if (Boat != null)
+                    HullsUnderSail.Set(Boat.gameObject, Boat.Hull != null && Boat.Hull.HasSailPlan &&
+                                                        Boat.Hoist > 0.05f && Mathf.Abs(Boat.Throttle) < 0.05f);
                 float bakeElev = BakeElevationDegrees();
 
                 // The water's drawn rise under her picture this tick: the WATER's level, not her grounded

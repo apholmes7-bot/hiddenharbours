@@ -296,6 +296,18 @@ namespace HiddenHarbours.Art
             return bed < seaElevation;
         }
 
+        /// <summary>How far down the screen the ground is asked again, the least cover, and how much more a block may need,
+        /// and the height no beach reaches (metres): the shader's CLIFF_BURIED_AHEAD, _LEAST, _RAGGED and _TOP.</summary>
+        public const float BuriedAhead = 1.5f, BuriedLeast = 0.1f, BuriedRagged = 0.3f, BuriedTop = 1.5f;
+
+        /// <summary>
+        /// Whether a face's rock lies under the beach at its own screen point: the ground drawn there stands over it, and
+        /// so does the ground <see cref="BuriedAhead"/> metres in front, which the slope under a face never does.
+        /// <paramref name="block01"/> is the block's own draw, so the edge steps. The shader's CliffBuried. Pure.
+        /// </summary>
+        public static bool Buried(float rockElevation, float groundHere, float groundAhead, float block01)
+            => rockElevation < BuriedTop && groundHere >= rockElevation + BuriedLeast + BuriedRagged * block01 && groundAhead >= rockElevation;
+
         /// <summary>
         /// The screen step (pixels) from a fragment to where its column meets the sea: elevation is linear across a
         /// face quad, so the step along its screen gradient that changes it by <paramref name="submergenceMetres"/>

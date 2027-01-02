@@ -348,7 +348,13 @@ namespace HiddenHarbours.Tests.EditMode
                         // Then ground.stp_north_pocket moves with the dory to the wharf's new head (2026-12-19): its box is
                         // x 228.75..239.75, y 4.25..10.75; 276 codes lowered inside it, 274 at the old box back to the ground
                         // without the ask, nothing else. Same independent decode; it reproduces the previous SHA from the base.
-                        CodesSha256 = "def33a0468ec564a70b6f2734dcd8322d3d517f5b2c9e8631d76e4f70e67b360",
+                        // Then ground.stp_south_cliff_fill (2026-12-25): the 24 low cells behind the south cliff's brow near
+                        // 66, -67 raised, none lowered. Same independent decode; it reproduces the previous SHA from the base.
+                        // Then ground.stp_head_foot_way (2027-01-01): 377 cells of the rock under the light's head raised by at
+                        // most 1.02 m, none lowered, so that nobody is cut off there on foot, and
+                        // ground.stp_beach_bank_top, 14 cells behind the beach's east bank. Same independent decode; it
+                        // reproduces the previous SHA from the base.
+                        CodesSha256 = "43ef644c6bef73e8847846fab1fa5452a66c287d40099819266b5503a4bdf667",
                     };
                 case "NineMileCreek":
                     return new CommittedMap

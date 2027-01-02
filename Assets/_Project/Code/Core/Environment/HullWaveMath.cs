@@ -199,6 +199,7 @@ namespace HiddenHarbours.Core
         {
             HullWaveSettings e = s;
             e.SmallHullLengthMetres = 0f;
+            if (s.MotorVWavelengthPerMetreLength > 0f) e.MaxWavelengthPerMetreLength = s.MotorVWavelengthPerMetreLength;
             return e;
         }
 
@@ -512,6 +513,31 @@ namespace HiddenHarbours.Core
         /// The trail foam's fan dial while hull waves are on: 0 when <c>RetireFoamFan</c> is set (the
         /// waves draw the V now, and the fan's widening foam hid it), else <paramref name="fanFraction"/>.
         /// </summary>
+        public static float FoamFanFraction(float fanFraction, bool motored, in HullWaveSettings s)
+        {
+            return s.Enabled && motored && s.MotorVTrailFan > 0f ? s.MotorVTrailFan : FoamFanFraction(fanFraction, in s);
+        }
+
+        /// <summary>
+        /// What a motored hull's stern lays on the water in a step of <paramref name="metres"/>, so that the
+        /// middle of her trail comes to <c>MotorVTrailCover · rate</c> whatever her speed: a capsule of
+        /// <paramref name="radius"/> with a soft outer half covers a spot for 1.5 radii of way.
+        /// </summary>
+        public static float MotorTrailDeposit(float rate01, float metres, float radius, in HullWaveSettings s)
+        {
+            return Mathf.Clamp01(s.MotorVTrailCover) * Mathf.Clamp01(rate01) * Mathf.Max(metres, 0f) / (1.5f * Mathf.Max(radius, 0.05f));
+        }
+
+        /// <summary>How much foam a hull so long lays astern, as a share of a big motor boat's: <c>MotorVSmallHullTrail</c> up to
+        /// <c>MotorVSmallHullMetres</c>, 1 from a fifth longer on. A dial of 0 counts as 1.</summary>
+        public static float SmallHullTrailShare(float lengthMetres, in HullWaveSettings s)
+        {
+            if (s.MotorVSmallHullTrail <= 0f || s.MotorVSmallHullMetres <= 0f) return 1f;
+            return Mathf.Lerp(Mathf.Clamp01(s.MotorVSmallHullTrail), 1f,
+                              Mathf.InverseLerp(s.MotorVSmallHullMetres, 1.2f * s.MotorVSmallHullMetres, lengthMetres));
+        }
+
+        /// <summary>The fan of a hull that is not under motor: 0 while <c>RetireFoamFan</c> is set.</summary>
         public static float FoamFanFraction(float fanFraction, in HullWaveSettings s)
         {
             return s.Enabled && s.RetireFoamFan ? 0f : fanFraction;

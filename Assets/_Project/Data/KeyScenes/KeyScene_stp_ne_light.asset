@@ -296,14 +296,14 @@ MonoBehaviour:
     Kit: shoreFinds
     Piece: DriftBranch
     State: bleached
-    At: {x: 188.19, y: 37.77}
-    Z: 0.55
+    At: {x: 189.95, y: 30.85}
+    Z: 2.376
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 0
+    Dir: 1
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -322,8 +322,8 @@ MonoBehaviour:
     Kit: shoreFinds
     Piece: NetFloat
     State: dry
-    At: {x: 192.98, y: 41.01}
-    Z: -0.396
+    At: {x: 190.6, y: 30.05}
+    Z: 2.389
     StandsOn: ground
     MountHost: 
     MountAnchor: 
@@ -374,8 +374,8 @@ MonoBehaviour:
     Kit: shoreFinds
     Piece: TrapLath
     State: bleached
-    At: {x: 191.77, y: 41}
-    Z: -0.171
+    At: {x: 191.95, y: 25.6}
+    Z: 2.715
     StandsOn: ground
     MountHost: 
     MountAnchor: 
@@ -400,14 +400,14 @@ MonoBehaviour:
     Kit: shoreFinds
     Piece: Driftwood
     State: bleached
-    At: {x: 194.4, y: 42.8}
-    Z: 0.01
+    At: {x: 191.35, y: 27.8}
+    Z: 2.575
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 5
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -426,8 +426,8 @@ MonoBehaviour:
     Kit: shoreFinds
     Piece: GullFeather
     State: dry
-    At: {x: 188.38, y: 36.67}
-    Z: 0.82
+    At: {x: 190.95, y: 29}
+    Z: 2.51
     StandsOn: ground
     MountHost: 
     MountAnchor: 

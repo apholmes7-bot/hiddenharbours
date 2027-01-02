@@ -17467,15 +17467,15 @@ MonoBehaviour:
   _alongOffsetMetres: 24.500023
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -17829,15 +17829,15 @@ MonoBehaviour:
   _alongOffsetMetres: 12.000015
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -33013,15 +33013,15 @@ MonoBehaviour:
   _alongOffsetMetres: 8.000004
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -40898,15 +40898,15 @@ MonoBehaviour:
   _alongOffsetMetres: 12.5
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -43373,15 +43373,15 @@ MonoBehaviour:
   _alongOffsetMetres: 28.50003
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -48853,15 +48853,15 @@ MonoBehaviour:
   _alongOffsetMetres: 6.499999
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -59501,15 +59501,15 @@ MonoBehaviour:
   _alongOffsetMetres: 20.500008
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -68353,15 +68353,15 @@ MonoBehaviour:
   _alongOffsetMetres: 30.500038
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -77443,7 +77443,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1427
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -446816936, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: -446816936, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -83272,7 +83272,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1398
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 71231558, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: 71231558, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -85925,15 +85925,15 @@ MonoBehaviour:
   _alongOffsetMetres: 34.50005
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -99834,15 +99834,15 @@ MonoBehaviour:
   _alongOffsetMetres: 4.000004
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -100727,7 +100727,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1356
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1221149328, guid: 2e12b40ba34a4104d8201fe8ddf89873, type: 3}
+  m_Sprite: {fileID: -1221149328, guid: 3869432d1221ab7e9e1210ebd732b801, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110235,7 +110235,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1453
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 71231558, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: 71231558, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -112865,15 +112865,15 @@ MonoBehaviour:
   _alongOffsetMetres: 6.000004
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -146810,15 +146810,15 @@ MonoBehaviour:
   _alongOffsetMetres: 14.500002
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -152047,15 +152047,15 @@ MonoBehaviour:
   _alongOffsetMetres: 18.500008
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -161689,15 +161689,15 @@ MonoBehaviour:
   _alongOffsetMetres: 2.000004
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -168270,7 +168270,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1381
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -446816936, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: -446816936, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -169566,7 +169566,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1428
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1221149328, guid: 2e12b40ba34a4104d8201fe8ddf89873, type: 3}
+  m_Sprite: {fileID: -1221149328, guid: 3869432d1221ab7e9e1210ebd732b801, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -173859,7 +173859,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1346
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 114570472, guid: 2e12b40ba34a4104d8201fe8ddf89873, type: 3}
+  m_Sprite: {fileID: 114570472, guid: 3869432d1221ab7e9e1210ebd732b801, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -183365,15 +183365,15 @@ MonoBehaviour:
   _alongOffsetMetres: 8.500002
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -224203,7 +224203,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1435
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1940858131, guid: 1db3438a838ba294d9e42baa63e32c18, type: 3}
+  m_Sprite: {fileID: -1940858131, guid: 664ec1d610a9ba64fdc83e1c4c66bce2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -225483,17 +225483,17 @@ MonoBehaviour:
   _heightTexture: {fileID: 2800000, guid: 5b892333df6e4c3c814d6151cfdfcfd5, type: 3}
   _heightMin: -6
   _heightMax: 6
-  _detailArray256: {fileID: 2729896900585281598, guid: 9eb63aa02acc68540b3b7a835b4d8d47, type: 3}
+  _detailArray256: {fileID: 2729896900585281598, guid: 9df7595346b23118c2c2240de0985ebb, type: 3}
   _detailArray512: {fileID: 18700000, guid: 8c0da9ac9cc7ea640b61f54b9647b3ce, type: 2}
   _splatA: {fileID: 2800000, guid: a31416d1aa4b69343a8f0d487303b499, type: 3}
   _splatB: {fileID: 2800000, guid: 795408be8d25be440a2b5ae1c93f2cd9, type: 3}
   _splatC: {fileID: 2800000, guid: 8aaa159c8a69e1542bae179cbeb79c66, type: 3}
   _splatD: {fileID: 2800000, guid: 33003abde5dc0f94a90916013f2433c4, type: 3}
   _splatE: {fileID: 2800000, guid: 925ab1df8d96b4a4bb926dce90a843e2, type: 3}
-  _relightNormal: {fileID: -1596345207730608404, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightLight: {fileID: -6137966094195317750, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightDetail: {fileID: -505627373956257286, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
-  _relightRamp: {fileID: 1993451843571538555, guid: 0bc404e8514fb09160f9b920f31a5dfd, type: 3}
+  _relightNormal: {fileID: -1596345207730608404, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightLight: {fileID: -6137966094195317750, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightDetail: {fileID: -505627373956257286, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
+  _relightRamp: {fileID: 1993451843571538555, guid: 0ba7f405dcf3808c1a952e9ec9a9fef6, type: 3}
   _floorPaint: -1.95
   _floorRipple: -1.7
   _floorSand: -0.4
@@ -226068,15 +226068,15 @@ MonoBehaviour:
   _alongOffsetMetres: 32.500042
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -232192,15 +232192,15 @@ MonoBehaviour:
   _alongOffsetMetres: 4.0000043
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -236315,15 +236315,15 @@ MonoBehaviour:
   _alongOffsetMetres: 0
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -264658,15 +264658,15 @@ MonoBehaviour:
   _alongOffsetMetres: 16.5
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -265163,7 +265163,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1629
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 71231558, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: 71231558, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -274710,15 +274710,15 @@ MonoBehaviour:
   _alongOffsetMetres: 22.500015
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -275215,7 +275215,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1383
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 114570472, guid: 2e12b40ba34a4104d8201fe8ddf89873, type: 3}
+  m_Sprite: {fileID: 114570472, guid: 3869432d1221ab7e9e1210ebd732b801, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -283480,7 +283480,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 619
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 71231558, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: 71231558, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -286791,15 +286791,15 @@ MonoBehaviour:
   _alongOffsetMetres: 0
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -289932,15 +289932,15 @@ MonoBehaviour:
   _alongOffsetMetres: 10.500003
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -305646,7 +305646,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1393
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -446816936, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: -446816936, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -318610,7 +318610,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1149
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -446816936, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: -446816936, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -319643,7 +319643,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1481
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -446816936, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: -446816936, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -327393,15 +327393,15 @@ MonoBehaviour:
   _alongOffsetMetres: 26.500027
   _rowsBasisSurfaceMetres: 8.217208
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -336019,7 +336019,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1355
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 71231558, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: 71231558, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -344651,7 +344651,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1168
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 71231558, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: 71231558, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -349716,7 +349716,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1296
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -446816936, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: -446816936, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -362881,7 +362881,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1385
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 71231558, guid: 316d317ecbd4c5b438ad86821ce6a7b0, type: 3}
+  m_Sprite: {fileID: 71231558, guid: 578fe09977efe2fe65ab8ac689f6be77, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -364052,15 +364052,15 @@ MonoBehaviour:
   _alongOffsetMetres: 10.000018
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -364158,15 +364158,15 @@ MonoBehaviour:
   _alongOffsetMetres: 9.250003
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock
@@ -364268,15 +364268,15 @@ MonoBehaviour:
   _alongOffsetMetres: 11.000017
   _rowsBasisSurfaceMetres: 8.217207
   _bands:
-  - Unlit: {fileID: 2800000, guid: dabc68845083e093d915dfb27502839a, type: 3}
-    Normal: {fileID: 2800000, guid: 197fbdc5c57ac736abde40520f27d1da, type: 3}
-    Mask: {fileID: 2800000, guid: c6002fc4c6ab2db81d5bf3299466fd2e, type: 3}
+  - Unlit: {fileID: 2800000, guid: 735569a09bfeb40596425eb5636f34d1, type: 3}
+    Normal: {fileID: 2800000, guid: d90a37600b94b297b0191b587a09cc33, type: 3}
+    Mask: {fileID: 2800000, guid: 303dd8dbaf9be603dcde3b9cab46164f, type: 3}
     StartSurfaceMetres: 0
     EndSurfaceMetres: 2.0386264
     Label: Overburden
-  - Unlit: {fileID: 2800000, guid: b1e8c00e1aa2905f0a8c3573d8bd4795, type: 3}
-    Normal: {fileID: 2800000, guid: 8c4c95c9c73862f7eaa56c0e78d47fa6, type: 3}
-    Mask: {fileID: 2800000, guid: f880c8e06066e0ac04ee6f18df520188, type: 3}
+  - Unlit: {fileID: 2800000, guid: bd40fd906629b60a00a903037870d884, type: 3}
+    Normal: {fileID: 2800000, guid: 8a1f6d2d10c176ed4395350aafd6166b, type: 3}
+    Mask: {fileID: 2800000, guid: af44dde5588215c86daed64ea6704998, type: 3}
     StartSurfaceMetres: 2.0386264
     EndSurfaceMetres: 0
     Label: Rock

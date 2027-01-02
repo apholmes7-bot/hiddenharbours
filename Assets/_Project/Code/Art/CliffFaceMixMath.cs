@@ -131,6 +131,24 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// How near a change of skin a toe position lies, as a weight: 0.5 on the line, 0 at
+        /// <paramref name="reachMetres"/> or more inside the base skin, 1 as far inside the variant, straight between.
+        /// The distance is the noise's own (its height over the cut, over its slope there), a function of position
+        /// alone, so two chunks that share a station carry one weight.
+        /// </summary>
+        public static float LineWeight(Vector2 toePlan, float share, float runMetres, float reachMetres, int seed)
+        {
+            if (share <= 0f || runMetres <= 0f) return 0f;
+            if (share >= 1f) return 1f;
+            const float Step = 0.25f;
+            float over = NoiseAt(toePlan, runMetres, seed) - CutLevel(share, seed);
+            float gx = NoiseAt(toePlan + new Vector2(Step, 0f), runMetres, seed) - NoiseAt(toePlan - new Vector2(Step, 0f), runMetres, seed);
+            float gy = NoiseAt(toePlan + new Vector2(0f, Step), runMetres, seed) - NoiseAt(toePlan - new Vector2(0f, Step), runMetres, seed);
+            float slope = Mathf.Max(1e-5f, Mathf.Sqrt(gx * gx + gy * gy) / (2f * Step));
+            return Mathf.Clamp01(0.5f + over / slope / (2f * Mathf.Max(1e-3f, reachMetres)));
+        }
+
+        /// <summary>
         /// Whether one blend block draws in the variant palette at a weight: the block's own hash against the
         /// weight, so the covered share of blocks is the weight and the edge breaks along the rock's blocks.
         /// Twin of the shader's pick (<c>w &gt; CliffHash(floor(cell / block), CLIFF_VARIANT_SALT)</c>).

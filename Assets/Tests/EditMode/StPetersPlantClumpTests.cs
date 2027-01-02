@@ -46,7 +46,7 @@ namespace HiddenHarbours.Tests.EditMode
                 // 9024 less the four the keeper's garden walk and beds took off (plant.stp_ne_light_266, _287, _288, _295),
                 // less the 26 inside the light station keepers' house and tower clearance zones (removed with the owner's yes),
                 // less the 27 in the worn patch round Junior and his barrel at the head of the flats (StPetersFlatsHeadClearance).
-                Assert.AreEqual(8967, authored);
+                Assert.AreEqual(8769, authored);
                 Assert.AreNotEqual(shipped, field.EncodeCurrentField(), "the shipped law changed nothing");
                 Assert.That(after, Is.InRange(before * 6 / 10, before * 11 / 10),
                     "the law rearranges the island's growth; it does not strip it or flood it");

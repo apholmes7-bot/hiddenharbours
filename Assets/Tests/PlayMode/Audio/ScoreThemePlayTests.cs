@@ -81,8 +81,9 @@ namespace HiddenHarbours.Tests.Audio
 
         private int[] _lastSamples = new int[0];
 
-        /// <summary>Every source that is sounding (its position moved since the last look; a voice scheduled for
-        /// a coming bar line holds still until then) sits on the shared playhead.</summary>
+        /// <summary>Every source that is heard (it has a level, and its position moved since the last look; a voice
+        /// scheduled for a coming bar line is silent until then, and may be moved to a later one) sits on the
+        /// shared playhead.</summary>
         private void AssertOnTheClock(AudioSource[] sources, ScoreThemeDef def, string when)
         {
             if (_lastSamples.Length != sources.Length) _lastSamples = new int[sources.Length];
@@ -90,7 +91,7 @@ namespace HiddenHarbours.Tests.Audio
             {
                 var s = sources[i];
                 int now = s.timeSamples;
-                if (s.isPlaying && now != _lastSamples[i] && _lastSamples[i] != 0)
+                if (s.isPlaying && s.volume > HeardVolume && now != _lastSamples[i] && _lastSamples[i] != 0)
                     Assert.That(OffClock(s, def), Is.LessThan(ClockToleranceSeconds),
                                 $"{def.Id} {s.clip?.name} {when}: off the shared playhead (restarted?)");
                 _lastSamples[i] = s.isPlaying ? now : 0;
@@ -173,6 +174,149 @@ namespace HiddenHarbours.Tests.Audio
             }
             Assert.That(player.Playing, Is.False, "the title stopped");
             Assert.That(src[0].isPlaying || src[1].isPlaying, Is.False, "no voice left running");
+        }
+
+        // ---- a frame longer than the lead ---------------------------------------------------------------
+
+        private const int LongFrameMs = 600;        // well past the quarter second a start is scheduled ahead
+        private const int PastTheBarMs = 400;       // a frame that ends this long after a bar line
+        private const float ListenSeconds = 1.5f;
+        private const float HeardVolume = 0.01f;
+
+        /// <summary>Plays frames for <paramref name="seconds"/>; in each, whatever is heard sits on the clock.</summary>
+        private IEnumerator Listen(AudioSource[] src, ScoreThemeDef def, System.Action tick, float seconds, string when,
+                                   System.Func<bool> done = null)
+        {
+            int heard = 0;
+            double worst = 0;
+            float until = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < until && (done == null || !done()))
+            {
+                tick();
+                if (_lastSamples.Length != src.Length) _lastSamples = new int[src.Length];
+                for (int i = 0; i < src.Length; i++)
+                {
+                    int now = src[i].timeSamples;
+                    if (src[i].isPlaying && src[i].volume > HeardVolume && _lastSamples[i] != 0 && now != _lastSamples[i])
+                    {
+                        heard++;
+                        worst = System.Math.Max(worst, OffClock(src[i], def));
+                        Assert.That(worst, Is.LessThan(ClockToleranceSeconds), $"{def.Id} {src[i].clip.name} {when}: off the shared playhead");
+                    }
+                    _lastSamples[i] = src[i].isPlaying ? now : 0;
+                }
+                yield return null;
+            }
+            Debug.Log($"[Score test] {def.Id} {when}: heard in {heard} looks, at most {worst * 1000.0:F1} ms off the shared playhead");
+            Assert.That(heard, Is.GreaterThan(0), def.Id + " " + when + ": heard");
+        }
+
+        private static IEnumerator NeedsAnAudioOutput()
+        {
+            double dsp0 = AudioSettings.dspTime;
+            float until = Time.realtimeSinceStartup + 1f;
+            while (AudioSettings.dspTime <= dsp0 && Time.realtimeSinceStartup < until) yield return null;
+            if (AudioSettings.dspTime <= dsp0) Assert.Inconclusive("the DSP clock does not move: no audio output to measure");
+        }
+
+        /// <summary>A frame that lasts until well after an audio-clock time.</summary>
+        private static void LongFramePast(double dsp)
+            => System.Threading.Thread.Sleep((int)(System.Math.Max(0.0, dsp - AudioSettings.dspTime) * 1000.0) + PastTheBarMs);
+
+        [UnityTest]
+        public IEnumerator ATune_WhoseStartOrChangeALongFrameMisses_IsHeardOnTheClockAllTheSame(
+            [Values("music.home", "music.light_station", "music.general_store", "music.title")] string id)
+        {
+            var def = Copy(id);
+            var src = Sources(2);
+            yield return NeedsAnAudioOutput();
+            _lastSamples = new int[0];
+            var player = new RegionThemePlayer(def, new AudioSourceThemeVoice(src[0]), new AudioSourceThemeVoice(src[1]));
+            player.Tick(Frame(def, true, 0));
+            System.Threading.Thread.Sleep(LongFrameMs);
+            yield return null;
+            yield return Listen(src, def, () => player.Tick(Frame(def, true, 0)), LongFrameMs / 1000f + ListenSeconds, "after a missed start");
+            if (def.Mixes.Length < 2) yield break;
+
+            float full = src[0].volume;
+            player.Tick(Frame(def, true, 1));
+            Assert.That(player.Switching, Is.True);
+            double missed = player.SwitchDsp;
+            LongFramePast(missed);
+            yield return null;
+            yield return Listen(src, def, () =>
+            {
+                player.Tick(Frame(def, true, 1));
+                if (player.Switching && AudioSettings.dspTime < player.SwitchDsp)
+                    Assert.That(src[0].isPlaying && src[0].volume > full * 0.9f, Is.True, def.Id + ": the old mix plays on to the bar line");
+            }, SwitchBudgetSeconds, "over a missed change of mix", () => player.StateIndex == 1);
+            Assert.That(player.StateIndex, Is.EqualTo(1), def.Id + ": the mix changed");
+            Assert.That(player.SwitchDsp, Is.GreaterThan(missed), def.Id + ": on a later bar line");
+            yield return Listen(src, def, () => player.Tick(Frame(def, true, 1)), 0.5f, "after a missed change of mix");
+        }
+
+        [UnityTest]
+        public IEnumerator TheSea_WhoseStartOrCrossingALongFrameMisses_IsHeardOnTheClockAllTheSame()
+        {
+            var def = Copy("music.sea");
+            def.BlendSeconds = 0.5f;
+            var src = Sources(def.Mixes.Length);
+            yield return NeedsAnAudioOutput();
+            _lastSamples = new int[0];
+            var player = new SeaThemePlayer(def, Voices(src));
+            void Tick(float sea) => player.Tick(new SeaThemeFrame { Wanted = true, SeaState01 = sea, DspNow = AudioSettings.dspTime,
+                                                                    DeltaSeconds = Time.unscaledDeltaTime, MusicBus = 1f });
+            Tick(0.05f);
+            System.Threading.Thread.Sleep(LongFrameMs);
+            yield return null;
+            yield return Listen(src, def, () => Tick(0.05f), LongFrameMs / 1000f + ListenSeconds, "after a missed start");
+
+            Tick(0.9f);
+            System.Threading.Thread.Sleep(LongFrameMs);
+            yield return null;
+            yield return Listen(src, def, () => Tick(0.9f), LongFrameMs / 1000f + ListenSeconds, "over a missed crossing");
+            Assert.That(player.Gain(ScoreThemeLogic.Rough), Is.GreaterThan(0.99f), "the rough mix came in");
+        }
+
+        [UnityTest]
+        public IEnumerator AHandOver_ALongFrameMisses_WaitsForALaterBar_WithNoGap()
+        {
+            var home = Copy("music.home");
+            var light = Copy("music.light_station");
+            var was = Sources(2);
+            var comes = Sources(2);
+            yield return NeedsAnAudioOutput();
+            _lastSamples = new int[0];
+            var outgoing = new RegionThemePlayer(home, new AudioSourceThemeVoice(was[0]), new AudioSourceThemeVoice(was[1]));
+            var incoming = new RegionThemePlayer(light, new AudioSourceThemeVoice(comes[0]), new AudioSourceThemeVoice(comes[1]));
+            yield return Listen(was, home, () => outgoing.Tick(Frame(home, true, 0)), ListenSeconds, "before the hand-over");
+            float full = was[0].volume;
+
+            double hold = 0;
+            void Both(bool first)
+            {
+                var frame = Frame(light, true, 0);
+                if (first) frame.HandOver = new ThemeHandOver { EnterAtBar = true, EnterAtFull = true };
+                bool playing = incoming.Playing;
+                incoming.Tick(frame);
+                hold = ScoreThemeLogic.HandOverHold(hold, first, playing, incoming.Playing, incoming.EntryDsp);
+                frame = Frame(home, false, 0);
+                frame.HandOver = new ThemeHandOver { HoldUntilDsp = hold, ReleaseSeconds = light.HandOverReleaseSeconds };
+                outgoing.Tick(frame);
+            }
+            Both(true);
+            double missed = hold;
+            LongFramePast(missed);
+            yield return null;
+            _lastSamples = new int[0];
+            yield return Listen(comes, light, () =>
+            {
+                Both(false);
+                if (AudioSettings.dspTime < hold)
+                    Assert.That(was[0].isPlaying && was[0].volume > full * 0.9f, Is.True, "the tune giving way plays on to the bar line");
+            }, SwitchBudgetSeconds, "taking over", () => AudioSettings.dspTime > hold + 1.0);
+            Assert.That(hold, Is.GreaterThan(missed), "a later bar line");
+            Assert.That(outgoing.Playing, Is.False, "the tune giving way is gone");
         }
 
         private bool _inconclusive;

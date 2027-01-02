@@ -103,6 +103,7 @@ namespace HiddenHarbours.Art
             _field.Limit = s.MaxSources;
             _field.Advance(now);
             Vector4 armFrame = HullWaveMath.VArmFrame(in s), armMix = HullWaveMath.VArmMix(in s);
+            armMix.w = Mathf.Max(s.MotorVCrestFoamMetres, 1e-3f);
             _field.VArmFrame = armFrame;
             _field.VArmMix = armMix;
 
@@ -116,9 +117,9 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVector(IdShade, new Vector4(Mathf.Max(s.FaceLight, 0f), Mathf.Max(s.CrestLight, 0f),
                 Mathf.Max(s.TroughDark, 0f), Mathf.Clamp01(s.CrestFoam)));
             Shader.SetGlobalVector(IdFoam, new Vector4(Mathf.Max(s.CrestFoamOnsetMetres, 0f),
-                Mathf.Max(s.CrestFoamRampMetres, 1e-3f), Mathf.Clamp01(s.TroughCeilingShare), 0f));
+                Mathf.Max(s.CrestFoamRampMetres, 1e-3f), Mathf.Clamp01(s.TroughCeilingShare), Mathf.Clamp01(s.MotorVCrestFoam)));
             Shader.SetGlobalVector(IdFoamAge, new Vector4(Mathf.Max(s.CrestFoamSteepness, 0f),
-                Mathf.Max(s.CrestFoamSteepnessRamp, 1e-3f), Mathf.Clamp01(s.FoamAgeTear), 0f));
+                Mathf.Max(s.CrestFoamSteepnessRamp, 1e-3f), Mathf.Clamp01(s.FoamAgeTear), Mathf.Clamp01(s.FoamFlecks)));
             Shader.SetGlobalVector(IdLook, new Vector4(Mathf.Max(s.ShadeCeiling, 0f), Mathf.Clamp01(s.BreakupShare),
                 1f / Mathf.Max(s.BreakupMetres, 0.05f), Mathf.Max(s.WobbleMetres, 0f)));
             Shader.SetGlobalVector(IdLowLight, new Vector4(Mathf.Max(s.LowLightGain, 0f),

@@ -234,7 +234,7 @@ namespace HiddenHarbours.App.Editor
             Required<Material>("Assets/_Project/Art/Materials/Water.mat");
             Required<Material>("Assets/_Project/Art/Materials/TerrainSplat.mat");
             Required<Sprite>("Assets/_Project/Art/Tilesets/Water/SeaTile.png");
-            TerrainArrayAssets.LoadDetailRequired(); TerrainArrayAssets.LoadRelightRequired();
+            TerrainArrayAssets.LoadDetailRequired(TerrainArrayAssets.DetailRecipeFor("")); TerrainArrayAssets.LoadRelightRequired(TerrainArrayAssets.RelightRecipeFor(""));
         }
 
         static T Required<T>(string path) where T : Object
@@ -252,8 +252,8 @@ namespace HiddenHarbours.App.Editor
             splat.ConfigureHeightMap(plan.Ground.HeightTexture, plan.Ground.MinElevation, plan.Ground.MaxElevation);
             var b = plan.HeightBands;
             splat.ConfigureBands(plan.PaintFloor, b[0], b[1], b[2], b[3], b[4], 0, 1, 0, 1);
-            splat.ConfigureDetail(TerrainArrayAssets.LoadDetailRequired(), null);
-            var relight = TerrainArrayAssets.LoadRelightRequired();
+            splat.ConfigureDetail(TerrainArrayAssets.LoadDetailRequired(TerrainArrayAssets.DetailRecipeFor("")), null);
+            var relight = TerrainArrayAssets.LoadRelightRequired(TerrainArrayAssets.RelightRecipeFor(""));
             splat.ConfigureRelight(relight.Normal, relight.Light, relight.Detail, relight.Ramp);
             var s = plan.SurfacePaint;
             splat.ConfigureSplat(s[0], s[1], s[2], s[3], s[4], s[5]);
