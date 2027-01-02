@@ -12,6 +12,8 @@ namespace HiddenHarbours.Vehicles
         [Tooltip("The machine it belongs to.")]
         public VehicleDef Vehicle;
         public SlideGroundDef Ground;
+        [Tooltip("How loose she is as a whole: 1 = as the numbers below say, 1.5 = half as far again.")]
+        [Range(0.5f, 2f)] public float Strength = 1f;
 
         [Header("Letting go")]
         [Tooltip("Her tyres' share of what the ground holds. 1 = all of it.")]

@@ -139,7 +139,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Helm/Autopilot=buttonNorth",
                 "Hud/HideAll=select Hold(duration=0.4)", "Hud/ToggleTasks=dpad/left Hold(duration=0.4)",
                 "Pad/Aim=rightStick", "Pad/BuyHome=buttonWest", "Pad/HaulPot=dpad/down", "Pad/Interact=buttonSouth",
-                "Pad/Lamp=dpad/right", "Pad/Notebook=select Tap(duration=0.4)", "Pad/Rope=buttonWest",
+                "Pad/Lamp=dpad/right", "Pad/Notebook=select Tap(duration=0.4)", "Pad/RaceAgain=buttonWest", "Pad/Rope=buttonWest",
                 "Pad/Row=leftStick", "Pad/SetPot=dpad/up", "Pad/ThrowOutSpoiled=buttonEast Hold(duration=0.6)",
                 "Pad/TideTable=dpad/left Tap(duration=0.4)", "Pad/Work=rightTrigger",
                 "Walk/Interact=buttonSouth", "Walk/Move=leftStick", "Walk/Sprint=leftTrigger",

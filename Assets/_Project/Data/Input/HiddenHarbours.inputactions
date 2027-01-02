@@ -1789,6 +1789,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "RaceAgain",
+                    "type": "Button",
+                    "id": "5b0f8a52-7c1e-5f0b-9d6a-41c6e0a7b3d1",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Row",
                     "type": "Value",
                     "id": "ff46caa8-2bca-5daa-93bc-a140384e44f8",
@@ -1915,6 +1924,17 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "ThrowOutSpoiled",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c29d7e04-6a3b-5c58-8f12-7be94d0a165f",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "RaceAgain",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

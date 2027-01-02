@@ -31,7 +31,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// pictures, film frames and the clearance table there; with <c>HH_WALLS_FAULT=1</c> as well, the machines
     /// have the wall rule switched off, which is how they drove before it.</para>
     /// </summary>
-    public class RidesStopAtWallsPlayTests
+    public partial class RidesStopAtWallsPlayTests
     {
         const float Dt = 0.02f;
         const float Lowest = 1.0f;                 // metres of clear run a target must have in front of it

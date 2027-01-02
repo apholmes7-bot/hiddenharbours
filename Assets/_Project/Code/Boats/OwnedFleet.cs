@@ -158,7 +158,7 @@ namespace HiddenHarbours.Boats
         /// in another region, which does not hear the sale. Null when the id is unknown: nothing changed.</summary>
         public BoatHullDef ApplyPurchase(string boatId)
         {
-            var hull = FindHull(boatId);
+            var hull = HullOrWarn(boatId);
             if (hull != null) BeforeAPurchase?.Invoke();
             ApplyHull(hull);
             return hull;
@@ -166,7 +166,7 @@ namespace HiddenHarbours.Boats
 
         public BoatHullDef ApplyDelivery(string boatId)
         {
-            var hull = FindHull(boatId);
+            var hull = HullOrWarn(boatId);
             if (hull != null) WearHull(hull);
             return hull;
         }
@@ -189,7 +189,7 @@ namespace HiddenHarbours.Boats
         /// save or empty active id.</summary>
         public void RestoreFromSave(SaveData data)
         {
-            var hull = SavedHull(data);
+            var hull = data != null ? HullOrWarn(data.ActiveHullId) : null;
             // Too big for the berth she is loaded at: she only changes hull here, and the travel code lays
             // her at the berth she was delivered to. No refusal, and no trip to the roads.
             if (DeliveryOnLoad(hull, "") != null) WearHull(hull);
@@ -262,6 +262,19 @@ namespace HiddenHarbours.Boats
 
         /// <summary>Every hull this fleet can put on, the ones sold in place of another included.</summary>
         public System.Collections.Generic.IEnumerable<BoatHullDef> KnownHulls => RegisteredHulls();
+
+        /// <summary>As <see cref="HullById"/>, for a boat that is his or is to be: one this fleet does not know is said
+        /// once in the log, for he goes on without her and nothing else would show it.</summary>
+        public BoatHullDef HullOrWarn(string boatId)
+        {
+            BoatHullDef hull = FindHull(boatId);
+            if (hull != null || string.IsNullOrEmpty(boatId) || !_warnedOf.Add(boatId)) return hull;
+            Debug.LogWarning($"[OwnedFleet] '{boatId}' is not in the boat list of '{gameObject.scene.name}': he does not get her. " +
+                             "Add her to the fleet's registry there, or to the PurchaseVariants of a boat in it.", this);
+            return null;
+        }
+
+        private readonly System.Collections.Generic.HashSet<string> _warnedOf = new System.Collections.Generic.HashSet<string>();
 
         private BoatHullDef FindHull(string boatId)
         {

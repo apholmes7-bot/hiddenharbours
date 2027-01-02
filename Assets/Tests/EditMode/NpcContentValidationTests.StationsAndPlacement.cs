@@ -26,6 +26,7 @@ namespace HiddenHarbours.Tests.EditMode
         static readonly Dictionary<string, string> NpcsWithoutRoutinesYet = new(StringComparer.Ordinal)
         {
             ["npc.claudette_boudreau"] = "Claudette Boudreau has neither a routine nor a committed Nine Mile Creek placement yet.",
+            ["npc.heath_loop_sign"] = "The heath loop's start sign is a readable object using the NPC dialogue schema, not a walking resident.",
             ["npc.hector_bernard"] = "Hector Bernard is placed in Nine Mile Creek without an authored day.",
             ["npc.lucie_landry"] = "Lucie Landry has a character Def but no authored day yet.",
             ["npc.ned_letter"] = "Ned's letter is a readable object using the NPC dialogue schema, not a walking resident.",

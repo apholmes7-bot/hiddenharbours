@@ -16,6 +16,7 @@ MonoBehaviour:
   DisplayName: Quad
   Vehicle: {fileID: 11400000, guid: 02038ca3968a0db498ab4b9a8120f433, type: 2}
   Ground: {fileID: 11400000, guid: a94d3c18e96d4e6995b65b08d2f00b01, type: 2}
+  Strength: 1.5
   GripScale: 0.68
   DegreesPerOverload: 70
   MaxDegrees: 13

@@ -305,6 +305,9 @@ namespace HiddenHarbours.Core
         public DriveSeatRequested(IDriveSeat seat) { Seat = seat; }
     }
 
+    /// <summary>The driver chose to get out or off. Whoever owns the seat decides where, as for the key.</summary>
+    public readonly struct DriveSeatLeaveRequested { }
+
     /// <summary>
     /// Raised once, after a save has been loaded and its persistent player state has been re-applied to
     /// the live services (the clock seeked, the wallet brought to the saved balance, the owned fleet/

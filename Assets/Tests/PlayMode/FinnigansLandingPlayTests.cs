@@ -97,7 +97,14 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return WalkTo(new Vector2(-392f, -206f), 20f);
             float spent = 0f;
             yield return Aboard(scow);
-            Vector2 aboard = (Vector2)Walk.transform.position - (Vector2)scow.transform.position;
+            // His feet hear of it once a frame: on a slow one he takes a few physics steps more after he was told to stop.
+            var body = Walk.GetComponent<Rigidbody2D>();
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.That(body.linearVelocity, Is.EqualTo(Vector2.zero), "premise: he stands still");
+            Assert.That(Off(scow), Is.LessThan(0.01f), "premise: she has not left yet");
+            Assert.That(scow.TryGetDeckElevation(body.position, out _), Is.True, "premise: he stands on her deck");
+            Vector2 aboard = body.position - (Vector2)scow.transform.position;
             spent = 0f;
             while (((Vector2)scow.transform.position - scow.North).magnitude > 0.01f && spent < 200f)
             {
@@ -106,7 +113,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.That(Walk.WaterState, Is.EqualTo(OnFootWaterState.Dry), "wet at " + Walk.transform.position);
             }
             // She has swung end for end, and he with her.
-            Assert.That(Vector2.Distance((Vector2)Walk.transform.position - (Vector2)scow.transform.position, -aboard), Is.LessThan(0.2f), "he slid on her deck");
+            Assert.That(Vector2.Distance(body.position - (Vector2)scow.transform.position, -aboard), Is.LessThan(0.2f), "he slid on her deck");
             yield return WalkTo(new Vector2(-392f, -150f), 20f);
             yield return WalkTo(new Vector2(-385f, -124f), 40f);
         }

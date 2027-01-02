@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
 using HiddenHarbours.Vehicles;
@@ -180,6 +181,59 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That((at - place.Middle).magnitude, Is.GreaterThan(place.HalfWidth + 0.5f), scene.Get(tree.FieldRef("m_GameObject")).Field("m_Name") + " at " + at);
                 }
             Assert.That(counted, Is.GreaterThan(200));
+            foreach (StPetersLayerRefresh.PlacedRock rock in StPetersLayerRefresh.RocksInScene(scene))
+            {
+                DirtTrack.Place place = _track.Near(rock.Position);
+                Assert.That((rock.Position - place.Middle).magnitude, Is.GreaterThan(place.HalfWidth + 1.2f), rock.Name + " at " + rock.Position);
+            }
+        }
+
+        [Test]
+        public void StPetersHoldsTheLoopItsSignAndTheLanternOnIt()
+        {
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(System.IO.File.ReadAllText(StPetersLayerRefresh.ScenePath));
+            Assert.That(StPetersLayerRefresh.HeathLoop(scene).Render(), Is.EqualTo(scene.Render()), "run the Heath Loop step again");
+            var parts = scene.ComponentsOf(scene.RootNamed(StPetersLayerRefresh.HeathLoopRootName)).ToList();
+            foreach (System.Type part in new[] { typeof(HiddenHarbours.Vehicles.DirtLoopGround), typeof(HiddenHarbours.Art.LitSign), typeof(HiddenHarbours.World.Interactable) })
+                Assert.That(parts.Count(d => d.IsScript(part.FullName)), Is.EqualTo(1), part.Name);
+        }
+
+        [Test]
+        public void TheLanternsStandOffTheTrackByEveryRampTheRowAndTheSharpBends()
+        {
+            Assert.That(_loop.Lanterns.Out, Is.True, "switched on");
+            var under = new GameObject("walls");
+            try
+            {
+                List<Vector2> places = TrackLanternPlaces.Of(_loop, _track, TrackWalls.PutUp(_loop, _track, under.transform));
+                foreach (Vector2 at in places)
+                {
+                    DirtTrack.Place near = _track.Near(at);
+                    TestContext.WriteLine($"lantern {at} at {near.Along:0} m, {near.Across:0.0} off");
+                    Assert.That(Mathf.Abs(near.Across), Is.GreaterThan(near.HalfWidth), at.ToString());
+                    Assert.That((at - _loop.SignPlace).magnitude, Is.GreaterThanOrEqualTo(_loop.Lanterns.ApartMetres), "in front of the sign");
+                }
+                foreach (DirtMound mound in _loop.Mounds)
+                    if (mound.HeightMetres >= _loop.Lanterns.RampHeightMetres)
+                        Assert.That(places.Count(p => (p - _track.At(mound.AtMetres).Middle).magnitude < 7f), Is.GreaterThanOrEqualTo(2), mound.Name);
+                Assert.That(places.Count, Is.GreaterThanOrEqualTo(8));
+                // Few enough on the widest screen (20 by 11.25 metres) that the village's own lamps and the machines' keep their light.
+                int most = places.Max(a => places.Count(b => Mathf.Abs(a.x - b.x) <= 20f && Mathf.Abs(a.y - b.y) <= 11.25f));
+                TestContext.WriteLine($"{places.Count} lanterns, never more than {most} within a screen of one of them");
+                Assert.That(most, Is.LessThanOrEqualTo(12));
+            }
+            finally { Object.DestroyImmediate(under); }
+        }
+
+        /// <summary>A letter the face lacks is left out in silence, and a name comes out wrong.</summary>
+        [Test]
+        public void TheFaceHasEveryLetterOfTheNamesOnTheSign()
+        {
+            var face = UnityEngine.Resources.Load<Font>(HiddenHarbours.Core.HarbourType.ResourceKey);
+            foreach (DirtLoopDef.Board board in _loop.Boards)
+                foreach (var posted in board.Times)
+                    foreach (char c in posted.Name)
+                        Assert.That(face.HasCharacter(c), Is.True, posted.Name + ": " + c);
         }
 
         /// <summary>What was asked for, as it comes out in a ride once round, dry.</summary>

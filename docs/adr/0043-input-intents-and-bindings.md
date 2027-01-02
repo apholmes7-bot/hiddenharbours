@@ -192,6 +192,7 @@ scheme is filled. Keyboard and mouse rows are unchanged.
 | On foot, on deck | Pad/ThrowOutSpoiled | B held 0.6 s |
 | Anywhere in the world | Pad/Notebook; Hud/HideAll | View tapped; View held |
 | Anywhere in the world | Pad/TideTable; Hud/ToggleTasks | d-pad left tapped; held (was X) |
+| Riding, after a race or during one | Pad/RaceAgain | X |
 | Riding, driving | Drive/PadGo, PadBrakeAndReverse, PadSteer, PadForksUp and Down | RT, LT, left stick, d-pad up and down |
 
 - **The seam.** `Core/Input/PadInput` (`PadAct`, `IPadInput`) is a static slot like the others, filled by

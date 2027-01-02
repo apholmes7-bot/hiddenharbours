@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2b53f3f192455aea55def1adb975bff, type: 3}
+  m_Name: HeathJuniorSlow
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.SayOnceDef
+  Id: say_once.heath_junior_slow
+  NpcId: npc.junior_poirier
+  FromDay: 1
+  NeedsFlags:
+  - dirtloop.st_peters_heath.slow
+  UnlessFlags:
+  - dirtloop.st_peters_heath.won
+  Order: 2
+  HeardFlag: dirtloop.st_peters_heath.said.junior_slow
+  Lines:
+  - 'I''ve seen the tide go round quicker. It''s a nice view, though.'
+  Coins: 0
+  Notice: 

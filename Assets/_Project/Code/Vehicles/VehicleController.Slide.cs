@@ -15,10 +15,10 @@ namespace HiddenHarbours.Vehicles
         public VehicleSlideDef Slide
         {
             get => _slide;
-            set { _slide = value; _slideDegrees = 0f; }
+            set { _slide = value; _slideDegrees = 0f; SlideStrength = value != null ? value.Strength : 1f; }
         }
 
-        /// <summary>1 = as her data says, more = looser.</summary>
+        /// <summary>How loose she is: her data's own <see cref="VehicleSlideDef.Strength"/> from the moment she is given a slide. Set it only for a trial.</summary>
         public float SlideStrength { get; set; } = 1f;
 
         /// <summary>For a trial: ground this wet, whatever the weather has been.</summary>

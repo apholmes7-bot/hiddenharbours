@@ -96,8 +96,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return _stage.SetNight(13f);
             GameServices.Clock.IsHeld = GameServices.Clock.IsPaused = false;
 
-            var loop = AssetDatabase.LoadAssetAtPath<DirtLoopDef>(Data + "Racing/StPetersHeath.asset");
-            _trial = DirtLoopTrial.PutUp(loop);
+            _trial = Object.FindAnyObjectByType<DirtLoopGround>().Trial;
         }
 
         private void WriteNotes(string file)

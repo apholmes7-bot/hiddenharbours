@@ -43,6 +43,11 @@ namespace HiddenHarbours.Vehicles
         {
             [Tooltip("The machine these are for (vehicle.*).")]
             public string VehicleId;
+            [Tooltip("What the card calls her.")]
+            public string Called;
+            [Tooltip("How she takes the mounds, and how she slides. Hers from the first time she is ridden here.")]
+            public VehicleJumpDef Jump;
+            public VehicleSlideDef Slide;
             public LoopPostedTime[] Times;
         }
 
@@ -94,6 +99,30 @@ namespace HiddenHarbours.Vehicles
         [Header("The edges, only while it is raced on")]
         public TrackWallLook Walls;
 
+        [Header("Lanterns to ride by at night")]
+        public TrackLanternLook Lanterns;
+
+        [Header("Putting the edges out")]
+        [Tooltip("The screen goes dark, stays dark and clears again: seconds of each.")]
+        public Vector3 DarkSeconds = new Vector3(0.4f, 1.4f, 0.4f);
+        [Tooltip("Game minutes that pass in the dark.")]
+        [Min(0f)] public float RollOutGameMinutes = 10f;
+        [Tooltip("They are back on the stack once the rider is this far from the track.")]
+        [Min(5f)] public float PutAwayMetres = 45f;
+        [Tooltip("Where the stack of bales and boards stands between races.")]
+        public Vector2 StackPlace;
+        [Tooltip("The stack under its tarp, and the tarp left lying while the bales are out. Empty: a plain stand-in.")]
+        public Sprite StackCovered, StackOpen;
+        public Vector2 SignPlace;
+        [Tooltip("The ground each takes up, metres round its place.")]
+        public Vector2 StackSolid, SignSolid;
+
+        [Header("What it pays")]
+        [Tooltip("For beating your own best on a machine, once a day in all.")]
+        [Min(0)] public int DailyCoins = 5;
+
+        public LoopRunWords Words = new LoopRunWords();
+
         [Header("What stands on the ground")]
         public Sprite Stake;
         public Material StakeMaterial;
@@ -129,6 +158,13 @@ namespace HiddenHarbours.Vehicles
         {
             for (int i = 0; i < Boards.Length; i++) if (Boards[i].VehicleId == vehicleId) return Boards[i].Times;
             return null;
+        }
+
+        public bool TryBoard(string vehicleId, out Board board)
+        {
+            for (int i = 0; i < Boards.Length; i++) if (Boards[i].VehicleId == vehicleId) { board = Boards[i]; return true; }
+            board = default;
+            return false;
         }
 
         private void OnValidate()
