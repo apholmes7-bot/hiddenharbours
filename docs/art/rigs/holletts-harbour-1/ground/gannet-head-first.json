@@ -1,0 +1,301 @@
+{
+ "schema": "holletts-harbour/gannet-head-first@1",
+ "what": "the least that Gannet Head's water must have so that one can sail in from it; all places in Gannet Head's own metres, x east, y north, from the middle of its box",
+ "region": "region.gannet_head",
+ "world_origin": [4020, 1650],
+ "size": [1400, 1100],
+ "from_ours": {
+  "add": [20, 830],
+  "note": "a place in Hollett's Harbour plus this is the same place here"
+ },
+ "door": {
+  "edge": "north",
+  "x": [-380, 420],
+  "note": "the whole stretch is a crossing; one comes out at the same world point"
+ },
+ "closed": {
+  "edge": "north",
+  "x": [
+   [-700, -380],
+   [420, 700]
+  ],
+  "note": "nobody beyond"
+ },
+ "tide": {
+  "mean": 0,
+  "amplitude": 2.2,
+  "phase_hours": 1,
+  "note": "up and down from the middle, so 4.4 m from low to high; as every region has it"
+ },
+ "swell": "Data/Swell/HomeBaySwell.asset, as every region has it",
+ "arrival": {
+  "at": [80, 300],
+  "note": "the one default place for a boat that every scene has; not used by a crossing"
+ },
+ "bed": {
+  "deep": -44,
+  "rule": "as the game's open-water zones: flat inside a box (centre, half size), eased down to the deep floor over its falloff, the highest wins",
+  "miss_m": {
+   "most": 0.69,
+   "where_shoaler_than_12_m": 0.19,
+   "mean": 0.11
+  },
+  "boxes": [
+   {
+    "centre": [-368.1, 550],
+    "half": [2.4, 8],
+    "elevation": -26.13,
+    "falloff": 61.6
+   },
+   {
+    "centre": [-348.2, 550],
+    "half": [0.5, 8],
+    "elevation": -19.09,
+    "falloff": 77.8
+   },
+   {
+    "centre": [-338.4, 550],
+    "half": [4.5, 8],
+    "elevation": -17.63,
+    "falloff": 80.3
+   },
+   {
+    "centre": [-313.1, 550],
+    "half": [1.8, 8],
+    "elevation": -24.84,
+    "falloff": 68.6
+   },
+   {
+    "centre": [-289.5, 550],
+    "half": [5.8, 8],
+    "elevation": -27.63,
+    "falloff": 117.1
+   },
+   {
+    "centre": [-267.2, 550],
+    "half": [0.5, 8],
+    "elevation": -26.83,
+    "falloff": 123.6
+   },
+   {
+    "centre": [-249.8, 550],
+    "half": [0.6, 8],
+    "elevation": -23.94,
+    "falloff": 75
+   },
+   {
+    "centre": [-228, 550],
+    "half": [2.4, 8],
+    "elevation": -18.12,
+    "falloff": 74
+   },
+   {
+    "centre": [-207.9, 550],
+    "half": [1.8, 8],
+    "elevation": -12.4,
+    "falloff": 110.7
+   },
+   {
+    "centre": [-194.3, 550],
+    "half": [4.7, 8],
+    "elevation": -12.09,
+    "falloff": 140.5
+   },
+   {
+    "centre": [-171.7, 550],
+    "half": [3.1, 8],
+    "elevation": -14.25,
+    "falloff": 86.4
+   },
+   {
+    "centre": [-151.4, 550],
+    "half": [7.6, 8],
+    "elevation": -16.08,
+    "falloff": 129.4
+   },
+   {
+    "centre": [-132.3, 550],
+    "half": [1.2, 8],
+    "elevation": -16.44,
+    "falloff": 102.3
+   },
+   {
+    "centre": [-114, 550],
+    "half": [2.2, 8],
+    "elevation": -21.39,
+    "falloff": 74.3
+   },
+   {
+    "centre": [-93.1, 550],
+    "half": [4.2, 8],
+    "elevation": -31.03,
+    "falloff": 73.8
+   },
+   {
+    "centre": [-72.1, 550],
+    "half": [2.1, 8],
+    "elevation": -35.02,
+    "falloff": 61.6
+   },
+   {
+    "centre": [-51.4, 550],
+    "half": [1.6, 8],
+    "elevation": -37.81,
+    "falloff": 61.9
+   },
+   {
+    "centre": [-32.2, 550],
+    "half": [1.5, 8],
+    "elevation": -38.53,
+    "falloff": 117.4
+   },
+   {
+    "centre": [-10, 550],
+    "half": [2.4, 8],
+    "elevation": -41,
+    "falloff": 90
+   },
+   {
+    "centre": [3.9, 550],
+    "half": [0.7, 8],
+    "elevation": -39.94,
+    "falloff": 96.8
+   },
+   {
+    "centre": [34.6, 550],
+    "half": [0.6, 8],
+    "elevation": -40.04,
+    "falloff": 78.5
+   },
+   {
+    "centre": [49.9, 550],
+    "half": [3.1, 8],
+    "elevation": -39.34,
+    "falloff": 73.7
+   },
+   {
+    "centre": [70, 550],
+    "half": [6.5, 8],
+    "elevation": -36.93,
+    "falloff": 55.3
+   },
+   {
+    "centre": [90, 550],
+    "half": [3.8, 8],
+    "elevation": -32.8,
+    "falloff": 59.2
+   },
+   {
+    "centre": [114.1, 550],
+    "half": [3.1, 8],
+    "elevation": -27.48,
+    "falloff": 75.1
+   },
+   {
+    "centre": [130.5, 550],
+    "half": [2.2, 8],
+    "elevation": -23.19,
+    "falloff": 89.2
+   },
+   {
+    "centre": [150, 550],
+    "half": [2.4, 8],
+    "elevation": -21.33,
+    "falloff": 74
+   },
+   {
+    "centre": [167.8, 550],
+    "half": [5.7, 8],
+    "elevation": -16.41,
+    "falloff": 102.5
+   },
+   {
+    "centre": [194.2, 550],
+    "half": [2.2, 8],
+    "elevation": -11.38,
+    "falloff": 46
+   },
+   {
+    "centre": [209.2, 550],
+    "half": [6, 8],
+    "elevation": -10.62,
+    "falloff": 118.7
+   },
+   {
+    "centre": [232.1, 550],
+    "half": [8.9, 8],
+    "elevation": -10.42,
+    "falloff": 95.9
+   },
+   {
+    "centre": [250, 550],
+    "half": [2.4, 8],
+    "elevation": -15.12,
+    "falloff": 74
+   },
+   {
+    "centre": [267.9, 550],
+    "half": [3.1, 8],
+    "elevation": -21.9,
+    "falloff": 79.2
+   },
+   {
+    "centre": [287.7, 550],
+    "half": [2.1, 8],
+    "elevation": -26.73,
+    "falloff": 65.6
+   },
+   {
+    "centre": [309.6, 550],
+    "half": [2.2, 8],
+    "elevation": -27.45,
+    "falloff": 87.6
+   },
+   {
+    "centre": [332, 550],
+    "half": [1.3, 8],
+    "elevation": -18.83,
+    "falloff": 74
+   },
+   {
+    "centre": [353.5, 550],
+    "half": [2.7, 8],
+    "elevation": -11.01,
+    "falloff": 96.7
+   },
+   {
+    "centre": [368.1, 550],
+    "half": [4.6, 8],
+    "elevation": -11.24,
+    "falloff": 104.2
+   },
+   {
+    "centre": [388, 550],
+    "half": [2.4, 8],
+    "elevation": -16.97,
+    "falloff": 74
+   },
+   {
+    "centre": [408, 550],
+    "half": [2.4, 8],
+    "elevation": -24.76,
+    "falloff": 74
+   }
+  ]
+ },
+ "line_in": {
+  "pts": [
+   [80, -550],
+   [80, 550]
+  ],
+  "note": "due north; it meets the way in at our x 60"
+ },
+ "heard": {
+  "id": "sound.hol_fog_horn",
+  "at": [70, 804.2],
+  "reach": 700,
+  "every_s": 60,
+  "note": "the horn stands north of the line and is heard south of it, in fog"
+ },
+ "ice": "none in the first version; later the pieces of lists/ice.json, crossing and beyond"
+}

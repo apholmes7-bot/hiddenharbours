@@ -1,0 +1,97 @@
+'use strict';
+/* Who works where, and when. One person, one figure: the same clothes all day, whatever he does in them (lib/folk.cjs has his pictures). Jobs only, no names: names are the owner's to give.
+     who(id, figure, job, { any: rows of every day, plain: rows of any day but the packet's, packet: rows of her day }, more)
+   A row is [from, to, place, what he does there, when]: place is one of the plan's stands (P.stands, by its name without the prefix), or a stand moved a little ['yard', dx, dy], or [x, y]; what he does is the
+   name of his picture without his own (none: his work); when is a rule of season and weather. Nobody is out in a gale unless his row says so, and then he is in oilskins and at the lines or his boat, never on a stage,
+   a flake or the slip. Winter puts every fo_ picture into fw_, the same person in winter clothes. About sixty people live here; whoever has no row at an hour is at sea or indoors.
+   visitor: he comes with the packet and goes with her, and is not one of the sixty. on: he stands on her deck; key and z put him there. */
+const P = require('../ground/places.cjs'), ST = Object.fromEntries(P.stands.map(s => [s.id.slice(10), s])), list = [], people = [], WARM = 'spring|summer|autumn';
+const FISH = { season: WARM }, SUN = { season: 'summer|autumn', wx: 'day' }, DRY = { wx: 'day|dawn' }, SCHOOL = { season: '!summer' }, BERRY = { season: 'autumn', wx: 'day|fog' }, SPRING = { season: 'spring' }, SUMMER = { season: 'summer' }, WINTER = { season: 'winter' }, COLD = { season: 'autumn|winter' }, PLOT = { season: 'spring|summer' }, GALE = { wx: 'storm' }, LUMBER = { season: WARM, sit: .08 };
+/* the dance: Saturday evenings, and any other evening there is one. The fiddler, those outside the door and the sound of it share this rule (lists/sounds.cjs) */
+const DANCE = { day: 'saturday', hours: [[19, 23]], every: 'Saturday evenings from seven to eleven, and whenever else there is a dance in the hall' }, SAT = { day: 'saturday' };
+function who(id, figure, job, days, o = {}) { const rows = []; for (const [k, when] of [['any', {}], ['plain', { when: '!packet' }], ['packet', { when: 'packet' }]]) for (const [from, to, p, does, rule] of days[k] || []) { const at = Array.isArray(p) && typeof p[0] === 'string' ? p : [p, 0, 0], s = typeof at[0] === 'string' ? ST[at[0]] : null; if (typeof at[0] === 'string' && !s) throw Error('no stand ' + at[0]);
+    rows.push(Object.assign({ from, to, picture: figure.startsWith('ep_') ? figure + (does || '') : 'fo_' + figure + (does ? '_' + does : ''), at: s ? [+(s.at[0] + at[1]).toFixed(2), +(s.at[1] + at[2]).toFixed(2)] : at[0], stand: s ? s.id : undefined }, o.wx ? {} : { wx: '!storm' }, when, rule)); }
+  rows.sort((a, b) => a.from - b.from); const { aboard, ...rest } = o; people.push(Object.assign({ id: 'folk.hol_' + id, job, figure: figure.replace(/^ep_|_$/g, ''), day: rows }, rest));
+  for (const d of rows) { const q = {}; if (d.sit) q.lift = d.sit; if (d.key != null) q.key = d.key; list.push(Object.assign({ c: d.picture, x: d.at[0], y: d.at[1], t: d.from < d.to ? [[d.from, d.to]] : [[d.from, 24], [0, d.to]], who: 'folk.hol_' + id, w: 4 }, d.z != null ? { z: d.z } : {}, { wx: d.wx || o.wx, season: d.season, when: d.when, day: d.day }, Object.keys(q).length ? { q } : {})); } }
+
+/* ================ the six crews, a splitter, a header and a hand each. The hand passes the gear down at half past three and the splitter holds the lantern; at half past four they are gone. Home by half past
+   eight, at the tables till half past twelve. On the packet's day they put away what will not keep and go down to the wharf: only the third crew stays at it */
+const own = { /* what each of the eighteen does when he is not at his stage */
+  split_1: { packet: [[10, 14, [11, 172.4], 'quay']] },
+  head_1: { any: [[4.8, 6.6, [-135.9, 117.5], 'tub', FISH]], packet: [[10, 12, [15.1, 172.2], 'quay'], [12.6, 14.4, [13.2, 178], 'quay']] },
+  hand_1: { any: [[18.5, 21, [16.4, 171.2], 'talk', FISH]], packet: [[9.8, 12, [35, 169.95], 'quay'], [12.6, 16.6, [35, 169.95], 'quay']], gale: [[6, 20, [40.6, 169.5], 'gale', GALE]] },
+  split_2: { plain: [[9.5, 11.5, [-107.9, 158.9], 'coal', WINTER]], packet: [[10, 12, [17.3, 172.2], 'quay'], [12.6, 16.5, [17.3, 172.2], 'quay']] },
+  head_2: { any: [[4.4, 6.2, [-113.3, 131.7], 'look', FISH], [17.5, 19.4, [-138.7, 138.78], 'bench', { season: WARM, wx: 'day' }]], packet: [[10, 14, [16, 171.7], 'quay']] },
+  hand_2: { any: [[19, 23, 'fiddle', 'fiddle', Object.assign({ season: '!winter' }, SAT)], [9, 11.6, [4.2, 192.8], 'shovel', Object.assign({ when: '!packet' }, WINTER)]], packet: [[9.7, 12, 'wharf_barrow', 'barrel'], [12.6, 16.6, 'wharf_barrow', 'barrel']] },
+  split_3: { packet: [[13.4, 16.5, [52.2, 171.5], 'quay', FISH], [10, 14, [52.2, 171.5], 'quay', WINTER]] },
+  head_3: { any: [[18.5, 20.6, [-42.6, 188.3], 'walk', FISH]], packet: [[13.4, 16.5, [72.8, 171.9], 'quay', FISH], [10, 14, [72.8, 171.9], 'quay', WINTER]] },
+  hand_3: { plain: [[10, 12, [-48.4, 190.1], 'wood', WINTER]], packet: [[9.7, 12, [25.3, 171.2], 'sack'], [12.6, 16.6, [25.3, 171.2], 'sack']] },
+  split_4: { packet: [[10, 12, [28.3, 171.1], 'quay'], [12.6, 16.5, [28.3, 171.1], 'quay']], gale: [[6, 20, [-79, 160.4], 'gale', GALE]] },
+  head_4: { any: [[9, 11, [-52.6, 201.2], 'pail', Object.assign({ when: '!packet' }, WINTER)]], packet: [[10, 12, [50.3, 171.2], 'quay']] },
+  hand_4: { any: [[18.5, 21, [17.7, 171.4], 'talk', FISH]], packet: [[9.8, 12, [44.6, 170.5], 'quay'], [12.6, 16.6, [44.6, 170.5], 'quay']], gale: [[5, 22, [35.9, 168.95], 'gale', GALE]] },
+  split_5: { plain: [[9.6, 12, [-95, 193], 'sledge', WINTER]], packet: [[9.8, 12, [37.5, 170], 'quay'], [12.6, 16.6, [37.5, 170], 'quay']] },
+  head_5: { any: [[4.9, 6.8, [-43.4, 166.7], 'tub', FISH], [19.4, 22, [-105.2, 139.95], 'rail', FISH]], packet: [[10, 14, [53.3, 172.3], 'quay']] },
+  hand_5: { any: [[17.6, 19, [9.4, 171.2], 'hips', FISH]], packet: [[9.8, 12, [8.4, 170.6], 'quay'], [12.6, 15.6, [8.4, 170.6], 'quay']], gale: [[6, 20, [52, 171], 'gale', GALE]] },
+  split_6: { packet: [[10, 12, [29.2, 170.3], 'quay']], gale: [[6, 20, [24.8, 172.6], 'gale', GALE]] },
+  head_6: { packet: [[10, 12, [30.2, 170.8], 'quay'], [12.6, 14.4, [30.2, 170.8], 'quay']], gale: [[6, 20, [39.7, 170.6], 'gale', GALE]] },
+  hand_6: { plain: [[12.6, 14, [-118, 140.2], 'walk'], [15, 18.5, [-70, 165.8], 'walk']], any: [[19, 23, [-1.6, 192.5], 'dance', Object.assign({ season: 'summer|autumn' }, SAT)], [19, 20.2, [-8.8, 191.1], 'come', Object.assign({}, WINTER, SAT)]], packet: [[9.7, 12, 'wharf_barrow_b', 'barrow'], [12.6, 16.6, 'wharf_barrow_b', 'barrow']] } };
+/* where on the head the hand forks: never quite the same plank, metres from the plan's place */
+const FORK = [[-.3, 0], [.35, .1], [-1, .1], [.1, -.05], [1.6, .9], [-.5, .15]];
+for (let i = 0; i < 6; i++) { const n = 'stage_' + (i + 1), stay = i === 2, ten = i === 5 ? 9.5 : 9, crew = (k, job, stage) => { const e = own[k + '_' + (i + 1)] || {}, d = { any: (e.any || []).concat(e.gale || []), plain: (e.plain || []).slice(), packet: (e.packet || []).slice() }; for (const [key, rows] of Object.entries(stage)) d[key] = d[key].concat(rows); who(n + '_' + { split: 'splitter', head: 'header', hand: 'crew' }[k], k + '_' + (i + 1), job, d, i === 0 && k === 'split' ? { wx: '!storm' } : {}); };
+  const table = (place) => stay ? { any: [[ten, 12.5, place, '', FISH]] } : { plain: [[ten, 12.5, place, '', FISH]], packet: [[8.8, 9.6, place, '', FISH]] };
+  const t = table(n + '_table'); t.any = (t.any || []).concat([[3.4, 4.6, [n + '_head', 2.35, .1], 'lamp', FISH]]); crew('split', 'fishes, and splits the fish', t); crew('head', 'opens and heads fish', table(n + '_table_b'));
+  crew('hand', i === 1 ? 'fishes; plays the fiddle on Saturday' : 'fishes; forks the catch up', { any: [[3.4, 4.6, [n + '_head', 1.3, -.25], 'down', FISH]], plain: [[8.5, 11, [n + '_head', ...FORK[i]], '', FISH]], packet: [[8.5, 9.4, [n + '_head', ...FORK[i]], '', FISH]] }); }
+who('salter', 'salter', 'salts the split fish, layer on layer', { any: [[10, 14, 'stage_4_salt', '', SUN], [17.5, 19.4, [-139.8, 138.78], 'bench', { season: WARM, wx: 'day' }]], packet: [[10, 14, [22.2, 173.1], 'quay', { season: 'winter|spring' }]] });
+/* ================ the flakes: spread in the morning, turned at noon, taken up before the dew. On a wet day the fish lies covered and they are elsewhere */
+who('flake_a', 'flake_a', 'makes fish on the long flake', { any: [[7, 9, 'flake_1a', '', SUN], [12.2, 14.5, 'flake_1a', 'turn', SUN], [16, 17.6, ['flake_1a', 3.2, 0], 'turn', SUN]], packet: [[9.8, 12, [69.7, 171.3], 'quay'], [12.4, 16, [69.7, 171.3], 'quay', { season: 'winter|spring' }]] });
+who('flake_b', 'flake_b', 'makes fish on the long flake', { any: [[7, 9, 'flake_1b', '', SUN], [12.2, 14.5, 'flake_1b', 'turn', SUN]], packet: [[9.8, 12, [70.8, 171.5], 'quay'], [12.4, 16, [70.8, 171.5], 'quay', { season: 'winter|spring' }]] });
+who('flake_c', 'flake_c', 'makes fish, and takes it up', { any: [[12.2, 14.5, [-52.2, 176.62], 'turn', SUN], [16, 18, 'flake_1c', '', SUN], [19.5, 21.6, [-119.2, 154.18], 'sit', { season: WARM, wx: '!storm|fog' }]], packet: [[10, 12, [70.4, 170.55], 'quay']] });
+who('barrow_a', 'barrow_a', 'the hand-barrow, with her brother', { any: [[11.4, 14, [-41.9, 172.4], '', Object.assign({ when: '!packet' }, SUN)], [10.5, 12, [-35.4, 188.4], 'walk', Object.assign({ when: '!packet' }, WINTER)]], plain: [[8, 11, ['flake_5', -.85, 0], '', SUN]], packet: [[8, 9.4, ['flake_5', -.85, 0], '', SUN], [10, 12, [37.8, 171.7], 'quay'], [12.6, 16.4, [37.8, 171.7], 'quay']] });
+who('barrow_b', 'barrow_b', 'the other end of it', { any: [[11.4, 14, [-40.2, 172.4], '', Object.assign({ when: '!packet' }, SUN)], [13.6, 16, [113.4, 209.4], 'ice', WINTER]], plain: [[8, 11, ['flake_5', .85, 0], '', SUN]], packet: [[8, 9.4, ['flake_5', .85, 0], '', SUN], [10, 12, [43.2, 172.1], 'quay'], [12.6, 16.4, [43.2, 172.1], 'quay', FISH]] });
+/* ================ the wharf and the shop */
+who('shopkeeper', 'shopkeeper', 'keeps the shop', { any: [[7, 7.9, 'shop', 'sweep'], [8, 18, 'shop']] });
+who('culler', 'culler', 'sorts and weighs the dry fish', { any: [[13, 17, 'shop_scales', '', { season: 'summer|autumn' }]], packet: [[10, 12, [29.7, 177.6], 'quay']] });
+who('wharfinger', 'wharfinger', 'has the wharf in hand, and the hoist', { any: [[4.8, 7.4, [38.6, 170.2], 'look']], plain: [[8, 17, 'wharf_master']], packet: [[8, 9.6, 'wharf_master'], [9.7, 16.8, [40.9, 170.9], 'hoist']] });
+who('bench_a', 'bench_a', 'old hand; knows where the ice is', { any: [[6, 12, 'lookout', 'ice', SPRING], [10, 12, 'wharf_bench', '', { season: '!spring' }], [13.5, 16.5, 'wharf_bench'], [18.4, 20, [22, 171.4], 'cane', FISH]] });
+who('bench_b', 'bench_b', 'old hand; does not agree', { any: [[10, 11.2, 'wharf_bench_b', '', SPRING], [12, 18, 'lookout', 'ice', SPRING], [10, 12, 'wharf_bench_b', '', { season: '!spring' }], [13.5, 16.5, 'wharf_bench_b', '', { season: '!spring' }]] });
+who('lighterman', 'lighterman', 'takes the lighter out to the ships', { plain: [[9, 16, 'lighter', '', FISH]], packet: [[9, 16.5, 'lighter']] });
+who('wait_a', 'wait_a', 'a neighbour with much family', { plain: [[10, 13, [-60, 184.8], 'basket']], any: [[19, 23, [-.5, 192.54], 'dance', Object.assign({ season: 'summer|autumn' }, SAT)], [19, 20.2, [-7.6, 191], 'lamp', Object.assign({}, WINTER, SAT)]], packet: [[10, 12, 'wharf_wait'], [12.4, 14, 'wharf_wait']] });
+who('oars', 'oars', 'keeps the boat store; paints oars', { any: [[13, 16, 'store_d', '', { season: 'spring', wx: 'day' }], [18.5, 20.6, [-41.4, 188.5], 'walk', FISH]], packet: [[10, 12, 'wharf_wait_b', 'quay'], [12.4, 14, 'wharf_wait_b', 'quay', { season: '!spring' }]] });
+who('mail', 'mail', 'carries the mail; on other days, water', { any: [[6.4, 7.5, [-77, 170.6], 'pail']], plain: [[8, 10, [-109.6, 151.2], 'pail'], [16, 18, [-51, 195.6], 'pail']], packet: [[9.6, 11.4, 'wharf_mail', 'quay'], [11.8, 13, [-48.6, 188.2]], [13.4, 15, [-112.4, 158.8]]] });
+/* ================ the yard, nets, gear */
+who('builder', 'builder', 'builds and mends the boats', { any: [[14, 17, 'yard']], plain: [[7, 12, 'yard'], [13, 14, 'yard']], packet: [[7, 9.4, 'yard'], [10, 13, [47.9, 172.45], 'quay']] });
+who('apprentice', 'apprentice', 'learns it', { plain: [[7, 9.8, 'yard_b'], [10, 12, 'yard_b', '', { season: '!spring' }], [10, 12, 'yard_kettle', 'kettle', SPRING], [13, 17, 'yard_b', '', FISH], [13, 14, 'yard_b', '', WINTER], [14.6, 16.4, [117.2, 208.2], 'ice', WINTER]], packet: [[7, 9.4, 'yard_b'], [10, 12, [42.1, 171.5], 'quay'], [12.6, 14.2, [42.1, 171.5], 'quay'], [15, 17, 'yard_b', '', FISH]] });
+who('mender', 'mender', 'mends nets', { any: [[13, 17, 'store_a', '', FISH]], packet: [[10, 12, [10.2, 177.9], 'quay'], [13, 15, [10.2, 177.9], 'quay', WINTER]] });
+who('cooper', 'cooper', 'makes and mends barrels', { any: [[6.4, 9.2, [-82.35, 167.75]]], plain: [[10, 12, [-82.35, 167.75]], [13, 16.6, [-82.35, 167.75]]], packet: [[10, 12, [60.8, 176.5], 'quay'], [12.6, 15, [60.8, 176.5], 'quay']] });
+/* ================ between the houses */
+who('wash', 'wash', 'hangs out the wash', { plain: [[9, 11, 'wash', '', DRY]], any: [[19, 23, 'hall', 'clap', Object.assign({ season: '!winter' }, SAT)], [19.6, 22.4, 'hall', 'air', Object.assign({}, WINTER, SAT)]], packet: [[8, 9, 'wash', '', DRY], [10, 12, [22, 172.5], 'quay']] });
+who('knit', 'knit', 'knits mitts for the shop', { any: [[15, 17, 'house_13', '', { season: '!winter', wx: 'day' }]], packet: [[10, 12, [21.6, 178.3], 'quay']] });
+who('hens', 'hens', 'keeps hens; turns fish on the wind flakes', { any: [[7, 7.6, 'hens'], [16.4, 17.4, 'hens']], plain: [[11, 13.5, 'flake_5b', 'turn', SUN]], packet: [[10, 12, [56, 172], 'quay'], [12.6, 15.4, [56, 172], 'quay']] });
+who('water', 'water', 'fetches water from the well pond', { any: [[5.8, 6.6, [-60.4, 202.9]], [7.5, 8, 'water_a'], [17, 17.8, [-60.4, 202.9]]], packet: [[10, 12, [63.4, 176.3], 'quay'], [12.6, 16.2, [63.4, 176.3], 'quay']] });
+who('wood', 'wood', 'cuts wood in winter; has stones, and some potatoes', { plain: [[9.4, 12, [-156.35, 160.75], 'saw', WINTER], [13, 14.6, [-156.35, 160.75], 'saw', COLD]], any: [[15, 17, 'wood', '', COLD], [16, 19, 'garden_b', 'spade', PLOT]], packet: [[10, 12, [51.9, 173], 'quay'], [12.6, 14, [51.9, 173], 'quay']] });
+who('garden', 'garden', 'has potatoes; picks berries, with an opinion', { any: [[16, 19, 'garden', '', PLOT]], plain: [[10, 16, 'berries_b', 'berries', BERRY]], packet: [[10, 12, [29.3, 171.7], 'quay']] });
+who('stroll', 'stroll', 'goes to a neighbour; picks berries', { plain: [[10, 12, [-95.6, 158.6], '', { season: '!autumn' }], [10, 16, 'berries_a', 'berries', BERRY], [14, 17, [-23, 191], '', { season: '!autumn' }]], packet: [[10, 12, [28.7, 178.1], 'quay'], [14, 16, [-23, 191]]] });
+who('lamps', 'lamps', 'sees to the lamps on the walks', { any: [[4.4, 5.7, [39.2, 173.9], 'out'], [6, 6.8, [-79.6, 166], 'out'], [16.6, 23.5, [-93, 172.4], '', COLD], [20.6, 23.5, [-93, 172.4], '', PLOT]], packet: [[10, 12, [61.9, 176.9], 'quay'], [12.6, 14, [61.9, 176.9], 'quay']] });
+who('mother', 'mother', 'has five, and knows where three of them are', { any: [[8.6, 9.6, [-100, 172.4], 'walk'], [17.2, 18, [-64.4, 179.95], '', FISH], [17.8, 20.6, [-75.4, 178.4], 'lamp', COLD]], packet: [[10, 12, [27.2, 177.8], 'quay'], [12.6, 14, [27.2, 177.8], 'quay']] });
+/* ================ the children: at school but for the summer, at noon outside it, and on the packet's day nowhere near it */
+who('kid_a', 'kid_a', 'at school', { plain: [[12, 13, 'school_a', '', SCHOOL], [10, 12, [-28.6, 171.2], 'stone', SUMMER]], any: [[17, 19.4, [-58.4, 184.7], '', SUMMER], [15.8, 17, [-20.4, 191], '', SCHOOL]], packet: [[9.6, 12, [9.8, 170.2], 'quay'], [12.6, 15, [9.8, 170.2], 'quay']] });
+who('kid_b', 'kid_b', 'at school; eats berries', { plain: [[12, 13, 'school_b', '', { season: 'winter|spring' }], [10, 16, 'berries_c', 'berries', BERRY]], any: [[17, 19.4, [-56.8, 184.9], '', SUMMER], [15.8, 17, [-18.4, 191.2], '', { season: 'winter|spring' }]], packet: [[10, 12, [49.5, 173.94], 'sit', LUMBER], [12.6, 15.6, [49.5, 173.94], 'sit', LUMBER], [10, 12, [50.2, 172.7], 'quay', WINTER], [12.6, 14, [50.2, 172.7], 'quay', WINTER]] });
+who('kid_c', 'kid_c', 'at school', { plain: [[12, 13, 'school_c', '', SCHOOL], [10, 12, [-8, 176.6], '', SUMMER], [13, 16.6, [18, 193], '', SUMMER]], packet: [[10, 12, [21.4, 171.7], 'quay']] });
+who('tongues', 'kid_d', 'at school; in summer cuts out tongues for pocket money', { any: [[8, 8.6, [-42, 203.4], 'school', Object.assign({ when: '!packet' }, SCHOOL)]], plain: [[9.5, 11.5, 'stage_2_child', '', SUMMER]], packet: [[10, 12, [50.5, 173.94], 'sit', LUMBER], [12.6, 15.6, [50.5, 173.94], 'sit', LUMBER], [10, 12, [50.9, 172.1], 'quay', WINTER], [12.6, 14, [50.9, 172.1], 'quay', WINTER]] });
+who('kid_e', 'kid_e', 'at school, late', { plain: [[8.3, 8.8, [-47.4, 202.5], 'school', SCHOOL]], any: [[17.8, 20.6, [-75.95, 178.44], 'walk', COLD]], packet: [[10, 12, [26.6, 177.7]], [12.6, 14, [26.6, 177.7]]] });
+who('kid_f', 'kid_f', 'too small for school', { plain: [[10, 12, [-33, 188.2]], [14, 16, [-101.6, 140.1], '', FISH]], packet: [[10, 12, [12.7, 170.8], 'quay']] });
+who('kid_g', 'kid_g', 'at school', { plain: [[12, 13, 'school_b', 'quay', { season: 'autumn' }], [14, 16.6, [-67.6, 227.5], '', SUMMER]], any: [[13.8, 16, [120.4, 210.6], 'run', WINTER]], packet: [[9.6, 12, [10.8, 170.45], 'quay'], [12.6, 15, [10.8, 170.45], 'quay', FISH]] });
+who('kid_h', 'kid_h', 'at school', { plain: [[15.8, 17.4, [-3, 176.5], '', FISH]], any: [[14.2, 16, [122.6, 208.6], '', WINTER]], packet: [[10, 12, [73.1, 170.5], 'quay'], [12.6, 14, [73.1, 170.5], 'quay']] });
+/* ================ the hill, and the light */
+who('teacher', 'teacher', 'teaches', { plain: [[8.5, 9, 'school', '', SCHOOL], [12, 13, 'school', '', SCHOOL], [15.2, 15.6, 'school', '', SCHOOL]], any: [[17.4, 18.6, [-42.6, 203.5], 'walk', FISH]], packet: [[10, 12, [34.9, 172.2], 'quay'], [12.4, 13.4, [34.9, 172.2], 'quay']] });
+who('sexton', 'sexton', 'keeps the church; rings on Sunday and in fog', { plain: [[9, 10, 'church']], packet: [[8, 9, 'church'], [10, 12, [12.9, 172.3], 'quay']] });
+who('goats', 'goats', 'keeps the goats', { any: [[6.3, 8, 'goats'], [8.4, 9, [-134, 159.2], 'home'], [18, 19, 'goats'], [19.4, 20, [-134, 159.2], 'home']] });
+who('keeper', 'ep_keeper_', 'keeps the light', { any: [[5, 5.6, 'light', 'look'], [11, 12, 'light_b', 'sweep'], [17, 18, 'light', 'look']] });
+/* ================ the packet's own people */
+const HER = require('./boats.cjs').list.find(o => o.boat === 'boat.hol_packet'), ON = { key: +(HER.y - .03).toFixed(2), z: 3.6, on: 'boat.hol_packet' }, visitor = { visitor: true };
+who('mate', 'mate', 'the packet\'s mate; has the papers', { packet: [[9.2, 16.6, [53.3, 170.7]]] }, visitor);
+who('deck_b', 'deck_b', 'a deckhand; carries', { packet: [[9.2, 12, [55, 171.1]], [12.8, 16.6, [55, 171.1]]] }, visitor);
+who('comer', 'comer', 'comes home for a fortnight', { packet: [[10, 12, [51.6, 170.8]]] }, visitor);
+who('deck_a', 'deck_a', 'a deckhand on the hatch; signals the crane', { packet: [[9.2, 12, [38.6, 165.6], '', ON], [12.8, 16.6, [38.6, 165.6], '', ON]] }, visitor);
+who('deck_c', 'deck_c', 'the packet\'s cook', { packet: [[9.6, 11.4, [56, 166], '', ON], [14, 15, [56, 166], '', ON]] }, visitor);
+module.exports = { list, people, DANCE };
