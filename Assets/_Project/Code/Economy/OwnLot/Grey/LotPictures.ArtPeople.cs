@@ -37,7 +37,7 @@ namespace HiddenHarbours.Economy.OwnLot
         private readonly List<Body> _bodies = new List<Body>();
         private Body _artMe;
         private Body[] _artNeighbours, _hens;
-        private TextMesh[] _says;
+        private GreyWord[] _says;
         private bool _indoors;
         private float _insideFor;
         private Vector3 _grab;
@@ -57,11 +57,11 @@ namespace HiddenHarbours.Economy.OwnLot
             _indoors = false; _insideFor = 0f; _wasAct = LotAct.None;
             _artMe = NewBody(true);
             _artNeighbours = new Body[lot.Def.Neighbours.Count];
-            _says = new TextMesh[_artNeighbours.Length];
+            _says = new GreyWord[_artNeighbours.Length];
             for (int i = 0; i < _artNeighbours.Length; i++)
             {
                 _artNeighbours[i] = NewBody(true);
-                _says[i] = Write(_root, "", 0f, 0f, 0.3f, _chalk, TopOrder + 5, TextAnchor.LowerCenter);
+                _says[i] = Write(_root, "", 0f, 0f, 0.3f, _chalk, TextAnchor.LowerCenter, true);
             }
             _hens = new Body[_art.Hens.Count];
             for (int i = 0; i < _hens.Length; i++) _hens[i] = NewBody(false);

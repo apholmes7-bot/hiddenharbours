@@ -28,7 +28,7 @@ namespace HiddenHarbours.Economy.Factory
         private const string PadOnKeys = "left stick\nA\nhold A and walk\nleft trigger\nB\nY\n\nMenu";
 
         private GameObject _card, _hintLine;
-        private Font _font;
+        private GreyWords _writing;
 
         public bool CardShown => _card != null && _card.activeSelf;
 
@@ -40,42 +40,26 @@ namespace HiddenHarbours.Economy.Factory
 
         private void LayCard(bool wears)
         {
-            if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _hintLine = Write(_root, "F1  help      Tab  ways      Esc  close", _cameraHome.x - 2.4f, _cameraHome.y - _camera.orthographicSize + 0.55f, 0.3f, _middle, FirstOrder);
+            _writing = GreyWords.Open(_root, _camera);
+            _hintLine = Write(_root, "F1  help      Tab  ways      Esc  close", _cameraHome.x - 2.4f, _cameraHome.y - _camera.orthographicSize + 0.55f, 0.3f, _middle);
             _card = new GameObject("Card");
             _card.transform.SetParent(_root, false);
             _card.transform.localPosition = new Vector3(_cameraHome.x, _cameraHome.y, 0f);
             Box(_card.transform, 0f, 0f, WideCard + 0.16f, HighCard + 0.16f, _chalk, CardOrder);
             Box(_card.transform, 0f, 0f, WideCard, HighCard, _muddy, CardOrder + 1);
+            _writing.StandsInFront(_card.transform, WideCard + 0.16f, HighCard + 0.16f);
             float left = -WideCard * 0.5f + 0.5f, top = HighCard * 0.5f;
-            Write(_card.transform, wears ? "Can everybody get there?" : "Mend the line, then run it", left, top - 0.35f, 0.56f, _chalk, CardOrder + 2);
-            Write(_card.transform, KeyNames.Fill(wears ? TodoWears : Todo).Replace("{ways}", KeyNames.Pick(KeyNames.Tab, KeyNames.PadY)), left, top - 1.25f, 0.36f, _chalk, CardOrder + 2);
+            Write(_card.transform, wears ? "Can everybody get there?" : "Mend the line, then run it", left, top - 0.35f, 0.56f, _chalk);
+            Write(_card.transform, KeyNames.Fill(wears ? TodoWears : Todo).Replace("{ways}", KeyNames.Pick(KeyNames.Tab, KeyNames.PadY)), left, top - 1.25f, 0.36f, _chalk);
             Box(_card.transform, 0f, -0.18f, WideCard - 1f, 0.04f, _middle, CardOrder + 2);
-            Write(_card.transform, What, left, -0.38f, 0.33f, _light, CardOrder + 2);
-            Write(_card.transform, OnKeys, -2.4f, -0.38f, 0.33f, _chalk, CardOrder + 2);
-            Write(_card.transform, PadOnKeys, 3.3f, -0.38f, 0.33f, _chalk, CardOrder + 2);
-            Write(_card.transform, "Press E to start", 3.3f, top - 0.42f, 0.44f, _chalk, CardOrder + 2);
+            Write(_card.transform, What, left, -0.38f, 0.33f, _light);
+            Write(_card.transform, OnKeys, -2.4f, -0.38f, 0.33f, _chalk);
+            Write(_card.transform, PadOnKeys, 3.3f, -0.38f, 0.33f, _chalk);
+            Write(_card.transform, "Press E to start", 3.3f, top - 0.42f, 0.44f, _chalk);
             _card.SetActive(false);
         }
 
-        private GameObject Write(Transform parent, string words, float x, float y, float high, Color colour, int order)
-        {
-            const int Sharp = 64;
-            var text = new GameObject("Words").AddComponent<TextMesh>();
-            text.transform.SetParent(parent, false);
-            text.transform.localPosition = new Vector3(x, y, 0f);
-            text.gameObject.layer = OwnLayer;
-            text.font = _font;
-            text.fontSize = Sharp;
-            text.characterSize = high * 10f / Sharp;
-            text.anchor = TextAnchor.UpperLeft;
-            text.lineSpacing = 1.05f;
-            text.color = colour;
-            text.text = words;
-            var shown = text.GetComponent<MeshRenderer>();
-            shown.sharedMaterial = _font.material;
-            shown.sortingOrder = order;
-            return text.gameObject;
-        }
+        private GameObject Write(Transform parent, string words, float x, float y, float high, Color colour)
+            => _writing.Write(parent, words, x, y, high, colour, TextAnchor.UpperLeft).gameObject;
     }
 }

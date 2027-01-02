@@ -27,8 +27,7 @@ namespace HiddenHarbours.Economy.OwnLot
 
         private Transform _words;
         private Vector3 _doorstep;
-        private Font _font;
-        private TextMesh _day, _purse, _hintLine, _news;
+        private GreyWord _day, _purse, _hintLine, _news;
         private GameObject _card, _album;
         private MeshRenderer _thenShown, _nowShown;
         private RenderTexture _then, _now;
@@ -41,7 +40,6 @@ namespace HiddenHarbours.Economy.OwnLot
 
         private void LayWords(Lot lot)
         {
-            if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             _dayShown = _purseShown = _hintShown = -1;
             _doorstep = World(lot.Def.Doorstep.x + 0.1f, lot.Def.Doorstep.y - 0.6f, 0.5f);
             _words = new GameObject("Words").transform;
@@ -49,10 +47,10 @@ namespace HiddenHarbours.Economy.OwnLot
             float left = -_halfHeight * 16f / 9f + 0.4f, high = _halfHeight - 0.25f;
             Back(_words, 0f, high - 0.2f, -left * 2f + 0.8f, 0.95f, 0.55f);
             Back(_words, 0f, -high + 0.2f, -left * 2f + 0.8f, 0.85f, 0.55f);
-            _day = Write(_words, "", left, high, 0.4f, _chalk, WordOrder + 2, TextAnchor.UpperLeft);
-            _purse = Write(_words, "", -left, high, 0.4f, _chalk, WordOrder + 2, TextAnchor.UpperRight);
-            _hintLine = Write(_words, "", 0f, -high + 0.42f, 0.38f, _chalk, WordOrder + 2, TextAnchor.UpperCenter);
-            _news = Write(_words, "", 0f, 0.6f, 0.9f, _chalk, WordOrder + 2, TextAnchor.MiddleCenter);
+            _day = Write(_words, "", left, high, 0.4f, _chalk, TextAnchor.UpperLeft);
+            _purse = Write(_words, "", -left, high, 0.4f, _chalk, TextAnchor.UpperRight);
+            _hintLine = Write(_words, "", 0f, -high + 0.42f, 0.38f, _chalk, TextAnchor.UpperCenter);
+            _news = Write(_words, "", 0f, 0.6f, 0.9f, _chalk, TextAnchor.MiddleCenter);
             LayCard();
             LayAlbum();
         }
@@ -62,13 +60,14 @@ namespace HiddenHarbours.Economy.OwnLot
             _card = new GameObject("Card");
             _card.transform.SetParent(_words, false);
             Back(_card.transform, 0f, 0f, WideCard, HighCard, 0.94f, WordOrder + 10);
+            _writing.StandsInFront(_card.transform, WideCard, HighCard);
             float left = -WideCard * 0.5f + 0.5f, top = HighCard * 0.5f;
-            Write(_card.transform, "A place of your own", left, top - 0.35f, 0.56f, _chalk, WordOrder + 12, TextAnchor.UpperLeft);
-            Write(_card.transform, "Press E to start", -left, top - 0.42f, 0.42f, _chalk, WordOrder + 12, TextAnchor.UpperRight);
-            Write(_card.transform, KeyNames.Fill(_art != null ? _art.Card : Start), left, top - 1.3f, 0.34f, _chalk, WordOrder + 12, TextAnchor.UpperLeft);
-            Write(_card.transform, What, left, -0.75f, 0.32f, new Color(0.75f, 0.76f, 0.74f), WordOrder + 12, TextAnchor.UpperLeft);
-            Write(_card.transform, OnKeys, -2.6f, -0.75f, 0.32f, _chalk, WordOrder + 12, TextAnchor.UpperLeft);
-            Write(_card.transform, PadOnKeys, 3.6f, -0.75f, 0.32f, _chalk, WordOrder + 12, TextAnchor.UpperLeft);
+            Write(_card.transform, "A place of your own", left, top - 0.35f, 0.56f, _chalk, TextAnchor.UpperLeft);
+            Write(_card.transform, "Press E to start", -left, top - 0.42f, 0.42f, _chalk, TextAnchor.UpperRight);
+            Write(_card.transform, KeyNames.Fill(_art != null ? _art.Card : Start), left, top - 1.3f, 0.34f, _chalk, TextAnchor.UpperLeft);
+            Write(_card.transform, What, left, -0.75f, 0.32f, new Color(0.75f, 0.76f, 0.74f), TextAnchor.UpperLeft);
+            Write(_card.transform, OnKeys, -2.6f, -0.75f, 0.32f, _chalk, TextAnchor.UpperLeft);
+            Write(_card.transform, PadOnKeys, 3.6f, -0.75f, 0.32f, _chalk, TextAnchor.UpperLeft);
             _card.SetActive(false);
         }
 
@@ -77,13 +76,14 @@ namespace HiddenHarbours.Economy.OwnLot
             _album = new GameObject("Album");
             _album.transform.SetParent(_words, false);
             Back(_album.transform, 0f, 0f, WideCard + 1f, HighCard, 0.94f, WordOrder + 10);
+            _writing.StandsInFront(_album.transform, WideCard + 1f, HighCard);
             float half = WideCard * 0.25f, top = HighCard * 0.5f;
-            Write(_album.transform, "Three days", 0f, top - 0.3f, 0.6f, _chalk, WordOrder + 12, TextAnchor.UpperCenter);
+            Write(_album.transform, "Three days", 0f, top - 0.3f, 0.6f, _chalk, TextAnchor.UpperCenter);
             _thenShown = Page(-half - 0.1f, half * 2f - 0.1f);
             _nowShown = Page(half + 0.1f, half * 2f - 0.1f);
-            Write(_album.transform, "The first morning", -half, -2.35f, 0.36f, _chalk, WordOrder + 12, TextAnchor.UpperCenter);
-            Write(_album.transform, "This morning", half, -2.35f, 0.36f, _chalk, WordOrder + 12, TextAnchor.UpperCenter);
-            Write(_album.transform, "E  go on        1  start again        Esc  close", 0f, -3.3f, 0.36f, _chalk, WordOrder + 12, TextAnchor.UpperCenter);
+            Write(_album.transform, "The first morning", -half, -2.35f, 0.36f, _chalk, TextAnchor.UpperCenter);
+            Write(_album.transform, "This morning", half, -2.35f, 0.36f, _chalk, TextAnchor.UpperCenter);
+            Write(_album.transform, "E  go on        1  start again        Esc  close", 0f, -3.3f, 0.36f, _chalk, TextAnchor.UpperCenter);
             _album.SetActive(false);
         }
 
@@ -281,25 +281,7 @@ namespace HiddenHarbours.Economy.OwnLot
             back.transform.localScale = new Vector3(wide, high, 1f);
         }
 
-        private TextMesh Write(Transform parent, string words, float x, float y, float high, Color colour, int order, TextAnchor anchor)
-        {
-            const int Sharp = 64;
-            var text = new GameObject("Words").AddComponent<TextMesh>();
-            text.transform.SetParent(parent, false);
-            text.transform.localPosition = new Vector3(x, y, 0f);
-            text.gameObject.layer = OwnLayer;
-            text.font = _font != null ? _font : _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.fontSize = Sharp;
-            text.characterSize = high * 10f / Sharp;
-            text.anchor = anchor;
-            text.alignment = anchor == TextAnchor.LowerCenter || anchor == TextAnchor.UpperCenter || anchor == TextAnchor.MiddleCenter ? TextAlignment.Center : TextAlignment.Left;
-            text.lineSpacing = 1.05f;
-            text.color = colour;
-            text.text = words;
-            var shown = text.GetComponent<MeshRenderer>();
-            shown.sharedMaterial = _font.material;
-            shown.sortingOrder = order;
-            return text;
-        }
+        private GreyWord Write(Transform parent, string words, float x, float y, float high, Color colour, TextAnchor anchor, bool dims = false)
+            => _writing.Write(parent, words, x, y, high, colour, anchor, dims);
     }
 }

@@ -26,7 +26,7 @@ namespace HiddenHarbours.Economy.OwnLot
             it.Load = Flat(it.Root, _box, _chalk, 0);
             it.LoadTop = Flat(it.Root, _box, _chalk, 0);
             it.Arms = Flat(it.Root, _box, Color.Lerp(coat, _ink, 0.35f), 0);
-            it.Says = Write(it.Root, "", 0f, 1.75f, 0.3f, _chalk, TopOrder + 5, TextAnchor.LowerCenter);
+            it.Says = Write(it.Root, "", 0f, 1.75f, 0.3f, _chalk, TextAnchor.LowerCenter, true);
             return it;
         }
 

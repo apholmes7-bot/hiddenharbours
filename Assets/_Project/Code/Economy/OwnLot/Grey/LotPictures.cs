@@ -51,7 +51,7 @@ namespace HiddenHarbours.Economy.OwnLot
         {
             public Transform Root;
             public SpriteRenderer Shade, Coat, Arms, Head, Load, LoadTop, Tool, Back;
-            public TextMesh Says;
+            public GreyWord Says;
             public float Pace;
             public Vector2 At;
             public FloorBox Box;
@@ -64,6 +64,7 @@ namespace HiddenHarbours.Economy.OwnLot
         private int[] _order = new int[64];
         private Transform _root;
         private Camera _camera;
+        private GreyWords _writing;
         private Material _plain;
         private Sprite _box, _disc;
         private FloorFrame _frame;
@@ -91,6 +92,7 @@ namespace HiddenHarbours.Economy.OwnLot
             _root.SetParent(parent, false);
             _seen = lot.EventCount; _clock = 0f; _wakes = 100f; _newsCount = 0; _door = _inside = 0f;
             OpenCamera(parent);
+            _writing = GreyWords.Open(_root, _camera);
             if (_art != null) { OpenArt(lot); LayWords(lot); return; }
             LayGround(lot);
             _me = BuildFigure(_coat);
@@ -355,6 +357,7 @@ namespace HiddenHarbours.Economy.OwnLot
             Color sky = _night.color;
             sky.a = Mathf.Clamp01(Mathf.Max(Mathf.Max(early, late), dark));
             _night.color = sky;
+            _writing.Night = sky.a;
             float open = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((_wakes - 0.5f) / 1.4f));
             _camera.orthographicSize = Mathf.Lerp(_halfHeightAtDoor, _halfHeight, open);
             Vector3 door = _doorstep; door.z = -10f;

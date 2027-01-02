@@ -202,6 +202,7 @@ namespace HiddenHarbours.Economy.OwnLot
             Color sky = _night.color;
             sky.a = Mathf.Clamp01(dark);
             _night.color = sky;
+            _writing.Night = sky.a;
             Shader.SetGlobalVectorArray(PoolsId, _pools);
             Shader.SetGlobalFloat(PoolCountId, _poolCount);
             Follow(walker, seconds);
