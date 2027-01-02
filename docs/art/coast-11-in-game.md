@@ -14,6 +14,10 @@ The two kinds of face are not drawn alike. The old ones hold each texel twice, s
 
 Cumberland, Rice Point and East Water have no cliff walls. New walls there need authored profiles and placement.
 
+## One file for each region
+
+The shore tools hold no region's numbers themselves. `docs/art/rigs/coast-11/regions/<name>.js` holds them: the size and corner of its maps, the range of its heights, its scene, its files, and the hand-made list of banks, edges, walls and ground. `--region <name>` picks one, and St Peters is the one used when none is named. A region without a terrain plan sets `plan: null`.
+
 ## The drawn shore of St Peters
 
 One list places everything: `docs/art/rigs/coast-11/places11.js` measures the banks, turf edges and wall lines on the island and writes `StPetersBanks.json`. Two commands turn the list into the game's files:
