@@ -227,6 +227,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.BerthDef", new[] { "berth" } },
             { "HiddenHarbours.World.BiomeDef", new[] { "biome" } },
             { "HiddenHarbours.World.BoatForSaleDef", new[] { "boat_sale" } },
+            { "HiddenHarbours.World.CafeDef", new[] { "cafe" } },
             { "HiddenHarbours.World.CampaignBarrierDef", new[] { "campaign_barrier" } },
             { "HiddenHarbours.World.CliffWallDef", new[] { "wall" } },
             { "HiddenHarbours.World.ClueLadderDef", new[] { "clueladder" } },

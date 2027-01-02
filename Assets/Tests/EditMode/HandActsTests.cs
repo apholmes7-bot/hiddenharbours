@@ -207,9 +207,55 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.That(foot, Is.InRange(0.2f, 0.55f), $"{skin.Id}: how high the bag is as it tips");
                         continue;
                     }
+                    if (!string.IsNullOrEmpty(row.Way))
+                    {
+                        Assert.Contains(meets, ThingChangesAt(clip), clip + ": the hand is there on a frame the art says a thing changes hands");
+                        continue;
+                    }
                     Assert.AreEqual((c.FrameCount - 1) / 2, meets,
                         clip + ": the hand is there on the frame the thing changes hands");
                 }
+        }
+
+        /// <summary>The frames on which a thing in one of the cafe's movements changes place, as its art says.</summary>
+        private static List<int> ThingChangesAt(string clip)
+        {
+            string art = System.IO.File.ReadAllText("docs/art/rigs/cafe-serving-1/clips.json");
+            int from = art.IndexOf("\"" + clip + "\": {", StringComparison.Ordinal);
+            Assert.That(from, Is.GreaterThanOrEqualTo(0), clip + " is not in the art");
+            int things = art.IndexOf("\"things\"", from, StringComparison.Ordinal), to = art.IndexOf("\n }", things, StringComparison.Ordinal);
+            return System.Text.RegularExpressions.Regex.Matches(art.Substring(things, to - things), @"\[(\d+), ")
+                .Cast<System.Text.RegularExpressions.Match>().Select(m => int.Parse(m.Groups[1].Value)).Where(f => f > 0).ToList();
+        }
+
+        /// <summary>Whoever he is: standing where his own two hands say, they are on the bowl.</summary>
+        [Test]
+        public void Every_body_s_hands_come_to_the_same_bowl()
+        {
+            CharacterBuilderDef builder = CharacterBuilderDef.LoadShipped();
+            CharacterSkinDef first = builder.Build(builder.PlayerDefaultBuildId).Visual.Skin;
+            var far = new List<string>();
+            foreach (HandActDef.Row row in HandActDef.Shipped.Rows)
+            {
+                if (string.IsNullOrEmpty(row.Way) || row.ClipShowsIt) continue;   // there the clip itself holds the bowl
+                foreach (CharacterBuildDef build in builder.Builds)
+                {
+                    Assert.IsTrue(CarryHands.TryPalmAtContact(build.Visual.Skin, row, CarryHandSide.Both, ref _world, out float metres, out float turn));
+                    Assert.AreEqual(0f, turn);
+                    float off = Vector3.Distance(Hands(build.Visual.Skin, row), new Vector3(0f, metres, Hands(first, row).z));
+                    string line = $"{row.Way} {build.Id}: {Hands(build.Visual.Skin, row)}, off by {off:0.000}";
+                    Debug.Log("[bowl] " + line);
+                    if (off > PalmApartMeters) far.Add(line);
+                }
+            }
+            Assert.IsEmpty(far, string.Join("\n", far));
+        }
+
+        private static Vector3 Hands(CharacterSkinDef skin, in HandActDef.Row row)
+        {
+            Assert.IsTrue(skin.TryGetClip(row.ClipRight, out CharacterSkinDef.SkinClip clip), skin.Id + " " + row.ClipRight);
+            int at = HandActRun.FrameAt(row.ContactSeconds, row.LengthSeconds, clip.FrameCount);
+            return (PalmAt(skin, row.ClipRight, HeldPropSockets.LeftHandTool, at) + PalmAt(skin, row.ClipRight, HeldPropSockets.RightHandTool, at)) * 0.5f;
         }
 
         // The farthest a hand goes between two pictures of its way round to his back (the longest is a little over 0.6 m).
@@ -248,6 +294,7 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (string clip in new[] { row.ClipRight, row.ClipLeft }.Where(c => !string.IsNullOrEmpty(c)))
                 {
                     if (!row.ComesToIt) continue;   // he only turns to those
+                    if (!string.IsNullOrEmpty(row.Way)) continue;   // his feet go to a marked place, see the test of the bowl
                     if (row.Place == HandPlace.Pour) continue;   // no palm on it: both arms hold what is emptied
                     bool left = clip == row.ClipLeft;
                     string bone = left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;

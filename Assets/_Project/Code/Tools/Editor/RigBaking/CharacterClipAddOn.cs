@@ -97,6 +97,8 @@ namespace HiddenHarbours.Tools.RigBaking
             // General extraction would key all three drive rows as "drive".
             Module13("helm", "HELM!=null",
                 "Object.keys(CharacterIso13.ANIMS).filter(n=>/^(drive_helm_|astride_helm_|row_oars$)/.test(n))"),
+            // Stamped onto the people who serve and eat (CharacterSkinAssetBaker.Cafe.cs), not onto everybody.
+            Module13("cafe", "CAFE.VERSION==='1.0.0'", "CharacterIso13.CAFE.clips"),
             Module13("dance", "DANCE!=null"),
             Module13("work", "WORK!=null"),
             // The rider's clips go to the player's figures alone (CharacterSkinAssetBaker.Ride13).

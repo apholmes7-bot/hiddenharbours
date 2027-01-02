@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.rene_first
   FirstLines:
-  - 'Rene Chiasson. Oysters. I pick the reef by hand when the water lets me see it.'
+  - "Ren\xE9 Chiasson. Oysters. I pick the reef by hand when the water lets me see it."
   - 'A good one sits heavy in the hand, like a stone that means it. A light one you put back.'
   - 'Dougie snores. Put that down in your book if you''re writing things down.'
   RepeatLines:

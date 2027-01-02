@@ -26,6 +26,12 @@ namespace HiddenHarbours.Tests.EditMode
             SaveNumberKeys.Coupled("vehicle.nmc_tow_loan", "trailer.nmc_bunk_dory"),
             SaveNumberKeys.DirtLoopBest("dirtloop.st_peters_heath", "vehicle.utility_quad"),
             SaveNumberKeys.DirtLoopPaidDay("dirtloop.st_peters_heath"),
+            SaveNumberKeys.CafePrice("cafe.the_big_pot", "chowder"),
+            SaveNumberKeys.CafeJar("cafe.the_big_pot"),
+            SaveNumberKeys.CafeSoup("cafe.the_big_pot"),
+            SaveNumberKeys.CafeSoupDay("cafe.the_big_pot"),
+            SaveNumberKeys.CafeLesson("cafe.the_big_pot"),
+            SaveNumberKeys.CafeMealDay("cafe.the_big_pot"),
         };
 
         [Test]
@@ -51,6 +57,8 @@ namespace HiddenHarbours.Tests.EditMode
                 "headlamp.player.local.worn", "headlamp.player.local.lit", "mending.mendjob.paint.minutes",
                 "coupled.vehicle.nmc_tow_loan.to.trailer.nmc_bunk_dory",
                 "dirtloop.st_peters_heath.best.vehicle.utility_quad", "dirtloop.st_peters_heath.paid_day",
+                "cafe.the_big_pot.price.chowder", "cafe.the_big_pot.jar", "cafe.the_big_pot.soup", "cafe.the_big_pot.soup_day",
+                "cafe.the_big_pot.lesson", "cafe.the_big_pot.meal_day",
             }, OneOfEach);
             CollectionAssert.AreEqual(new[] { "cove", "nine_mile_creek", "st_peters_store" },
                 System.Enum.GetValues(typeof(MarketId)).Cast<MarketId>().Select(Market.KeyOf));

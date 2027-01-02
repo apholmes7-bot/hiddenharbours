@@ -1,0 +1,2355 @@
+{
+ "schema": "shops-you-fit-out-1@1",
+ "ppu": 32,
+ "elevation": 40,
+ "heading": "eighths of a turn, counter-clockwise from above; 0 shows the front to the camera",
+ "pivot": "pixels from the top left: the middle of the footprint, on the ground",
+ "night": "_night holds only what shines; lay it over the graded day picture",
+ "pieces": [
+  {
+   "key": "bigPotTwoStorey",
+   "label": "The Big Pot, two storeys",
+   "size": [
+    285,
+    358
+   ],
+   "pivot": [
+    162,
+    269
+   ],
+   "footMetres": [
+    6.3,
+    7.5
+   ],
+   "blocks": "the whole footprint",
+   "points": {
+    "door": {
+     "metres": [
+      2.188,
+      -3.75,
+      0
+     ],
+     "px": [
+      232,
+      346
+     ]
+    },
+    "lamp": {
+     "metres": [
+      3.594,
+      -3.85,
+      2.448
+     ],
+     "px": [
+      277,
+      288
+     ]
+    },
+    "awning": {
+     "metres": [
+      0,
+      -4.46,
+      3.264
+     ],
+     "px": [
+      162,
+      281
+     ]
+    },
+    "step": {
+     "metres": [
+      2.188,
+      -4.3,
+      0
+     ],
+     "px": [
+      232,
+      357
+     ]
+    },
+    "smoke": {
+     "metres": [
+      1.35,
+      1.85,
+      9.301
+     ],
+     "px": [
+      205,
+      3
+     ]
+    },
+    "sign": {
+     "metres": [
+      -4.063,
+      -3.63,
+      1.999
+     ],
+     "px": [
+      32,
+      295
+     ]
+    }
+   },
+   "bytesInMemory": 1224360,
+   "pictures": {
+    "bigPotTwoStorey_open_h0.png": "a8a27a451f140bf0661ade9b00e016c7ea3f59e379cefb9d09a92b7a93f51cfe",
+    "bigPotTwoStorey_open_h0_night.png": "a9fa46a8f685bd1c236b4eb64af9a0f23cb2876969879b233b2830e9d641736c",
+    "bigPotTwoStorey_shut_h0.png": "d9f4141e0893f914522798fc14fb1bf404700d7afc09bd131b501a4dd8e8ccc4"
+   }
+  },
+  {
+   "key": "bigPotKitchen",
+   "label": "The Big Pot, one storey",
+   "size": [
+    234,
+    264
+   ],
+   "pivot": [
+    110,
+    174
+   ],
+   "footMetres": [
+    6.3,
+    7.5
+   ],
+   "blocks": "the whole footprint",
+   "points": {
+    "door": {
+     "metres": [
+      2.156,
+      -3.75,
+      0
+     ],
+     "px": [
+      179,
+      251
+     ]
+    },
+    "lamp": {
+     "metres": [
+      3.625,
+      -3.85,
+      2.04
+     ],
+     "px": [
+      226,
+      203
+     ]
+    },
+    "step": {
+     "metres": [
+      2.156,
+      -4.35,
+      0
+     ],
+     "px": [
+      179,
+      263
+     ]
+    },
+    "smoke": {
+     "metres": [
+      -1.844,
+      -0.3,
+      6.731
+     ],
+     "px": [
+      51,
+      15
+     ]
+    }
+   },
+   "bytesInMemory": 741312,
+   "pictures": {
+    "bigPotKitchen_open_h0.png": "45b1c5b6267691c354201836e3441012f2e0d8263efd6b956d0f03deed878299",
+    "bigPotKitchen_open_h0_night.png": "33c6666d8ac4375039e0dd9ae9ca489aeff70fc76eec1e42e8875411e6648b69",
+    "bigPotKitchen_shut_h0.png": "2dbe7ff713b40a82c3c1bdbe235d11c5464882cc709178eedda1f01e7ef05941"
+   }
+  },
+  {
+   "key": "bigPotSignPost",
+   "label": "The sign on a post",
+   "size": [
+    68,
+    87
+   ],
+   "pivot": [
+    5,
+    84
+   ],
+   "footMetres": [
+    0.3,
+    0.3
+   ],
+   "blocks": "the whole footprint",
+   "points": {
+    "sign": {
+     "metres": [
+      1.031,
+      0,
+      0.775
+     ],
+     "px": [
+      38,
+      65
+     ]
+    }
+   },
+   "bytesInMemory": 23664,
+   "pictures": {
+    "bigPotSignPost_h0.png": "c39e8b35f1e1d3b86553edb28ec7efb63396aa8b1de0c51e018a16e3353537a9"
+   }
+  }
+ ],
+ "room": {
+  "key": "bigPotRoom",
+  "size": [
+   234,
+   264
+  ],
+  "pivot": [
+   110,
+   174
+  ],
+  "order": [
+   "bigPotRoom",
+   "things and people",
+   "bigPotStreet",
+   "bigPotRoof"
+  ],
+  "floorHeight": 0.245,
+  "grid": {
+   "e0": -2.35,
+   "n0": -3.5,
+   "cols": 5,
+   "rows": 7,
+   "size": 1
+  },
+  "squares": [
+   [
+    "table",
+    "table",
+    "table",
+    "table",
+    "door"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "table",
+    "table",
+    "free",
+    "free"
+   ],
+   [
+    "fixed",
+    "table",
+    "table",
+    "free",
+    "free"
+   ],
+   [
+    "free",
+    "fixed",
+    "fixed",
+    "fixed",
+    "fixed"
+   ],
+   [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   [
+    "fixed",
+    "fixed",
+    "fixed",
+    "fixed",
+    "fixed"
+   ]
+  ],
+  "squaresNote": "row 0 is by the street, column 0 is west",
+  "tables": [
+   {
+    "id": "window",
+    "metres": [
+     -1.35,
+     -3
+    ],
+    "squares": [
+     2,
+     1
+    ],
+    "stands": [
+     [
+      "tableTwo",
+      0,
+      0,
+      0,
+      {
+       "mat": "tvOak",
+       "set": null
+      }
+     ],
+     [
+      "chair",
+      -0.56,
+      0,
+      2,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ],
+     [
+      "chair",
+      0.56,
+      0,
+      6,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ]
+    ],
+    "seats": [
+     [
+      -0.56,
+      0,
+      2
+     ],
+     [
+      0.56,
+      0,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "door",
+    "metres": [
+     0.65,
+     -3
+    ],
+    "squares": [
+     2,
+     1
+    ],
+    "stands": [
+     [
+      "tableTwo",
+      0,
+      0,
+      0,
+      {
+       "mat": "tvOak",
+       "set": null
+      }
+     ],
+     [
+      "chair",
+      -0.56,
+      0,
+      2,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ],
+     [
+      "chair",
+      0.56,
+      0,
+      6,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ]
+    ],
+    "seats": [
+     [
+      -0.56,
+      0,
+      2
+     ],
+     [
+      0.56,
+      0,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "big",
+    "metres": [
+     -0.35,
+     -0.5
+    ],
+    "squares": [
+     2,
+     2
+    ],
+    "stands": [
+     [
+      "bpBigTable",
+      0,
+      0,
+      2,
+      {}
+     ],
+     [
+      "chair",
+      -0.68,
+      -0.3,
+      2,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ],
+     [
+      "chair",
+      -0.68,
+      0.3,
+      2,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ],
+     [
+      "chair",
+      0.68,
+      -0.3,
+      6,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ],
+     [
+      "chair",
+      0.68,
+      0.3,
+      6,
+      {
+       "mat": "tvWalnut",
+       "seat": "tvRush"
+      }
+     ]
+    ],
+    "seats": [
+     [
+      -0.68,
+      -0.3,
+      2
+     ],
+     [
+      -0.68,
+      0.3,
+      2
+     ],
+     [
+      0.68,
+      -0.3,
+      6
+     ],
+     [
+      0.68,
+      0.3,
+      6
+     ]
+    ]
+   }
+  ],
+  "tableInTheWay": {
+   "id": "door",
+   "metres": [
+    1.65,
+    -1
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "stands": [
+    [
+     "tableTwo",
+     0,
+     0,
+     0,
+     {
+      "mat": "tvOak",
+      "set": null
+     }
+    ],
+    [
+     "chair",
+     -0.56,
+     0,
+     2,
+     {
+      "mat": "tvWalnut",
+      "seat": "tvRush"
+     }
+    ],
+    [
+     "chair",
+     0.56,
+     0,
+     6,
+     {
+      "mat": "tvWalnut",
+      "seat": "tvRush"
+     }
+    ]
+   ],
+   "seats": [
+    [
+     -0.56,
+     0,
+     2
+    ],
+    [
+     0.56,
+     0,
+     6
+    ]
+   ]
+  },
+  "fixed": [
+   [
+    "bpBigPot",
+    -1.7,
+    -0.12,
+    0,
+    {}
+   ],
+   [
+    "glassCounter",
+    -0.6,
+    1.02,
+    0,
+    {
+     "w": 1.5,
+     "d": 0.62,
+     "h": 1.1,
+     "goods": "cakes"
+    }
+   ],
+   [
+    "counter",
+    1.4,
+    1.02,
+    0,
+    {
+     "w": 2.5,
+     "d": 0.62,
+     "mat": "tvOak"
+    }
+   ],
+   [
+    "till",
+    2.05,
+    1,
+    0,
+    {},
+    0.95
+   ],
+   [
+    "stepShelf",
+    -2.22,
+    3.2,
+    0,
+    {
+     "w": 1.4,
+     "d": 0.66,
+     "goods": "bread",
+     "mat": "tvOak"
+    }
+   ],
+   [
+    "bpChalkBoard",
+    -2.22,
+    3.55,
+    0,
+    {}
+   ],
+   [
+    "dishSink",
+    0.02,
+    3.2,
+    0,
+    {
+     "w": 1.5
+    }
+   ],
+   [
+    "bpBackWindow",
+    -0.05,
+    3.55,
+    0,
+    {}
+   ],
+   [
+    "stoveRange",
+    1.95,
+    3.12,
+    0,
+    {}
+   ],
+   [
+    "bpPipe",
+    2.45,
+    3.4,
+    0,
+    {},
+    0.95
+   ],
+   [
+    "copperPans",
+    1.6,
+    3.55,
+    0,
+    {
+     "w": 1.2
+    }
+   ],
+   [
+    "coatPegs",
+    -1.08,
+    3.55,
+    0,
+    {
+     "w": 0.75,
+     "coats": [
+      [
+       "coatA",
+       "sfNavy"
+      ],
+      [
+       "hatA",
+       "sfRed"
+      ]
+     ]
+    }
+   ],
+   [
+    "bpDoorBell",
+    2.95,
+    -3.3,
+    0,
+    {}
+   ],
+   [
+    "doormat",
+    2.15,
+    -3.2,
+    0,
+    {
+     "w": 0.9,
+     "d": 0.5
+    }
+   ],
+   [
+    "bpPriceCard",
+    -1.05,
+    0.9,
+    0,
+    {
+     "edge": "red"
+    },
+    1.1
+   ],
+   [
+    "bpPriceCard",
+    -0.6,
+    0.9,
+    0,
+    {
+     "edge": "blue"
+    },
+    1.1
+   ],
+   [
+    "bpPriceCard",
+    -0.15,
+    0.9,
+    0,
+    {
+     "edge": "yellow"
+    },
+    1.1
+   ]
+  ],
+  "lamps": [
+   [
+    -0.35,
+    -3,
+    0.75
+   ],
+   [
+    -0.35,
+    -0.5,
+    0.76
+   ],
+   [
+    0.5,
+    1.1,
+    0.95
+   ]
+  ],
+  "queue": {
+   "right": [
+    [
+     1.6,
+     0.48,
+     4
+    ],
+    [
+     2.2,
+     -0.35,
+     4
+    ],
+    [
+     2.2,
+     -1.2,
+     4
+    ],
+    [
+     2.2,
+     -2.05,
+     4
+    ],
+    [
+     2.15,
+     -2.95,
+     4
+    ]
+   ],
+   "wrong": [
+    [
+     1.6,
+     0.48,
+     4
+    ],
+    [
+     2.15,
+     -2.35,
+     4
+    ],
+    [
+     2.15,
+     -3.1,
+     4
+    ]
+   ],
+   "outside": [
+    [
+     2.16,
+     -4.75,
+     4
+    ],
+    [
+     2.95,
+     -4.95,
+     5
+    ],
+    [
+     3.7,
+     -5.05,
+     6
+    ],
+    [
+     4.45,
+     -4.95,
+     6
+    ]
+   ]
+  },
+  "places": {
+   "serve": [
+    0.75,
+    1.55,
+    0
+   ],
+   "till": [
+    2.05,
+    1.55,
+    0
+   ],
+   "cook": [
+    1.95,
+    2.3,
+    4
+   ],
+   "wash": [
+    0.02,
+    2.4,
+    4
+   ],
+   "pot": [
+    -2.05,
+    0.55,
+    0
+   ],
+   "bread": [
+    -2,
+    2.35,
+    4
+   ],
+   "order": [
+    1.6,
+    0.48,
+    4
+   ],
+   "enter": [
+    2.15,
+    -3,
+    4
+   ]
+  },
+  "placesNote": "metres east, metres north, heading looked at: 0 south, 2 east, 4 north, 6 west",
+  "bytesInMemory": 1235520,
+  "pictures": {
+   "bigPotRoom_h0.png": "db7134ec0bbc98fc4aff5153c6f80329a93fc0454c22f41d1f97438796e4f7fd",
+   "bigPotStreet_open_h0.png": "baea92e359b03448a0538c727623f8c3e37b4e198e8bf617007201ed8ca92bfa",
+   "bigPotStreet_open_h0_night.png": "33c6666d8ac4375039e0dd9ae9ca489aeff70fc76eec1e42e8875411e6648b69",
+   "bigPotStreet_shut_h0.png": "ed4dd02201ed6f4c18fe8541ed023f57ff88751591e41c1a4f9df21a2575cd82",
+   "bigPotRoof_h0.png": "613cadf65b19630449e9b9cb46c02ab690e28d1cf30921db82176ab03b433528"
+  }
+ },
+ "things": [
+  {
+   "key": "bigPot_BigTable",
+   "name": "The big table",
+   "cell": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    34
+   ],
+   "cellOfHeading": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "footMetres": [
+    1.2,
+    0.85
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 73728,
+   "pictures": {
+    "bigPot_BigTable.png": "9c71fb965a0f9b68c630fbdbeaaa3c1d45b3e11f1e8fca8b323245d13e5cf510"
+   }
+  },
+  {
+   "key": "bigPot_tableTwo",
+   "name": "Table for two",
+   "cell": [
+    24,
+    32
+   ],
+   "pivot": [
+    12,
+    26
+   ],
+   "cellOfHeading": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3
+   ],
+   "footMetres": [
+    0.7,
+    0.7
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 12288,
+   "pictures": {
+    "bigPot_tableTwo.png": "9a5ce81a63af30f2e250ae983dc6b0b976c3f00cc23c2f8d0746aee3f4c40264"
+   }
+  },
+  {
+   "key": "bigPot_chair",
+   "name": "Bentwood chair",
+   "cell": [
+    20,
+    34
+   ],
+   "pivot": [
+    10,
+    28
+   ],
+   "cellOfHeading": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "footMetres": [
+    0.42,
+    0.42
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 21760,
+   "pictures": {
+    "bigPot_chair.png": "4f262fa95a8093b36e7854dabd7e51d117c7c7c7da010cd64243ff3fbaa42e50"
+   }
+  },
+  {
+   "key": "bigPot_BigPot",
+   "name": "The big pot on its stove",
+   "cell": [
+    26,
+    81
+   ],
+   "pivot": [
+    13,
+    72
+   ],
+   "cellOfHeading": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "footMetres": [
+    0.72,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 67392,
+   "pictures": {
+    "bigPot_BigPot.png": "a85894d67d55c2afb1d5d82c1ea70e7068e796b8efd7c7b89d0fc0d62b9b88d9"
+   }
+  },
+  {
+   "key": "bigPot_chairsUp_2",
+   "name": "Chairs up on the table",
+   "cell": [
+    22,
+    12
+   ],
+   "pivot": [
+    11,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.7,
+    0.7
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1056,
+   "pictures": {
+    "bigPot_chairsUp_2.png": "246fbae1f89692d932501786da8784a099fa46be5f750ed72ac11fdc276a9629"
+   }
+  },
+  {
+   "key": "bigPot_Dish_porridge",
+   "name": "A dish, on the table or in the hand",
+   "cell": [
+    14,
+    9
+   ],
+   "pivot": [
+    7,
+    8
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 504,
+   "pictures": {
+    "bigPot_Dish_porridge.png": "67df057bf97737efd8249e6c6fba8254a599725e0965bcac15fc6c6e305aba14"
+   },
+   "hold": {
+    "px": [
+     7,
+     6
+    ],
+    "note": "both hands, under the rim"
+   }
+  },
+  {
+   "key": "bigPot_Dish_porridge_eaten",
+   "name": "A dish, on the table or in the hand",
+   "cell": [
+    14,
+    9
+   ],
+   "pivot": [
+    7,
+    8
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 504,
+   "pictures": {
+    "bigPot_Dish_porridge_eaten.png": "93613d37a7b62750946d39a95a534705d2189cfdc3387b8d394497b37f19d169"
+   },
+   "hold": {
+    "px": [
+     7,
+     6
+    ],
+    "note": "both hands, under the rim"
+   }
+  },
+  {
+   "key": "bigPot_Dish_eggs",
+   "name": "A dish, on the table or in the hand",
+   "cell": [
+    16,
+    10
+   ],
+   "pivot": [
+    8,
+    9
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 640,
+   "pictures": {
+    "bigPot_Dish_eggs.png": "2329b8038b070abd25a13ae38b4cc721afba0b4d600faa38435b886459bd7e38"
+   },
+   "hold": {
+    "px": [
+     8,
+     7
+    ],
+    "note": "both hands, under the rim"
+   }
+  },
+  {
+   "key": "bigPot_Dish_eggs_eaten",
+   "name": "A dish, on the table or in the hand",
+   "cell": [
+    16,
+    10
+   ],
+   "pivot": [
+    8,
+    9
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 640,
+   "pictures": {
+    "bigPot_Dish_eggs_eaten.png": "5e1c66429dd9efadb6af72d60bfbb914fa11b85de0746ed5f0c3c6afa62b3f52"
+   },
+   "hold": {
+    "px": [
+     8,
+     7
+    ],
+    "note": "both hands, under the rim"
+   }
+  },
+  {
+   "key": "bigPot_Dish_cakes",
+   "name": "A dish, on the table or in the hand",
+   "cell": [
+    15,
+    13
+   ],
+   "pivot": [
+    7,
+    12
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 780,
+   "pictures": {
+    "bigPot_Dish_cakes.png": "991286b903833d8e2e4d558afe7b68d79457fdb5194a59d1cdf4078a668ce5ef"
+   },
+   "hold": {
+    "px": [
+     7,
+     10
+    ],
+    "note": "both hands, under the rim"
+   }
+  },
+  {
+   "key": "bigPot_Dish_cakes_eaten",
+   "name": "A dish, on the table or in the hand",
+   "cell": [
+    15,
+    8
+   ],
+   "pivot": [
+    7,
+    7
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 480,
+   "pictures": {
+    "bigPot_Dish_cakes_eaten.png": "535bfdf337d77aba5b0e15c142bb18c53e94b4ae2c9ec2b4d193f3ef0411f6de"
+   },
+   "hold": {
+    "px": [
+     7,
+     5
+    ],
+    "note": "both hands, under the rim"
+   }
+  },
+  {
+   "key": "bigPot_Dish_chowder",
+   "name": "A dish, on the table or in the hand",
+   "cell": [
+    14,
+    10
+   ],
+   "pivot": [
+    7,
+    9
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 560,
+   "pictures": {
+    "bigPot_Dish_chowder.png": "9061908f583831713189f1b886337dfcc54adc48e483b24a96880829263c5d22"
+   },
+   "hold": {
+    "px": [
+     7,
+     7
+    ],
+    "note": "both hands, under the rim"
+   }
+  },
+  {
+   "key": "bigPot_Dirty_2",
+   "name": "Dishes to wash",
+   "cell": [
+    14,
+    7
+   ],
+   "pivot": [
+    7,
+    6
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.45,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 392,
+   "pictures": {
+    "bigPot_Dirty_2.png": "8128138bb9cda98f532472d8e4dbb1b627043709c25f13aaae441d3cfe214c21"
+   }
+  },
+  {
+   "key": "bigPot_Dirty_4",
+   "name": "Dishes to wash",
+   "cell": [
+    14,
+    14
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.45,
+    0.3
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 784,
+   "pictures": {
+    "bigPot_Dirty_4.png": "e368c6614c2c648ba86a2b73b7a42c17c2a06a8a900bf4a0dc7bd1bfe77e4785"
+   }
+  },
+  {
+   "key": "bigPot_Coins_1",
+   "name": "Coins by the plate",
+   "cell": [
+    8,
+    5
+   ],
+   "pivot": [
+    4,
+    4
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.25,
+    0.15
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 160,
+   "pictures": {
+    "bigPot_Coins_1.png": "3fc773a3af9294fea00213e407542130de73dc553a2cd50684b7b90fd512c69c"
+   }
+  },
+  {
+   "key": "bigPot_Coins_2",
+   "name": "Coins by the plate",
+   "cell": [
+    11,
+    6
+   ],
+   "pivot": [
+    5,
+    5
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.25,
+    0.15
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 264,
+   "pictures": {
+    "bigPot_Coins_2.png": "7c51a4a5e00204a2116648c4073e34e3fd726b09a5e82f6aa23612aa8be47908"
+   }
+  },
+  {
+   "key": "bigPot_PriceCard_red",
+   "name": "Price card, empty",
+   "cell": [
+    12,
+    9
+   ],
+   "pivot": [
+    6,
+    8
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.3,
+    0.12
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 432,
+   "pictures": {
+    "bigPot_PriceCard_red.png": "36119c66f8951c74d6c7427cac9bc44ae49cb982a2b4e5a6fcdb327392e58ecc"
+   }
+  },
+  {
+   "key": "bigPot_PriceCard_blue",
+   "name": "Price card, empty",
+   "cell": [
+    12,
+    9
+   ],
+   "pivot": [
+    6,
+    8
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.3,
+    0.12
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 432,
+   "pictures": {
+    "bigPot_PriceCard_blue.png": "6422c0fed7c08ca34b90bcb0e58ebaadca0cbb7c4206a4f973eed201fbd8b9b2"
+   }
+  },
+  {
+   "key": "bigPot_PriceCard_yellow",
+   "name": "Price card, empty",
+   "cell": [
+    12,
+    9
+   ],
+   "pivot": [
+    6,
+    8
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.3,
+    0.12
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 432,
+   "pictures": {
+    "bigPot_PriceCard_yellow.png": "dfe6ebcf8c2d42dc7d053576becf670da118c1f1f264b8b1ba3f1dcd9e1eaf63"
+   }
+  },
+  {
+   "key": "bigPot_ChalkBoard",
+   "name": "Chalk board without words",
+   "cell": [
+    44,
+    37
+   ],
+   "pivot": [
+    22,
+    64
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.32,
+    0.1
+   ],
+   "stands": "wall",
+   "blocks": false,
+   "bytesInMemory": 6512,
+   "pictures": {
+    "bigPot_ChalkBoard.png": "3938140d27a7533effb798b7ec7e6694d2ce218b053ee724f1d266d639dcf4a8"
+   }
+  },
+  {
+   "key": "bigPot_ChalkBoard_blank",
+   "name": "Chalk board without words",
+   "cell": [
+    44,
+    37
+   ],
+   "pivot": [
+    22,
+    64
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.32,
+    0.1
+   ],
+   "stands": "wall",
+   "blocks": false,
+   "bytesInMemory": 6512,
+   "pictures": {
+    "bigPot_ChalkBoard_blank.png": "5649fe132ab452c3bf3da795f51fbc553667a0eee5c08897ce332168a622efc2"
+   }
+  },
+  {
+   "key": "bigPot_Lamp",
+   "name": "Lamp over a table",
+   "cell": [
+    16,
+    22
+   ],
+   "pivot": [
+    8,
+    44
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.4
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1408,
+   "pictures": {
+    "bigPot_Lamp.png": "6d688dda76ce2d4d2139f07eea303052261300117a0b8af2613b3e5c166c1196"
+   }
+  },
+  {
+   "key": "bigPot_Lamp_lit",
+   "name": "Lamp over a table",
+   "cell": [
+    16,
+    22
+   ],
+   "pivot": [
+    8,
+    44
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.4,
+    0.4
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 2816,
+   "pictures": {
+    "bigPot_Lamp_lit.png": "6d688dda76ce2d4d2139f07eea303052261300117a0b8af2613b3e5c166c1196",
+    "bigPot_Lamp_lit_night.png": "5557ab146ff380ebbd94e80ec59f7ccb700afce7692602b67ee1f0e05633946c"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_empty",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_empty.png": "cc5616ea9f0933329dc7b4312c2e44abb5ce83c767ddddafd2ba64dc4a92c31d"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_few",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_few.png": "933499f33faeba7d08b04cd44d9c893fa9c1796408ccc5a1c3918ba1af13da58"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_half",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_half.png": "2c148563e7bfcbcebccaf6975e1d14151dea0cd0aca1a558abcc18141e601fee"
+   }
+  },
+  {
+   "key": "bigPot_BreadShelf_full",
+   "name": "Bread shelf",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_BreadShelf_full.png": "fe1633726d6d4979706afee0ede0b4b0bded5e9a016363f8583777e7d39a37d9"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_empty",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_empty.png": "61f2833c042d3a61467d96d189552e3d4af9fb43cf73437c0fd3b30ee54edbc6"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_few",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_few.png": "f6a2401e07f04da9c16f92c149727b73be5b363ae7319ccffd2a052cd0a95673"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_half",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_half.png": "a94e65fc966b2af8526e34a64e49f784396b9abe5ffdf5133bb4bcd4853cee4e"
+   }
+  },
+  {
+   "key": "bigPot_CakeCase_full",
+   "name": "Cakes behind glass",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_CakeCase_full.png": "3807f2c6825a7f720a162ee0efcde11077fb7604ef7553b419696354a741047e"
+   }
+  },
+  {
+   "key": "bigPot_Till_0",
+   "name": "Till, its drawer out",
+   "cell": [
+    14,
+    21
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.42,
+    0.55
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1176,
+   "pictures": {
+    "bigPot_Till_0.png": "09b464aaabacda1a859329aec5b3393bcf6490a79f0551641fe549cf0eb46151"
+   }
+  },
+  {
+   "key": "bigPot_Till_1",
+   "name": "Till, its drawer out",
+   "cell": [
+    14,
+    21
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.42,
+    0.55
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1176,
+   "pictures": {
+    "bigPot_Till_1.png": "cc6dabe7d691dfc4cc4d4afc6af3231eb0b0f85e629895be5cb6dcf5ce4d0bff"
+   }
+  },
+  {
+   "key": "bigPot_Till_2",
+   "name": "Till, its drawer out",
+   "cell": [
+    14,
+    21
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.42,
+    0.55
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1176,
+   "pictures": {
+    "bigPot_Till_2.png": "9932999fa731fb014aaf27eb4973ca1d116d7aee8cce0e1bc4165c8135f1147c"
+   }
+  },
+  {
+   "key": "bigPot_glassCounter",
+   "name": "Glass-fronted counter",
+   "cell": [
+    52,
+    42
+   ],
+   "pivot": [
+    26,
+    35
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8736,
+   "pictures": {
+    "bigPot_glassCounter.png": "3807f2c6825a7f720a162ee0efcde11077fb7604ef7553b419696354a741047e"
+   }
+  },
+  {
+   "key": "bigPot_counter",
+   "name": "Counter",
+   "cell": [
+    84,
+    37
+   ],
+   "pivot": [
+    42,
+    31
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    2.5,
+    0.62
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 12432,
+   "pictures": {
+    "bigPot_counter.png": "023c4b19d0a866dda07bac2d7db4ea2c4e15ed9b907722b11e7fa80eb5b0261f"
+   }
+  },
+  {
+   "key": "bigPot_till",
+   "name": "Till",
+   "cell": [
+    14,
+    17
+   ],
+   "pivot": [
+    7,
+    13
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.42,
+    0.4
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 952,
+   "pictures": {
+    "bigPot_till.png": "6bfb4f4bdf29a99d1093c904a942e648debce4d3028826fa125906685cba362e"
+   }
+  },
+  {
+   "key": "bigPot_stepShelf",
+   "name": "Stepped shelving",
+   "cell": [
+    46,
+    48
+   ],
+   "pivot": [
+    23,
+    40
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.4,
+    0.66
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8832,
+   "pictures": {
+    "bigPot_stepShelf.png": "fe1633726d6d4979706afee0ede0b4b0bded5e9a016363f8583777e7d39a37d9"
+   }
+  },
+  {
+   "key": "bigPot_dishSink",
+   "name": "Dish sink",
+   "cell": [
+    50,
+    44
+   ],
+   "pivot": [
+    25,
+    37
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.65
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 8800,
+   "pictures": {
+    "bigPot_dishSink.png": "f29b51e7bda94bb5e8bb2d37b31422272b877ba5b011e91cc03fb6d0b7998bec"
+   }
+  },
+  {
+   "key": "bigPot_BackWindow",
+   "name": "Kitchen window with half curtains",
+   "cell": [
+    46,
+    43
+   ],
+   "pivot": [
+    23,
+    59
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.3,
+    0.12
+   ],
+   "stands": "wall",
+   "blocks": false,
+   "bytesInMemory": 7912,
+   "pictures": {
+    "bigPot_BackWindow.png": "1892d122728d0b7fb07374d0e60afe974f16d93b38b7b7f2093867138e8730c6"
+   }
+  },
+  {
+   "key": "bigPot_stoveRange",
+   "name": "Kitchen range",
+   "cell": [
+    50,
+    51
+   ],
+   "pivot": [
+    25,
+    42
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.5,
+    0.75
+   ],
+   "stands": "floor",
+   "blocks": true,
+   "bytesInMemory": 10200,
+   "pictures": {
+    "bigPot_stoveRange.png": "6e23a5480921b2c8c62168f57fd6d4e74eede67a795b12c4c00955f9a785b6f4"
+   }
+  },
+  {
+   "key": "bigPot_Pipe",
+   "name": "Stove pipe",
+   "cell": [
+    8,
+    49
+   ],
+   "pivot": [
+    4,
+    46
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.2,
+    0.2
+   ],
+   "stands": "on another piece",
+   "blocks": false,
+   "bytesInMemory": 1568,
+   "pictures": {
+    "bigPot_Pipe.png": "f6609eb02b5605a8958d1bc74e57376d6b938fb11b76a6cd65dc5eb3b3d9981c"
+   }
+  },
+  {
+   "key": "bigPot_copperPans",
+   "name": "Row of copper pans",
+   "cell": [
+    40,
+    15
+   ],
+   "pivot": [
+    20,
+    49
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    1.2,
+    0.14
+   ],
+   "stands": "wall",
+   "blocks": false,
+   "bytesInMemory": 2400,
+   "pictures": {
+    "bigPot_copperPans.png": "848def269a555a748d2becbdb41908da5b069916e6d3983be9c9f6b7e6561e36"
+   }
+  },
+  {
+   "key": "bigPot_coatPegs",
+   "name": "Coat pegs",
+   "cell": [
+    26,
+    24
+   ],
+   "pivot": [
+    13,
+    44
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.75,
+    0.2
+   ],
+   "stands": "wall",
+   "blocks": false,
+   "bytesInMemory": 2496,
+   "pictures": {
+    "bigPot_coatPegs.png": "907ba1615a1cdb954ac9731690d25e3689f3fbed4c691a1d94aca994847b0db9"
+   }
+  },
+  {
+   "key": "bigPot_DoorBell",
+   "name": "Bell on its arm",
+   "cell": [
+    18,
+    11
+   ],
+   "pivot": [
+    17,
+    61
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.6,
+    0.1
+   ],
+   "stands": "wall",
+   "blocks": false,
+   "bytesInMemory": 792,
+   "pictures": {
+    "bigPot_DoorBell.png": "28384994c59c4f0ee5c637e60975d3232914b84aba8f6cbffbc9b3d0f0d0eba2"
+   }
+  },
+  {
+   "key": "bigPot_doormat",
+   "name": "Door mat",
+   "cell": [
+    30,
+    12
+   ],
+   "pivot": [
+    15,
+    6
+   ],
+   "cellOfHeading": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "footMetres": [
+    0.9,
+    0.5
+   ],
+   "stands": "floor",
+   "blocks": false,
+   "bytesInMemory": 1440,
+   "pictures": {
+    "bigPot_doormat.png": "d4ba0a0b0f292be06b6b131305dfe0feee86ea70f36f938acb51831addd9e9c7"
+   }
+  }
+ ]
+}

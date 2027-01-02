@@ -481,6 +481,8 @@ namespace HiddenHarbours.Tests.EditMode
             // glass, window pools and lamps, no nested prefab and no travel component (61).
             // What stands in its streets is five more: lamps, market, square and waterside pieces (as the buildings), and its
             // trees (as the old apple). No nested prefab and no travel component (66).
+            // The Big Pot at St Peters: a front, its room and furniture (sprites, sorters, footprint colliders), its lamps and
+            // smoke, a BuildingInterior and a CafeHouse. No nested prefab and no travel component (67).
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -504,6 +506,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseHipBungalow.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseShoreLaneSaltbox.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcPostOffice.prefab",
+                "Assets/_Project/Prefabs/Buildings/StPeters/BigPot.prefab",
                 "Assets/_Project/Prefabs/Buildings/StPeters/Tavern.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_DoryKeelUp.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_FuelShed.prefab",

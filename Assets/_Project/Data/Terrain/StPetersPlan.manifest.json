@@ -110,6 +110,7 @@
     ["path.stp_barren_path", "Assets/_Project/Data/Terrain/StPetersPlan/Path_BarrenPath.asset", "a568ad461a12053a959be35839f1d542e4ebf8484caebaef73fb5cb0365f26bc", ""],
     ["path.stp_cliff_walk", "Assets/_Project/Data/Terrain/StPetersPlan/Path_CliffWalk.asset", "016b8eb9613e55a51a1bafe1a73509be5fc0bfca2d24160fea40401729409359", "path.stp_cliff_walk"],
     ["path.stp_east_gap_path", "Assets/_Project/Data/Terrain/StPetersPlan/Path_EastGapPath.asset", "3629dc63ae81c4a6464ca6a34e78ad4abff74ddb984fd1dea34110db29241d45", "path.stp_east_gap_path"],
+    ["path.stp_ginnys_cafe_walk", "Assets/_Project/Data/Terrain/StPetersPlan/Path_GinnysCafeWalk.asset", "9212b90be29ab0557ced17ca0561b66cd5f7904d797f683c403600c0448cfff9", ""],
     ["path.stp_ginnys_camper_walk", "Assets/_Project/Data/Terrain/StPetersPlan/Path_GinnysCamperWalk.asset", "404850e12659f02e88571017aaa06deec4eff8c494a52f56644001a59eb72fcc", "walk.ginny.camper"],
     ["path.stp_ginnys_garden_row", "Assets/_Project/Data/Terrain/StPetersPlan/Path_GinnysGardenRow.asset", "90c7f3fed87069bd042afdee72affbc3b6c672d9984d7ad52514c5ac42440a15", "walk.ginny.garden_row"],
     ["path.stp_ginnys_garden_walk", "Assets/_Project/Data/Terrain/StPetersPlan/Path_GinnysGardenWalk.asset", "b5de3c85d0c18089a17067c8ec4b29e22e5eed30f6e015bfa0ccf99d02950dfd", "walk.ginny.garden"],
@@ -212,9 +213,9 @@
     ["stream.stp_gap_brook", "Assets/_Project/Data/Terrain/StPetersPlan/Stream_GapBrook.asset", "64c76fd5951477d2be1f4b725c8946c75dbea5aa32fa1c9293a3efb09ff9c9aa", ""],
     ["stream.stp_heath_brook", "Assets/_Project/Data/Terrain/StPetersPlan/Stream_HeathBrook.asset", "3b8eb37d7cdad9f533d630a715d9b7f488deb2795cac6d1e0353379d972c3c59", ""],
     ["stream.stp_storm_brook", "Assets/_Project/Data/Terrain/StPetersPlan/Stream_StormBrook.asset", "1e2437ddaa9add48395e749f6031b8ecd5617ff73987ed9606573a669b47e114", ""],
-    ["terrain_plan.st_peters", "Assets/_Project/Data/Terrain/StPetersPlan/TerrainPlan_StPeters.asset", "48d017e9c1404bfc4bdf2dc43dcd86fe5a54c7ef03f434e65ba865c2731f3cdc", ""]
+    ["terrain_plan.st_peters", "Assets/_Project/Data/Terrain/StPetersPlan/TerrainPlan_StPeters.asset", "d25f13d5c456837e7d46ea8ecffd1903ab8d4b971074e499b0f984c06d0c9120", ""]
   ],
-  "derivation": "3fc25c28b3800306921d5754d45f088cbb64f4f52660b1549aea97b144044b78",
+  "derivation": "46ea0ff6fb6fa279a5ff354b1b252478b27d265c4e85fa505453a44782362fa1",
   "order": [
     "01 part 1: bay.stp_main_beach: 10547 cells by its bands on the import (237 at its back)",
     "02 part 1: pass 9's plan: 7 sections, 5 ponds, 6 streams, 2 creeks, 4 pans, 7 paths",
@@ -225,8 +226,8 @@
     "07 key scenes: fall.stp_alder_fall (tier 3, the fall): its cut in x 98.8..113.8, y 55..69.4 moved 308 cells (-2.42..+0.71 m); its water at flow 0.4: glide 10, slide 10, sill 3, pool 42, chute 17 cells",
     "08 key scenes: tier 2 (the key scenes' frozen pieces, at part 1's plan heights and paint): 9 pieces, 5628 core cells, 4104 of them already in pass 9's frozen mask; 5788 cells take part 1's paint",
     "09 key scenes: the lots: 2 lots, 705 cells",
-    "10 key scenes: the key scenes' paths: 19 paths, 2367 cells painted, 158 cells of worn grass (path at a light weight), 12 cells left to the water",
-    "11 key scenes: tier 1 (pass 9's frozen mask at today's heights; the keep's paint; the roads): 919326 cells held, at most 2.6052 m off today's ground; 2844 of them under a key scene; the keep repaints 696 cells of the key scenes' paths and lots",
+    "10 key scenes: the key scenes' paths: 20 paths, 2486 cells painted, 158 cells of worn grass (path at a light weight), 12 cells left to the water",
+    "11 key scenes: tier 1 (pass 9's frozen mask at today's heights; the keep's paint; the roads): 919326 cells held, at most 2.6052 m off today's ground; 2844 of them under a key scene; the keep repaints 710 cells of the key scenes' paths and lots",
     "12 finish: the ground file's import is the map's ground; the still water stands on it: pond.stp_bog_pond at 5.3000, 244 cells; pond.stp_gap_pond at 5.3000, 179 cells; pond.stp_heath_pond at 5.3000, 181 cells; pond.stp_storm_pond at 5.3000, 148 cells; pond.stp_fen_pool at 5.2500, 347 cells; pool.stp_gap_dipping_pool at 4.9596 (1 steps down), 6 cells; pool.stp_ne_platform_01 at -0.2830, 15 cells; pool.stp_ne_platform_02 at -0.1804 (1 steps down), 20 cells; pool.stp_ne_platform_03 at -0.8940, 9 cells; pool.stp_ne_platform_04 at -0.7178 (2 steps down), 7 cells; pool.stp_ne_platform_05 at 0.1190, 8 cells; pool.stp_ne_platform_06 at -0.3524 (1 steps down), 7 cells; pool.stp_ne_platform_07 at 0.5802 (2 steps down), 12 cells; pool.stp_ne_platform_08 at 0.0780, 0 cells; pool.stp_ne_platform_09 at -0.3650, 0 cells; pool.stp_ne_platform_10 at -0.2090, 9 cells; pool.stp_ne_platform_11 at -0.7070, 15 cells; pool.stp_ne_platform_12 at -1.3480, 14 cells; pool.stp_ne_platform_13 at -1.0650, 0 cells; pool.stp_ne_platform_14 at -0.8540, 0 cells; pool.stp_east_ledges_01 at -0.7520, 49 cells; pool.stp_east_ledges_02 at -1.3040, 11 cells; pool.stp_east_ledges_03 at -0.5500, 11 cells; pool.stp_east_ledges_04 at -0.6700, 8 cells; pool.stp_east_ledges_05 at -1.3120, 10 cells; pool.stp_west_ledges_01 at -0.8320, 3 cells; pool.stp_west_ledges_02 at -0.8964 (1 steps down), 17 cells; pool.stp_west_ledges_03 at -1.1244 (1 steps down), 14 cells; pool.stp_west_ledges_04 at -0.6030, 26 cells; pool.stp_west_ledges_05 at -0.5214 (1 steps down), 9 cells; 6 brooks 6618 cells; 4 pans 45 cells; 23 crossing pools 1634 cells; fall.stp_alder_fall: its pool at 2.0620, 38 cells, its reaches 46 cells; hollows: 77 basins at least 0.1 m deep and 4 m², 18 a pond's or pool's own, 59 kept (1807.8 m²; 26 with other water in them); 2295 cells at or under the ground, e.g. (-8.75, 134.25) (-8.25, 134.25) (-8.75, 133.75) (-8.25, 133.75) (-7.75, 133.75) (-7.25, 133.75)",
     "13 key scenes: the village's routes: 23 routes, 2104 cells, 1280 of them over the keep's paint and 94 already their slot; 0 cells left to the water",
     "14 finish: still water where it stands above the ground (2295 cells dropped); 0 cells of damp sand beside the brooks; biomes on the final ground; 919326 tier-1 and 1468 tier-2 cells in the frozen map"
@@ -518,7 +519,7 @@
     "stream.stp_storm_brook.ground_cells": "191",
     "stream.stp_storm_brook.run_out_cells": "217",
     "tier1.cells": "919326",
-    "tier1.key_paint_overridden": "696",
+    "tier1.key_paint_overridden": "710",
     "tier1.key_scene_cells": "2844",
     "tier1.max_off_today_m": "2.6051587512738141"
   },
@@ -560,12 +561,12 @@
   ],
   "maps": [
     {"role": "height", "path": "Assets/_Project/Data/Terrain/StPetersSeabed_HeightTex.png", "values": "43ef644c6bef73e8847846fab1fa5452a66c287d40099819266b5503a4bdf667", "file": "d18de31571cf2bc44020921df55ea48f10d6c491abfd680a16435a966b407780"},
-    {"role": "splatA", "path": "Assets/_Project/Data/Terrain/StPetersSplatA.png", "values": "c40fd0e26fd798425d8b7023bafcaef2295dbdcd20a97540de83822802554728", "file": "3ad96c2cbd1362d6a0c701d91a4c5c52c502a17e2fe233d758e44537e1d786cd"},
-    {"role": "splatB", "path": "Assets/_Project/Data/Terrain/StPetersSplatB.png", "values": "e765394943f28395decd6764c5b57dc59421f7ae9aadce9e2dd1b56d31bfdabd", "file": "1ff5ee26eae116556a8cb8674b3862002b2902c3a446cf017917cf7400461278"},
+    {"role": "splatA", "path": "Assets/_Project/Data/Terrain/StPetersSplatA.png", "values": "c6784510adad13144397e0e2e9336bd7cac6e41131ca94095d453a244c3dac92", "file": "5700bed2dc413acfcee73c2aeb961ce598c60fc6c372cef049e7a82e14cf0d8f"},
+    {"role": "splatB", "path": "Assets/_Project/Data/Terrain/StPetersSplatB.png", "values": "e421845a61ee5416b7c765fffade3274a8d28bda3adbea6b2988b2aa2d87e87a", "file": "086c4c0840ff6290fae4d9498ee5c1fcde361a9c934d363fea03c1032a2301cc"},
     {"role": "splatC", "path": "Assets/_Project/Data/Terrain/StPetersSplatC.png", "values": "5671fbc171a8865a8d2069d6573f8d9cb512ae5b42f30b35b79293dcee8554df", "file": "f68cdf0c4d894cbbc9b129280d6b108e873ffa34f6de40883660084e156b5d6f"},
     {"role": "splatD", "path": "Assets/_Project/Data/Terrain/StPetersSplatD.png", "values": "0db9911516f61576746221ec47c237c3dddf1d98c755102ad30036d44a644b55", "file": "db6a983cea7a8938a551257891f06e66fa8b0cc7703622edb36c6c454ff778f3"},
     {"role": "splatE", "path": "Assets/_Project/Data/Terrain/StPetersSplatE.png", "values": "a70b06855a495bec087a22887d8f39e22817aadd8df20f02aaca7c1ec4f9801b", "file": "8402379111ee807f7871fd393e768920a118900bf96e6936713d3a56e34babfb"},
-    {"role": "splatF", "path": "Assets/_Project/Data/Terrain/StPetersSplatF.png", "values": "925a80ed7aa15a256c0ece168b7f3bd1bd6cba1512269a320f928685722b2bbd", "file": "894eab0ef3ac190144ee0a7f5b128740253662097137522b69d0daeafb26b07b"},
+    {"role": "splatF", "path": "Assets/_Project/Data/Terrain/StPetersSplatF.png", "values": "7bcabd378165e474112cf351d76f8f42d7092cde63a4009f82b3a35454df1fec", "file": "b47017f320ef22dbf8fed7986546755e4659b986fb902b8bf63e92eb11cf886d"},
     {"role": "still", "path": "Assets/_Project/Data/Terrain/StPetersStillWater.png", "values": "bee4764f90d6be0cd01e3bdf4a65ad37bd6860465b175e4e7b09f43eebb9e852", "file": "49ae97a8b9786b34e38befcf3d80b6534ab4a2e627c97f2510b0e35555da47ec"}
   ]
 }

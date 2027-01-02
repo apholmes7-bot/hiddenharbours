@@ -141,6 +141,14 @@ namespace HiddenHarbours.Core
             return Ate(food, itemId, posture);
         }
 
+        /// <summary>Eat a meal somebody put before the player (a bowl at the cafe): it was never in his stores, so
+        /// nothing is spent here; whoever serves it sees to it that it is eaten once.</summary>
+        public EatRefusal TryEatServed(string itemId, EatingPosture posture)
+        {
+            EatRefusal refusal = Check(itemId, out FoodDef food);
+            return refusal != EatRefusal.None ? Refuse(itemId, refusal) : Ate(food, itemId, posture);
+        }
+
         /// <summary>Eat the loose catch in the hands (a pail's contents are never touched), standing.</summary>
         public EatRefusal TryEatFromHand() => TryEatFromHand(EatingPosture.Standing);
 

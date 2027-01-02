@@ -16,30 +16,174 @@ MonoBehaviour:
   RegionId: region.st_peters
   Npc: {fileID: 11400000, guid: 86882db9ae6d45fdb962f86b99592991, type: 2}
   Entries:
-  - StartHour: 4.5
-    StationId: station.st_peters.ginny_village_mark
+  - StartHour: 4.83
+    StationId: station.st_peters.big_pot_range
     Activity: 1
-    Why: "the long walk in off her plot, to be standing on the opening's mark before
-      the day starts \u2014 and there through the working day, which is her post"
-  - StartHour: 17
+    Why: 'down her own path to The Big Pot: the oven lit, the day''s bread and the
+      big pot on'
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: a4e7fe857fd64dc5a9561b5c461744f9, type: 2}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
+  - StartHour: 7
+    StationId: station.st_peters.big_pot_counter
+    Activity: 1
+    Why: 'open: behind the counter for the breakfasts'
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 98cfcd6a2349495187196054446177c7, type: 2}
+    ArriveByStartHour: 1
+    EarlyMinutes: 0
+  - StartHour: 9.6
+    StationId: station.st_peters.big_pot_range
+    Activity: 1
+    Why: the quiet of the morning, the dinner on
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: a4e7fe857fd64dc5a9561b5c461744f9, type: 2}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
+  - StartHour: 11
+    StationId: station.st_peters.big_pot_counter
+    Activity: 1
+    Why: behind the counter for the dinners
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 98cfcd6a2349495187196054446177c7, type: 2}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
+  - StartHour: 15
+    StationId: station.st_peters.big_pot_sink
+    Activity: 1
+    Why: 'shut: the bowls washed and the floor done'
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 98cfcd6a2349495187196054446177c7, type: 2}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
+  - StartHour: 16.5
     StationId: station.st_peters.cottage_garden
     Activity: 1
-    Why: "home the length of the island to her own garden, on the cottage's sunny
-      south side, in the last of the light"
+    Why: home up her path to her own garden, on the cottage's sunny south side, in
+      the last of the light
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 19.75
     StationId: station.st_peters.cottage_step
     Activity: 0
     Why: in off the garden onto her own step, on her own ground, for the evening
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 21.5
     StationId: station.st_peters.tavern_stage
     Activity: 3
-    Why: the length of the island again with the bodhran, into the tavern and up onto the stage for the
-      band
+    Why: the length of the island again with the bodhran, into the tavern and up
+      onto the stage for the band
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 11400000, guid: 7a14666e4f804e2ead87cbe2443eef54, type: 2}
     ArriveByStartHour: 1
+    EarlyMinutes: 0
   - StartHour: 23
     StationId: station.st_peters.cottage_step
     Activity: 0
     Why: home along the island to her own step, on her own ground, for the night
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
   WalkSpeedMetresPerSecond: 1
   ScheduleJitterMinutes: 3
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays:
+  - Weekday: 0
+    Why: 'The Big Pot is shut: her old day, on her mark in the village. The first
+      morning is a Monday, so the opening finds her there'
+    DayJitterMinutes: 0
+    Entries:
+    - StartHour: 4.5
+      StationId: station.st_peters.ginny_village_mark
+      Activity: 1
+      Why: "the long walk in off her plot, to be standing on the opening's mark before
+        the day starts \u2014 and there through the working day, which is her post"
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 17
+      StationId: station.st_peters.cottage_garden
+      Activity: 1
+      Why: home the length of the island to her own garden, on the cottage's sunny
+        south side, in the last of the light
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 19.75
+      StationId: station.st_peters.cottage_step
+      Activity: 0
+      Why: in off the garden onto her own step, on her own ground, for the evening
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 21.5
+      StationId: station.st_peters.tavern_stage
+      Activity: 3
+      Why: the length of the island again with the bodhran, into the tavern and up
+        onto the stage for the band
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 11400000, guid: 7a14666e4f804e2ead87cbe2443eef54, type: 2}
+      ArriveByStartHour: 1
+      EarlyMinutes: 0
+    - StartHour: 23
+      StationId: station.st_peters.cottage_step
+      Activity: 0
+      Why: home along the island to her own step, on her own ground, for the night
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+  Crossings: []
+  Passages: []

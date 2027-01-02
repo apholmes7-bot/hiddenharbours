@@ -9,7 +9,9 @@ Every day is this day, except where a row says otherwise. "There from" counts th
 | Days | Sets off | There from | Until | Place | Doing |
 |---|---|---|---|---|---|
 | every day | 06:24 | 06:26 | 08:01 | the white gable step, his side | on his step, choosing a hammer |
-| every day | 08:01 | 08:58 | 11:55 | the harbour gable step, west | up at the harbour gable, mending the roof |
+| Monday | 08:01 | 08:58 | 11:55 | the harbour gable step, west | up at the harbour gable, mending the roof |
+| Tuesday to Sunday | 06:36 | 07:22 | 08:32 | The Big Pot, the door table | the first breakfast of the day |
+| Tuesday to Sunday | 08:32 | 10:00 | 11:55 | the harbour gable step, west | up at the harbour gable, mending the roof |
 | every day | 11:55 | 12:52 | 13:31 | indoors, the white gable | home for dinner |
 | every day | 13:31 | 13:33 | 18:01 | the white gable step, his side | on his own roof at last |
 | every day | 18:01 | 18:03 | 19:25 | indoors, the white gable | in for supper |

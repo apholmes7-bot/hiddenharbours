@@ -747,6 +747,10 @@ namespace HiddenHarbours.Tests.EditMode
             "heldprop.tavern_accordion_w09", "heldprop.tavern_accordion_w13", "heldprop.tavern_accordion_w17",
             "heldprop.tavern_accordion_w21",
             "heldprop.tavern_spoon",
+            // What the cafe's serving and eating clips hold (appended 2026-12-31).
+            "heldprop.cafe_bowl", "heldprop.cafe_bowl_full", "heldprop.cafe_bowl_used", "heldprop.cafe_bowl_suds",
+            "heldprop.cafe_bowl_wet", "heldprop.cafe_ladle", "heldprop.cafe_ladle_full", "heldprop.cafe_table_spoon",
+            "heldprop.cafe_coin", "heldprop.cafe_bowl_half", "heldprop.cafe_bowl_pour",
         };
 
         /// <summary>

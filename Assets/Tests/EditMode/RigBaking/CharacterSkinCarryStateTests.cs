@@ -239,6 +239,12 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (CharacterCarryPoseDef.Row row in table.Rows)
             {
                 Assert.IsFalse(string.IsNullOrEmpty(row.CarriableDefId), "a carry-pose row names no carriable");
+                // A bowl is held as any load for both arms is, and a few coins lie in the palm: neither has a walk of its own.
+                if (row.CarriableDefId == "cafe.bowl" || row.CarriableDefId == "cafe.coins")
+                {
+                    Assert.IsNull(table.CarryFor(row.CarriableDefId), row.CarriableDefId);
+                    continue;
+                }
                 Assert.IsFalse(stanceCarries.Contains(row.Carry),
                     $"'{row.CarriableDefId}' asks for '{row.Carry}', which is a stance the state map reaches, not a carry");
                 string[] anims = RigCarryClips().Where(c => c.carry == row.Carry).Select(c => c.anim).ToArray();

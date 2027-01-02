@@ -22,3 +22,9 @@ Rules:
 | `coupled.<vehicle>.to.<trailer>` | 1 while that trailer hangs on that vehicle (their keys in `RoadVehicles`) | not coupled | `Vehicles/BallHitch.cs` |
 | `dirtloop.<loop>.best.<vehicle>` | best time in whole tenths of a second, smaller is better; the vehicle is the model's id | never finished | the dirt track, not built on this branch |
 | `dirtloop.<loop>.paid_day` | the day number the daily coins were last paid | never paid | the dirt track, not built on this branch |
+| `cafe.<cafe>.price.<dish>` | coins asked for one of it | the price in the cafe's asset | the price lesson, not built yet |
+| `cafe.<cafe>.jar` | coins put in the till, all days together | none | `World/Cafe/CafeServing.cs` |
+| `cafe.<cafe>.soup` | bowls left in the pot on the day `soup_day` names | a full pot | `World/Cafe/CafeServing.cs` |
+| `cafe.<cafe>.soup_day` | the day number that count belongs to; on any other day the pot is full | a full pot | `World/Cafe/CafeServing.cs` |
+| `cafe.<cafe>.lesson` | 1 the keeper has shown him the serving, 2 he has served somebody | neither | `World/Cafe/CafeServing.cs` |
+| `cafe.<cafe>.meal_day` | the day number he last ate the meal a helper is given | never | `World/Cafe/CafeServing.cs` |

@@ -1,0 +1,333 @@
+{
+ "units": "metres; a person: x right, y ahead, z up from the floor under the feet. Pictures: pixels from the top left, 32 to the metre",
+ "pictures": {
+  "Bowl_empty": {
+   "size": [
+    10,
+    7
+   ],
+   "pivot": [
+    5,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.142857
+   ],
+   "headings": 1
+  },
+  "Bowl_full": {
+   "size": [
+    10,
+    7
+   ],
+   "pivot": [
+    5,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.142857
+   ],
+   "headings": 1
+  },
+  "Bowl_full_spoon": {
+   "size": [
+    12,
+    9
+   ],
+   "pivot": [
+    5,
+    8
+   ],
+   "pivotUnity": [
+    0.416667,
+    0.111111
+   ],
+   "headings": 1
+  },
+  "Bowl_half": {
+   "size": [
+    10,
+    7
+   ],
+   "pivot": [
+    5,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.142857
+   ],
+   "headings": 1
+  },
+  "Bowl_used": {
+   "size": [
+    10,
+    7
+   ],
+   "pivot": [
+    5,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.142857
+   ],
+   "headings": 1
+  },
+  "Bowl_used_spoon": {
+   "size": [
+    12,
+    9
+   ],
+   "pivot": [
+    5,
+    8
+   ],
+   "pivotUnity": [
+    0.416667,
+    0.111111
+   ],
+   "headings": 1
+  },
+  "Bowl_suds": {
+   "size": [
+    10,
+    7
+   ],
+   "pivot": [
+    5,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.142857
+   ],
+   "headings": 1
+  },
+  "Bowls_1": {
+   "size": [
+    10,
+    7
+   ],
+   "pivot": [
+    5,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.142857
+   ],
+   "headings": 1
+  },
+  "Bowls_2": {
+   "size": [
+    10,
+    9
+   ],
+   "pivot": [
+    5,
+    8
+   ],
+   "pivotUnity": [
+    0.5,
+    0.111111
+   ],
+   "headings": 1
+  },
+  "Bowls_3": {
+   "size": [
+    10,
+    11
+   ],
+   "pivot": [
+    5,
+    10
+   ],
+   "pivotUnity": [
+    0.5,
+    0.090909
+   ],
+   "headings": 1
+  },
+  "Bowls_4": {
+   "size": [
+    10,
+    13
+   ],
+   "pivot": [
+    5,
+    12
+   ],
+   "pivotUnity": [
+    0.5,
+    0.076923
+   ],
+   "headings": 1
+  },
+  "Cup": {
+   "size": [
+    3,
+    4
+   ],
+   "pivot": [
+    1,
+    3
+   ],
+   "pivotUnity": [
+    0.333333,
+    0.25
+   ],
+   "headings": 1
+  },
+  "Cup_empty": {
+   "size": [
+    3,
+    4
+   ],
+   "pivot": [
+    1,
+    3
+   ],
+   "pivotUnity": [
+    0.333333,
+    0.25
+   ],
+   "headings": 1
+  },
+  "Spoon": {
+   "size": [
+    7,
+    2
+   ],
+   "pivot": [
+    3,
+    2
+   ],
+   "pivotUnity": [
+    0.428571,
+    0
+   ],
+   "headings": 1
+  },
+  "Plate_bread": {
+   "size": [
+    14,
+    6
+   ],
+   "pivot": [
+    7,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0
+   ],
+   "headings": 1
+  },
+  "Plate_crumbs": {
+   "size": [
+    15,
+    5
+   ],
+   "pivot": [
+    7,
+    5
+   ],
+   "pivotUnity": [
+    0.466667,
+    0
+   ],
+   "headings": 1
+  },
+  "BigPot_ladleOut": {
+   "size": [
+    208,
+    81
+   ],
+   "cell": [
+    26,
+    81
+   ],
+   "pivot": [
+    13,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.111111
+   ],
+   "headings": 8,
+   "order": "south first, towards east, as The Big Pot's own pictures"
+  },
+  "Sink_clear": {
+   "size": [
+    50,
+    44
+   ],
+   "cell": [
+    50,
+    44
+   ],
+   "pivot": [
+    25,
+    37
+   ],
+   "pivotUnity": [
+    0.5,
+    0.159091
+   ],
+   "headings": 1,
+   "order": "south first, towards east, as The Big Pot's own pictures"
+  }
+ },
+ "held": {
+  "from": "docs/art/rigs/character/rig13/Art/cafeProps.js",
+  "bowl": "foot 0.045 under the middle of both palms; 0.03 over the left palm alone",
+  "pieces": [
+   "bowl",
+   "bowlFull",
+   "bowlHalf",
+   "bowlUsed",
+   "bowlSuds",
+   "bowlWet",
+   "ladle",
+   "ladleFull",
+   "soupStream",
+   "tableSpoon",
+   "coin",
+   "cup",
+   "cupEmpty"
+  ]
+ },
+ "places": {
+  "bowlAheadOfSeat": 0.42,
+  "spoonOnTable": [
+   0.2,
+   0.36
+  ],
+  "coinsOnTable": [
+   0.2,
+   0.4
+  ],
+  "pot": {
+   "middleAhead": 0.7,
+   "rim": 1.12
+  },
+  "sink": {
+   "stand": 0.8,
+   "washAt": [
+    0.17,
+    0.62,
+    0.9
+   ],
+   "stackAt": [
+    0.48,
+    0.65,
+    0.9
+   ],
+   "note": "from the one who stands 0.80 m south of the sink's middle; the stack's foot is there"
+  }
+ }
+}

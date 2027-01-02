@@ -17,7 +17,7 @@ MonoBehaviour:
   CommonsId: "commons.st_peters.square"
   RouteId: ""
   KitPiece: "lanternPost"
-  Position: {x: 68, y: 0.3}
+  Position: {x: 71.5, y: 0.3}
   Preset: "HungLantern"
   LitBy: "dusk, by Rose"
   Reach: 13

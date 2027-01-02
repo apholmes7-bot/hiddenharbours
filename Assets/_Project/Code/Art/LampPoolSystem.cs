@@ -474,7 +474,8 @@ namespace HiddenHarbours.Art
                 float roomCut = 0f;
                 Color roomColor = new Color(c.r, c.g, c.b, gain);
                 bool ownQuad = !together;               // a pool in a lit room keeps its own quad: the room is its own
-                if (light.Indoor && RoomAmbient.TryRoomAt(lamp, out RoomAmbient lit))
+                RoomAmbient lit = null;
+                if (light.Indoor ? RoomAmbient.TryRoomAt(lamp, out lit) : RoomAmbient.TryRoomClosedTo(lamp, reach, out lit))
                 {
                     Color roomTint = lit.AmbientTint;
                     Bounds room = lit.Edge;
@@ -486,7 +487,8 @@ namespace HiddenHarbours.Art
                     // one the grade's bloom would spread past the walls (LightMath.RoomPoolGain).
                     roomGain = LightMath.RoomPoolGain(roomGain, gain, LightMath.RoomAmbientRatio(tint, roomTint, linear),
                                                       p.RoomLightPoolMinGain);
-                    roomColor = new Color(rc.r, rc.g, rc.b, roomGain);
+                    // A lamp outdoors adds nothing on the floor of a room whose walls stop it.
+                    roomColor = new Color(rc.r, rc.g, rc.b, light.Indoor ? roomGain : 0f);
                     roomRect = new Vector4(room.min.x, room.min.y, room.max.x, room.max.y);
                     if (lit.SheetTexture != null)
                     {
@@ -495,6 +497,8 @@ namespace HiddenHarbours.Art
                     }
                     roomCut = lit.MaskCutoff;
                     ownQuad = true;
+                    // ...and a lamp behind such walls adds nothing on the ground outside them.
+                    if (light.Indoor && lit.WallsStopLamps) gain = 0f;
                 }
 
                 slot.Renderer.GetPropertyBlock(_mpb);

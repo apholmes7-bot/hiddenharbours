@@ -115,6 +115,10 @@ namespace HiddenHarbours.Art
         private static readonly int IdShadowDir       = Shader.PropertyToID("_ShadowDir");
         private static readonly int IdShadowFoot      = Shader.PropertyToID("_ShadowFoot");
         private static readonly int IdSpriteRectWorld = Shader.PropertyToID("_SpriteRectWorld");
+        private static readonly int IdRoomCut         = Shader.PropertyToID("_RoomCut");
+        private static readonly int IdRoomCutRect     = Shader.PropertyToID("_RoomCutRect");
+        private static readonly int IdRoomCutUv       = Shader.PropertyToID("_RoomCutUv");
+        private static readonly int IdRoomCutTex      = Shader.PropertyToID("_RoomCutTex");
         private static readonly int IdSpriteRectUV    = Shader.PropertyToID("_SpriteRectUV");
         private static readonly int IdHullIds         = Shader.PropertyToID("_HullIds");
 
@@ -757,6 +761,14 @@ namespace HiddenHarbours.Art
                     _mpb.SetVector(IdSpriteRectWorld, new Vector4(s.RectMin.x, s.RectMin.y, 1f / rs.x, 1f / rs.y));
                     _mpb.SetVector(IdSpriteRectUV, s.UvRect);
                 }
+                // A lit room whose walls stop lamps (RoomAmbient.WallsStopLamps) cuts the shadow at its picture's edge.
+                bool cut = RoomAmbient.TryRoomCutting(light.Indoor, lamp, bmin, bmax, out RoomAmbient room, out bool keepIn);
+                Bounds edge = cut ? room.Edge : default;
+                bool sheet = cut && room.SheetTexture != null;
+                _mpb.SetVector(IdRoomCut, new Vector4(cut ? (keepIn ? 1f : -1f) : 0f, cut ? room.MaskCutoff : 0f, 0f, 0f));
+                _mpb.SetVector(IdRoomCutRect, new Vector4(edge.min.x, edge.min.y, edge.max.x, edge.max.y));
+                _mpb.SetVector(IdRoomCutUv, sheet ? room.SheetUv : Vector4.zero);
+                _mpb.SetTexture(IdRoomCutTex, sheet ? room.SheetTexture : White());
                 slot.Renderer.SetPropertyBlock(_mpb);
 
                 slot.Renderer.sortingOrder = SceneLight.MaxSortingOrder;

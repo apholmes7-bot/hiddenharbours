@@ -105,6 +105,12 @@ namespace HiddenHarbours.Core
             new Family("coupled.<vehicle>.to.<trailer>", @"coupled\.vehicle\." + Word + @"\.to\.trailer\." + Word),
             new Family("dirtloop.<loop>.best.<vehicle>", @"dirtloop\." + Word + @"\.best\.vehicle\." + Word),
             new Family("dirtloop.<loop>.paid_day", @"dirtloop\." + Word + @"\.paid_day"),
+            new Family("cafe.<cafe>.price.<dish>", @"cafe\." + Word + @"\.price\." + Word),
+            new Family("cafe.<cafe>.jar", @"cafe\." + Word + @"\.jar"),
+            new Family("cafe.<cafe>.soup", @"cafe\." + Word + @"\.soup"),
+            new Family("cafe.<cafe>.soup_day", @"cafe\." + Word + @"\.soup_day"),
+            new Family("cafe.<cafe>.lesson", @"cafe\." + Word + @"\.lesson"),
+            new Family("cafe.<cafe>.meal_day", @"cafe\." + Word + @"\.meal_day"),
         };
 
         public static IReadOnlyList<Family> Families => s_families;
@@ -145,5 +151,22 @@ namespace HiddenHarbours.Core
 
         /// <summary>The day number (0 is the first) the loop's daily coins were last paid.</summary>
         public static string DirtLoopPaidDay(string loopId) => loopId + ".paid_day";
+
+        /// <summary>Coins asked for one dish. <paramref name="cafeId"/> is "cafe.…", here and below.</summary>
+        public static string CafePrice(string cafeId, string dish) => cafeId + ".price." + dish;
+
+        /// <summary>Coins put in the till, all days together.</summary>
+        public static string CafeJar(string cafeId) => cafeId + ".jar";
+
+        /// <summary>Bowls left in the pot on the day <see cref="CafeSoupDay"/> names.</summary>
+        public static string CafeSoup(string cafeId) => cafeId + ".soup";
+
+        public static string CafeSoupDay(string cafeId) => cafeId + ".soup_day";
+
+        /// <summary>1 he was shown the serving, 2 he has served somebody.</summary>
+        public static string CafeLesson(string cafeId) => cafeId + ".lesson";
+
+        /// <summary>The day number he last ate the meal a helper is given.</summary>
+        public static string CafeMealDay(string cafeId) => cafeId + ".meal_day";
     }
 }

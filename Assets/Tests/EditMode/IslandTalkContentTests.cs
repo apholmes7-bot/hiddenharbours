@@ -225,7 +225,10 @@ namespace HiddenHarbours.Tests.EditMode
             RoutineStop[] stops;
             if (!visitor && !r.SpansRegionsIn(entries))
             {
-                RoutinePlan plain = RoutinePlanner.Build(r, _stations, _lanes, _env.WorldSeed, out _, out problem, _perHour);
+                RoutineStop[] here = RoutinePlanner.ResolveStops(r, entries, _stations, _lanes, _env.WorldSeed, out problem);
+                Assert.IsNotNull(here, r.Id + ": " + problem);
+                RoutinePlan plain = RoutinePlanner.BuildFromStops(r.Id, here, _lanes, r.WalkSpeedMetresPerSecond,
+                                                                  r.CatchUpSpeedMetresPerSecond, out _, out problem, _perHour);
                 Assert.IsNotNull(plain, r.Id + ": " + problem);
                 return plain;
             }

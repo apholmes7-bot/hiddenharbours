@@ -38,6 +38,9 @@ namespace HiddenHarbours.Core
         /// instruments and the cards. Drawn where each clip frame puts them (<see cref="ClipPropTrack"/>), not aimed
         /// by a tool track.</summary>
         public const string TavernFamily = "tavern";
+        /// <summary>What the cafe's serving and eating clips hold: the soup bowl in its states, the ladle, the spoon, a
+        /// coin. Drawn where each clip frame puts them, as the tavern's.</summary>
+        public const string CafeFamily = "cafe";
 
         /// <summary>Every held-prop id starts here (CLAUDE.md §5: <c>type.snake_case</c>).</summary>
         public const string IdPrefix = "heldprop.";
