@@ -129,6 +129,8 @@ namespace HiddenHarbours.UI
         private const int Max = HelmBandGeometry.MaxPieces;
 
         // ---- surfaces and textures (allocated on a rig change only) --------------------------------
+        // The dash canvas the cuts come from, and the rig-drawn wheel and lever: each made when first drawn on, for a
+        // strip of imported art never asks for the canvas: 1.3 MB for nothing in the frame he takes the wheel.
         private DrawSurface _chrome, _wheelCell, _leverCell;
         private readonly DrawSurface[] _surfaces = new DrawSurface[Max];
         private readonly Texture2D[] _textures = new Texture2D[Max];
@@ -390,11 +392,17 @@ namespace HiddenHarbours.UI
             }
             for (int i = _count; i < Max; i++) _surfaces[i] = null;
             if (_joined) JoinPieces();
-            int cw = HelmDashGeometry.CanvasW(rig), ch = HelmDashGeometry.CanvasH(rig);
-            if (_chrome == null || _chrome.Width != cw || _chrome.Height != ch) _chrome = new DrawSurface(cw, ch);
-            if (_wheelCell == null) _wheelCell = new DrawSurface(WheelRigRender.W, WheelRigRender.H);
-            if (_leverCell == null) _leverCell = new DrawSurface(LeverRigRender.W, LeverRigRender.H);
         }
+
+        private static void Room(ref DrawSurface s, int w, int h)
+        {
+            if (s == null || s.Width != w || s.Height != h) s = new DrawSurface(w, h);
+        }
+
+        /// <summary>Has this strip made the rig's dash canvas / its drawn wheel (test seam)?</summary>
+        public bool HasDashCanvas => _chrome != null;
+        /// <inheritdoc cref="HasDashCanvas"/>
+        public bool HasDrawnWheel => _wheelCell != null;
 
         // Each piece's place in the one picture, side by side.
         private void JoinPieces()
@@ -939,6 +947,7 @@ namespace HiddenHarbours.UI
         private void RenderChrome(in HelmFit fit, bool running, float drive, float rpm01, float fuel01,
                                   bool night, bool anchorFitted, bool anchorDown)
         {
+            Room(ref _chrome, HelmDashGeometry.CanvasW(_rig), HelmDashGeometry.CanvasH(_rig));
             switch (fit.Rig)
             {
                 case ConsoleRigKind.Sport:
@@ -963,6 +972,7 @@ namespace HiddenHarbours.UI
         // not drawn on the band.)
         private void PaintWheel(DrawSurface piece, HelmWheelRim rim)
         {
+            Room(ref _wheelCell, WheelRigRender.W, WheelRigRender.H);
             WheelRigRender.Render(_wheelCell, _spin.Deg, rim);
             piece.Clear();
             int rows = WheelRigGeometry.PVY;
@@ -986,6 +996,7 @@ namespace HiddenHarbours.UI
             }
             else
             {
+                Room(ref _leverCell, LeverRigRender.W, LeverRigRender.H);
                 LeverRigRender.Render(_leverCell, drive, finish);
                 int w = Mathf.Min(piece.Width, HelmBandGeometry.DriveWindowW);
                 for (int y = 0; y < piece.Height; y++)

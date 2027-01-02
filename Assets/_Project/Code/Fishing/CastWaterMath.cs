@@ -24,7 +24,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>
         /// How many points of the cast arc are probed when the landing point is dry — a RESOLUTION /
-        /// performance bound (like <c>FishingController.GestureCapacity</c>), not a feel dial: at the
+        /// performance bound (like <c>FlickMemory.StepSeconds</c>), not a feel dial: at the
         /// starter rod's 12 m cap the clamp resolves to ~0.4 m, well under a boat length. Probes run
         /// once per released cast, never per frame.
         /// </summary>

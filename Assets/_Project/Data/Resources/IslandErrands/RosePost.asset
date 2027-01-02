@@ -31,6 +31,8 @@ MonoBehaviour:
   Delivery:
     NpcId: npc.dougie_macneil
     StationId: station.st_peters.wharf_stage_c
+    AlsoAt:
+    - station.st_peters.wharf_stage_b
     FromHour: 7
     UntilHour: 15
     OptionId: option.rose_post_deliver

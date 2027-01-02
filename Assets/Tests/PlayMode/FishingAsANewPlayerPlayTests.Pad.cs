@@ -396,9 +396,19 @@ namespace HiddenHarbours.Tests.PlayMode
             BoatMooring mooring = Object.FindObjectsByType<BoatMooring>(FindObjectsSortMode.None).First(m => m.gameObject == dory.gameObject);
             Say($"ashore at {(Vector2)_player.position}, she lies at {(Vector2)dory.position}, line {mooring.State}");
             Assert.IsTrue(_switcher.CanToggleMooring(), "her line is in reach");
+            // Beside a bollard his hands make her line fast, and that takes them a moment; anywhere else it is done at once.
             bool held = mooring.IsHeld;
+            int lines = mooring.LineCount;
+            var line = _player.GetComponent<DockLineHands>();
+            DockLineOffer offer = line.Offer;
             yield return Press(GamepadButton.West);
-            Assert.AreNotEqual(held, mooring.IsHeld, "X ties it, or takes it back");
+            Say($"X with the line {(held ? "in his hand" : "not in his hand")}, {lines} on, offered {offer.Press}: {mooring.State}, his hands at it {line.IsBusy}");
+            Assert.IsTrue(line.IsBusy || mooring.IsHeld != held || mooring.LineCount != lines, "X is seen to do something");
+            for (float until = Time.time + 6f; Time.time < until && line.IsBusy;) yield return null;
+            Say($"  then {mooring.State}, {mooring.LineCount} on");
+            if (offer.Press == DockLinePress.Nothing) Assert.AreNotEqual(held, mooring.IsHeld, "X ties it, or takes it back");
+            else Assert.AreEqual(lines + (offer.Press == DockLinePress.Throw ? 1 : -1), mooring.LineCount, "X puts her line on, or takes it off");
+            if (held) Assert.IsFalse(mooring.IsHeld, "X ties her");
             OnlyThePadWasTouched();
         }
 

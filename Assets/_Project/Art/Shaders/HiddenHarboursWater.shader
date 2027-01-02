@@ -1191,7 +1191,7 @@ Shader "HiddenHarbours/Water"
         _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
         _HullBreak ("Rough contact: reach m, lace cut, slope gain, contrast", Vector) = (0,0,0,0)
         _SurfaceBreak ("Surface: sea depth blend, ripple warp scale, phase gain, moon core breakup", Vector) = (0,1,1,0)
-        _SlowBow ("Harbour bow: arm tangent, reach in lengths, crest width m, light gain", Vector) = (0,0,0,0)
+        _SlowBow ("Harbour bow: opening per m aft, reach in lengths, crest width m, light gain", Vector) = (0,0,0,0)
         _SlowBowBreak ("Harbour bow, bigger hulls: x crest half-width per m of size (0 off), y size it starts m, z size it is full m, w crest height", Vector) = (0,0,0,0)
         _ShelteredGrain ("Calm water: contrast, frequency per m, cross stretch, chop cutoff", Vector) = (0,0,0,0)
         _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
@@ -1965,7 +1965,7 @@ Shader "HiddenHarbours/Water"
                     float2 local = float2(dot(b.xy, d), dot(b.zw, d));
                     float r = length(local);
                     // A narrow pressure ridge either side of the stem: two
-                    // shoulders that fade astern. Rowing uses the same waterline
+                    // shoulders that run along her sides and fade astern. Rowing uses the same waterline
                     // frame as a motor at idle. No extra wave sources or foam.
                     float4 hull = _HHHullContact[i];
                     [branch] if (hull.y > 0.0 && bow.w > 0.0)
@@ -1974,35 +1974,32 @@ Shader "HiddenHarbours/Water"
                         float halfBeam = hull.w;
                         float span = abs(local.x) * halfBeam;
                         float width = max(bow.z, 1e-4);
-                        // A rounded crest with the beam's radius at the nose, opening
-                        // smoothly to the authored far-field tangent. Start its pressure
-                        // rise ahead of the stem so both shoulders clear the projected bow.
-                        // span^2 = 2 R x + (tangent x)^2. Divide the implicit curve by
-                        // its gradient length to hold a constant crest width on the bend.
-                        // Scale the lead with the forebody. On a long, narrow hull
-                        // a beam-only lead leaves the far shoulder behind the gunwale.
-                        float x = aft + hull.z * bow.x * 0.5;
-                        float slope2 = bow.x * bow.x;
-                        float radius = halfBeam + slope2 * max(x, 0.0);
-                        float arm = (span * span - x * (halfBeam + radius))
-                                  / max(2.0 * length(float2(span, radius)), width);
-                        float trail = saturate(1.0 - max(aft, 0.0) / max(2.0 * hull.z * bow.y, width));
+                        // It starts AT the stem and keeps to her side: her own half-width there (nothing at the stem,
+                        // her half-beam amidships, a smooth curve between) plus the authored opening per metre aft. A
+                        // blunt crest ahead of the stem stood twice as wide as the rowed dory, with open water between.
+                        // Divided by its gradient length, so the crest keeps one width along the bend.
+                        float fore = saturate(aft / max(hull.z, 1e-3));
+                        float sideAt = halfBeam * fore * (2.0 - fore) + bow.x * max(aft, 0.0);
+                        float sideSlope = 2.0 * halfBeam * (1.0 - fore) / max(hull.z, 1e-3) + bow.x;
+                        float arm = (span - sideAt) * rsqrt(1.0 + sideSlope * sideSlope);
+                        float trail = saturate(1.0 - max(aft, 0.0) / max(2.0 * hull.z * bow.y, width)) * saturate(1.0 + aft / width);
                         float ridge = 1.0 - smoothstep(0.0, width, abs(arm - width));
-                        // ON A BIGGER HULL THE CREST IS BROAD ENOUGH TO BREAK. The crest above is one width for every
+                        // THE CREST IS BROAD ENOUGH TO BREAK. The crest above is one width for every
                         // boat, and thinner than one piece of the lace that tears it, so the lace could only cut it
                         // across: along a cape islander's arm that drew dashes on one ruled curve. A rounded crest
                         // as broad as a share of her size lets the same lace cut it both ways, into loose pieces of
                         // uneven width. Her size, sqrt(half length x half beam) on this plane, is the same on every
-                        // heading; at or below .y (the rowed dory) the crest above is kept exactly.
+                        // heading; at or below .y the crest above is kept exactly.
                         [branch] if (hhSlowBowBreak.x > 0.0)
                         {
                             float size = rsqrt(max(abs(b.x * b.w - b.y * b.z), 1e-8));
-                            float off = (arm - width) / max(hhSlowBowBreak.x * size, width);
+                            float broad = max(hhSlowBowBreak.x * size, width);   // its inner edge at her side
+                            float off = (arm - broad) / broad;
                             ridge = lerp(ridge, hhSlowBowBreak.w * saturate(1.0 - off * off),
                                          smoothstep(hhSlowBowBreak.y, max(hhSlowBowBreak.z, hhSlowBowBreak.y + 1e-3), size));
                         }
-                        // Two shoulders beside the stem, never a line drawn across her path (local.x is in half-beams).
-                        float shoulder = smoothstep(0.45, 1.05, abs(local.x));
+                        // Two shoulders beside the stem, never a line drawn across her path.
+                        float shoulder = smoothstep(0.0, width, span);
                         ripple = max(ripple, hull.y * trail * ridge * shoulder);
                     }
                     float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));

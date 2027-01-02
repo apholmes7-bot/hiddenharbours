@@ -120,6 +120,48 @@ namespace HiddenHarbours.Tests.EditMode
             return (sw, walk, boat, input, playerGo, boatGo);
         }
 
+        // ---- somebody else's boat is never his to steer ---------------------------------------
+
+        /// <summary>Every boat with an owner, each driven every way a boat here can be driven (oars, wheel,
+        /// tiller, sheets): standing on her, at her helm, the key never puts him at it.</summary>
+        [Test]
+        public void SomebodyElsesBoat_IsNeverHisToSteer()
+        {
+            var owners = new List<HiddenHarbours.Boats.BoatOwnerDef>();
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:BoatOwnerDef"))
+                owners.Add(UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatOwnerDef>(
+                    UnityEditor.AssetDatabase.GUIDToAssetPath(guid)));
+            owners.RemoveAll(o => o == null || o.Boat == null);
+            Assert.Greater(owners.Count, 5, "the register is read");
+            var driven = new HashSet<string>();
+            foreach (var owner in owners)
+            foreach (PropulsionType how in System.Enum.GetValues(typeof(PropulsionType)))
+            {
+                var hull = Object.Instantiate(owner.Boat); _spawned.Add(hull);
+                hull.Propulsion = how;
+                var copy = Object.Instantiate(owner); _spawned.Add(copy);
+                copy.Boat = hull;
+                var (sw, _, own, input, playerGo, _) = Build(Vector3.zero, new Vector3(400f, 0f, 0f));
+                GameObject hers = NewGo("Hers", Vector3.zero);
+                hers.AddComponent<HiddenHarbours.Boats.MooredBoat>().Configure(copy, 0f);
+                Vector2 helm = hull.Visual != null && hull.Visual.Deck != null ? (Vector2)hull.Visual.Deck.HelmStationLocalMeters : Vector2.zero;
+                foreach (Vector2 at in new[] { Vector2.zero, helm })
+                {
+                    playerGo.transform.position = at;
+                    sw.TryInteract();
+                    sw.TryInteract();
+                    string who = $"{owner.Id} by {how}";
+                    Assert.AreEqual(ControlMode.OnFoot, sw.Mode, who);
+                    Assert.IsNull(GameServices.Helm.PilotedHull, who);
+                    Assert.IsFalse(own.enabled || input.enabled, who + ": and no keys wake");
+                }
+                Assert.IsNull(hers.GetComponentInChildren<BoatController>(true), "there is nothing on her for his keys to drive");
+                driven.Add(owner.Id);
+            }
+            Assert.AreEqual(owners.Count, driven.Count);
+            TestContext.WriteLine($"{driven.Count} owners: {string.Join(", ", driven)}");
+        }
+
         // ---- board → ON DECK (not the helm) --------------------------------------------------
 
         [Test]

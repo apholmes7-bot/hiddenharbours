@@ -11,7 +11,7 @@ test or gap. Otherwise compare Actions clocks and editor logs as below.
   50% above its expected length. The existing watchdog checks it while armed. Its
   per-test hang check takes precedence. The 175-minute step covers stalls outside
   play mode.
-* EditMode gets 120 minutes, 15 above the slowest seen. Each job's own limit is the
+* Each EditMode half gets 170 minutes, as much as the whole had. Each job's own limit is the
   sum of its parts: 25 for setup, 5 for gdb, the tests, and 30 for everything else.
 * The watchdog closes each event in playmode-events.tsv on disk. After the
   step, playmode_cut.py writes playmode-cut.txt and playmode-partial.xml
@@ -49,13 +49,30 @@ half should take about 120 minutes and EditMode about 110. When a half nears
 Both filters are exclusions on purpose. A filter that includes names also wakes
 the matching `[Explicit]` tests. An exclusion leaves them skipped.
 
+### EditMode's halves
+
+One job ran all of EditMode until 2027-01-02. The suite is as fast as ever on a good
+runner (69 minutes of tests, run 53194946702) and took 116 on a slow one (run
+53234228559): the same classes, each about half as long again. So it is divided as
+well: half b is every class whose own name starts with M to T, in any namespace.
+
+| Sums of test times, in minutes | Good run | Slow run |
+| --- | ---: | ---: |
+| Half a | 34.2 | 58.4 |
+| Half b | 35.1 | 57.2 |
+
+An EditMode class name must end in `Tests`. One that does not runs in both halves,
+and the last job names it.
+
+### Nothing lost, nothing twice
+
 Before any filter is applied the watchdog writes every fixture the assemblies hold,
-with its number of tests, to playmode-known.tsv. The last job compares that list
+with its number of tests, to playmode-known.tsv or editmode-known.tsv. The last job compares that list
 with what ran. It goes by the enclosing fixture, because the `classname` of an
 inherited test in the report is its base class.
 
-In the merged `test-results` artifact each playmode-* file carries its half:
-playmode-a-results.xml, playmode-b-events.tsv, and so on.
+In the merged `test-results` artifact each file carries its half:
+playmode-a-results.xml, editmode-b-results.xml, playmode-b-events.tsv, and so on.
 
 ## Verification on the larger suite
 

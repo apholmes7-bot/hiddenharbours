@@ -2,11 +2,11 @@
 # Runs the Unity EditMode + PlayMode tests on every push/PR so `main` stays green
 # (CLAUDE.md rule 10, agents/coordination.md §4-§5). Owned by qa-test.
 #
-# THE SHAPE (2027-01-01): three test jobs side by side, EditMode, PlayMode A and PlayMode B, and a
+# THE SHAPE (2027-01-02): four test jobs side by side, EditMode A and B, PlayMode A and B, and a
 # last job, "EditMode + PlayMode tests", which is the one check to look at. It is green only if all
-# three jobs succeeded, all three reports are there and sound, and every PlayMode class the
-# assemblies hold ran in exactly one half. tools/ci/playmode_halves.py holds the division and the
-# judgement. Its merged `test-results` artifact has all three reports.
+# four jobs succeeded, all four reports are there and sound, and every class the
+# assemblies hold ran in exactly one half of its suite. tools/ci/playmode_halves.py holds the division and the
+# judgement. Its merged `test-results` artifact has all four reports.
 #
 # TRIAGING A RED X — start from the verdict, not the per-step conclusions. Each test job's final
 # step ("Red X verdict — environment fault or code failure?") runs only when the job fails
@@ -80,23 +80,33 @@ jobs:
     # Not "EditMode + PlayMode tests": that name belongs to the last job alone.
     name: ${{ matrix.title }}
     runs-on: ubuntu-latest
-    # WHY THREE JOBS. One job outgrew the hosted runner's own limit of 360 minutes: run 53131252566
-    # spent 105 on EditMode and was cut 215 into PlayMode with five minutes of tests to go. Each job
-    # now takes about two hours (docs/tooling/playmode-time-budget.md has the measurements).
+    # WHY FOUR JOBS. One job outgrew the hosted runner's own limit of 360 minutes: run 53131252566
+    # spent 105 on EditMode and was cut 215 into PlayMode with five minutes of tests to go. EditMode
+    # alone then took 116 on a slow runner (53234228559), so it has two halves as well: about an hour
+    # each there, PlayMode's about two (docs/tooling/playmode-time-budget.md has the measurements).
     # One job's red must not stop the others: a single run reports everything.
     strategy:
       fail-fast: false
       matrix:
         include:
-          - suite: editmode
-            title: EditMode
+          - suite: editmode-a
+            title: EditMode A
+            platform: editmode
+            half: a
+            minutes: 225
+          - suite: editmode-b
+            title: EditMode B
+            platform: editmode
+            half: b
             minutes: 225
           - suite: playmode-a
             title: PlayMode A
+            platform: playmode
             half: a
             minutes: 235
           - suite: playmode-b
             title: PlayMode B
+            platform: playmode
             half: b
             minutes: 235
     # A wedged run otherwise rides GitHub's 6-hour default. EditMode: 25 setup + 170 tests + 30 for
@@ -186,7 +196,7 @@ jobs:
       # copies, so the editor, restored by each run, stays more recently used than main's old
       # Library copies. The price: a PR's second push restores main's Library, not its own last
       # one, so Unity re-imports that PR's changed assets, and git lfs pulls the objects it adds.
-      # Of the three test jobs only EditMode saves, so that they never race for one key.
+      # Of the four test jobs only EditMode A saves, so that they never race for one key.
       - name: Restore the Unity editor
         id: editor_cache
         uses: actions/cache/restore@v4
@@ -271,7 +281,7 @@ jobs:
       - name: Save the Unity editor (main only)
         # Right after the install, so a later red test cannot stop it; only when the restore
         # missed. A pull_request run never saves it (see "WHO SAVES WHAT" above).
-        if: success() && !matrix.half && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.editor_cache.outputs.cache-hit != 'true'
+        if: success() && matrix.suite == 'editmode-a' && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.editor_cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ env.HH_UNITY_EDITOR_DIR }}
@@ -285,42 +295,44 @@ jobs:
           username: ${{ secrets.UNITY_EMAIL }}
           password: ${{ secrets.UNITY_PASSWORD }}
 
-      - name: EditMode tests
-        id: editmode
-        if: ${{ !matrix.half }}
-        # 102 to 111 minutes are usual; a slow runner has taken 120 (run 53234228559, cut while closing).
-        timeout-minutes: 170
-        uses: buildalon/unity-action@2d420bea0f47fbe01377601fa3231bcf4de04f3a # v3
-        with:
-          log-name: editmode-tests
-          args: -batchmode -runTests -testPlatform EditMode -testResults ${{ github.workspace }}/artifacts/editmode-results.xml
-
       # The hang watchdog's all-thread dump (PlayModeHangWatchdog.AllThreadStacks) needs gdb. Run
       # 43754485394's main-thread stack showed it waiting on a lock another thread held; only every
       # thread's stack names that holder. Best effort: a failed install only drops that one section.
       - name: Install gdb for the hang watchdog
-        if: matrix.half
+        if: matrix.platform == 'playmode'
         continue-on-error: true
         timeout-minutes: 5
         shell: bash
         run: command -v gdb >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends gdb; }
 
-      # Last thing before the tests: the deadline counts from here.
-      - name: Choose the PlayMode half and its deadline
-        if: matrix.half
+      # Last thing before the tests: PlayMode's deadline counts from here.
+      - name: Choose the half and PlayMode's deadline
         id: half
         shell: bash
         env:
-          HALF: ${{ matrix.half }}
+          SUITE: ${{ matrix.suite }}
         run: |
-          filter="$(python3 tools/ci/playmode_halves.py filter "$HALF")"
+          filter="$(python3 tools/ci/playmode_halves.py filter "$SUITE")"
           test -n "$filter"
           echo "filter=$filter" >> "$GITHUB_OUTPUT"
           echo "deadline=$(date -u -d '+170 minutes' +%s)" >> "$GITHUB_OUTPUT"
 
+      - name: EditMode tests
+        id: editmode
+        if: matrix.platform == 'editmode'
+        # The slowest whole run seen would put 58 minutes of tests in a half (2027-01-02).
+        timeout-minutes: 170
+        env:
+          HH_TEST_WATCHDOG_DIR: ${{ github.workspace }}/artifacts
+        uses: buildalon/unity-action@2d420bea0f47fbe01377601fa3231bcf4de04f3a # v3
+        with:
+          log-name: editmode-tests
+          # The action splits this string itself, without a shell. Keep the single quotes: the filter has backslashes.
+          args: -batchmode -runTests -testPlatform EditMode -testFilter '${{ steps.half.outputs.filter }}' -testResults ${{ github.workspace }}/artifacts/editmode-results.xml
+
       - name: PlayMode tests
         id: playmode
-        if: matrix.half
+        if: matrix.platform == 'playmode'
         # THE HANG (2026-11-14). PlayMode sometimes goes silent mid-suite and rode the job's 150-minute cap
         # to "cancelled" with no results and no test named: 21 attempts on 11-12..14 hit that cap (run
         # 43623934300 attempt 1 stopped logging at 19:29:30 and sat silent 58 min), at several different
@@ -353,7 +365,7 @@ jobs:
 
       # Recover before upload even on a failed or timed out step. Partial XML is diagnostic only.
       - name: Name the last PlayMode test
-        if: always() && matrix.half && steps.setup_unity.outcome == 'success' && steps.playmode.outcome != 'skipped'
+        if: always() && matrix.platform == 'playmode' && steps.setup_unity.outcome == 'success' && steps.playmode.outcome != 'skipped'
         shell: bash
         env:
           PLAYMODE: ${{ steps.playmode.outcome }}
@@ -363,16 +375,17 @@ jobs:
           python3 tools/ci/playmode_cut.py artifacts "$PLAYMODE" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Both halves write the same file names, and the last job puts them in one folder:
-      # playmode-results.xml becomes playmode-a-results.xml, and so on for every playmode-* file.
+      # playmode-results.xml becomes playmode-a-results.xml, and so on for every file of the suite.
       - name: Give the half's files its own name
-        if: always() && matrix.half && steps.setup_unity.outcome == 'success'
+        if: always() && steps.setup_unity.outcome == 'success'
         shell: bash
         env:
-          HALF: ${{ matrix.half }}
+          PLATFORM: ${{ matrix.platform }}
+          SUITE: ${{ matrix.suite }}
         run: |
           shopt -s nullglob
-          for file in artifacts/playmode-*; do
-            mv -v "$file" "artifacts/playmode-$HALF-${file#artifacts/playmode-}"
+          for file in artifacts/"$PLATFORM"-*; do
+            mv -v "$file" "artifacts/$SUITE-${file#"artifacts/$PLATFORM-"}"
           done
 
       # Short-lived parts. The last job merges them into `test-results`.
@@ -398,17 +411,17 @@ jobs:
           python3 tools/ci/results.py "artifacts/$SUITE-results.xml" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # The other half of "WHO SAVES WHAT" (above "Restore the Unity editor"): a green push to main
-      # saves LFS and Library here, at the end of the EditMode job, each only when its restore missed
+      # saves LFS and Library here, at the end of the EditMode A job, each only when its restore missed
       # the exact key. A pull_request run saves nothing.
       - name: Save LFS objects (main only)
-        if: success() && !matrix.half && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs_cache.outputs.cache-hit != 'true'
+        if: success() && matrix.suite == 'editmode-a' && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs_cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: .git/lfs
           key: ${{ steps.lfs_cache.outputs.cache-primary-key }}
 
       - name: Save Library (main only)
-        if: success() && !matrix.half && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.library_cache.outputs.cache-hit != 'true'
+        if: success() && matrix.suite == 'editmode-a' && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.library_cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: Library
@@ -475,7 +488,7 @@ jobs:
           fi
 
   # THE ONE CHECK TO LOOK AT. always(), because a job that is skipped when an earlier one fails would
-  # not read as red. No Unity here, only the three reports.
+  # not read as red. No Unity here, only the four reports.
   verdict:
     name: EditMode + PlayMode tests
     needs: tests
@@ -489,7 +502,7 @@ jobs:
           lfs: false
           sparse-checkout: tools/ci
 
-      - name: Collect the three jobs' results
+      - name: Collect the four jobs' results
         uses: actions/download-artifact@v4
         with:
           pattern: part-*

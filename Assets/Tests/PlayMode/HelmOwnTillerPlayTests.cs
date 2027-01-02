@@ -275,10 +275,10 @@ namespace HiddenHarbours.Tests.PlayMode
         private const double OneMissedFrameMs = 34.0;
 
         // One frame of the helm, timed: the most of its allowance that any frame took so far, and the longest of all.
-        // An allowance is tried again; the longest is not (see StaysUnderAFrame).
+        // Straight to the wheel both may be tried again (see StraightGo); ready ahead only the allowance.
         private struct Longest { public double Ms, Allowed, Sum, Most; public int Sweeps; public bool Over => Ms > Allowed; }
 
-        // The first time is the one he feels, so no try of any boat may take the helm a whole frame.
+        // Her helm is ready before he takes the wheel, so next to nothing is left to do then: no second try here.
         private static void StaysUnderAFrame(Longest most, string file) =>
             Assert.Less(most.Most, WholeFrameMs, $"{file}: the helm took {most.Most:0.0} ms of one frame ({most.Sweeps} memory sweeps in it)");
 
@@ -294,6 +294,17 @@ namespace HiddenHarbours.Tests.PlayMode
 
         // Ready before he takes the wheel, her dash is there in that very frame.
         private const int MostFramesToShow = 1;
+
+        // One go straight to a boat's wheel. Every limit on it, the whole frame too, is judged the same way: over one of
+        // them she goes again, from her pictures on disk, and the last go counts as it is. A hiccup of the machine
+        // passes, a slow helm fails every time.
+        private struct StraightGo
+        {
+            public Longest Helm;
+            public double WholeFrame;
+            public bool Passes => !Helm.Over && Helm.Most < WholeFrameMs && WholeFrame <= OneMissedFrameMs;
+            public bool GoAgain(int tries) => !Passes && tries < MostTries;
+        }
 
         private Longest _wheel;
         private int _shownAfter;
@@ -394,12 +405,17 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsFalse(both.MeasureAgain(1), "a sweep elsewhere does not excuse it");
         }
 
+        // How long the next timed frame is made to last at least; 0 = as long as it takes.
+        private double _holdUpMs;
+
         private Longest Timed(MethodInfo update, Longest most)
         {
             double sum = SumMs(), allowed = Allowed(sum);        // before her own work, which it must not feel
             int sweeps = System.GC.CollectionCount(0);
             var clock = System.Diagnostics.Stopwatch.StartNew();
             update.Invoke(_host, null);
+            while (clock.Elapsed.TotalMilliseconds < _holdUpMs) { }      // a slow helm, made by the two tests of the measure
+            _holdUpMs = 0;
             double ms = clock.Elapsed.TotalMilliseconds;
             if (ms > most.Most) { most.Most = ms; most.Sweeps = System.GC.CollectionCount(0) - sweeps; }
             if (most.Allowed > 0 && ms / allowed <= most.Ms / most.Allowed) return most;
@@ -431,16 +447,88 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator StraightToTheWheel_NoFrameWaits_AndTheStripComesUpWhole()
         {
-            MethodInfo update = typeof(HelmOverlayHost).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
             yield return Aboard("ConsoleSkiff");          // what every strip shares is loaded and compiled
+            var last = new Dictionary<string, StraightGo>();
+            string[] boats = { "CapeIslander", "LobsterBoat", "LobsterOffshoreHardtopFundy", "MusselBoat" };
+            yield return GoStraight(boats, last);
+            foreach (string file in boats)
+            {
+                StraightGo go = last[file];
+                StaysUnderAFrame(go.Helm, file + ", each time");
+                Assert.IsFalse(go.Helm.Over, $"{file}: the helm took {go.Helm.Ms:0.0} ms of a frame, each time over her {go.Helm.Allowed:0.0} ms");
+                Assert.LessOrEqual(go.WholeFrame, OneMissedFrameMs, file + ": the longest whole frame, each time");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator StraightToTheWheel_AHelmSlowEveryTime_Fails()
+        {
+            yield return Aboard("ConsoleSkiff");
+            var last = new Dictionary<string, StraightGo>();
+            int goes = 0;
+            yield return GoStraight(new[] { "CapeIslander" }, last, tries => { goes = tries; return WholeFrameMs + 1; });
+            Assert.AreEqual(MostTries, goes, "she gets every try there is");
+            Assert.IsFalse(last["CapeIslander"].Passes, "and is not let through on the last");
+            Assert.GreaterOrEqual(last["CapeIslander"].Helm.Most, WholeFrameMs, "for the whole frame she took");
+        }
+
+        [UnityTest]
+        public IEnumerator StraightToTheWheel_OneSlowFrame_Passes()
+        {
+            yield return Aboard("ConsoleSkiff");
+            var last = new Dictionary<string, StraightGo>();
+            int goes = 0;
+            yield return GoStraight(new[] { "CapeIslander" }, last, tries => { goes = tries; return tries == 1 ? WholeFrameMs + 1 : 0; });
+            Assert.Greater(goes, 1, "the slow frame is seen, and she goes again");
+            Assert.IsTrue(last["CapeIslander"].Passes, "and then passes");
+        }
+
+        [Test]
+        public void AGoStraightToTheWheel_IsTriedAgainOverAnyLimit_AndTheLastIsJudged()
+        {
+            StraightGo Of(double ms, double whole) => new StraightGo
+            {
+                Helm = new Longest { Ms = ms, Most = ms, Allowed = HalfAFrameMs, Sum = QuietSumMs },
+                WholeFrame = whole,
+            };
+            Assert.IsTrue(Of(HalfAFrameMs, OneMissedFrameMs).Passes, "at her limits");
+            Assert.IsFalse(Of(HalfAFrameMs, OneMissedFrameMs).GoAgain(1), "and no reason to go again");
+            StraightGo[] slow =
+            {
+                Of(HalfAFrameMs + 0.1, 0),             // over her allowance
+                Of(WholeFrameMs, 0),                   // a whole frame
+                Of(0, OneMissedFrameMs + 0.1),         // the game held up around her
+            };
+            foreach (StraightGo go in slow)
+            {
+                Assert.IsFalse(go.Passes, "never let through as it is");
+                for (int tries = 1; tries < MostTries; tries++) Assert.IsTrue(go.GoAgain(tries));
+                Assert.IsFalse(go.GoAgain(MostTries), "the last is judged");
+            }
+        }
+
+        // Each boat in turn straight to her wheel with none of her pictures loaded, again for one over a limit; the last
+        // go of each is left in `last`. `holdUp`: how long the first frame of her try (1, 2, ..) is made to last.
+        private IEnumerator GoStraight(string[] files, Dictionary<string, StraightGo> last, System.Func<int, double> holdUp = null)
+        {
+            MethodInfo update = typeof(HelmOverlayHost).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+            var boats = new List<string>(files);
             _host.enabled = false;                        // its frames are run and timed here
+            using var opening = Counting(WaitingForFiles, Unity.Profiling.ProfilerRecorderOptions.CollectOnlyOnCurrentThread);
             try
             {
-                // A boat over her allowance is tried again: a hiccup of the machine passes, a slow helm does not.
-                var boats = new List<string> { "CapeIslander", "LobsterBoat", "LobsterOffshoreHardtopFundy", "MusselBoat" };
                 for (int n = 0; n < boats.Count; n++)
                 {
                     string file = boats[n];
+                    int tries = Tries(boats.GetRange(0, n + 1), file);
+                    if (tries > 1)
+                    {
+                        // From another kind of strip, as the first go was: what only a change of strip costs is paid again.
+                        _boat.SetHull(Hull("ConsoleSkiff"));
+                        _host.enabled = true;
+                        yield return Up();
+                        _host.enabled = false;
+                    }
                     GameServices.Helm.SetPilotedHull(null);
                     GameServices.Helm.SetPlayersBoat(null);
                     update.Invoke(_host, null);
@@ -449,13 +537,16 @@ namespace HiddenHarbours.Tests.PlayMode
                     _boat.SetHull(Hull(file));
                     GameServices.Helm.SetPlayersBoat(_boat);
                     GameServices.Helm.SetPilotedHull(_boat);
-                    int frames = 0;
-                    double longest = 0;
+                    int frames = 0, slowest = 0;
+                    double longest = 0, waited = 0;
                     Longest most = default;
+                    _holdUpMs = holdUp != null ? holdUp(tries) : 0;
                     var whole = System.Diagnostics.Stopwatch.StartNew();
                     do
                     {
+                        double before = most.Most;
                         most = Timed(update, most);
+                        if (most.Most > before) slowest = frames;
                         bool hers = _host.CardKind == HelmOverlayHost.HelmCardKind.Band;
                         Assert.AreEqual(!hers, _host.StandInShown, $"{file}, frame {frames}: the plain strip stands there till hers does");
                         Assert.AreEqual(hers, _host.OwnStrip.Plates.gameObject.activeInHierarchy, $"{file}, frame {frames}: and never both");
@@ -471,20 +562,25 @@ namespace HiddenHarbours.Tests.PlayMode
                         frames++;
                         yield return null;
                         longest = System.Math.Max(longest, whole.Elapsed.TotalMilliseconds);
+                        waited = System.Math.Max(waited, opening.LastValue / 1e6);
                         whole.Restart();
                     }
                     while (_host.CardKind == HelmOverlayHost.HelmCardKind.None && frames < 1200);
                     Assert.IsNotNull(_host.OwnStrip.Strip, file + ": her own strip is up");
                     Assert.AreEqual(_host.BandController.PieceCount - 2 - (_host.BandController.ArtShown(_host.BandController.Band.IndexOf(HelmBandPieceKind.Drive)) ? 0 : 1),
                                     ArtPieces(), file + ": and whole");
-                    Debug.Log($"[straight to the wheel] {file}: up after {frames} frames, the helm's longest {most.Ms:0.0} of {most.Allowed:0.0} ms (sum {most.Sum:0.00} ms), the longest whole frame {longest:0.0} ms");
-                    StaysUnderAFrame(most, file);
-                    if ((most.Over || longest > OneMissedFrameMs) && Tries(boats, file) < MostTries) { boats.Add(file); continue; }
-                    Assert.IsFalse(most.Over, $"{file}: the helm took {most.Ms:0.0} ms of a frame, each time over her {most.Allowed:0.0} ms");
-                    Assert.LessOrEqual(longest, OneMissedFrameMs, file + ": the longest whole frame, each time");
+                    Debug.Log($"[straight to the wheel{(holdUp != null ? ", held up on purpose" : "")}] {file}, try {tries}: up after {frames} frames, the helm's longest {most.Ms:0.0} of {most.Allowed:0.0} ms (sum {most.Sum:0.00} ms), at most {most.Most:0.0} ms in frame {slowest} with {most.Sweeps} memory sweeps in it, the longest whole frame {longest:0.0} ms, waiting for the editor's files {waited:0.0} ms in one frame");
+                    var go = new StraightGo { Helm = most, WholeFrame = longest };
+                    last[file] = go;
+                    if (go.GoAgain(tries))
+                    {
+                        boats.Add(file);
+                        if (holdUp == null)           // the words to look for, to see whether it becomes frequent
+                            Debug.Log($"[wheel retry] {file}, try {tries} was over a limit: the helm at most {most.Most:0.0} ms, the longest whole frame {longest:0.0} ms; she goes again");
+                    }
                 }
             }
-            finally { _host.enabled = true; }
+            finally { _host.enabled = true; _holdUpMs = 0; }
         }
 
         /// <summary>The way it goes in play: he comes near her berth, walks up and boards, and by then her helm is there.

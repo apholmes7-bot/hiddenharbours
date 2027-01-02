@@ -85,6 +85,10 @@ The daily gift cap's scope is still uncertain. The cooking runner's station/acto
 and machine-local presenter bindings also need verification. None is silently approved
 as shared merely because it is a singleton today.
 
+`CastActionClaim.IsClaimed` and `RopeActionClaim.IsClaimed` say whose the cast and the rope button
+are at this moment, for the one player at this machine. They are PER PLAYER and outside the patterns
+counted below. Smallest change: key both by the acting player; the host decides who has a line in hand.
+
 No editor, scene or gameplay integration run was performed for this refresh. All 43 NUnit
 fixture cases pass outside Unity, including the metadata check over 13 current runtime
 assemblies compiled with the pinned compiler and cached external dependencies. An
@@ -262,7 +266,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `lookup|App/NpcPotCrewRide.cs|NpcPotCrewRide.HoldingAnOwnLine|FindObjectsByType<BoatMooring>` (1) -- PER PLAYER -- Any held line in the world blocks the step aboard; ask whether the boarding player holds his own boat's line, so another member's rope cannot refuse him.
 - `lookup|App/PersistentHoldProxy.cs|PersistentHoldProxy.Resolve|FindAnyObjectByType<ShipHold>` (1) -- PER PLAYER -- Select the shared hull by stable hull identity or this player's boarding claim; never take an arbitrary boat.
 - `lookup|Boats/AmbientFleetPresenter.cs|AmbientFleetPresenter.EvaluateGate|FindAnyObjectByType<BoatController>` (1) -- PER PLAYER -- Select the shared hull by stable hull identity or this player's boarding claim; never take an arbitrary boat.
-- `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.CanBoard|GameServices.PlayerTransform` (1) -- PER PLAYER -- The roster check already takes the acting player's id; resolve that member's body from the same id instead of the one published player transform.
+- `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.AnswerFor|GameServices.PlayerTransform` (1) -- PER PLAYER -- The roster check already takes the acting player's id; resolve that member's body from the same id instead of the one published player transform.
 - `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.TryBoard|GameServices.PlayerTransform` (1) -- PER PLAYER -- The roster check already takes the acting player's id; resolve that member's body from the same id instead of the one published player transform.
 - `service-use|Art/BoatSpotlight.cs|BoatSpotlight.PlayerSwitchesThisBeam|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Art/WalkerLights.cs|WalkerLights.BoatSpotlightAnswersTheKey|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
@@ -694,7 +698,6 @@ The stacks of a save stand in the world and are counted against the one pot lock
 - `lookup|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.FindTrap|FindFirstObjectByType<PlacedTrapService>` (1) -- SHARED -- Finds the trap registry service to read a trap's art and mass; resolve it from the region when two regions are live.
 - `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.BoardingRung|GameServices.Hands` (2) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.SetDown|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
-- `service-use|Fishing/AnothersDeckCastRefusal.cs|AnothersDeckCastRefusal.Tick|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Fishing/PlacedTrapService.cs|PlacedTrapService.IsInThisWater|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Fishing/PlacedTrapService.cs|PlacedTrapService.ReturnPotsOutOfTheWater|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Fishing/PlacedTrapService.cs|PlacedTrapService.TickSpots|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.

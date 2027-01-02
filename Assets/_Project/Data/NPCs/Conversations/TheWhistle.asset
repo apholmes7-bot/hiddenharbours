@@ -27,10 +27,10 @@ MonoBehaviour:
     Text: 'No. My hands thought there was.'
     Voice: {fileID: 0}
   RegionId: region.st_peters
-  StationId: station.st_peters.wharf_stage_c
-  RadiusMetres: 5.5
-  EarliestHour: 10.5833
-  LatestHour: 14.75
+  StationId: station.st_peters.wharf_stage_b
+  RadiusMetres: 3
+  EarliestHour: 13
+  LatestHour: 14.7
   When:
     Days: 0
     Seasons: 0

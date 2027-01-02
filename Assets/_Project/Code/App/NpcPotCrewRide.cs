@@ -4,6 +4,7 @@ using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.Player;
+using HiddenHarbours.World;
 
 namespace HiddenHarbours.App
 {
@@ -128,16 +129,34 @@ namespace HiddenHarbours.App
         private IControlIntentSource<DeckIntents> WalkInput => _input ??= new DeviceDeckIntentSource();
 
         /// <summary>
-        /// True when he may step aboard <paramref name="defId"/>'s boat now: he is ashore, he is signed on to
-        /// her owner, and she lies at her berth. Distance is the interact verb's business (the offer's reach).
+        /// True when he may step aboard <paramref name="defId"/>'s boat now: he is ashore and <see cref="Boarding"/>
+        /// says yes. Distance is the interact verb's business (the offer's reach).
         /// </summary>
         public bool CanBoard(string defId)
         {
-            if (_phase != Phase.Ashore || _boats == null || GameServices.PlayerTransform == null) return false;
-            if (!_boats.TryGetBoat(defId, out NpcPotDayDef def, out MooredBoat _, out NpcPotBoatPose pose)) return false;
-            if (!NpcPotCrewRules.MayBoard(pose.Stage)) return false;
-            ICrewAboard crew = GameServices.CrewAboard;
-            return crew != null && NpcPotCrewRules.IsSignedOn(crew.Aboard(def.OwnerId), _actingPlayerId);
+            return AnswerFor(defId) == BoardingAnswer.Yes;
+        }
+
+        /// <summary>What he hears if he asks to come aboard <paramref name="defId"/>'s boat now.</summary>
+        public BoardingAnswer AnswerFor(string defId)
+        {
+            if (_phase != Phase.Ashore || _boats == null || GameServices.PlayerTransform == null) return BoardingAnswer.NotAtBerth;
+            if (!_boats.TryGetBoat(defId, out NpcPotDayDef def, out MooredBoat _, out NpcPotBoatPose pose)) return BoardingAnswer.NotAtBerth;
+            double leaves = LeavesBerth(defId, out bool forWork);
+            return Boarding.Ask(new BoardingAsk(def.OwnerId, def.PersonId, NpcPotCrewRules.MayBoard(pose.Stage),
+                                                GameMinutes(leaves - Now), forWork), _actingPlayerId);
+        }
+
+        /// <summary>The press at her ladder: aboard, or her skipper's one line why not.</summary>
+        private void AskAboard(string defId)
+        {
+            BoardingAnswer answer = AnswerFor(defId);
+            if (answer == BoardingAnswer.Yes) { TryBoard(defId); return; }
+            string line = Boarding.LineFor(answer);
+            if (line == null || _refusalRest > 0f) return;
+            _refusalRest = Boarding.Rules.RefusalRestSeconds;
+            _boats.TryGetBoat(defId, out NpcPotDayDef def, out MooredBoat hull, out _);
+            Say(def, hull, line);
         }
 
         /// <summary>
@@ -217,11 +236,14 @@ namespace HiddenHarbours.App
 
         private void Update()
         {
+            if (_refusalRest > 0f) _refusalRest -= Time.unscaledDeltaTime;
             if (_phase == Phase.Ashore) return;
             if (_hull == null || _player == null) { Drop("her scene went down with him aboard"); return; }
             if (!_boats.TryGetBoat(_defId, out _, out _, out _)) { Drop("her day stopped with him aboard"); return; }
 
             KeepThePlayerHeld();
+            MindHerDeparture();
+            if (_phase == Phase.Ashore) return;
 
             if (_phase == Phase.Aboard)
             {
@@ -279,6 +301,85 @@ namespace HiddenHarbours.App
                     break;
                 }
             }
+        }
+
+        // ---- she leaves with her crew and nobody else -----------------------------------------------
+
+        private double _leaves = double.PositiveInfinity;   // when she next leaves her berth, as read while he is aboard
+        private bool _leavesForWork, _hisTrip, _told, _called;
+        private float _refusalRest;
+
+        private static double Now => GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0;
+
+        private static double GameMinutes(double seconds) => seconds / (GameServices.SecondsPerDay / 1440.0);
+
+        private double LeavesBerth(string defId, out bool forWork)
+        {
+            forWork = false;
+            NpcPotDay today = _boats.TodayOf(defId);
+            return today != null ? today.NextLeavesBerth(Now, out forWork) : double.PositiveInfinity;
+        }
+
+        /// <summary>Whoever is aboard and not of her crew is told in time, walked ashore before she leaves, and
+        /// stood on the quay at once if that did not finish: a blocked way, a slept night, a loaded clock. She
+        /// leaves by the clock and never waits for it.</summary>
+        private void MindHerDeparture()
+        {
+            _boats.TryGetBoat(_defId, out _, out _, out NpcPotBoatPose pose);
+            bool sails = Boarding.SailsWithHer(_def.OwnerId, _actingPlayerId);
+            double next = LeavesBerth(_defId, out bool forWork);
+            if (pose.Stage != NpcPotBoatStage.AtBerth || Now >= _leaves)
+            {
+                bool atWork = pose.Stage != NpcPotBoatStage.AtMooring && pose.Stage != NpcPotBoatStage.Harbour;
+                if (Now >= _leaves) _hisTrip = sails && _leavesForWork;
+                if (!atWork || !(sails || _hisTrip)) { PutAshoreAtOnce(); return; }
+            }
+            if (next != _leaves) { _leaves = next; _leavesForWork = forWork; _told = _called = false; }
+            if (pose.Stage != NpcPotBoatStage.AtBerth || (sails && forWork)) return;
+
+            BoardingRulesDef rules = Boarding.Rules;
+            double left = GameMinutes(next - Now);
+            if (_phase != Phase.Aboard) return;
+            if (!_told && left <= rules.ClosesGameMinutes) { _told = true; Say(_def, _hull, rules.HopOff); }
+            if (_called || left > rules.AshoreGameMinutes) return;
+            _called = true;
+            EventBus.Publish(new CalledAshore());
+            InteractChooser.Cancel();
+            if (!TryGetLanding(out Vector2 landing) || !QuaySpot.IsGood(landing, landing, _player) || !TryStepAshore()) PutAshoreAtOnce();
+        }
+
+        private void PutAshoreAtOnce()
+        {
+            if (!_called) { EventBus.Publish(new CalledAshore()); InteractChooser.Cancel(); }
+            if (!TryGetLanding(out Vector2 landing)) landing = _player.position;
+            QuaySpot.TryFind(landing, Boarding.Rules.SearchMetres, at => QuaySpot.IsGood(at, landing, _player), out Vector2 spot);
+            EventBus.Publish(new PlaceCut());
+            Transform player = _player;
+            player.position = new Vector3(spot.x, spot.y, player.position.z);
+            if (_body != null) _body.position = spot;
+            ReleaseThePlayer();
+        }
+
+        /// <summary>What he set down on her deck comes off with him, each to the next free spot: never lost to her trip.</summary>
+        private static void BringHisThings(GameObject hull, Transform player)
+        {
+            var deck = hull.GetComponent<DeckSetDownHost>();
+            var hands = player.GetComponentInParent<CarryHands>();
+            if (deck == null || hands == null) return;
+            Vector2 feet = player.position;
+            while (deck.LastSetDown is { } thing && deck.TryTakeBack(thing, out Transform home))
+            {
+                QuaySpot.TryFind(feet, Boarding.Rules.SearchMetres, at => at != feet && QuaySpot.IsGood(at, feet, null), out Vector2 spot);
+                hands.LayAshore(thing, home, spot);
+            }
+        }
+
+        private void Say(NpcPotDayDef def, MooredBoat hull, string line)
+        {
+            Transform who = _boats.SkipperFigure(def.Id);
+            EventBus.Publish(new AmbientSpeechRequested(AmbientSpeechId.Next(), who != null ? who : hull.transform,
+                new Vector3(0f, Interactable.DefaultBubbleHeightMetres, 0f), def.PersonId,
+                hull.Owner != null ? hull.Owner.DisplayName : null, line, null, AmbientSpeechKind.NpcToNpc));
         }
 
         // ---- holding him ----------------------------------------------------------------------------
@@ -344,6 +445,9 @@ namespace HiddenHarbours.App
         private void ReleaseThePlayer()
         {
             _crewCrossing.End(false);
+            if (_hull != null && _player != null) BringHisThings(_hull.gameObject, _player);
+            _leaves = double.PositiveInfinity;
+            _leavesForWork = _hisTrip = _told = _called = false;
             if (_playerWalk != null) _playerWalk.enabled = true;
             if (_body != null) _body.simulated = _bodyWasSimulated;
             if (_figure != null) _figure.Release();
@@ -468,7 +572,7 @@ namespace HiddenHarbours.App
 
         internal Vector2 PlayerPosition => _player != null ? (Vector2)_player.position : Vector2.zero;
 
-        /// <summary><i>Step aboard</i> on one skipper's boat, for a hand signed on to her.</summary>
+        /// <summary><i>Step aboard</i> on one skipper's boat; whoever may not is told so.</summary>
         private sealed class StepAboardOffer : IInteractable, IMultiActionInteractable
         {
             private readonly NpcPotCrewRide _ride;
@@ -492,11 +596,12 @@ namespace HiddenHarbours.App
             public string VerbLabel => "Step aboard";
             public Vector2 WorldPosition => _atLadder ? _ladderTop : _ride.HullPositionOf(DefId);
             public float ReachMeters { get; }
-            public int Priority => BoardingRung;
+            // Not his to board: the press still gets an answer, but only when nothing else in reach wants it.
+            public int Priority => _ride.CanBoard(DefId) ? BoardingRung : InteractPriority.LastResort;
             public InteractContext Contexts => InteractContext.OnFoot;
             public bool RequiresFacing => false;
-            public bool IsAvailable => _ride != null && _ride.CanBoard(DefId);
-            public void Interact(in InteractActor actor) { if (_ride != null) _ride.TryBoard(DefId); }
+            public bool IsAvailable => _ride != null && _ride.AnswerFor(DefId) != BoardingAnswer.NotAtBerth;
+            public void Interact(in InteractActor actor) { if (_ride != null) _ride.AskAboard(DefId); }
             public int ActionCount => 1 + SetDownCount;
             public string ActionLabel(int index) => index == 0 ? VerbLabel : SetDown(index - 1)?.VerbLabel;
             public bool ActionAvailable(int index) => index == 0 || SetDown(index - 1) != null;

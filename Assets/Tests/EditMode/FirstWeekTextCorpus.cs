@@ -120,6 +120,8 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
 
+            foreach (var boarding in All<BoardingRulesDef>()) corpus.AddAsset(boarding, "Story gate");
+
             foreach (var ferry in All<DemoFerryDef>())
                 if (corpus.InsideIds.Contains(ferry.RegionId)) corpus.AddAsset(ferry, "Story gate");
 

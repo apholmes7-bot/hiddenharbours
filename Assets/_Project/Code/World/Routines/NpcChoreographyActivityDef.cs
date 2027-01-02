@@ -122,6 +122,16 @@ namespace HiddenHarbours.World
 
         [Tooltip("On: carried in both hands, between them. Off: in her right hand.")]
         public bool BothHands;
+
+        [Tooltip("On: it stands at At all day, whether she is there or not (a work table, a barrel). Steps may still fill it.")]
+        public bool Stays;
+
+        [Tooltip("How far above the ground it rests where it is set down (metres): a fish on the table. Its place on the " +
+                 "ground still decides what it is drawn in front of.")]
+        [Min(0f)] public float RestsAboveGroundMetres;
+
+        [Tooltip("The ground it takes up (metres across, metres deep), which nobody walks through. Only for a thing that Stays. Zero = none.")]
+        public Vector2 SolidMetres;
     }
 
     /// <summary>

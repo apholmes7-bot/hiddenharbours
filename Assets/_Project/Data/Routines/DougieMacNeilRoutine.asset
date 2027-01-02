@@ -49,6 +49,28 @@ MonoBehaviour:
     Doing: {fileID: 0}
     ArriveByStartHour: 0
     EarlyMinutes: 0
+  - StartHour: 13
+    StationId: station.st_peters.wharf_stage_b
+    Activity: 1
+    Why: along to Theresa at her table
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
+  - StartHour: 14.75
+    StationId: station.st_peters.wharf_stage_c
+    Activity: 1
+    Why: back to his own end of the stage
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 15.75
     StationId: station.st_peters.harbour_dooryard_a
     Activity: 0
@@ -116,6 +138,28 @@ MonoBehaviour:
       StationId: station.st_peters.wharf_stage_c
       Activity: 1
       Why: down the island to the wharf stage, his dinner eaten on the stage
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 13
+      StationId: station.st_peters.wharf_stage_b
+      Activity: 1
+      Why: along to Theresa at her table
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 14.75
+      StationId: station.st_peters.wharf_stage_c
+      Activity: 1
+      Why: back to his own end of the stage
       Uninterruptible: 0
       RegionId: 
       CrossingCarrierId: 

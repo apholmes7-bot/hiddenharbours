@@ -70,6 +70,7 @@ namespace HiddenHarbours.UI
             if (_subscribed) return;
             SceneManager.activeSceneChanged += OnActiveSceneChanged;
             EventBus.Subscribe<RegionTravelCover>(OnTravelCover);
+            EventBus.Subscribe<PlaceCut>(OnPlaceCut);
             _subscribed = true;
         }
 
@@ -78,6 +79,7 @@ namespace HiddenHarbours.UI
             if (!_subscribed) return;
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
             EventBus.Unsubscribe<RegionTravelCover>(OnTravelCover);
+            EventBus.Unsubscribe<PlaceCut>(OnPlaceCut);
             _subscribed = false;
         }
 
@@ -119,6 +121,15 @@ namespace HiddenHarbours.UI
             // more black wins, and the seam's own ramp always ends at 0, so it can never stick either.
             alpha = Mathf.Max(alpha, Mathf.Clamp01(GameServices.SeamCoverAlpha));
             if (alpha != _applied) Apply(alpha);
+        }
+
+        // Somebody is stood in another place in the same region: black this frame, then the same short fade.
+        private void OnPlaceCut(PlaceCut _)
+        {
+            _elapsed = 0f;
+            _fading = true;
+            ShowCaption(null);
+            Apply(1f);
         }
 
         private void OnTravelCover(RegionTravelCover cover)

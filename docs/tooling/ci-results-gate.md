@@ -5,13 +5,13 @@ Its discovery `testcasecount` can still be positive. The workflow therefore gate
 **every** result file with `tools/ci/results.py`, even after a failed step:
 
 ```sh
-python3 tools/ci/results.py artifacts/editmode-results.xml
+python3 tools/ci/results.py artifacts/editmode-a-results.xml
 ```
 
-Each of the three test jobs does this for its own report. The last job, `EditMode + PlayMode tests`,
-reads all three again with `tools/ci/playmode_halves.py gate`. It also needs all three jobs to have
-succeeded, one passed test in each report, and every PlayMode class the assemblies hold to have run,
-whole, in exactly one half. See [the PlayMode halves](playmode-time-budget.md#the-two-halves).
+Each of the four test jobs does this for its own report. The last job, `EditMode + PlayMode tests`,
+reads all four again with `tools/ci/playmode_halves.py gate`. It also needs all four jobs to have
+succeeded, one passed test in each report, and every class the assemblies hold to have run,
+whole, in exactly one half of its suite. See [the halves](playmode-time-budget.md#the-two-halves).
 
 Use the same command after a local filtered run, passing that run's results file.
 The Unity exit code alone remains insufficient evidence. This gate does not alter

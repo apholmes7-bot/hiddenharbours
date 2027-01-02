@@ -386,6 +386,7 @@ namespace HiddenHarbours.World
         private void OnEnable()
         {
             EventBus.Subscribe<NotebookRequested>(OnRequested);
+            EventBus.Subscribe<CalledAshore>(OnCalledAshore);
             // The purse is only drawn while the book is open, but the balance has to be RIGHT the
             // moment it opens — including after a sale made while it was shut, which is the ordinary
             // case. So the money is followed all the time and only lettered when there is a page.
@@ -399,6 +400,7 @@ namespace HiddenHarbours.World
         private void OnDisable()
         {
             EventBus.Unsubscribe<NotebookRequested>(OnRequested);
+            EventBus.Unsubscribe<CalledAshore>(OnCalledAshore);
             EventBus.Unsubscribe<MoneyChanged>(OnMoneyChanged);
             EventBus.Unsubscribe<CatchSold>(OnCatchSold);
             EventBus.Unsubscribe<CatchLanded>(OnCatchLanded);
@@ -457,6 +459,8 @@ namespace HiddenHarbours.World
             Rebuild();
             EventBus.Publish(new NotebookShown(true));   // the cover, heard (Audio); presentation only
         }
+
+        private void OnCalledAshore(CalledAshore _) => Close();
 
         /// <summary>
         /// Shut the book. <b>The one close path</b>, taken by Esc, by the interact verb, by the pause

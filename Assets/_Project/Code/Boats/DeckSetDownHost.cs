@@ -80,6 +80,9 @@ namespace HiddenHarbours.Boats
         /// <inheritdoc/>
         public int Count => _entries.Count;
 
+        /// <summary>The thing set down on her last, or null on a clear deck. Her own container is not one.</summary>
+        public ICarriable LastSetDown => _entries.Count > 0 ? _entries[_entries.Count - 1].Item : null;
+
         /// <summary>How many things drew un-occluded on the last frame because the hull refused a position.
         /// For tests and tooling.</summary>
         public int RefusedClaims { get; private set; }

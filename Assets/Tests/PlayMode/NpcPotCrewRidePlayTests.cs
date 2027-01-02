@@ -80,11 +80,16 @@ namespace HiddenHarbours.Tests.PlayMode
         Transform _player;
         Rigidbody2D _body;
         bool _autoBindWas;
+        readonly List<string> _lines = new();
+        void OnSpeech(AmbientSpeechRequested e) => _lines.Add(e.Line);
 
         [SetUp]
         public void SetUp()
         {
             GameServices.Reset();
+            Boarding.Reset();
+            _lines.Clear();
+            EventBus.Subscribe<AmbientSpeechRequested>(OnSpeech);
             _clock = new SetClock { T = WorkedDay * Day + 5.0 };
             GameServices.Environment = new Sea();
             GameServices.Clock = _clock;
@@ -155,6 +160,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (o != null) Object.Destroy(o);
             _spawned.Clear();
             NpcPotBoats.AutoBind = _autoBindWas;
+            EventBus.Unsubscribe<AmbientSpeechRequested>(OnSpeech);
+            Boarding.Reset();
             GameServices.Reset();
         }
 
@@ -427,6 +434,138 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsFalse(rider.IsCarried || rider.IsDrawing, "set down: the rider is dark");
             Assert.IsTrue(body.enabled, "and his body draws again");
             Assert.AreEqual(-1, rider.DeckOccupantSlot, "and her deck slot is given back");
+        }
+
+        [UnityTest]
+        public IEnumerator AStranger_IsToldOnce_AndStaysOnTheWharf()
+        {
+            Begin();
+            yield return At(_today.DayStartSeconds + 5.0);
+            IInteractable offer = Offer(NpcPotCrewRide.StepAboardIdPrefix + _def.Id);
+            Assert.IsTrue(offer.IsAvailable, "he can ask");
+            Assert.AreEqual(InteractPriority.LastResort, offer.Priority, "and it takes no press from anything else");
+            offer.Interact(default);
+            offer.Interact(default);
+            yield return null;
+            Assert.IsFalse(_ride.IsRiding);
+            CollectionAssert.AreEqual(new[] { Boarding.Rules.NotFriends }, _lines, "one line, once");
+        }
+
+        [UnityTest]
+        public IEnumerator AVisitor_IsTold_WalkedAshoreBeforeSheLeaves_AndSheLeavesOnTime()
+        {
+            yield return VisitHer();
+            double minute = Day / 1440.0;
+            yield return At(_today.DepartSeconds - 31.0 * minute);
+            CollectionAssert.IsEmpty(_lines, "not yet");
+            yield return At(_today.DepartSeconds - 29.0 * minute);
+            CollectionAssert.AreEqual(new[] { Boarding.Rules.HopOff }, _lines);
+            Assert.IsTrue(_ride.IsAboard && _ride.CanStepAshore, "he may still go himself");
+
+            int called = 0, cuts = 0;
+            System.Action<CalledAshore> onCall = _ => called++;
+            System.Action<PlaceCut> onCut = _ => cuts++;
+            EventBus.Subscribe(onCall);
+            EventBus.Subscribe(onCut);
+            _clock.T = _today.DepartSeconds - 9.9 * minute;
+            yield return Until(() => !_ride.IsRiding, "he is walked ashore");
+            EventBus.Unsubscribe(onCall);
+            EventBus.Unsubscribe(onCut);
+            Assert.AreEqual(1, called, "his line comes in and his talk closes, once");
+            Assert.AreEqual(_hasGoodLanding ? 0 : 1, cuts);
+            AssertOnTheWharf();
+
+            double passage = _today.DepartSeconds + 30.0;
+            yield return At(passage);
+            AssertOnHerTrack(passage, "as if he had never been aboard");
+            Assert.IsFalse(_ride.IsRiding);
+            Assert.AreEqual(1, _lines.Count, "said once");
+        }
+
+        [UnityTest]
+        public IEnumerator AVisitor_OverASkippedMorning_StandsOnTheWharf_AndNotAtSea()
+        {
+            yield return VisitHer();
+            int cuts = 0;
+            System.Action<PlaceCut> onCut = _ => cuts++;
+            EventBus.Subscribe(onCut);
+            yield return At(_today.DepartSeconds + 60.0);
+            EventBus.Unsubscribe(onCut);
+            Assert.IsFalse(_ride.IsRiding);
+            Assert.AreEqual(1, cuts, "the screen is covered for it");
+            AssertOnTheWharf();
+        }
+
+        [UnityTest]
+        public IEnumerator WhatHeSetDownOnHer_ComesAshoreWithHim()
+        {
+            yield return VisitHer();
+            var thing = new GameObject("Bucket (test)").AddComponent<Thing>();
+            _spawned.Add(thing.gameObject);
+            var deck = DeckSetDownHost.EnsureOn(_hull.gameObject);
+            _player.gameObject.AddComponent<HiddenHarbours.Player.CarryHands>();
+            Vector2 stand = _ride.DeckLocalPosition;
+            deck.CanPlace(new Vector3(stand.x, stand.y, 0f), out Vector3 spot);
+            deck.Restore(thing, spot, 0f, null);
+            Assert.IsTrue(deck.Holds(thing), "it lies on her");
+
+            yield return At(_today.DepartSeconds + 60.0);
+            Assert.AreEqual(0, deck.Count, "nothing of his went with her");
+            Assert.IsTrue(thing.Placed);
+            Assert.That(Vector2.Distance(thing.transform.position, _player.position), Is.LessThan(1.5f), "it lies beside him");
+        }
+
+        sealed class Thing : MonoBehaviour, IDeckSetDownItem
+        {
+            public bool Placed;
+            public string DefId => "test.bucket";
+            public bool IsCarriable => true;
+            public Transform Transform => transform;
+            public int BakedFacings => 1;
+            public SpriteRenderer DeckRenderer => null;
+            public void ShowFacing(int facingIndex) { }
+            public void RideSortingBand(int sortingLayerId, int sortingOrder) { }
+            public void OnLifted(ICarrier carrier) { }
+            public void OnPlaced() => Placed = true;
+            public void OnSetDownOnDeck(IDeckSetDown deck) { }
+            public void ShowDeckHeading(float compassDegrees) { }
+        }
+
+        bool _hasGoodLanding;
+
+        void Begin()
+        {
+            _boats.Unbind(_def.Id);
+            Assert.IsTrue(_boats.TryBind(_def, _hull));
+        }
+
+        /// <summary>A guest who is not to sail: aboard her at the berth, long before she leaves. On a quay, not over
+        /// the fixture's flat bed.</summary>
+        IEnumerator VisitHer()
+        {
+            GameServices.TidalTerrain = new Quay { Edge = _def.LandingRoute[0].y - 0.5f };
+            Begin();
+            Boarding.Invite(_def.OwnerId, PlayerId, sailsToo: false);
+            yield return At(_today.DayStartSeconds + 5.0);
+            EnsureDeck();
+            _hasGoodLanding = QuaySpot.IsGood(_def.LandingRoute[0], _def.LandingRoute[0], _player);
+            Assert.IsTrue(_hasGoodLanding, "her landing is dry and free");
+            Assert.IsTrue(_ride.TryBoard(_def.Id), $"he may board: {_ride.AnswerFor(_def.Id)}");
+            yield return Until(() => _ride.IsAboard, "the hop aboard lands");
+            _lines.Clear();
+        }
+
+        sealed class Quay : ITidalTerrain
+        {
+            public float Edge;
+            public float ElevationAt(Vector2 p) => p.y >= Edge ? 3f : BedElevation;
+        }
+
+        void AssertOnTheWharf()
+        {
+            Assert.That(StandableSurfaces.OnFootDepthNow(_player.position), Is.LessThanOrEqualTo(0f), "on dry planks");
+            Assert.That(Vector2.Distance(_player.position, _def.LandingRoute[0]), Is.LessThan(0.05f), "her own landing");
+            Assert.IsTrue(_body.simulated, "his body is his own again");
         }
 
         [UnityTest]

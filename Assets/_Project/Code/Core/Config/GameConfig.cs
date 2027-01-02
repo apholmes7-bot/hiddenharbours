@@ -1014,6 +1014,9 @@ namespace HiddenHarbours.Core
                  "a line on a falling tide hangs the boat and the loop surrenders (no damage — coil and " +
                  "try again). Every dial is here so the feel is tuned without code.")]
         public MooringLineSettings MooringLine = MooringLineSettings.Default;
+        [Tooltip("Bow, stern and spring: which cleats a boat's lines go to, how she lies on them, and how somebody " +
+                 "aboard walks out and throws them.")]
+        public DockLineSettings DockLines = DockLineSettings.Default;
 
         [Header("Ladder boarding (the tide-gap climb — when a step aboard becomes a climb down)")]
         [Tooltip("How the fisher gets aboard when the tide has dropped the boat below the wharf: the GAP " +

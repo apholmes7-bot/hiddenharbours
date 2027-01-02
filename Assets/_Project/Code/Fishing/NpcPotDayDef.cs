@@ -25,6 +25,10 @@ namespace HiddenHarbours.Fishing
         [Tooltip("The BoatOwnerDef id (owner.*) whose moored boat works this day.")]
         public string OwnerId = "";
 
+        [Tooltip("The skipper's own id (npc.*), as people know each other: a friend of hers may step aboard. Empty = " +
+                 "nobody he can befriend yet, so only her hands and her guests come aboard.")]
+        public string PersonId = "";
+
         [Tooltip("The region scene this boat works from. The day runs only while that scene is loaded.")]
         public string RegionSceneName = "NineMileCreek";
 

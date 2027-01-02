@@ -156,6 +156,7 @@ namespace HiddenHarbours.Boats
             var kb = Keyboard.current;
             if (!(kb != null && kb[_anchorKey].wasPressedThisFrame) && !PadInput.Pressed(PadAct.Rope)) return;
 
+            if (RopeActionClaim.IsClaimed) return;      // he is at a cleat: the press is for her line
             EnsureRefs();
             if (_anchor != null) _anchor.Toggle();
         }

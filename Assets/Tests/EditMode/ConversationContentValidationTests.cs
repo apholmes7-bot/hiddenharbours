@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.App.Editor;
+using HiddenHarbours.Core;
 using HiddenHarbours.World;
 
 namespace HiddenHarbours.Tests.EditMode
@@ -194,19 +195,27 @@ namespace HiddenHarbours.Tests.EditMode
                         $"{path}: '{d.Id}' casts {npc.DisplayName} ({npc.Id}), who has no RoutineDef — " +
                         "somebody with no day is never anywhere, so the exchange could never fire");
 
-                    float[] hours = routine.Entries.Select(e => e.StartHour).ToArray();
-                    int atStart = RoutineSchedule.BlockIndexAt(d.EarliestHour, hours);
-                    int atEnd = RoutineSchedule.BlockIndexAt(d.LatestHour, hours);
+                    // Every day list of hers: the usual one, and each weekday that has its own (the day a place is shut).
+                    foreach (RoutineEntry[] day in new[] { routine.Entries }.Concat((routine.WeeklyDays ??
+                                 System.Array.Empty<RoutineWeeklyDay>()).Where(w => MayRunOn(d, w.Weekday)).Select(w => w.Entries)))
+                    {
+                        float[] hours = day.Select(e => e.StartHour).ToArray();
+                        int atStart = RoutineSchedule.BlockIndexAt(d.EarliestHour, hours);
+                        int atEnd = RoutineSchedule.BlockIndexAt(d.LatestHour, hours);
 
-                    Assert.That(atEnd, Is.EqualTo(atStart),
-                        $"{path}: '{d.Id}' runs {d.EarliestHour:0.##}–{d.LatestHour:0.##}, but " +
-                        $"{npc.DisplayName} changes station inside it — she is at " +
-                        $"'{routine.Entries[atStart].StationId}' at the start and heading for " +
-                        $"'{routine.Entries[atEnd].StationId}' by the end. Narrow the window, or re-aim " +
-                        "the exchange at the block she is actually standing in.");
+                        Assert.That(atEnd, Is.EqualTo(atStart),
+                            $"{path}: '{d.Id}' runs {d.EarliestHour:0.##}–{d.LatestHour:0.##}, but " +
+                            $"{npc.DisplayName} changes station inside it — she is at " +
+                            $"'{day[atStart].StationId}' at the start and heading for " +
+                            $"'{day[atEnd].StationId}' by the end. Narrow the window, or re-aim " +
+                            "the exchange at the block she is actually standing in.");
+                    }
                 }
             }
         }
+
+        static bool MayRunOn(ConversationDef d, Weekday day) =>
+            d.When.Days == 0 || ((int)d.When.Days & (1 << (int)day)) != 0;
 
         /// <summary>
         /// The other half of the same worry, stated as a fact a reader can check: which block each
