@@ -13,6 +13,8 @@ Source: `docs/art/rigs/shop-maker-1/`. Sizes, pivots and squares: its `manifest.
 8. When a guest sits down, change the table to `bare` and draw its chairs by themselves.
 9. Swap the shop from `let` to `clean` when the player opens it. Only `clean` has a `_night` picture.
 10. Write the name on the four corners of `outsideAt.board`.
+11. Goods: offer only the kinds in `goodsGroups`. `aside` is kept for later; do not import it.
+12. The work in the shop needs the squares named under `work` in `data/rules.json`: behind the till, a bare counter beside it, the way to every shelf.
 
 ## To check on the game's side
 

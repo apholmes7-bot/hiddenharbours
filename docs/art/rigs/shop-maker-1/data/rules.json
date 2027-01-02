@@ -17,9 +17,17 @@
     "through-chairs": "the only way leads past chairs, one person at a time. Guests wait, and look impatient",
     "no-queue": "the second square before the till is taken. The queue has no place inside",
     "no-free-side": "all sides of a table, a barrel or a bin are taken. Nobody can serve there, the chairs stay empty",
+    "cannot-carry": "no way from behind the till to a shelf with goods: the player cannot bring them with full hands. A flap counts as a way, a gap between chairs does not",
     "guests-behind-counter": "guests can walk round behind the till. Put a flap in the gap"
   },
   "wide": { "1": "one square all the way: enough to walk", "2": "two squares from the door to the till: two people pass in comfort. Never a fault, only a little quicker" },
+  "work": {
+    "about": "Serving, weighing, packing, sorting and carrying are the game's own. These are the squares a layout keeps for them; judge() returns them as work.",
+    "stand": "the square behind the till is free and can be reached",
+    "pack": "a piece of counter beside the till with no goods on it, for the scale and the parcel",
+    "carry": "every piece with goods has a free square that can be reached from behind the till, one square wide all the way, and never past chairs",
+    "two": "two squares side by side behind the counter: one person packs, another passes"
+  },
   "queue": { "before": "shop.till", "squares": [[0, 1], [0, 2]], "named": "[along, side] from the till's square" },
-  "moods": { "guest-cannot-reach": "idle, then walks out", "through-chairs": "impatientStanding", "no-queue": "impatientStanding, outside the door", "no-free-side": "waitSeated, then impatientSeated", "fine": "happySeated, happyStanding" }
+  "moods": { "guest-cannot-reach": "idle, then walks out", "through-chairs": "impatientStanding", "no-queue": "impatientStanding, outside the door", "no-free-side": "waitSeated, then impatientSeated", "cannot-carry": "the shelf stays as empty as it is", "fine": "happySeated, happyStanding" }
 }

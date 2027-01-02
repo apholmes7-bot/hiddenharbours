@@ -16,8 +16,15 @@ Each region is one row of data: its walls, roof, colours and the size most at ho
 Nine Mile Creek has brick behind a board front, Cumberland is painted bright, Finnigan's Landing is tall and brick, New Scotland dark and steep.
 Every region can have all three sizes, and the player can change the colours, the awning and the name.
 
+## What a shop sells
+
+Only things a player uses: food, kitchen, fishing, hardware, home, clothes, second-hand. No books, flowers, medicine or wine for now.
+Each group has a full, a half empty and an empty shelf, and a sample shop. The list is in the kit's README.
+The player can stand behind the counter, pack beside the till, and walk from every shelf to the till with full hands.
+
 ## Settled by the director
 
+- The seven groups of goods, and nothing else yet. What was drawn before and is not on the list is kept aside (2027-01-02).
 - The editor is what the player uses in the game to change layouts (2027-01-01).
 - The art is made now, for all regions; shops the player fits out come into the game after the demo (2027-01-01).
 - This side makes everything the editor shows and knows. The code is joined on the game's side (2027-01-01).
