@@ -83,18 +83,24 @@ namespace HiddenHarbours.Tools.RigBaking
         public static void Render(IRigScriptHost host, CliffFaceStyleDef style, string aspect, string slope,
                                   out int w, out int h)
         {
-            string rock = style.Rock;
+            RenderWithPainter(host, style.Rock, aspect, slope, Mathf.Clamp(style.TexelPixels, 1, 2),
+                style.OptionsJson(), ResultGlobal);
+            w = (int)host.EvaluateNumber($"{ResultGlobal}.W");
+            h = (int)host.EvaluateNumber($"{ResultGlobal}.H");
+            CliffBaker.AssertFaceCanvas(style.Rock, aspect, slope, w, h);
+        }
+
+        internal static void RenderWithPainter(IRigScriptHost host, string rock, string aspect, string slope,
+                                               int scale, string options, string result)
+        {
             // ONE script: the painter swapped in, face then channels (channels() reads the batter face() set),
             // and the rock's own painter put back whatever happens.
             host.Execute(
                 $"(function(){{ var d = {PG}.DEF['{rock}'], keep = d.paint; " +
-                $"d.paint = PxCliffCoursed.painter({style.OptionsJson()}); " +
-                $"try {{ var b = {PG}.face('{rock}', '{aspect}', {CliffCatalog.BaseStep}, {{slope: '{slope}', z: {Mathf.Clamp(style.TexelPixels, 1, 2)}}}); " +
-                $"b.__ch = {PG}.channels(b, {{index: true}}); globalThis.{ResultGlobal} = b; }} " +
+                $"d.paint = PxCliffCoursed.painter({options}); " +
+                $"try {{ var b = {PG}.face('{rock}', '{aspect}', {CliffCatalog.BaseStep}, {{slope: '{slope}', z: {scale}}}); " +
+                $"b.__ch = {PG}.channels(b, {{index: true}}); globalThis.{result} = b; }} " +
                 $"finally {{ d.paint = keep; }} }})();");
-            w = (int)host.EvaluateNumber($"{ResultGlobal}.W");
-            h = (int)host.EvaluateNumber($"{ResultGlobal}.H");
-            CliffBaker.AssertFaceCanvas(rock, aspect, slope, w, h);
         }
 
         /// <summary>One channel of the last render, top row first.</summary>

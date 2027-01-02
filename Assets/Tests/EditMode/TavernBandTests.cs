@@ -93,7 +93,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(before.Activity, Is.Not.EqualTo(RoutineActivity.Work),
                             who + " is not pulled off a job: the block before is " + before.StationId);
                 Assert.That(before.Uninterruptible, Is.False, who);
-                Assert.That(e.Any(x => x.Doing is NpcBarKeeperActivityDef), Is.False, who + " keeps a bar");
+                Assert.That(e.Any(x => x.Doing is NpcBarKeeperActivityDef && StPetersRoutines.TavernStationIds.Contains(x.StationId)), Is.False, who + " keeps a bar");
 
                 // Grown: the villager's outfit is worn over a grown body, never the boy's or the girl's.
                 string id = r.Npc != null ? r.Npc.Id : "";

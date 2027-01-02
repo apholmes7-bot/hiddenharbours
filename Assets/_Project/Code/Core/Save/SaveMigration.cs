@@ -13,7 +13,7 @@ namespace HiddenHarbours.Core
     public static class SaveMigration
     {
         /// <summary>The schema version this build writes. Bump when you add a field + a migration step.</summary>
-        public const int CurrentVersion = 35;
+        public const int CurrentVersion = 36;
 
         /// <summary>
         /// The region id Port Greywick was saved under before it was renamed Nine Mile Creek, and the id
@@ -509,6 +509,19 @@ namespace HiddenHarbours.Core
                 data.SchemaVersion = 35;
             }
 
+            // ---- v35 -> v36: where his boats lie (ADR 0072). The place of a boat he slept aboard was the only one
+            // an older save had; it goes to her. The others start at their home places. And the ice in their holds,
+            // the pot on a deck and the cabin lights' switch, which no older save knew: they start with none.
+            if (data.SchemaVersion < 36)
+            {
+                BoatPlaceRows.FromTheOldRest(data);
+                data.BoatIce = new System.Collections.Generic.List<BoatIceDto>();
+                data.DeckPots = new System.Collections.Generic.List<DeckPotDto>();
+                data.BoatLights = new System.Collections.Generic.List<BoatLightsDto>();
+                data.Numbers = new System.Collections.Generic.List<SaveNumberDto>();   // and no small numbers
+                data.SchemaVersion = 36;
+            }
+
             // ---- future steps go here, each guarded by `if (data.SchemaVersion < N)` and bumping to N.
 
             // Defensive null-repair (a hand-edited or partial JSON can omit reference-typed fields).
@@ -573,6 +586,11 @@ namespace HiddenHarbours.Core
             HealRelationshipPairs(data.RelationshipPairs);
             CarriedItemRows.Heal(data);   // null-repairs both v30 lists, then the one-thing-one-place rule
             GroundItemRows.Heal(data);    // after them: a hand or a deck wins over the ground
+            BoatPlaceRows.Heal(data);     // null-repairs the v36 rows: one per boat, a real place only
+            BoatIceRows.Heal(data);       // null-repairs the v36 rows: one per boat of his that has ice or a lid on
+            DeckPotRows.Heal(data);       // null-repairs the v36 rows: one pot per deck of his, and not one that is also set
+            BoatLightsRows.Heal(data);    // null-repairs the v36 rows: one per boat of his whose switch he pressed
+            SaveNumbers.Heal(data);       // null-repairs the v36 numbers: one per key; an unknown key stays
             PickingBedRows.Heal(data);    // null-repairs the v30 bed rows: one row per bed, finite times only
             RoadVehicleRows.Heal(data);
             PalletRows.Heal(data);        // null-repairs the v31 pallet rows: one row per pallet, finite spots only

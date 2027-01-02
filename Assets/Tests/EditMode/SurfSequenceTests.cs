@@ -90,7 +90,9 @@ namespace HiddenHarbours.Tests.EditMode
         // Same arithmetic wherever it is drawn; the card rounds a handful of pixels in rough views one step the other way.
         // The loops over the wave trains, the lifted wakes and the marches stay loops ([loop], not [unroll]), with the same fixed
         // bounds and the same arithmetic in them: the compiler is done in two thirds of the time. No term moved.
-        const string BaseWaterHash = "3ce3120c404b2434b07dbf9c15261fe1370394a8243ba579be353dee2dcebce3";
+        // The boats' wake: old wake foam crumbles into flecks (FoamFlecks) and a motor boat's V breaks along its crests
+        // (MotorVCrestFoam). Both are off wherever the surf rules. No surf, bore, march, clip or clock term moved.
+        const string BaseWaterHash = "a254c301a4255f6259a9fa26a1bcf528c2a4132bb743a12cf7705edbcf16f431";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull

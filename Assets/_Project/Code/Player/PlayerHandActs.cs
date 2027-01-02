@@ -78,7 +78,7 @@ namespace HiddenHarbours.Player
             if (def == null || _run.Active || !isActiveAndEnabled || atContact == null) return false;
             // A long fish needs both hands free, and hangs from one of them by the jaw: that one takes it.
             bool both = NeedsBoth(in reach);
-            if (!def.TryRow(reach.Place, both, out HandActDef.Row row)) return false;
+            if (!def.TryRow(in reach, both, out HandActDef.Row row)) return false;
             if (!both && _hands != null && _hands.ArmsFull) return false;
 
             _feet = FeetNow;
@@ -121,7 +121,7 @@ namespace HiddenHarbours.Player
             _leg = _twoLegs && reach.Move == HandMove.Put ? Leg.FromTheBucket : Leg.Only;
             _seenInHand = false;
             // How near he must stand is this body's own reach; the row's numbers are for a figure drawn without one.
-            if (row.ComesToIt && _hands != null && _hands.TryPalmAtContact(in row, hand, out float palm, out float turn))
+            if (row.ComesToIt && !reach.HasFeet && _hands != null && _hands.TryPalmAtContact(in row, hand, out float palm, out float turn))
             {
                 row.PalmMeters = palm;
                 row.PalmTurnDegrees = turn;
@@ -157,7 +157,7 @@ namespace HiddenHarbours.Player
             {
                 bool both = NeedsBoth(in _whole);
                 HandReach whole = _whole;
-                if (!def.TryRow(whole.Place, both, out HandActDef.Row its)) return false;
+                if (!def.TryRow(in whole, both, out HandActDef.Row its)) return false;
                 BeginWhole(def, in whole, its, both, _wholeDeed);
                 return true;
             }
@@ -226,11 +226,14 @@ namespace HiddenHarbours.Player
         private float Shift => (_def != null ? _def : HandActDef.Shipped).ShiftMeters;
 
         // From his feet to where he must stand for his palm to meet it.
-        private Vector2 At => _run.Reach.At + (_stoodOn != null ? (Vector2)_stoodOn.position - _stoodAt : Vector2.zero);
+        private Vector2 At => _run.Reach.At + Drift;
+
+        private Vector2 Drift => _stoodOn != null ? (Vector2)_stoodOn.position - _stoodAt : Vector2.zero;
 
         private Vector2 ToGo()
         {
             if (!_run.Row.ComesToIt || _feet == null) return Vector2.zero;
+            if (_run.Reach.HasFeet) return _run.Reach.Feet + Drift - (Vector2)transform.position;
             Vector2 to = At - (Vector2)transform.position;
             Vector2 way = _run.Bending || to.sqrMagnitude < 0.0025f ? Compass(_run.Bending ? _bearing : Heading) : to.normalized;
             return to - way * _run.Row.PalmMeters;
@@ -266,7 +269,7 @@ namespace HiddenHarbours.Player
             Vector2 to = At - (Vector2)transform.position;
             _bearing = to.sqrMagnitude > 0.0025f ? IsoGround.BearingDegrees(to) : Heading;
             if (_feet == null || _character == null || _run.Reach.Place is HandPlace.OtherHand or HandPlace.Back) return;
-            float heading = Mathf.Repeat(_bearing - _run.PalmTurnDegrees, 360f);
+            float heading = _run.Reach.HasFeet ? _run.Reach.Facing : Mathf.Repeat(_bearing - _run.PalmTurnDegrees, 360f);
             if (ReferenceEquals(_feet, _deck))   // aboard, the rider says which way he faces
             {
                 if (TryGetComponent(out _faces)) _faces.FaceWork(heading);
@@ -347,7 +350,7 @@ namespace HiddenHarbours.Player
 
         public bool HasBodyPerformance => _run.Bending && !string.IsNullOrEmpty(_run.ClipKey)
             // Of both arms one goes to it, and then it is in both.
-            && (_run.Hand != CarryHandSide.Both || _run.Reach.Place == HandPlace.Pour || (_run.Reach.Move == HandMove.Take && _run.Now == HandActRun.Stage.Reaching));
+            && (_run.Hand != CarryHandSide.Both || ByAWay || _run.Reach.Place == HandPlace.Pour || (_run.Reach.Move == HandMove.Take && _run.Now == HandActRun.Stage.Reaching));
 
         /// <summary>He stands at a load for both his arms and is lifting it or setting it down.</summary>
         internal bool HasBothHandsOnIt => _run.Active && _run.Hand == CarryHandSide.Both && _run.Now != HandActRun.Stage.Coming;
@@ -356,7 +359,18 @@ namespace HiddenHarbours.Player
         internal bool SetsDownBoth => _run.Bending && ToAPlace && _run.Reach.Move == HandMove.Put && _run.Reach.Place == HandPlace.Ground;
 
         /// <summary>At chest height a load goes between his arms and its place with no lifting from the ground.</summary>
-        internal bool KeepsUpright => _run.Active && (_run.Reach.Place == HandPlace.Pour || (ToAPlace && _run.Reach.Place != HandPlace.Ground));
+        internal bool KeepsUpright => _run.Active && (ByAWay || _run.Reach.Place == HandPlace.Pour || (ToAPlace && _run.Reach.Place != HandPlace.Ground));
+
+        private bool ByAWay => !string.IsNullOrEmpty(_run.Row.Way);
+
+        /// <inheritdoc/>
+        public bool TryWay(out string way, out bool clipShowsIt)
+        {
+            bool now = _run.Bending && ByAWay;
+            way = now ? _run.Row.Way : null;
+            clipShowsIt = now && _run.Row.ClipShowsIt;
+            return now;
+        }
 
         private bool ToAPlace => _run.Hand == CarryHandSide.Both && _run.Reach.Stands != null;
 

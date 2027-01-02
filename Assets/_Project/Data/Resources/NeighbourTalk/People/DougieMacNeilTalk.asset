@@ -180,7 +180,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: bcb61c478283752b8b390abb74047716, type: 2}
     AgainAfterDays: 0
   - Id: dougie.dory_painted
-    Text: 'That''s a good coat of paint. Rene says you missed a bit, so it must be right.'
+    Text: "That's a good coat of paint. Ren\xE9 says you missed a bit, so it must be right."
     When:
       Days: 0
       Seasons: 0
@@ -243,7 +243,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5e4cbd3c3eb69c21f463ffc64f6824b7, type: 2}
     AgainAfterDays: 0
   - Id: dougie.met_rene
-    Text: 'Rene will have told you about the snoring. Now I''ve told you too, so that''s one each.'
+    Text: "Ren\xE9 will have told you about the snoring. Now I've told you too, so that's one each."
     When:
       Days: 0
       Seasons: 0

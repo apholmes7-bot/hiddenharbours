@@ -13,40 +13,35 @@ MonoBehaviour:
   m_Name: Wall_102
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_102
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_103
   Rock: sandstone
   Class: 3
-  Aspect: SE
+  Aspect: S
   Batter: steep
   Brow:
-  - {x: 193.68906, y: 44.75}
-  - {x: 193.75, y: 44.939056}
-  - {x: 193.7929, y: 45.25308}
-  - {x: 194.08551, y: 45.25}
+  - {x: 198.61325, y: 47.163776}
+  - {x: 198.38753, y: 47.082443}
+  - {x: 198.13782, y: 47.00835}
   Toe:
-  - {x: 194.21762, y: 43.785316}
-  - {x: 194.4701, y: 43.797142}
-  - {x: 194.73114, y: 44.019314}
-  - {x: 195.21735, y: 43.78664}
+  - {x: 199.11398, y: 45.822525}
+  - {x: 198.86678, y: 45.751183}
+  - {x: 198.637, y: 45.671265}
   DropMetres:
-  - 10.604478
-  - 10.697792
-  - 10.62349
-  - 10.85702
+  - 10.530625
+  - 10.557623
+  - 10.581343
   ToeElevations:
-  - 0.39550698
-  - 0.30219266
-  - 0.3764948
-  - 0.14296432
+  - 0.469527
+  - 0.44252944
+  - 0.41880968
+  TextureBrow: []
   Stations:
-  - 134
-  - 135
-  - 136
-  - 137
+  - 101
+  - 102
+  - 103
   BrowFrom:
-  - 1
   - 1
   - 1
   - 1
@@ -54,12 +49,11 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'SE steep: the worn SE steep face beyond its range (it carries drop 5.27-10.00 m, batter 68.2-76.8 deg, worn by 009-021, 025-029)'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 134 to 137; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 101 to 103 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

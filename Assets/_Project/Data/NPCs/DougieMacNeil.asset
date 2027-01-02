@@ -34,7 +34,7 @@ MonoBehaviour:
       Liked:
       - 'Fresh off the bottom. That''s a treat for a cannery man with no cannery.'
       Neutral:
-      - 'Thanks. Rene will want half, but he can ask.'
+      - "Thanks. Ren\xE9 will want half, but he can ask."
       Disliked:
       - 'I put that kind in tins for years, and now here it is at home. Thanks, though.'
       NotGiftable: []

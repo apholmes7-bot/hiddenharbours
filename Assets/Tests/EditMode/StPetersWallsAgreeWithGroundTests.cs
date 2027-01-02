@@ -46,11 +46,11 @@ namespace HiddenHarbours.Tests.EditMode
         const float KeptWithinMetres = 0.10f;
 
         /// <summary>The walls by real id after Phase A, as the owner ruled the counts (10-04): 189 Defs, 109 live, 42 new
-        /// (147 to 188, each cut from a wall), the main beach's 12 retired (044 to 055) and the Head's ring held (079 to
-        /// 146) until its own PR (amendment 1 §4.1, §4.2, §4.4; amendment 2 §4.1). St Peters' 1 m cut (terrain PR 5w)
-        /// adds 101 more (189 to 289), each a piece of a live wall under a new id: 290 Defs, 210 live.</summary>
-        const int DefCount = 290, LiveCount = 210, FirstNew = 147;
-        const int FirstRetired = 44, LastRetired = 55, FirstHeld = 79, LastHeld = 146;
+        /// (147 to 188, each cut from a wall), the main beach's 12 retired (044 to 055) and the light's head (079 to
+        /// 146), held until it was built and live since the redrawn shore (amendment 1 §4.1, §4.2, §4.4; amendment 2 §4.1). St Peters' 1 m cut (terrain PR 5w)
+        /// adds 101 more (189 to 289), each a piece of a live wall under a new id: 290 Defs, 278 live.</summary>
+        const int DefCount = 290, LiveCount = 278, FirstNew = 147;
+        const int FirstRetired = 44, LastRetired = 55, FirstHead = 79, LastHead = 146;
 
         /// <summary>The kept walls that stand inside the arrival route's capsule, by id, where they stood (Q2).</summary>
         const int LastInTheRoute = 11;
@@ -216,9 +216,9 @@ namespace HiddenHarbours.Tests.EditMode
         //  3. the ids and the round trip
         // =========================================================================================
 
-        /// <summary>⭐ The ids run from 000 to the last with no gap, each live, retired or held: the 290, the 210 live, the
-        /// 143 new each cut from a wall (42 at Phase A, 101 at St Peters' 1 m cut), the retired 044–055 and the held
-        /// 079–146. A retired id is never a live wall's run or source again.</summary>
+        /// <summary>⭐ The ids run from 000 to the last with no gap, each live, retired or held: the 290, the 278 live, the
+        /// 143 new each cut from a wall (42 at Phase A, 101 at St Peters' 1 m cut), the retired 044–055, and no wall held
+        /// since the light's head 079–146 went live as one run. A retired id is never a live wall's run or source again.</summary>
         [Test]
         public void TheIdsRunWithNoGap_EachLiveRetiredOrHeld()
         {
@@ -231,9 +231,11 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (CliffWallDef d in _defs)
             {
                 int n = int.Parse(d.RealId);
-                bool shouldRetire = n >= FirstRetired && n <= LastRetired, shouldHold = n >= FirstHeld && n <= LastHeld;
+                bool shouldRetire = n >= FirstRetired && n <= LastRetired;
                 Assert.AreEqual(shouldRetire, d.Status == CliffWallStatus.Retired, $"{d.Id} is {d.Status}");
-                Assert.AreEqual(shouldHold, d.Status == CliffWallStatus.Held, $"{d.Id} is {d.Status}");
+                Assert.AreNotEqual(CliffWallStatus.Held, d.Status, $"{d.Id} is held");
+                if (n >= FirstHead && n <= LastHead)
+                    Assert.AreEqual(n == LastHead ? "" : $"wall.stp_{n + 1:D3}", d.Follows, $"{d.Id}: the light's head is one run, right to left");
                 Assert.AreEqual(n >= FirstNew, !string.IsNullOrEmpty(d.SplitFrom),
                     $"{d.Id}: a new id is cut from a wall, and only a new id is ({d.SplitFrom})");
                 if (d.Status == CliffWallStatus.Retired) retired.Add(d.Id);

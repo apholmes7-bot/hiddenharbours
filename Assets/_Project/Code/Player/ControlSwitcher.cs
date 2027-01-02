@@ -1392,6 +1392,15 @@ namespace HiddenHarbours.Player
         /// controller/input off) and rocks/drifts under them; the rope is stowed while anyone's aboard.</summary>
         private void BoardDeck() => BoardDeckAt(null);
 
+        /// <summary>He slept aboard, and a game was loaded: he stands on her deck where she lies, with no walk to
+        /// her and no word. False when there is nobody or nothing to stand on, or he is not on foot.</summary>
+        public bool WakeAboard()
+        {
+            if (Player == null || Boat == null || !Boat.gameObject.activeInHierarchy || Mode != ControlMode.OnFoot) return false;
+            BoardDeck();
+            return true;
+        }
+
         private void BoardDeckFromShore()
         {
             if (Player != null && Boat != null && BoardingLadders.TryFindNearestNow(

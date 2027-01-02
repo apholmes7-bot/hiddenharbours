@@ -8,24 +8,33 @@ Every day is this day, except where a row says otherwise. "There from" counts th
 
 | Days | Sets off | There from | Until | Place | Doing |
 |---|---|---|---|---|---|
-| every day | 04:29 | 05:49 | 17:00 | the green, by the crossing | on the green from before he lands until five |
-| every day | 17:00 | 18:28 | 19:45 | the cottage garden | home, among her beans |
-| every day | 19:45 | 19:52 | 19:54 | the cottage step | on the step a minute, to put her tools by |
-| every day | 19:54 | 21:28 | 22:59 | the tavern stage | on the stage with the bodhran |
-| every day | 22:59 | 00:33 | 04:29 | the cottage step | home the length of the island to her own step |
+| Tuesday to Sunday | 04:48 | 05:24 | 06:58 | The Big Pot, the range | down her own footpath, the bread and the pot on |
+| Tuesday to Sunday | 06:58 | 06:59 | 09:34 | The Big Pot, the counter | open: the breakfasts |
+| Tuesday to Sunday | 09:34 | 09:35 | 10:58 | The Big Pot, the range | the dinner on |
+| Tuesday to Sunday | 10:58 | 10:59 | 14:59 | The Big Pot, the counter | the dinners |
+| Tuesday to Sunday | 14:59 | 15:00 | 16:32 | The Big Pot, the sink | shut: washing up |
+| Tuesday to Sunday | 16:32 | 17:15 | 19:47 | the cottage garden | home, among her beans |
+| Tuesday to Sunday | 19:47 | 19:55 | 20:03 | the cottage step | on the step a minute, to put her tools by |
+| Tuesday to Sunday | 20:03 | 21:37 | 22:59 | the tavern stage | on the stage with the bodhran |
+| Tuesday to Sunday | 22:59 | 00:33 | 04:48 | the cottage step | home the length of the island to her own step |
+| Monday | 04:29 | 05:49 | 17:00 | the green, by the crossing | on the green from before he lands until five |
+| Monday | 17:00 | 18:28 | 19:45 | the cottage garden | home, among her beans |
+| Monday | 19:45 | 19:52 | 19:54 | the cottage step | on the step a minute, to put her tools by |
+| Monday | 19:54 | 21:28 | 22:59 | the tavern stage | on the stage with the bodhran |
+| Monday | 22:59 | 00:33 | 04:29 | the cottage step | home the length of the island to her own step |
 
 ## A new line each day
 
 | Day | From | To | Place | Line | Must be true | The game can tell |
 |---|---|---|---|---|---|---|
 | Monday | 07:35 | 09:00 | the green, by the crossing | "She'll not go lower than this all week. Get your boots on." | low; lowest of the week | day, hour, tide |
-| Tuesday | 12:00 | 14:30 | the green, by the crossing | "You can't hurry a fog. Go and see is anybody wanting a hand." | fog | day, hour, sky |
-| Wednesday | 08:00 | 16:30 | the green, by the crossing | "If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late." | none | day and hour |
-| Thursday | 08:00 | 16:30 | the green, by the crossing | "Boat day. Fernand will be sore by noon and proud of it by supper." | none | day and hour |
-| Friday | 08:30 | 12:00 | the green, by the crossing | "Hardly a breath on her. A morning like this is lent to you, not given." | wind easy; no fog | day, hour, sky, wind |
-| Saturday | 08:00 | 16:30 | the green, by the crossing | "I've a pot to scrub before the supper. That hall won't feed itself." | supper | no: proposal |
-| Sunday | 09:00 | 16:30 | the green, by the crossing | "There's nothing wants doing today that won't keep. Sit, if you know how." | none | day and hour |
-| Sunday | 07:00 | 09:00 | the green, by the crossing | "I heard that wind lie down about five. I was awake to hear it, and so was half the island." | blew last night | only with the meant wind |
+| Tuesday | 12:00 | 14:30 | The Big Pot | "You can't hurry a fog. Go and see is anybody wanting a hand." | fog | day, hour, sky |
+| Wednesday | 08:00 | 16:30 | The Big Pot | "If you want a thing off the boat, tell Marguerite before she shuts. Tomorrow's too late." | none | day and hour |
+| Thursday | 08:00 | 16:30 | The Big Pot | "Boat day. Fernand will be sore by noon and proud of it by supper." | none | day and hour |
+| Friday | 08:30 | 12:00 | The Big Pot | "Hardly a breath on her. A morning like this is lent to you, not given." | wind easy; no fog | day, hour, sky, wind |
+| Saturday | 08:00 | 16:30 | The Big Pot | "I've a pot to scrub before the supper. That hall won't feed itself." | supper | no: proposal |
+| Sunday | 09:00 | 16:30 | The Big Pot | "There's nothing wants doing today that won't keep. Sit, if you know how." | none | day and hour |
+| Sunday | 07:00 | 09:00 | The Big Pot | "I heard that wind lie down about five. I was awake to hear it, and so was half the island." | blew last night | only with the meant wind |
 
 ## Lines that remember
 

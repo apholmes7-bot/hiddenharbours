@@ -30,7 +30,8 @@ namespace HiddenHarbours.Player
                 0f, DeckWalkController.DrawnHeadingDegreesOf(boat), DeckWalkController.BakeElevationDegreesOf(boat));
             float water = boat.GetComponent<IHullTideRide>()?.WaterlineNow() ?? HullTideRide.WaterLevelNow();
             float seconds = Vector2.Distance(ladder.WorldPosition, wharf) / Mathf.Max(.1f, speed);
-            if (!WashboardCrossing.TryCreate(visual, local, water, ladder, out var path, seconds)) return false;
+            if (!WashboardCrossing.TryCreate(visual, local, water, ladder, out var path, seconds,
+                                             station.HasValue ? pose : null)) return false;   // another's boat, at the berth her own day gives her
             Path = path;
             _wharf = wharf;
             _pose = pose;

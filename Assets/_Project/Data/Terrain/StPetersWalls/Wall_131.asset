@@ -13,46 +13,35 @@ MonoBehaviour:
   m_Name: Wall_131
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_131
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_132
   Rock: sandstone
   Class: 3
   Aspect: SE
-  Batter: wall
+  Batter: steep
   Brow:
-  - {x: 209.25627, y: 50.63102}
-  - {x: 209.44046, y: 50.757183}
-  - {x: 209.69641, y: 50.75}
-  - {x: 209.94641, y: 50.75}
-  - {x: 210.19641, y: 50.75}
+  - {x: 215.21892, y: 55.14197}
+  - {x: 215.03816, y: 54.971832}
+  - {x: 214.87491, y: 54.802692}
   Toe:
-  - {x: 209.53233, y: 49.72201}
-  - {x: 209.76517, y: 50.081112}
-  - {x: 210.02827, y: 50.25013}
-  - {x: 210.32182, y: 50.219368}
-  - {x: 210.42578, y: 50.25011}
+  - {x: 216.29854, y: 54.081978}
+  - {x: 216.13657, y: 53.873432}
+  - {x: 215.95941, y: 53.678017}
   DropMetres:
-  - 10.402461
-  - 10.34291
-  - 10.281
-  - 10.311906
-  - 10.319488
+  - 10.614023
+  - 10.581711
+  - 10.559778
   ToeElevations:
-  - 0.56679827
-  - 0.65707487
-  - 0.718985
-  - 0.6880788
-  - 0.6804976
+  - 0.38612983
+  - 0.4184414
+  - 0.44037426
+  TextureBrow: []
   Stations:
-  - 213
-  - 214
-  - 215
-  - 216
-  - 217
+  - 25
+  - 26
+  - 27
   BrowFrom:
-  - 1
-  - 1
   - 1
   - 1
   - 1
@@ -60,13 +49,11 @@ MonoBehaviour:
   - 1
   - 1
   - 1
-  - 1
-  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'SE wall: a new face: no St Peters wall wears SE wall'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 213 to 217; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 25 to 27 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

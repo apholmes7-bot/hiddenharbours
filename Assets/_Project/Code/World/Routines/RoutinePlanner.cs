@@ -72,15 +72,22 @@ namespace HiddenHarbours.World
         /// ordinary day, because their jitter was computed here, once, from the authored table.</para>
         /// </summary>
         public static RoutineStop[] ResolveStops(RoutineDef routine, RoutineStations stations,
+                                                 RoutineLanes lanes, int worldSeed, out string problem) =>
+            ResolveStops(routine, null, stations, lanes, worldSeed, out problem);
+
+        /// <summary>The same for the blocks of one of the routine's days, <paramref name="day"/> (a weekday's own,
+        /// <see cref="RoutineLegs.EntriesFor"/>); null is its ordinary day.</summary>
+        public static RoutineStop[] ResolveStops(RoutineDef routine, RoutineEntry[] day, RoutineStations stations,
                                                  RoutineLanes lanes, int worldSeed, out string problem)
         {
             problem = string.Empty;
 
             if (routine == null) { problem = "no routine asset"; return null; }
-            if (routine.Entries == null || routine.Entries.Length < 2)
+            if (day == null) day = routine.Entries;
+            if (day == null || day.Length < 2)
             {
                 problem = $"'{routine.Id}' has " +
-                          $"{(routine.Entries == null ? 0 : routine.Entries.Length)} block(s); a day needs " +
+                          $"{(day == null ? 0 : day.Length)} block(s); a day needs " +
                           "at least two, or it is a person standing still";
                 return null;
             }
@@ -97,7 +104,7 @@ namespace HiddenHarbours.World
             // ---- the blocks lived HERE. A block in another region (a visit over a passage) is that region's
             //      to resolve; this region's plan is the day without it. A routine that never leaves its
             //      region keeps every block, exactly as before.
-            RoutineEntry[] entries = routine.Entries;
+            RoutineEntry[] entries = day;
             if (routine.SpansRegionsIn(entries))
             {
                 var here = new System.Collections.Generic.List<RoutineEntry>(entries.Length);
@@ -272,7 +279,7 @@ namespace HiddenHarbours.World
             //      the last block's destination is where the first block sets off from.
             int nodeCount = lanes.NodeCount;
             var nodePathBuffer = new int[nodeCount * 2 + 2];
-            var polylineBuffer = new Vector2[nodeCount + lanes.Via.Length + 8];
+            var polylineBuffer = new Vector2[nodeCount + lanes.Via.Length + lanes.Footpath.Length + 8];
 
             var waypoints = new List<Vector2>(n * 8);
             var routeStart = new int[n];
@@ -397,18 +404,14 @@ namespace HiddenHarbours.World
                     continue;
                 }
 
-                int pathCount = RoutineLaneTree.WriteNodePath(lanes.NodeParents, node[from], node[i],
-                                                              nodePathBuffer);
-                if (pathCount < 0)
+                int polyCount = lanes.WriteWalk(node[from], node[i], nodePathBuffer, polylineBuffer);
+                if (polyCount == -1)
                 {
                     problem = $"'{routineId}' block {i}: no lane path from '{station[from].LaneNodeName}' " +
                               $"to '{station[i].LaneNodeName}'";
                     return null;
                 }
 
-                int polyCount = RoutineLaneTree.WritePolyline(
-                    lanes.NodeParents, lanes.NodePositions, lanes.ViaStart, lanes.ViaCount, lanes.Via,
-                    nodePathBuffer, pathCount, polylineBuffer);
                 if (polyCount < 0)
                 {
                     problem = $"'{routineId}' block {i}: the lane polyline from " +

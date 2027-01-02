@@ -50,6 +50,17 @@ namespace HiddenHarbours.World
                  "reverses them when the walk goes the other way).")]
         [SerializeField] private Vector2[] _via = System.Array.Empty<Vector2>();
 
+        [Header("A footpath to one door")]
+        [Tooltip("The junction the footpath leaves the lanes at. Empty: this region has none.")]
+        [SerializeField] private string _footpathFrom = "";
+
+        [Tooltip("The door yard it leads to. Only a walk that begins or ends HERE may take it, and only when it is the " +
+                 "shorter way; everybody else keeps to the lanes.")]
+        [SerializeField] private string _footpathTo = "";
+
+        [Tooltip("The footpath's bends, from the junction to the door yard.")]
+        [SerializeField] private Vector2[] _footpath = System.Array.Empty<Vector2>();
+
         public Vector2[] NodePositions => _nodePositions ?? System.Array.Empty<Vector2>();
         public int[] NodeParents => _nodeParents ?? System.Array.Empty<int>();
         public string[] NodeNames => _nodeNames ?? System.Array.Empty<string>();
@@ -70,6 +81,54 @@ namespace HiddenHarbours.World
             _viaStart = viaStart ?? System.Array.Empty<int>();
             _viaCount = viaCount ?? System.Array.Empty<int>();
             _via = via ?? System.Array.Empty<Vector2>();
+        }
+
+        public string FootpathFrom => _footpathFrom ?? string.Empty;
+        public string FootpathTo => _footpathTo ?? string.Empty;
+        public Vector2[] Footpath => _footpath ?? System.Array.Empty<Vector2>();
+
+        /// <summary>Lay the region's one footpath (see <see cref="WriteWalk"/>).</summary>
+        public void ConfigureFootpath(string from, string to, Vector2[] bends)
+        {
+            _footpathFrom = from ?? string.Empty;
+            _footpathTo = to ?? string.Empty;
+            _footpath = bends ?? System.Array.Empty<Vector2>();
+        }
+
+        /// <summary>
+        /// The walked line from junction <paramref name="from"/> to junction <paramref name="to"/>, into
+        /// <paramref name="into"/>; returns the point count, −1 when there is no way, −2 when the line overruns.
+        ///
+        /// <para>By the lanes, as ever, unless the walk begins or ends at the footpath's own door and the footpath is
+        /// shorter. The lanes are a tree, so a second way round a loop cannot be one of them; keeping it to one door's
+        /// own comings and goings leaves every other walk on the island exactly as long as it was.</para>
+        /// </summary>
+        public int WriteWalk(int from, int to, int[] nodePath, Vector2[] into)
+        {
+            int count = RoutineLaneTree.WriteNodePath(NodeParents, from, to, nodePath);
+            if (count < 0) return -1;
+            int points = RoutineLaneTree.WritePolyline(NodeParents, NodePositions, ViaStart, ViaCount, Via, nodePath, count, into);
+            if (points < 0) return -2;
+
+            int gate = IndexOfNode(FootpathFrom), door = IndexOfNode(FootpathTo);
+            if (gate < 0 || door < 0 || from == to || (from != door && to != door)) return points;
+
+            // The footpath with the lanes beyond its gate, laid from the door outward.
+            int other = from == door ? to : from;
+            var by = new Vector2[into.Length];
+            count = RoutineLaneTree.WriteNodePath(NodeParents, gate, other, nodePath);
+            if (count < 0) return points;
+            int beyond = RoutineLaneTree.WritePolyline(NodeParents, NodePositions, ViaStart, ViaCount, Via, nodePath, count, by);
+            int all = 1 + Footpath.Length + beyond;
+            if (beyond < 0 || all > into.Length) return points;
+            var line = new Vector2[all];
+            line[0] = NodePositions[door];
+            for (int i = 0; i < Footpath.Length; i++) line[1 + i] = Footpath[Footpath.Length - 1 - i];
+            System.Array.Copy(by, 0, line, 1 + Footpath.Length, beyond);
+            if (RoutineLaneTree.PolylineLength(line, 0, all) >= RoutineLaneTree.PolylineLength(into, 0, points)) return points;
+            if (to == door) System.Array.Reverse(line);
+            System.Array.Copy(line, into, all);
+            return all;
         }
 
         /// <summary>Index of a junction by name, or −1. Ordinal — names are data, not display text.</summary>
@@ -112,6 +171,9 @@ namespace HiddenHarbours.World
                 return offender >= 0 && offender < n
                     ? $"not a tree: node {offender} ('{NodeNames[offender]}') does not reach a single root"
                     : "not a tree: there is not exactly one root";
+
+            if (FootpathFrom.Length + FootpathTo.Length > 0 && (IndexOfNode(FootpathFrom) < 0 || IndexOfNode(FootpathTo) < 0))
+                return $"the footpath joins '{FootpathFrom}' to '{FootpathTo}', and one of them is no junction here";
 
             return string.Empty;
         }

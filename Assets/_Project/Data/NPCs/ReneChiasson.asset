@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ReneChiasson
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcDef
   Id: npc.rene_chiasson
-  DisplayName: Rene Chiasson
+  DisplayName: "Ren\xE9 Chiasson"
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 44449039f0f847a982794741223a6400, type: 2}
   CompletionFlag: met_rene

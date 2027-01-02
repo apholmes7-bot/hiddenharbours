@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using HiddenHarbours.Core;
 using HiddenHarbours.World;               // NpcDef, RoutineDef, RoutineEntry, RoutineActivity
 
 namespace HiddenHarbours.App.Editor
@@ -124,6 +125,12 @@ namespace HiddenHarbours.App.Editor
                     : AssetDatabase.LoadAssetAtPath<NpcActivityDef>($"{ActivitiesFolder}/{doingAsset}.asset"),
             };
 
+        const string BigPotSeat = "BigPotSeatActivity", BigPotRange = "BigPotRangeActivity", BigPotCounter = "StoreCounterTendingActivity";
+
+        /// <summary>The day The Big Pot is shut (<see cref="CafeDef"/>'s closed weekday): what these people did before it opened.</summary>
+        static RoutineWeeklyDay Monday(string why, params RoutineEntry[] blocks) =>
+            new RoutineWeeklyDay { Weekday = Weekday.Monday, Why = why, Entries = blocks };
+
         /// <summary>One villager's authored day: which NpcDef, the id, how fast they walk, and the blocks.</summary>
         public readonly struct Day
         {
@@ -133,10 +140,13 @@ namespace HiddenHarbours.App.Editor
             public readonly float JitterMinutes;
             public readonly string Why;
             public readonly RoutineEntry[] Blocks;
+            /// <summary>The weekdays that differ, or none.</summary>
+            public readonly RoutineWeeklyDay[] Weekly;
 
             public Day(string npcAsset, string routineId, float walkSpeed, float jitterMinutes,
-                       string why, RoutineEntry[] blocks)
+                       string why, RoutineEntry[] blocks, params RoutineWeeklyDay[] weekly)
             {
+                Weekly = weekly;
                 NpcAsset = npcAsset; RoutineId = routineId; WalkSpeed = walkSpeed;
                 JitterMinutes = jitterMinutes; Why = why; Blocks = blocks;
             }
@@ -326,11 +336,32 @@ namespace HiddenHarbours.App.Editor
                          "⭐ AND SHE HAS AN INSIDE NOW: the new cottage is a village-kit build with a " +
                          "baked room, so 'she keeps her step overnight because she has no inside to go " +
                          "into' is no longer true — the step is a real doorstep in front of a real door. " +
+                         "⭐ SINCE 2026-12-31 ALL OF THAT IS HER MONDAY. Tuesday to Sunday she keeps The Big Pot, a short " +
+                         "walk down her own footpath: in by half past five, open seven to three, home by five. " +
                          "⚠️ SINCE THE BAND (2026-12-13) SHE WALKS IN AGAIN AT NIGHT: the bodhran is hers, so her " +
                          "evening adds the walk to the tavern and back, two more crossings of 1.13 game hours each. " +
                          "Take her band block out (and give the bodhran to someone nearer) if that is too much road",
                     new[]
                     {
+                        At(4.83f, StPetersBigPot.StationRange, RoutineActivity.Work,
+                           "down her own path to The Big Pot: the oven lit, the day's bread and the big pot on", BigPotRange),
+                        At(7.00f, StPetersBigPot.StationCounter, RoutineActivity.Work,
+                           "open: behind the counter for the breakfasts", BigPotCounter, arriveBy: true),
+                        At(9.60f, StPetersBigPot.StationRange, RoutineActivity.Work, "the quiet of the morning, the dinner on", BigPotRange),
+                        At(11.00f, StPetersBigPot.StationCounter, RoutineActivity.Work, "behind the counter for the dinners", BigPotCounter),
+                        At(15.00f, StPetersBigPot.StationSink, RoutineActivity.Work, "shut: the bowls washed and the floor done", BigPotCounter),
+                        At(16.50f, StPetersRoutines.StationCottageGarden, RoutineActivity.Work,
+                           "home up her path to her own garden, on the cottage's sunny south side, in the last of the light"),
+                        At(19.75f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
+                           "in off the garden onto her own step, on her own ground, for the evening"),
+                        // Give her the extra quarter hour for the walk through the east junction.
+                        // The band starts at its usual hour and she still brings the bodhran.
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "the length of the island again with the bodhran, into the tavern and up onto the stage for the band",
+                           BandBodhran, arriveBy: true),
+                        At(BandStopsHour, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
+                           "home along the island to her own step, on her own ground, for the night"),
+                    }, Monday("The Big Pot is shut: her old day, on her mark in the village. The first morning is a Monday, so the opening finds her there",
                         At(4.50f, StPetersRoutines.StationGinnyVillageMark, RoutineActivity.Work,
                            "the long walk in off her plot, to be standing on the opening's mark before " +
                            "the day starts — and there through the working day, which is her post"),
@@ -345,8 +376,8 @@ namespace HiddenHarbours.App.Editor
                            "the length of the island again with the bodhran, into the tavern and up onto the stage for the band",
                            BandBodhran, arriveBy: true),
                         At(BandStopsHour, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
-                           "home along the island to her own step, on her own ground, for the night"),
-                    }),
+                           "home along the island to her own step, on her own ground, for the night")
+                    )),
 
             // -----------------------------------------------------------------------------------------
             new Day("HubertGaudet", "routine.hubert_gaudet", walkSpeed: 1.10f, jitterMinutes: 3f,
@@ -407,18 +438,44 @@ namespace HiddenHarbours.App.Editor
                            "out on his own step with the tea, looking at the sky over the east row"),
                         At(7.00f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Work,
                            "west to the head of the flats to look over the mussel beds"),
+                        At(12.15f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
+                           "in to the store counter for his dinner"),
+                        At(14.56f, StPetersBigPot.StationBigEast, RoutineActivity.Errand,
+                           "a late bowl of soup at The Big Pot", BigPotSeat, arriveBy: true),
+                        At(14.90f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
+                           "down to the wharf stage to give Theresa a hand"),
+                        At(17.50f, StPetersFamilies.StationCreamDooryardA, RoutineActivity.Home,
+                           "home along the row for his supper"),
+                        At(22.00f, StPetersFamilies.StationHomeCreamA, RoutineActivity.Home, "in for the night"),
+                    }, Monday("The Big Pot is shut: his day without its bowl of soup",
+                        At(6.00f, StPetersFamilies.StationCreamDooryardA, RoutineActivity.Home,
+                           "out on his own step with the tea, looking at the sky over the east row"),
+                        At(7.00f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Work,
+                           "west to the head of the flats to look over the mussel beds"),
                         At(12.25f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
                            "in to the store counter for his dinner"),
                         At(13.50f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
                            "down to the wharf stage to give Theresa a hand"),
                         At(17.50f, StPetersFamilies.StationCreamDooryardA, RoutineActivity.Home,
                            "home along the row for his supper"),
-                        At(22.00f, StPetersFamilies.StationHomeCreamA, RoutineActivity.Home, "in for the night"),
-                    }),
+                        At(22.00f, StPetersFamilies.StationHomeCreamA, RoutineActivity.Home, "in for the night")
+                    )),
             new Day("TheresaGillis", "routine.theresa_gillis", walkSpeed: 1.05f, jitterMinutes: 5f,
                     why: "the cannery is shut this year, so Theresa splits and salts at the wharf stage all day",
                     new[]
                     {
+                        At(6.25f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
+                           "out on the step beside Angus before work"),
+                        At(8.35f, StPetersBigPot.StationWindowWest, RoutineActivity.Errand,
+                           "a bowl of chowder at The Big Pot on her way down", BigPotSeat, arriveBy: true),
+                        At(9.1f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work,
+                           "down the island to the wharf stage, splitting and salting"),
+                        At(15.00f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home,
+                           "home off the stage to get the supper on"),
+                        At(19.50f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
+                           "out on the step with Angus in the evening"),
+                        At(21.50f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home, "in for the night"),
+                    }, Monday("The Big Pot is shut: straight to the stage",
                         At(6.25f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
                            "out on the step beside Angus before work"),
                         At(7.25f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work,
@@ -427,8 +484,8 @@ namespace HiddenHarbours.App.Editor
                            "home off the stage to get the supper on"),
                         At(19.50f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
                            "out on the step with Angus in the evening"),
-                        At(21.50f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home, "in for the night"),
-                    }),
+                        At(21.50f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home, "in for the night")
+                    )),
 
             // ---- the white gable -----------------------------------------------------------------------------------
             new Day("PaulLandry", "routine.paul_landry", walkSpeed: 1.10f, jitterMinutes: 6f,
@@ -436,6 +493,21 @@ namespace HiddenHarbours.App.Editor
                          "his own in the afternoon",
                     new[]
                     {
+                        At(6.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
+                           "out on his own step at the east end of the row"),
+                        At(7.30f, StPetersBigPot.StationDoorEast, RoutineActivity.Errand,
+                           "the first breakfast of the day at The Big Pot", BigPotSeat, arriveBy: true),
+                        At(8.25f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Work,
+                           "across the village to mend the harbour gable's roof"),
+                        At(12.00f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home,
+                           "home for his dinner"),
+                        At(13.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Work,
+                           "out to his own roof for the afternoon"),
+                        At(18.00f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for supper"),
+                        At(19.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
+                           "out on the step with Monique in the evening"),
+                        At(21.50f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for the night"),
+                    }, Monday("The Big Pot is shut: his breakfast at home",
                         At(6.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
                            "out on his own step at the east end of the row"),
                         At(8.00f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Work,
@@ -447,8 +519,8 @@ namespace HiddenHarbours.App.Editor
                         At(18.00f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for supper"),
                         At(19.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
                            "out on the step with Monique in the evening"),
-                        At(21.50f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for the night"),
-                    }),
+                        At(21.50f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for the night")
+                    )),
             new Day("MoniqueLandry", "routine.monique_landry", walkSpeed: 1.15f, jitterMinutes: 5f,
                     why: "Monique keeps the family's rows in the west garden, morning and afternoon",
                     new[]
@@ -472,7 +544,9 @@ namespace HiddenHarbours.App.Editor
                     new[]
                     {
                         At(5.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home, "out early on the step"),
-                        At(6.50f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work,
+                        At(7.75f, StPetersBigPot.StationBigWest, RoutineActivity.Errand,
+                           "his breakfast at The Big Pot, across the table from Rene", BigPotSeat, arriveBy: true),
+                        At(8.82f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work,
                            "down the island to the wharf stage, his dinner eaten on the stage"),
                         At(15.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
                            "home off the stage, the flakes covered"),
@@ -480,11 +554,32 @@ namespace HiddenHarbours.App.Editor
                         At(19.25f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
                            "out on the step with Rene in the evening"),
                         At(21.00f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for the night"),
-                    }),
+                    }, Monday("The Big Pot is shut: straight to the stage",
+                        At(5.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home, "out early on the step"),
+                        At(6.50f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work,
+                           "down the island to the wharf stage, his dinner eaten on the stage"),
+                        At(15.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
+                           "home off the stage, the flakes covered"),
+                        At(18.50f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for his supper"),
+                        At(19.25f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
+                           "out on the step with Rene in the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for the night")
+                    )),
             new Day("ReneChiasson", "routine.rene_chiasson", walkSpeed: 1.20f, jitterMinutes: 6f,
                     why: "Rene bosses the wharf stage in the morning and takes the boats' lines at the slip in the afternoon",
                     new[]
                     {
+                        At(5.50f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home, "out first on the step"),
+                        At(7.50f, StPetersBigPot.StationBigEast, RoutineActivity.Errand,
+                           "his breakfast at The Big Pot before the stage", BigPotSeat, arriveBy: true),
+                        At(8.53f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
+                           "down the island to the wharf stage"),
+                        At(13.00f, StPetersRoutines.StationSlipHead, RoutineActivity.Work,
+                           "his dinner eaten on the stage, along to the slip head for the afternoon, taking the boats' lines"),
+                        At(18.00f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home,
+                           "home to his own step for the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeHarbourB, RoutineActivity.Home, "in for the night"),
+                    }, Monday("The Big Pot is shut: straight to the stage",
                         At(5.50f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home, "out first on the step"),
                         At(6.25f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
                            "down the island to the wharf stage"),
@@ -492,8 +587,8 @@ namespace HiddenHarbours.App.Editor
                            "his dinner eaten on the stage, along to the slip head for the afternoon, taking the boats' lines"),
                         At(18.00f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home,
                            "home to his own step for the evening"),
-                        At(21.00f, StPetersFamilies.StationHomeHarbourB, RoutineActivity.Home, "in for the night"),
-                    }),
+                        At(21.00f, StPetersFamilies.StationHomeHarbourB, RoutineActivity.Home, "in for the night")
+                    )),
 
             // ---- the white farmhouse -------------------------------------------------------------------------------
             new Day("RaymondPoirier", "routine.raymond_poirier", walkSpeed: 1.15f, jitterMinutes: 6f,
@@ -596,6 +691,9 @@ namespace HiddenHarbours.App.Editor
             if (ok) Author(overwrite: true);
         }
 
+        /// <summary>Write the named people's days (asset names) as the table has them, and touch nobody else's.</summary>
+        public static void Rewrite(params string[] npcAssets) => Author(overwrite: false, rewriteOnly: npcAssets);
+
         static void Author(bool overwrite, ICollection<string> rewriteOnly = null)
         {
             EnsureFolder(RoutinesFolder);
@@ -643,8 +741,8 @@ namespace HiddenHarbours.App.Editor
                 def.WalkSpeedMetresPerSecond = day.WalkSpeed;
                 def.ScheduleJitterMinutes = day.JitterMinutes;
                 def.Entries = day.Blocks;
-                // A named rewrite is the table's day exactly, and the table authors no weekday differences.
-                if (named) def.WeeklyDays = System.Array.Empty<RoutineWeeklyDay>();
+                // A named rewrite is the table's day exactly, its weekdays too.
+                if (named) def.WeeklyDays = day.Weekly;
 
                 if (existing != null)
                 {

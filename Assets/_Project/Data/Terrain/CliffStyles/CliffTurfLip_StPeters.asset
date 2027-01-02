@@ -13,21 +13,21 @@ MonoBehaviour:
   m_Name: CliffTurfLip_StPeters
   m_EditorClassIdentifier: 
   Id: clifflip.st_peters
-  PainterScriptPath: docs/art/rigs/px-cliff-styles/pxCliffTurfLip.js
+  PainterScriptPath: docs/art/rigs/coast-11/lip11.js
   OutputPath: Assets/_Project/Art/Terrain/CliffStyles/TurfLip/TurfLip.png
   Strip: {fileID: 2800000, guid: 432b43f1bfe4f93c9fc693bf08b94ce6, type: 3}
   StripTexels: {x: 2048, y: 96}
   LineRow: 10
   Seed: 9127
-  Fringe: {x: 1, y: 6}
+  Fringe: {x: 1, y: 9}
   FringeShare: 0.55
-  Sod: {x: 4, y: 8}
+  Sod: {x: 1, y: 5}
   TornShare: 0.1
   Shade: {x: 5, y: 11}
   ClumpGap: {x: 8, y: 26}
   ClumpHalf: {x: 4, y: 11}
   Hang: {x: 12, y: 34}
-  Short: {x: 3, y: 8}
+  Short: {x: 1, y: 2}
   Apron: {x: 30, y: 54}
   StoneShare: 0.012
   RootShare: 0.06
@@ -51,7 +51,7 @@ MonoBehaviour:
   Stone: '#8a8478'
   ShadeColour: '#160d0a'
   ShadeAlpha: {x: 190, y: 110}
-  RiserFadeMetres: 0.9
+  RiserFadeMetres: 0.45
   Why: 'Owner 11 26: the clifftop was the weakest part of the shore: the brow strip
     stretched its grass, mixed texel sizes with the ground, and did not read as turf
     growing over and hanging off a ledge. This strip is generated at the ground''s

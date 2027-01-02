@@ -49,7 +49,7 @@
     "station.st_peters.head_lamp",
     "station.st_peters.slip_lantern"
   ],
-  "outsidePocketTexelsSha256": "677948531292f46fc9505a26d01df9f148c20dbfbae011e2cfa4da9b6b46d553",
+  "outsidePocketTexelsSha256": "05af7911d176dea87b03b45b42aee81ff724d0aa0715ea73eb0dfbff333791fe",
   "expectedWharfDocuments": 182,
   "expectedOutsideTexels": 1580478
 }

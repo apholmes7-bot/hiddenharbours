@@ -171,10 +171,13 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The scatter, its pieces (ordinal id order), the live walls and the map.</summary>
         public static ShoreGrowthInputs LoadShoreGrowthInputs()
         {
+            // First: reading the faces may open and close the scene, and Unity drops assets loaded before that.
+            List<Vector2[]> faces = DrawnCliffFaces();
             var inputs = new ShoreGrowthInputs
             {
                 Scatter = AssetDatabase.LoadAssetAtPath<ShoreGrowthScatterDef>(ShoreGrowthScatterPath)
                           ?? throw new Refusal($"{ShoreGrowthStep}: {ShoreGrowthScatterPath} is not an imported scatter."),
+                Faces = faces,
             };
             var region = AssetDatabase.LoadAssetAtPath<RegionDef>(StPetersRegionPath)
                          ?? throw new Refusal($"{ShoreGrowthStep}: {StPetersRegionPath} is not an imported region.");
@@ -206,7 +209,6 @@ namespace HiddenHarbours.App.Editor
                              ?? throw new Refusal($"{ShoreGrowthStep}: {StPetersTerrainPlan.SeabedPath} is not imported.");
             inputs.Ground = PaintedGround.StPeters(inputs.Terrain).At;
             inputs.Plants = StPetersShorePlants.Scatter(inputs.Terrain).Select(p => p.Position).ToList();
-            inputs.Faces = DrawnCliffFaces();
             return inputs;
         }
 

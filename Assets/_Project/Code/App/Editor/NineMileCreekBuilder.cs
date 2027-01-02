@@ -1610,10 +1610,12 @@ namespace HiddenHarbours.App.Editor
             // any painted splat maps. Both no-op safely when the kit or the paint is absent — the shader
             // falls back to flat band colours / bands-only.
             splat.ConfigureDetail(
-                HiddenHarbours.Art.Editor.TerrainArrayAssets.LoadDetailRequired(), null);
+                HiddenHarbours.Art.Editor.TerrainArrayAssets.LoadDetailRequired(
+                    HiddenHarbours.Art.Editor.TerrainArrayAssets.DetailRecipeFor("NineMileCreek")), null);
             // Terrain pass 9's relight (PR 5a): TerrainLight6's four maps, from the one loader that names
             // them (ADR 0047), so a region this builder makes comes out relit under the cycle's sun.
-            var relight = HiddenHarbours.Art.Editor.TerrainArrayAssets.LoadRelightRequired();
+            var relight = HiddenHarbours.Art.Editor.TerrainArrayAssets.LoadRelightRequired(
+                HiddenHarbours.Art.Editor.TerrainArrayAssets.RelightRecipeFor("NineMileCreek"));
             splat.ConfigureRelight(relight.Normal, relight.Light, relight.Detail, relight.Ramp);
 
             // Paths from TerrainSplatAssets with THIS region's stem, never literals here — the stem

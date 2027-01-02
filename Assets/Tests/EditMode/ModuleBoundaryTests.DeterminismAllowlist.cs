@@ -144,6 +144,8 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Art/SeaweedPresenter.cs", "85bf6c26c1cbc010e3c27471db238e6eabbd12abb65d2fcecc6ac47f958b6530", 1),
             // PRESENTATION, base line(s) 227: Decor-only activation and snag/strand cadence; no catch, load or saved mutation.
             new SourceAllowance("Art/SeaweedPresenter.cs", "cfbc9c457eab0b4301c2248dae24d7939893425467fdb22640c5178429b4138f", 1),
+            // PRESENTATION, line 94: Which picture of the falling water is shown; nothing reads it back.
+            new SourceAllowance("Art/ShoreBanksSurface.cs", "fc8d19e48a14f37e87fe69f0e88a77df264764e6eb4560d4a78ededb6a3771a7", 1),
             // PRESENTATION, base line(s) 105: Plant tide appearance refresh only.
             new SourceAllowance("Art/ShorePlantTideDriver.cs", "05e32959de381a40addd9774a312671131bb33334a7c0777f80b50122a85e267", 1),
             // PRESENTATION, base line(s) 106: Plant tide appearance refresh only.
