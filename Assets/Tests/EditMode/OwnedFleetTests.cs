@@ -48,6 +48,11 @@ namespace HiddenHarbours.Tests.EditMode
 
                 var offers = Resources.LoadAll<ShipwrightOffer>("Catalog");
                 Assert.IsNotEmpty(offers);
+                foreach (var sale in All<HiddenHarbours.World.BoatForSaleDef>())
+                    Assert.IsTrue(ids.ContainsKey(sale.BoatId), $"{sale.Id}: paying for {sale.BoatId} grants no hull");
+                foreach (var sale in All<HiddenHarbours.World.SlipBoatSaleDef>())
+                    Assert.IsTrue(ids.ContainsKey(sale.BoatId), $"{sale.Id}: paying for {sale.BoatId} grants no hull");
+
                 var berths = new List<PlayerBerth>(Resources.LoadAll<PlayerBerth>("PlayerBerths"));
                 var home = Resources.Load<PlayerBerth>("PlayerBerths/StPetersHead");
                 foreach (var offer in offers)
@@ -66,6 +71,44 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        // Every asset of the kind, wherever it lies. There is at least one of each, or the look was in the wrong place.
+        private static List<T> All<T>() where T : ScriptableObject
+        {
+            var all = new List<T>();
+            foreach (string guid in AssetDatabase.FindAssets("t:" + typeof(T).Name, new[] { "Assets/_Project" }))
+                all.Add(AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(guid)));
+            Assert.IsNotEmpty(all, typeof(T).Name);
+            return all;
+        }
+
+        [TestCase("bought")]
+        [TestCase("delivered")]
+        [TestCase("loaded")]
+        public void ABoatTheFleetDoesNotKnow_IsSaidInTheLog_Once(string how)
+        {
+            var dory = MakeHull("boat.dory", 6);
+            var (fleet, boat, _, _) = MakeFleet(new[] { dory }, dory);
+            var said = new List<string>();
+            void Heard(string text, string stack, LogType type) { if (type == LogType.Warning && text.Contains("boat.not_listed")) said.Add(text); }
+            Application.logMessageReceived += Heard;
+            try
+            {
+                for (int i = 0; i < 2; i++)
+                    switch (how)
+                    {
+                        case "bought": fleet.ApplyPurchase("boat.not_listed"); break;
+                        case "delivered": fleet.ApplyDeliveredPurchase("boat.not_listed"); break;
+                        default: fleet.RestoreFromSave(new SaveData { ActiveHullId = "boat.not_listed" }); break;
+                    }
+                Assert.AreEqual(1, said.Count, "said once, and not each time");
+                Assert.AreSame(dory, boat.Hull, "he keeps the boat he has");
+                fleet.RestoreFromSave(new SaveData { ActiveHullId = "" });
+                fleet.ApplyPurchase("boat.dory");
+                Assert.AreEqual(1, said.Count, "no boat, or one of hers, is nothing to warn of");
+            }
+            finally { Application.logMessageReceived -= Heard; }
         }
 
         [SetUp]

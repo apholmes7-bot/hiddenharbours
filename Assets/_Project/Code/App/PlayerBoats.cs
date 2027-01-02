@@ -292,7 +292,7 @@ namespace HiddenHarbours.App
         private void Know(SaveData save, string boatId, in SleepPlace slept)
         {
             if (boatId == _inUse || Find(boatId) != null) return;
-            BoatHullDef hull = _fleet.HullById(boatId);
+            BoatHullDef hull = _fleet.HullOrWarn(boatId);
             if (hull == null) return;
             BoatHomeDef home = HomeOf(boatId);
             _others.Add(new Other { Hull = hull, Home = home, Place = Kept(save, boatId, slept) ?? HomeOrAnywhere(hull) });
