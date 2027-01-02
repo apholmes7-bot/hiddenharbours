@@ -30,17 +30,7 @@ namespace HiddenHarbours.App
         /// single player today, without naming his id in runtime code).
         /// </summary>
         public static bool IsSignedOn(IReadOnlyList<CrewMember> aboard, string actingPlayerId)
-        {
-            if (aboard == null) return false;
-            bool anyPlayer = string.IsNullOrEmpty(actingPlayerId);
-            for (int i = 0; i < aboard.Count; i++)
-            {
-                CrewMember member = aboard[i];
-                if (member.Kind != CrewMemberKind.Player) continue;
-                if (anyPlayer || string.Equals(member.MemberId, actingPlayerId, StringComparison.Ordinal)) return true;
-            }
-            return false;
-        }
+            => Boarding.IsSignedOn(aboard, actingPlayerId);
 
         /// <summary>
         /// Where he lands when he steps off: the top of her ladder (the first point of her landing route, the

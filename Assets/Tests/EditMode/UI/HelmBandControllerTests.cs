@@ -82,6 +82,30 @@ namespace HiddenHarbours.Tests.UI.EditMode
 
         // ---- coming up -----------------------------------------------------------------------------
 
+        /// <summary>What a strip never draws on it never makes: the shipped ones are all imported art, and the dash
+        /// canvas alone is more than all their pieces together, made in the very frame he takes the wheel.</summary>
+        [Test]
+        public void AStripOfImportedArt_MakesNoDashCanvas_AndNoDrawnWheel()
+        {
+            foreach (ConsoleRigKind rig in Rigs)
+            {
+                var ctl = new HelmBandController(joined: true);
+                var helm = new BandHelm { Fit = new HelmFit(rig, SounderKind.Depth, CompassMount.Flush, true, true) };
+                try
+                {
+                    ctl.Layout(rig, 1920, 1080);
+                    Paint(ctl, helm, 20f, HelmBandGlance.None);
+                    for (int i = 0; i < ctl.PieceCount; i++)
+                        if (ctl.Piece(i).Kind == HelmBandPieceKind.Tach || ctl.Piece(i).Kind == HelmBandPieceKind.Wheel)
+                            Assert.IsTrue(ctl.ArtShown(i), $"premise: {rig}'s {ctl.Piece(i).Kind} is imported art");
+                    Assert.IsFalse(ctl.HasDashCanvas, $"{rig}: a canvas nothing is cut from");
+                    Assert.IsFalse(ctl.HasDrawnWheel, $"{rig}: a wheel nobody sees");
+                }
+                finally { ctl.ReleaseTextures(); }
+            }
+        }
+
+
         /// <summary>The strip that stands in at the wheel has to be there whole in its first frame, so it is one picture:
         /// sent once whatever changed, and every piece shows in it exactly what it shows as a picture of its own.</summary>
         [Test]

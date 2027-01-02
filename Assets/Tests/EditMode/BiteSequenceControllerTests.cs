@@ -411,6 +411,22 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(FishingPhase.Idle, c.Phase);
         }
 
+        /// <summary>The boat leaves for work: the skipper told him, and a fish still on the line is lost.</summary>
+        [Test]
+        public void PutAshoreWithAFishOn_TheLineComesIn_AndTheFishIsLost()
+        {
+            var bucket = new FakeHold();
+            GameServices.PlayerHold = bucket;
+            var (c, _) = BaitedRig(true, 42, stock: 3);
+            c.OnCarriedAboardChanged(new CarriedAboardChanged(true));
+            FlickGestures.CastLine(c);
+            for (int i = 0; i < 6000 && c.Phase != FishingPhase.Bite; i++) c.Tick(0.02f, false);
+            Assert.AreEqual(FishingPhase.Bite, c.Phase, "premise: one is on");
+            c.OnCalledAshore(default);
+            Assert.AreEqual(FishingPhase.Idle, c.Phase);
+            Assert.AreEqual(0, bucket.UsedUnits, "lost, not landed");
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void UnlicensedRelease_ChargesOnlyInOffMode(bool catchOnly)

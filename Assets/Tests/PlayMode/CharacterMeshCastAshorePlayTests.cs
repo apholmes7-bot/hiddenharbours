@@ -72,7 +72,8 @@ namespace HiddenHarbours.Tests.PlayMode
         private const float WalkBandMiddle = 0.5f;
         private const float RunPastThreshold = 1.5f;
 
-        /// <summary>How far into her walk off a station a villager is read: one game minute, well inside any walk.</summary>
+        /// <summary>How far into her walk off a station a villager is read: one game minute, or half way where the walk
+        /// is shorter than two (from the cafe's counter to its sink).</summary>
         private const float WalkedOffHours = 1f / 60f;
 
         private readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
@@ -621,7 +622,8 @@ namespace HiddenHarbours.Tests.PlayMode
             // Work that plays a clip now and then, with rests between: whether it plays one this instant is the moment's
             // luck, and a villager taken for a plain stander in a rest would show the next clip at every held speed.
             if (villager.TryGetComponent(out VillagerRoutine routine) && routine.Today != null && !routine.Pose.Walking
-                && routine.Pose.BlockIndex >= 0 && routine.IsLiving && Shows(villager)
+                && routine.Pose.BlockIndex >= 0
+                && routine.Pose.Shelter is (RoutineShelter.Outdoors or RoutineShelter.InsideDestination)
                 && routine.Today.DoingAt(routine.Pose.BlockIndex) is NpcStandingActivityDef { Rotation: not null }
                     or NpcBarKeeperActivityDef or NpcChoreographyActivityDef) return true;
             if (!villager.TryGetComponent(out NpcFigureStand stand)) return false;
@@ -641,14 +643,18 @@ namespace HiddenHarbours.Tests.PlayMode
             int next = (block + 1) % plan.BlockCount;
             Assert.Greater(plan.RouteLengthMetres[next], 0f,
                 $"harness: '{villager.name}' does not walk off her station at {plan.DepartureHours[next]:0.00} h");
-            float leave = plan.DepartureHours[next] + WalkedOffHours;
+            double spd = GameServices.Config.SecondsPerDay;
+            float walkHours = plan.RouteLengthMetres[next] / plan.WalkSpeedMetresPerSecond / (float)(spd / 24d);
+            float leave = plan.DepartureHours[next] + Mathf.Min(WalkedOffHours, walkHours * 0.5f);
             Assert.Greater(leave, GameServices.Clock.HourOfDay,
                 $"harness: '{villager.name}' leaves her station after midnight, on another day's plan");
 
-            double spd = GameServices.Config.SecondsPerDay;
             GameServices.Clock.SeekTo((1d + leave / 24d) * spd);
+            bool held = GameServices.Clock.IsHeld;
+            GameServices.Clock.IsHeld = true;   // a walk of a metre is over before the checks below have run
             yield return new WaitForSecondsRealtime(VillagerRoutine.ShelterCheckSeconds * ShelterChecksToWait);
             yield return Settle();
+            GameServices.Clock.IsHeld = held;
 
             Assert.IsTrue(routine.Pose.Walking && routine.Pose.BlockIndex == next,
                 $"harness: '{villager.name}' is not on her way off her station at {GameServices.Clock.HourOfDay:0.000} h");

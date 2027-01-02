@@ -174,6 +174,19 @@ namespace HiddenHarbours.Fishing
         /// that lies at her berth all night. Her landing must be done by then.</summary>
         public double LeavesBerthSeconds { get; private set; }
         public int PotCount => SetPositions.Length;
+
+        /// <summary>When she next leaves her berth after <paramref name="totalSeconds"/>, for the grounds
+        /// (<paramref name="forWork"/>) or for her mooring; <see cref="double.PositiveInfinity"/> when she does not
+        /// again today.</summary>
+        public double NextLeavesBerth(double totalSeconds, out bool forWork)
+        {
+            double next = double.PositiveInfinity;
+            forWork = false;
+            if (_restStage == NpcPotBoatStage.AtMooring && LeavesBerthSeconds > totalSeconds) next = LeavesBerthSeconds;
+            for (int i = 0; i < TripDepartSeconds.Length; i++)
+                if (TripDepartSeconds[i] > totalSeconds && TripDepartSeconds[i] <= next) { next = TripDepartSeconds[i]; forWork = true; }
+            return next;
+        }
         /// <summary>Pots on her whole string (<see cref="NpcPotDayDef.StringPots"/>, never under today's section).</summary>
         public int StringPots { get; private set; }
         /// <summary>Sections in her string: the days it takes her to visit all of it.</summary>

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Fishing::HiddenHarbours.Fishing.NpcPotDayDef
   Id: potday.stp_landry_monique
   OwnerId: owner.landry_monique
+  PersonId: npc.monique_landry
   RegionSceneName: StPeters
   Season: {fileID: 11400000, guid: bfa82f8edf5b4b9cb1150174c585f9bb, type: 2}
   Trap: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}

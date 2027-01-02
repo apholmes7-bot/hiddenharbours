@@ -291,6 +291,59 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Until(() => Line.LineCount == had, 6f, "threw it");
         }
 
+        private sealed class Crate : MonoBehaviour, ICarriable, IHandsNeeded
+        {
+            public int HandsNeeded => 2;
+            public string DefId => "test.crate";
+            public bool IsCarriable => true;
+            public Transform Transform => this != null ? transform : null;
+            public int BakedFacings => 0;
+            public void ShowFacing(int facingIndex) { }
+            public void RideSortingBand(int layer, int order) { }
+            public void OnLifted(ICarrier carrier) { }
+            public void OnPlaced() { }
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator BesideABollard_ThePressTiesThePainter_AndWithFullArmsItIsNotLost()
+        {
+            yield return Load(SaveOf(Lying(Mooring, BoatLie.Loose)));
+            yield return Frames(40);
+            IMooringCleat ashore = Line.LineShoreCleat(0);
+            Player.position = new Vector3(ashore.WorldPosition.x, ashore.WorldPosition.y + 0.6f, Player.position.z);
+            Physics2D.SyncTransforms();
+            yield return Until(() => Hands.Offer.Press == DockLinePress.LetGo, 2f, "was offered the line on that cleat");
+
+            var crate = new GameObject("TestCrate").AddComponent<Crate>();
+            crate.transform.position = Player.position;
+            var hands = Player.GetComponent<CarryHands>();
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(crate));
+            string told = null;
+            void Told(DevNotice n) => told = n.Text;
+            EventBus.Subscribe<DevNotice>(Told);
+            yield return PadRope();
+            EventBus.Unsubscribe<DevNotice>(Told);
+            Assert.AreEqual(2, Line.LineCount);
+            Assert.AreEqual(CarryMath.Message(CarryRefusal.HandsFull), told, "nothing was seen to happen");
+
+            while (Line.IsMadeFast) Line.LetGo(Line.LineBoatCleat(0));
+            Line.Hold(Player);
+            yield return Until(() => Hands.Offer.Press == DockLinePress.Throw, 2f, "was offered a throw");
+            yield return PadRope();
+            Assert.IsTrue(Line.IsRooted, "with full arms the painter is laid down where he stands");
+            yield return PadRope();
+            Assert.IsTrue(Line.IsHeld, "and taken up again");
+
+            Assert.AreEqual(CarryRefusal.None, hands.TryPlace(crate));
+            Object.Destroy(crate.gameObject);
+            yield return Until(() => !hands.IsCarrying && Hands.Offer.Press == DockLinePress.Throw, 3f, "had his hands free");
+            yield return PadRope();
+            Assert.IsTrue(Hands.IsBusy || Line.IsMadeFast, "nothing was seen to happen");
+            yield return Until(() => Line.IsMadeFast, 6f, "made the painter fast");
+            Assert.AreEqual(1, Line.LineCount);
+            Assert.IsFalse(Line.IsHeld);
+        }
+
         [UnityTest, Timeout(600000)]
         public IEnumerator LinesForgotten_AtTheHelm_SheComesFree()
         {

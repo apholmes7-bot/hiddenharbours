@@ -47,6 +47,19 @@ namespace HiddenHarbours.Player
             return refusal == CarryRefusal.None ? PlaceAshore(thing, spot) : refusal;
         }
 
+        /// <summary>A thing that was not in his hands (he had set it down aboard) laid at <paramref name="spot"/>, as if
+        /// he had put it there himself. The caller found the spot good.</summary>
+        public void LayAshore(ICarriable thing, Transform home, Vector2 spot)
+        {
+            Transform parent = home != null && home.gameObject.activeInHierarchy ? home : null;
+            thing.Transform.SetParent(parent, worldPositionStays: false);
+            if (parent == null) LeaveInThisRegion(thing.Transform.gameObject);
+            thing.Transform.position = spot;
+            thing.OnPlaced();
+            NoteSetDownAshore(thing, spot, 0f);
+            if (thing is CarriableCatch fish) NoteCatchSetDown(fish, spot);
+        }
+
         /// <summary>The spot a thing set down now would land on; the refusal says why there is none.</summary>
         public CarryRefusal TryFindSetDownSpot(out Vector2 spot)
         {

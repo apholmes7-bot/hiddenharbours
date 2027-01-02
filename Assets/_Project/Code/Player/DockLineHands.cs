@@ -57,13 +57,14 @@ namespace HiddenHarbours.Player
             RopeActionClaim.IsClaimed = his;
             bool offered = _doing == Doing.Nothing && his;
             _pressWaits = offered && (_pressWaits || pressed);
+            bool refused = false;
             // Pressed while he still straightens from the last one: done when his hands are free, never lost.
             if (_pressWaits && HandActs.FigureOf(Actor)?.IsReaching != true)
             {
                 _pressWaits = false;
-                Begin(mode, deck);
+                refused = !Begin(mode, deck);
             }
-            return pressed && his;
+            return pressed && his && !refused;
         }
 
         private void Bind(BoatController boat, BoatMooring mooring)
@@ -128,7 +129,7 @@ namespace HiddenHarbours.Player
 
         // ---- the press ----------------------------------------------------------------------------------------
 
-        private void Begin(ControlMode mode, DeckWalkController deck)
+        private bool Begin(ControlMode mode, DeckWalkController deck)
         {
             _line = Offer.Line;
             _fromTheDock = mode == ControlMode.OnFoot;
@@ -150,8 +151,13 @@ namespace HiddenHarbours.Player
             var reach = new HandReach(HandMove.Take, height > 0.45f ? HandPlace.Waist : HandPlace.Handle, at);
             InteractActor actor = Actor;
             IHandFigure figure = HandActs.FigureOf(actor);
-            if (figure == null) { deed(actor); return; }         // nobody to show it: it is done all the same
-            if (!figure.TryReach(reach, deed)) _doing = Doing.Nothing;      // his arms are full, or busy
+            if (figure == null) { deed(actor); return true; }         // nobody to show it: it is done all the same
+            if (figure.TryReach(reach, deed)) return true;
+            _doing = Doing.Nothing;
+            // His arms are full. The painter needs no hand at the bollard: it is laid down or taken up where he stands.
+            if (_fromTheDock && _mooring.IsMoored) return false;
+            EventBus.Publish(new DevNotice(CarryMath.Message(CarryRefusal.HandsFull)));
+            return true;
         }
 
         private InteractActor Actor => InteractActorProbe.Has ? InteractActorProbe.Current

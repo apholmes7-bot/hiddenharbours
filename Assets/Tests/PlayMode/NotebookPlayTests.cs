@@ -136,6 +136,18 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator The_skipper_putting_him_ashore_shuts_the_book()
+        {
+            EventBus.Publish(new NotebookRequested("test"));
+            yield return null;
+            Assert.IsTrue(_book.IsOpen);
+            EventBus.Publish(new CalledAshore());
+            Assert.IsFalse(_book.IsOpen);
+            Assert.IsFalse(InteractionGate.IsBlocked, "and the world has its keys back");
+            Assert.IsFalse(MoveActionClaim.IsClaimed);
+        }
+
+        [UnityTest]
         public IEnumerator The_book_stays_up_across_frames_rather_than_being_shut_by_the_press_that_opened_it()
         {
             EventBus.Publish(new NotebookRequested("test"));

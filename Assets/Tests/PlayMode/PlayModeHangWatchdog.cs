@@ -63,6 +63,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const string JournalFile = "playmode-events.tsv";
         /// <summary>Every fixture the test assemblies hold, before any filter. tools/ci/playmode_halves.py reads it.</summary>
         const string KnownFile = "playmode-known.tsv";
+        /// <summary>The same for an EditMode run, which is divided too. It is all this class does there.</summary>
+        const string EditKnownFile = "editmode-known.tsv";
         static DateTime _deadlineUtc = DateTime.MaxValue;
 
         /// <summary>How long the editor's crash handler gets to print the stopped main thread's native stack.</summary>
@@ -112,7 +114,12 @@ namespace HiddenHarbours.Tests.PlayMode
         public void RunStarted(ITest testsToRun)
         {
             // isPlaying: the callback is an assembly attribute, and only a PlayMode run is in play mode.
-            if (!Armed || !Application.isPlaying) return;
+            if (!Armed) return;
+            if (!Application.isPlaying)
+            {
+                TryWrite(EditKnownFile, KnownFixtures(testsToRun));
+                return;
+            }
             // The framework hands over the whole loaded tree here. -testFilter is applied after this call.
             TryWrite(KnownFile, KnownFixtures(testsToRun));
             Watch.RunStarted(DateTime.UtcNow);

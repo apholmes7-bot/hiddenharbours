@@ -1,10 +1,10 @@
-"""Divide the PlayMode suite between two jobs, and prove afterwards that nothing was left out.
+"""Divide the EditMode and PlayMode suites between two jobs each, and prove afterwards that nothing was left out.
 
-  playmode_halves.py filter a|b       print that half's -testFilter value
-  playmode_halves.py gate DIR RESULT  judge the three reports in DIR. RESULT is the three jobs' joint result
+  playmode_halves.py filter SUITE     print the -testFilter value of editmode-a, editmode-b, playmode-a or playmode-b
+  playmode_halves.py gate DIR RESULT  judge the four reports in DIR. RESULT is the four jobs' joint result
 
-Half b is every class whose name starts with a letter in HALF_B. Half a is everything else, so a new
-class always belongs to a half without being listed anywhere. Times: docs/tooling/playmode-time-budget.md.
+Half b is every class whose name starts with a letter in HALF_B or EDIT_HALF_B. Half a is everything else, so a
+new class always belongs to a half without being listed anywhere. Times: docs/tooling/playmode-time-budget.md.
 """
 
 import argparse
@@ -18,18 +18,26 @@ import results
 
 # One unbroken stretch of the run order keeps nearly every class behind the same class as before.
 HALF_B = "F-R"
+EDIT_HALF_B = "M-T"
 
 # Both filters are written as an exclusion ("!"). A filter that INCLUDES names also wakes the matching
 # [Explicit] tests, such as hour-long picture runs. An exclusion leaves them skipped, as an unfiltered run does.
 # The framework tries a pattern on a test and on every suite above it, so "everything but half b" must not
 # match the suites that hold half b: the project, the assembly (.dll) and the namespaces down to PlayMode.
+#
+# EditMode classes live in some twenty namespaces, so there the class is found by its own name: the first part
+# that ends in "Tests" with something before it. A class named otherwise would run in both halves, and the gate
+# would say so.
+_EDIT_CLASS = r"^((?!\w+Tests\b)\w+\.)*"
 FILTERS = {
-    "a": rf"!^HiddenHarbours\.Tests\.PlayMode\.[{HALF_B}]",
-    "b": rf"!^(?!HiddenHarbours(\.Tests(\.PlayMode(\.[{HALF_B}]|$)|$)|$))(?!.*\.dll$).*\.",
+    "editmode-a": rf"!{_EDIT_CLASS}[{EDIT_HALF_B}]\w*Tests\b",
+    "editmode-b": rf"!{_EDIT_CLASS}(?![{EDIT_HALF_B}])\w+Tests\b",
+    "playmode-a": rf"!^HiddenHarbours\.Tests\.PlayMode\.[{HALF_B}]",
+    "playmode-b": rf"!^(?!HiddenHarbours(\.Tests(\.PlayMode(\.[{HALF_B}]|$)|$)|$))(?!.*\.dll$).*\.",
 }
 
-EDIT = "editmode-results.xml"
-HALVES = {half: (f"playmode-{half}-results.xml", f"playmode-{half}-known.tsv") for half in FILTERS}
+PLATFORMS = {"EditMode": "editmode", "PlayMode": "playmode"}
+HALVES = "ab"
 MAX_NAMES = 40
 
 
@@ -66,12 +74,37 @@ def coverage(known, ran):
     return problems
 
 
+def judge_halves(directory, platform, prefix, summaries):
+    """Problems in how one suite's two halves, taken together, cover what its assemblies hold."""
+    problems = []
+    lists = {}
+    for half in HALVES:
+        name = f"{prefix}-{half}-known.tsv"
+        try:
+            lists[half] = read_known(directory / name)
+        except (OSError, ValueError) as error:
+            problems.append(f"{name}: no usable list of test classes ({error})")
+    if len(lists) == 2 and lists["a"] != lists["b"]:
+        odd = sorted(name for name, _ in lists["a"].items() ^ lists["b"].items())
+        problems.append(f"the two {platform} halves were built with different test classes: "
+                        + ", ".join(dict.fromkeys(odd)))
+    reports = {half: f"{prefix}-{half}-results.xml" for half in HALVES}
+    ran = {half: summaries[report].fixtures for half, report in reports.items() if report in summaries}
+    if lists and len(ran) == 2:
+        for known in lists.values():
+            problems += [f"{platform} {problem}" for problem in coverage(known, ran)
+                         if f"{platform} {problem}" not in problems]
+        print(f"\n{platform} classes: {len(ran['a'])} in half a + {len(ran['b'])} in half b, "
+              f"{len(next(iter(lists.values())))} in the assemblies")
+    return problems
+
+
 def gate(directory, jobs):
     problems = []
     if jobs != "success":
-        problems.append(f"the three test jobs ended as '{jobs or 'unknown'}', not 'success'")
+        problems.append(f"the four test jobs ended as '{jobs or 'unknown'}', not 'success'")
     summaries = {}
-    for name in (EDIT, *(report for report, _ in HALVES.values())):
+    for name in (f"{suite}-results.xml" for suite in FILTERS):
         try:
             summary = results.read_results(directory / name)
         except (OSError, ValueError, ET.ParseError) as error:
@@ -83,39 +116,26 @@ def gate(directory, jobs):
         if not summary.counts["Passed"]:
             problems.append(f"{name}: not one test passed")
 
-    lists = {}
-    for half, (_, name) in HALVES.items():
-        try:
-            lists[half] = read_known(directory / name)
-        except (OSError, ValueError) as error:
-            problems.append(f"{name}: no usable list of test classes ({error})")
-    if len(lists) == 2 and lists["a"] != lists["b"]:
-        odd = sorted(name for name, _ in lists["a"].items() ^ lists["b"].items())
-        problems.append("the two halves were built with different test classes: " + ", ".join(dict.fromkeys(odd)))
-    ran = {half: summaries[report].fixtures for half, (report, _) in HALVES.items() if report in summaries}
-    if lists and len(ran) == 2:
-        for known in lists.values():
-            problems += [problem for problem in coverage(known, ran) if problem not in problems]
-        print(f"\nPlayMode classes: {len(ran['a'])} in half a + {len(ran['b'])} in half b, "
-              f"{len(next(iter(lists.values())))} in the assemblies")
+    for platform, prefix in PLATFORMS.items():
+        problems += judge_halves(directory, platform, prefix, summaries)
     print()
     for problem in problems:
         print(f"ERROR: {problem}")
     if not problems:
-        print("All three jobs ran and passed, and every PlayMode class ran in exactly one half.")
+        print("All four jobs ran and passed, and every class ran in exactly one half of its suite.")
     return 1 if problems else 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("filter").add_argument("half", choices=sorted(FILTERS))
+    commands.add_parser("filter").add_argument("suite", choices=sorted(FILTERS))
     judge = commands.add_parser("gate")
     judge.add_argument("directory", type=Path)
     judge.add_argument("jobs")
     args = parser.parse_args(argv)
     if args.command == "filter":
-        print(FILTERS[args.half])
+        print(FILTERS[args.suite])
         return 0
     return gate(args.directory, args.jobs)
 

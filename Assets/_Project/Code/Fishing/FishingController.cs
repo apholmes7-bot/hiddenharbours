@@ -312,6 +312,7 @@ namespace HiddenHarbours.Fishing
             InstallSchoolModel();
             _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Subscribe<CalledAshore>(OnCalledAshore);
             EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             EventBus.Subscribe<InnerVoiceCueSpoken>(OnInnerVoiceCueSpoken);
         }
@@ -333,6 +334,12 @@ namespace HiddenHarbours.Fishing
             _carried = e.Carried;
         }
 
+        /// <summary>He is put ashore: the line comes in, and a fish still on it is lost. Public as above.</summary>
+        public void OnCalledAshore(CalledAshore e)
+        {
+            if (_phase != FishingPhase.Idle) ToIdle();
+        }
+
         /// <summary>Offer the fish to her hands. False = no hands published, or hands already full of a
         /// catch — the caller then lands it in the hold, which is the compatibility path.</summary>
         private static bool TryLandInHand(in CatchItem item)
@@ -344,6 +351,7 @@ namespace HiddenHarbours.Fishing
         private void OnDisable()
         {
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Unsubscribe<CalledAshore>(OnCalledAshore);
             EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             EventBus.Unsubscribe<InnerVoiceCueSpoken>(OnInnerVoiceCueSpoken);
 

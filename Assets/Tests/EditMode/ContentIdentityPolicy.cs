@@ -71,6 +71,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Boats.DeckGearKitDef", new[] { "deckgearkit" } },
             { "HiddenHarbours.Boats.DeckPotStowageDef", new[] { "potstowage" } },
             { "HiddenHarbours.Boats.PotStackDef", new[] { "potstack" } },
+            { "HiddenHarbours.Core.BoardingRulesDef", new[] { "boarding_rules" } },
             { "HiddenHarbours.Core.PlayerPotStacksDef", new[] { "potstacks" } },
             { "HiddenHarbours.Boats.FuelSpeedCurveDef", new[] { "fuelcurve" } },
             { "HiddenHarbours.Boats.FuelSpeedProfileDef", new[] { "fuelprofile" } },

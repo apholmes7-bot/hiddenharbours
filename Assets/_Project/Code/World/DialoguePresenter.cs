@@ -381,12 +381,14 @@ namespace HiddenHarbours.World
         private void OnEnable()
         {
             EventBus.Subscribe<CatalogClosed>(OnCatalogClosed);
+            EventBus.Subscribe<CalledAshore>(OnCalledAshore);
             if (IsShowing) AnnounceOpen();   // re-enabled mid-conversation: it is up again
         }
 
         private void OnDisable()
         {
             EventBus.Unsubscribe<CatalogClosed>(OnCatalogClosed);
+            EventBus.Unsubscribe<CalledAshore>(OnCalledAshore);
 
             // A bubble destroyed/disabled mid-line must never leave interaction wedged off.
             if (IsShowing) InteractionGate.Reset();
@@ -545,6 +547,8 @@ namespace HiddenHarbours.World
             _runner.Close();
             Finish();
         }
+
+        private void OnCalledAshore(CalledAshore _) => Close();
 
         private void Finish()
         {

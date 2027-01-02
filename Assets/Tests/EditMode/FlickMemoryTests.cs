@@ -106,7 +106,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Less(Vector2.Angle(at60.Direction, here.Direction), 1.5f);
         }
 
-        /// <summary>Through the rod itself. With the 256 frames the line never left at 144 and above.</summary>
+        /// <summary>Through the rod itself. With the 256 frames the line never left at 240.</summary>
         [Test]
         public void ACarefulPull_Flies_OnEveryScreen([Values(30f, 60f, 144f, 240f)] float hz)
         {

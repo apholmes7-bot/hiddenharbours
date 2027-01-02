@@ -146,6 +146,18 @@ namespace HiddenHarbours.App
             return boat != null && Describe(boat, out def, out hull, out pose);
         }
 
+        /// <summary>Today's times on <paramref name="defId"/>'s boat, or null before her first frame.</summary>
+        internal NpcPotDay TodayOf(string defId) => Find(defId)?.Today;
+
+        /// <summary>Her skipper as she is drawn right now, on the wharf or on the boat, or null with no figure.</summary>
+        public Transform SkipperFigure(string defId)
+        {
+            Boat boat = Find(defId);
+            if (boat == null || boat.Hull == null) return null;
+            if (boat.Walk != null && boat.Walk.IsAshore) return boat.Walk.Body.transform;
+            return boat.Skipper != null ? boat.Skipper.transform : null;
+        }
+
         private static bool Describe(Boat boat, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose pose)
         {
             def = boat.Def; hull = boat.Hull; pose = boat.Pose;

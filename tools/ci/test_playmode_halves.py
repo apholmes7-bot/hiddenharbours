@@ -10,6 +10,9 @@ import playmode_halves as halves
 NS = "HiddenHarbours.Tests.PlayMode."
 A = {NS + "ArrivalPlayTests": 2, NS + "SailPlayTests": 1, "HiddenHarbours.Tests.Audio.MusicPlayTests": 1}
 B = {NS + "FishingPlayTests": 3, NS + "RoadPlayTests": 1}
+EDIT = "HiddenHarbours.Tests.EditMode."
+EDIT_A = {EDIT + "AnchorTests": 2, "HiddenHarbours.Tests.UI.EditMode.HelmTests": 1}
+EDIT_B = {EDIT + "ShoreTests": 2, EDIT + "ShoreTests+Cove": 1, "HiddenHarbours.Tests.RoadTests(2)": 1}
 
 
 def excluded(pattern, name):
@@ -19,8 +22,9 @@ def excluded(pattern, name):
     """
     assert pattern.startswith("!")
     parts = name.split(".")
-    above = ["Hidden Harbours", "HiddenHarbours.Tests.PlayMode.dll", "HiddenHarbours.Tests.Audio.PlayMode.dll"]
-    above += [".".join(parts[:i]) for i in range(1, len(parts) + 1)] + [name + ".ACase"]
+    above = ["Hidden Harbours", "HiddenHarbours.Tests.PlayMode.dll", "HiddenHarbours.Tests.Audio.PlayMode.dll",
+             "HiddenHarbours.Tests.UI.EditMode.dll", "/home/runner/Library/ScriptAssemblies/HiddenHarbours.Tests.EditMode.dll"]
+    above += [".".join(parts[:i]) for i in range(1, len(parts) + 1)] + [name + ".ACase", name + ".Runs.AllTests"]
     return any(re.search(pattern[1:], suite) for suite in above)
 
 
@@ -42,13 +46,24 @@ class FilterTests(unittest.TestCase):
                   "HiddenHarbours.Tests.World.GullTests", "Elsewhere.FooTests"]
         for name in names:
             with self.subTest(name=name):
-                self.assertNotEqual(excluded(halves.FILTERS["a"], name), excluded(halves.FILTERS["b"], name))
+                self.assertNotEqual(excluded(halves.FILTERS["playmode-a"], name), excluded(halves.FILTERS["playmode-b"], name))
 
     def test_the_two_longest_classes_are_apart(self):
-        self.assertFalse(excluded(halves.FILTERS["a"], NS + "DoryAtSeaLevelPlayTests"))
-        self.assertFalse(excluded(halves.FILTERS["b"], NS + "FishingAsANewPlayerPlayTests"))
+        self.assertFalse(excluded(halves.FILTERS["playmode-a"], NS + "DoryAtSeaLevelPlayTests"))
+        self.assertFalse(excluded(halves.FILTERS["playmode-b"], NS + "FishingAsANewPlayerPlayTests"))
 
-    def test_neither_filter_can_wake_explicit_tests_or_be_split_up(self):
+    def test_every_editmode_class_belongs_to_the_half_of_its_own_first_letter(self):
+        # The namespaces the suites really use, and the one the letter must not be taken from.
+        for space in ("", ".EditMode", ".EditMode.Regression", ".RigBaking", ".RigBaking.EditMode", ".Sell", ".UI.EditMode"):
+            for initial in "ABCDEFGHIJKLMNOPQRSTUVWXYZ_az":
+                for tail in ("xTests", "xTests+Nested", "xTests(1.5f)"):
+                    name = f"HiddenHarbours.Tests{space}.{initial}{tail}"
+                    with self.subTest(name=name):
+                        in_b = initial in "MNOPQRST"
+                        self.assertEqual(excluded(halves.FILTERS["editmode-a"], name), in_b)
+                        self.assertEqual(excluded(halves.FILTERS["editmode-b"], name), not in_b)
+
+    def test_no_filter_can_wake_explicit_tests_or_be_split_up(self):
         for pattern in halves.FILTERS.values():
             self.assertTrue(pattern.startswith("!"))
             self.assertNotRegex(pattern, r"[;'\s]")
@@ -59,17 +74,19 @@ class GateTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.directory = Path(temp.name)
-        self.write("editmode-results.xml", report({"Edit": 2}))
+        self.write("editmode-a-results.xml", report(EDIT_A))
+        self.write("editmode-b-results.xml", report(EDIT_B))
         self.write("playmode-a-results.xml", report(A))
         self.write("playmode-b-results.xml", report(B))
         self.known({**A, **B})
+        self.known({**EDIT_A, **EDIT_B}, suite="editmode")
 
     def write(self, name, text):
         (self.directory / name).write_text(text, encoding="utf-8")
 
-    def known(self, fixtures, which="ab"):
+    def known(self, fixtures, which="ab", suite="playmode"):
         for half in which:
-            self.write(f"playmode-{half}-known.tsv", "".join(f"{n}\t{c}\n" for n, c in fixtures.items()))
+            self.write(f"{suite}-{half}-known.tsv", "".join(f"{n}\t{c}\n" for n, c in fixtures.items()))
 
     def judge(self, jobs="success"):
         out = io.StringIO()
@@ -85,7 +102,8 @@ class GateTests(unittest.TestCase):
     def test_complete_halves_are_green(self):
         code, out = self.judge()
         self.assertEqual(code, 0, out)
-        self.assertIn("3 in half a + 2 in half b, 5 in the assemblies", out)
+        self.assertIn("PlayMode classes: 3 in half a + 2 in half b, 5 in the assemblies", out)
+        self.assertIn("EditMode classes: 2 in half a + 3 in half b, 5 in the assemblies", out)
 
     def test_a_job_that_did_not_succeed_is_red(self):
         for jobs in ("failure", "cancelled", "skipped", ""):
@@ -103,7 +121,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.judge()[0], 0)
 
     def test_an_empty_or_wholly_skipped_report_is_red(self):
-        for name, fixtures in (("editmode", {"Edit": 2}), ("playmode-a", A), ("playmode-b", B)):
+        for name, fixtures in (("editmode-a", EDIT_A), ("editmode-b", EDIT_B), ("playmode-a", A), ("playmode-b", B)):
             with self.subTest(name=name):
                 self.write(f"{name}-results.xml", report({}))
                 self.red("ZERO TESTS MATCHED")
@@ -122,6 +140,13 @@ class GateTests(unittest.TestCase):
     def test_a_class_in_both_halves_is_red(self):
         self.write("playmode-b-results.xml", report({**B, NS + "SailPlayTests": 1}))
         self.red(f"BOTH halves (1): {NS}SailPlayTests")
+
+    def test_an_editmode_class_lost_or_run_twice_is_red(self):
+        self.known({**EDIT_A, **EDIT_B, EDIT + "GhostTests": 4}, suite="editmode")
+        self.red(f"EditMode classes that ran in NEITHER half (1): {EDIT}GhostTests")
+        self.known({**EDIT_A, **EDIT_B}, suite="editmode")
+        self.write("editmode-b-results.xml", report({**EDIT_B, EDIT + "AnchorTests": 2}))
+        self.red(f"EditMode classes that ran in BOTH halves (1): {EDIT}AnchorTests")
 
     def test_a_class_that_ran_only_in_part_is_red(self):
         self.write("playmode-b-results.xml", report({**B, NS + "FishingPlayTests": 2}))

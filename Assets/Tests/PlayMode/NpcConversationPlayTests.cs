@@ -464,6 +464,23 @@ namespace HiddenHarbours.Tests.PlayMode
                         "tomorrow they said nothing — the day is not reaching the schedule");
         }
 
+        /// <summary>A game begun after another in one sitting: its first day is its own, whatever was said on the same day
+        /// of the game before.</summary>
+        [UnityTest]
+        public IEnumerator AnotherGame_LetsThemTalkOnTheSameDay()
+        {
+            yield return At(DueHour());
+            yield return Until(() => _director.Running == null && _spoken.Count >= 2);
+            int after = _spoken.Count;
+            Assert.That(after, Is.EqualTo(2), "control: they have talked today");
+
+            EventBus.Publish(new GameLoaded());
+            yield return At(DueHour());
+            yield return Until(() => _spoken.Count > after);
+
+            Assert.That(_spoken.Count, Is.GreaterThan(after), "the new game still counts the last game's talk as today's");
+        }
+
         // ---- handover -----------------------------------------------------------------------------
 
         /// <summary>

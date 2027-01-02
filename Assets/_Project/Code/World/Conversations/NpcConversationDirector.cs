@@ -171,15 +171,24 @@ namespace HiddenHarbours.World
         {
             if (_subscribed) return;
             EventBus.Subscribe<AmbientSpeechEnded>(OnSpeechEnded);
+            EventBus.Subscribe<GameLoaded>(OnGameLoaded);
             _subscribed = true;
         }
 
         private void OnDisable()
         {
-            if (_subscribed) EventBus.Unsubscribe<AmbientSpeechEnded>(OnSpeechEnded);
+            if (_subscribed)
+            {
+                EventBus.Unsubscribe<AmbientSpeechEnded>(OnSpeechEnded);
+                EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            }
             _subscribed = false;
             Abort(AmbientSpeechEndReason.Cancelled);
         }
+
+        // This host outlives the world: without this, what was said on a day of the last game is taken as said on the
+        // same day of the next one, and a new game started from the title is a day of silent neighbours.
+        private void OnGameLoaded(GameLoaded _) => ForgetSessionState();
 
         // ---- the tick ---------------------------------------------------------------------------
 
