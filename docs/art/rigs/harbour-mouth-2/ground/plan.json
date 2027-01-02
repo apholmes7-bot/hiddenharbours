@@ -4540,117 +4540,117 @@
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -501.8,
-     -202
+     -495.9,
+     -200.8
     ],
     "side": "port",
     "way": "small",
     "winter": "Spar",
-    "bed": -4.139
+    "bed": -4.163
    },
    {
     "id": "mark.hbm_spar_2",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -499.2,
-     -130.3
+     -504.3,
+     -133.6
     ],
     "side": "stbd",
     "way": "small",
     "winter": "Spar",
-    "bed": -5.74
+    "bed": -5.845
    },
    {
     "id": "mark.hbm_spar_3",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -559.8,
-     -90
+     -554.5,
+     -87.1
     ],
     "side": "port",
     "way": "small",
     "winter": "Spar",
-    "bed": -6.082
+    "bed": -6.147
    },
    {
     "id": "mark.hbm_spar_4",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -561.4,
-     -20.7
+     -567.3,
+     -21.8
     ],
     "side": "stbd",
     "way": "small",
     "winter": "Spar",
-    "bed": -5.781
+    "bed": -5.782
    },
    {
     "id": "mark.hbm_spar_5",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -587,
-     45.3
+     -581.2,
+     43.9
     ],
     "side": "port",
     "way": "small",
     "winter": "Spar",
-    "bed": -6.185
+    "bed": -6.132
    },
    {
     "id": "mark.hbm_spar_6",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -530.9,
-     87.2
+     -534.9,
+     91.7
     ],
     "side": "stbd",
     "way": "small",
     "winter": "Spar",
-    "bed": -5.583
+    "bed": -5.342
    },
    {
     "id": "mark.hbm_spar_7",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -489.9,
-     143.1
+     -487,
+     137.9
     ],
     "side": "port",
     "way": "small",
     "winter": "Spar",
-    "bed": -5.388
+    "bed": -5.61
    },
    {
     "id": "mark.hbm_spar_8",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -418.9,
-     153.6
+     -422.2,
+     158.6
     ],
     "side": "stbd",
     "way": "small",
     "winter": "Spar",
-    "bed": -6.148
+    "bed": -6.085
    },
    {
     "id": "mark.hbm_spar_9",
     "kind": "Spar",
     "size": 1.2,
     "at": [
-     -386,
-     215.2
+     -381.3,
+     211.3
     ],
     "side": "port",
     "way": "small",
     "winter": "Spar",
-    "bed": -6.254
+    "bed": -6.323
    },
    {
     "id": "mark.hbm_mooring_1",
