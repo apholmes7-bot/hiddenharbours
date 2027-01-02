@@ -25,7 +25,8 @@ Nothing under `Assets/` or `tools/` was touched. It was made without the editor:
 | The East Water | (1520, -160), 760 x 520 m; 40 m of it lie over this region | stays where it is and gives up its northern 40 m: middle (0, -20), 760 x 480 m. Decided by the director |
 | A second ferry | not there | hull id `island_ferry_2`, beside `island_ferry` |
 | The ferries' draught | 6.6 m by the fleet's rule | 2.5 m, as drawn. The bed is dug for either |
-| The hours | not there | away at 07:00, the sister in at 17:14, both in `day/hours.json` |
+| The hours | not there | away at 07:00, the sister in at 17:14, both in `day/hours.json`. Decided by the director |
+| The sisters' names | not there | `island_ferry` is Early Tide, `island_ferry_2` is Late Tide. Decided by the director |
 
 ## 3. Outside this folder: what has to change
 
@@ -68,7 +69,7 @@ Nothing under `Assets/` or `tools/` was touched. It was made without the editor:
 
 ## 5. Order of building
 
-Each step can be played before the next begins.
+Each step can be played before the next begins. The director has said yes to step 1 right after the demo, and judges the distances in it before anything else is built.
 
 1. **Water and ground with all seams.** Region file, heights, ground kinds, edges, passages, swell. The city's 20 buoys go; the East Water gives up its 40 m. *You can sail from St Peters to the city.*
 2. **Marks and ways.** 65 marks, the bell, the range marks, moorings, tide pole, fishing places. *You can read your way, by night too, and fish.*
@@ -101,7 +102,7 @@ Each step can be played before the next begins.
 
 The span's lip stands at 1.055 + tide, always 37.0 m out. Pictures 0 (high) to 8 (low) are .55 m apart; between two of them move its columns by whole pixels.
 
-**The ferries.** Two sisters from one rig file, `ship` `a` or `b`. Hull, decks, ramps and rooms are the same faces, so each fits both berths. Keys: `age` (`kept`, `light`, `tired`, `new`), `season` (`none`, `winter`, `december`). Light only the running lights of the end that leads. Name plates are blank; `ferry/plates.json` has the places. A full load is 26 vehicles with one long lorry. One leaves here each morning and the other comes in late in the day. At 6 m a second berth to edge takes 4.4 minutes at the screen.
+**The ferries.** Two sisters from one rig file, `ship` `a` or `b`. Hull, decks, ramps and rooms are the same faces, so each fits both berths. Keys: `age` (`kept`, `light`, `tired`, `new`), `season` (`none`, `winter`, `december`). Light only the running lights of the end that leads. Name plates are blank in the drawing; `ferry/plates.json` has the places and the names. A full load is 26 vehicles with one long lorry. One leaves here each morning and the other comes in late in the day. At 6 m a second berth to edge takes 4.4 minutes at the screen.
 
 **Landing stage.** It lies along the map from (475.8, 118.6) to (497, 88), deck at 2.5 m, drawn 1.9 m up. Who stands on it is drawn after it. Its bed at the head is -2.82: .6 m of water at the lowest tide.
 
@@ -120,7 +121,7 @@ The span's lip stands at 1.055 + tide, always 37.0 m out. Pictures 0 (high) to 8
 | Used as they are | buoy kit, boat lamps, vehicles and trailer, people, trees pass 7, plants land 6 and shore 6, `coast-11`, `cmb-houses-kit`, `cmb-yard-kit`, `nmc-main-street-kit`, rooms kit, sea mammals 1, birds 2, all boats but the ferries |
 | New here | terminal, two ferries, bell buoy, range marks, tide pole, weir, old ribs, perch, red post, floats, bus, landing stage, steps, hay cocks, lot boards and stakes, insides of five buildings |
 | Stand-ins, in the pictures only | people and parked cars. In the game they come from routines |
-| Not done | the bus's run, sounds (listed in `life.json`, not made), a storm day, the waiting room's talk, the sisters' names, words for the boards |
+| Not done | the bus's run, sounds (listed in `life.json`, not made), a storm day, the waiting room's talk, words for the boards |
 
 ## 8. Memory and checking
 

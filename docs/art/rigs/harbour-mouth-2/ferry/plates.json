@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/ferry-plates@1",
- "rule": "Both ships carry blank plates. A name is laid on the board as a picture of its own, so it can be swapped. The names are the director's to choose.",
+ "rule": "Both ships carry blank plates. A name is laid on the board as a picture of its own, so it can be swapped. The names are chosen: see names.",
  "board": {
   "width_m": 3.2,
   "height_m": 0.62,
@@ -55,6 +55,10 @@
    "edge": "house paint",
    "letters": "house paint"
   }
+ },
+ "names": {
+  "island_ferry": "EARLY TIDE",
+  "island_ferry_2": "LATE TIDE"
  },
  "name_proposals": [
   [

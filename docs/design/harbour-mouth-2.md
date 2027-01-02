@@ -39,7 +39,7 @@ There are twenty things to do on the water, shown in `review/04-sailing-times-an
 
 ## The two ferries
 
-Two sisters. Each morning one leaves here at seven; towards evening the other comes in. You can tell them apart by funnels, boats and paint, and at night by their rows of windows. Their names are still to choose.
+Two sisters. Each morning one leaves here at seven; towards evening the other comes in. You can tell them apart by funnels, boats and paint, and at night by their rows of windows. Their names are **Early Tide** and **Late Tide**. They take turns: the one that comes in this evening leaves tomorrow morning.
 
 ## Who lives here
 

@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/ferry-hours@1",
- "status": "a proposal, worked out and never sailed; change a number here and the whole day follows",
+ "status": "approved by the director; worked out and never sailed; change a number here and the whole day follows",
  "leaves_home": 7,
  "leaves_far_shore": 7,
  "speed_mps": 6,

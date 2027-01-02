@@ -19,7 +19,7 @@ The last column has her leave the far shore at ${hr(TABLE.HOURS.leaves_far_shore
 
 ## The hours
 
-**All of them come from one small table, \`hours.json\`.** Change a number there and \`ferryAt\` and this page follow. They are a proposal still to be approved: worked out, never sailed.
+**All of them come from one small table, \`hours.json\`.** Change a number there and \`ferryAt\` and this page follow. They are approved: away at 07:00, her sister in at 17:14. Worked out, never sailed.
 
 | | Leaves her berth | Enters the strait | Leaves the strait | Berthed |
 |---|---|---|---|---|
