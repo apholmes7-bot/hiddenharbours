@@ -9,7 +9,8 @@ Look first: `review/01-seams.png`, `02-region-west.png`, `03-region-east.png`.
 | `ground/HarbourMouthSeabed_HeightTex_plan.png`, `..StillTex_plan.png` | height and still water: 3800 x 876, 16-bit grey, height = -13 + 25 x code / 65535, as in pass 1. The still sheet holds the brook now |
 | `ground/HarbourMouthSplatA..F.png` | the 24 ground kinds, one a place, in the city's order |
 | `ground/plan.json`, `seams.json`, `surface-rules.json` | every line and place, the edges with their table, the rules |
-| `ground/shore-pieces.json`, `stones.json` | the banks' pieces and the stones of `coast-11`, each with its place |
+| `ground/walls.json` | the banks and the red cliff as running walls, one row an asset in the game's own form (`CliffWallDef`): brow, toe, drop and height of the foot every quarter metre |
+| `ground/shore-pieces.json`, `stones.json` | the falls of stone at the foot, the steps, and the stones of `coast-11`, each with its place |
 | `src/lines.cjs` | the one source of every line; `src/neighbours.cjs` reads the neighbours' ground as the game has it today |
 
 Build: `node ground/build.cjs`, `node ground/pieces.cjs`, then `node scenes/look.cjs seams|west|east|before|cliff|brook|point`. The pictures the scripts read must be there: `git lfs pull`. The same files come out every time.
