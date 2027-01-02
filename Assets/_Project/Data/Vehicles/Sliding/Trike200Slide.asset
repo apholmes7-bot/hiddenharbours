@@ -16,6 +16,7 @@ MonoBehaviour:
   DisplayName: Trike
   Vehicle: {fileID: 11400000, guid: 0455e0e66384423488639b3cac63e9ef, type: 2}
   Ground: {fileID: 11400000, guid: a94d3c18e96d4e6995b65b08d2f00b01, type: 2}
+  Strength: 1.5
   GripScale: 0.53
   DegreesPerOverload: 20
   MaxDegrees: 7.5

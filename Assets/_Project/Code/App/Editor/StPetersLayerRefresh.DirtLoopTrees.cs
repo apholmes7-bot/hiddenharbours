@@ -10,10 +10,10 @@ namespace HiddenHarbours.App.Editor
 {
     public static partial class StPetersLayerRefresh
     {
-        private static readonly string[] SetbackRoots = { "IslandWoods", "IslandUnderstorey", "Shoreline" };
+        private static readonly string[] SetbackRoots = { "IslandWoods", "IslandUnderstorey" };
 
         /// <summary>Sets what the dirt loop's setbacks name beside the track: the same object with the same picture, its position alone.
-        /// To be run again after the woods or the shoreline are planted afresh.</summary>
+        /// To be run again after the woods are planted afresh. A rock on the track is moved in the rocks' own placement instead.</summary>
         [MenuItem("Hidden Harbours/World/St Peters Layer Refresh/Dirt Loop Trees")]
         public static void ApplyDirtLoopTrees()
         {

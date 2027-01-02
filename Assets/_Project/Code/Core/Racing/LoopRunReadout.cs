@@ -3,7 +3,12 @@ using UnityEngine;
 namespace HiddenHarbours.Core
 {
     /// <summary>Where a run round a flagged loop stands.</summary>
-    public enum LoopRunStage { Waiting, Countdown, Riding, Finished }
+    public enum LoopRunStage
+    {
+        Waiting, Countdown, Riding, Finished,
+        /// <summary>The screen is dark a moment while the edges are put out.</summary>
+        SettingUp,
+    }
 
     /// <summary>What a rider needs told on a loop against the clock: a value, rebuilt when asked for, never saved.</summary>
     public struct LoopRunView
@@ -28,10 +33,16 @@ namespace HiddenHarbours.Core
         public bool Ready;
         /// <summary>Waiting: in the starting place but pointing the wrong way.</summary>
         public bool WrongWay;
-        /// <summary>This rider's best on this machine since the loop was put up; 0 when there is none.</summary>
+        /// <summary>This rider's best on this machine; 0 when there is none.</summary>
         public float BestSeconds;
         /// <summary>Edges stand all along the track, so nobody needs pointing on.</summary>
         public bool EdgesShowTheWay;
+        /// <summary>Finished: quicker than this rider had ever been on this machine.</summary>
+        public bool NewBest;
+        /// <summary>Finished: what that paid today.</summary>
+        public int Coins;
+        /// <summary>How dark the screen is, 0 to 1.</summary>
+        public float Dark;
         public float TotalSeconds => ElapsedSeconds + MissedSeconds;
     }
 
@@ -39,8 +50,18 @@ namespace HiddenHarbours.Core
     [System.Serializable]
     public struct LoopPostedTime
     {
+        [Tooltip("Whose time it is, as the card names them.")]
         public string Name;
         [Min(0f)] public float Seconds;
+
+        /// <summary>How many posted times this one is under, in the tenths the card shows.</summary>
+        public static int Beaten(LoopPostedTime[] posted, float seconds)
+        {
+            int count = 0;
+            for (int i = 0; i < posted.Length; i++)
+                if (Mathf.RoundToInt(seconds * 10f) < Mathf.RoundToInt(posted[i].Seconds * 10f)) count++;
+            return count;
+        }
     }
 
     /// <summary>A flagged loop as its rider sees it. The loop owns the facts; a display only reads.</summary>
@@ -51,5 +72,20 @@ namespace HiddenHarbours.Core
         Vector2 RiderPosition { get; }
         /// <summary>The posted times for the machine being ridden, slowest first.</summary>
         LoopPostedTime[] Posted { get; }
+        LoopRunWords Words { get; }
+        /// <summary>What the machine being ridden is called, "the quad".</summary>
+        string Machine { get; }
+        /// <summary>What a missed gate costs.</summary>
+        float MissedGateSeconds { get; }
+        /// <summary>Where the lanterns stand, on the ground, when they are out.</summary>
+        System.Collections.Generic.IReadOnlyList<Vector2> LanternPlaces { get; }
+        bool LanternsOut { get; }
+    }
+
+    /// <summary>A loop now stands in the world, for whoever draws its card.</summary>
+    public readonly struct LoopRunPutUp
+    {
+        public readonly ILoopRunReadout Run;
+        public LoopRunPutUp(ILoopRunReadout run) { Run = run; }
     }
 }

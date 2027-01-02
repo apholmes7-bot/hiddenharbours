@@ -5,7 +5,8 @@ using UnityEngine;
 namespace HiddenHarbours.Art
 {
     /// <summary>Draws what a wheel throws up (<see cref="WheelThrew"/>) with the puffs the chimneys use: dust that hangs
-    /// and spreads, spatter that falls back. A fixed pool, no chance in it. Nothing puts one up by itself.</summary>
+    /// and spreads, spatter that falls back. A fixed pool, no chance in it. The dirt loop's region brings one,
+    /// and it draws for every machine in it, on the track or off.</summary>
     public sealed class WheelPuffs : MonoBehaviour
     {
         [Serializable]
@@ -33,6 +34,30 @@ namespace HiddenHarbours.Art
         private Puff[] _puffs;
         private SpriteRenderer[] _drawn;
         private int _next;
+
+        /// <summary>How many are in the air now.</summary>
+        public int Flying
+        {
+            get
+            {
+                int flying = 0;
+                foreach (SpriteRenderer one in _drawn) if (one.enabled) flying++;
+                return flying;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Install()
+        {
+            EventBus.Unsubscribe<LoopRunPutUp>(OnPutUp);
+            EventBus.Subscribe<LoopRunPutUp>(OnPutUp);
+        }
+
+        private static void OnPutUp(LoopRunPutUp e)
+        {
+            if (!(e.Run is Component loop) || loop.GetComponentInChildren<WheelPuffs>(true) != null) return;
+            new GameObject("WheelPuffs").AddComponent<WheelPuffs>().transform.SetParent(loop.transform, false);
+        }
 
         private void Awake()
         {

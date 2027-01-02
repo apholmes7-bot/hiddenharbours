@@ -35,6 +35,8 @@ namespace HiddenHarbours.Core
         HaulPot,
         /// <summary>Throw out what has spoiled (X), a hold on the pad.</summary>
         ThrowOutSpoiled,
+        /// <summary>Round the loop again, from the start (Backspace).</summary>
+        RaceAgain,
     }
 
     /// <summary>The gamepad, as the readers outside the device layer see it.</summary>

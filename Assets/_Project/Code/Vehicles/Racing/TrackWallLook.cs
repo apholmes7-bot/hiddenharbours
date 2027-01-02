@@ -23,6 +23,8 @@ namespace HiddenHarbours.Vehicles
         public Color[] Boards;
         [Tooltip("The one way in and out, at the start.")]
         [Min(0f)] public float GapMetres;
+        [Tooltip("The gap's middle, metres from the start the way it is ridden.")]
+        public float GapAtMetres;
         [Tooltip("On: the gap is on the rider's left.")]
         public bool GapOnTheLeft;
 
@@ -30,8 +32,6 @@ namespace HiddenHarbours.Vehicles
         [Tooltip("How quickly the work spreads from the start both ways round, metres a second.")]
         [Min(1f)] public float SpreadMetresPerSecond;
         [Min(0.01f)] public float RaiseSeconds;
-        [Tooltip("How long they stay after the finish.")]
-        [Min(0f)] public float StayAfterSeconds;
 
         public TrackEdgeFeel Feel;
     }

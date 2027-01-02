@@ -66,6 +66,7 @@ namespace HiddenHarbours.Tests.EditMode
             new Row("aim the camera", "Camera", "Aim", At.CameraUp),
             new Row("autopilot", "Helm", "Autopilot", At.Engine),
             new Row("ride: go", "Drive", "PadGo", At.Riding),
+            new Row("race again", "Pad", "RaceAgain", At.Riding),
             new Row("ride: brake and reverse", "Drive", "PadBrakeAndReverse", At.Riding),
             new Row("ride: steer", "Drive", "PadSteer", At.Riding),
             new Row("forks up", "Drive", "PadForksUp", At.Riding),

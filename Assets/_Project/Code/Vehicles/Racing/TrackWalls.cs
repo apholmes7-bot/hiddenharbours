@@ -53,6 +53,9 @@ namespace HiddenHarbours.Vehicles
 
         public void Raise() => _up = true;
         public void Lower() => _up = false;
+        /// <summary>All of them at once, while nobody is looking.</summary>
+        public void RaiseNow() { _up = true; _spread = Whole + 1f; }
+        public void LowerNow() { _up = false; _spread = -1f; Show(0f, null); }
 
         /// <summary>How far off the middle the edge stands on one side; +1 is the rider's left.</summary>
         public float EdgeAt(in DirtTrack.Place place, float side)
@@ -89,7 +92,7 @@ namespace HiddenHarbours.Vehicles
         }
 
         private bool InGap(float along, float side)
-            => side > 0f == _loop.Walls.GapOnTheLeft && Mathf.Abs(_track.Ahead(0f, along)) < _loop.Walls.GapMetres * 0.5f;
+            => side > 0f == _loop.Walls.GapOnTheLeft && Mathf.Abs(_track.Ahead(_loop.Walls.GapAtMetres, along)) < _loop.Walls.GapMetres * 0.5f;
 
         public bool Touches(Vector2 from, Vector2 to, float room, out Vector2 back, out Vector2 way, out float deep)
         {

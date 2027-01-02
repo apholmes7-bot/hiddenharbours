@@ -296,6 +296,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.NpcDef", new[] { "npc" } },
             { "HiddenHarbours.World.PathDef", new[] { "path" } },
             { "HiddenHarbours.World.PhotoRequestDef", new[] { "photo_request" } },
+            { "HiddenHarbours.World.SayOnceDef", new[] { "say_once" } },
+            { "HiddenHarbours.Art.RideMascotDef", new[] { "ride_mascot" } },
             { "HiddenHarbours.World.PondDef", new[] { "pond", "pool" } },
             { "HiddenHarbours.World.PropPieceDef", new[] { "proppiece" } },
             { "HiddenHarbours.World.PropPieceKitDef", new[] { "proppiecekit" } },

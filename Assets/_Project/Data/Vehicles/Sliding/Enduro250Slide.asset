@@ -16,6 +16,7 @@ MonoBehaviour:
   DisplayName: Dirt bike
   Vehicle: {fileID: 11400000, guid: b24f10cc5ae419640ac5aaf28a3401da, type: 2}
   Ground: {fileID: 11400000, guid: a94d3c18e96d4e6995b65b08d2f00b01, type: 2}
+  Strength: 1.5
   GripScale: 1.2
   DegreesPerOverload: 38
   MaxDegrees: 19

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81e35ee2ad6d453dbbb8729f3fe1a27e, type: 3}
+  m_Name: LitSign_heath_loop
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LitSignDef
+  Id: sign.heath_loop
+  DisplayName: The heath loop's start sign
+  Style: 2
+  Era: 0
+  DaySprite: {fileID: 4144210392303728, guid: 40526a3eb10557bf8b0e622818a186a9, type: 3}
+  GlowSprite: {fileID: 2162110476504215, guid: fbebdc7a3e935f368965b4c724942468, type: 3}
+  DominantColours:
+  - {r: 0.976, g: 0.843, b: 0.549, a: 1}
+  CastColour: {r: 0.976, g: 0.843, b: 0.549, a: 1}
+  RadiusMetres: 3.2
+  Strength: 0.6
+  CastOffset: {x: 1, y: -0.15}
+  CastHeightMetres: 1.16
+  Schedule: 0
+  OpenHour: 8
+  CloseHour: 22
+  GlowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  WallFacing: {x: 0, y: 0}
+  WallBackMetres: 0
+  GlowSortingOrder: 32767
+  Why: The lantern on the sign's east post (owner, 2026-12-31). Point, colour and radius are the sign kit's own.

@@ -13,9 +13,8 @@ namespace HiddenHarbours.UI
         public const int SortingOrder = 255;
         private const int PlateSortingOrder = 30000;    // over the night and the lamps, which sort high in the world
         protected const int BigSize = 32, SmallSize = 24;
-        private const float PanelWidth = 356f, PanelHeight = 168f, Edge = 12f, NoticeY = 610f;
+        private const float PanelHeight = 168f, Edge = 12f, NoticeY = 610f;
         private const int StayFrames = 40, Corners = 4;
-        private const float NoticeWidth = 560f;
         private const float ArrowOut = 150f, ArrowLength = 26f, ArrowThick = 6f, TagBelow = 80f;
         private static readonly Color Panel = new Color(0.035f, 0.055f, 0.082f, 0.72f);
 
@@ -26,8 +25,11 @@ namespace HiddenHarbours.UI
             public Vector2 Player, Next, Other;
         }
 
+        protected virtual float PanelWidth => 356f;
+        protected virtual float NoticeWidth => 560f;
         private Canvas _canvas;
         private Camera _view;
+        protected RectTransform Page => _host;
         private RectTransform _host, _panel, _arrow, _tag, _noticePlate;
         private Text _tagWords;
         private int _corner, _stay;
@@ -103,7 +105,7 @@ namespace HiddenHarbours.UI
         private Text Line(int size, float y, float height, Color ink) => PaperUi.MakeText(_host, "", size, TextAnchor.MiddleCenter,
             0f, -y, PaperUi.ReferenceResolution.x, height, ink);
 
-        private static RectTransform Fill(string name, RectTransform parent, Vector2 at, Vector2 size, Color ink)
+        protected static RectTransform Fill(string name, RectTransform parent, Vector2 at, Vector2 size, Color ink)
         {
             var rt = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
             rt.SetParent(parent, false);
@@ -129,6 +131,7 @@ namespace HiddenHarbours.UI
         public void Paint()
         {
             if (Over) { Destroy(gameObject); return; }
+            if (_view == null) _view = Camera.main;
             if (!Say(out Places places)) return;
             if (_host.gameObject.activeSelf != places.Shown) _host.gameObject.SetActive(places.Shown);
             if (!places.Shown) return;
@@ -141,7 +144,7 @@ namespace HiddenHarbours.UI
 
         // ---- where the panel stands -------------------------------------------------------------
 
-        private static Vector2 Corner(int corner) => new Vector2(
+        private Vector2 Corner(int corner) => new Vector2(
             corner % 2 == 0 ? Edge : PaperUi.ReferenceResolution.x - PanelWidth - Edge,
             corner < 2 ? Edge : PaperUi.ReferenceResolution.y - PanelHeight - Edge);
 

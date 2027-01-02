@@ -331,7 +331,7 @@ namespace HiddenHarbours.Tests.EditMode
             R("rock.stp_ledge_block",      "Rock_bs",      114.98f, -69.63f, "block",   "sandstone", "wet", "Block_sandstone_c0_r1",   "Block_sandstone"),
             R("rock.stp_field_erratic_1",  "FieldRock_bs", 104.34f, -56.54f, "erratic", "granite",   "dry", "Erratic_granite_c0_r0",   "Erratic_granite"),
             R("rock.stp_field_erratic_2",  "FieldRock_bs", 122.01f, -47.86f, "erratic", "granite",   "dry", "Erratic_granite_c0_r0",   "Erratic_granite"),
-            R("rock.stp_field_erratic_3",  "FieldRock_bs",   4.58f, -45.33f, "erratic", "granite",   "dry", "Erratic_granite_c0_r0",   "Erratic_granite"),
+            R("rock.stp_field_erratic_3",  "FieldRock_bs",   4f, -43.5f, "erratic", "granite",   "dry", "Erratic_granite_c0_r0",   "Erratic_granite"),
         };
 
         /// <summary>

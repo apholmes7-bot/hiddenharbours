@@ -507,6 +507,11 @@ namespace HiddenHarbours.World
             System.Action photoHeard = null;
             if (it.HasNpcData)
                 text = PhotoRequestTalk.WithLines(npc.Id, text, GameServices.Save, _flagStore, out photoHeard);
+            // Something a neighbour has to tell or hand over once (data in Resources/SayOnce), after their opening
+            // has been heard and never in a talk that already has a task's business in it.
+            System.Action onceHeard = null;
+            if (it.HasNpcData && metBefore && !gate.IsPendingMorning && !errand && photoHeard == null && string.IsNullOrEmpty(runFlag))
+                text = SayOnceTalk.WithLines(npc.Id, text, _flagStore, out onceHeard);
             if (text == null || text.Length == 0) return;
 
             // The gate's one line after their ordinary talk.
@@ -522,7 +527,7 @@ namespace HiddenHarbours.World
             // place. Never at a first meeting, nor in a talk that gives or closes a task; a task's reminder
             // comes before it. The night before the weather turns belongs to the story alone.
             System.Action neighbourHeard = null;
-            if (it.HasNpcData && string.IsNullOrEmpty(runFlag) && !errand && photoHeard == null && !gate.IsPendingMorning)
+            if (it.HasNpcData && string.IsNullOrEmpty(runFlag) && !errand && photoHeard == null && onceHeard == null && !gate.IsPendingMorning)
                 text = NeighbourTalk.WithLine(it, metBefore, greeting, text, CurrentActor().PlayerKey,
                                               GameServices.Save, _flagStore, out neighbourHeard);
 
@@ -549,6 +554,7 @@ namespace HiddenHarbours.World
                       if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true);
                       if (!string.IsNullOrEmpty(runFlag)) _flagStore.Set(runFlag, true);
                       if (photoHeard != null && !_presenter.WasCancelled) photoHeard();
+                      if (onceHeard != null && !_presenter.WasCancelled) onceHeard();
                       if (neighbourHeard != null && !_presenter.WasCancelled) neighbourHeard();
                       if (!_presenter.WasCancelled) StoryGates.Heard(in gate);
                   });

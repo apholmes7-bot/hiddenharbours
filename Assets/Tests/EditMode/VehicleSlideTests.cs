@@ -118,7 +118,21 @@ namespace HiddenHarbours.Tests.EditMode
             float dry = Bend(Machine(path, Slide(slide), 0f)), wet = Bend(Machine(path, Slide(slide), 1f));
             Assert.That(wet, Is.GreaterThan(5f));
             Assert.That(wet, Is.GreaterThan(dry * 1.3f));
-            Assert.That(wet, Is.LessThanOrEqualTo(Slide(slide).MaxDegrees + 1e-3f), "never round");
+            Assert.That(wet, Is.LessThanOrEqualTo(Slide(slide).MaxDegrees * Slide(slide).Strength + 1e-3f), "never round");
+        }
+
+        /// <summary>The looser setting was chosen for the game. A machine takes it from her data when she is given her slide.</summary>
+        [TestCaseSource(nameof(Rides))]
+        public void TheGameSlidesAtTheStrengthInHerData(string path, string slide)
+        {
+            Assert.That(Slide(slide).Strength, Is.EqualTo(1.5f));
+            _ground.Zone = "path";
+            VehicleController asData = Machine(path, Slide(slide), 0f), plain = Machine(path, Slide(slide), 0f);
+            Assert.That(asData.SlideStrength, Is.EqualTo(Slide(slide).Strength));
+            plain.SlideStrength = 1f;
+            Assert.That(Bend(asData, 0.85f) / Bend(plain, 0.85f), Is.InRange(1.35f, 1.65f));
+            asData.Slide = null;
+            Assert.That(asData.SlideStrength, Is.EqualTo(1f));
         }
 
         /// <summary>The bands asked for, at the pace the loop is ridden: they are the proposal until somebody has ridden it.</summary>

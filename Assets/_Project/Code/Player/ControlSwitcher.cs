@@ -2027,6 +2027,7 @@ namespace HiddenHarbours.Player
         /// <summary>The door was worked (Core handoff — see <see cref="DriveSeatRequested"/>). A request,
         /// not a permission: every gate is re-read in <see cref="TryEnterDriving"/>.</summary>
         private void OnDriveSeatRequested(DriveSeatRequested e) => TryEnterDriving(e.Seat);
+        private void OnDriveSeatLeaveRequested(DriveSeatLeaveRequested e) => LeaveDriving();
 
         /// <summary>Somebody has taken her aboard, or handed her back — see <see cref="_carriedAboard"/>.
         /// One field, one assignment: the whole of the fix is that this component is now IN the
@@ -3462,6 +3463,7 @@ namespace HiddenHarbours.Player
         private void OnEnable()
         {
             EventBus.Subscribe<DriveSeatRequested>(OnDriveSeatRequested);
+            EventBus.Subscribe<DriveSeatLeaveRequested>(OnDriveSeatLeaveRequested);
             EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
         }
 
@@ -3481,6 +3483,7 @@ namespace HiddenHarbours.Player
         private void OnDisable()
         {
             EventBus.Unsubscribe<DriveSeatRequested>(OnDriveSeatRequested);
+            EventBus.Unsubscribe<DriveSeatLeaveRequested>(OnDriveSeatLeaveRequested);
             EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             // ⚠ And FORGET that she was being carried. The flag is a refusal, and a refusal that
             // survives its own listener is worse than the bug it fixes: a switcher re-enabled while the

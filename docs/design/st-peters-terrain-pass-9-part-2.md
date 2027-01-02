@@ -536,7 +536,7 @@ The flats at a spring low:
 | `rock.stp_ledge_block` | `Rock_bs` | (114.98, −69.63) | block | sandstone | wet |
 | `rock.stp_field_erratic_1` | `FieldRock_bs` | (104.34, −56.54) | erratic | granite | dry |
 | `rock.stp_field_erratic_2` | `FieldRock_bs` | (122.01, −47.86) | erratic | granite | dry |
-| `rock.stp_field_erratic_3` | `FieldRock_bs` | (4.58, −45.33) | erratic | granite | dry |
+| `rock.stp_field_erratic_3` | `FieldRock_bs` | (4.00, −43.50) | erratic | granite | dry |
 
 **New rocks are scatters** (`RockScatterDef`): a rule, deterministic from the plan's seed, 87 rocks in all.
 
@@ -2124,7 +2124,7 @@ coast_recipe.flats_mud: [[-1.75, "eelgrass"], [-1.3, "ripple"], [0.6, "mud"], [9
   op: "dry"
 - id: "rock.stp_field_erratic_3"
   today: "FieldRock_bs"
-  at: [4.58, -45.33]
+  at: [4.00, -43.50]
   form: "erratic"
   stone: "granite"
   op: "dry"

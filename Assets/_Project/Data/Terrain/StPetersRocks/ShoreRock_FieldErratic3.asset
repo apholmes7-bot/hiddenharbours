@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ShoreRockDef
   Id: rock.stp_field_erratic_3
   Today: FieldRock_bs
-  At: {x: 4.58, y: -45.33}
+  At: {x: 4, y: -43.5}
   Form: erratic
   Stone: granite
   State: dry
