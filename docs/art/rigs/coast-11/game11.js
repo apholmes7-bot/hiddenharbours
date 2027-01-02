@@ -1,18 +1,19 @@
-/* WHAT THE GAME LOADS for a region's banks, path steps, brook ledges and lips. Reads the region's list (StPetersBanks.json, made by
+/* WHAT THE GAME LOADS for a region's banks, path steps, brook ledges and lips. Reads the region's list (for St Peters StPetersBanks.json, made by
    places11.js) and writes, into the game's own folders:
 
      node game11.js                 pages of pieces: _index, _normal, _mask, _colour (the cliff shader's own maps, so a piece takes the
                                     same light, wet foot, foam and snow as the wall beside it), and the layout: where each piece and lip lies
      node game11.js --ground <dir>  the ground weights under and beside them: the cells that differ from the splat pictures in <dir> (the island's, without this
-                                     paint) as Data/Terrain/StPetersShorePaint.json, which the terrain plan lays over its own paint
+                                     paint) as the region's shore paint (StPetersShorePaint.json), which is laid over its own paint
+     --region <name>                which region (regions/<name>.js). St Peters, if none is named
 
    The light's head was laid in a step of its own: its groups are listed under "later". */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const PNG = require('./png11.js'), C = require('./coastRig11.js'), PL = require('./places11.js');
+const PNG = require('./png11.js'), C = require('./coastRig11.js'), PL = require('./places11.js'), REGION = require('./region11.js');
 const ROOT = path.join(__dirname, '../../../..'), D = path.join(ROOT, 'Assets/_Project'), RD = Math.round, FL = Math.floor;
-const LIST = JSON.parse(fs.readFileSync(path.join(__dirname, 'StPetersBanks.json'), 'utf8')), PXM = 24.5, PAGE = 1024, LEAST_DROP = 1.5;
-const HEAD = ["the light's head, neck", "the light's head, back", 'the hollow under the head', 'the neck, two steps', 'the neck, outer edge', 'the neck, by the shore path', "the light's head"];
+const LIST = JSON.parse(fs.readFileSync(path.join(__dirname, REGION.list), 'utf8')), PXM = 24.5, PAGE = 1024, LEAST_DROP = 1.5;
+const GAME = REGION.game, HEAD = GAME.later;
 if (!C.LUT) { const lut = (n) => PNG.read(path.join(D, 'Art/Terrain/CliffPx', n)); C.LUT = { red: lut('CliffPx_palette.png'), tan: lut('CliffPx_palette_board_bedded.png') }; C.LUT.soil = C.LUT.red; }
 
 const pieces = []; const add = (group, p, kind) => pieces.push({ group, kind, form: p.form, skin: p.skin, variant: p.variant, mirror: !!p.mirror, x: p.x, y: p.y, top: p.top, ground: !!p.ground });
@@ -20,29 +21,22 @@ for (const [k, s] of Object.entries(LIST.stretches)) for (const p of s.pieces) a
 for (const p of LIST.rises) add(p.at, p, 'steps');
 /* a corner and its own mirror picture on nearly the same spot make a doorway with two equal posts: a tall one becomes one whole bank, a low one beside the path's steps is earth like the steps */
 for (let i = pieces.length - 1; i > 0; i--) { const p = pieces[i], q = pieces.slice(0, i).find(o => o.group === p.group && o.kind === 'bank' && p.kind === 'bank' && o.form === p.form && o.variant === p.variant && o.mirror !== p.mirror && Math.abs(o.x - p.x) < .6 && Math.abs(o.y - p.y) < .2); if (q && q.form === 'Bank2') p.skin = q.skin = 'soil'; else if (q && C.BANKS.FORMS[q.form].px >= 190) { q.x = RD((q.x + p.x) * 16) / 32; q.variant = i % 2 ? 'A' : 'B'; pieces.splice(i, 1); } }
-/* the drawn head's last bank comes nearer to its wall and has one more beside it: the wall ends where its face would lean flatter than the rock is drawn */
-{ const p = pieces.find(o => o.group === "the light's head, neck" && o.form === 'Bank95' && Math.abs(o.x - 182.75) < .02); p.x += .4375; pieces.push({ ...p, variant: 'C', mirror: false, x: p.x + 1.4375, y: p.y + .5, top: p.top }); }
-/* the red headland at the west point is no block set on the grass: on its low side the rock comes down in two steps to the stones, on its high side the edge comes toward us in three */
-{ const w = (form, variant, x, y, top, mirror) => pieces.push({ group: 'west point', kind: 'bank', form, skin: 'red', variant, mirror: !!mirror, x, y, top, ground: false });
-  w('Bank65', 'A', -50.75, -24.1875, 5.6); w('Bank4', 'C', -52.1875, -23.71875, 4.1); w('Bank2', 'B', -53.40625, -23.28125, 2.9); w('Bank8', 'D', -45.1875, -27.3125, 6, true); }
-/* the long bank is one face now: its corner pieces, with a dark cheek, would stand in it like posts */
-pieces.forEach((p, i) => { if (p.group === 'main beach' && p.kind === 'bank' && p.skin === 'soil' && p.x > 18.2 && p.x < 57.5 && p.variant > 'B') p.variant = 'AB'[i % 2]; });
-/* the dark gully where the two walls' rock changes is cut into the walls themselves (their mix's gully and teeth): a piece in front of it is not drawn */
-LIST.stands.slice(1).forEach(p => add("the light's head", p, 'stand'));
+GAME.shape(pieces);
+if (GAME.stands) LIST.stands.slice(GAME.stands.skip).forEach(p => add(GAME.stands.group, p, 'stand'));
 
 /* A slanting bank is one face, not a row of boxes: where a stretch's edge steps up or down, the step is spread over the metres beside it in small
    uneven blocks, and every piece moves its own columns by it, so neighbours agree. Flat runs, path steps and brook ledges stay as they are drawn. */
 const BEND = {};
-/* the long bank behind the main beach goes in and out in shallow bends, top and foot together */
-const WAVE = [[18.2, 0], [20.4, .5], [23.6, -.15], [26.8, .35], [30.2, -.5], [33.8, .3], [37.6, -.35], [41.6, .4], [45.2, -.25], [49, 0]];
+/* a long bank goes in and out in shallow bends, top and foot together */
+const WAVE = GAME.wave ? GAME.wave.at : [[0, 0], [0, 0]];
 const wave = (x) => { if (x <= WAVE[0][0] || x >= WAVE[WAVE.length - 1][0]) return 0; let i = 1; while (WAVE[i][0] < x) i++; const [a, b] = [WAVE[i - 1], WAVE[i]], u = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * u * u * (3 - 2 * u); };
 /* and at one place it has let go: the edge has come down in steps and lies as earth and a raft of turf at the foot. u: how far into it a column is, 0 outside, 1 in the middle, in uneven blocks */
-const SLUMP = { group: 'main beach', x: 22.7, half: 1.9, drop: 24, heap: 13 };
+const SLUMP = GAME.slump || { group: null, x: 0, half: 1, drop: 0, heap: 0 };
 const slumpAt = (p, px) => { if (p.run || p.kind !== 'bank' || p.skin !== 'soil' || p.group !== SLUMP.group) return 0; const h = globalThis.PxLang.hash2, q = FL((px + 3) / 8), v = ((q * 8 + 1) / 32 - SLUMP.x) / SLUMP.half + (h(q, 9, 4421) - .5) * .16; return Math.abs(v) >= 1 ? 0 : Math.min(1, Math.pow(1 - v * v, .8) * (.88 + .24 * h(q, 10, 4423))); };
 const HALF_W = 62;
 const dipOf = (p, px) => p.run ? Math.max(0, HIGH(p) - runAt(p, 'T', px) + runAt(p, 'F', px)) : RD(slumpAt(p, px) * SLUMP.drop);
-/* rock beside the brook and at the west point stands in blocks a little before and behind each other, so neither its edge nor the foam at its foot is ruled */
-const BROKEN = ['brook mouth, west side', 'brook mouth, lower fall', 'brook mouth, east side', 'west point'];
+/* rock that stands in blocks a little before and behind each other, so neither its edge nor the foam at its foot is ruled */
+const BROKEN = GAME.broken;
 const wander = (p, px) => { if (!BROKEN.includes(p.group)) return 0; const h = globalThis.PxLang.hash2; let q = FL(px / 48), a = q * 48 + FL(h(q, 1, 4441) * 26); if (px < a) { q--; a = q * 48 + FL(h(q, 1, 4441) * 26); } const m = a + 14 + FL(h(q, 2, 4441) * 14), c = px < m ? (a + m) / 2 : m + 11, k = px < m ? 3 : 4; return RD(9 * Math.sin(c / 37 + 1.3) + (h(q, k, 4441) - .5) * 13); };
 for (const [k, s] of Object.entries(LIST.stretches)) {
   if (s.brow.length < 2) continue;
@@ -54,7 +48,7 @@ for (const [k, s] of Object.entries(LIST.stretches)) {
     for (const [a, z] of ways) { if (z <= x && x - l < z) l = x - z; if (a >= x && x + r > a) r = a - x; if (a < x && z > x) l = r = 0; }
     pts.push([x - Math.max(0, l), f.y], [x + Math.max(.001, r), g.y]); });
   const line = (x) => { let i = 1; while (i < pts.length - 1 && pts[i][0] < x) i++; const [a, b] = [pts[i - 1], pts[i]]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (x - a[0]) / (b[0] - a[0] || 1))); };
-  const at0 = k === 'main beach' ? (x) => line(x) + wave(x) : line;
+  const at0 = GAME.wave && k === GAME.wave.group ? (x) => line(x) + wave(x) : line;
   /* the line in whole pixels and in blocks: a new block when the edge has moved four pixels or more, each eight to twenty wide */
   const hash = globalThis.PxLang.hash2, x0 = FL(pts[0][0] * 32), x1 = Math.ceil(pts[pts.length - 1][0] * 32), out = new Int32Array(x1 - x0 + 1); let x = x0, y = RD(at0(x0 / 32) * 32), q = 0;
   while (x <= x1) { const w = 8 + FL(hash(q++, 7, 4409) * 13), at = RD(at0((x + w / 2) / 32) * 32); if (Math.abs(at - y) >= 4 || Math.abs(at0((x + w) / 32) * 32 - at) < .5) y = at; for (let i = 0; i < w && x <= x1; i++) out[x++ - x0] = y; }
@@ -82,10 +76,7 @@ const openSides = (p) => { if (p.open) return p.open; p.open = [false, false]; i
 const SHOULDER = [[6, 22], [13, 14], [22, 7]];
 /* a side where the next piece stands well forward of this one: the land between them comes toward us, so its own grass edge runs down the screen over this face. How many rows down, or 0 */
 const landSides = (p) => { if (p.land) return p.land; p.land = [0, 0]; if (p.kind !== 'bank' || p.ground) return p.land; const half = halfOf(p); [0, 1].forEach(i => { const at = p.x + (i ? half[1] + .15 : -half[0] - .15); let down = 0; for (const q of pieces) { if (q === p || q.group !== p.group || q.kind !== 'bank') continue; const [a, z] = halfOf(q); if (q.x - a < at && q.x + z > at) { if (q.y > p.y - 1) { down = 0; break; } down = Math.max(down, RD(topOf(p) - topOf(q)) + 8); } } p.land[i] = Math.min(down, C.BANKS.FORMS[p.form].px); }); return p.land; };
-/* the lower fall's bank beside its steps is lower than the highest tide: at high water only its tufts stood out of the sea */
-for (let i = pieces.length; i--;) { const p = pieces[i]; if (p.group === 'brook mouth, lower fall' && p.kind === 'bank' && p.form === 'Bank2' && p.skin === 'soil') pieces.splice(i, 1); }
-/* the beach's last tan block stands narrow in front of the wall: a face without a dark slot down its middle */
-for (const p of pieces) if (p.group === 'main beach' && p.form === 'Bank65' && p.x === 64.5) p.variant = 'A';
+GAME.prune(pieces);
 for (const p of pieces.filter(p => !p.run && rocky(p))) openSides(p).forEach((o, i) => { if (!o || C.BANKS.FORMS[p.form].px < 190) return; const e = p.x + (i ? 1 : -1) * halfOf(p)[i]; if (pieces.some(q => q.kind === 'join' && Math.abs(q.x - e) < 2.4 && Math.abs(q.y - p.y) < 1.5)) return; pieces.push({ group: p.group, kind: 'join', form: 'Rockfall4', skin: p.skin, variant: i ? 'A' : 'B', mirror: !!i, x: RD((e + (i ? -.25 : .25)) * 32) / 32, y: RD((p.y - .22) * 32) / 32, top: undefined, ground: false }); });
 
 /* RUNS. A row of cards cut square, each a step before or behind the last, is what made the low banks and points look boxed: straight feet, upright ends and right angles, and the tide
@@ -94,20 +85,9 @@ for (const p of pieces.filter(p => !p.run && rocky(p))) openSides(p).forEach((o,
    wall: where a run meets a wall, that wall's own water line at mean level and its brow there, so rock and water go on without a step.
    rise: the edge's own line at a closed end, where the land behind it climbs back to the wall's brow.
    from, to: which pieces it takes in. lead: how far an open end runs on past them, and where its foot goes. */
-const RUNS = [
-  { group: 'main beach', from: -6, to: 10.3, hold: [1, 1], wall: [[-59.6, -54], 0], bend: [.42, .14] },
-  { group: 'main beach', from: 49, to: 70, hold: [1, 1], after: 47.34375, wall: [0, [-75.7, -69.95]], bend: [.3, .16], over: 3 },
-  { group: 'west point', from: -60, to: -42, hold: [0, 1], wall: [0, [-33, -26.7]], end: -40.2, clear: 4.2, bend: [.3, .16], lead: [[-51.7, -20.5]], knots: [[-49.6, -23.9, 5.4, 1], [-50.4, -22.8, 4.3, 1], [-51, -21.7, 3.3, 1]] },          /* it ends where the land behind it goes under at high water */
-  { group: 'the marsh, north side', from: -56, to: -43, hold: [0, 1], past: [0, .75], bend: [.4, .16], lead: [[-57.2, -11.9]] },
-  { group: 'the marsh, north side', from: -40.6, to: -38, hold: [1, 0], past: [.8, 0], bend: [.2, .1], lead: [[-35.6, -10.9]] },
-  /* the cliff west of Gap Brook runs out into the beach: rock, then a worn bank of earth and turf, then nothing */
-  { group: 'brook mouth', from: 0, to: 0, hold: [1, 0], wall: [[-56.4, -50.3], 0], earth: [156.6, 999], bend: [.3, .12], lead: [[161.9, -51.7]], knots: [[154.2, -56, -50.2], [155.8, -54.9, -50.5], [157.6, -54.4, -51], [159.6, -53.6, -51.4]] },
-  /* and the wall north of it comes down to one slanting point of rock and earth */
-  { group: 'brook mouth', from: 0, to: 0, hold: [0, 1], wall: [0, [-45.3, -39.4]], earth: [-999, 165.6], bend: [.24, .12], lead: [[163.7, -44.4]], knots: [[164.7, -47.6, -43.6], [165.9, -47.8, -42.7], [167.4, -47, -41.2]], end: 168.8 },
-  { group: "the light's head, neck", from: 168, to: 186, hold: [0, 1], bend: [.36, .16], lead: [[166, 40.3]], rise: [[182.6, 39.2], [183.6, 40], [184.6, 40.9], [185.6, 41.45]] },          /* its edge climbs to the brow of the wall beside it: a bank that stopped two metres short of it left the grass cut off in an upright line */
-];
-/* where the walls stop, on their brows, and these runs go on. The west point's wall leans out to the left, so it stops early */
-const WALL_ENDS = { 'brook mouth': [[153.68, -50.17], [168.31, -40.14]], 'west point': [[-40.1, -27.8]] };
+const RUNS = GAME.runs;
+/* where the walls stop, on their brows, and these runs go on */
+const WALL_ENDS = GAME.wallEnds;
 const smooth = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 RUNS.forEach((R, n) => {
   const hash = globalThis.PxLang.hash2, mine = pieces.filter(p => p.group === R.group && (p.kind === 'bank' || p.kind === 'join' && p.form === 'Rockfall4' && 0) && p.x >= R.from && p.x <= R.to).sort((a, b) => a.x - b.x), K = [];
@@ -140,17 +120,12 @@ for (const p of pieces.slice()) if (p.run && p.skin !== 'soil') { const q = piec
   /* and earth lies behind them, so no gap shows through */
   const x = RD((p.x * .6 + q.x * .4) * 32) / 32; pieces.push(Object.assign({}, q, { x, y: runAt(p, 'F', RD(x * 32)) / 32, top: p.run.E[RD(x * 32) - p.run.X0] + C.BANKS.FORMS[q.form].px / PXM, mirror: !q.mirror, seam: 0, behind: p })); }
 /* single stones off the end of a run or a wall, some in the water: form, stone, x, y */
-const LOOSE = [
-  ['block', 0, 166.3, -47.6], ['block', 1, 167.7, -47.1], ['scree', 2, 165.2, -47.2], ['scree', 0, 169.6, -47.3], ['cobbles', 2, 164.4, -46.5], ['cobbles', 1, 167.1, -48.4],
-  ['block', 0, 159.6, -54.6], ['scree', 1, 158.1, -55.3], ['wedge', 1, 156.5, -56.3], ['cobbles', 0, 161.4, -53.9], ['cobbles', 2, 166.4, -53.7], ['cobbles', 1, 163.4, -54.3],
-  ['scree', 1, -52.9, -21.7], ['block', 1, -51.6, -21.8], ['cobbles', 1, -51.9, -20.6], ['block', 1, 129.1, -68.7], ['block', 0, 125.6, -70.6], ['scree', 1, 124.7, -71.6], ['scree', 0, 130.1, -68.9], ['wedge', 2, -53.3, -21.3],
-];
-for (const [form, v, x, y] of LOOSE) pieces.push({ group: x < -30 ? 'west point' : x < 80 ? 'main beach' : x < 140 ? 'the two walls' : 'brook mouth', kind: 'rock', form, skin: 'red', variant: 'ABCD'[v], mirror: false, x: RD(x * 32) / 32, y: RD(y * 32) / 32, top: undefined, ground: false });
-/* two heaps nearly on one spot at the west point's bend made one square corner at low water: one of them stays */
-{ const i = pieces.findIndex(p => p.group === 'west point' && p.form === 'Rockfall4' && Math.abs(p.x + 45.84) < .1); pieces.splice(i, 1); }
+const LOOSE = GAME.loose;
+for (const [form, v, x, y] of LOOSE) pieces.push({ group: GAME.looseGroup(x), kind: 'rock', form, skin: 'red', variant: 'ABCD'[v], mirror: false, x: RD(x * 32) / 32, y: RD(y * 32) / 32, top: undefined, ground: false });
+GAME.settle(pieces);
 /* what fell off a face lies along its foot, so it leans with it, and no heap or gully stands on one level line */
 const footOf = (p, px) => { const R = pieces.find(q => q.run && q.group === p.group && p.x > q.run.X0 / 32 && p.x < q.run.X1 / 32); return R ? runAt(R, 'F', px) : 0; };
-for (const p of pieces) if (p.kind === 'join' && !p.set) { const e = pieces.find(q => q.behind && Math.abs(q.x - p.x) < 2.5); if (e) p.x = RD((e.x + (e.behind.x > e.x ? .4 : -.4)) * 32) / 32; /* clear of the corner where the wall begins */ if (Math.abs(p.x + 1.75) < .3) p.x -= .4; const c = footOf(p, RD(p.x * 32)); if (c) p.y = (c - 7) / 32; }
+for (const p of pieces) if (p.kind === 'join' && !p.set) { const e = pieces.find(q => q.behind && Math.abs(q.x - p.x) < 2.5); if (e) p.x = RD((e.x + (e.behind.x > e.x ? .4 : -.4)) * 32) / 32; GAME.aside(p); const c = footOf(p, RD(p.x * 32)); if (c) p.y = (c - 7) / 32; }
 /* and toward its two sides the water stands higher on it, so its outline is round and has no corners */
 const lean = (p, w, pivot, ends) => { const hash = globalThis.PxLang.hash2, s = RD(p.x * 7) + 3, out = new Int32Array(w), low = new Int32Array(w), c = RD(p.x * 32), f0 = footOf(p, c); for (let x = 0, q = 0; x < w; q++) { const l = p.kind === 'stand' ? 9 + FL(hash(q, 31, 4463 + s) * 13) : 3 + FL(hash(q, 31, 4463 + s) * 4), px = c + x - pivot, d = RD(Math.max(-22, Math.min(22, (footOf(p, px + (l >> 1)) - f0) * .85)) + (hash(q, 32, 4463 + s) - .5) * (p.kind === 'stand' ? 9 : 1.6)), z = RD((hash(FL(x / 17), 33, 4463 + s) - .5) * 13 + 5 * Math.sin(x / 19 + s)); for (let i = 0; i < l && x < w; i++, x++) { out[x] = p.kind === 'rock' ? 0 : d; const e = Math.min(x - ends[0], ends[1] - x); low[x] = out[x] + z + (p.kind === 'rock' ? 0 : RD(p.kind === 'stand' ? 34 * (1 - smooth(e / 34)) : 22 * (1 - smooth(e / 26)))); } } return [out, low]; };
 const HIGH = (p) => C.BANKS.FORMS[p.form].px + (p.tall || 0);
@@ -261,90 +236,27 @@ function lipBlocks(e) {
 const DRAWN = require('./loose11.js').loose(LIST.lips, { height: PL.height, hold: [...PL.RISES.filter(p => p.form !== 'Slip4').map(p => [p.x, p.y + .9, 1.5]), ...LIST.lips.filter(e => /^Rock/.test(e.strip)).flatMap(e => [[...e.line[0], .5], [...e.line[e.line.length - 1], .5]])] });
 /* THE UPRIGHT CORNERS OF A BROW. Where a wall's edge jumps from one column to the next, or a bank ends before a wall that stands further back, the grass beside it was cut off as if
    with a rule. A strip of turf hangs over each, drawn with the wall. StPetersBrowCornersTests finds the walls' own and prints them in this form */
-const CORNERS = [
-  /* the bank's own corner east of the south-west cliff, and a wall's end that ran out in brown threads on the grass: seen by eye */
-  { x: -4.06, low: -55.5, high: -54.05, faces: 'left', sortY: -64 },
-  { x: -14.25, low: -49.4, high: -47.1, faces: 'left', sortY: -60, back: .6 },
-  { x: -25.9, low: -42.1, high: -39.3, faces: 'left', sortY: -53.2, back: .8 }, { x: -26.5, low: -42, high: -39.4, faces: 'left', sortY: -53.1, back: .8 }, { x: -27.1, low: -42, high: -39.5, faces: 'left', sortY: -53, back: .8 },
-  { x: -33.406, low: -36.219, high: -34.688, faces: 'left', sortY: -46.405 },
-  { x: -33.188, low: -36.688, high: -36.344, faces: 'left', sortY: -46.405 },
-  { x: -32.688, low: -37.344, high: -36.563, faces: 'left', sortY: -47.255 },
-  { x: -30.406, low: -40.031, high: -39.625, faces: 'left', sortY: -48.829 },
-  { x: -27.938, low: -39.875, high: -39.281, faces: 'left', sortY: -48.829 },
-  { x: -27.688, low: -39.875, high: -39.219, faces: 'left', sortY: -48.829 },
-  { x: -27.281, low: -41.906, high: -39.688, faces: 'left', sortY: -48.829 },
-  { x: -26.906, low: -42.5, high: -41.906, faces: 'right', sortY: -52.674 },
-  { x: -26.813, low: -42.5, high: -41.719, faces: 'left', sortY: -52.674 },
-  { x: -25.125, low: -43.563, high: -43.094, faces: 'left', sortY: -53.829 },
-  { x: -24.969, low: -43.906, high: -43.094, faces: 'right', sortY: -53.829 },
-  { x: -24.938, low: -44, high: -43.094, faces: 'left', sortY: -54.581 },
-  { x: -24.563, low: -46.219, high: -44.031, faces: 'left', sortY: -54.581 },
-  { x: -22.281, low: -46.563, high: -46.063, faces: 'left', sortY: -54.983 },
-  { x: -19.719, low: -46.75, high: -46.25, faces: 'left', sortY: -54.946 },
-  { x: -18.094, low: -47.469, high: -46.969, faces: 'left', sortY: -54.946 },
-  { x: -15, low: -49.125, high: -47.438, faces: 'left', sortY: -58.218 },
-  { x: -14.031, low: -49.938, high: -49.438, faces: 'left', sortY: -59.464 },
-  { x: -12.625, low: -52.063, high: -51.406, faces: 'left', sortY: -60.396 },
-  { x: -7.563, low: -53.188, high: -52.344, faces: 'left', sortY: -62.988 },
-  { x: 95.969, low: -68.781, high: -68.406, faces: 'right', sortY: -76.988 },
-  { x: 108, low: -66.875, high: -66.406, faces: 'right', sortY: -75.325 },
-  { x: 108.031, low: -66.406, high: -65.656, faces: 'right', sortY: -75.325 },
-  { x: 119.219, low: -66.188, high: -65.813, faces: 'right', sortY: -75.02 },
-  { x: 119.25, low: -65.813, high: -65.281, faces: 'right', sortY: -75.02 },
-  { x: 123.969, low: -62.719, high: -62.219, faces: 'right', sortY: -73.898 },
-  { x: 128.25, low: -62, high: -61.188, faces: 'right', sortY: -70.033 },
-  { x: 128.625, low: -61.5, high: -61.125, faces: 'right', sortY: -70.033 },
-  { x: 138.719, low: -60.281, high: -59.125, faces: 'right', sortY: -67.069 },
-  { x: 140.719, low: -59.938, high: -57.531, faces: 'right', sortY: -67.069 },
-  { x: 140.969, low: -58.5, high: -56.25, faces: 'right', sortY: -67.069 },
-  { x: 146.156, low: -54.313, high: -53.594, faces: 'right', sortY: -63.149 },
-  { x: 149.156, low: -52.313, high: -51.563, faces: 'right', sortY: -62.335 },
-  { x: 168.813, low: -39.594, high: -39.188, faces: 'right', sortY: -48.924 },
-  { x: 169.125, low: -39.125, high: -38.781, faces: 'right', sortY: -48.924 },
-  { x: 179.531, low: -28.781, high: -28.406, faces: 'right', sortY: -39.143 },
-  { x: 181.094, low: -27.406, high: -26, faces: 'right', sortY: -38.137 },
-  { x: 182.844, low: -24.625, high: -24.281, faces: 'right', sortY: -35.437 },
-  { x: 183.406, low: -23.875, high: -22.656, faces: 'right', sortY: -34.582 },
-  { x: 183.531, low: -22.5, high: -22.094, faces: 'right', sortY: -33.497 },
-  { x: 184.406, low: -20.938, high: -20.531, faces: 'right', sortY: -32.617 },
-  { x: 184.875, low: -19.781, high: -19.438, faces: 'right', sortY: -30.822 },
-  { x: 185.031, low: -19.375, high: -19, faces: 'right', sortY: -30.822 },
-  { x: 185.156, low: -19.281, high: -18.813, faces: 'right', sortY: -30.822 },
-  { x: 187.125, low: -14.406, high: -13.75, faces: 'right', sortY: -25.17 },
-  { x: 187.531, low: -13.313, high: -11.594, faces: 'right', sortY: -23.945 },
-  { x: 188.438, low: -10.938, high: -10.313, faces: 'left', sortY: -19.376 },
-  { x: 190.906, low: 43.469, high: 44.094, faces: 'right', sortY: 33.851 },
-  { x: 194, low: 45.313, high: 45.75, faces: 'right', sortY: 35.326 },
-  { x: 194.531, low: 45.969, high: 46.406, faces: 'right', sortY: 35.535 },
-  { x: 201.625, low: 47.5, high: 48.063, faces: 'right', sortY: 38.212 },
-  { x: 201.656, low: 48.063, high: 48.563, faces: 'right', sortY: 38.212 },
-  { x: 203.5, low: 47.719, high: 48.063, faces: 'right', sortY: 38.796 },
-  { x: 204.844, low: 48.219, high: 49.156, faces: 'right', sortY: 39.016 },
-  { x: 211.313, low: 52.25, high: 52.844, faces: 'right', sortY: 41.877 },
-  { x: 216.406, low: 56.625, high: 57.063, faces: 'right', sortY: 46.341 },
-  { x: 216.5, low: 56.906, high: 57.281, faces: 'right', sortY: 46.755 },
-];
+const CORNERS = GAME.corners;
 function cornerLip(c, i) { const { aside } = require('./loose11.js'), s = c.faces === 'right' ? 1 : -1, n = Math.max(4, RD((c.high - c.low) / .09)), line = Array.from({ length: n + 1 }, (_, k) => { const y = c.low + (c.high - c.low) * k / n; return { x: m3(c.x + s * (.16 + aside(c.x * 7 + 3, y * 2.6) * .28)), y: m3(y) }; });
-  return { id: 'corner_' + String(i).padStart(2, '0'), group: c.group || "the light's head", strip: 'TurfLip_Side', faces: c.faces, thinFrom: m3(Math.min(.7, (c.high - c.low) * .45)), thinTo: m3(Math.min(.7, (c.high - c.low) * .45)), line, keep: [], over: true, sortY: m3(c.sortY - .3), back: c.back || .2 }; }
-const blocks = [...[...Object.keys(LIST.stretches), 'brook mouth'].flatMap(bankBlocks), ...LIST.lips.flatMap(lipBlocks)];
+  return { id: 'corner_' + String(i).padStart(2, '0'), group: c.group || GAME.cornerGroup, strip: 'TurfLip_Side', faces: c.faces, thinFrom: m3(Math.min(.7, (c.high - c.low) * .45)), thinTo: m3(Math.min(.7, (c.high - c.low) * .45)), line, keep: [], over: true, sortY: m3(c.sortY - .3), back: c.back || .2 }; }
+const blocks = [...[...Object.keys(LIST.stretches), ...GAME.runsOnly].flatMap(bankBlocks), ...LIST.lips.flatMap(lipBlocks)];
 
 /* where a piece's columns were moved up or down: from which column of the box on, and by how many rows up. The wet foot and the foam go with them */
 const stepsOf = (c) => { const s = c.b.sh, o = []; if (!s) return o; for (let x = 0; x < c.w; x++) { const v = s[c.x0 + x]; if (!o.length ? v : v !== o[o.length - 1]) { if (!o.length && x) o.push(0, 0); o.push(x, v); } } return o; };
 function layout() {
   const texel = (v) => RD(v * 32) / 32;
-  return { schema: 'hidden-harbours/shore-banks@1', region: 'StPeters', note: 'Made by docs/art/rigs/coast-11/game11.js. Metres, y up the screen. box: x, y, width, height on the page in pixels from its top left. foot: the foot point in the box. browRow: the row of the grass edge in the box',
+  return { schema: 'hidden-harbours/shore-banks@1', region: REGION.name, note: 'Made by docs/art/rigs/coast-11/game11.js. Metres, y up the screen. box: x, y, width, height on the page in pixels from its top left. foot: the foot point in the box. browRow: the row of the grass edge in the box',
     later: HEAD, pages: pages.length, pageSize: pages.map(p => ({ x: PAGE, y: p.h })),
     pieces: mirrored(pieces.map((p, i) => { const c = cells.get(key(p)), row = c.brow - c.y0, rows = c.b.pivot[1] - c.brow, foot = p.kind === 'join' || p.kind === 'stand' || p.kind === 'rock' ? PL.height(p.x, p.y) : p.top - rows / PXM;
       return { id: `${p.form}_${String(i).padStart(3, '0')}`, group: p.group, kind: p.kind, tan: p.skin === 'tan', ground: p.ground, page: c.p, box: [c.x, c.y, c.w, c.h], foot: [c.b.pivot[0] - c.x0, c.b.pivot[1] - c.y0], browRow: row, x: texel(p.x), y: texel(p.y), ahead: p.over && wallSide(p) ? p.over : 0, footElevation: m3(foot), steps: stepsOf(c), frames: p.kind === 'brook' ? [1, 2, 3].flatMap(f => { const g = cells.get(key(p) + '~' + f); return [g.p, g.x, g.y]; }) : [] }; })),
     lips: [...DRAWN.map((e, i) => ({ id: 'lip_' + String(i).padStart(3, '0'), group: e.at, strip: e.strip, faces: e.faces, thinFrom: e.thin[0], thinTo: e.thin[1], line: e.line.map(p => ({ x: p[0], y: p[1] })), keep: e.keep || [] })), ...CORNERS.map(cornerLip)],
     blocks: blocks.map(b => ({ group: b.group, brow: b.brow.map(p => ({ x: p[0], y: p[1] })), foot: b.foot.map(p => ({ x: p[0], y: p[1] })) })),
-    wallStops: Object.entries(LIST.stretches).flatMap(([k, s]) => (WALL_ENDS[k] ? [] : s.wallStops).map(p => { const mine = pieces.filter(q => q.group === k && q.kind === 'bank' && Math.abs(q.x - p[0]) < 2); return { group: k, x: m3(p[0] + (mine.length ? Math.sign(mine[0].x - p[0]) * .25 : 0)), y: p[1] }; })).concat(HEAD_ENDS.map(p => ({ group: "the light's head", x: p[0], y: p[1] })), Object.entries(WALL_ENDS).flatMap(([k, l]) => l.map(p => ({ group: k, x: p[0], y: p[1] })))) };
+    wallStops: Object.entries(LIST.stretches).flatMap(([k, s]) => (WALL_ENDS[k] ? [] : s.wallStops).map(p => { const mine = pieces.filter(q => q.group === k && q.kind === 'bank' && Math.abs(q.x - p[0]) < 2); return { group: k, x: m3(p[0] + (mine.length ? Math.sign(mine[0].x - p[0]) * .25 : 0)), y: p[1] }; })).concat(HEAD_ENDS.map(p => ({ group: GAME.cornerGroup, x: p[0], y: p[1] })), Object.entries(WALL_ENDS).flatMap(([k, l]) => l.map(p => ({ group: k, x: p[0], y: p[1] })))) };
 }
 
 /* what the calm water shows: rock that stands in or at the sea. Soil banks and rock with a foot above the highest tide stand on dry ground and are left out, and a run in the sea comes down
    toward its dry end (the shader's _MirrorSpan), or the mirror picture stops at an upright line */
-/* the two ends of the light's wall (Wall_146 and Wall_079): full height, no taper, a bank stands on one and the shore's edge on the other */
-const HEAD_ENDS = [[217.74, 60.34], [185.32, 41.32]];
+const HEAD_ENDS = GAME.newWallEnds;
 const MIRROR_FOOT = 1.2, FAR_OFF = 9999;
 function mirrored(pl) {
   const face = (l) => l.kind !== 'stand' && l.kind !== 'rock' && !l.ground, half = (l, s) => s < 0 ? l.x - l.foot[0] / 32 : l.x + (l.box[2] - l.foot[0]) / 32, dry = pl.map((l, i) => pieces[i].kind === 'brook' || l.ground || (l.kind === 'bank' && pieces[i].skin === 'soil') || l.footElevation >= MIRROR_FOOT);
@@ -353,12 +265,12 @@ function mirrored(pl) {
 
 /* the ground weights: two cells a metre, one channel a material, rounded so each cell still adds up to 255 */
 function ground(groups, from) {
-  const NAMES = PL.NAMES, W = 1520, H = 1040, img = [...'ABCDEF'].map(k => PNG.read(path.join(from, `StPetersSplat${k}.png`))), get = (i, q) => img[q >> 2].d[i * 4 + (q & 3)], set = (i, q, v) => { img[q >> 2].d[i * 4 + (q & 3)] = v; };
+  const NAMES = PL.NAMES, { w: W, h: H, west: X0, north: Y0, perMetre: M } = REGION.grid, img = [...'ABCDEF'].map(k => PNG.read(path.join(from, path.basename(REGION.splats) + `${k}.png`))), get = (i, q) => img[q >> 2].d[i * 4 + (q & 3)], set = (i, q, v) => { img[q >> 2].d[i * 4 + (q & 3)] = v; };
   const near = (p, l) => { let d = 1e9; for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i], v = [b[0] - a[0], b[1] - a[1]], u = Math.min(1, Math.max(0, ((p[0] - a[0]) * v[0] + (p[1] - a[1]) * v[1]) / (v[0] * v[0] + v[1] * v[1] || 1))); d = Math.min(d, Math.hypot(p[0] - a[0] - v[0] * u, p[1] - a[1] - v[1] * u)); } return d; };
   let touched = 0; const seen = new Set();
   const lay = (i, to, c) => { let sum = 0; const was = []; for (let q = 0; q < NAMES.length; q++) { was[q] = get(i, q); sum += was[q]; } const now = was.map(v => v * (1 - c)); now[to] += (sum || 255) * c; const whole = now.map(Math.floor); let left = (sum || 255) - whole.reduce((a, b) => a + b, 0); for (const q of now.map((v, k) => [v - whole[k], k]).sort((a, b) => b[0] - a[0]).map(v => v[1])) if (left-- > 0) whole[q]++; else break; whole.forEach((v, q) => set(i, q, v)); if (!seen.has(i)) { seen.add(i); touched++; } };
   const best = (i) => { let k = 0, b = -1; for (let q = 0; q < NAMES.length; q++) if (get(i, q) > b) { b = get(i, q); k = q; } return NAMES[k]; };
-  const each = (l, m, f) => { const xs = l.map(p => p[0]), ys = l.map(p => p[1]); for (let r = Math.max(0, FL((260 - Math.max(...ys) - m) * 2)); r < Math.min(H, (260 - Math.min(...ys) + m) * 2 + 1); r++) for (let c = Math.max(0, FL((Math.min(...xs) - m + 380) * 2)); c < Math.min(W, (Math.max(...xs) + m + 380) * 2 + 1); c++) f(r * W + c, (c + .5) / 2 - 380, 260 - (r + .5) / 2); };
+  const each = (l, m, f) => { const xs = l.map(p => p[0]), ys = l.map(p => p[1]); for (let r = Math.max(0, FL((Y0 - Math.max(...ys) - m) * M)); r < Math.min(H, (Y0 - Math.min(...ys) + m) * M + 1); r++) for (let c = Math.max(0, FL((Math.min(...xs) - m - X0) * M)); c < Math.min(W, (Math.max(...xs) + m - X0) * M + 1); c++) f(r * W + c, (c + .5) / M + X0, Y0 - (r + .5) / M); };
   /* first the brows: grass right out to the edge, over sand, dune grass, shingle and broken stone, a third of a metre past it */
   for (const [k, s] of Object.entries(LIST.stretches)) { if (!groups(k) || s.brow.length < 2) continue; each(s.brow, 3, (i, x, y) => { const b = s.brow; let e = null; for (let q = 1; q < b.length; q++) if (x >= b[q - 1][0] && x <= b[q][0] && b[q][0] > b[q - 1][0]) e = b[q][1]; const soil = pieces.filter(p => p.group === k && p.kind === 'bank' && p.skin === 'soil' && Math.abs(p.x - x) < 2).map(p => (topOf(p) + shiftOf(p, RD(x * 32)) - dipOf(p, RD(x * 32))) / 32); if (e !== null && soil.length) e = Math.max(...soil); if (e === null || y < e - .33 - .25 || y > e + 2.2) return; if (!['Sand', 'Marram', 'Shingle', 'Talus', 'Shelf', 'Ledge'].includes(best(i))) return; lay(i, NAMES.indexOf('Grass'), Math.min(1, Math.max(0, (y - (e - .33)) * 2 + .5))); }); }
   for (const [k, S] of Object.entries(PL.REPAINT)) { if (!groups(k)) continue; for (const [n, half, l, only] of S) each(l, half + 1, (i, x, y) => { if (only && best(i) !== only) return; const c = Math.min(1, Math.max(0, (half - near([x, y], l)) * 2 + .5)); if (c > 0) lay(i, NAMES.indexOf(n), c); }); }
@@ -366,9 +278,9 @@ function ground(groups, from) {
 }
 module.exports = { layout, pages, pieces, blocks, ground, HEAD };
 if (require.main === module) {
-  if (process.argv.includes('--ground')) { const from = process.argv[process.argv.indexOf('--ground') + 1]; if (!from) throw new Error('--ground needs the folder with the splat pictures as they are without this paint'); const g = ground(() => true, from), was = [...'ABCDEF'].map(k => PNG.read(path.join(from, `StPetersSplat${k}.png`))), rows = [];
+  if (process.argv.includes('--ground')) { const from = process.argv[process.argv.indexOf('--ground') + 1]; if (!from) throw new Error('--ground needs the folder with the splat pictures as they are without this paint'); const g = ground(() => true, from), was = [...'ABCDEF'].map(k => PNG.read(path.join(from, path.basename(REGION.splats) + `${k}.png`))), rows = [];
     for (const i of g.cells) { const v = []; let same = true; for (let q = 0; q < 24; q++) { const now = g.img[q >> 2].d[i * 4 + (q & 3)]; if (now !== was[q >> 2].d[i * 4 + (q & 3)]) same = false; if (now) v.push(q, now); } if (!same) rows.push([i, v.length / 2, ...v].join(',')); }
-    fs.writeFileSync(path.join(D, 'Data/Terrain/StPetersShorePaint.json'), `{"width": 1520, "height": 1040, "cells": ${rows.length}, "values": [\n${rows.join(',\n')}\n]}\n`); console.log('ground cells repainted: ' + rows.length); }
-  else { const art = path.join(D, 'Art/Terrain/ShoreBanks'), data = path.join(D, 'Data/Terrain/StPetersRocks'); fs.mkdirSync(art, { recursive: true }); pages.forEach((p, n) => { for (const k of Object.keys(p.maps)) PNG.write(path.join(art, `StPetersBanks_${n}_${k}.png`), { w: PAGE, h: p.h, d: p.maps[k] }); });
+    fs.writeFileSync(path.join(D, REGION.paint), `{"width": ${REGION.grid.w}, "height": ${REGION.grid.h}, "cells": ${rows.length}, "values": [\n${rows.join(',\n')}\n]}\n`); console.log('ground cells repainted: ' + rows.length); }
+  else { const art = path.join(D, 'Art/Terrain/ShoreBanks'), data = path.join(D, REGION.data); fs.mkdirSync(art, { recursive: true }); pages.forEach((p, n) => { for (const k of Object.keys(p.maps)) PNG.write(path.join(art, `${REGION.pages}_${n}_${k}.png`), { w: PAGE, h: p.h, d: p.maps[k] }); });
     const j = layout(); fs.writeFileSync(path.join(data, 'ShoreBanks.json'), JSON.stringify(j, null, 1).replace(/\{\s+"x": ([-\d.]+),\s+"y": ([-\d.]+)\s+\}/g, '{"x": $1, "y": $2}').replace(/\[\s+([-\d.,\s]+?)\s+\]/g, (_, a) => '[' + a.replace(/\s+/g, ' ') + ']') + '\n'); console.log(`${pieces.length} pieces from ${items.length} drawings on ${pages.length} pages (${pages.map(p => p.h)}), ${j.lips.length} lips, ${j.blocks.length} blocked runs`); }
 }
