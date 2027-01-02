@@ -82,13 +82,14 @@ namespace HiddenHarbours.Boats
     /// tide-derived effective length instead of a fixed one — the sim keeps computing and the rope
     /// restrains the result (rule 5), never freezing her.</para>
     ///
-    /// <para><b>Still future work (structured, NOT built).</b> A <b>second line</b> (bow + stern) is a
-    /// matter of holding two <see cref="BoatMooring"/>/anchor pairs rather than a new mechanic; a
-    /// <b>winch</b> that pays out scope on the tide for you is P4 and much later. See
+    /// <para><b>More lines</b> (bow, stern, spring) are in <c>BoatMooring.DockLines.cs</c>; the one line kept
+    /// here is the first of them.</para>
+    ///
+    /// <para><b>Still future work (structured, NOT built).</b> A <b>winch</b> that pays out scope on the tide for you is P4 and much later. See
     /// <c>MooringAnchor.cs</c> and design/boats-and-navigation.md §9.6.</para>
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
-    public class BoatMooring : MonoBehaviour, IWalkMovementConstraint
+    public partial class BoatMooring : MonoBehaviour, IWalkMovementConstraint
     {
         [Header("Rope length (owner-editable feel)")]
         [Tooltip("How long the mooring rope is (m). While moored, the boat is free to bob/swing anywhere " +
@@ -293,6 +294,11 @@ namespace HiddenHarbours.Boats
         }
 
         // Where the lines hold her from: her place against the wall by plan, not the picture's standoff.
+        private bool CleatsStand => Stands(_boatCleat) && Stands(_shoreCleat);
+
+        // A cleat goes with its region's scene; the line to it is then to nothing.
+        private static bool Stands(IMooringCleat cleat) => cleat is Object o ? o != null : cleat != null;
+
         private Vector2 PlanSide => _boat != null ? _boat.BerthPlanSide : Vector2.zero;
 
         private void GuardWater()
@@ -441,6 +447,85 @@ namespace HiddenHarbours.Boats
             UpdateRopeVisual();
         }
 
+        // ---- how she lies, for the save and for a boat not in use --------------------------------------
+
+        /// <summary>Write into <paramref name="row"/> what line holds her now. A painter in his hand holds nothing
+        /// once he has gone, so it is written as loose.</summary>
+        public void WriteLie(BoatPlaceDto row)
+        {
+            if (row == null) return;
+            if (State == MooringState.MadeFastToCleat && _boatCleat != null && _shoreCleat != null)
+            {
+                row.Lies = (int)BoatLie.MadeFast;
+                row.BoatCleatId = _boatCleat.Id;
+                row.TiedToId = _shoreCleat.Id;
+                row.LineMetres = _scopeMetres;
+            }
+            else if (State == MooringState.RootedToGround) row.Lies = (int)BoatLie.LineToTheGround;
+            else return;
+            row.HeldX = TiePoint.x;
+            row.HeldY = TiePoint.y;
+        }
+
+        /// <summary>Hold her as <paramref name="row"/> says, without a sound, a word or a move: she already lies
+        /// there. A cleat that is no longer to be found leaves her line on the ground at the same spot.</summary>
+        public void RestoreLie(BoatPlaceDto row)
+        {
+            EnsureRefs();
+            ReleaseWalker();
+            State = MooringState.Stowed;
+            _hasHullPosition = false;
+            _anchor = null;
+            ClearExtraLines();
+            ClearLine();
+            BoatLie lie = row != null ? row.Lie : BoatLie.Loose;
+            if (lie == BoatLie.MadeFast)
+            {
+                IMooringCleat hers = null;
+                var own = GetComponent<BoatCleats>();
+                if (own != null)
+                    foreach (IMooringCleat c in own.Published)
+                        if (c != null && c.Id == row.BoatCleatId) { hers = c; break; }
+                IMooringCleat ashore = CleatAshore(row.TiedToId, new Vector2(row.HeldX, row.HeldY));
+                if (hers != null && ashore != null) HoldQuietly(hers, ashore, row.LineMetres);
+                else lie = BoatLie.LineToTheGround;
+            }
+            if (lie == BoatLie.LineToTheGround)
+            {
+                var spot = new Vector2(row.HeldX, row.HeldY);
+                _anchor = new FixedAnchor(spot);
+                State = MooringState.RootedToGround;
+                // As long as she lay from it, so that the line does not pull her in.
+                _paidOut = ((Vector2)transform.position + PlanSide - spot + DrawnLift(spot)).magnitude;
+            }
+            ClearCoils();
+            if (lie != BoatLie.Anchored) LayAllHerLines();      // at a berth she has the full set
+            UpdateRopeVisual();
+        }
+
+        /// <summary>Draw her line again: the tide has moved her and nothing else will.</summary>
+        internal void RedrawLine()
+        {
+            if (State == MooringState.MadeFastToCleat) _load01 = ComputeLoad01();
+            UpdateRopeVisual();
+        }
+
+        // The ids of cleats ashore need not be unique: of those with this one, the nearest to where the line went.
+        private static IMooringCleat CleatAshore(string id, Vector2 near)
+        {
+            IMooringCleat best = null;
+            float bestAway = float.PositiveInfinity;
+            var all = MooringCleats.Active;
+            for (int i = 0; i < all.Count; i++)
+            {
+                IMooringCleat c = all[i];
+                if (c == null || c.Side != CleatSide.Shore || c.Id != id) continue;
+                float away = (c.WorldPosition - near).sqrMagnitude;
+                if (away < bestAway) { best = c; bestAway = away; }
+            }
+            return best;
+        }
+
         // ---- made fast between two cleats (M2-38) ----------------------------------------------------
 
         /// <summary>
@@ -459,6 +544,7 @@ namespace HiddenHarbours.Boats
 
             if (BerthRefused()) return false;
             ReleaseWalker();
+            ClearExtraLines();
             _boatCleat = boatCleat;
             _madeFastVisual = transform.Find(BoatHullSkinner.VisualChildName);
             _shoreCleat = shoreCleat;
@@ -483,6 +569,7 @@ namespace HiddenHarbours.Boats
         {
             if (State != MooringState.MadeFastToCleat) return false;
             Publish(MooringLineEvent.CastOff);
+            ClearExtraLines();
             State = MooringState.Stowed;
             _anchor = null;
             ClearLine();
@@ -681,11 +768,17 @@ namespace HiddenHarbours.Boats
 
         private void FixedUpdate()
         {
+            if (_linesOwed > 0) LayOwedLines();
             if (State == MooringState.Stowed) return;
             EnsureRefs();
             GuardWater();
             BoatHullDef hull = _boat != null ? _boat.Hull : null;
             if (_rb == null || hull == null || _anchor == null) return;   // nothing to drift/tether against
+            if (State == MooringState.MadeFastToCleat && !CleatsStand)
+            {
+                while (!CleatsStand) if (!NextLineTakesOver()) { CastOff(); return; }   // her wharf is gone
+            }
+            if (PulledFree(Time.fixedDeltaTime)) return;
 
             EnvironmentSample env = GameServices.Environment != null
                 ? GameServices.Environment.Sample()
@@ -765,6 +858,7 @@ namespace HiddenHarbours.Boats
 
             // --- THE COZY FAIL: a line worked past its working load long enough loses the loop. --------
             if (State == MooringState.MadeFastToCleat && TickSlip(Time.fixedDeltaTime)) return;
+            TickExtraLines(Time.fixedDeltaTime);
 
             UpdateRopeVisual();
         }
@@ -799,6 +893,7 @@ namespace HiddenHarbours.Boats
             if (_overloadSeconds < Mathf.Max(0f, s.SlipGraceSeconds)) return false;
 
             Publish(MooringLineEvent.Slipped);
+            if (NextLineTakesOver()) { UpdateRopeVisual(); return false; }   // the others hold her
             State = MooringState.Stowed;
             _anchor = null;
             ClearLine();
@@ -896,13 +991,15 @@ namespace HiddenHarbours.Boats
         /// picture every frame.</summary>
         private void LateUpdate()
         {
-            if (_tug != null && (_tug.Offset != Vector2.zero || _tug.YawDegrees != 0f)) UpdateRopeVisual();
+            PlaceCoils();
+            if (_boatCleat is PrivateHullCleat || _tug != null && (_tug.Offset != Vector2.zero || _tug.YawDegrees != 0f))
+                UpdateRopeVisual();
         }
 
         private void UpdateRopeVisual()
         {
             if (_rope == null) return;
-            bool show = HasLineOut && _anchor != null;
+            bool show = HasLineOut && _anchor != null && (State != MooringState.MadeFastToCleat || CleatsStand);
             if (_rope.enabled != show) _rope.enabled = show;
             if (!show) { _rope.positionCount = 0; return; }
 
@@ -920,10 +1017,7 @@ namespace HiddenHarbours.Boats
             {
                 // The plan cleat stays put for span and reach. Only the drawn end follows the picture: the throw
                 // and swing of a hard wind, and the vertical displacement BoatWaveMotion has put on the hull.
-                if (_cleats == null) TryGetComponent(out _cleats);
-                if (_cleats == null || !_cleats.TryPicturedAt(_boatCleat, out boat)) boat = _boatCleat.WorldPosition;
-                if (_madeFastVisual != null)
-                    boat.y += _madeFastVisual.position.y - DrawnHull.RootOf(transform).y;
+                boat = DrawnBoatEnd(_boatCleat);
                 tie = _shoreCleat.WorldPosition;
                 slack = Mathf.Clamp01(1f - _load01);
             }
@@ -944,6 +1038,7 @@ namespace HiddenHarbours.Boats
             _rope.positionCount = n;
             for (int i = 0; i < n; i++)
                 _rope.SetPosition(i, new Vector3(_curveBuffer[i].x, _curveBuffer[i].y, 0f));
+            UpdateExtraRopes();
         }
     }
 }

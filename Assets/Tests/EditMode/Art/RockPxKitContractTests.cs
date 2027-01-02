@@ -538,7 +538,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             }
 
             Assert.AreEqual(Sheets, sheets);
-            Assert.AreEqual(3778856L, covered,
+            Assert.AreEqual(3789150L, covered,
                 "total covered texels across the kit's albedo sheets — the population the " +
                 "co-registration claim is measured over. A different number means the art moved, " +
                 "and the zero above stops being evidence about THIS kit.");

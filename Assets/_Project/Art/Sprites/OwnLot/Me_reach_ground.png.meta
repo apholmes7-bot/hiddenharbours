@@ -1,0 +1,1378 @@
+fileFormatVersion: 2
+guid: e1825026a4c01a540bb7add6e3ae142a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7882821691998471630
+    second: Me_reach_ground_0
+  - first:
+      213: 5061358499684490794
+    second: Me_reach_ground_1
+  - first:
+      213: 5030631376228031688
+    second: Me_reach_ground_2
+  - first:
+      213: -3800272469260811071
+    second: Me_reach_ground_3
+  - first:
+      213: -1396870137309316428
+    second: Me_reach_ground_4
+  - first:
+      213: 3587203094629590055
+    second: Me_reach_ground_5
+  - first:
+      213: -4313522790269109595
+    second: Me_reach_ground_6
+  - first:
+      213: -4871179073619250788
+    second: Me_reach_ground_7
+  - first:
+      213: -3274417516521826331
+    second: Me_reach_ground_8
+  - first:
+      213: 5332244381552776778
+    second: Me_reach_ground_9
+  - first:
+      213: -7349883075899775990
+    second: Me_reach_ground_10
+  - first:
+      213: 7515025590934465890
+    second: Me_reach_ground_11
+  - first:
+      213: 655081490695117436
+    second: Me_reach_ground_12
+  - first:
+      213: 8264095528344874299
+    second: Me_reach_ground_13
+  - first:
+      213: 6615681543788826427
+    second: Me_reach_ground_14
+  - first:
+      213: -2307695732441228252
+    second: Me_reach_ground_15
+  - first:
+      213: -2615537824491497507
+    second: Me_reach_ground_16
+  - first:
+      213: -571850522116390029
+    second: Me_reach_ground_17
+  - first:
+      213: -9106112714240140791
+    second: Me_reach_ground_18
+  - first:
+      213: 5681811670637359077
+    second: Me_reach_ground_19
+  - first:
+      213: -5580733779572610256
+    second: Me_reach_ground_20
+  - first:
+      213: 4143883549265282146
+    second: Me_reach_ground_21
+  - first:
+      213: 2117031709124712123
+    second: Me_reach_ground_22
+  - first:
+      213: -5107775472257281553
+    second: Me_reach_ground_23
+  - first:
+      213: 2796396799533862211
+    second: Me_reach_ground_24
+  - first:
+      213: 5129846561153309523
+    second: Me_reach_ground_25
+  - first:
+      213: 2441059659391866872
+    second: Me_reach_ground_26
+  - first:
+      213: -6148786843543915453
+    second: Me_reach_ground_27
+  - first:
+      213: 5558752045987796488
+    second: Me_reach_ground_28
+  - first:
+      213: 6752908693733484323
+    second: Me_reach_ground_29
+  - first:
+      213: 1417952006577642203
+    second: Me_reach_ground_30
+  - first:
+      213: 3522155852152866131
+    second: Me_reach_ground_31
+  - first:
+      213: -5861471560444193660
+    second: Me_reach_ground_32
+  - first:
+      213: -7425433085083508125
+    second: Me_reach_ground_33
+  - first:
+      213: 2288473382915544836
+    second: Me_reach_ground_34
+  - first:
+      213: 6437680091390862513
+    second: Me_reach_ground_35
+  - first:
+      213: 171178238437927701
+    second: Me_reach_ground_36
+  - first:
+      213: -1277641310996548497
+    second: Me_reach_ground_37
+  - first:
+      213: 8974913113959777353
+    second: Me_reach_ground_38
+  - first:
+      213: -145553351531192822
+    second: Me_reach_ground_39
+  - first:
+      213: -1559412440554437345
+    second: Me_reach_ground_40
+  - first:
+      213: -5283593122502484891
+    second: Me_reach_ground_41
+  - first:
+      213: 7251102125668072169
+    second: Me_reach_ground_42
+  - first:
+      213: -6846932608098941719
+    second: Me_reach_ground_43
+  - first:
+      213: -8397490617035800950
+    second: Me_reach_ground_44
+  - first:
+      213: -4788011828825139992
+    second: Me_reach_ground_45
+  - first:
+      213: -4716986013131893389
+    second: Me_reach_ground_46
+  - first:
+      213: 6871279540059303558
+    second: Me_reach_ground_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_reach_ground_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 385
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23affa4af679a9290800000000000000
+      internalID: -7882821691998471630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_1
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 385
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e199e3dbe8d3640800000000000000
+      internalID: 5061358499684490794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 385
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc9100559460d540800000000000000
+      internalID: 5030631376228031688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 385
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4430ce258b24bc0800000000000000
+      internalID: -3800272469260811071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 385
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bab354d2025d9ce0800000000000000
+      internalID: -1396870137309316428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 385
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7242490753e48c130800000000000000
+      internalID: 3587203094629590055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa357350e94324c0800000000000000
+      internalID: -4313522790269109595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_7
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 330
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91bb9fe078166cb0800000000000000
+      internalID: -4871179073619250788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_8
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 330
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e756690e9eee82d0800000000000000
+      internalID: -3274417516521826331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_9
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 330
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a46960a7300fff940800000000000000
+      internalID: 5332244381552776778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 330
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04a658a848fff990800000000000000
+      internalID: -7349883075899775990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_11
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 330
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d6e9965fbba4860800000000000000
+      internalID: 7515025590934465890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 275
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ad0df1521571900800000000000000
+      internalID: 655081490695117436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_13
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 275
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3de3e41917ffa270800000000000000
+      internalID: 8264095528344874299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 275
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f04ac005f9fcb50800000000000000
+      internalID: 6615681543788826427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_15
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 275
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42cd72245fa69ffd0800000000000000
+      internalID: -2307695732441228252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_16
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 275
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd71692d43eb3bbd0800000000000000
+      internalID: -2615537824491497507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_17
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 275
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37381acdaf06018f0800000000000000
+      internalID: -571850522116390029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a5c0f8bb690a180800000000000000
+      internalID: -9106112714240140791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_19
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 220
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef22056c99d9de40800000000000000
+      internalID: 5681811670637359077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_20
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 220
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b2d8a02304d82b0800000000000000
+      internalID: -5580733779572610256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_21
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 220
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264ca800228028930800000000000000
+      internalID: 4143883549265282146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_22
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 220
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6dd987f15316d10800000000000000
+      internalID: 2117031709124712123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_23
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 220
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1d6a725498d19b0800000000000000
+      internalID: -5107775472257281553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 165
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d414fb21ccec620800000000000000
+      internalID: 2796396799533862211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_25
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 165
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b5dcda440e03740800000000000000
+      internalID: 5129846561153309523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_26
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 165
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f79691b3d260e120800000000000000
+      internalID: 2441059659391866872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_27
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 165
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34438f681fe1baaa0800000000000000
+      internalID: -6148786843543915453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_28
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 165
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8061497c887a42d40800000000000000
+      internalID: 5558752045987796488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_29
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 165
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327a1a2bda627bd50800000000000000
+      internalID: 6752908693733484323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdadc9c56d39da310800000000000000
+      internalID: 1417952006577642203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_31
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 110
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355822b161631e030800000000000000
+      internalID: 3522155852152866131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_32
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 110
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4845ba2dbaed7aea0800000000000000
+      internalID: -5861471560444193660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_33
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 110
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3622a2463ff83f890800000000000000
+      internalID: -7425433085083508125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_34
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 110
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4071e9aba6a42cf10800000000000000
+      internalID: 2288473382915544836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_35
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 110
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b4e4f05feb375950800000000000000
+      internalID: 6437680091390862513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51bae5f63b5206200800000000000000
+      internalID: 171178238437927701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_37
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 55
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f64bfa33ff7e44ee0800000000000000
+      internalID: -1277641310996548497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 55
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 944419f0deb4d8c70800000000000000
+      internalID: 8974913113959777353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_39
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 55
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e9d1a7ff3eafdf0800000000000000
+      internalID: -145553351531192822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_40
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 55
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f158d6eb5aadb5ae0800000000000000
+      internalID: -1559412440554437345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_41
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 55
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56cda8b7c08eca6b0800000000000000
+      internalID: -5283593122502484891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea768e17f611a460800000000000000
+      internalID: 7251102125668072169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_43
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4493dc11fcaf0a0800000000000000
+      internalID: -6846932608098941719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_44
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8eb7ee86ce167b80800000000000000
+      internalID: -8397490617035800950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_45
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e452821c909d8db0800000000000000
+      internalID: -4788011828825139992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_46
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37599c47636e98eb0800000000000000
+      internalID: -4716986013131893389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_reach_ground_47
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 40
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ee4a90650bb5f50800000000000000
+      internalID: 6871279540059303558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4b52f8f2084ecd247a29f3a46c1dc33f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_reach_ground_0: -7882821691998471630
+      Me_reach_ground_1: 5061358499684490794
+      Me_reach_ground_10: -7349883075899775990
+      Me_reach_ground_11: 7515025590934465890
+      Me_reach_ground_12: 655081490695117436
+      Me_reach_ground_13: 8264095528344874299
+      Me_reach_ground_14: 6615681543788826427
+      Me_reach_ground_15: -2307695732441228252
+      Me_reach_ground_16: -2615537824491497507
+      Me_reach_ground_17: -571850522116390029
+      Me_reach_ground_18: -9106112714240140791
+      Me_reach_ground_19: 5681811670637359077
+      Me_reach_ground_2: 5030631376228031688
+      Me_reach_ground_20: -5580733779572610256
+      Me_reach_ground_21: 4143883549265282146
+      Me_reach_ground_22: 2117031709124712123
+      Me_reach_ground_23: -5107775472257281553
+      Me_reach_ground_24: 2796396799533862211
+      Me_reach_ground_25: 5129846561153309523
+      Me_reach_ground_26: 2441059659391866872
+      Me_reach_ground_27: -6148786843543915453
+      Me_reach_ground_28: 5558752045987796488
+      Me_reach_ground_29: 6752908693733484323
+      Me_reach_ground_3: -3800272469260811071
+      Me_reach_ground_30: 1417952006577642203
+      Me_reach_ground_31: 3522155852152866131
+      Me_reach_ground_32: -5861471560444193660
+      Me_reach_ground_33: -7425433085083508125
+      Me_reach_ground_34: 2288473382915544836
+      Me_reach_ground_35: 6437680091390862513
+      Me_reach_ground_36: 171178238437927701
+      Me_reach_ground_37: -1277641310996548497
+      Me_reach_ground_38: 8974913113959777353
+      Me_reach_ground_39: -145553351531192822
+      Me_reach_ground_4: -1396870137309316428
+      Me_reach_ground_40: -1559412440554437345
+      Me_reach_ground_41: -5283593122502484891
+      Me_reach_ground_42: 7251102125668072169
+      Me_reach_ground_43: -6846932608098941719
+      Me_reach_ground_44: -8397490617035800950
+      Me_reach_ground_45: -4788011828825139992
+      Me_reach_ground_46: -4716986013131893389
+      Me_reach_ground_47: 6871279540059303558
+      Me_reach_ground_5: 3587203094629590055
+      Me_reach_ground_6: -4313522790269109595
+      Me_reach_ground_7: -4871179073619250788
+      Me_reach_ground_8: -3274417516521826331
+      Me_reach_ground_9: 5332244381552776778
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -183,6 +183,37 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return new WaitForFixedUpdate();
         }
 
+        /// <summary>Ground laid out for something else: what grew there slows nobody and is drawn round nobody, and comes back
+        /// to both with the ground.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator OnGroundLaidOut_ThePlantsThatAreGoneHoldNobodyBack()
+        {
+            yield return Open();
+            Vector2 lupins = _sites.First(s => s.species.SpeciesKey == "Lupin" && s.group != null && Physics2D.OverlapCircle(s.root, 1f) == null).root;
+            Vector2 within = lupins + Vector2.up * .3f;
+            yield return Stand(within); BothSides("lupins");
+            float slows = _field.SlowingAt(within, false);
+            int parts = _field.PartDrawCount, plants = _field.PlantCount;
+            Assert.That(slows, Is.GreaterThan(0f), "premise");
+            var owner = new object();
+            try
+            {
+                Core.Placing.GroundClearings.Set(owner, new Rect(lupins - new Vector2(8f, 8f), new Vector2(16f, 16f)));
+                for (int i = 0; i < 30; i++) yield return null;
+                Assert.That(_field.PlantCount, Is.LessThan(plants), "premise: they are taken off it");
+                Assert.That(_field.SlowingAt(within, false), Is.Zero, "nothing unseen holds him back");
+                Assert.That(_field.PartDrawCount, Is.Zero, "and nothing of it is drawn round him");
+                _field.Rebuild();
+                for (int i = 0; i < 30; i++) yield return null;
+                Assert.That(_field.SlowingAt(within, false), Is.Zero, "nor after the whole field is grown again");
+            }
+            finally { Core.Placing.GroundClearings.Clear(owner); }
+            for (int i = 0; i < 30; i++) yield return null;
+            Assert.That(_field.PlantCount, Is.EqualTo(plants), "all of them are back");
+            Assert.That(_field.SlowingAt(within, false), Is.EqualTo(slows).Within(1e-4f));
+            Assert.That(_field.PartDrawCount, Is.EqualTo(parts)); BothSides("lupins again");
+        }
+
         /// <summary>The hazelnuts the scene drew itself stand in the field now, each at its place, and give way like the others.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator TheScenesOwnBushesGiveWayToo()

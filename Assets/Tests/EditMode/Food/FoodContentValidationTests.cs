@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using HiddenHarbours.Core;
 using HiddenHarbours.Economy;
 using HiddenHarbours.Fishing;
+using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -124,6 +125,8 @@ namespace HiddenHarbours.Tests.EditMode
             var produce = new Dictionary<string, ProduceDef>();
             foreach (ProduceDef p in LoadAll<ProduceDef>()) produce[p.Id] = p;
             Dictionary<string, RecipeDef> outputs = RecipesByOutput();
+            var served = new HashSet<string>();   // what a cafe ladles out: eaten there, never made by the player
+            foreach (CafeDef c in LoadAll<CafeDef>()) if (c.Serving.On) served.Add(c.Serving.MealItem);
 
             foreach (FoodDef def in LoadAll<FoodDef>())
             {
@@ -131,7 +134,7 @@ namespace HiddenHarbours.Tests.EditMode
                 string item = def.ItemId ?? "";
                 if (item.StartsWith("supply.")) Assert.IsTrue(supplies.Contains(item), path + ": no SupplyDef " + item);
                 else if (item.StartsWith("fish.")) Assert.IsTrue(fish.Contains(item), path + ": no FishSpeciesDef " + item);
-                else if (item.StartsWith("food.")) Assert.IsTrue(outputs.ContainsKey(item), path + ": no recipe makes " + item);
+                else if (item.StartsWith("food.")) Assert.IsTrue(outputs.ContainsKey(item) || served.Contains(item), path + ": no recipe makes and no cafe serves " + item);
                 else if (item.StartsWith("produce."))
                 {
                     Assert.IsTrue(produce.TryGetValue(item, out ProduceDef p), path + ": no ProduceDef " + item);

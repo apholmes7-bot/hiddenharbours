@@ -13,21 +13,21 @@ MonoBehaviour:
   m_Name: CliffTurfLip_StPetersEdge
   m_EditorClassIdentifier: 
   Id: clifflip.st_peters_edge
-  PainterScriptPath: docs/art/rigs/px-cliff-styles/pxCliffTurfLip.js
+  PainterScriptPath: docs/art/rigs/coast-11/lip11.js
   OutputPath: Assets/_Project/Art/Terrain/CliffStyles/TurfLip/TurfLip_Edge.png
   Strip: {fileID: 2800000, guid: aac1573b80fd4c77681e969b4d3f00bd, type: 3}
   StripTexels: {x: 2048, y: 32}
   LineRow: 8
   Seed: 9131
-  Fringe: {x: 1, y: 4}
+  Fringe: {x: 1, y: 6}
   FringeShare: 0.55
-  Sod: {x: 2, y: 4}
+  Sod: {x: 1, y: 5}
   TornShare: 0.06
   Shade: {x: 3, y: 6}
   ClumpGap: {x: 10, y: 30}
   ClumpHalf: {x: 3, y: 7}
   Hang: {x: 8, y: 14}
-  Short: {x: 2, y: 5}
+  Short: {x: 1, y: 2}
   Apron: {x: 0, y: 0}
   StoneShare: 0
   RootShare: 0

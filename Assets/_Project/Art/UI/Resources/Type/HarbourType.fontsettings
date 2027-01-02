@@ -1379,10 +1379,26 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 8212
+    index: 233
     uv:
       serializedVersion: 2
       x: 0.3125
+      y: 0.14285715
+      width: 0.0625
+      height: 0.14285715
+    vert:
+      serializedVersion: 2
+      x: 0
+      y: 6
+      width: 4
+      height: -8
+    advance: 5
+    flipped: 0
+  - serializedVersion: 2
+    index: 8212
+    uv:
+      serializedVersion: 2
+      x: 0.375
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1398,7 +1414,7 @@ Font:
     index: 8217
     uv:
       serializedVersion: 2
-      x: 0.375
+      x: 0.4375
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1414,7 +1430,7 @@ Font:
     index: 8226
     uv:
       serializedVersion: 2
-      x: 0.4375
+      x: 0.5
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1430,7 +1446,7 @@ Font:
     index: 8370
     uv:
       serializedVersion: 2
-      x: 0.5
+      x: 0.5625
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1446,7 +1462,7 @@ Font:
     index: 8592
     uv:
       serializedVersion: 2
-      x: 0.5625
+      x: 0.625
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1462,7 +1478,7 @@ Font:
     index: 8593
     uv:
       serializedVersion: 2
-      x: 0.625
+      x: 0.6875
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1478,7 +1494,7 @@ Font:
     index: 8594
     uv:
       serializedVersion: 2
-      x: 0.6875
+      x: 0.75
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1494,7 +1510,7 @@ Font:
     index: 8595
     uv:
       serializedVersion: 2
-      x: 0.75
+      x: 0.8125
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1510,7 +1526,7 @@ Font:
     index: 8598
     uv:
       serializedVersion: 2
-      x: 0.8125
+      x: 0.875
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1526,7 +1542,7 @@ Font:
     index: 8599
     uv:
       serializedVersion: 2
-      x: 0.875
+      x: 0.9375
       y: 0.14285715
       width: 0.0625
       height: 0.14285715
@@ -1542,22 +1558,6 @@ Font:
     index: 8600
     uv:
       serializedVersion: 2
-      x: 0.9375
-      y: 0.14285715
-      width: 0.0625
-      height: 0.14285715
-    vert:
-      serializedVersion: 2
-      x: 0
-      y: 6
-      width: 4
-      height: -8
-    advance: 5
-    flipped: 0
-  - serializedVersion: 2
-    index: 8601
-    uv:
-      serializedVersion: 2
       x: 0
       y: 0
       width: 0.0625
@@ -1571,7 +1571,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9642
+    index: 8601
     uv:
       serializedVersion: 2
       x: 0.0625
@@ -1587,7 +1587,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9646
+    index: 9642
     uv:
       serializedVersion: 2
       x: 0.125
@@ -1603,7 +1603,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9650
+    index: 9646
     uv:
       serializedVersion: 2
       x: 0.1875
@@ -1619,7 +1619,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9656
+    index: 9650
     uv:
       serializedVersion: 2
       x: 0.25
@@ -1635,7 +1635,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9660
+    index: 9656
     uv:
       serializedVersion: 2
       x: 0.3125
@@ -1651,7 +1651,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9662
+    index: 9660
     uv:
       serializedVersion: 2
       x: 0.375
@@ -1667,7 +1667,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9664
+    index: 9662
     uv:
       serializedVersion: 2
       x: 0.4375
@@ -1683,7 +1683,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9675
+    index: 9664
     uv:
       serializedVersion: 2
       x: 0.5
@@ -1699,7 +1699,7 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 9888
+    index: 9675
     uv:
       serializedVersion: 2
       x: 0.5625
@@ -1715,10 +1715,26 @@ Font:
     advance: 5
     flipped: 0
   - serializedVersion: 2
-    index: 10548
+    index: 9888
     uv:
       serializedVersion: 2
       x: 0.625
+      y: 0
+      width: 0.0625
+      height: 0.14285715
+    vert:
+      serializedVersion: 2
+      x: 0
+      y: 6
+      width: 4
+      height: -8
+    advance: 5
+    flipped: 0
+  - serializedVersion: 2
+    index: 10548
+    uv:
+      serializedVersion: 2
+      x: 0.6875
       y: 0
       width: 0.0625
       height: 0.14285715

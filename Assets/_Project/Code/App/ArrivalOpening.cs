@@ -1142,6 +1142,7 @@ namespace HiddenHarbours.App
 
             if (!TryHelmStation(out Vector3 helm)) return;
             if (Teaching) PoseInstructor(ref helm, heading);
+            else if (WorkingTheLines) PoseAtTheLines(ref helm, heading);
 
             // ⭐ THE SAME POINT ON THE BOAT, THROUGH WHICHEVER FRAME HER PICTURE IS IN THIS FRAME. Below
             // decks the room is a turntable (BoatCabinWalkMath folds its handedness in); on deck the hull
@@ -1284,7 +1285,7 @@ namespace HiddenHarbours.App
             if (_pilotage == null || _helm == null || !_helm.IsAlive) return;
             if (_phase != Phase.Approaching && _phase != Phase.Docking) return;
 
-            if (Teaching) return;
+            if (Teaching || WorkingTheLines) return;
             if (_seaLeg)
             {
                 var command = ArrivalPilot.Command(_boatRoot.position, ArrivalPilot.HeadingOf(_boatRoot),
@@ -1380,12 +1381,15 @@ namespace HiddenHarbours.App
         {
             // IsAlive, not a null-coalesce: a destroyed UnityEngine.Object is fake-null (see FixedUpdate).
             if (_pilotage == null || _helm == null || !_helm.IsAlive) return;
+            if (WorkingTheLines) { TickTheRopeWork(); return; }
 
             if (_pilotage.ReadyForLines(_helm.Position, _helm.HeadingDegrees, _helm.Velocity))
             {
                 TieUp(honest: true);
                 return;
             }
+
+            if (HauledInFromHere(Time.deltaTime)) return;      // his lines do the rest: ArrivalOpening.DockLines.cs
 
             // 🔴 THE FALLBACK — measured on the owner's machine 2026-08-21, St Peters, bow-on berth:
             // "alongside … taking the last of it off astern" logged, and "tied up" never did. The stop
@@ -1465,9 +1469,14 @@ namespace HiddenHarbours.App
             _boat.Stop();
             _boat.enabled = false;               // the helm is dead; the sea and the rope are not
 
+            if (BeginTheRopeWork(honest)) return;   // Docking until his lines are on: ArrivalOpening.DockLines.cs
             MakeTheLinesFast();
             _pilotage.Moor(_helm);
+            TiedUp(honest);
+        }
 
+        private void TiedUp(bool honest)
+        {
             // Her lines are fast, so her lamps stop saying she is making way (ADR 0016). This is the
             // regime's only live transition in the shipped game, and it is the right one to have: she
             // comes in under her navigation lights and her searchlight, and the moment she is secured
@@ -1627,7 +1636,7 @@ namespace HiddenHarbours.App
         /// side of the house. Nothing is taken away by this — the offer is not on a clock (the owner's Q1
         /// ruling), so it is simply there waiting the moment she comes up.</para></summary>
         public bool CanStepAshore =>
-            _phase == Phase.Moored && !_stepping && _mooredTimer >= _mooredBeatSeconds
+            _phase == Phase.Moored && !_stepping && _mooredTimer >= _mooredBeatSeconds && !SkipperHasTheLadder
             && _player != null && !IsBelowDecks;
 
         /// <summary>
@@ -1893,7 +1902,7 @@ namespace HiddenHarbours.App
             LetTheSkipperStandAsHeWas();
 
             SetPhase(Phase.HandedOver);
-            EventBus.Publish(new ArrivalCompleted(_skipperLine, SkipperTransform(),
+            EventBus.Publish(new ArrivalCompleted(_skipperLine, WhereHeIs(),
                                                  _skipper != null ? _skipper.DisplayName : null));
             Debug.Log($"[ArrivalOpening] ashore. The skipper: \"{_skipperLine}\"");
         }
@@ -1945,7 +1954,7 @@ namespace HiddenHarbours.App
             BoatHullDef hull = _skipper != null ? _skipper.Boat : null;
             if (hull != null)
                 EventBus.Publish(new ActiveBoatChanged(hull.Id, hull.CameraWorldHeightMeters,
-                                                       hull.LengthMeters));
+                                                       hull.LengthMeters, passenger: true));
             EventBus.Publish(new CarriedAboardChanged(true));
             EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
             SayHeIsAboardHer(true);
@@ -2007,6 +2016,8 @@ namespace HiddenHarbours.App
         /// registered surface is about where the planking is, not about who is standing on it.</para></summary>
         private void LateUpdate()
         {
+            if (_phase == Phase.HandedOver && WorkingTheLines && _boatRoot != null) HoldTheSkipper();
+            TickTheSkipperGoingAshore(Time.deltaTime);
             if (_phase != Phase.Approaching && _phase != Phase.Docking && _phase != Phase.Moored) return;
             // Asked here as well as in Update, and cheaply: the door resolves its cue in its OWN Update at
             // the same execution order as this component's, so on the frame she crosses the threshold the

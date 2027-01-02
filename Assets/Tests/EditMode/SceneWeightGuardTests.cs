@@ -162,7 +162,9 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_811_530;   // 2026-12-26: the night lamps along the paths, the
+            const long MeasuredStPetersSceneBytes = 6_047_452;   // 2026-12-26: the drawn coast (+235,922 over the
+            // lamps' scene): the walls round the light's head, the banks' root, and the growth at the new cliff feet
+            // 5,811,530 on 2026-12-26: the night lamps along the paths, the
             // wharf and the doors (+53,280 over main's 5,758,250), measured on the applied scene file
             // 5,699,804 on 2026-12-20: the households batch (nine villagers, 23 places,
             // four junctions, four outfit colourings) together with the wharf extension, the moved berths, the re-dressed
@@ -170,7 +172,8 @@ namespace HiddenHarbours.Tests.EditMode
             // 5,654,796 on 2026-12-19: the households alone (+58,478 over main's 5,596,318)
             // 5,647,367 on 2026-12-19: the wharf extension alone (about +50.8 KB on the banked file)
             // 5,569,740 on 2026-12-15: Basil's house, two yard props, his home row and junction (+8,841)
-            const long SharedSceneHeadroomBytes = 64L * 1024;
+            // About half a percent: room for the small edits of a merge, too little for another batch to slip in unmeasured.
+            const long SharedSceneHeadroomBytes = 30L * 1024;
             const long MinimumPopulatedSceneBytes = 4_500_000;
             // 5,259,646 after PR 5p's plant retirement; 4,792,419 after K0 retired the 186 atlas deck tiles, 467,309 bytes;
             // 4,806,598 with the baked landing deck; 4,875,756 after the cottage fit-out gave Ginny's cottage real

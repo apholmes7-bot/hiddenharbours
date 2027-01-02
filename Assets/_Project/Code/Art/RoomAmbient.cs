@@ -60,6 +60,11 @@ namespace HiddenHarbours.Art
                  "same GameObject.")]
         [SerializeField] private SpriteRenderer _room;
 
+        [Tooltip("While this room is lit its walls stop lamps both ways: no lamp or lamp shadow from outdoors falls on " +
+                 "the room's picture, and none of its own falls on the ground outside. For a room with a road lamp close " +
+                 "by its front, whose pool is worked out for the dark road and washes a lit room out white.")]
+        [SerializeField] private bool _wallsStopLamps;
+
 #if UNITY_EDITOR
         /// <summary>Per-room filming choice. Set to null to resume the shared profile.</summary>
         public LampShadowProfile.FigureLook? CaptureFigureLook { get; set; }
@@ -80,6 +85,9 @@ namespace HiddenHarbours.Art
 
         /// <summary>The room sheet this lights.</summary>
         public SpriteRenderer Room => _room;
+        /// <summary>While the room is lit its walls stop lamps both ways: lamps outdoors and their shadows stay off its
+        /// picture, its own lamps and theirs stay on it.</summary>
+        public bool WallsStopLamps { get => _wallsStopLamps; set => _wallsStopLamps = value; }
         /// <summary>The factor its pixels were last multiplied by (1,1,1 while unlit).</summary>
         public Vector3 Factor => _factor;
         /// <summary>The world rectangle of the room sheet (its whole texture rect), as last measured.</summary>
@@ -126,6 +134,46 @@ namespace HiddenHarbours.Art
             }
             room = null;
             return false;
+        }
+
+        /// <summary>The lit room whose walls stop an outdoor lamp at <paramref name="lamp"/> reaching
+        /// <paramref name="reach"/> metres (<see cref="WallsStopLamps"/>). False when it reaches none.</summary>
+        public static bool TryRoomClosedTo(Vector2 lamp, float reach, out RoomAmbient room)
+        {
+            for (int i = 0; i < s_Lit.Count; i++)
+            {
+                RoomAmbient r = s_Lit[i];
+                if (r == null || !r._wallsStopLamps || !Reaches(r._bounds, lamp, reach)) continue;
+                room = r;
+                return true;
+            }
+            room = null;
+            return false;
+        }
+
+        /// <summary>The lit room whose walls cut a lamp shadow drawn over this box. <paramref name="keepIn"/>: the lamp
+        /// hangs in that room, so its shadows stay on the room's picture; otherwise they stay off it.</summary>
+        public static bool TryRoomCutting(bool indoor, Vector2 lamp, Vector2 min, Vector2 max, out RoomAmbient room, out bool keepIn)
+        {
+            keepIn = indoor;
+            for (int i = 0; i < s_Lit.Count; i++)
+            {
+                room = s_Lit[i];
+                if (room == null || !room._wallsStopLamps) continue;
+                Bounds b = room._bounds;
+                if (indoor ? Contains2D(b, lamp) : max.x > b.min.x && min.x < b.max.x && max.y > b.min.y && min.y < b.max.y)
+                    return true;
+            }
+            room = null;
+            return false;
+        }
+
+        /// <summary>Does a pool of <paramref name="reach"/> metres round <paramref name="lamp"/> touch the rectangle?</summary>
+        public static bool Reaches(Bounds bounds, Vector2 lamp, float reach)
+        {
+            float dx = Mathf.Max(bounds.min.x - lamp.x, 0f, lamp.x - bounds.max.x);
+            float dy = Mathf.Max(bounds.min.y - lamp.y, 0f, lamp.y - bounds.max.y);
+            return dx * dx + dy * dy < reach * reach;
         }
 
         /// <summary>How lit a room is by its indoor lamps: the strongest night gate among the live lamps

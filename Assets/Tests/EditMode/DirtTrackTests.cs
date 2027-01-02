@@ -211,6 +211,28 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheDrawnShoreLeavesTheTrackItsEarthToItsFullWidth()
+        {
+            // The shore's cells are laid after the loop's and replace what is there. At the west point they took 1.2 m of the track.
+            var grid = StPetersTerrainPlan.LoadFrozen().Grid;
+            var map = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            _made.Add(map);
+            Assert.That(map.LoadImage(System.IO.File.ReadAllBytes("Assets/_Project/Data/Terrain/StPetersSplatF.png")), Is.True);
+            Color32[] paint = map.GetPixels32();
+            int whole = 0; var thin = new List<string>();
+            foreach (int cell in DirtTrackPaint.WornCells(grid))
+            {
+                var at = new Vector2((float)(grid.X0 + (cell % grid.W + .5) * grid.Mpp), (float)(grid.Y1 - (cell / grid.W + .5) * grid.Mpp));
+                if (DirtTrackPaint.WornAt(_track, at) < 1f) continue;
+                whole++;
+                int earth = paint[HiddenHarbours.World.TerrainPlanMaps.Pixel(grid, cell)].r;
+                if (earth < 255) thin.Add(at + " " + earth);
+            }
+            Assert.That(whole, Is.GreaterThan(5000), "the track's worn cells");
+            Assert.That(thin, Is.Empty, "cells of the track that are not all earth");
+        }
+
+        [Test]
         public void ThePaintAndTheGroundUnderTheWheelsAreDirtAllTheWay()
         {
             Assert.That(DirtTrackPaint.Ground(false), Is.Zero, "run the Dirt Loop Ground step again");

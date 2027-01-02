@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: Alder
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.alder
+  Kind: 14
+  Name: Alder
+  Length: 3
+  Depth: 2
+  Fixed: 1
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 12
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 1
+      Side: 2
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+  CarriedAs: 8
+  CarriedCount: 4
+  Barred: 0
+  Prised: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: whole
+      Cells:
+      - {fileID: -946010621951380096, guid: bf2961f82cb229443a905a11049e3ee8, type: 3}
+      Shines: {fileID: 0}
+    - Name: half
+      Cells:
+      - {fileID: 5798867339088946885, guid: 0f59f561196dab547957cbfc8f536db6, type: 3}
+      Shines: {fileID: 0}
+    - Name: loose
+      Cells:
+      - {fileID: -9005913024291987448, guid: 68601c11a602f204c8ad64110b9154ce, type: 3}
+      Shines: {fileID: 0}
+    - Name: gone
+      Cells:
+      - {fileID: -647271773963571023, guid: 6eabb92d0a588d74eb5b5e13b1a99ec6, type: 3}
+      Shines: {fileID: 0}
+    - Name: carried
+      Cells:
+      - {fileID: 4210435324654434882, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      - {fileID: -6272048831352998134, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      - {fileID: -189123702373811269, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      - {fileID: -6774832429937690579, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      - {fileID: 6338859121551491502, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      - {fileID: -492656118238000926, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      - {fileID: 6911116503485044718, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      - {fileID: 2238120586738944834, guid: 9f7eba0236a325e44ae671668322bcb1, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

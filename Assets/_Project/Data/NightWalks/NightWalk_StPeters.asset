@@ -64,6 +64,13 @@ MonoBehaviour:
     ToMetres: 0
     Points: []
     Why: 'the cliffs'
+  - Id: path.stp_ginnys_cafe_walk
+    Lit: 0
+    AllNight: 0
+    FromMetres: 0
+    ToMetres: 0
+    Points: []
+    Why: 'through the maples: the lit way to the cafe is the road'
   - Id: path.stp_ginnys_camper_walk
     Lit: 1
     AllNight: 1

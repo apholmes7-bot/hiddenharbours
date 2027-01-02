@@ -1302,6 +1302,17 @@ namespace HiddenHarbours.Player
             return InteractActor.For(pos, facing, Mode);
         }
 
+        private DockLineHands _dockLines;
+
+        private bool WorkTheDockLines(bool pressed)
+        {
+            if (Player == null) return false;
+            if (_dockLines == null && !Player.TryGetComponent(out _dockLines))
+                _dockLines = Player.gameObject.AddComponent<DockLineHands>();
+            return _dockLines.Tick(IsBoardingMove ? ControlMode.Driving : Mode, _boatController, Mooring, DeckWalk,
+                                   pressed, Time.deltaTime);
+        }
+
         // ---- rope: hold / root (the mooring mechanic — the owner's refinement) --------------
 
         /// <summary>
@@ -1391,6 +1402,15 @@ namespace HiddenHarbours.Player
         /// takes the helm). The player stays visible and walks the deck; the boat stays un-driven (its
         /// controller/input off) and rocks/drifts under them; the rope is stowed while anyone's aboard.</summary>
         private void BoardDeck() => BoardDeckAt(null);
+
+        /// <summary>He slept aboard, and a game was loaded: he stands on her deck where she lies, with no walk to
+        /// her and no word. False when there is nobody or nothing to stand on, or he is not on foot.</summary>
+        public bool WakeAboard()
+        {
+            if (Player == null || Boat == null || !Boat.gameObject.activeInHierarchy || Mode != ControlMode.OnFoot) return false;
+            BoardDeck();
+            return true;
+        }
 
         private void BoardDeckFromShore()
         {
@@ -3588,7 +3608,9 @@ namespace HiddenHarbours.Player
             var kb = Keyboard.current;
             if ((kb != null && kb.eKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Interact)) BeginInteract();
             // Q holds/roots the rope of a moored boat you're standing by (the mooring interaction).
-            if ((kb != null && kb.qKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Rope)) ToggleMooring();
+            // Beside a cleat the same button is for the dock line that belongs there (DockLineHands).
+            bool rope = (kb != null && kb.qKey.wasPressedThisFrame) || PadInput.Pressed(PadAct.Rope);
+            if (!WorkTheDockLines(rope) && rope) ToggleMooring();
 
             // ⭐ WHO IS REACHING, published for anyone outside this lane who needs it. WorldInteractor's
             // facing filter is the first customer: it lives in HiddenHarbours.World, which may not name a

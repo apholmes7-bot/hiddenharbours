@@ -481,7 +481,7 @@ namespace HiddenHarbours.App.Editor
             return c.WorldMin;
         }
 
-        static Sprite CutWalk(Walk w, List<string> log)
+        internal static Sprite CutWalk(Walk w, List<string> log, string target = null)
         {
             Cut cut = CutPixels(w);
             var tex = new Texture2D(cut.W, cut.H, TextureFormat.RGBA32, false, false);
@@ -489,7 +489,7 @@ namespace HiddenHarbours.App.Editor
             tex.Apply(false, false);
             byte[] png = tex.EncodeToPNG();
             UnityEngine.Object.DestroyImmediate(tex);
-            string target = SpritePath(w.Stem);
+            target = target ?? SpritePath(w.Stem);
             if (!File.Exists(target) || !File.ReadAllBytes(target).SequenceEqual(png))
             {
                 File.WriteAllBytes(target, png);

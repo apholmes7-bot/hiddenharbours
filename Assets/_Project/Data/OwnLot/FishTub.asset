@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: FishTub
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.fish_tub
+  Kind: 12
+  Name: Fish tub
+  Length: 1
+  Depth: 1
+  Fixed: 0
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 12
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 0
+      Side: 1
+      AnyOf: 1
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+    - Use: 0
+      Along: -1
+      Side: 0
+      AnyOf: 1
+      Looks: 0
+      Foot: {x: 0.15, y: 0}
+    - Use: 0
+      Along: 0
+      Side: -1
+      AnyOf: 1
+      Looks: 1
+      Foot: {x: 0, y: 0.15}
+    - Use: 0
+      Along: 1
+      Side: 0
+      AnyOf: 1
+      Looks: 2
+      Foot: {x: -0.15, y: 0}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: empty
+      Cells:
+      - {fileID: -4066064139470687903, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      - {fileID: -6330060112910312660, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      - {fileID: 1716894693001540569, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      - {fileID: 5316677862068524690, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      - {fileID: 8285742457688861284, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      - {fileID: -2780822872390087102, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      - {fileID: 935164723162860843, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      - {fileID: -5530211846309850902, guid: eedf3c5cb0abdf34d89fd1d68f42ddbc, type: 3}
+      Shines: {fileID: 0}
+    - Name: low
+      Cells:
+      - {fileID: -398610268967011585, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      - {fileID: 8290189643385750625, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      - {fileID: 5871734129692852665, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      - {fileID: -4092862834402644091, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      - {fileID: -4141635617309220858, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      - {fileID: 7037813286629121345, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      - {fileID: 158892361516827530, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      - {fileID: -1121205922008351339, guid: 4a7a6879b16c8504f923bf1d9c053e1e, type: 3}
+      Shines: {fileID: 0}
+    - Name: half
+      Cells:
+      - {fileID: 2685809781600987050, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      - {fileID: 2782286368775576171, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      - {fileID: -1308726936328157774, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      - {fileID: 5292698156063644708, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      - {fileID: 2766968700084321074, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      - {fileID: -3622830088319550321, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      - {fileID: 8940674688956385676, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      - {fileID: 4300873678450084052, guid: e9f0c25ab4d6ad5478bd71c09857b0a7, type: 3}
+      Shines: {fileID: 0}
+    - Name: full
+      Cells:
+      - {fileID: -272081994558585779, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      - {fileID: 7593825888128126343, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      - {fileID: 2383584982139998614, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      - {fileID: 5693295406567606781, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      - {fileID: -4352629710344351948, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      - {fileID: 3283524992960930073, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      - {fileID: 497515726687580710, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      - {fileID: -6623529926131385802, guid: ed7c73f142fa7e24f8058c7f7e14fa3d, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

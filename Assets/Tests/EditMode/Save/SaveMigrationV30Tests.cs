@@ -146,7 +146,10 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(CarriedItemRows.IsHeld(loaded, "tool.st_peters.rod_deep"));
             string second = SaveSerialization.ToJson(loaded);
             Assert.AreEqual(second, SaveSerialization.ToJson(SaveSerialization.FromJson(second)));
-            Assert.AreEqual(35, SaveMigration.CurrentVersion, "the same format");
+            // The first files with such a row are of version 35.
+            SaveData older = UnityEngine.JsonUtility.FromJson<SaveData>(second);
+            older.SchemaVersion = 35;
+            Assert.AreEqual(second, SaveSerialization.ToJson(SaveMigration.Migrate(older)), "a version 35 file keeps the tool on his back");
         }
 
         [TestCase("", "tool.st_peters.rod")]

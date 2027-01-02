@@ -1,0 +1,15 @@
+'use strict';
+/* data.cjs [--write]: what the game needs of the movements, as people/cafe.clips.json: the table of clips; for each person where the plate, the
+   cup, the coins lie from their feet or seat; and frame by frame, for Aunt Ginny and one guest, the hands and what they hold. */
+const fs = require('fs'), path = require('path'), F = require('../lib/folk.cjs'), H = require('../lib/host.cjs'), D = require('../lib/draw.cjs');
+const r3 = (v) => JSON.parse(JSON.stringify(v, (k, x) => typeof x === 'number' ? +x.toFixed(3) : x));
+const PEOPLE = () => Object.keys(F.rig().BUILDS).filter((b) => F.rig().CAST10.map((q) => q.name || q).includes(b));
+function data() { const C = F.rig(), K = C.CAFE, ctx = H.load(), clips = {}, people = {}, frames = {};
+  for (const n of K.clips) { const c = K.CLIPS[n], who = c.base === 'seat' ? 'fisher' : 'ginny'; let a = 0, b = 0, u = 0, d = 0; for (let h = 0; h < 8; h++) for (let f = 0; f < c.frames; f++) { const im = D.trim(F.person(ctx, { build: who, clip: n, frame: f, h })); a = Math.max(a, im.px); b = Math.max(b, im.w - im.px); u = Math.max(u, im.py); d = Math.max(d, im.h - im.py); }
+    clips[n] = { group: c.group, base: c.base, frames: c.frames, ms: c.ms, loop: !c.oneShot, startsOn: c.ends ? c.ends[0] : n + ' f0', endsOn: c.ends ? c.ends[1] : n + ' f0', props: c.props, notFor: c.notFor ? K.TUNABLES.notFor[c.notFor].ages : [], cell: [a + b, u + d], pivot: [a, u], headings: 8, mirrored: 'none: the working hand is the right one', bytesInMemory: (a + b) * (u + d) * 4 * c.frames * 8 };
+    frames[n] = { person: who, frames: Array.from({ length: c.frames }, (_, f) => { const p = K.pins(n, f, F.buildOf(who)), t = p.tavern; return r3({ phase: t.phase, handL: p.handL, handR: p.handR, contact: t.contact, props: t.props.map((q) => ({ piece: q.piece, hand: q.hand, at: q.p, turn: q.R, len: q.len })) }); }) }; }
+  for (const b of PEOPLE()) { const o = { age: C.buildOf(F.buildOf(b)).b.age, seatBehindFeet: F.seatBack(b) }; for (const n of K.clips) if (K.fits(n, F.buildOf(b)) && !['spoonDown', 'dishTake', 'dishTakeCounter', 'wipeEnd'].includes(n)) { const v = K.pins(n, 0, F.buildOf(b)).tavern.surface; if (v) o[n] = v; } people[b] = r3(o); }
+  return { schema: 'shops-you-fit-out-1/people@1', rig: K.of, frame: 'metres from the person\'s feet: x to their right, y ahead, z up', tunables: K.TUNABLES, clips, people, frames }; }
+const text = () => JSON.stringify(data(), null, 1).replace(/\[\s+([-\d.,\s]+?)\s+\]/g, (m, a) => '[' + a.replace(/\s+/g, ' ') + ']') + '\n';
+module.exports = { data, text, PEOPLE };
+if (require.main === module) { const t = text(), d = JSON.parse(t); if (process.argv.includes('--write')) fs.writeFileSync(path.join(__dirname, 'cafe.clips.json'), t); for (const [n, c] of Object.entries(d.clips)) console.log(n.padEnd(16), c.frames + ' x ' + c.ms + ' ms', c.loop ? 'loop' : c.startsOn + ' -> ' + c.endsOn, c.cell.join('x'), 'pivot ' + c.pivot, (c.bytesInMemory / 1024).toFixed(0) + ' KB'); console.log((t.length / 1024).toFixed(0) + ' KB of data'); }

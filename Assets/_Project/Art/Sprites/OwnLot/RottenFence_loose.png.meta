@@ -1,0 +1,374 @@
+fileFormatVersion: 2
+guid: f90e0668586d0d24686f21099107eee0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8423543806496309024
+    second: RottenFence_loose_0
+  - first:
+      213: 6813595573095059172
+    second: RottenFence_loose_1
+  - first:
+      213: 3470877874536121597
+    second: RottenFence_loose_2
+  - first:
+      213: -5744981247332795120
+    second: RottenFence_loose_3
+  - first:
+      213: -8026376249270843006
+    second: RottenFence_loose_4
+  - first:
+      213: 2633613968516771757
+    second: RottenFence_loose_5
+  - first:
+      213: 8856198510822112179
+    second: RottenFence_loose_6
+  - first:
+      213: 5435572329847252581
+    second: RottenFence_loose_7
+  - first:
+      213: -5180104406452064768
+    second: RottenFence_loose_8
+  - first:
+      213: -9106052457182852125
+    second: RottenFence_loose_9
+  - first:
+      213: -3974734846933632096
+    second: RottenFence_loose_10
+  - first:
+      213: 3937062746817852935
+    second: RottenFence_loose_11
+  - first:
+      213: -8563669138871534953
+    second: RottenFence_loose_12
+  - first:
+      213: -1573442588745613915
+    second: RottenFence_loose_13
+  - first:
+      213: 465127381662644716
+    second: RottenFence_loose_14
+  - first:
+      213: -1199074334902055923
+    second: RottenFence_loose_15
+  - first:
+      213: -7341084674694519911
+    second: RottenFence_loose_16
+  - first:
+      213: -8906394308530934903
+    second: RottenFence_loose_17
+  - first:
+      213: -6401103974899607153
+    second: RottenFence_loose_18
+  - first:
+      213: -4645835028618614571
+    second: RottenFence_loose_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RottenFence_loose_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e088dfa98f891b80800000000000000
+      internalID: -8423543806496309024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_loose_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee4181e211ce8e50800000000000000
+      internalID: 6813595573095059172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_loose_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df40d7299090b2030800000000000000
+      internalID: 3470877874536121597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_loose_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 83
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01db2776ef9b540b0800000000000000
+      internalID: -5744981247332795120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_loose_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289449ca3559c9090800000000000000
+      internalID: -8026376249270843006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_loose_5
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dafe2fc63f97c8420800000000000000
+      internalID: 2633613968516771757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_loose_6
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb35e99f9987ea70800000000000000
+      internalID: 8856198510822112179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RottenFence_loose_7
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 100
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38554215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566ec7f2c380f6b40800000000000000
+      internalID: 5435572329847252581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d0149fa63f87091478a6f3178550410d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RottenFence_loose_0: -8423543806496309024
+      RottenFence_loose_1: 6813595573095059172
+      RottenFence_loose_2: 3470877874536121597
+      RottenFence_loose_3: -5744981247332795120
+      RottenFence_loose_4: -8026376249270843006
+      RottenFence_loose_5: 2633613968516771757
+      RottenFence_loose_6: 8856198510822112179
+      RottenFence_loose_7: 5435572329847252581
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

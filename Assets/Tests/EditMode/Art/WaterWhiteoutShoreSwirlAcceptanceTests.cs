@@ -586,12 +586,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Apply(mat, c);
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 1f, 1f));   // back to the moon-up state the legacy arm was measured in
 
-            // Check the moon gate on the shipped clouds first. Restoring only the
-            // night share on today's faint clouds cannot reproduce the old veil.
+            // The shipped clouds at their full night share: what a moonless dusk would wear if the moon gate failed.
+            // The sea ships that dial at 1 since 2026-12-30 (the lamps' glow on a moonlit night was asked back), so a full
+            // moon already shows this much and the dial holds nothing back. What holds the veil off is the moon itself
+            // (moonless 0.0078 against 0.0215) and the clouds' faintness, and both are pinned below.
             mat.SetFloat("_CloudMoonlitVis", 1f);
             float ungated = CloudImprint(scene, mat, c, "ungated");
-            Assert.Greater(ungated, moonUp * 1.5f,
-                "the moon gate must still suppress the night share on the shipped clouds");
+            Assert.Greater(ungated, moonDown * 1.5f,
+                "the moon gate must still hold the clouds' night share back while the moon is down");
 
             // The absolute sabotage bar was measured at the original 0.5 cloud
             // strength. Restore that input for the historical control alone.
@@ -624,6 +626,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.Greater(moonUp, 0.004f,
                 $"under a full high moon the moonlit cloud share vanished ({moonUp:F4}) — the " +
                 "owner's approved night sky content must survive the veil fix, merely FAINT.");
+            Assert.Less(moonUp, 0.028f,
+                $"under a full high moon the clouds painted a {moonUp:F4} mean-|ΔL| veil over the sea: the moonlit share " +
+                "reached the veil's own bar (0.0215 shipped on 2026-12-30; the sea before it measured 0.046).");
             Assert.Greater(legacyVeil, moonUp * 1.5f,
                 "SABOTAGE NOT DETECTED — the legacy full-strength night share " +
                 $"({legacyVeil:F4}) does not exceed the moonlit share ({moonUp:F4}) — the " +

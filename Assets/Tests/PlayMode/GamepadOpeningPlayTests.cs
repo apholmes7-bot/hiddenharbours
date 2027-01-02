@@ -50,6 +50,8 @@ namespace HiddenHarbours.Tests.PlayMode
             _hint = null;
             _intoHisBucket = false;
             EventBus.Subscribe<ArrivalLessonHint>(OnHint);
+            EventBus.Subscribe<DevNotice>(OnNotice);
+            _said.Clear();
             yield return null;
         }
 
@@ -58,6 +60,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             Time.captureDeltaTime = 0f;
             EventBus.Unsubscribe<ArrivalLessonHint>(OnHint);
+            EventBus.Unsubscribe<DevNotice>(OnNotice);
             InputSystem.RemoveDevice(_pad);
             if (_keys != null) InputSystem.RemoveDevice(_keys);
             _keys = null;
@@ -82,6 +85,8 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         private void OnHint(ArrivalLessonHint h) => _hint = h.Text;
+        private readonly System.Collections.Generic.List<string> _said = new();
+        private void OnNotice(DevNotice n) => _said.Add(n.Text);
 
         private void Send() => InputSystem.QueueStateEvent(_pad, _now);
 
@@ -242,6 +247,10 @@ namespace HiddenHarbours.Tests.PlayMode
                     continue;
                 }
                 FishingState line = sea.Line;
+                int lines = 0;
+                foreach (var f in Object.FindObjectsByType<HiddenHarbours.Fishing.FishingController>(FindObjectsSortMode.None))
+                    if (f.Phase != FishingPhase.Idle) lines++;
+                Assert.LessOrEqual(lines, 1, "the lesson's line is the only one in the water");
                 if (sea.Lesson == ArrivalOpening.LessonStep.Fishing)
                 {
                     switch (line.Phase)
@@ -271,6 +280,8 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.IsTrue(sawRod && sawCast && sawStow, $"the lesson names the pad's buttons (rod {sawRod}, cast {sawCast}, ice {sawStow}); last: {_hint}");
             Assert.AreEqual(1, sea.OnIce, "one fish on ice");
+            Debug.Log($"[LessonWords] notices said during the lesson: {_said.Count}: {string.Join(" | ", _said)}");
+            Assert.IsFalse(_said.Exists(s => s.Contains("asting") || s.Contains("rod first")), "nobody tells him off for the cast he is being taught: " + string.Join(" | ", _said));
         }
     }
 }

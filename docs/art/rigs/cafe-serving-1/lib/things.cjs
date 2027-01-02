@@ -1,0 +1,14 @@
+'use strict';
+/* things.cjs: what lies on a table, a counter, the stand or the sink, one picture each, for every heading.
+   The bowls are the very pieces the hands hold (rig13/Art/cafeProps.js) painted by the figures' own painter, so nothing changes when a hand lets go.
+   Pivot of a bowl and of the cup: the middle of its foot. Bread, plate and spoon are stamps of whole pixels that face the camera, in the letters and the ramps
+   of The Big Pot's own dishes (docs/art/rigs/shops-you-fit-out-1/parts/bigPotThings.js); pivot: the foot of the last row. */
+const fs = require('fs'), path = require('path'), vm = require('vm'), RIG = path.resolve(__dirname, '../../character/rig13'), Y = require(path.join(RIG, 'tools/yard.cjs')), { C, D } = Y;
+if (!globalThis.CafeProps) { const f = path.join(RIG, 'Art/cafeProps.js'); vm.runInThisContext(fs.readFileSync(f, 'utf8'), { filename: f }); } const CP = globalThis.CafeProps;
+const INK = { w: '#f4f1e6', v: '#e6e3d5', u: '#d0cdbf', t: '#b3b1a5', s: '#b9c3c5', S: '#6b7579', z: '#dde3e2', r: '#e8cf98', R: '#d9b673', y: '#b98648', a: '#7c4524' };
+const STAMP = { Spoon: 'zz...../szssSSS', Plate_bread: '....RrrR....../..vRrrrrRvv.../vvRyRrrRyrRvv./vwvyyyyyRrrrRv/.vwvvvvyyyyyv./...uuuuuuuu...', Plate_crumbs: '...vvvvvvvv.../.vvwwwwwwwvv../vwwwRwwwwywwwv./.vvwwwRwwwvvv./...uuuuuuuu...' };
+const FACES = { Bowl_empty: 'bowl', Bowl_full: 'bowlFull', Bowl_full_spoon: 'bowlFullSpoon', Bowl_half: 'bowlHalf', Bowl_used: 'bowlUsed', Bowl_used_spoon: 'bowlUsedSpoon', Bowl_suds: 'bowlSuds', Bowls_1: 'bowls1', Bowls_2: 'bowls2', Bowls_3: 'bowls3', Bowls_4: 'bowls4', Cup: 'cup', Cup_empty: 'cupEmpty' };
+function crop(W, H, rgba, px, py) { let x0 = W, y0 = H, x1 = 0, y1 = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (rgba[(y * W + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); } const o = { W: x1 - x0, H: y1 - y0, px: px - x0, py: py - y0, rgba: new Uint8Array((x1 - x0) * (y1 - y0) * 4) }; for (let y = y0; y < y1; y++) o.rgba.set(rgba.subarray((y * W + x0) * 4, (y * W + x1) * 4), (y - y0) * o.W * 4); return o; }
+function faces(F, mats, yaw) { const r = C.paint(F, Object.assign({}, C.camOf({ yaw: yaw || 0 }), { W: 120, H: 120, cx: 60, cy: 80 }), mats || CP.MATS, {}); return crop(120, 120, r.rgba, 60, 80); }
+function make(name) { if (FACES[name]) return faces(CP.build(FACES[name])); const rows = STAMP[name].split('/'), W = Math.max(...rows.map((r) => r.length)), H = rows.length, rgba = new Uint8Array(W * H * 4); rows.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') rgba.set([...D.hex(INK[c]), 255], (y * W + x) * 4); })); return { W, H, px: W >> 1, py: H, rgba }; }
+module.exports = { Y, C, D, CP, crop, faces, make, names: Object.keys(FACES).concat(Object.keys(STAMP)) };

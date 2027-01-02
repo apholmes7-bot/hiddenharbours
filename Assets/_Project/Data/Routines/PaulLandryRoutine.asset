@@ -26,7 +26,19 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 8
+    EarlyMinutes: 0
+  - StartHour: 7.3
+    StationId: station.st_peters.big_pot_door_east
+    Activity: 2
+    Why: the first breakfast of the day at The Big Pot
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: d939e7de7f3945ce8b9e8639f12aa213, type: 2}
+    ArriveByStartHour: 1
+    EarlyMinutes: 0
+  - StartHour: 8.25
     StationId: station.st_peters.harbour_dooryard_b
     Activity: 1
     Why: across the village to mend the harbour gable's roof
@@ -36,6 +48,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 12
     StationId: station.st_peters.home_white_gable_a
     Activity: 0
@@ -46,6 +59,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 13.5
     StationId: station.st_peters.white_gable_dooryard_a
     Activity: 1
@@ -56,6 +70,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 18
     StationId: station.st_peters.home_white_gable_a
     Activity: 0
@@ -66,6 +81,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 19.5
     StationId: station.st_peters.white_gable_dooryard_a
     Activity: 0
@@ -76,6 +92,7 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   - StartHour: 21.5
     StationId: station.st_peters.home_white_gable_a
     Activity: 0
@@ -86,9 +103,91 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
+    EarlyMinutes: 0
   WalkSpeedMetresPerSecond: 1.1
   ScheduleJitterMinutes: 6
   CatchUpSpeedMultiplier: 1.6
-  WeeklyDays: []
+  WeeklyDays:
+  - Weekday: 0
+    Why: 'The Big Pot is shut: his breakfast at home'
+    DayJitterMinutes: 0
+    Entries:
+    - StartHour: 6.5
+      StationId: station.st_peters.white_gable_dooryard_a
+      Activity: 0
+      Why: out on his own step at the east end of the row
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 8
+      StationId: station.st_peters.harbour_dooryard_b
+      Activity: 1
+      Why: across the village to mend the harbour gable's roof
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 12
+      StationId: station.st_peters.home_white_gable_a
+      Activity: 0
+      Why: home for his dinner
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 13.5
+      StationId: station.st_peters.white_gable_dooryard_a
+      Activity: 1
+      Why: out to his own roof for the afternoon
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 18
+      StationId: station.st_peters.home_white_gable_a
+      Activity: 0
+      Why: in for supper
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 19.5
+      StationId: station.st_peters.white_gable_dooryard_a
+      Activity: 0
+      Why: out on the step with Monique in the evening
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
+    - StartHour: 21.5
+      StationId: station.st_peters.home_white_gable_a
+      Activity: 0
+      Why: in for the night
+      Uninterruptible: 0
+      RegionId: 
+      CrossingCarrierId: 
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 0}
+      ArriveByStartHour: 0
+      EarlyMinutes: 0
   Crossings: []
   Passages: []

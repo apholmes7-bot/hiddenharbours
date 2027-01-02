@@ -151,14 +151,13 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void StPeters_HangsTheLipOnItsBanks_AndDrawsNoSoftTurfStrip()
+        public void StPeters_LeavesItsBanksToTheDrawnPieces_AndDrawsNoSoftTurfStrip()
         {
             CliffFaceMixDef mix = CliffFaceMixDef.ForScene("StPeters");
             Assert.IsNotNull(mix);
-            Assert.IsTrue(ShoreBrowLip.From(mix).On, "the region's banks hang a lip");
-            Assert.IsNotNull(mix.ShoreBrowMaterial, "the lip needs the cliff face's material");
+            Assert.IsFalse(ShoreBrowLip.From(mix).On, "the drawn banks carry their own turf edge: a second lip would lie over it");
             Assert.IsNotNull(mix.TurfLip);
-            Assert.IsNotNull(mix.ShoreBrowEdgeTurfLip, "banks facing across the screen or away hang a lip too");
+            Assert.IsNotNull(mix.ShoreBrowEdgeTurfLip, "banks facing across the screen or away hang a listed lip");
             Assert.AreNotSame(mix.ShoreBrowTurfLip, mix.ShoreBrowEdgeTurfLip, "with no rock riser: only the turf's own edge shows");
             Assert.IsFalse(mix.ShoreBrowEdgeAcross,
                 "laid a quarter turn the strip's blades lie sideways and its runs break into dashes: across-facing banks wait for their own strip");

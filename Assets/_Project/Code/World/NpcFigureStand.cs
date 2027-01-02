@@ -52,6 +52,36 @@ namespace HiddenHarbours.World
         private VillagerRoutine _routine;
         private bool _routineLooked;
 
+        /// <summary>What somebody else than her day has her do while she stands at her station; null as a rule.</summary>
+        public IFigureErrand Errand { get; set; }
+
+        /// <summary>Every villager's stand there is.</summary>
+        internal static System.Collections.Generic.IReadOnlyList<NpcFigureStand> Active => ActiveStands;
+
+        internal string StationNow { get { EnsureRoutine(); return _routine != null && _routine.IsLiving ? _routine.StationNow : null; } }
+
+        /// <summary>At her station, in sight, and nobody is talking to her.</summary>
+        internal bool IsFreeAtStation => TryAtStation(out _, out _, out bool free) && free;
+
+        /// <summary>Sat down and not yet getting up.</summary>
+        internal bool IsSettledInSeat =>
+            TrySeated(out NpcSeatedActivityDef seat)
+            && SeatStepNow(seat, _character.Visual.Skin, out _, out _) == TavernClipSchedule.SeatStep.Seated;
+
+        internal double SecondsAtStation { get { AtStation(out double since, out _); return since; } }
+
+        internal double SecondsLeftAtStation { get { AtStation(out double since, out double window); return window - since; } }
+
+        private void AtStation(out double since, out double window)
+        {
+            since = window = 0d;
+            IGameClock clock = GameServices.Clock;
+            EnsureRoutine();
+            if (clock == null || _routine == null || _routine.Today == null) return;
+            NpcChoreographyActivityDef.Window(_routine.Today, _routine.Pose.BlockIndex, clock.HourOfDay,
+                                              GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay, out since, out window);
+        }
+
         // ---- the angler (presentation only; never saved) ------------------------------------------------
         private enum AnglerStatus { None, AtRest, InSession }
 
@@ -236,6 +266,12 @@ namespace HiddenHarbours.World
                 return;
             }
             if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
+            if (Errand != null && Errand.TryFeet(out Vector2 sentTo, out float facing))
+            {
+                transform.position = new Vector3(sentTo.x, sentTo.y, transform.position.z);
+                _character.HoldHeading(facing);
+                return;
+            }
             if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
                 _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
             else if (doing is NpcBarKeeperActivityDef keeper && keeper.WorkTurnDegrees != 0f)
@@ -331,6 +367,8 @@ namespace HiddenHarbours.World
                 if (!TryAtStation(out NpcActivityDef doing, out float heading, out bool free)) return Vector2.zero;
                 if (doing is NpcBarKeeperActivityDef keeper)
                     return SeatSorting.Ahead(heading) * keeper.CounterStepMetres;
+                if (doing is NpcSeatedActivityDef { FeetAheadMetres: > 0f } && TrySeated(out NpcSeatedActivityDef chair))
+                    return SeatSorting.Ahead(heading) * (chair.FeetAheadMetres * SeatedShare(chair));
                 if (!free) return Vector2.zero;
                 if (doing is NpcDanceActivityDef && _danceActive) return _danceStep;
                 if (doing is NpcStandingActivityDef standing)
@@ -433,17 +471,9 @@ namespace HiddenHarbours.World
             get
             {
                 if (TrySeated(out NpcSeatedActivityDef seated))
-                {
                     // Getting in or out of the seat: the lift comes on as she sinks and goes as she rises, so her feet
                     // are on the ground while she stands and the seated pose lands on the seat.
-                    CharacterVisualDef visual = _character != null ? _character.Visual : null;
-                    switch (SeatStepNow(seated, visual != null ? visual.Skin : null, out _, out float scrub))
-                    {
-                        case TavernClipSchedule.SeatStep.SittingDown: return seated.SeatLiftPx * scrub;
-                        case TavernClipSchedule.SeatStep.StandingUp: return seated.SeatLiftPx * (1f - scrub);
-                        default: return seated.SeatLiftPx;
-                    }
-                }
+                    return seated.SeatLiftPx * SeatedShare(seated);
                 // A seated band part, while she plays it (talking, she stands at her stool).
                 // The balance clip already raises the pelvis. Keep the boots on the floor.
                 if (_danceActive) return 0f;
@@ -499,6 +529,12 @@ namespace HiddenHarbours.World
             if (skin == null) return false;
             NpcActivityDef doing = plan.DoingAt(pose.BlockIndex);
             bool free = !_routine.IsAway && _routine.HoldPhase == ConversationHoldPhase.Idle;
+            if (Errand != null && free && IsSettled(doing, skin) && Errand.TryClip(out string sent, out float sentScrub) && skin.DrawsAsMesh(sent))
+            {
+                stateKey = sent;
+                scrub01 = sentScrub;
+                return true;
+            }
             if (doing is NpcChoreographyActivityDef acted)
                 return free && ChoreographyClipNow(acted, plan, pose, out stateKey, out scrub01, out heldProp);
             IGameClock clock = GameServices.Clock;
@@ -544,6 +580,10 @@ namespace HiddenHarbours.World
                     return false;
             }
         }
+
+        // Nobody is sent off half way into a chair.
+        private bool IsSettled(NpcActivityDef doing, CharacterSkinDef skin) =>
+            doing is not NpcSeatedActivityDef seat || SeatStepNow(seat, skin, out _, out _) == TavernClipSchedule.SeatStep.Seated;
 
         /// <summary>The clip of the step of acted work she is at now (<see cref="NpcChoreographyActivityDef"/>): none (she
         /// stands or walks plainly) where the step names none. Pure function of the plan and the clock; allocation-free.</summary>
@@ -606,6 +646,18 @@ namespace HiddenHarbours.World
             bool band = rotation.BandPlaysAt(hour);
             double phase = band ? rotation.Band.LoopPhase(MusicClocks.Current, flow) : 0d;
             return rotation.TryAt(flow, _keyHash, in lengths, band, phase, out stateKey, out scrub01, out heldProp);
+        }
+
+        /// <summary>How far down in her seat she is, 0 on her feet to 1 seated.</summary>
+        private float SeatedShare(NpcSeatedActivityDef seated)
+        {
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            switch (SeatStepNow(seated, visual != null ? visual.Skin : null, out _, out float scrub))
+            {
+                case TavernClipSchedule.SeatStep.SittingDown: return scrub;
+                case TavernClipSchedule.SeatStep.StandingUp: return 1f - scrub;
+                default: return 1f;
+            }
         }
 
         /// <summary>

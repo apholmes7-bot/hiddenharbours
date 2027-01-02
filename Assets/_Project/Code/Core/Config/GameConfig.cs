@@ -1014,6 +1014,9 @@ namespace HiddenHarbours.Core
                  "a line on a falling tide hangs the boat and the loop surrenders (no damage — coil and " +
                  "try again). Every dial is here so the feel is tuned without code.")]
         public MooringLineSettings MooringLine = MooringLineSettings.Default;
+        [Tooltip("Bow, stern and spring: which cleats a boat's lines go to, how she lies on them, and how somebody " +
+                 "aboard walks out and throws them.")]
+        public DockLineSettings DockLines = DockLineSettings.Default;
 
         [Header("Ladder boarding (the tide-gap climb — when a step aboard becomes a climb down)")]
         [Tooltip("How the fisher gets aboard when the tide has dropped the boat below the wharf: the GAP " +
@@ -1972,6 +1975,13 @@ namespace HiddenHarbours.Core
                  "a free gait. Only for a tool whose ToolDef asks for it (DrawHeldMeshOnFigure). Off, or " +
                  "whenever the mesh cannot draw, the tool's sprite is drawn exactly as before.")]
         public bool MeshHandToolInHand = true;
+
+        /// <summary>Code default for <see cref="CamperLotInGame"/>: off until the owner has seen it.</summary>
+        public const bool DefaultCamperLotInGame = false;
+
+        [Tooltip("The ground round the camper at St Peters is the player's to clear, plant and lay out, once the camper is " +
+                 "his. Off: nothing of it is made, shown or loaded, and the ground is as it was.")]
+        public bool CamperLotInGame = DefaultCamperLotInGame;
 
         [Tooltip("Draw a carried pail as its baked facet mesh hung by the bail from the mesh figure's carry " +
                  "socket, at the fill and catch the pail holds, so it sorts with his legs pixel by pixel. Only " +

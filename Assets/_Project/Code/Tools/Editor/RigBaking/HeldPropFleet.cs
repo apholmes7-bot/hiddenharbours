@@ -184,10 +184,23 @@ namespace HiddenHarbours.Tools.RigBaking
                                label: "the tavern's mugs, glasses, cloth, jug, bottle, instruments and cards",
                                extraSymbols: new[] { "cell", "defaultElev", "KEY", "toneMats" },
                                materialsBuilder: "toneMats"),
+            // The cafe's: the same painter and the same frame as the tavern's, in a file of their own.
+            new HeldPropFamily(HeldPropMeshDef.CafeFamily, CafePropsRigKey, cellPath: "cell",
+                               label: "the cafe's soup bowls, ladle, spoon and coin",
+                               extraSymbols: new[] { "cell", "defaultElev", "KEY", "toneMats" },
+                               materialsBuilder: "toneMats"),
+            // The yard's long tools, in both hands of the player's work clips; the same contract as the tavern's.
+            new HeldPropFamily(HeldPropMeshDef.YardFamily, "yardTools", cellPath: "cell",
+                               label: "the axe, the long bar and the scythe",
+                               extraSymbols: new[] { "cell", "defaultElev", "KEY", "toneMats" },
+                               materialsBuilder: "toneMats"),
         };
 
         /// <summary>The tavern props' key in <see cref="RigCatalog"/>.</summary>
         public const string TavernPropsRigKey = "tavernProps";
+
+        /// <summary>The cafe props' key in <see cref="RigCatalog"/>.</summary>
+        public const string CafePropsRigKey = "cafeProps";
 
         /// <summary>
         /// The held states a rig enumerates, in its own order — read by running the rig with

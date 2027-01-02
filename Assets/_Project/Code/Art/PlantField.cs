@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HiddenHarbours.Core;
+using HiddenHarbours.Core.Placing;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -149,9 +150,55 @@ namespace HiddenHarbours.Art
             cell != null && !cell.Dormant && waterOverRoot <= 0;
 
         void Start() { if (GroundSource != null) Rebuild(); }
-        void OnEnable() { Fields.Add(this); PlantSlowing.Register(this); if (_ground != null) Rebuild(); }
-        void OnDisable() { Fields.Remove(this); PlantSlowing.Unregister(this); ClearChunks(); ClearShadows(); ClearGive(); ForgetSceneBushes(); }
+        void OnEnable()
+        {
+            Fields.Add(this); PlantSlowing.Register(this);
+            if (Application.isPlaying) { GroundClearings.Changed -= OnClearings; GroundClearings.Changed += OnClearings; }
+            if (_ground != null) Rebuild();
+        }
+        void OnDisable()
+        {
+            Fields.Remove(this); PlantSlowing.Unregister(this); GroundClearings.Changed -= OnClearings;
+            ClearChunks(); ClearShadows(); ClearGive(); ForgetSceneBushes();
+        }
         void OnDestroy() { ClearShadows(); }
+
+        // What is not grown because its ground is laid out for something else just now.
+        readonly List<Site> _cleared = new List<Site>();
+        static bool OnClearedGround(Site s) => GroundClearings.Covers(new Vector2(s.X, s.Y));
+
+        // Only what stands on this ground goes or comes back, and only its chunks are made again.
+        void OnClearings(Rect ground)
+        {
+            if (_ground == null) return;
+            _dirty.Clear();
+            _shadowDirty.Clear();
+            int kept = _cleared.Count;
+            _sites.RemoveAll(s =>
+            {
+                if (!ground.Contains(new Vector2(s.X, s.Y)) || !OnClearedGround(s)) return false;
+                _dirty.Add(Key(s));
+                Unlist(s);
+                if (_shadowMeshes && s.CastsSun && _shadowChunks.TryGetValue(ShadowKey(s), out var shade) && shade.Sites.Remove(s)) _shadowDirty.Add(ShadowKey(s));
+                _cleared.Add(s);
+                return true;
+            });
+            if (_cleared.Count > kept) ThinOut();
+            for (int i = kept - 1; i >= 0; i--)
+            {
+                Site s = _cleared[i];
+                if (OnClearedGround(s)) continue;
+                _cleared.RemoveAt(i);
+                RefreshSite(s);
+                _sites.Add(s);
+                List(s);
+                _dirty.Add(Key(s));
+                if (_shadowMeshes && s.CastsSun) { ShadowGroup(ShadowKey(s), s).Sites.Add(s); _shadowDirty.Add(ShadowKey(s)); }
+            }
+            if (_dirty.Count > 0) { BuildChunks(_dirty); _drawn++; }
+            foreach (var key in _shadowDirty)
+                if (_shadowChunks.TryGetValue(key, out var chunk)) RebuildShadowChunk(chunk);
+        }
 
         // Called once after a region has made its terrain available, or after an explicit edit.
         public void Rebuild() => Rebuild(true);
@@ -190,7 +237,7 @@ namespace HiddenHarbours.Art
             }
             _zones = Definition?.Clearance?.Decode(Width * Height);
             RegisterGroups();
-            _sites.Clear(); _plane = new byte[Width * Height];
+            _sites.Clear(); _cleared.Clear(); _plane = new byte[Width * Height];
             ReadCalendar(); MissingCells = 0; DormantCells = 0;
             // The clump law acts here, where the scatter is derived, and nowhere else: it scales a cell's
             // density, steps its growth stage and names its tone. Nothing baked or authored is read or moved.
@@ -248,6 +295,8 @@ namespace HiddenHarbours.Art
                 }
             }
             ClearSightLines();
+            // Nothing wild on ground somebody has laid out for himself; usually there is none.
+            if (Application.isPlaying && GroundClearings.Any) _sites.RemoveAll(s => { if (!OnClearedGround(s)) return false; _cleared.Add(s); return true; });
             FindSceneBushes();
             IndexSites();
             if (createMeshes) BuildChunks(); else ClearChunks();

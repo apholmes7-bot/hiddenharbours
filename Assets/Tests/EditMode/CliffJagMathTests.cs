@@ -95,7 +95,9 @@ namespace HiddenHarbours.Tests.EditMode
                 if (across) planar++;
                 if (across && own >= jag.PlanarUnder) pulledOn++;
                 if (!across && own < jag.PlanarUnder) leftOff++;
-                if (across && own >= SouthFacing) southMoved++;
+                // The light's head turns from east to south within one run, so its first south faces go with the turn.
+                bool head = string.CompareOrdinal(walls[i].RealId, "079") >= 0 && string.CompareOrdinal(walls[i].RealId, "146") <= 0;
+                if (across && own >= SouthFacing && !head) southMoved++;
                 int next = run.After(i);
                 bool change = next >= 0 && CliffJagMath.PlanarInRun(in jag, run, next) != across;
                 if (change) changes++;

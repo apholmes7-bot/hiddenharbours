@@ -22,6 +22,8 @@ namespace HiddenHarbours.Core
         Back = 4,
         /// <summary>Over the rim of an open box, where what both arms hold is emptied into it.</summary>
         Pour = 5,
+        /// <summary>Nowhere near: what is in the hand is thrown there, and leaves the hand at the contact.</summary>
+        Throw = 6,
     }
 
     /// <summary>Where a load for both arms stands when it is not in them: on a stack, on a truck. In the picture, foot of
@@ -56,8 +58,34 @@ namespace HiddenHarbours.Core
         /// <summary>It ends with something new in his hand that <see cref="Thing"/> does not name (goods off a shelf).</summary>
         public readonly bool NeedsHand;
 
+        /// <summary>A movement of its own for this one deed (<see cref="HandActDef.Row.Way"/>); null = the place's.</summary>
+        public readonly string Way;
+        /// <summary>He does it from one spot, facing one way: <see cref="Feet"/>, <see cref="Facing"/> (degrees, 0 = north).</summary>
+        public readonly bool HasFeet;
+        public readonly Vector2 Feet;
+        public readonly float Facing;
+
+        private HandReach(in HandReach as_, string way, bool hasFeet, Vector2 feet, float facing)
+        {
+            this = as_;
+            Way = way;
+            HasFeet = hasFeet;
+            Feet = feet;
+            Facing = facing;
+        }
+
+        /// <summary>The same reach, made with a movement of its own.</summary>
+        public HandReach By(string way) => new HandReach(in this, way, HasFeet, Feet, Facing);
+
+        /// <summary>The same reach, made from this spot and facing this way.</summary>
+        public HandReach From(Vector2 feet, float facingDegrees) => new HandReach(in this, Way, true, feet, facingDegrees);
+
         public HandReach(HandMove move, HandPlace place, Vector2 at, ICarriable thing = null, bool comesUp = false, bool bothArms = false, IStandingPlace stands = null, bool needsHand = false)
         {
+            Way = null;
+            HasFeet = false;
+            Feet = default;
+            Facing = 0f;
             NeedsHand = needsHand;
             BothArms = bothArms;
             Stands = stands;
@@ -100,6 +128,10 @@ namespace HiddenHarbours.Core
     /// <summary>A body that can reach: the player's today, any figure's tomorrow.</summary>
     public interface IHandFigure
     {
+        /// <summary>He is at a movement of its own now (<see cref="HandActDef.Row.Way"/>), and whether its clip shows the
+        /// thing in his hands itself.</summary>
+        bool TryWay(out string way, out bool clipShowsIt) { way = null; clipShowsIt = false; return false; }
+
         bool IsReaching { get; }
 
         /// <summary>What this body carries with: the hands that act, never whoever else is about.</summary>

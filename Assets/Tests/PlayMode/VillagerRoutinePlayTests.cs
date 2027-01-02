@@ -46,13 +46,14 @@ namespace HiddenHarbours.Tests.PlayMode
         sealed class DrivenClock : IGameClock
         {
             public float Hour;
-            public double TotalSeconds => Hour / 24.0 * GameConfig.DefaultSecondsPerDay;
+            public int Day;
+            public double TotalSeconds => (Day + Hour / 24.0) * GameConfig.DefaultSecondsPerDay;
             public GameTime Now => new GameTime(TotalSeconds);
             public Season Season => Season.EarlySpring;
             public int Year => 1;
-            public int DayIndex => 0;
+            public int DayIndex => Day;
             public int DayOfSeason => 1;
-            public Weekday Weekday => Weekday.Monday;
+            public Weekday Weekday => (Weekday)(Day % 7);
             public bool IsMarketDay => false;
             public float HourOfDay => Hour;
             public float DayFraction => Hour / 24f;
@@ -248,6 +249,29 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(Takes(), Is.True, "a neighbour standing on the green may chat");
             npc.PasserBy = true;
             Assert.That(Takes(), Is.False, "a passer-by has no voice, wherever they stand");
+        }
+
+        // ---- a weekday of its own ------------------------------------------------------------------
+
+        [UnityTest]
+        public IEnumerator AWeekdayOfItsOwn_IsLivedOnThatDay_AndTheOrdinaryDayOnTheOthers()
+        {
+            _villager.Routine.WeeklyDays = new[] { new RoutineWeeklyDay { Weekday = Weekday.Tuesday, Entries = new[]
+            {
+                new RoutineEntry { StartHour = 8f, StationId = "s.dooryard", Activity = RoutineActivity.Home },
+                new RoutineEntry { StartHour = 18f, StationId = "s.home", Activity = RoutineActivity.Home },
+            } } };
+            yield return At(12f);
+            Assert.That(Vector2.Distance(_villager.transform.position, Green), Is.LessThan(0.1f), "Monday is an ordinary day");
+            _clock.Day = 1;
+            yield return At(12f);
+            Assert.That(Vector2.Distance(_villager.transform.position, Lane), Is.LessThan(0.1f), "she keeps no Tuesday of her own");
+            _clock.Day = 2;
+            yield return At(12f);
+            Assert.That(Vector2.Distance(_villager.transform.position, Green), Is.LessThan(0.1f), "Tuesday went on into Wednesday");
+            _clock.Day = 8;
+            yield return At(12f);
+            Assert.That(Vector2.Distance(_villager.transform.position, Lane), Is.LessThan(0.1f), "the next Tuesday is not hers");
         }
 
         // ---- she plans herself, once the services are up -------------------------------------------

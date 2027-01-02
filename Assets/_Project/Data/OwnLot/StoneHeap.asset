@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: StoneHeap
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.stone_heap
+  Kind: 16
+  Name: Stone heap
+  Length: 1
+  Depth: 1
+  Fixed: 1
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 60
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free: []
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: only
+      Cells:
+      - {fileID: 8050231823945328207, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      - {fileID: -321971527877790709, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      - {fileID: 446323689267748017, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      - {fileID: 3862986742688754538, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      - {fileID: 126883554476848822, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      - {fileID: -1749321686442834861, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      - {fileID: -1263039629252456635, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      - {fileID: 9006005401116855619, guid: 5e52e992f9f10434695366a3117ccf53, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

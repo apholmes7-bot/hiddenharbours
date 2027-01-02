@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using HiddenHarbours.Core.Placing;
 using HiddenHarbours.Core;   // SortingBands — the one place the sorting-order axis is partitioned
 
 namespace HiddenHarbours.Art
@@ -541,14 +542,76 @@ namespace HiddenHarbours.Art
         // building the chunks
         // =====================================================================================
 
+        // Every blade by its chunk, those on cleared ground too, so that a clearing touches its own chunks and no others.
+        readonly Dictionary<(int col, int row), List<Blade>> _byChunk = new Dictionary<(int, int), List<Blade>>();
+        readonly Dictionary<(int col, int row), List<int>> _madeFor = new Dictionary<(int, int), List<int>>();
+        readonly List<Rect> _movedWhileParked = new List<Rect>();
+        readonly List<Blade> _standing = new List<Blade>();
+
+        void OnClearings(Rect ground)
+        {
+            if (!Application.isPlaying) return;
+            if (isActiveAndEnabled) Regrow(ground); else _movedWhileParked.Add(ground);
+        }
+
+        /// <summary>Grow again the chunks with a blade on this ground.</summary>
+        void Regrow(Rect ground)
+        {
+            List<(int col, int row)> touched = null;
+            foreach (var it in _byChunk)
+                foreach (Blade blade in it.Value)
+                    if (ground.Contains(blade.Position)) { (touched ??= new List<(int, int)>()).Add(it.Key); break; }
+            if (touched == null) return;
+            float rowHeight = Mathf.Max(RowHeightMetres, 1e-3f);
+            foreach ((int col, int row) in touched)
+            {
+                DropChunk((col, row));
+                GrowChunk(col, row, rowHeight);
+            }
+        }
+
+        void DropChunk((int col, int row) key)
+        {
+            if (!_madeFor.TryGetValue(key, out List<int> made)) return;
+            foreach (int i in made)
+            {
+                if (_chunkMeshes[i] != null) _builtVertices -= _chunkMeshes[i].vertexCount;
+                DestroyAnywhere(_chunkObjects[i]);
+                DestroyAnywhere(_chunkMeshes[i]);
+                _chunkObjects[i] = null;   // its place is kept, so that the others keep theirs
+                _chunkMeshes[i] = null;
+            }
+            made.Clear();
+        }
+
+        void GrowChunk(int col, int row, float rowHeight)
+        {
+            List<Blade> blades = _byChunk[(col, row)];
+            // Ground somebody has laid out for himself grows its own grass (GroundClearings); usually there is none.
+            if (Application.isPlaying && GroundClearings.Any)
+            {
+                _standing.Clear();
+                foreach (Blade blade in blades) if (!GroundClearings.Covers(blade.Position)) _standing.Add(blade);
+                blades = _standing;
+            }
+            int from = _chunkObjects.Count;
+            if (blades.Count > 0) BuildChunk(col, row, blades, rowHeight);
+            if (!_madeFor.TryGetValue((col, row), out List<int> made)) _madeFor[(col, row)] = made = new List<int>();
+            for (int i = from; i < _chunkObjects.Count; i++) made.Add(i);
+        }
+
         void OnEnable()
         {
             if (!Application.isPlaying && !_previewInEditor) { Clear(); return; }
+            GroundClearings.Changed -= OnClearings;
+            GroundClearings.Changed += OnClearings;
             // Already grown and merely parked by a region toggle — wake it rather than regrow 27,000 tufts.
             if (_chunkObjects.Count > 0)
             {
                 for (int i = 0; i < _chunkObjects.Count; i++)
                     if (_chunkObjects[i] != null) _chunkObjects[i].SetActive(true);
+                foreach (Rect ground in _movedWhileParked) Regrow(ground);
+                _movedWhileParked.Clear();
                 return;
             }
             Rebuild();
@@ -562,7 +625,7 @@ namespace HiddenHarbours.Art
                 if (_chunkObjects[i] != null) _chunkObjects[i].SetActive(false);
         }
 
-        void OnDestroy() => Clear();
+        void OnDestroy() { GroundClearings.Changed -= OnClearings; Clear(); }
 
         /// <summary>
         /// A thinned meadow depends on the trees and shrubs standing in its scene. Every object of a loading
@@ -651,7 +714,6 @@ namespace HiddenHarbours.Art
             if (blades.Count == 0) return;
 
             float rowHeight = Mathf.Max(RowHeightMetres, 1e-3f);
-            var byChunk = new Dictionary<(int col, int row), List<Blade>>();
             for (int i = 0; i < blades.Count; i++)
             {
                 var b = blades[i];
@@ -659,11 +721,11 @@ namespace HiddenHarbours.Art
                 // Y buckets by RowOf, which is in phase with the band's own rounding. See RowOf.
                 var key = (Mathf.FloorToInt(b.Position.x / _chunkWidthMetres),
                            RowOf(b.Position.y, _rowOrderSteps));
-                if (!byChunk.TryGetValue(key, out var list)) byChunk[key] = list = new List<Blade>();
+                if (!_byChunk.TryGetValue(key, out var list)) _byChunk[key] = list = new List<Blade>();
                 list.Add(b);
             }
 
-            foreach (var kv in byChunk) BuildChunk(kv.Key.col, kv.Key.row, kv.Value, rowHeight);
+            foreach (var kv in _byChunk) GrowChunk(kv.Key.col, kv.Key.row, rowHeight);
             _builtTufts = blades.Count;
         }
 
@@ -714,6 +776,9 @@ namespace HiddenHarbours.Art
             for (int i = 0; i < _chunkMeshes.Count; i++) DestroyAnywhere(_chunkMeshes[i]);
             _chunkObjects.Clear();
             _chunkMeshes.Clear();
+            _byChunk.Clear();
+            _madeFor.Clear();
+            _movedWhileParked.Clear();
             _builtTufts = 0;
             _builtVertices = 0;
         }

@@ -398,10 +398,10 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(rod.gameObject.activeInHierarchy, "he finds it where he left it");
         }
 
-        /// <summary>Aboard the island's lobster boat with his rod: a cast is refused in words, whether or not his
-        /// own boat is there to say them.</summary>
+        /// <summary>Aboard the island's lobster boat with his rod he casts as from any deck, without a word about it,
+        /// whether or not his own boat is in this harbour; and her wheel stays hers.</summary>
         [UnityTest, Timeout(300_000)]
-        public IEnumerator AboardMoniquesBoat_ACastIsRefusedInWords()
+        public IEnumerator AboardMoniquesBoat_HeCastsAsFromAnyDeck()
         {
             yield return Begin(onTheSlip: false);
             CarriableTool rod = Thing<CarriableTool>(RodId);
@@ -442,19 +442,37 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(CarriedItem.InHand(rod.DefId), "he took his rod with him");
             yield return Shoot("41-aboard-her", _player.position);
 
-            Assert.Greater(DevFishingInput.LiveCount, 0, "his own boat is in this harbour");
-            yield return CastIsRefused("with his own boat here");
-            foreach (DevFishingInput his in Object.FindObjectsByType<DevFishingInput>(FindObjectsSortMode.None)) his.enabled = false;
-            yield return CastIsRefused("with his own boat away");
+            DevFishingInput his = Object.FindObjectsByType<DevFishingInput>(FindObjectsSortMode.None).Single();
+            Assert.IsNotNull(his.GetComponent<ShipHold>(), "the keys are on his own boat, here in this harbour");
+            yield return CastsFromHer("with his own boat here", his.GetComponent<ShipHold>());
+            his.gameObject.SetActive(false);   // what the travel code does to a boat lying in another harbour
+            EventBus.Publish(new CarriedAboardChanged(true));
+            yield return Frames(3);
+            yield return CastsFromHer("with his own boat away", his.GetComponent<ShipHold>());
         }
 
-        private IEnumerator CastIsRefused(string when)
+        private IEnumerator CastsFromHer(string when, ShipHold hisHold)
         {
             _said.Clear();
-            yield return Flick(Vector2.up);
-            yield return Frames(30);
-            Assert.AreEqual(1, _said.Count(s => s == DevFishingInput.NoticeCastOnAnothersDeck), $"{when}: told once, in words");
-            Assert.AreEqual(FishingPhase.Idle, _rod.Phase, $"{when}: and no line goes out");
+            int stowed = hisHold.UsedUnits;
+            bool wet = false;
+            foreach (Vector2 way in new[] { Vector2.up, Vector2.down, Vector2.right, Vector2.left })
+            {
+                yield return Flick(way);
+                yield return Frames(30);
+                wet = _rod.Phase != FishingPhase.Idle;
+                Say($"{when}: cast {way}: {_rod.Phase}");
+                if (wet) break;
+            }
+            Assert.IsTrue(wet, $"{when}: the line goes out");
+            Assert.AreEqual(1, Object.FindObjectsByType<FishingController>(FindObjectsSortMode.None).Count(f => f.Phase != FishingPhase.Idle),
+                            $"{when}: one line, not two");
+            yield return Shoot("42-casting-from-her " + when, _player.position);
+            yield return PlayItOut();
+            Say($"{when}: in the end {_rod.Phase}, hands {Held()}, said: {string.Join(" | ", _said)}");
+            Assert.IsEmpty(_said.Where(s => s.Contains("asting")), $"{when}: nobody says he may not");
+            Assert.AreEqual(stowed, hisHold.UsedUnits, $"{when}: nothing flies into his own boat's hold");
+            Assert.IsNull(GameServices.Helm.PilotedHull, "and nobody gave him her wheel");
         }
 
         // ---- the work ---------------------------------------------------------------------------------
@@ -528,6 +546,11 @@ namespace HiddenHarbours.Tests.PlayMode
         private IEnumerator FishOnce(Vector2 toward, bool pictures)
         {
             yield return Flick(toward);
+            yield return PlayItOut(pictures);
+        }
+
+        private IEnumerator PlayItOut(bool pictures = false)
+        {
             float until = Time.time + 90f;
             bool held = false, shotWait = false, shotFight = false;
             while (Time.time < until)

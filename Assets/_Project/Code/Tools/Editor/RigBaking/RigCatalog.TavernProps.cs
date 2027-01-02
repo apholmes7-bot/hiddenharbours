@@ -19,6 +19,9 @@ namespace HiddenHarbours.Tools.RigBaking
                 ["tavernStageProps"] = new RigEntry(
                     $"{RigFolder}/character/rig12-tavern-stage-clips/Art/tavernStageProps.js", "TavernStageProps",
                     AzimuthConvention.Clockwise, prerequisites: new[] { "characterRig13" }),
+                [HeldPropFleet.CafePropsRigKey] = new RigEntry(
+                    $"{RigFolder}/character/rig13/Art/cafeProps.js", "CafeProps",
+                    AzimuthConvention.Clockwise, prerequisites: new[] { "characterRig13" }),
                 [HeldPropFleet.TavernPropsRigKey] = new RigEntry(
                     $"{RigFolder}/character/rig13/Art/tavernProps.js", "TavernProps",
                     AzimuthConvention.Clockwise, prerequisites: new[] { "characterRig13" }),

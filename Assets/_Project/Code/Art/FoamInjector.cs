@@ -474,7 +474,9 @@ namespace HiddenHarbours.Art
             // to full-strength stern slap as she makes fast. Unscripted moorings
             // retain their independent current and heave response.
             strength *= way;
-            _fanNow = HullWaveMath.FoamFanFraction(_spreadKelvinFraction, in hullWaves);
+            bool sailing = hullWaves.SailTrailWidth > 0f && hullWaves.SailTrailWidth < 1f && hullWaves.MotorVTrailCover > 0f
+                           && _hullBody != null && HullsUnderSail.Contains(_hullBody.gameObject);
+            _fanNow = sailing ? 0f : HullWaveMath.FoamFanFraction(_spreadKelvinFraction, _way != VesselWay.Moored && !IsRowed(), in hullWaves);
 
             // The trail is shed from the end that TRAILS: the bow, when she makes way astern (the owner,
             // 2026-11-02: it "looks off when going in reverse"). A swap of ends is a jump of the anchor,
@@ -550,6 +552,17 @@ namespace HiddenHarbours.Art
             // The FRESHNESS mark (the buffer's age channel) is the dt-INDEPENDENT rate, scaled by this
             // hull's own contribution dial but never by the frame's dt — a clock reset, not a deposit.
             float vigour = Mathf.Clamp01(rate01 * strength);
+            // Under motor or sail her trail is laid by the metre, not by the second: a fast hull leaves as full a
+            // churn astern as a slow one (HullWaveSettings.MotorVTrailCover).
+            bool byTheMetre = slowTrail && hullWaves.Enabled && hullWaves.MotorVTrailCover > 0f;
+            if (byTheMetre)
+            {
+                float churned = HullWaveMath.MotorTrailRadius(HullWaveMath.TrailFoamRadius(RadiusMeters, true, in hullWaves), horizontalSpeed, in hullWaves);
+                if (sailing) churned *= hullWaves.SailTrailWidth;
+                amount = HullWaveMath.MotorTrailDeposit(rate01, horizontalSpeed * dt, churned, in hullWaves) * Mathf.Max(_strength, 0f) * way;
+                if (!sailing) amount *= HullWaveMath.SmallHullTrailShare(HullLengthMetres, in hullWaves);
+                vigour = Mathf.Clamp01(rate01 * _strength * way);
+            }
 
             // ---- the DISPERSAL (PR 11b) ---------------------------------------------------------
             // The share of this hull's churn that leaves her band is taken OUT of the stamp above and
@@ -568,7 +581,8 @@ namespace HiddenHarbours.Art
                               * Mathf.Max(_wakeWeight, 0f);
             if (slowTrail) wakeShape = HullWaveMath.MotorSlowTrail01(wakeShape, horizontalSpeed, in hullWaves);
             float wake01 = Mathf.Min(rate01, wakeShape);
-            float depositRate = wake01 * Mathf.Max(_depositPerSecond, 0f) * strength;
+            float depositRate = byTheMetre ? (rate01 > 1e-6f ? amount / dt * (wake01 / rate01) : 0f)
+                                           : wake01 * Mathf.Max(_depositPerSecond, 0f) * strength;
             FoamDispersal dispersal = BuildDispersal(position, depositRate, horizontalSpeed, dt,
                                                      out float share);
             if (share > 0f && rate01 > 1e-6f) amount *= 1f - share * (wake01 / rate01);
@@ -619,6 +633,7 @@ namespace HiddenHarbours.Art
                 // so the waves beside it show (HullWaveSettings.TrailFoamMaxHalfWidthMetres).
                 float radius = HullWaveMath.TrailFoamRadius(RadiusMeters, _way != VesselWay.Moored, in hullWaves);
                 if (slowTrail) radius = HullWaveMath.MotorTrailRadius(radius, horizontalSpeed, in hullWaves);
+                if (sailing) radius *= hullWaves.SailTrailWidth;
                 _pending = new FoamInjection(_trailFrom, position, radius,
                                              Mathf.Clamp01(amount), vigour, in dispersal);
                 _trailFrom = position;

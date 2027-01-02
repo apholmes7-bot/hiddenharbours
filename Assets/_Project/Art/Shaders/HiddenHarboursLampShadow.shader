@@ -47,6 +47,10 @@ Shader "HiddenHarbours/LampShadow"
         [HideInInspector] _SpriteRectWorld ("Sprite world rect: min xy, inverse size zw", Vector) = (0, 0, 1, 1)
         [HideInInspector] _SpriteRectUV ("Sprite uv rect: origin xy, extent zw", Vector) = (0, 0, 1, 1)
         [HideInInspector] _HullIds ("Hull id, fore block base, fore span (ids over 255)", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RoomCut ("Lit room's walls: x 1 keep on its picture, -1 keep off it, 0 none; y alpha cut", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RoomCutRect ("That room's picture, world (xy min, zw max)", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _RoomCutUv ("Its uv (xy min, zw max; zw = xy: the rectangle alone)", Vector) = (0, 0, 0, 0)
+        [HideInInspector][NoScaleOffset] _RoomCutTex ("Its sheet", 2D) = "white" {}
         _EdgeSoftness ("Edge softness (0..1, sprites only)", Range(0,1)) = 0
     }
 
@@ -75,6 +79,8 @@ Shader "HiddenHarbours/LampShadow"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
+            TEXTURE2D(_RoomCutTex);
+            SAMPLER(sampler_RoomCutTex);
 
             // GLOBAL, bound by IsoFacetHullFeature after the keyline resolve (a 1x1 clear fallback
             // before the feature has ever run): every mesh hull's pixels, alpha = her id over 255.
@@ -88,6 +94,9 @@ Shader "HiddenHarbours/LampShadow"
                 float4 _SpriteRectWorld;
                 float4 _SpriteRectUV;
                 float4 _HullIds;
+                float4 _RoomCut;
+                float4 _RoomCutRect;
+                float4 _RoomCutUv;
                 float  _EdgeSoftness;
             CBUFFER_END
 
@@ -165,6 +174,17 @@ Shader "HiddenHarbours/LampShadow"
                 if (a <= 0.0) discard;   // strength 0 / gated off: write nothing at all
 
                 float2 p = IN.positionWS.xy;
+                // A lit room's walls (RoomAmbient.WallsStopLamps): the same test of "inside" as the lamp pools'.
+                if (_RoomCut.x != 0.0)
+                {
+                    bool inRoom = all(p >= _RoomCutRect.xy) && all(p <= _RoomCutRect.zw);
+                    if (inRoom && _RoomCutUv.z != _RoomCutUv.x)
+                    {
+                        float2 k = (p - _RoomCutRect.xy) / max(_RoomCutRect.zw - _RoomCutRect.xy, 1e-4);
+                        inRoom = SAMPLE_TEXTURE2D_LOD(_RoomCutTex, sampler_RoomCutTex, lerp(_RoomCutUv.xy, _RoomCutUv.zw, k), 0).a >= _RoomCut.y;
+                    }
+                    if (inRoom != (_RoomCut.x > 0.0)) discard;
+                }
                 #ifndef HH_LAMP_SHADOW_HULL
                     // A room's laid-down shadow is decided once per ART pixel (_ShadowDir.z = art pixels per
                     // metre; 0 = off, every other lamp): squashed toward the floor, a silhouette sampled per

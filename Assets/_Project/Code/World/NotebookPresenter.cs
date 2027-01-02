@@ -633,7 +633,9 @@ namespace HiddenHarbours.World
         {
             WatchTheTasks();
             _whereabouts.Tick(Time.unscaledDeltaTime);
-            _reachedNote.Tick(Time.unscaledDeltaTime, _whereabouts.ShoreRegion, _reachedFlags);
+            // The book outlives the world. When a game is over and the next title is not up yet nobody stands anywhere, and the
+            // shore of the last game is no news for whichever save is open by then.
+            if (InteractActorProbe.Has) _reachedNote.Tick(Time.unscaledDeltaTime, _whereabouts.ShoreRegion, _reachedFlags);
 
             Keyboard kb = Keyboard.current;
 

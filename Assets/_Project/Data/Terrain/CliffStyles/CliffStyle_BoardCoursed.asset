@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.CliffFaceStyleDef
   Id: cliffstyle.board_coursed
   Rock: sandstone
-  PainterScriptPath: docs/art/rigs/px-cliff-styles/pxCliffCoursed.js
+  PainterScriptPath: docs/art/rigs/coast-11/painter/coast11Painter.tan.js
   OutputFolder: Assets/_Project/Art/Terrain/CliffStyles/Coursed
   FilePrefix: SandstoneCoursed
   TexelPixels: 1

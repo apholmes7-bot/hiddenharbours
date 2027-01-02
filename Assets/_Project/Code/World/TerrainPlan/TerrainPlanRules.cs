@@ -21,6 +21,8 @@ namespace HiddenHarbours.World
         public const double PondBowlReach = 2.5, PondStillReach = 1.35;
         public const int SeedPond = 61, SeedPan = 71;
         public const double StreamWindow = 25, CreekWindow = 12, StreamSmooth = 0.45, CreekSmooth = 0.3;
+        /// <summary>Metres down for each metre along: a brook's bed steeper than this is a fall, and no still water lies on it.</summary>
+        public const double StreamFalls = 0.65;
         public const double ChannelDish = 0.05, ChannelEdge = 0.05, ChannelMinHalf = 1e-3, TidalDepthShare = 0.6;
         public const double PanReach = 1.6, PanRimFrom = 0.92, PanRimTo = 1.12, PanRimDrop = 0.02;
         public const double MouthShare = 0.6, MouthReach = 40, MouthBed = 12, MouthBedNoise = 6, MouthBedLambda = 4;

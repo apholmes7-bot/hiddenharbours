@@ -51,6 +51,12 @@ namespace HiddenHarbours.Tools.RigBaking
             BakeActivities13(keys);
         }
 
+        /// <summary>Who stands at a stove: the tavern's keeper and the cook of The Big Pot.</summary>
+        static readonly string[] Cooks13 = { "hubert", "aunt_ginny" };
+
+        /// <summary>Put the kitchen clips on The Big Pot's cook, on the skin she already has.</summary>
+        public static void BakeBigPotCookCli() => BakeActivities13(new[] { "aunt_ginny" });
+
         public static void BakeActivities13Cli() => BakeActivities13(null);
 
         static void BakeActivities13(string[] keys)
@@ -64,7 +70,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 var def = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(VariantPathFor(kit, outfit.Key));
                 if (!def) throw new InvalidOperationException(outfit.Key);
                 SelectPersonalIdles(def);
-                if (outfit.Key == "hubert")
+                if (Array.IndexOf(Cooks13, outfit.Key) >= 0)
                     foreach (var clip in host.EvaluateString("CharacterIso13.KITCHEN.clips.join(',')").Split(','))
                         StampActivity(host, def, clip);
                 StampActivity(host, def);
@@ -77,6 +83,9 @@ namespace HiddenHarbours.Tools.RigBaking
                 BakeSpoon();
                 Debug.Log(WriteTavernTracks(false, kit, new[] { "hubert" }));
             }
+            if (keys == null || Array.IndexOf(keys, "aunt_ginny") >= 0)
+                Debug.Log(WriteTavernTracks(false, kit, new[] { "aunt_ginny" }));
+            StampCafe(host, keys);
             AssetDatabase.SaveAssets();
         }
 

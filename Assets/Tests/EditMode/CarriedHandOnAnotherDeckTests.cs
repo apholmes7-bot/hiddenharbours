@@ -180,7 +180,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheRod_StandsDownOnADeckThatIsNotHis()
+        public void TheRod_CastsFromADeckThatIsNotHis_ButNotOverTheOpeningsLesson()
         {
             GameObject go = NewGo("Rod");
             go.AddComponent<FishingController>();
@@ -189,7 +189,10 @@ namespace HiddenHarbours.Tests.EditMode
             rod.OnControlModeChanged(OnDeck);
             Assert.IsTrue(rod.FishingLive, "control: on his own deck he may cast");
             rod.OnCarriedAboardChanged(Carried);
-            Assert.IsFalse(rod.FishingLive, "carried: a fish landed here would go into his own boat's hold");
+            Assert.IsTrue(rod.FishingLive, "carried: one may cast from any deck one stands on");
+            GameServices.OpeningCinematicRunning = true;
+            Assert.IsFalse(rod.FishingLive, "the opening's lesson has a line of its own on the same key");
+            GameServices.OpeningCinematicRunning = false;
             rod.OnCarriedAboardChanged(SetDown);
             Assert.IsTrue(rod.FishingLive);
         }

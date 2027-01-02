@@ -87,9 +87,19 @@ namespace HiddenHarbours.Core
             save.SetFlag(OnTheSlipFlag, true);
         }
 
-        /// <summary>True while the player's own sailing boat must stay out of the world: there is no usable
-        /// boat in this game yet, only the broken one on the slip.</summary>
-        public static bool WithholdsPlayersBoat(ISaveService save) => IsOnTheSlip(save);
+        /// <summary>The boat that lies on the slip.</summary>
+        public const string BoatOnTheSlip = "boat.dory";
+
+        /// <summary>True while the player's own sailing boat must stay out of the world: the only one he could be
+        /// in is the broken one on the slip. Not when he is using another he has bought since.</summary>
+        public static bool WithholdsPlayersBoat(ISaveService save)
+            => IsOnTheSlip(save) && !HasAnotherInUse(save?.Current, BoatOnTheSlip);
+
+        /// <summary>True when the boat in use is some other than <paramref name="boatId"/>, and is his.</summary>
+        public static bool HasAnotherInUse(SaveData save, string boatId)
+            => save != null && !string.IsNullOrEmpty(save.ActiveHullId)
+               && !string.Equals(save.ActiveHullId, boatId, System.StringComparison.Ordinal)
+               && save.OwnedBoats != null && save.OwnedBoats.Contains(save.ActiveHullId);
     }
 
     /// <summary>How a launch of the slip dory came out. Append-only.</summary>

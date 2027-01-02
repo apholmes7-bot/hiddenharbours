@@ -50,6 +50,28 @@ namespace HiddenHarbours.Art
         [Tooltip("The block the change gives way in, in ground texels (32 a metre): along the shore, then down the " +
                  "face. Wide and short, like the beds.")]
         public Vector2 BlendBlockTexels = new Vector2(6f, 3f);
+        [Tooltip("How far (m) either side of a change of skin the wall knows how near the change is. Above 0 the two skins " +
+                 "meet on one broken upright line inside a gully the wall draws in its own rock, so it takes the wall's " +
+                 "light, foot, foam and snow. Needs Blend Metres 0. 0 = off.")]
+        [Min(0f)] public float SkinLineReachMetres = 0f;
+        [Tooltip("The gully's half width at a change of skin, ground texels: narrowest, widest.")]
+        public Vector2 SkinGullyTexels = new Vector2(3f, 9f);
+        [Tooltip("The two rocks reach into each other past the gully, course by course, in ground texels: shortest " +
+                 "tooth, longest tooth, height of a course. Keep the longest inside Skin Line Reach. 0 = one line.")]
+        public Vector3 SkinTeethTexels = Vector3.zero;
+        [Tooltip("Where the rock ends or gives way to other rock, the edge is cut in solid blocks of this many ground " +
+                 "texels, never in specks. 0 = the pixel dissolve.")]
+        public Vector2Int SolidEdgeTexels = Vector2Int.zero;
+        [Tooltip("Snow lies as the short solid caps painted into the face art (its mask's third channel), not on every " +
+                 "texel that looks up. Only for art that has them.")]
+        public bool SnowCapsInArt = false;
+        [Tooltip("Where a wall stops at its full height because another piece stands on its end, plan metres. Between " +
+                 "the point and the wall's open end nothing of the face is drawn, and no taper or fade is laid there.")]
+        public Vector2[] WallStops = System.Array.Empty<Vector2>();
+        [Tooltip("Where a face's foot is broken, so the line of the water on it turns no square corner and runs no " +
+                 "straight piece: x, y the place on the drawn face, z how far round it (metres), w how much higher the " +
+                 "water stands at its middle (metres, less than 0 = lower).")]
+        public Vector4[] FootBreaks = System.Array.Empty<Vector4>();
         [Tooltip("The mix's seed. Change it to move every stretch; nothing else moves them.")]
         public int Seed = 1;
 
@@ -175,6 +197,9 @@ namespace HiddenHarbours.Art
         [Tooltip("How far either ramp's edge wanders column by column, as a share of the face, so it is a ragged " +
                  "texel edge and never a level line.")]
         [Range(0f, 0.5f)] public float FaceRampJitter = 0.06f;
+        [Tooltip("Ground texel columns that share one step of the ramp's edge. 1 combs the edge column by column; 8 or " +
+                 "more steps it in blocks.")]
+        [Min(1)] public int FaceRampRunTexels = 1;
         [Tooltip("The share of the face over the foot that is also drawn one shade tier down (deeper than a band), 0 to " +
                  "1, so the foot reads clearly darker than the brow. 0 = none.")]
         [Range(0f, 1f)] public float FaceRampDeepShare = 0f;
@@ -190,6 +215,10 @@ namespace HiddenHarbours.Art
         [Tooltip("Whether the ramp and the buttresses are drawn on walls NOT laid on the screen grid too (the sheared, " +
                  "stepped walls). Off = only walls laid on the screen grid take them.")]
         public bool HeightOnShearedWalls = false;
+        [Tooltip("The region's rock drawings have their own ledges and foot, so the kit's foot strip (a dark line with " +
+                 "pebbles, laid along the wall and stretched wherever it bends) is not drawn.")]
+        public bool RockDrawsItsFoot = false;
+
         [Tooltip("Walls that face down the screen (not across it) are laid on the screen grid too, their bedding counted " +
                  "down from their own brow so it follows the curve in whole-texel steps, every texel square and " +
                  "unrotated (owner 11 27: the bends did not read as pixel art). Off = they are laid down the column.")]
@@ -307,7 +336,31 @@ namespace HiddenHarbours.Art
         public float VariantWeightAt(Vector2 toePlan) =>
             IsActive ? CliffFaceMixMath.VariantWeight(toePlan, VariantShare, RunMetres, BlendMetres, Seed) : 0f;
 
+        /// <summary>How much lower the drawn face counts at a place, metres: every break that reaches it, whole at its
+        /// middle and nothing at its rim. A function of the place alone, so two chunks that meet agree.</summary>
+        public float FootBreakAt(Vector2 place)
+        {
+            float sum = 0f;
+            for (int i = 0; FootBreaks != null && i < FootBreaks.Length; i++)
+            {
+                Vector4 b = FootBreaks[i];
+                float d = ((Vector2)b - place).sqrMagnitude / Mathf.Max(1e-6f, b.z * b.z);
+                if (d < 1f) sum += b.w * (1f - d) * (1f - d);
+            }
+            return sum;
+        }
+
+        /// <summary>What the mesh carries at a station: the weight, or, where the skins meet on a line
+        /// (<see cref="SkinLineReachMetres"/>), how near that line is (<see cref="CliffFaceMixMath.LineWeight"/>).</summary>
+        public float MeshWeightAt(Vector2 toePlan) =>
+            IsActive && SkinLineReachMetres > 0f
+                ? CliffFaceMixMath.LineWeight(toePlan, VariantShare, RunMetres, SkinLineReachMetres, Seed)
+                : VariantWeightAt(toePlan);
+
         // ---- the lookup by scene ---------------------------------------------------------------------------
+
+        /// <summary>A mix's file is named after its scene.</summary>
+        public const string FilePrefix = "CliffFaceMix_";
 
         static Dictionary<string, CliffFaceMixDef> _byScene;
 
@@ -315,18 +368,15 @@ namespace HiddenHarbours.Art
         public static CliffFaceMixDef ForScene(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName)) return null;
-            Dictionary<string, CliffFaceMixDef> byScene = _byScene;
-            if (byScene == null)
-            {
-                // Built in a local and published once: loading an asset runs its OnValidate in the editor, which
-                // clears the cache, so filling the static in place could null it under the loop.
-                byScene = new Dictionary<string, CliffFaceMixDef>();
-                foreach (CliffFaceMixDef d in Resources.LoadAll<CliffFaceMixDef>(ResourcesFolder))
-                    if (d != null && !string.IsNullOrEmpty(d.SceneName) && !byScene.ContainsKey(d.SceneName))
-                        byScene.Add(d.SceneName, d);
-                _byScene = byScene;
-            }
-            return byScene.TryGetValue(sceneName, out CliffFaceMixDef mix) ? mix : null;
+            // The one mix that is asked for, by its file name: loading them all would bring every other region's
+            // cliff faces into memory with them.
+            Dictionary<string, CliffFaceMixDef> byScene = _byScene ?? new Dictionary<string, CliffFaceMixDef>();
+            if (byScene.TryGetValue(sceneName, out CliffFaceMixDef mix)) return mix;
+            mix = Resources.Load<CliffFaceMixDef>(ResourcesFolder + "/" + FilePrefix + sceneName);
+            // Published after the load: loading an asset runs its OnValidate in the editor, which clears the cache.
+            byScene[sceneName] = mix;
+            _byScene = byScene;
+            return mix;
         }
 
         /// <summary>Forget the cache (a test, or an edit to the assets).</summary>

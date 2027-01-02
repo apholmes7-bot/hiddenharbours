@@ -51,6 +51,13 @@ namespace HiddenHarbours.Tools.RigBaking
             try
             {
                 host.Execute(File.ReadAllText(lang) + "\n;\n" + File.ReadAllText(painter));
+                if (host.EvaluateBool("typeof CoastRig11 === 'object' && typeof CoastRig11.lip === 'function'"))
+                {
+                    string strip = Path.GetFileNameWithoutExtension(def.OutputPath);
+                    if (!host.EvaluateBool($"Object.hasOwnProperty.call(CoastRig11.LIP.STRIPS, '{strip}')"))
+                        throw new InvalidOperationException($"Unknown coast strip {strip}");
+                    host.Execute($"globalThis.PxCliffTurfLip = {{strip: function() {{ return CoastRig11.lip('{strip}', 'summer'); }} }};");
+                }
                 if (!host.EvaluateBool("typeof PxCliffTurfLip === 'object' && typeof PxCliffTurfLip.strip === 'function'"))
                     throw new InvalidOperationException($"[cliff-lip] {def.Id}: the painter did not install PxCliffTurfLip.strip().");
                 return host;

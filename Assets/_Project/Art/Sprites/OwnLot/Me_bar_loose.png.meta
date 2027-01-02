@@ -1,0 +1,2418 @@
+fileFormatVersion: 2
+guid: 2ff84f31eed93eb45bb43f80dc92e494
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7815912594455955886
+    second: Me_bar_loose_0
+  - first:
+      213: 1120778115187559292
+    second: Me_bar_loose_1
+  - first:
+      213: -1638700946494638782
+    second: Me_bar_loose_2
+  - first:
+      213: -852751568532705879
+    second: Me_bar_loose_3
+  - first:
+      213: -2516343792604043665
+    second: Me_bar_loose_4
+  - first:
+      213: -3096099698567077047
+    second: Me_bar_loose_5
+  - first:
+      213: -8040550793403365861
+    second: Me_bar_loose_6
+  - first:
+      213: 429439136972087882
+    second: Me_bar_loose_7
+  - first:
+      213: -3827786671236156746
+    second: Me_bar_loose_8
+  - first:
+      213: 6993130939456635252
+    second: Me_bar_loose_9
+  - first:
+      213: 106055670271176263
+    second: Me_bar_loose_10
+  - first:
+      213: -6663785568826898090
+    second: Me_bar_loose_11
+  - first:
+      213: -4180721967221779465
+    second: Me_bar_loose_12
+  - first:
+      213: -1806115572433078885
+    second: Me_bar_loose_13
+  - first:
+      213: 3772738169561084027
+    second: Me_bar_loose_14
+  - first:
+      213: 2401544857973487431
+    second: Me_bar_loose_15
+  - first:
+      213: 7351720486341168877
+    second: Me_bar_loose_16
+  - first:
+      213: 8190790675306548119
+    second: Me_bar_loose_17
+  - first:
+      213: 7754138046679507434
+    second: Me_bar_loose_18
+  - first:
+      213: -3414120273026365033
+    second: Me_bar_loose_19
+  - first:
+      213: 4358640606141621148
+    second: Me_bar_loose_20
+  - first:
+      213: 4353904874503255887
+    second: Me_bar_loose_21
+  - first:
+      213: 7189780343487353879
+    second: Me_bar_loose_22
+  - first:
+      213: -7695924371665941272
+    second: Me_bar_loose_23
+  - first:
+      213: 7159021554920440134
+    second: Me_bar_loose_24
+  - first:
+      213: 3969662011053521601
+    second: Me_bar_loose_25
+  - first:
+      213: 4090518937183634313
+    second: Me_bar_loose_26
+  - first:
+      213: -9117630103787204565
+    second: Me_bar_loose_27
+  - first:
+      213: -3595504545185431297
+    second: Me_bar_loose_28
+  - first:
+      213: 4320967469178442503
+    second: Me_bar_loose_29
+  - first:
+      213: 7329745761583055954
+    second: Me_bar_loose_30
+  - first:
+      213: -6995658962188870294
+    second: Me_bar_loose_31
+  - first:
+      213: 9186315476090476976
+    second: Me_bar_loose_32
+  - first:
+      213: -5375607762349108238
+    second: Me_bar_loose_33
+  - first:
+      213: -7493788555262459149
+    second: Me_bar_loose_34
+  - first:
+      213: -6302831801655868122
+    second: Me_bar_loose_35
+  - first:
+      213: 4173012694668369952
+    second: Me_bar_loose_36
+  - first:
+      213: -6806990517234658372
+    second: Me_bar_loose_37
+  - first:
+      213: 8226660600720058628
+    second: Me_bar_loose_38
+  - first:
+      213: -7779107674381925213
+    second: Me_bar_loose_39
+  - first:
+      213: -2491606917715787691
+    second: Me_bar_loose_40
+  - first:
+      213: 33378475461837396
+    second: Me_bar_loose_41
+  - first:
+      213: -108823842922959741
+    second: Me_bar_loose_42
+  - first:
+      213: -4528205543933792069
+    second: Me_bar_loose_43
+  - first:
+      213: -668603272681081377
+    second: Me_bar_loose_44
+  - first:
+      213: 2570728701504423802
+    second: Me_bar_loose_45
+  - first:
+      213: 3909522920993597612
+    second: Me_bar_loose_46
+  - first:
+      213: 8225601527977590560
+    second: Me_bar_loose_47
+  - first:
+      213: -5672607114075990557
+    second: Me_bar_loose_48
+  - first:
+      213: 348203223988774869
+    second: Me_bar_loose_49
+  - first:
+      213: -1637726862375331646
+    second: Me_bar_loose_50
+  - first:
+      213: 8701658604327324920
+    second: Me_bar_loose_51
+  - first:
+      213: -2483462598662398674
+    second: Me_bar_loose_52
+  - first:
+      213: -7300067645851129040
+    second: Me_bar_loose_53
+  - first:
+      213: -189438117949574308
+    second: Me_bar_loose_54
+  - first:
+      213: -3413909812780032993
+    second: Me_bar_loose_55
+  - first:
+      213: -8557921387717347389
+    second: Me_bar_loose_56
+  - first:
+      213: -2655992316332089565
+    second: Me_bar_loose_57
+  - first:
+      213: 11305337323935375
+    second: Me_bar_loose_58
+  - first:
+      213: 7541140409999828362
+    second: Me_bar_loose_59
+  - first:
+      213: -5879988854655347258
+    second: Me_bar_loose_60
+  - first:
+      213: -5991998155313567628
+    second: Me_bar_loose_61
+  - first:
+      213: 3889718877240935416
+    second: Me_bar_loose_62
+  - first:
+      213: -6197172692892057437
+    second: Me_bar_loose_63
+  - first:
+      213: 6484593722168347103
+    second: Me_bar_loose_64
+  - first:
+      213: 5826150966796002087
+    second: Me_bar_loose_65
+  - first:
+      213: 2892705138079094425
+    second: Me_bar_loose_66
+  - first:
+      213: -1206738392194917897
+    second: Me_bar_loose_67
+  - first:
+      213: -4529719033736619967
+    second: Me_bar_loose_68
+  - first:
+      213: 3282684627259310178
+    second: Me_bar_loose_69
+  - first:
+      213: 4524005779235730249
+    second: Me_bar_loose_70
+  - first:
+      213: 3075896033225012635
+    second: Me_bar_loose_71
+  - first:
+      213: 5506077979127105793
+    second: Me_bar_loose_72
+  - first:
+      213: 5567705876387694951
+    second: Me_bar_loose_73
+  - first:
+      213: 4775099214363952114
+    second: Me_bar_loose_74
+  - first:
+      213: 3086817261385693508
+    second: Me_bar_loose_75
+  - first:
+      213: 3209985211660841022
+    second: Me_bar_loose_76
+  - first:
+      213: -5190457715100950220
+    second: Me_bar_loose_77
+  - first:
+      213: -3309696330238952402
+    second: Me_bar_loose_78
+  - first:
+      213: -5160616045335342865
+    second: Me_bar_loose_79
+  - first:
+      213: 2387206427180680128
+    second: Me_bar_loose_80
+  - first:
+      213: 7342592929666829847
+    second: Me_bar_loose_81
+  - first:
+      213: 7572367793529504250
+    second: Me_bar_loose_82
+  - first:
+      213: 835279265142790714
+    second: Me_bar_loose_83
+  - first:
+      213: -1104389178319209604
+    second: Me_bar_loose_84
+  - first:
+      213: 5451411889304011006
+    second: Me_bar_loose_85
+  - first:
+      213: -1413446540853771335
+    second: Me_bar_loose_86
+  - first:
+      213: -2032753303481411187
+    second: Me_bar_loose_87
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_bar_loose_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25673f3e7ec488390800000000000000
+      internalID: -7815912594455955886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b49c3f1cdcd8f00800000000000000
+      internalID: 1120778115187559292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_2
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245371fdb2a2249e0800000000000000
+      internalID: -1638700946494638782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_3
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad63fb67fa6a24f0800000000000000
+      internalID: -852751568532705879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_4
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66a31d17a6241dd0800000000000000
+      internalID: -2516343792604043665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_5
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94327bd5ab17805d0800000000000000
+      internalID: -3096099698567077047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_6
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1605b077a93a6090800000000000000
+      internalID: -8040550793403365861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_7
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a422fdbae9ca5f500800000000000000
+      internalID: 429439136972087882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_8
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b27ef09d48f0eac0800000000000000
+      internalID: -3827786671236156746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_9
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4714b1ac9879c0160800000000000000
+      internalID: 6993130939456635252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_10
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 455
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74eede8f119c87100800000000000000
+      internalID: 106055670271176263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659c2b6d45a7583a0800000000000000
+      internalID: -6663785568826898090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_12
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3d21f65871bf5c0800000000000000
+      internalID: -4180721967221779465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_13
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9533d1c4736fe6e0800000000000000
+      internalID: -1806115572433078885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_14
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70fe3b50657b5430800000000000000
+      internalID: 3772738169561084027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_15
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747fcab0350045120800000000000000
+      internalID: 2401544857973487431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_16
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deec35cc4de860660800000000000000
+      internalID: 7351720486341168877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_17
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b8a37f8b88ba170800000000000000
+      internalID: 8190790675306548119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_18
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae16ca3687b3c9b60800000000000000
+      internalID: 7754138046679507434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_19
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799cdc153bb9e90d0800000000000000
+      internalID: -3414120273026365033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_20
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c932aa8c9800d7c30800000000000000
+      internalID: 4358640606141621148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_21
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 390
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47bb965a6d2c6c30800000000000000
+      internalID: 4353904874503255887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71456aa112b37c360800000000000000
+      internalID: 7189780343487353879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_23
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec84980f85923590800000000000000
+      internalID: -7695924371665941272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_24
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641c5609c24f95360800000000000000
+      internalID: 7159021554920440134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_25
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca353f1192171730800000000000000
+      internalID: 3969662011053521601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_26
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983c6d50d4174c830800000000000000
+      internalID: 4090518937183634313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_27
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b201b565abba77180800000000000000
+      internalID: -9117630103787204565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_28
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff08beb7aa33a1ec0800000000000000
+      internalID: -3595504545185431297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_29
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703566e050927fb30800000000000000
+      internalID: 4320967469178442503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_30
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254451d7fec78b560800000000000000
+      internalID: 7329745761583055954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_31
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d54fc0d3d6aee90800000000000000
+      internalID: -6995658962188870294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_32
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 325
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9db0b11495c7f70800000000000000
+      internalID: 9186315476090476976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f35959a8310665b0800000000000000
+      internalID: -5375607762349108238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_34
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f281b54307b00890800000000000000
+      internalID: -7493788555262459149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_35
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6254447ced7d788a0800000000000000
+      internalID: -6302831801655868122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_36
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02067ecafe489e930800000000000000
+      internalID: 4173012694668369952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_37
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb396c68036b881a0800000000000000
+      internalID: -6806990517234658372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_38
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409ee99ca38fa2270800000000000000
+      internalID: 8226660600720058628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_39
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a443fe19ce0b0490800000000000000
+      internalID: -7779107674381925213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_40
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55005ad95b80c6dd0800000000000000
+      internalID: -2491606917715787691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_41
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4520c0deb85967000800000000000000
+      internalID: 33378475461837396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_42
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ceb7b9a416d7ef0800000000000000
+      internalID: -108823842922959741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_43
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 260
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb03fdb9c059821c0800000000000000
+      internalID: -4528205543933792069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd53e2cadd4a8b6f0800000000000000
+      internalID: -668603272681081377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_45
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77821b32201da320800000000000000
+      internalID: 2570728701504423802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_46
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca82213126a614630800000000000000
+      internalID: 3909522920993597612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_47
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02fb3033205372270800000000000000
+      internalID: 8225601527977590560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_48
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5952f62e9d641b0800000000000000
+      internalID: -5672607114075990557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_49
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d72f73ccf015d400800000000000000
+      internalID: 348203223988774869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_50
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8d0018810a549e0800000000000000
+      internalID: -1637726862375331646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_51
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fcc6a3b56082c870800000000000000
+      internalID: 8701658604327324920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_52
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d52c9ace7f88dd0800000000000000
+      internalID: -2483462598662398674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_53
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ba8bc4723f0ba90800000000000000
+      internalID: -7300067645851129040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_54
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 195
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5372b0190bfe5df0800000000000000
+      internalID: -189438117949574308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c960aec1b5f90d0800000000000000
+      internalID: -3413909812780032993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_56
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c7b365f6d72c3980800000000000000
+      internalID: -8557921387717347389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_57
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32fdbd27f05042bd0800000000000000
+      internalID: -2655992316332089565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_58
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f865247f42a282000800000000000000
+      internalID: 11305337323935375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_59
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85226b8f3387a860800000000000000
+      internalID: 7541140409999828362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_60
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c5130b4a45166ea0800000000000000
+      internalID: -5879988854655347258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_61
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4782db9bc6528dca0800000000000000
+      internalID: -5991998155313567628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_62
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3c312d5be0bf530800000000000000
+      internalID: 3889718877240935416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_63
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a00b6415483ff9a0800000000000000
+      internalID: -6197172692892057437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_64
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9829a22a7edf950800000000000000
+      internalID: 6484593722168347103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_65
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 130
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723acaf9f65aad050800000000000000
+      internalID: 5826150966796002087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_66
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996d6233ff3f42820800000000000000
+      internalID: 2892705138079094425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_67
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9556c63ddc04fe0800000000000000
+      internalID: -1206738392194917897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_68
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1489dcdc9843321c0800000000000000
+      internalID: -4529719033736619967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_69
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2604d6da6407e8d20800000000000000
+      internalID: 3282684627259310178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_70
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943f829794f78ce30800000000000000
+      internalID: 4524005779235730249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_71
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95f86a3527cfaa20800000000000000
+      internalID: 3075896033225012635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_72
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 109c873efb4896c40800000000000000
+      internalID: 5506077979127105793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_73
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76981ffdef6744d40800000000000000
+      internalID: 5567705876387694951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_74
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f309679f6f844240800000000000000
+      internalID: 4775099214363952114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_75
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449307fc1f396da20800000000000000
+      internalID: 3086817261385693508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_76
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 65
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e303d43fa882c8c20800000000000000
+      internalID: 3209985211660841022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_77
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431e8b5553ac7f7b0800000000000000
+      internalID: -5190457715100950220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_78
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c71b129b89112d0800000000000000
+      internalID: -3309696330238952402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_79
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe01b938c0fc168b0800000000000000
+      internalID: -5160616045335342865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_80
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c342a9f89f012120800000000000000
+      internalID: 2387206427180680128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_81
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e0617ed5126e560800000000000000
+      internalID: 7342592929666829847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_82
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af14fe95364761960800000000000000
+      internalID: 7572367793529504250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_83
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ad51fe012879b00800000000000000
+      internalID: 835279265142790714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_84
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b7f74c4eb6ca0f0800000000000000
+      internalID: -1104389178319209604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_85
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef08e420b3e47ab40800000000000000
+      internalID: 5451411889304011006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_86
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3086f1cdd626ce0800000000000000
+      internalID: -1413446540853771335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_bar_loose_87
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 0
+        width: 42
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21538462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d891df5f3a53ac3e0800000000000000
+      internalID: -2032753303481411187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4283169c8fa97a44083def8d78d78395
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_bar_loose_0: -7815912594455955886
+      Me_bar_loose_1: 1120778115187559292
+      Me_bar_loose_10: 106055670271176263
+      Me_bar_loose_11: -6663785568826898090
+      Me_bar_loose_12: -4180721967221779465
+      Me_bar_loose_13: -1806115572433078885
+      Me_bar_loose_14: 3772738169561084027
+      Me_bar_loose_15: 2401544857973487431
+      Me_bar_loose_16: 7351720486341168877
+      Me_bar_loose_17: 8190790675306548119
+      Me_bar_loose_18: 7754138046679507434
+      Me_bar_loose_19: -3414120273026365033
+      Me_bar_loose_2: -1638700946494638782
+      Me_bar_loose_20: 4358640606141621148
+      Me_bar_loose_21: 4353904874503255887
+      Me_bar_loose_22: 7189780343487353879
+      Me_bar_loose_23: -7695924371665941272
+      Me_bar_loose_24: 7159021554920440134
+      Me_bar_loose_25: 3969662011053521601
+      Me_bar_loose_26: 4090518937183634313
+      Me_bar_loose_27: -9117630103787204565
+      Me_bar_loose_28: -3595504545185431297
+      Me_bar_loose_29: 4320967469178442503
+      Me_bar_loose_3: -852751568532705879
+      Me_bar_loose_30: 7329745761583055954
+      Me_bar_loose_31: -6995658962188870294
+      Me_bar_loose_32: 9186315476090476976
+      Me_bar_loose_33: -5375607762349108238
+      Me_bar_loose_34: -7493788555262459149
+      Me_bar_loose_35: -6302831801655868122
+      Me_bar_loose_36: 4173012694668369952
+      Me_bar_loose_37: -6806990517234658372
+      Me_bar_loose_38: 8226660600720058628
+      Me_bar_loose_39: -7779107674381925213
+      Me_bar_loose_4: -2516343792604043665
+      Me_bar_loose_40: -2491606917715787691
+      Me_bar_loose_41: 33378475461837396
+      Me_bar_loose_42: -108823842922959741
+      Me_bar_loose_43: -4528205543933792069
+      Me_bar_loose_44: -668603272681081377
+      Me_bar_loose_45: 2570728701504423802
+      Me_bar_loose_46: 3909522920993597612
+      Me_bar_loose_47: 8225601527977590560
+      Me_bar_loose_48: -5672607114075990557
+      Me_bar_loose_49: 348203223988774869
+      Me_bar_loose_5: -3096099698567077047
+      Me_bar_loose_50: -1637726862375331646
+      Me_bar_loose_51: 8701658604327324920
+      Me_bar_loose_52: -2483462598662398674
+      Me_bar_loose_53: -7300067645851129040
+      Me_bar_loose_54: -189438117949574308
+      Me_bar_loose_55: -3413909812780032993
+      Me_bar_loose_56: -8557921387717347389
+      Me_bar_loose_57: -2655992316332089565
+      Me_bar_loose_58: 11305337323935375
+      Me_bar_loose_59: 7541140409999828362
+      Me_bar_loose_6: -8040550793403365861
+      Me_bar_loose_60: -5879988854655347258
+      Me_bar_loose_61: -5991998155313567628
+      Me_bar_loose_62: 3889718877240935416
+      Me_bar_loose_63: -6197172692892057437
+      Me_bar_loose_64: 6484593722168347103
+      Me_bar_loose_65: 5826150966796002087
+      Me_bar_loose_66: 2892705138079094425
+      Me_bar_loose_67: -1206738392194917897
+      Me_bar_loose_68: -4529719033736619967
+      Me_bar_loose_69: 3282684627259310178
+      Me_bar_loose_7: 429439136972087882
+      Me_bar_loose_70: 4524005779235730249
+      Me_bar_loose_71: 3075896033225012635
+      Me_bar_loose_72: 5506077979127105793
+      Me_bar_loose_73: 5567705876387694951
+      Me_bar_loose_74: 4775099214363952114
+      Me_bar_loose_75: 3086817261385693508
+      Me_bar_loose_76: 3209985211660841022
+      Me_bar_loose_77: -5190457715100950220
+      Me_bar_loose_78: -3309696330238952402
+      Me_bar_loose_79: -5160616045335342865
+      Me_bar_loose_8: -3827786671236156746
+      Me_bar_loose_80: 2387206427180680128
+      Me_bar_loose_81: 7342592929666829847
+      Me_bar_loose_82: 7572367793529504250
+      Me_bar_loose_83: 835279265142790714
+      Me_bar_loose_84: -1104389178319209604
+      Me_bar_loose_85: 5451411889304011006
+      Me_bar_loose_86: -1413446540853771335
+      Me_bar_loose_87: -2032753303481411187
+      Me_bar_loose_9: 6993130939456635252
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

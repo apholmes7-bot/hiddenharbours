@@ -13,34 +13,41 @@ MonoBehaviour:
   m_Name: Wall_111
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.CliffWallDef
   Id: wall.stp_111
-  Status: 6
+  Status: 1
   SplitFrom: 
-  Follows: 
+  Follows: wall.stp_112
   Rock: sandstone
   Class: 3
-  Aspect: SE
+  Aspect: S
   Batter: steep
   Brow:
-  - {x: 199.25304, y: 47.06541}
-  - {x: 199.42363, y: 47.239853}
-  - {x: 199.6713, y: 47.25}
+  - {x: 204.68826, y: 48.81304}
+  - {x: 204.45451, y: 48.752396}
+  - {x: 204.19943, y: 48.678753}
+  - {x: 203.9667, y: 48.60919}
   Toe:
-  - {x: 199.9359, y: 44.81681}
-  - {x: 200.43842, y: 45.00989}
-  - {x: 200.7578, y: 45.570858}
+  - {x: 205.00526, y: 47.650703}
+  - {x: 204.75993, y: 47.561253}
+  - {x: 204.51526, y: 47.520706}
+  - {x: 204.26503, y: 47.460644}
   DropMetres:
-  - 11.114988
-  - 11.182367
-  - 10.966899
+  - 10.478807
+  - 10.467659
+  - 10.471489
+  - 10.479845
   ToeElevations:
-  - -0.13785395
-  - -0.25417206
-  - 0.033085465
+  - 0.5213453
+  - 0.532494
+  - 0.5286641
+  - 0.52030784
+  TextureBrow: []
   Stations:
-  - 163
-  - 164
-  - 165
+  - 76
+  - 77
+  - 78
+  - 79
   BrowFrom:
+  - 1
   - 1
   - 1
   - 1
@@ -48,11 +55,12 @@ MonoBehaviour:
   - 1
   - 1
   - 1
+  - 1
   BrowPass9: []
   ToePass9: []
-  SourceList: 
+  SourceList: docs/art/rigs/coast-11/StPetersBanks.json
   SourceListSha256: 
   SourceRow: -1
-  MeasuredOn: 'the ground file''s import (Phase A, fix 1: the Head''s ring at +10.9 m)'
-  FaceNeeded: 'SE steep: the worn SE steep face beyond its range (it carries drop 5.27-10.00 m, batter 68.2-76.8 deg, worn by 009-021, 025-029)'
-  Why: 'Held for the Head''s ring (fix 1), a forecast: no scene object. Its lines are Phase A''s on the import, ring stations 163 to 165; the ring''s own PR builds it.'
+  MeasuredOn: 'the committed height map, on the drawn line of the light''s head'
+  FaceNeeded: 
+  Why: 'The light''s head, stations 76 to 79 of its drawn line, right to left. The brow stands where the ground reaches the flat top, the toe where the drawn foot meets the shore.'

@@ -16,7 +16,7 @@ MonoBehaviour:
   FirstDay: 2
   HighWaterOnly: 1
   CoveredMetres: 0.5
-  OfferNote: "Rene at the slip, 1-6pm"
+  OfferNote: "Ren\xE9 at the slip, 1-6pm"
   Offer:
     NpcId: npc.rene_chiasson
     StationId: station.st_peters.slip_head

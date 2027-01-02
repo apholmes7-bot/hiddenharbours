@@ -37,7 +37,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(def.Npc, Is.EqualTo(AssetDatabase.LoadAssetAtPath<NpcDef>(Npcs + name + ".asset")));
                 Assert.That(def.Entries.Select(e => (e.StartHour, e.StationId)),
                             Is.EqualTo(day.Blocks.Select(e => (e.StartHour, e.StationId))), name + "'s asset is not its roster day.");
-                Assert.That(def.WeeklyDays, Is.Empty, name + "'s asset carries weekday differences the table does not author.");
+                Assert.That(def.WeeklyDays.Select(w => (w.Weekday, string.Join(" ", w.Entries.Select(e => e.StartHour + e.StationId)))),
+                            Is.EqualTo(day.Weekly.Select(w => (w.Weekday, string.Join(" ", w.Entries.Select(e => e.StartHour + e.StationId))))),
+                            name + "'s asset carries weekday differences the table does not author.");
             }
         }
 

@@ -90,7 +90,7 @@ jobs:
         include:
           - suite: editmode
             title: EditMode
-            minutes: 175
+            minutes: 225
           - suite: playmode-a
             title: PlayMode A
             half: a
@@ -99,7 +99,7 @@ jobs:
             title: PlayMode B
             half: b
             minutes: 235
-    # A wedged run otherwise rides GitHub's 6-hour default. EditMode: 25 setup + 120 tests + 30 for
+    # A wedged run otherwise rides GitHub's 6-hour default. EditMode: 25 setup + 170 tests + 30 for
     # cache, activation, checkout and reporting. PlayMode: 25 + 5 gdb + 175 + 30. A job cancellation
     # can kill even always() uploads, so the step limits below must run out first.
     timeout-minutes: ${{ matrix.minutes }}
@@ -288,8 +288,8 @@ jobs:
       - name: EditMode tests
         id: editmode
         if: ${{ !matrix.half }}
-        # A slow runner has taken 105 minutes (2027-01-01).
-        timeout-minutes: 120
+        # 102 to 111 minutes are usual; a slow runner has taken 120 (run 53234228559, cut while closing).
+        timeout-minutes: 170
         uses: buildalon/unity-action@2d420bea0f47fbe01377601fa3231bcf4de04f3a # v3
         with:
           log-name: editmode-tests
