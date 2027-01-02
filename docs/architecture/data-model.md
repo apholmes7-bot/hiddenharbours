@@ -640,6 +640,27 @@ family in [the register](save-number-keys.md); helpers `SaveNumbers` and `SaveNu
 key or a real value and a repeated key; keep an unknown key. Every older save starts with none. The two boat trailers
 at Nine Mile Creek have rows in `RoadVehicles` under `trailer.*` keys, written as a vehicle's are.
 
+### Save schema v37 (ADR 0073)
+
+One shape for every ground the player lays out: the lot round the camper now; the cafe, the big lot, buildings and
+factory floors later, by new ids only.
+
+`SaveData.PlacedGrounds` contains one `PlacedGroundDto` per ground: `Ground` (its id); `LaidOut` (without it the line only says
+something about the ground, such as that he bought it, and the ground is as it was found); `LastId` (the last number given to a
+thing of this ground, never given again); `LastTime` (the moment it was
+worked up to, in seconds of its own days of 24 hours); `Numbers` and `Words` (by name); `Grass` (text, empty where none
+grows); `Patches` (`Kind`, `Col`, `Row`, `Facing`, `Day`); `Loads` (`Goods`, `Count`, `From`, `Across`, `Down` in squares,
+`Level`, `Held`, `PlayerKey`, and for a thing that is one of its kind `Id`, `Inside` (goods in it), `Numbers`, `Words`). No row means the ground is as it was first found.
+
+`SaveData.PlacedThings` contains one `PlacedThingDto` per thing standing on one: `Ground`, `Kind`, `Id` (empty where only its
+square counts), `Col`, `Row`, `Level`,
+`Facing`, `Goods` (name and count), `Numbers` (name and value; a name may repeat, then the order counts), `Words`.
+
+Goods, numbers and words go by name, and the names are append-only like ids. Rows, goods and names a build does not know
+are kept and written back. A ground is always written whole, in place of all its earlier rows. Repair
+drops a second line for one ground, and a second row only when kind, level, square, heading and id are all alike. The upgrade starts both
+lists empty.
+
 ## 5. ID & naming conventions
 
 - Def id format: `type.snake_case_name` → `fish.atlantic_cod`, `boat.cape_islander`,

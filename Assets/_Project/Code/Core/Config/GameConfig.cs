@@ -1973,6 +1973,13 @@ namespace HiddenHarbours.Core
                  "whenever the mesh cannot draw, the tool's sprite is drawn exactly as before.")]
         public bool MeshHandToolInHand = true;
 
+        /// <summary>Code default for <see cref="CamperLotInGame"/>: off until the owner has seen it.</summary>
+        public const bool DefaultCamperLotInGame = false;
+
+        [Tooltip("The ground round the camper at St Peters is the player's to clear, plant and lay out, once the camper is " +
+                 "his. Off: nothing of it is made, shown or loaded, and the ground is as it was.")]
+        public bool CamperLotInGame = DefaultCamperLotInGame;
+
         [Tooltip("Draw a carried pail as its baked facet mesh hung by the bail from the mesh figure's carry " +
                  "socket, at the fill and catch the pail holds, so it sorts with his legs pixel by pixel. Only " +
                  "for a carry-pose row that names a mesh tier (CharacterCarryPoseDef.Row.MeshTier) and a pail " +

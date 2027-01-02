@@ -1,0 +1,19 @@
+'use strict';
+/* icebox.cjs: the small boats' ice box is the deck tray of catch-storage-1 (sheets DeckTray_*, 0.80 x 0.50 x 0.20 m). Drawn here is only what that kit has not: its lid when it is off.
+   lidLeans: on its long edge against the tray's north side (the bow side aboard); lidFlat: by itself, in two hands or laid down. Same painter, colours, cell and pivot as the tray's sheets. */
+const { load } = require('../../catch-storage-1/lib/load.cjs'), { g } = load(), F = g.StorageFaces, D = g.StorageDeck, [L, W, H] = D.dims.tray, LID = { l: L + 0.024, w: W + 0.024, t: 0.05 }, CELL = { w: 48, h: 48, cx: 24, cy: 30 }, M = D.lidFaces().mats;
+const RAMPS = Object.assign({}, Array.isArray(M) ? {} : M, { LIDPLASTIC: ['#6d818d', '#8da0aa', '#a9b9c1', '#c0cdd2', '#d6dfe1'] });
+/* p a corner, u v w its edges; the face at the far end of w is the lid's top with its sunk panel */
+function board(p, u, v, w) { const at = (i, j, k) => p.map((x, q) => x + u[q] * i + v[q] * j + w[q] * k), mid = at(0.5, 0.5, 0.5), out = [], add = (Q, tone, o) => { let P = Q.map((c) => at(...c)); const n = F.normal(P); if (n.reduce((s, x, i) => s + x * (P[0][i] - mid[i]), 0) < 0) P = P.reverse(); out.push(F.quad(...P, 'LIDPLASTIC', tone, 'lid', o)); };
+  add([[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], -0.5); add([[0.05, 0.08, 1.02], [0.95, 0.08, 1.02], [0.95, 0.92, 1.02], [0.05, 0.92, 1.02]], -2, { edge: 0.004 }); add([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], -1); add([[0.05, 0.08, -0.02], [0.95, 0.08, -0.02], [0.95, 0.92, -0.02], [0.05, 0.92, -0.02]], -2.6, { edge: 0.004 });
+  for (const s of [0, 1]) { add([[0, s, 0], [1, s, 0], [1, s, 1], [0, s, 1]], -0.8); add([[s, 0, 0], [s, 1, 0], [s, 1, 1], [s, 0, 1]], -0.8); } return out; }
+const FOOT = 0.325, a = Math.atan2(H, FOOT - W / 2 - 0.005), up = [0, -Math.cos(a), Math.sin(a)], outw = [0, Math.sin(a), Math.cos(a)];   // its top looks away from the tray
+const leans = () => board([-LID.l / 2, FOOT, 0], [LID.l, 0, 0], up.map((x) => x * LID.w), outw.map((x) => x * LID.t)), flat = () => board([-LID.l / 2, -LID.w / 2, 0], [LID.l, 0, 0], [0, LID.w, 0], [0, 0, LID.t]);
+const paint = (faces, dir, mats) => { const r = F.paint(faces, mats || RAMPS, Object.assign({ dir }, CELL)); return { w: CELL.w, h: CELL.h, px: CELL.cx, py: CELL.cy, rgba: r.rgba }; };
+/* depth by itself, for sheets that sort by pixel: metres from the eye's plane, the piece standing at (x, y, z) of a boat turned the same way */
+function depth(faces, dir, at) { const B = F.cam(dir), { w, h, cx, cy } = CELL, z = new Float32Array(w * h).fill(1e9), [ox, oy, oz] = at || [0, 0, 0], d0 = (ox * B.s + oy * B.c) * B.ce - oz * B.se; for (const f of faces) { const p = f.v.map((q) => F.project(q, B, cx, cy)); for (const [a0, b, c] of [[p[0], p[1], p[2]], [p[0], p[2], p[3]]]) { if (!c) continue; const A = (b[0] - a0[0]) * (c[1] - a0[1]) - (c[0] - a0[0]) * (b[1] - a0[1]); if (Math.abs(A) < 1e-9) continue; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = x + 0.5, Y = y + 0.5, u = ((b[0] - X) * (c[1] - Y) - (c[0] - X) * (b[1] - Y)) / A, v = ((c[0] - X) * (a0[1] - Y) - (a0[0] - X) * (c[1] - Y)) / A, t = 1 - u - v; if (u < -0.12 || v < -0.12 || t < -0.12) continue; const d = u * a0[2] + v * b[2] + t * c[2] + d0; if (d < z[y * w + x]) z[y * w + x] = d; } } } return z; }
+/* the tray itself from its own kit: open (step empty, few, half, full, brim; look; ice) or shut */
+const tray = (o) => { const f = o.lid ? D.lidFaces() : D.trayFaces(o.step || 'empty', o.step && o.step !== 'empty' ? o.look || 'fish' : undefined, !!o.ice); return { faces: f.faces, mats: f.mats || f.materials }; };
+/* whether the leaning lid goes over the tray's picture (true) or under it, for each heading clockwise from north */
+const FRONT = [false, false, true, true, true, true, true, false];
+module.exports = { F, D, LID, CELL, RAMPS, leans, flat, paint, depth, tray, FRONT };

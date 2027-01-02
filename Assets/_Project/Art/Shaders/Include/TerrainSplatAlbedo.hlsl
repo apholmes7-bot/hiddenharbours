@@ -114,6 +114,27 @@ float TSA_BaseSlice(int i, float2 wp)
     return variant == 0.0 ? 0.0 : 69.0 + variant * 3.0;
 }
 
+// The square a shifted material takes its shift from. The pattern breaks where two squares meet, and a
+// square's own edge cut the beach stones along a ruled line, so the edge wanders: a broad bend with a
+// stone-sized one on it. Read per art texel, so all four maps break at the same one. The noise's own grid is turned
+// off the axes: along them its rows line up, and the edge still ran straight for up to two metres.
+static const float TSA_EDGE_BEND_METRES = 3.0, TSA_EDGE_BEND_EVERY = 5.0;
+static const float TSA_EDGE_STONE_METRES = 1.3, TSA_EDGE_STONE_EVERY = 0.4;
+float2 TSA_PatternCell(float2 wp)
+{
+    float size = max(_DetailOffsetCellMetres, 1.0);
+    float2 from = abs(frac(wp / size + 0.5) - 0.5) * size;
+    if (min(from.x, from.y) < 0.5 * (TSA_EDGE_BEND_METRES + TSA_EDGE_STONE_METRES))
+    {
+        float2 p = floor(wp * 32.0) / 32.0;
+        p = float2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
+        float2 bend = p / TSA_EDGE_BEND_EVERY, stone = p / TSA_EDGE_STONE_EVERY;
+        wp += TSA_EDGE_BEND_METRES * (float2(TSA_VNoise(bend, 61.0), TSA_VNoise(bend, 71.0)) - 0.5)
+            + TSA_EDGE_STONE_METRES * (float2(TSA_VNoise(stone, 67.0), TSA_VNoise(stone, 73.0)) - 0.5);
+    }
+    return floor(wp / size);
+}
+
 float2 TSA_MatUV(int i, float2 wp)
 {
     float2 uv = wp / MAT_METRES[i];
@@ -123,7 +144,7 @@ float2 TSA_MatUV(int i, float2 wp)
         uv += floor(256.0 * float2(TSA_Hash21(floor(uv) + 7.0), TSA_Hash21(floor(uv) + 19.0))) / 256.0;
     else if (MAT_OFFSET[i] > 0.5)
     {
-        float2 cell = floor(wp / max(_DetailOffsetCellMetres, 1.0));
+        float2 cell = TSA_PatternCell(wp);
         uv += float2(TSA_Hash21(cell), TSA_Hash21(cell + 17.0));
     }
     return uv;

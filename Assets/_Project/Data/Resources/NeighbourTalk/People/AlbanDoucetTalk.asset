@@ -260,6 +260,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c8ccbc5516e012749a1f744dbfeae397, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: alban.seals_done
     Text: 'You have been down with Odile. We nod, she and I, and that has done us for years.'
     When:
@@ -341,3 +342,4 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8ea367e5f25d57b04f3958fd28818f25, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1

@@ -51,6 +51,75 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "the warp moves an edge inside its own texel, never across a category");
         }
 
+        /// <summary>A material's pattern is shifted square by square. At the wharf beach the edge of a square cut the
+        /// stones along x = 192 for more than three metres: the edge has to wander, and every shifted material
+        /// has to take its square from the one place that lets it.</summary>
+        [Test]
+        public void ThePatternsSquares_MeetAlongNoStraightLine()
+        {
+            string include = Code(IncludePath);
+            StringAssert.Contains("float2cell=TSA_PatternCell(wp);", Squash(Body(include, "float2 TSA_MatUV(int i, float2 wp)")));
+            Assert.AreEqual(1, Count(include, "/ max\\(_DetailOffsetCellMetres") + Count(include, "= max\\(_DetailOffsetCellMetres"),
+                "only the pattern's own cell reads the square's size");
+            float bend = Metres(include, "TSA_EDGE_BEND_METRES"), bendEvery = Metres(include, "TSA_EDGE_BEND_EVERY");
+            float stone = Metres(include, "TSA_EDGE_STONE_METRES"), stoneEvery = Metres(include, "TSA_EDGE_STONE_EVERY");
+
+            StringAssert.Contains("p=float2(0.8*p.x-0.6*p.y,0.6*p.x+0.8*p.y);", Squash(Body(include, "float2 TSA_PatternCell(float2 wp)")));
+
+            // The cut that was seen, then whole lines across the island, both ways.
+            EdgeRunsStraightForLessThan(0.5f, 192f, -12, 0, false);
+            foreach (float line in new[] { 0f, 64f }) { EdgeRunsStraightForLessThan(1f, line, -96, 96, false); EdgeRunsStraightForLessThan(1f, -line, -96, 96, true); }
+
+            // Texel row by texel row: where the wandering point first passes the line.
+            void EdgeRunsStraightForLessThan(float metres, float line, int from, int to, bool across)
+            {
+                int last = int.MinValue, same = 0, longest = 0, least = int.MaxValue, most = int.MinValue;
+                for (int row = from * 32; row < to * 32; row++)
+                {
+                    float along = row / 32f; int edge = int.MinValue;
+                    for (int step = -80; step <= 80 && edge == int.MinValue; step++)
+                    {
+                        float off = line + step / 32f, x = across ? along : off, y = across ? off : along;
+                        float u = 0.8f * x - 0.6f * y, v = 0.6f * x + 0.8f * y;
+                        float at = off + bend * (Noise(u / bendEvery, v / bendEvery, across ? 71f : 61f) - .5f)
+                            + stone * (Noise(u / stoneEvery, v / stoneEvery, across ? 73f : 67f) - .5f);
+                        if (at >= line) edge = step;
+                    }
+                    Assert.That(edge, Is.GreaterThan(-80), "the edge stays within its reach of " + line + " at " + along);
+                    same = edge == last ? same + 1 : 1; last = edge;
+                    longest = Math.Max(longest, same); least = Math.Min(least, edge); most = Math.Max(most, edge);
+                }
+                string which = (across ? "y = " : "x = ") + line;
+                Assert.That(longest / 32f, Is.LessThan(metres), "metres the edge at " + which + " runs straight");
+                Assert.That((most - least) / 32f, Is.GreaterThan(0.5f), "metres the edge at " + which + " wanders");
+            }
+        }
+
+        private static float Metres(string include, string name)
+        {
+            Match m = Regex.Match(include, name + @"\s*=\s*([0-9]*\.?[0-9]+)");
+            Assert.IsTrue(m.Success, name);
+            return float.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
+        }
+
+        // TSA_Hash21 and TSA_VNoise, statement for statement.
+        private static float Frac(float v) => v - (float)Math.Floor(v);
+
+        private static float Hash(float x, float y)
+        {
+            x = Frac(x * 123.34f); y = Frac(y * 456.21f);
+            float d = x * (x + 45.32f) + y * (y + 45.32f);
+            return Frac((x + d) * (y + d));
+        }
+
+        private static float Noise(float x, float y, float salt)
+        {
+            float ix = (float)Math.Floor(x), iy = (float)Math.Floor(y), u = x - ix, v = y - iy;
+            u = u * u * (3f - 2f * u); v = v * v * (3f - 2f * v); ix += salt * 101.7f; iy += salt * 101.7f;
+            float low = Hash(ix, iy) + (Hash(ix + 1f, iy) - Hash(ix, iy)) * u, high = Hash(ix, iy + 1f) + (Hash(ix + 1f, iy + 1f) - Hash(ix, iy + 1f)) * u;
+            return low + (high - low) * v;
+        }
+
         [Test]
         public void TheWarp_IsDrivenByTheMeander_AndNothingElse()
         {

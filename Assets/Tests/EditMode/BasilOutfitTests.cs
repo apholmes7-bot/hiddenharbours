@@ -60,6 +60,12 @@ namespace HiddenHarbours.Tests.EditMode
             "bowlTake", "dishSet", "dishSetCounter", "dishTake", "eatStanding", "ladleBowl", "washBowl",
         };
 
+        // Only the player works with a long tool in both hands. Held to it by NoVillagerWorksWithThePlayersTools.
+        static readonly string[] PlayerWorkStates =
+        {
+            "axeReady", "axeSwing", "barLoose", "barReady", "scytheMow", "scytheReady", "shoveOn", "shoveSquare",
+        };
+
         static NpcDef Npc(string asset)
         {
             var npc = AssetDatabase.LoadAssetAtPath<NpcDef>($"{Npcs}/{asset}.asset");
@@ -208,6 +214,19 @@ namespace HiddenHarbours.Tests.EditMode
                         | BindingFlags.NonPublic | BindingFlags.DeclaredOnly).Any(f => f.FieldType == typeof(RiderPose))).Select(t => t.FullName).ToArray(),
                 "another body rides: its skin may need the rider's clips");
             AssertOnlyThePlayerDoes(PlayerRideStates, "PlayerDrivePresenter");
+        }
+
+        /// <summary>As above, for the work with the axe, the bar, the scythe and the shoulder.</summary>
+        [Test]
+        public void NoVillagerWorksWithThePlayersTools()
+        {
+            WorkMoveDef[] moves = AssetDatabase.FindAssets("t:WorkMoveDef").Select(g => AssetDatabase.LoadAssetAtPath<WorkMoveDef>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            CollectionAssert.AreEquivalent(PlayerWorkStates, moves.SelectMany(m => new[] { m.ReadyClip, m.LoopClip }).Distinct(), "the work movements have changed");
+            CollectionAssert.AreEqual(new[] { "HiddenHarbours.Player.PlayerWorkActs" },
+                TypeCache.GetTypesDerivedFrom<IWorkFigure>().Where(t => !t.FullName.Contains(".Tests.")).Select(t => t.FullName).ToArray(),
+                "another body works with the long tools: its skin may need the movements");
+            foreach (var (npc, activity) in CharacterSkinAssetBaker.RoutineActivities())
+                CollectionAssert.IsEmpty(ActivityClips(activity).Intersect(PlayerWorkStates), $"{npc.Id} / {activity.Id} works with the player's tools");
         }
 
         /// <summary>As above, for serving at a cafe. Its service moves two bodies, the player's and the one who stands at its
@@ -372,6 +391,7 @@ namespace HiddenHarbours.Tests.EditMode
                                                        && Array.IndexOf(PlayerReachStates, s) < 0
                                                        && Array.IndexOf(PlayerBackStates, s) < 0
                                                        && Array.IndexOf(CafeServingStates, s) < 0
+                                                       && Array.IndexOf(PlayerWorkStates, s) < 0
                                                        && Array.IndexOf(PlayerRideStates, s) < 0 && !idles.Contains(s)).ToList();
                 CollectionAssert.IsEmpty(unexpected,
                     $"Basil's skin drops states {name} draws: {string.Join(", ", unexpected)}");

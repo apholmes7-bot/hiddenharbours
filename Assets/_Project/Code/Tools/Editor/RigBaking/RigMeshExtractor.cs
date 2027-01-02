@@ -1670,6 +1670,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 if (symbol == "BIAS") return "MATS.ts_spoon.bias-MATS.ts_spoon.lo";
                 file = "tavernProps.js";
             }
+            if (file == "yardTools.js") file = "tavernProps.js";   // the same contract, painted by the same rig 13
             return Reconstructions.TryGetValue(file, out var bySymbol)
                    && bySymbol.TryGetValue(symbol, out string expr)
                 ? expr.Replace(ViewOptionsToken,

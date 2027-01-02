@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d0842eed544007f73b7c64ba741e6f8, type: 3}
+  m_Name: RundownLot
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.OwnLotDef
+  Id: ownlot.rundown
+  Cols: 12
+  Rows: 10
+  Start:
+  - Piece: {fileID: 11400000, guid: d580dac220d9c4041be6bf69f7fdec11, type: 2}
+    Col: 1
+    Row: 0
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 5ec0874e3ef0df340778ab4aa500dea4, type: 2}
+    Col: 6
+    Row: 3
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: a0fefc5d3f4339f631c6e73f81cd476f, type: 2}
+    Col: 7
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 84477fe9a39d564e77444c38baf66d9e, type: 2}
+    Col: 8
+    Row: 1
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 1acc4df98b72a420ecfdf7713274993e, type: 2}
+    Col: 9
+    Row: 9
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: fe94d132fe01e8a439e4a9e383af05b4, type: 2}
+    Col: 0
+    Row: 5
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 0332d97672fdc1b4b94f8fb3f3e8451f, type: 2}
+    Col: 11
+    Row: 9
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: cd15314761d0de14fbe6bf1d7d76a80a, type: 2}
+    Col: 9
+    Row: 0
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 20227d3f1a44aca4abadee50c947b6e8, type: 2}
+    Col: 9
+    Row: 4
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 20227d3f1a44aca4abadee50c947b6e8, type: 2}
+    Col: 0
+    Row: 7
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 9eb707526d158c14d84356f64763233e, type: 2}
+    Col: 10
+    Row: 7
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 9eb707526d158c14d84356f64763233e, type: 2}
+    Col: 1
+    Row: 4
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 5ee593f2a3a94df4faa41ae220ece1c8, type: 2}
+    Col: 7
+    Row: 7
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 77520d8c78c185e45a51c26f5be1aa5c, type: 2}
+    Col: 6
+    Row: 5
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 2ef11a7b49b34c24d8f4f42f21a70b98, type: 2}
+    Col: 6
+    Row: 9
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 2ef11a7b49b34c24d8f4f42f21a70b98, type: 2}
+    Col: 1
+    Row: 9
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: a7e546fab956d5d46b6030fe5f2c1329, type: 2}
+    Col: 5
+    Row: 7
+    Facing: 0
+  - Piece: {fileID: 11400000, guid: 5a8ebf07f634e6048a03ad374bdbabcb, type: 2}
+    Col: 8
+    Row: 3
+    Facing: 0
+  DoorMarks:
+  - {x: 3, y: 2}
+  - {x: 4, y: 2}
+  - {x: 3, y: 3}
+  Nail: {x: 5, y: 1}
+  Doorstep: {x: 3, y: 2}
+  DoorReach: 0
+  GrassNights: 020000000400000006000000090000000d000000
+  Trodden:
+  - {x: 3, y: 2}
+  - {x: 3, y: 3}
+  - {x: 3, y: 4}
+  - {x: 4, y: 5}
+  - {x: 4, y: 6}
+  - {x: 4, y: 7}
+  - {x: 4, y: 8}
+  - {x: 4, y: 9}
+  HayArmful: 6
+  StepMs: 50
+  ReachSquares: 1
+  HoldSeconds: 0.2
+  Tote: {fileID: 11400000, guid: 4507cafd1073fb144de74912a4883b67, type: 2}
+  SecondsAnHour: 15
+  WakeHour: 6
+  LateHour: 22
+  FoggyNights: 01000000
+  DaysShown: 3
+  StrokesADay: 60
+  StrokeSeconds: 0.5
+  Armful: 4
+  FirstBoards: 7
+  FirstCoins: 8
+  FishEachMorning: 4
+  DryEnough: 2
+  ClearNightDries: 2
+  FoggyNightDries: 1
+  NightsToGrow: 3
+  BunchesABed: 3
+  Crops: 0f0000001000000011000000
+  Prices:
+  - Goods: 1
+    Coins: 1
+  - Goods: 2
+    Coins: 2
+  - Goods: 3
+    Coins: 3
+  - Goods: 4
+    Coins: 1
+  - Goods: 15
+    Coins: 2
+  - Goods: 16
+    Coins: 2
+  - Goods: 17
+    Coins: 3
+  - Goods: 18
+    Coins: 1
+  - Goods: 19
+    Coins: 6
+  PricePercents: 4b0000006400000096000000
+  FirstPrice: 1
+  Neighbours:
+  - Name: first
+    Coat: {r: 0.35, g: 0.45, b: 0.62, a: 1}
+    Hour: 9
+    PaysPercent: 100
+    Most: 3
+    Wants: 04000000030000000f0000001000000012000000
+  - Name: second
+    Coat: {r: 0.62, g: 0.33, b: 0.3, a: 1}
+    Hour: 13
+    PaysPercent: 150
+    Most: 4
+    Wants: 0300000013000000110000000f00000004000000
+  - Name: third
+    Coat: {r: 0.4, g: 0.5, b: 0.36, a: 1}
+    Hour: 17
+    PaysPercent: 75
+    Most: 4
+    Wants: 02000000120000001000000004000000010000000300000011000000
+  StopHours: 0.33
+  ToSetDown:
+  - {fileID: 11400000, guid: 6151c81c9904730209fdbe579493b3c3, type: 2}
+  - {fileID: 11400000, guid: d8068ce4df08e7246983d764537306e9, type: 2}
+  - {fileID: 11400000, guid: a02e6a037da24d71db8c04bbb26c0002, type: 2}
+  - {fileID: 11400000, guid: 59e514591dc0e414bb8441f37af34365, type: 2}
+  - {fileID: 11400000, guid: 51922ca498ee7274c827324160a1969a, type: 2}
+  - {fileID: 11400000, guid: 60f89a75ecb723e4c872229870648aac, type: 2}
+  - {fileID: 11400000, guid: 049d85ed75fdab64e868c1a13b0b6299, type: 2}
+  - {fileID: 11400000, guid: d35431cff0ec73b46b5f799c0af91aec, type: 2}
+  - {fileID: 11400000, guid: 9b8c73afc8cb261468b422c68aae2dff, type: 2}
+  - {fileID: 11400000, guid: b80455c97e9b60742814f8f25cadb043, type: 2}

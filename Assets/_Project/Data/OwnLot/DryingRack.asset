@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: DryingRack
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.drying_rack
+  Kind: 7
+  Name: Drying rack
+  Length: 3
+  Depth: 1
+  Fixed: 0
+  CostBoards: 3
+  CostCoins: 0
+  Strokes: 0
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 8
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 1
+      Side: 1
+      AnyOf: 0
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+  CarriedAs: 0
+  CarriedCount: 1
+  Barred: 0
+  Rolls: 0
+  BlocksIn: 7
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: empty
+      Cells:
+      - {fileID: 8115363414815298539, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      - {fileID: -6105582049130126150, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      - {fileID: 1388437646564432342, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      - {fileID: -2641153718556426277, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      - {fileID: -1363278545243289858, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      - {fileID: 58337536480236043, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      - {fileID: -2947011402474583585, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      - {fileID: -263497819573314825, guid: 87517a08adf44034f87fc5f2c68b23b2, type: 3}
+      Shines: {fileID: 0}
+    - Name: fresh
+      Cells:
+      - {fileID: -1417225106472098832, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      - {fileID: 2863424232398230307, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      - {fileID: 2858398550097135318, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      - {fileID: -9102029493496357393, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      - {fileID: -465008949543583004, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      - {fileID: 718493697070110098, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      - {fileID: 7745543122551362571, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      - {fileID: -3050510860690554438, guid: d25125315d4bf6547be4c8526271748a, type: 3}
+      Shines: {fileID: 0}
+    - Name: half
+      Cells:
+      - {fileID: -7901110237259794633, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      - {fileID: 5256429092134145987, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      - {fileID: -4332129832652885125, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      - {fileID: 3199459362732540428, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      - {fileID: 7573114023362385880, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      - {fileID: 3166008746596535167, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      - {fileID: 5921463629875892916, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      - {fileID: -3943955420410594243, guid: bae9ffccb0779e0429160d5b29f2f07d, type: 3}
+      Shines: {fileID: 0}
+    - Name: dry
+      Cells:
+      - {fileID: 5500260343566367550, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      - {fileID: 671365190454378815, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      - {fileID: 3680358486550308339, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      - {fileID: 5088729788557868289, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      - {fileID: 5123799512279143768, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      - {fileID: 8580817402168446213, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      - {fileID: -8514822443452357005, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      - {fileID: 4730940801461750923, guid: 9e7a687d4b8886348ace354bfa660626, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

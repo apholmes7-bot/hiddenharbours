@@ -73,6 +73,7 @@ When you add an ADR, add its row here in the same PR.
 | 0070 | [Save v33: parked road vehicles and pallet support](0070-save-v33-road-pallets.md) | **Accepted** (director approval 2026-12-20) |
 | 0071 | [Save v35: things set down ashore](0071-save-v35-things-set-down-ashore.md) | **Accepted** (owner 2026-12-25) |
 | 0072 | [Save v36: where the player's boats lie](0072-save-v36-where-the-boats-lie.md) | **Proposed** |
+| 0073 | [Save v37: grounds the player lays out](0073-save-v37-grounds-the-player-lays-out.md) | **Proposed** (the lot's part before the demo; accepted by merging) |
 
 **Conventions.** `Proposed` = awaiting the named decider; `Accepted` = ratified (by the owner where
 the ADR says so, otherwise by `lead-architect` on merge); `Implemented` = accepted and the code

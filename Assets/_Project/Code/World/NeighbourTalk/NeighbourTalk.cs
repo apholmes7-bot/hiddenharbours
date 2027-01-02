@@ -60,8 +60,13 @@ namespace HiddenHarbours.World
             SaveNumbers.Set(_save, SaveNumberKeys.Said(player, lineId), day);
         }
 
-        public bool MaySay(string player, in NeighbourLine line, int day)
-            => !LastSaid(player, line.Id, out int last) || (line.AgainAfterDays > 0 && day - last >= line.AgainAfterDays);
+        /// <summary><paramref name="smallTalkAfterDays"/>: when small talk without a number of its own comes back.</summary>
+        public bool MaySay(string player, in NeighbourLine line, int day, int smallTalkAfterDays)
+        {
+            if (!LastSaid(player, line.Id, out int last)) return true;
+            int again = line.AgainAfterDays > 0 ? line.AgainAfterDays : line.SmallTalk ? smallTalkAfterDays : 0;
+            return again > 0 && day - last >= again;
+        }
 
         bool LastSaid(string player, string lineId, out int day)
         {
@@ -211,7 +216,7 @@ namespace HiddenHarbours.World
             for (int i = 0; i < who.Lines.Length; i++)
             {
                 NeighbourLine line = who.Lines[i];
-                if (memory != null && !memory.MaySay(him.PlayerKey, line, moment.Day)) continue;
+                if (memory != null && !memory.MaySay(him.PlayerKey, line, moment.Day, settings.SmallTalkAgainAfterDays)) continue;
 
                 NeighbourRank rank = RankOf(line);
                 int asks = AsksOf(line);

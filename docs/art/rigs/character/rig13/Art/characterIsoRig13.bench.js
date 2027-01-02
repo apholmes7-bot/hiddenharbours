@@ -1,0 +1,73 @@
+/* characterIsoRig13.bench.js: the carpenter's movements. Metres, the figure's own frame: +x right, +y ahead, +z up, feet on the ground.
+     hammerOn, hammerStand        a hammer in the right hand, the left on the stud: one blow a loop, into a nail straight ahead (NAIL.up)
+     kneelOn, hammerKneel         down on the right knee: one blow a loop, into a nail in a frame lying on its blocks (NAIL.low)
+     planeOn, planeStroke         the long plane, right hand behind and left in front, pushed from right to left along a bench
+     dinnerOn, dinnerEat          sitting (sitIdle's seat, 0.44 m): a tin on the knee, bread to the mouth
+   Every On goes from idle f0 (dinnerOn from sitIdle f0) to the loop's frame 0; read backwards it is the way out.
+   LOAD ORDER: after .mill, before .poses. */
+(function (root) {
+  'use strict';
+  const C = root.CharacterIso13;
+  if (!C || !C.MILL) throw new Error('characterIsoRig13.bench.js: load characterIsoRig13.mill.js first');
+  if (C.BENCH) return;
+  const X = C.LIFE.lib, { clip, add, sub, mul, lerp, lerp3, clamp01, sm, G, SIDES, cp, base, copy, mix, toward, mouth, step, face, mat3, A3, TAU } = X, { near, low, lib: Q } = C.YARD, { at, EASE, clean, stand, bow, on, ramp } = Q;
+  const put = (I, ...a) => { if (I.pins.life) return Q.put(I, ...a); (I.later = I.later || []).push(a); }, done = (I, o) => { const w = I.later || []; delete I.later; Q.done(I, o); for (const a of w) Q.put(I, ...a); };
+  const I3 = () => mat3.I(), D2 = Math.PI / 180, reach = (J, W) => Object.assign(cp(J), { arms: cp(W.arms) }), one = (n, o, f) => clip(n, Object.assign({ group: 'yard', bodies: 'every body', mount: 'load' }, o), f);
+  const stepTo = (I, K, A, B, t, w, o) => { I.plant = {}; for (const s of SIDES) { const f = clamp01((t - w[s][0]) / (w[s][1] - w[s][0])); I.legs[s] = step(A.legs[s], B.legs[s], f, K, Object.assign({ lift: 0.04, pitch: 6 }, o)); I.plant[s] = f <= 0 || f >= 1; } };
+
+  /* ================= the hammer ================= */
+  /* its frame: the grip at the origin, the head up at HEAD, the face ahead. deg: how far it is laid over from upright, away from the figure */
+  const HEAD = [0, 0.075, 0.24], hamR = (deg) => { const a = deg * D2, c = Math.cos(a), n = Math.sin(a); return [1, 0, 0, 0, c, n, 0, -n, c]; };
+  const EL = { L: [-0.8, -0.3, -0.5], R: [0.70, -0.15, -0.75] };
+  /* NAIL.up: in a stud's near face; NAIL.low: in the upper side of a frame on its blocks. hold: where the left hand has the wood */
+  const NAIL = { frames: 22, ms: 50, top: 7, hit: 16, rest: 0.5, up: { p: [0.07, 0.56, 1.06], hold: [-0.10, 0.54, 1.02], deg: 0, back: -50, lift: [0.26, -0.34, 0.70] }, low: { p: [0.06, 0.52, 0.36], hold: [-0.13, 0.50, 0.375], deg: 90, back: -40, lift: [0.28, 0.02, 0.74], out: [0.05, 0.17] } };
+  const nailOf = (K, S) => { const d = low(K) && S === NAIL.up ? 0.22 : 0; return Object.assign({}, S, { p: sub(S.p, [0, 0, d]), hold: sub(S.hold, [0, 0, d]) }); };
+  /* w: 0 on the nail, 1 drawn right back. The hand leads, the head follows it round */
+  function ham(K, S, w) { const N = nailOf(K, S), deg = lerp(N.deg, N.back, Math.pow(w, 0.85)), R = hamR(deg), hit = sub(N.p, A3(hamR(N.deg), HEAD)), k = K.D.shZ / 1.42, l = mul(N.lift, k), p = add(hit, mul(l, w)); const o = Math.sin(Math.PI * w) * k; p[2] += 0.05 * o; if (N.out) { p[0] += N.out[0] * o; p[1] += N.out[1] * o; } return { p, R }; }
+  /* a loop: up from the nail, a stop at the top, down fast, and the head rests on the nail for a frame */
+  const rise = (k) => k <= 0 ? NAIL.rest : k <= NAIL.top ? lerp(NAIL.rest, 1, sm(k / NAIL.top)) : k <= NAIL.hit ? 1 - Math.pow((k - NAIL.top) / (NAIL.hit - NAIL.top), 1.25) : k <= NAIL.hit + 1 ? 0 : NAIL.rest * sm((k - NAIL.hit - 1) / (NAIL.frames - NAIL.hit - 1));
+  function upright(K, q, w) { const l = K.k.l, J = stand(K); J.legs.L = { p: [J.legs.L.p[0] - 0.02 * l, J.legs.L.p[1] + 0.12 * l, K.D.ankle], yaw: -10, pitch: 0 }; J.legs.R = { p: [J.legs.R.p[0] + 0.05 * l, J.legs.R.p[1] - 0.12 * l, K.D.ankle], yaw: 24, pitch: 0 }; J.pelvis.p[1] += -0.02 + 0.10 * q + 0.03 * (1 - w); J.pelvis.p[2] -= (0.03 + 0.03 * q) * l; bow(J, 2 + 24 * q + 7 * (1 - w), 0.5); J.chest.yaw = 9 * w; J.spine.yaw = 4 * w; J.head.yaw = -9 * w; J.neck.yaw = -4 * w; face(J, 'open', w > 0.5 ? 'knit' : 'flat', 'flat'); return J; }
+  /* down on the right knee, the left foot flat ahead */
+  function knelt(K, q, w) { const D = K.D, l = K.k.l, J = stand(K); J.pelvis.p[1] += -0.05 + 0.10 * q + 0.02 * (1 - w); J.pelvis.p[2] = D.thigh * 0.97 + 0.065 * l; J.pelvis.pitch = 6 + 10 * q; const y = J.pelvis.p[1];
+    J.legs.L = { p: [-D.hipX - 0.07 * l, y + D.thigh * 0.80, D.ankle], yaw: -10, pitch: 0 }; J.legs.R = { p: [D.hipX + 0.045 * l, y - D.shin * 0.90, D.ankle + 0.055 * l], yaw: 4, pitch: 52 }; bow(J, 14 + 34 * q + 6 * (1 - w), 0.5); J.chest.yaw = 8 * w; J.head.yaw = -8 * w; face(J, 'open', w > 0.5 ? 'knit' : 'flat', 'flat'); return J; }
+  const HAM = { up: { S: NAIL.up, pose: upright, piece: 'studs', key: 'hamUp' }, low: { S: NAIL.low, pose: knelt, piece: 'frameLow', key: 'hamLow' } };
+  const hamQ = (K, H) => { const N = nailOf(K, H.S); return near(K, H.key, (q) => ({ q }), [0, 0.35, 0.7, 1].map((w) => ({ of: (o) => H.pose(K, o.q, w), L: N.hold, R: ham(K, H.S, w).p })), 0.965); };
+  const wood = (I, K, H) => { const N = nailOf(K, H.S); put(I, H.piece, { p: [0, N.p[1], N.p[2]], R: I3() }, null); const L = I.pins.life; if (L && H === HAM.up) L.props.find((p) => p.piece === 'studs').h = N.p[2]; };
+  const blow = (I, K, H, w) => { const J = H.pose(K, hamQ(K, H), w), T = ham(K, H.S, w); copy(I, J); clean(I); I.plant = { L: true, R: true }; on(I, K, 'L', H.piece, nailOf(K, H.S).hold, EL.L); on(I, K, 'R', 'hammer', T.p, EL.R); return T; };
+  const strike = (name, H) => one(name, { frames: NAIL.frames, ms: NAIL.ms, contact: 'frame ' + NAIL.hit + ', the head on the nail' }, (t, u, I, K) => { const k = u * NAIL.frames, w = rise(k), T = blow(I, K, H, w); if (Math.abs(k - NAIL.hit) < 1.01) face(I, 'half', 'knit', 'flat'); done(I, { phase: k <= NAIL.top ? 'up' : k < NAIL.hit ? 'down' : k <= NAIL.hit + 1 ? 'strikes' : 'off it' }); wood(I, K, H); put(I, 'hammer', T, 'R'); });
+  strike('hammerStand', HAM.up); strike('hammerKneel', HAM.low);
+  /* the hammer hangs at the right hip, head up: `take` frames to it, then up into the loop */
+  const belt = (K) => ({ p: [K.D.hipX + 0.105, 0.10, K.D.hipZ + 0.01], R: hamR(0) });
+  function toHammer(name, H, n, take, feet) { const from = H === HAM.up ? 1 : 2; one(name, { frames: n, ms: 80, oneShot: true, ends: ['idle f0', (H === HAM.up ? 'hammerStand' : 'hammerKneel') + ' f0'], contact: 'frame ' + take + ', the hammer is in the hand' }, (t, u, I, K) => { const k = t * (n - 1), Z = stand(K), W = rise(0), J = H.pose(K, hamQ(K, H), W), B = belt(K), E = ham(K, H.S, W), N = nailOf(K, H.S); if (t >= 1) { const T = blow(I, K, H, W); done(I, { phase: 'ready' }); wood(I, K, H); put(I, 'hammer', T, 'R'); return; }
+      const g = ramp(clamp01((k - from) / (n - 2 - from)), 0.35); mix(I, Z, reach(J, Z), g, K); stepTo(I, K, Z, J, k, feet, { lift: H === HAM.up ? 0.04 : 0.05, pitch: 10 });
+      const q = clamp01((k - take) / (n - 1 - take)), e = sm(q), has = k >= take - 1e-6, T = { p: lerp3(B.p, E.p, e), R: hamR(lerp(0, lerp(H.S.deg, H.S.back, Math.pow(W, 0.85)), e)) }; T.p[1] += 0.10 * Math.sin(Math.PI * q); if (H === HAM.low) T.p[2] += (I.pelvis.p[2] - Z.pelvis.p[2]) * (1 - e);
+      if (has) on(I, K, 'R', 'hammer', T.p, EL.R); else toward(I, K, 'R', Z.arms.R, T.p, sm(k / take), EL.R); const lq = clamp01((k - (n - 10)) / 9); if (lq >= 1) on(I, K, 'L', H.piece, N.hold, EL.L); else toward(I, K, 'L', Z.arms.L, N.hold, ramp(lq, 0.3), EL.L); if (!has) delete I.want; else if (lq < 1 && I.want) delete I.want.L;
+      if (t <= 0) { I.arms = cp(Z.arms); I.face = cp(Z.face); I.legs = cp(Z.legs); I.pelvis = cp(Z.pelvis); } done(I, { phase: has ? 'brings it up' : 'to the hammer' }); wood(I, K, H); put(I, 'hammer', T, has ? 'R' : null); }); }
+  toHammer('hammerOn', HAM.up, 15, 4, { L: [1, 6], R: [6, 11.5] }); toHammer('kneelOn', HAM.low, 20, 4, { L: [1, 7], R: [7, 14] });
+
+  /* ================= the long plane ================= */
+  /* the plane's frame: the middle of its sole at the origin, its nose along -x. It lies on the board: PLANE.y ahead, PLANE.z up; it goes from +from to -to */
+  const PLANE = { frames: 16, ms: 75, push: 9, y: 0.40, z: 0.845, low: 0.70, from: 0.20, to: -0.26, rear: [0.13, 0, 0.125], front: [-0.125, 0, 0.105], on: 14 };
+  const pz = (K) => low(K) ? PLANE.low : PLANE.z, PE = { L: [-0.75, -0.6, -0.1], R: [0.75, -0.65, 0.1] };
+  const run = (u) => { const a = PLANE.push / PLANE.frames; if (u <= a) return { x: lerp(PLANE.from, PLANE.to, ramp(u / a, 0.3)), up: 0, cut: u / a }; const q = (u - a) / (1 - a); return { x: lerp(PLANE.to, PLANE.from, sm(q)), up: 0.055 * Math.sin(Math.PI * q), cut: 0 }; };
+  const planeT = (K, r) => ({ p: [r.x, PLANE.y, pz(K) + r.up], R: I3() });
+  function planing(K, q, x) { const l = K.k.l, J = stand(K), w = (x - (PLANE.from + PLANE.to) / 2) / ((PLANE.from - PLANE.to) / 2); J.legs.L = { p: [J.legs.L.p[0] - 0.15 * l, J.legs.L.p[1] + 0.03 * l, K.D.ankle], yaw: -34, pitch: 0 }; J.legs.R = { p: [J.legs.R.p[0] + 0.13 * l, J.legs.R.p[1] - 0.03 * l, K.D.ankle], yaw: 14, pitch: 0 }; J.pelvis.p[0] += 0.075 * w * l - 0.02; J.pelvis.p[1] += -0.05 + 0.04 * q; J.pelvis.p[2] -= (0.06 + 0.05 * q + 0.01 * (1 - w)) * l; J.pelvis.pitch = 5 + 6 * q; J.pelvis.yaw = 5 * w; bow(J, 16 + 34 * q, 0.5); J.chest.yaw = 9 * w; J.head.yaw = -6 * w; face(J, 'open', 'flat', 'flat'); return J; }
+  const planeQ = (K) => near(K, 'plane', (q) => ({ q }), [PLANE.from, 0, PLANE.to].map((x) => { const T = planeT(K, { x, up: 0 }); return { of: (o) => planing(K, o.q, x), L: at(T, PLANE.front), R: at(T, PLANE.rear) }; }), 0.95);
+  const board = (I, K) => put(I, 'benchTop', { p: [0, PLANE.y, pz(K)], R: I3() }, null);
+  one('planeStroke', { frames: PLANE.frames, ms: PLANE.ms, contact: 'frame ' + PLANE.push + ', the shaving comes away' }, (t, u, I, K) => { const r = run(u), J = planing(K, planeQ(K), r.x), T = planeT(K, r); copy(I, J); clean(I); I.plant = { L: true, R: true }; on(I, K, 'L', 'plane', at(T, PLANE.front), PE.L); on(I, K, 'R', 'plane', at(T, PLANE.rear), PE.R); if (r.cut > 0.1) face(I, 'open', 'knit', 'flat'); done(I, { phase: u * PLANE.frames > PLANE.push ? 'back' : 'cuts' }); board(I, K); put(I, 'plane', T, 'both'); I.pins.life.props.find((p) => p.piece === 'plane').cut = +r.cut.toFixed(3); });
+  one('planeOn', { frames: PLANE.on, ms: 80, oneShot: true, ends: ['idle f0', 'planeStroke f0'], contact: 'frame 9, both hands on the plane' }, (t, u, I, K) => { const k = t * (PLANE.on - 1), a = 9, Z = stand(K), r = run(0), J = planing(K, planeQ(K), r.x), T = planeT(K, r), g = { L: at(T, PLANE.front), R: at(T, PLANE.rear) }; if (t >= 1) { copy(I, J); clean(I); } else mix(I, Z, reach(J, Z), ramp(t, 0.4), K); stepTo(I, K, Z, J, k, { R: [0.5, 5.5], L: [5.5, 10.5] }); for (const s of SIDES) if (k >= a - 1e-6) on(I, K, s, 'plane', g[s], PE[s]); else toward(I, K, s, Z.arms[s], g[s], ramp(k / a, 0.35), PE[s]); if (k < a - 1e-6) delete I.want; if (t <= 0) { I.arms = cp(Z.arms); I.face = cp(Z.face); } done(I, { phase: k < a ? 'to the plane' : 'hands on' }); board(I, K); put(I, 'plane', T, k >= a - 1e-6 ? 'both' : null); });
+
+  /* ================= dinner on the plank pile ================= */
+  const EAT = { frames: 46, ms: 110, on: 12, take: 6 }, seat = (K) => clean(base(K, 'sitIdle', 0)), seatPin = (I, K) => { const p = base(K, 'sitIdle', 0).pins; I.pins = p.seat ? { seat: p.seat } : {}; };
+  const thigh = (K, s) => { const D = K.D, J = seat(K); return [G(s) * D.hipX * 1.15, J.pelvis.p[1] + D.thigh * 0.72, 0.44 + 0.135 * K.k.l]; }, ELB = { L: [-0.85, -0.5, -0.3], R: [0.85, -0.45, -0.45] }, RIM = [-0.075, 0, 0.035];
+  const bite = (u) => { const f = u * EAT.frames, h = (a, b, c, d) => f <= a || f >= d ? 0 : f < b ? ramp((f - a) / (b - a), 0.35) : f <= c ? 1 : 1 - ramp((f - c) / (d - c), 0.35); return Math.max(h(0, 11, 12, 23), h(23, 34, 35, 46)); };
+  function eating(I, K, u) { const w = bite(u), f = u * EAT.frames, chew = (f > 12 && f < 22) || f > 34; copy(I, seat(K)); clean(I); bow(I, 7 - 3 * w, 0.2); I.head.pitch += 5 * (1 - w) + (chew ? 1.6 * Math.sin(f * Math.PI * 0.6) * Math.min(1, EAT.frames - f) : 0); face(I, w > 0.95 ? 'half' : 'open', 'flat', w > 0.75 ? 'open' : 'flat');
+    const b = lerp3(add(thigh(K, 'R'), [-0.03, 0.03, 0.055]), add(mouth(I, K), [0.015, 0.075, -0.035]), w); b[1] += 0.05 * Math.sin(Math.PI * w); return { tin: add(thigh(K, 'L'), [0, 0.02, 0]), b, tip: 55 * w, left: f < 11.5 ? 0 : f < 34.5 ? 1 : 2 }; }
+  const things = (I, e, held) => { const a = e.tip * D2, c = Math.cos(a), n = Math.sin(a); put(I, 'dinnerTin', { p: e.tin, R: I3() }, held ? 'L' : null); put(I, 'bread', { p: e.b, R: [1, 0, 0, 0, c, n, 0, -n, c] }, held ? 'R' : null); I.pins.life.props.find((q) => q.piece === 'bread').bites = e.left; };
+  const holds = (I, K, e) => { on(I, K, 'L', 'dinnerTin', add(e.tin, RIM), ELB.L); on(I, K, 'R', 'bread', e.b, ELB.R); };
+  one('dinnerEat', { frames: EAT.frames, ms: EAT.ms, mount: 'seat', contact: 'frames 12 and 35, a bite' }, (t, u, I, K) => { const e = eating(I, K, u); holds(I, K, e); I.plant = { L: true, R: true }; seatPin(I, K); done(I, { phase: bite(u) > 0.5 ? 'bites' : 'chews' }); things(I, e, true); });
+  /* the tin and the bread come up from beside the figure */
+  one('dinnerOn', { frames: EAT.on, ms: 90, oneShot: true, mount: 'seat', ends: ['sitIdle f0', 'dinnerEat f0'], contact: 'frame ' + EAT.take + ', the tin and the bread are in the hands' }, (t, u, I, K) => { const Z = seat(K), e = eating(I, K, 0), J = cp(I), k = t * (EAT.on - 1), a = EAT.take, has = k >= a - 1e-6, q = sm(has ? (k - a) / (EAT.on - 1 - a) : k / a), T0 = add(thigh(K, 'L'), [-0.16, -0.14, 0.02]), B0 = add(thigh(K, 'R'), [0.18, -0.14, 0.02]), h = has ? 0.06 * Math.sin(Math.PI * q) : 0, r = has ? q : 0, e2 = { tin: add(lerp3(T0, e.tin, r), [0, 0, h]), b: add(lerp3(B0, e.b, r), [0, 0, h]), tip: 0, left: 0 };
+    if (t < 1) { mix(I, Z, reach(J, Z), sm(t), K); I.legs = cp(Z.legs); } if (has) holds(I, K, e2); else { toward(I, K, 'L', Z.arms.L, add(e2.tin, RIM), q, ELB.L); toward(I, K, 'R', Z.arms.R, e2.b, q, ELB.R); delete I.want; } if (t <= 0) { copy(I, Z); clean(I); } I.plant = { L: true, R: true }; seatPin(I, K); done(I, { phase: has ? 'on to the knee' : 'reaches for it' }); things(I, e2, has); });
+  C.BENCH = { VERSION: '1.0.0', NAIL, HEAD, PLANE, EAT, RIM, names: () => ['hammerOn', 'hammerStand', 'kneelOn', 'hammerKneel', 'planeOn', 'planeStroke', 'dinnerOn', 'dinnerEat'] };
+})(typeof globalThis !== 'undefined' ? globalThis : window);

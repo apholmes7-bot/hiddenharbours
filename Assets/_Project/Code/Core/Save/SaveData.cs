@@ -651,6 +651,13 @@ namespace HiddenHarbours.Core
         /// <summary>v36. Small numbers under registered keys (<see cref="SaveNumbers"/>, <see cref="SaveNumberKeys"/>). No
         /// row means what the game did before that number was kept. A key this build does not know stays.</summary>
         public List<SaveNumberDto> Numbers = new();
+
+        /// <summary>v37. The grounds the player has laid out (<see cref="PlacedGroundRows"/>). No line means a ground is
+        /// as it was first found.</summary>
+        public List<PlacedGroundDto> PlacedGrounds = new();
+
+        /// <summary>v37. What stands on them.</summary>
+        public List<PlacedThingDto> PlacedThings = new();
     }
 
     /// <summary>

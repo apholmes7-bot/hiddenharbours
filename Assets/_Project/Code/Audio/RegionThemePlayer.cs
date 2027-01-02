@@ -26,21 +26,19 @@ namespace HiddenHarbours.Audio
         /// <summary>End at audio-clock time <paramref name="dspTime"/>, sample-accurately.</summary>
         void SetScheduledEndTime(double dspTime);
         void Stop();
-        /// <summary>How the last scheduled start went, asked at audio-clock time <paramref name="dspNow"/>. A start
-        /// reaches the sound device only when its frame ends, so a frame longer than the lead misses it.</summary>
+        /// <summary>How the last scheduled start went, asked at audio-clock time <paramref name="dspNow"/>, once a
+        /// frame from the frame after it was scheduled. A start reaches the sound device only when its frame ends, so
+        /// a frame longer than the lead misses it.</summary>
         VoiceStart StartedOnTime(double dspNow);
     }
 
     /// <summary>An <see cref="AudioSource"/> as a theme voice: looping, 2D, not playing on awake.</summary>
     public sealed class AudioSourceThemeVoice : IThemeVoice
     {
-        // The audio clock and a source's position both move a device buffer at a time, so they can read up to one
-        // buffer apart when they agree. A numeric tolerance, not a tunable.
-        private const double BuffersApart = 1.5;
-
         private readonly AudioSource _source;
         private int _startSample;
         private double _startDsp;
+        private bool _handedOver;   // a later frame began before the start was due: the sound device had it in time
 
         public AudioSourceThemeVoice(AudioSource source)
         {
@@ -57,6 +55,7 @@ namespace HiddenHarbours.Audio
         public void PlayScheduled(double dspTime)
         {
             _startDsp = dspTime;
+            _handedOver = false;
             _source.PlayScheduled(dspTime);
         }
 
@@ -64,18 +63,17 @@ namespace HiddenHarbours.Audio
         {
             AudioClip clip = _source.clip;
             double due = dspNow - _startDsp;
-            if (clip == null || clip.samples <= 0 || due <= 0d) return VoiceStart.Waiting;
+            if (clip == null || clip.samples <= 0) return VoiceStart.Waiting;
             AudioSettings.GetDSPBufferSize(out int buffer, out _);
-            double slack = BuffersApart * buffer / AudioSettings.outputSampleRate;
-            if (!_source.isPlaying) return due > slack ? VoiceStart.Late : VoiceStart.Waiting;
+            double bufferSeconds = buffer / (double)AudioSettings.outputSampleRate;
+            if (due < -bufferSeconds) _handedOver = true;
 
             // Behind (+) or ahead (-) of where it should be, the short way round the loop.
             int at = _source.timeSamples;
             double loop = clip.samples / (double)clip.frequency;
             double behind = due - (at - _startSample) / (double)clip.frequency;
             behind -= loop * System.Math.Round(behind / loop);
-            if (behind > slack) return VoiceStart.Late;
-            return at != _startSample && behind >= -slack ? VoiceStart.OnTime : VoiceStart.Waiting;
+            return RegionThemeLogic.JudgeStart(due, _source.isPlaying, at != _startSample, behind, _handedOver, bufferSeconds);
         }
 
         public void SetScheduledEndTime(double dspTime) => _source.SetScheduledEndTime(dspTime);

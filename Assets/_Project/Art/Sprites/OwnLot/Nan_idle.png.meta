@@ -1,0 +1,1378 @@
+fileFormatVersion: 2
+guid: 75053dde4159d90488ab9da95c631c00
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8332156257848151540
+    second: Nan_idle_0
+  - first:
+      213: -2517100284290294215
+    second: Nan_idle_1
+  - first:
+      213: 2062990104198836259
+    second: Nan_idle_2
+  - first:
+      213: 8474240414057095089
+    second: Nan_idle_3
+  - first:
+      213: 1244939716546328585
+    second: Nan_idle_4
+  - first:
+      213: -8893535954575856962
+    second: Nan_idle_5
+  - first:
+      213: 2015846451451671338
+    second: Nan_idle_6
+  - first:
+      213: 7842517060686873020
+    second: Nan_idle_7
+  - first:
+      213: -4515902787781044433
+    second: Nan_idle_8
+  - first:
+      213: -3539424997685742656
+    second: Nan_idle_9
+  - first:
+      213: 5591644866315933438
+    second: Nan_idle_10
+  - first:
+      213: -6575063173302943100
+    second: Nan_idle_11
+  - first:
+      213: 7836234344180614325
+    second: Nan_idle_12
+  - first:
+      213: -3872272839420818704
+    second: Nan_idle_13
+  - first:
+      213: -6541948581162568931
+    second: Nan_idle_14
+  - first:
+      213: 2106637694588791660
+    second: Nan_idle_15
+  - first:
+      213: -7073378832342551268
+    second: Nan_idle_16
+  - first:
+      213: -7062453392773240831
+    second: Nan_idle_17
+  - first:
+      213: -6167960631320355718
+    second: Nan_idle_18
+  - first:
+      213: 196149493706641473
+    second: Nan_idle_19
+  - first:
+      213: -3724065131574663407
+    second: Nan_idle_20
+  - first:
+      213: -8541265552426993089
+    second: Nan_idle_21
+  - first:
+      213: -7217953109313695412
+    second: Nan_idle_22
+  - first:
+      213: 7952716438639970642
+    second: Nan_idle_23
+  - first:
+      213: 6877085892349990498
+    second: Nan_idle_24
+  - first:
+      213: 2820472805649686103
+    second: Nan_idle_25
+  - first:
+      213: 2780612410083778805
+    second: Nan_idle_26
+  - first:
+      213: -49707666227655749
+    second: Nan_idle_27
+  - first:
+      213: -7483577497700887536
+    second: Nan_idle_28
+  - first:
+      213: -1659227619792882604
+    second: Nan_idle_29
+  - first:
+      213: -2740431133848521477
+    second: Nan_idle_30
+  - first:
+      213: 7682608883993887367
+    second: Nan_idle_31
+  - first:
+      213: -7407721614415973497
+    second: Nan_idle_32
+  - first:
+      213: 8071481564969965621
+    second: Nan_idle_33
+  - first:
+      213: 113169077878228143
+    second: Nan_idle_34
+  - first:
+      213: -8275328196719515326
+    second: Nan_idle_35
+  - first:
+      213: -2747628347985754567
+    second: Nan_idle_36
+  - first:
+      213: -5510369076591577285
+    second: Nan_idle_37
+  - first:
+      213: -388228182716248237
+    second: Nan_idle_38
+  - first:
+      213: -1002065857216544610
+    second: Nan_idle_39
+  - first:
+      213: 3108399425384918843
+    second: Nan_idle_40
+  - first:
+      213: -2260563929339314318
+    second: Nan_idle_41
+  - first:
+      213: -4245852380290675380
+    second: Nan_idle_42
+  - first:
+      213: -7068994541773275319
+    second: Nan_idle_43
+  - first:
+      213: -2452892556123848272
+    second: Nan_idle_44
+  - first:
+      213: -3211814308948331163
+    second: Nan_idle_45
+  - first:
+      213: 2313937090485423772
+    second: Nan_idle_46
+  - first:
+      213: 1268350627985316211
+    second: Nan_idle_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Nan_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 329
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02b9e5770c3e5c80800000000000000
+      internalID: -8332156257848151540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 329
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e97daa0a6711dd0800000000000000
+      internalID: -2517100284290294215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_2
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 329
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320faefc19631ac10800000000000000
+      internalID: 2062990104198836259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 329
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfd12512cc8a9570800000000000000
+      internalID: 8474240414057095089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 329
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908f483831ae64110800000000000000
+      internalID: 1244939716546328585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_5
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 329
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba67565b20d39480800000000000000
+      internalID: -8893535954575856962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 282
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23328ccaa9b9fb10800000000000000
+      internalID: 2015846451451671338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_7
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 282
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb18e2b17b736dc60800000000000000
+      internalID: 7842517060686873020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_8
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 282
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f275d1e375a4451c0800000000000000
+      internalID: -4515902787781044433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_9
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 282
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3bdcf97bf61eec0800000000000000
+      internalID: -3539424997685742656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 282
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6d5ee4163899d40800000000000000
+      internalID: 5591644866315933438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_11
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 282
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482868b41eea0c4a0800000000000000
+      internalID: -6575063173302943100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 235
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b40a9d2e95efbc60800000000000000
+      internalID: 7836234344180614325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_13
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 235
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0facde46e5ce24ac0800000000000000
+      internalID: -3872272839420818704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_14
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 235
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d133fe81d645635a0800000000000000
+      internalID: -6541948581162568931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_15
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 235
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ba96062d74c3d10800000000000000
+      internalID: 2106637694588791660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_16
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 235
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c157478ad6f46dd90800000000000000
+      internalID: -7073378832342551268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_17
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 235
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108aff8ce002dfd90800000000000000
+      internalID: -7062453392773240831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c5e8d2c70076aa0800000000000000
+      internalID: -6167960631320355718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_19
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 188
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140d14fdcecd8b200800000000000000
+      internalID: 196149493706641473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 188
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117e2186e76715cc0800000000000000
+      internalID: -3724065131574663407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_21
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 188
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3afe4fcb34577980800000000000000
+      internalID: -8541265552426993089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_22
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 188
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c415ee1b3eda4db90800000000000000
+      internalID: -7217953109313695412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_23
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 188
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2598b843779bd5e60800000000000000
+      internalID: 7952716438639970642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 141
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2661f57ce21507f50800000000000000
+      internalID: 6877085892349990498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_25
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 141
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e166fb215542720800000000000000
+      internalID: 2820472805649686103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_26
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 141
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f026113148b69620800000000000000
+      internalID: 2780612410083778805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_27
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 141
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb03e314276f4ff0800000000000000
+      internalID: -49707666227655749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_28
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 141
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0149e606aedf42890800000000000000
+      internalID: -7483577497700887536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_29
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 141
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4547ab0554d39f8e0800000000000000
+      internalID: -1659227619792882604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 94
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4b987376808f9d0800000000000000
+      internalID: -2740431133848521477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_31
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 94
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78247b6631c1e9a60800000000000000
+      internalID: 7682608883993887367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_32
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 94
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783b0c1807c723990800000000000000
+      internalID: -7407721614415973497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_33
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 94
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538162308b9a30070800000000000000
+      internalID: 8071481564969965621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_34
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 94
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa48d7e3dae029100800000000000000
+      internalID: 113169077878228143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_35
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 94
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24962c289d0282d80800000000000000
+      internalID: -8275328196719515326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 47
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 936048733967ed9d0800000000000000
+      internalID: -2747628347985754567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_37
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 47
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b373670258c3783b0800000000000000
+      internalID: -5510369076591577285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_38
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 47
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f0765568cbc9af0800000000000000
+      internalID: -388228182716248237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_39
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 47
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e908f0b7962f712f0800000000000000
+      internalID: -1002065857216544610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_40
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 47
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3fa812fec0432b20800000000000000
+      internalID: 3108399425384918843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_41
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 47
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f3baf451dd0a0e0800000000000000
+      internalID: -2260563929339314318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d070071c3b315c0800000000000000
+      internalID: -4245852380290675380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_43
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94fbd6adae2e5ed90800000000000000
+      internalID: -7068994541773275319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1c908573395fdd0800000000000000
+      internalID: -2452892556123848272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_45
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5653e9627e75d63d0800000000000000
+      internalID: -3211814308948331163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_46
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e0cf62681cc1020800000000000000
+      internalID: 2313937090485423772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nan_idle_47
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 24
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37955b71d261a9110800000000000000
+      internalID: 1268350627985316211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 00fd4f9330b23f741ba5cc225a53762c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Nan_idle_0: -8332156257848151540
+      Nan_idle_1: -2517100284290294215
+      Nan_idle_10: 5591644866315933438
+      Nan_idle_11: -6575063173302943100
+      Nan_idle_12: 7836234344180614325
+      Nan_idle_13: -3872272839420818704
+      Nan_idle_14: -6541948581162568931
+      Nan_idle_15: 2106637694588791660
+      Nan_idle_16: -7073378832342551268
+      Nan_idle_17: -7062453392773240831
+      Nan_idle_18: -6167960631320355718
+      Nan_idle_19: 196149493706641473
+      Nan_idle_2: 2062990104198836259
+      Nan_idle_20: -3724065131574663407
+      Nan_idle_21: -8541265552426993089
+      Nan_idle_22: -7217953109313695412
+      Nan_idle_23: 7952716438639970642
+      Nan_idle_24: 6877085892349990498
+      Nan_idle_25: 2820472805649686103
+      Nan_idle_26: 2780612410083778805
+      Nan_idle_27: -49707666227655749
+      Nan_idle_28: -7483577497700887536
+      Nan_idle_29: -1659227619792882604
+      Nan_idle_3: 8474240414057095089
+      Nan_idle_30: -2740431133848521477
+      Nan_idle_31: 7682608883993887367
+      Nan_idle_32: -7407721614415973497
+      Nan_idle_33: 8071481564969965621
+      Nan_idle_34: 113169077878228143
+      Nan_idle_35: -8275328196719515326
+      Nan_idle_36: -2747628347985754567
+      Nan_idle_37: -5510369076591577285
+      Nan_idle_38: -388228182716248237
+      Nan_idle_39: -1002065857216544610
+      Nan_idle_4: 1244939716546328585
+      Nan_idle_40: 3108399425384918843
+      Nan_idle_41: -2260563929339314318
+      Nan_idle_42: -4245852380290675380
+      Nan_idle_43: -7068994541773275319
+      Nan_idle_44: -2452892556123848272
+      Nan_idle_45: -3211814308948331163
+      Nan_idle_46: 2313937090485423772
+      Nan_idle_47: 1268350627985316211
+      Nan_idle_5: -8893535954575856962
+      Nan_idle_6: 2015846451451671338
+      Nan_idle_7: 7842517060686873020
+      Nan_idle_8: -4515902787781044433
+      Nan_idle_9: -3539424997685742656
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

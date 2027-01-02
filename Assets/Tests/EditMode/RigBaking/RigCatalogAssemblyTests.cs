@@ -374,6 +374,11 @@ namespace HiddenHarbours.Tests.RigBaking
                          "CafeProps", AzimuthConvention.Clockwise, "characterRig13"),
             new Snapshot("tavernProps", "docs/art/rigs/character/rig13/Art/tavernProps.js",
                          "TavernProps", AzimuthConvention.Clockwise, "characterRig13"),
+            // Added for work out of doors (2026-12-31): rig 13's yard things, and three of its tools as held props.
+            new Snapshot("yardProps", "docs/art/rigs/character/rig13/Art/yardProps.js",
+                         "YardProps", AzimuthConvention.Clockwise, "characterRig13"),
+            new Snapshot("yardTools", "docs/art/rigs/character/rig13-yard-tools/Art/yardTools.js",
+                         "YardTools", AzimuthConvention.Clockwise, "characterRig13", "yardProps"),
             new Snapshot("trap", "docs/art/rigs/deck-loop-kit/Art/trapIsoRig.js",
                          "TrapIso", AzimuthConvention.Clockwise, "deckIsoSolid"),
             new Snapshot("trapFauna", "docs/art/rigs/deck-loop-kit/Art/trapFaunaRig.js",

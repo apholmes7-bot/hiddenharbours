@@ -655,6 +655,22 @@
       "Token": "private CarryHands _hands",
       "Count": 1,
       "Reason": "One actor reference is wired here today; an additional actor needs its own instance or explicit actor input."
+    },
+    {
+      "Id": "D083",
+      "Rule": "SP003",
+      "Path": "Player/CarriableLoad.cs",
+      "Token": "private CarryHands _hands",
+      "Count": 1,
+      "Reason": "The arms this one load was last given to, taken from the actor who pressed; each load has its own."
+    },
+    {
+      "Id": "D084",
+      "Rule": "SP003",
+      "Path": "Player/PlayerWorkActs.cs",
+      "Token": "private CarryHands _hands",
+      "Count": 1,
+      "Reason": "The hands on the same body; each body has its own instance."
     }
   ]
 }

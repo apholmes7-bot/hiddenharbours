@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb904feaa18aa210cbc0d83fb27f798, type: 3}
+  m_Name: Stump
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.OwnLot.LotPieceDef
+  Id: lotpiece.stump
+  Kind: 14
+  Name: Stump
+  Length: 1
+  Depth: 1
+  Fixed: 1
+  CostBoards: 0
+  CostCoins: 0
+  Strokes: 8
+  GivesBoards: 0
+  GivesCoins: 0
+  GivesPots: 0
+  Holds: 0
+  WorkSeconds: 0
+  Needs:
+    Pass: 0
+    MendAlongLine: 0
+    Free:
+    - Use: 0
+      Along: 0
+      Side: 1
+      AnyOf: 1
+      Looks: 3
+      Foot: {x: 0, y: -0.15}
+    - Use: 0
+      Along: 1
+      Side: 0
+      AnyOf: 1
+      Looks: 2
+      Foot: {x: -0.15, y: 0}
+    - Use: 0
+      Along: -1
+      Side: 0
+      AnyOf: 1
+      Looks: 0
+      Foot: {x: 0.15, y: 0}
+  CarriedAs: 9
+  CarriedCount: 1
+  Barred: 1
+  Rolls: 0
+  BlocksIn: 3
+  WashStrokes: 0
+  PaintStrokes: 0
+  PaintCoins: 0
+  Picture:
+    States:
+    - Name: whole
+      Cells:
+      - {fileID: 5552358461993508350, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      - {fileID: -5006632302074688384, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      - {fileID: 8151075073348843565, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      - {fileID: -245281488642975540, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      - {fileID: 7534091615398146555, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      - {fileID: -5891028811822709358, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      - {fileID: 1172086036170157383, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      - {fileID: 6729213597578270489, guid: 1f8ff7a62219a3941ab5e51f981b81dc, type: 3}
+      Shines: {fileID: 0}
+    - Name: half
+      Cells:
+      - {fileID: -4498106206642909532, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      - {fileID: -1928050528073259360, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      - {fileID: -5916548590489738300, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      - {fileID: 2174582819824592900, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      - {fileID: 1927968924004539099, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      - {fileID: 381001685692634343, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      - {fileID: 5677042188206355454, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      - {fileID: -1720608712348610473, guid: 32c6cae2a7562d944928303baddbd993, type: 3}
+      Shines: {fileID: 0}
+    - Name: loose
+      Cells:
+      - {fileID: 8476163650727387412, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      - {fileID: -8479378356980314801, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      - {fileID: -2627302835216615086, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      - {fileID: -3909708566595554746, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      - {fileID: -7304069492794292488, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      - {fileID: 4817745597306506088, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      - {fileID: 394379210702869355, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      - {fileID: 460194144237762500, guid: f31f9d14bfd6fe54586bb8f75cef60fa, type: 3}
+      Shines: {fileID: 0}
+    - Name: gone
+      Cells:
+      - {fileID: -70386975509821467, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      - {fileID: 6398211785296258072, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      - {fileID: 8313332710466136545, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      - {fileID: -7133682952403153372, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      - {fileID: 4367598084254385943, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      - {fileID: -6154245351692505927, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      - {fileID: 5997057383244762442, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      - {fileID: -7085521521502255699, guid: ccb8c866cd08a494fad343b7f7da5c6c, type: 3}
+      Shines: {fileID: 0}
+    - Name: carried
+      Cells:
+      - {fileID: 3088784542942317531, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      - {fileID: -215614182144577565, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      - {fileID: 2075995337966177468, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      - {fileID: -1693734280775532243, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      - {fileID: 827465126291008169, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      - {fileID: -8096271671051837471, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      - {fileID: -7226638296640823304, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      - {fileID: 3123568250347697615, guid: f65da23fef26e4d49824045b397a7336, type: 3}
+      Shines: {fileID: 0}
+    Lamp: {x: 0, y: 0, z: 0}
+    LampReach: 0

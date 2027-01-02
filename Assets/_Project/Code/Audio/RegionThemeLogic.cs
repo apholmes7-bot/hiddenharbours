@@ -120,6 +120,28 @@ namespace HiddenHarbours.Audio
         public static long NextBarAbsolute(long absoluteFrame, int[] bars, long loopFrames, long leadFrames, out int barIndex)
             => absoluteFrame + FramesToNextBar(LoopFrame(absoluteFrame, loopFrames), bars, loopFrames, leadFrames, out barIndex);
 
+        // ---- did a scheduled start sound in time --------------------------------------------------------
+
+        // In device buffers, numeric tolerances and not tunables. The audio clock and a source's position both move a
+        // buffer at a time; on a slow machine the position has been read two buffers behind with the sound in time.
+        private const double BuffersApart = 1.5;
+        private const double BuffersApartAtMost = 4.0;
+
+        /// <summary>
+        /// How a scheduled start went. <paramref name="due"/> is the seconds since its time, <paramref name="behind"/>
+        /// how far the position is behind the clock (+) or ahead (-), <paramref name="moved"/> whether it has left the
+        /// first sample. <paramref name="handedOver"/>: the frame that scheduled it ended before its time, so it cannot
+        /// have been missed and a position read a little behind is only the reading; what is left is a clip still
+        /// loading. Without it the frame outran the lead, and the same reading is a miss.
+        /// </summary>
+        public static VoiceStart JudgeStart(double due, bool playing, bool moved, double behind, bool handedOver, double bufferSeconds)
+        {
+            if (due <= 0d) return VoiceStart.Waiting;
+            double slack = (handedOver ? BuffersApartAtMost : BuffersApart) * bufferSeconds;
+            if ((playing ? behind : due) > slack) return VoiceStart.Late;
+            return playing && moved && behind >= -slack ? VoiceStart.OnTime : VoiceStart.Waiting;
+        }
+
         // ---- the change of mix --------------------------------------------------------------------------
 
         /// <summary>0 before the bar line, rising to 1 over the crossfade after it. With no crossfade it is a

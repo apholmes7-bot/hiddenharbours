@@ -13,7 +13,7 @@ namespace HiddenHarbours.Core
     public static class SaveMigration
     {
         /// <summary>The schema version this build writes. Bump when you add a field + a migration step.</summary>
-        public const int CurrentVersion = 36;
+        public const int CurrentVersion = 37;
 
         /// <summary>
         /// The region id Port Greywick was saved under before it was renamed Nine Mile Creek, and the id
@@ -522,6 +522,14 @@ namespace HiddenHarbours.Core
                 data.SchemaVersion = 36;
             }
 
+            // ---- v36 -> v37: grounds the player lays out (ADR 0073). An older save has none: every ground is as it was found.
+            if (data.SchemaVersion < 37)
+            {
+                data.PlacedGrounds = new System.Collections.Generic.List<PlacedGroundDto>();
+                data.PlacedThings = new System.Collections.Generic.List<PlacedThingDto>();
+                data.SchemaVersion = 37;
+            }
+
             // ---- future steps go here, each guarded by `if (data.SchemaVersion < N)` and bumping to N.
 
             // Defensive null-repair (a hand-edited or partial JSON can omit reference-typed fields).
@@ -591,6 +599,7 @@ namespace HiddenHarbours.Core
             DeckPotRows.Heal(data);       // null-repairs the v36 rows: one pot per deck of his, and not one that is also set
             BoatLightsRows.Heal(data);    // null-repairs the v36 rows: one per boat of his whose switch he pressed
             SaveNumbers.Heal(data);       // null-repairs the v36 numbers: one per key; an unknown key stays
+            PlacedGroundRows.Heal(data);  // null-repairs the v37 rows: one line per ground, one row per thing; unknown ids stay
             PickingBedRows.Heal(data);    // null-repairs the v30 bed rows: one row per bed, finite times only
             RoadVehicleRows.Heal(data);
             PalletRows.Heal(data);        // null-repairs the v31 pallet rows: one row per pallet, finite spots only

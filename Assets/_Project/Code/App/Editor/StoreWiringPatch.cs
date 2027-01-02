@@ -100,7 +100,7 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
-        /// <summary>St Peters: the general store counter's eight vendors, all Marguerite's. The depth sounder left
+        /// <summary>St Peters: the general store counter's ten vendors, all Marguerite's. The depth sounder left
         /// her counter for the Nine Mile Creek boat/gear wholesaler (ruling 11-23: the island store sells basic
         /// fishing gear, and boat hardware belongs to the mainland town).</summary>
         public static readonly Region StPeters = new Region("StPeters", StPetersLayerRefresh.ScenePath, new[]
@@ -112,6 +112,7 @@ namespace HiddenHarbours.App.Editor
             new Seller("GeneralStoreCounter", typeof(SupplyShop), "supply.oatcakes", StPetersBuilder.StoreSellerId),
             new Seller("GeneralStoreCounter", typeof(SupplyShop), "supply.tinned_beans", StPetersBuilder.StoreSellerId),
             new Seller("GeneralStoreCounter", typeof(SupplyShop), "supply.soap_bar", StPetersBuilder.StoreSellerId),
+            new Seller("GeneralStoreCounter", typeof(SupplyShop), "supply.boards", StPetersBuilder.StoreSellerId),
             new Seller("GeneralStoreCounter", typeof(LicenseVendor), "license.clam", StPetersBuilder.StoreSellerId),
             // The cod licence is sold over her counter too (ruling 2026-11-25); the harbourmaster keeps his.
             new Seller("GeneralStoreCounter", typeof(LicenseVendor), "license.cod", StPetersBuilder.StoreSellerId),

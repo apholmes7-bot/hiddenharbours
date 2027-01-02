@@ -284,6 +284,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3f14be492bb4283fe3ccb3bc3cd1db50, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: rene.gave_them_today
     Text: 'One good thing a day from you is plenty. I''ve nowhere to put two.'
     When:

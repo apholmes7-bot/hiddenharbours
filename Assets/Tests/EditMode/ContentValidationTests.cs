@@ -714,6 +714,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             "heldprop.rod_cane", "heldprop.rod_coast", "heldprop.rod_deep",
             "heldprop.shovel",
+            "heldprop.yard_axe", "heldprop.yard_bar", "heldprop.yard_scythe",
             "heldprop.fish_cod", "heldprop.fish_haddock", "heldprop.fish_pollock", "heldprop.fish_mackerel",
             "heldprop.fish_bass", "heldprop.fish_flounder", "heldprop.fish_herring",
             "heldprop.bucket_pail_empty",

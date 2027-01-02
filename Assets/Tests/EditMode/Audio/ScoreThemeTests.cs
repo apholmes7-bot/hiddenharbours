@@ -648,10 +648,48 @@ namespace HiddenHarbours.Tests.Audio
         }
 
         [Test]
-        public void AMissedHandOver_WaitsForALaterBar_AndTheTuneGivingWayHoldsToIt()
+        public void AStartTheDeviceHadInTime_IsNotCalledMissed_ForAPositionReadALittleBehind()
+        {
+            const double buffer = 1024.0 / 48000.0;
+            // A hand-over on a slow machine: a buffer and a half past the bar line, the position still on its first sample.
+            Assert.That(RegionThemeLogic.JudgeStart(0.0325, true, false, 0.0325, true, buffer), Is.EqualTo(VoiceStart.Waiting));
+            Assert.That(RegionThemeLogic.JudgeStart(0.0325, true, false, 0.0325, false, buffer), Is.EqualTo(VoiceStart.Late),
+                "after a frame that outran the lead the same reading is a miss");
+            Assert.That(RegionThemeLogic.JudgeStart(0.1, true, true, 2 * buffer, true, buffer), Is.EqualTo(VoiceStart.OnTime));
+            Assert.That(RegionThemeLogic.JudgeStart(0.6, true, true, 0.35, false, buffer), Is.EqualTo(VoiceStart.Late));
+            Assert.That(RegionThemeLogic.JudgeStart(0.6, true, true, 0.35, true, buffer), Is.EqualTo(VoiceStart.Late), "a clip slow to load");
+            Assert.That(RegionThemeLogic.JudgeStart(0.1, false, false, 0.0, true, buffer), Is.EqualTo(VoiceStart.Late), "or not loaded yet");
+            Assert.That(RegionThemeLogic.JudgeStart(-0.1, true, false, -0.1, false, buffer), Is.EqualTo(VoiceStart.Waiting));
+        }
+
+        [Test]
+        public void TheSea_MissingItsStartAgainAndAgain_IsScheduledEachTime([Values(2, 3)] int misses)
+        {
+            var def = SeaDef();
+            var v = new[] { new FakeVoice { Misses = misses }, new FakeVoice(), new FakeVoice() };
+            try
+            {
+                var p = new SeaThemePlayer(def, v.Cast<IThemeVoice>().ToArray());
+                double t = 10.0;
+                for (int i = 0; i <= misses; i++)
+                {
+                    p.Tick(new SeaThemeFrame { Wanted = true, SeaState01 = 0.05f, DspNow = t, DeltaSeconds = 0.6f, MusicBus = 1f });
+                    Assert.That(v[0].Starts, Is.EqualTo(i + 1));
+                    Assert.That(v[0].StartDsp, Is.EqualTo(p.EntryDsp).And.GreaterThan(t));
+                    t = p.EntryDsp + 0.1;
+                }
+                p.Tick(new SeaThemeFrame { Wanted = true, SeaState01 = 0.05f, DspNow = t, DeltaSeconds = 0.6f, MusicBus = 1f });
+                Assert.That(v[0].Starts, Is.EqualTo(misses + 1));
+                Assert.That(v[0].Volume, Is.GreaterThan(0f));
+            }
+            finally { Destroy(def); }
+        }
+
+        [Test]
+        public void AMissedHandOver_WaitsForALaterBar_AndTheTuneGivingWayHoldsToIt([Values(1, 2, 3)] int misses)
         {
             var def = PlaceDef(PlaceMixRule.AlternateAtNight);
-            var old = new FakeVoice(); var fresh = new FakeVoice { Misses = 1 };
+            var old = new FakeVoice(); var fresh = new FakeVoice { Misses = misses };
             try
             {
                 var outgoing = new RegionThemePlayer(def, old, new FakeVoice());
@@ -667,11 +705,14 @@ namespace HiddenHarbours.Tests.Audio
                     outgoing.Tick(PlaceFrame(t, false, 0, new ThemeHandOver { HoldUntilDsp = hold, ReleaseSeconds = 0.15f }, dt));
                 }
                 Both(1f / 60f, new ThemeHandOver { EnterAtBar = true, EnterAtFull = true });
-                double missed = hold;
-                t = missed + 0.1;
-                Both(0.6f, default);
-                Assert.That(hold, Is.GreaterThan(t), "the hold moves with the bar line");
-                Assert.That(def.BarStartFrames, Does.Contain(fresh.TimeSamples));
+                for (int i = 0; i < misses; i++)
+                {
+                    t = hold + 0.1;
+                    Both(0.6f, default);
+                    Assert.That(hold, Is.GreaterThan(t), "the hold moves with the bar line");
+                    Assert.That(def.BarStartFrames, Does.Contain(fresh.TimeSamples));
+                    Assert.That(old.Scheduled && old.Volume > 0.99f, Is.True, "no gap");
+                }
                 for (; t < hold - 0.02; t += 1.0 / 60.0)
                 {
                     Both(1f / 60f, default);
@@ -680,7 +721,7 @@ namespace HiddenHarbours.Tests.Audio
                 Assert.That(fresh.Volume, Is.GreaterThan(0.99f), "heard at full from its first sample");
                 for (double end = t + 0.5; t < end; t += 1.0 / 60.0) Both(1f / 60f, default);
                 Assert.That(outgoing.Playing, Is.False);
-                Assert.That(fresh.Starts, Is.EqualTo(2));
+                Assert.That(fresh.Starts, Is.EqualTo(misses + 1));
             }
             finally { Destroy(def); }
         }

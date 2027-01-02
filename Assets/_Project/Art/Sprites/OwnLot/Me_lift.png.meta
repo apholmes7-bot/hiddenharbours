@@ -1,0 +1,2002 @@
+fileFormatVersion: 2
+guid: 8fd7dec4c7043db4288a0e6def2a53da
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8282732787409455827
+    second: Me_lift_0
+  - first:
+      213: 7895065575191466729
+    second: Me_lift_1
+  - first:
+      213: -3656768284671724887
+    second: Me_lift_2
+  - first:
+      213: -4416966954989369081
+    second: Me_lift_3
+  - first:
+      213: 6608613906612268986
+    second: Me_lift_4
+  - first:
+      213: 5889198889425872895
+    second: Me_lift_5
+  - first:
+      213: -2267910818897890555
+    second: Me_lift_6
+  - first:
+      213: -1667704432028424615
+    second: Me_lift_7
+  - first:
+      213: 488812520537315438
+    second: Me_lift_8
+  - first:
+      213: 1259305293252363391
+    second: Me_lift_9
+  - first:
+      213: 4398478104805839210
+    second: Me_lift_10
+  - first:
+      213: -2289368790691897063
+    second: Me_lift_11
+  - first:
+      213: -8470597055736999208
+    second: Me_lift_12
+  - first:
+      213: 199641056800939719
+    second: Me_lift_13
+  - first:
+      213: 1010752272660776279
+    second: Me_lift_14
+  - first:
+      213: 4743800468252449892
+    second: Me_lift_15
+  - first:
+      213: 774516606437831172
+    second: Me_lift_16
+  - first:
+      213: 3945620040340079342
+    second: Me_lift_17
+  - first:
+      213: -3902209081699427654
+    second: Me_lift_18
+  - first:
+      213: 9154034329660660741
+    second: Me_lift_19
+  - first:
+      213: -3997122563805580941
+    second: Me_lift_20
+  - first:
+      213: -5795026581672135128
+    second: Me_lift_21
+  - first:
+      213: 7218771218207242316
+    second: Me_lift_22
+  - first:
+      213: 6600191625540313787
+    second: Me_lift_23
+  - first:
+      213: -4602219384157334935
+    second: Me_lift_24
+  - first:
+      213: -5042199335485831440
+    second: Me_lift_25
+  - first:
+      213: 652384914891016144
+    second: Me_lift_26
+  - first:
+      213: -2087619957342927605
+    second: Me_lift_27
+  - first:
+      213: -5475710243095972938
+    second: Me_lift_28
+  - first:
+      213: -6649452471837557359
+    second: Me_lift_29
+  - first:
+      213: -7315413207826893803
+    second: Me_lift_30
+  - first:
+      213: 7610282156873076687
+    second: Me_lift_31
+  - first:
+      213: 3302349406608744477
+    second: Me_lift_32
+  - first:
+      213: -3274659506664971084
+    second: Me_lift_33
+  - first:
+      213: -5160438185548729576
+    second: Me_lift_34
+  - first:
+      213: -6082501633590700676
+    second: Me_lift_35
+  - first:
+      213: -5569151552275305791
+    second: Me_lift_36
+  - first:
+      213: -3759014156467949985
+    second: Me_lift_37
+  - first:
+      213: 255686746134611221
+    second: Me_lift_38
+  - first:
+      213: 4004544260368491066
+    second: Me_lift_39
+  - first:
+      213: 4353367366648611867
+    second: Me_lift_40
+  - first:
+      213: 8493878602115039216
+    second: Me_lift_41
+  - first:
+      213: -8024195870530513423
+    second: Me_lift_42
+  - first:
+      213: 7445438915300923472
+    second: Me_lift_43
+  - first:
+      213: 4017929014958009304
+    second: Me_lift_44
+  - first:
+      213: -3862686878343988243
+    second: Me_lift_45
+  - first:
+      213: 2168401371449225330
+    second: Me_lift_46
+  - first:
+      213: 7135288755219245254
+    second: Me_lift_47
+  - first:
+      213: -7325989378402577452
+    second: Me_lift_48
+  - first:
+      213: -8748006336633473091
+    second: Me_lift_49
+  - first:
+      213: 828086083806638461
+    second: Me_lift_50
+  - first:
+      213: -5138830443412227375
+    second: Me_lift_51
+  - first:
+      213: -5696449403447060298
+    second: Me_lift_52
+  - first:
+      213: -3510756036263243152
+    second: Me_lift_53
+  - first:
+      213: 807077886720777082
+    second: Me_lift_54
+  - first:
+      213: -9118045699479752664
+    second: Me_lift_55
+  - first:
+      213: 93945198966059739
+    second: Me_lift_56
+  - first:
+      213: -7990334942755761927
+    second: Me_lift_57
+  - first:
+      213: -1874081583235975127
+    second: Me_lift_58
+  - first:
+      213: 1508204985885243957
+    second: Me_lift_59
+  - first:
+      213: -6030553611281898596
+    second: Me_lift_60
+  - first:
+      213: -204785524590062509
+    second: Me_lift_61
+  - first:
+      213: 4315191076783622303
+    second: Me_lift_62
+  - first:
+      213: 1234870112928228
+    second: Me_lift_63
+  - first:
+      213: 8225016894961075480
+    second: Me_lift_64
+  - first:
+      213: -6160836793284843420
+    second: Me_lift_65
+  - first:
+      213: 3582632731979345482
+    second: Me_lift_66
+  - first:
+      213: -2075311735875928918
+    second: Me_lift_67
+  - first:
+      213: 7011235004113185690
+    second: Me_lift_68
+  - first:
+      213: -2897805206872161470
+    second: Me_lift_69
+  - first:
+      213: 2749428656181799609
+    second: Me_lift_70
+  - first:
+      213: -8121374389592605860
+    second: Me_lift_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_lift_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d257af4e962dd0d80800000000000000
+      internalID: -8282732787409455827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_1
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e2d3bf8f48e09d60800000000000000
+      internalID: 7895065575191466729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_2
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a23a369e9c804dc0800000000000000
+      internalID: -3656768284671724887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_3
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709483fd4f7c3b2c0800000000000000
+      internalID: -4416966954989369081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_4
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfa459855386bb50800000000000000
+      internalID: 6608613906612268986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_5
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7aad70033aab150800000000000000
+      internalID: 5889198889425872895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_6
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50373594023c680e0800000000000000
+      internalID: -2267910818897890555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_7
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956e99aa7af1bd8e0800000000000000
+      internalID: -1667704432028424615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_8
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 399
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e68d368c56c98c600800000000000000
+      internalID: 488812520537315438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74831cfd73f97110800000000000000
+      internalID: 1259305293252363391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_10
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a61194d38888a0d30800000000000000
+      internalID: 4398478104805839210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_11
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911a1f6e6378a30e0800000000000000
+      internalID: -2289368790691897063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_12
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d293516bd4627a80800000000000000
+      internalID: -8470597055736999208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce1431cb7445c200800000000000000
+      internalID: 199641056800939719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_14
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7554dd736d9e60e00800000000000000
+      internalID: 1010752272660776279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_15
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46cd483646d55d140800000000000000
+      internalID: 4743800468252449892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_16
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4023e5fffb2afba00800000000000000
+      internalID: 774516606437831172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_17
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 342
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2022b9588a1c630800000000000000
+      internalID: 3945620040340079342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba9006d38198d9c0800000000000000
+      internalID: -3902209081699427654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_19
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c972109b9a90f70800000000000000
+      internalID: 9154034329660660741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_20
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3717ba4b43e5788c0800000000000000
+      internalID: -3997122563805580941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_21
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8267c7ff60ee39fa0800000000000000
+      internalID: -5795026581672135128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_22
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c487e002d2a3e2460800000000000000
+      internalID: 7218771218207242316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_23
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2a6d96057989b50800000000000000
+      internalID: 6600191625540313787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_24
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96292ec8ad1a120c0800000000000000
+      internalID: -4602219384157334935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_25
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f608a94b62860ab0800000000000000
+      internalID: -5042199335485831440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_26
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 285
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d707e4af9cbd0900800000000000000
+      internalID: 652384914891016144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b050f80a5b84703e0800000000000000
+      internalID: -2087619957342927605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_28
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3fb43ab8e5204b0800000000000000
+      internalID: -5475710243095972938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_29
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19d7749053668b3a0800000000000000
+      internalID: -6649452471837557359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_30
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 514f64a327e6a7a90800000000000000
+      internalID: -7315413207826893803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_31
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcfc9e8fc472d9960800000000000000
+      internalID: 7610282156873076687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_32
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10e229e94d44dd20800000000000000
+      internalID: 3302349406608744477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_33
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4e0e057821e82d0800000000000000
+      internalID: -3274659506664971084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_34
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813b109bfc07268b0800000000000000
+      internalID: -5160438185548729576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_35
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 228
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75d710adfc969ba0800000000000000
+      internalID: -6082501633590700676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1caa05a7b2666b2b0800000000000000
+      internalID: -5569151552275305791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_37
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e20127a8c45dbc0800000000000000
+      internalID: -3759014156467949985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_38
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515012dadb16c8300800000000000000
+      internalID: 255686746134611221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_39
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32e79ea9cff29730800000000000000
+      internalID: 4004544260368491066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_40
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b144ed90e844a6c30800000000000000
+      internalID: 4353367366648611867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_41
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ffbb5c069150e570800000000000000
+      internalID: 8493878602115039216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_42
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f55fd8ae5454a090800000000000000
+      internalID: -8024195870530513423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_43
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058916fee33835760800000000000000
+      internalID: 7445438915300923472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_44
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 171
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbae45b62d82c730800000000000000
+      internalID: 4017929014958009304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb7eb1efbaf46ac0800000000000000
+      internalID: -3862686878343988243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_46
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27073b30f85b71e10800000000000000
+      internalID: 2168401371449225330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_47
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8aea88153a50360800000000000000
+      internalID: 7135288755219245254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_48
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d39700a97bd45a90800000000000000
+      internalID: -7325989378402577452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_49
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db77814f596d89680800000000000000
+      internalID: -8748006336633473091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_50
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d713db4e7e3fd7b00800000000000000
+      internalID: 828086083806638461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_51
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da737b30f43fa8b0800000000000000
+      internalID: -5138830443412227375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_52
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b85d8ad27522f0b0800000000000000
+      internalID: -5696449403447060298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_53
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 114
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072987d5cf9474fc0800000000000000
+      internalID: -3510756036263243152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_54
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b9018df01533b00800000000000000
+      internalID: 807077886720777082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_55
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8203bbceeb1367180800000000000000
+      internalID: -9118045699479752664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_56
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2b9b429a2cd4100800000000000000
+      internalID: 93945198966059739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_57
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0d6a444b0ac1190800000000000000
+      internalID: -7990334942755761927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_58
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9283e17babcedf5e0800000000000000
+      internalID: -1874081583235975127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_59
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ab920a1783ee410800000000000000
+      internalID: 1508204985885243957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_60
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c93e798117b2f4ca0800000000000000
+      internalID: -6030553611281898596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_61
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 354daaf76a4782df0800000000000000
+      internalID: -204785524590062509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_62
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 57
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f988f95eb63a2eb30800000000000000
+      internalID: 4315191076783622303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1cc6a9b13640000800000000000000
+      internalID: 1234870112928228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_64
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815cdb7b941252270800000000000000
+      internalID: 8225016894961075480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_65
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468a919f39f408aa0800000000000000
+      internalID: -6160836793284843420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_66
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ee056fc7118b130800000000000000
+      internalID: 3582632731979345482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_67
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac7ae0c8f20333e0800000000000000
+      internalID: -2075311735875928918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_68
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b63f0d619ec4160800000000000000
+      internalID: 7011235004113185690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_69
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2438b10848de8c7d0800000000000000
+      internalID: -2897805206872161470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_70
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9baeef2bbcee72620800000000000000
+      internalID: 2749428656181799609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_lift_71
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 36
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15789473}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bb06485051b4f80800000000000000
+      internalID: -8121374389592605860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8a769d910e95c3249bb00626671874f1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_lift_0: -8282732787409455827
+      Me_lift_1: 7895065575191466729
+      Me_lift_10: 4398478104805839210
+      Me_lift_11: -2289368790691897063
+      Me_lift_12: -8470597055736999208
+      Me_lift_13: 199641056800939719
+      Me_lift_14: 1010752272660776279
+      Me_lift_15: 4743800468252449892
+      Me_lift_16: 774516606437831172
+      Me_lift_17: 3945620040340079342
+      Me_lift_18: -3902209081699427654
+      Me_lift_19: 9154034329660660741
+      Me_lift_2: -3656768284671724887
+      Me_lift_20: -3997122563805580941
+      Me_lift_21: -5795026581672135128
+      Me_lift_22: 7218771218207242316
+      Me_lift_23: 6600191625540313787
+      Me_lift_24: -4602219384157334935
+      Me_lift_25: -5042199335485831440
+      Me_lift_26: 652384914891016144
+      Me_lift_27: -2087619957342927605
+      Me_lift_28: -5475710243095972938
+      Me_lift_29: -6649452471837557359
+      Me_lift_3: -4416966954989369081
+      Me_lift_30: -7315413207826893803
+      Me_lift_31: 7610282156873076687
+      Me_lift_32: 3302349406608744477
+      Me_lift_33: -3274659506664971084
+      Me_lift_34: -5160438185548729576
+      Me_lift_35: -6082501633590700676
+      Me_lift_36: -5569151552275305791
+      Me_lift_37: -3759014156467949985
+      Me_lift_38: 255686746134611221
+      Me_lift_39: 4004544260368491066
+      Me_lift_4: 6608613906612268986
+      Me_lift_40: 4353367366648611867
+      Me_lift_41: 8493878602115039216
+      Me_lift_42: -8024195870530513423
+      Me_lift_43: 7445438915300923472
+      Me_lift_44: 4017929014958009304
+      Me_lift_45: -3862686878343988243
+      Me_lift_46: 2168401371449225330
+      Me_lift_47: 7135288755219245254
+      Me_lift_48: -7325989378402577452
+      Me_lift_49: -8748006336633473091
+      Me_lift_5: 5889198889425872895
+      Me_lift_50: 828086083806638461
+      Me_lift_51: -5138830443412227375
+      Me_lift_52: -5696449403447060298
+      Me_lift_53: -3510756036263243152
+      Me_lift_54: 807077886720777082
+      Me_lift_55: -9118045699479752664
+      Me_lift_56: 93945198966059739
+      Me_lift_57: -7990334942755761927
+      Me_lift_58: -1874081583235975127
+      Me_lift_59: 1508204985885243957
+      Me_lift_6: -2267910818897890555
+      Me_lift_60: -6030553611281898596
+      Me_lift_61: -204785524590062509
+      Me_lift_62: 4315191076783622303
+      Me_lift_63: 1234870112928228
+      Me_lift_64: 8225016894961075480
+      Me_lift_65: -6160836793284843420
+      Me_lift_66: 3582632731979345482
+      Me_lift_67: -2075311735875928918
+      Me_lift_68: 7011235004113185690
+      Me_lift_69: -2897805206872161470
+      Me_lift_7: -1667704432028424615
+      Me_lift_70: 2749428656181799609
+      Me_lift_71: -8121374389592605860
+      Me_lift_8: 488812520537315438
+      Me_lift_9: 1259305293252363391
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

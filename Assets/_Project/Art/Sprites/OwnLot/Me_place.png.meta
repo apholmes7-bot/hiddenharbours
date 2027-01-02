@@ -1,0 +1,2002 @@
+fileFormatVersion: 2
+guid: 0931f79bceb406d4fa6b0103313d14d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7925957614197535572
+    second: Me_place_0
+  - first:
+      213: -6692475015525715063
+    second: Me_place_1
+  - first:
+      213: 5820426991793232446
+    second: Me_place_2
+  - first:
+      213: 6791349544361375055
+    second: Me_place_3
+  - first:
+      213: 3711911312245888405
+    second: Me_place_4
+  - first:
+      213: 4541655431977956190
+    second: Me_place_5
+  - first:
+      213: -7768334524340002455
+    second: Me_place_6
+  - first:
+      213: 9105908234047947758
+    second: Me_place_7
+  - first:
+      213: 4104934005818762165
+    second: Me_place_8
+  - first:
+      213: 5141966758409895454
+    second: Me_place_9
+  - first:
+      213: -2623938728460194078
+    second: Me_place_10
+  - first:
+      213: 4210956032511566220
+    second: Me_place_11
+  - first:
+      213: -890560538082821631
+    second: Me_place_12
+  - first:
+      213: -5207792797229202369
+    second: Me_place_13
+  - first:
+      213: 604573424517818747
+    second: Me_place_14
+  - first:
+      213: 4310874260406980324
+    second: Me_place_15
+  - first:
+      213: -1811811770428763921
+    second: Me_place_16
+  - first:
+      213: 3060768285429949021
+    second: Me_place_17
+  - first:
+      213: -417869739977928145
+    second: Me_place_18
+  - first:
+      213: 4251006692338515308
+    second: Me_place_19
+  - first:
+      213: 5021237281312458012
+    second: Me_place_20
+  - first:
+      213: -6193824776603252402
+    second: Me_place_21
+  - first:
+      213: 3702193974353099056
+    second: Me_place_22
+  - first:
+      213: -1840048635935609581
+    second: Me_place_23
+  - first:
+      213: 4506504846833301120
+    second: Me_place_24
+  - first:
+      213: 113971650663156843
+    second: Me_place_25
+  - first:
+      213: -8366133982534247756
+    second: Me_place_26
+  - first:
+      213: -9070808923388582620
+    second: Me_place_27
+  - first:
+      213: -9189531137664209556
+    second: Me_place_28
+  - first:
+      213: 3310334737092775388
+    second: Me_place_29
+  - first:
+      213: -603572311152158244
+    second: Me_place_30
+  - first:
+      213: 6483553766412483005
+    second: Me_place_31
+  - first:
+      213: -1788777838752145176
+    second: Me_place_32
+  - first:
+      213: 3451143826569797781
+    second: Me_place_33
+  - first:
+      213: 284335500998031507
+    second: Me_place_34
+  - first:
+      213: 791297411037706168
+    second: Me_place_35
+  - first:
+      213: 5455049841593197540
+    second: Me_place_36
+  - first:
+      213: 6021364236927167878
+    second: Me_place_37
+  - first:
+      213: -1441999505413388062
+    second: Me_place_38
+  - first:
+      213: 703980508833204137
+    second: Me_place_39
+  - first:
+      213: -6377780640327681953
+    second: Me_place_40
+  - first:
+      213: -6907390563672495730
+    second: Me_place_41
+  - first:
+      213: -5475099320884863756
+    second: Me_place_42
+  - first:
+      213: -2694941755225800187
+    second: Me_place_43
+  - first:
+      213: 2452641758849235669
+    second: Me_place_44
+  - first:
+      213: -7433504294235809205
+    second: Me_place_45
+  - first:
+      213: 8268510953750356600
+    second: Me_place_46
+  - first:
+      213: -7780956735516697937
+    second: Me_place_47
+  - first:
+      213: -7899630104967782364
+    second: Me_place_48
+  - first:
+      213: 3414736863480391993
+    second: Me_place_49
+  - first:
+      213: -1275609230519990002
+    second: Me_place_50
+  - first:
+      213: 6603748915586745010
+    second: Me_place_51
+  - first:
+      213: -376931337169132825
+    second: Me_place_52
+  - first:
+      213: 5879699281188928320
+    second: Me_place_53
+  - first:
+      213: 5814065401507708384
+    second: Me_place_54
+  - first:
+      213: 3511546531690002366
+    second: Me_place_55
+  - first:
+      213: -4512773224702101040
+    second: Me_place_56
+  - first:
+      213: -5049456918182714643
+    second: Me_place_57
+  - first:
+      213: -1372537087147318626
+    second: Me_place_58
+  - first:
+      213: -8223329901934670052
+    second: Me_place_59
+  - first:
+      213: 2844652701560083658
+    second: Me_place_60
+  - first:
+      213: -6158127453508371338
+    second: Me_place_61
+  - first:
+      213: 8235426561989166700
+    second: Me_place_62
+  - first:
+      213: -2763992755363705016
+    second: Me_place_63
+  - first:
+      213: -5573758686522065522
+    second: Me_place_64
+  - first:
+      213: -5689690846071552946
+    second: Me_place_65
+  - first:
+      213: -92947513010576203
+    second: Me_place_66
+  - first:
+      213: 434343218955336896
+    second: Me_place_67
+  - first:
+      213: 2120518819166226514
+    second: Me_place_68
+  - first:
+      213: -5312745828964188719
+    second: Me_place_69
+  - first:
+      213: -9119268404722995931
+    second: Me_place_70
+  - first:
+      213: 7998207163507227991
+    second: Me_place_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Me_place_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac04fc1b87510290800000000000000
+      internalID: -7925957614197535572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_1
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983b96f7e6d8f13a0800000000000000
+      internalID: -6692475015525715063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_2
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a5ee6d28f46c050800000000000000
+      internalID: 5820426991793232446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_3
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f45bb21bd68bf3e50800000000000000
+      internalID: 6791349544361375055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_4
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5959b240cab538330800000000000000
+      internalID: 3711911312245888405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_5
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e53f44b7d83370f30800000000000000
+      internalID: 4541655431977956190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_6
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961af4498e4513490800000000000000
+      internalID: -7768334524340002455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_7
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee38bbf2b4fae5e70800000000000000
+      internalID: 9105908234047947758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_8
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 385
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3af3bbab7a7f830800000000000000
+      internalID: 4104934005818762165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e73e1068feb5740800000000000000
+      internalID: 5141966758409895454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_10
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee6db1f0a5e59bd0800000000000000
+      internalID: -2623938728460194078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_11
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c81e3a27332507a30800000000000000
+      internalID: 4210956032511566220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_12
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ab794b8e714a3f0800000000000000
+      internalID: -890560538082821631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_13
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34c0510b043ab7b0800000000000000
+      internalID: -5207792797229202369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_14
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79a6019350e36800800000000000000
+      internalID: 604573424517818747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_15
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eecee2cc4d43db30800000000000000
+      internalID: 4310874260406980324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_16
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0d8bf4bc62bd6e0800000000000000
+      internalID: -1811811770428763921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_17
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 330
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5265d8f9880a7a20800000000000000
+      internalID: 3060768285429949021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f221b3a7fad633af0800000000000000
+      internalID: -417869739977928145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_19
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d35aa501c9efa30800000000000000
+      internalID: 4251006692338515308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_20
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c15c39524b40fa540800000000000000
+      internalID: 5021237281312458012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_21
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49cc859e2d1b0aa0800000000000000
+      internalID: -6193824776603252402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_22
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03978eafdc5d06330800000000000000
+      internalID: 3702193974353099056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_23
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31dad9db385d676e0800000000000000
+      internalID: -1840048635935609581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_24
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086331e18425a8e30800000000000000
+      internalID: 4506504846833301120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_25
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c0e38cc98e49100800000000000000
+      internalID: 113971650663156843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_26
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 275
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bad8b3f77585eb80800000000000000
+      internalID: -8366133982534247756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425eaf7e7530e1280800000000000000
+      internalID: -9070808923388582620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_28
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d22275e1a387080800000000000000
+      internalID: -9189531137664209556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_29
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd0d0c87eba0fd20800000000000000
+      internalID: 3310334737092775388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_30
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9938d4e2eaf97f0800000000000000
+      internalID: -603572311152158244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_31
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db979299cc53af950800000000000000
+      internalID: 6483553766412483005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_32
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e06613780cfc27e0800000000000000
+      internalID: -1788777838752145176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_33
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 590a97b760de4ef20800000000000000
+      internalID: 3451143826569797781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_34
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3983506b1a922f300800000000000000
+      internalID: 284335500998031507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_35
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 220
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7b6988dc04bfa00800000000000000
+      internalID: 791297411037706168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3a638cdea34bb40800000000000000
+      internalID: 5455049841593197540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_37
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68de845fede209350800000000000000
+      internalID: 6021364236927167878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_38
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8cb81071dfcfbe0800000000000000
+      internalID: -1441999505413388062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_39
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a74dcdfa8a05c900800000000000000
+      internalID: 703980508833204137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_40
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f58b7ed6c429d77a0800000000000000
+      internalID: -6377780640327681953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_41
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e896a6711e40420a0800000000000000
+      internalID: -6907390563672495730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_42
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fcdcac0d2a8404b0800000000000000
+      internalID: -5475099320884863756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_43
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 502066580c4a99ad0800000000000000
+      internalID: -2694941755225800187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_44
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 165
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da7f7d5fa8890220800000000000000
+      internalID: 2452641758849235669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4adbb19a33e6d890800000000000000
+      internalID: -7433504294235809205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_46
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87267bb67e6afb270800000000000000
+      internalID: 8268510953750356600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_47
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa18d6031d740490800000000000000
+      internalID: -7780956735516697937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_48
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420e9680640ee5290800000000000000
+      internalID: -7899630104967782364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_49
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9392e25d515936f20800000000000000
+      internalID: 3414736863480391993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_50
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0985aec9202c4ee0800000000000000
+      internalID: -1275609230519990002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_51
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b24b6b86aa35ab50800000000000000
+      internalID: 6603748915586745010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_52
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2225722fed4caf0800000000000000
+      internalID: -376931337169132825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_53
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 110
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04bb2612853e89150800000000000000
+      internalID: 5879699281188928320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_54
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed71cdada5bfa050800000000000000
+      internalID: 5814065401507708384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_55
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb733a137f48bb030800000000000000
+      internalID: 3511546531690002366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_56
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9bcbd69a86f51c0800000000000000
+      internalID: -4512773224702101040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_57
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2a413afa9bce9b0800000000000000
+      internalID: -5049456918182714643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_58
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92e88f8ac4c3fce0800000000000000
+      internalID: -1372537087147318626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_59
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f0654f50dd0ed80800000000000000
+      internalID: -8223329901934670052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_60
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac418d97f8c3a7720800000000000000
+      internalID: 2844652701560083658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_61
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c7d0c45bfe98aa0800000000000000
+      internalID: -6158127453508371338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_62
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 55
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c664e2133dc1a4270800000000000000
+      internalID: 8235426561989166700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84f0bc6bb3354a9d0800000000000000
+      internalID: -2763992755363705016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_64
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8dba12710806a2b0800000000000000
+      internalID: -5573758686522065522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_65
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e440d1e12582a01b0800000000000000
+      internalID: -5689690846071552946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_66
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4af38bab8c5bef0800000000000000
+      internalID: -92947513010576203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_67
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccbe6c3bd8170600800000000000000
+      internalID: 434343218955336896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_68
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2580feb81a89d6d10800000000000000
+      internalID: 2120518819166226514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_69
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ddb6a211d55546b0800000000000000
+      internalID: -5312745828964188719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_70
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52dea0da3b9d17180800000000000000
+      internalID: -9119268404722995931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Me_place_71
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d35d4f9075ffe60800000000000000
+      internalID: 7998207163507227991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b2f0fab009429a441b2cb75ec6d15e32
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Me_place_0: -7925957614197535572
+      Me_place_1: -6692475015525715063
+      Me_place_10: -2623938728460194078
+      Me_place_11: 4210956032511566220
+      Me_place_12: -890560538082821631
+      Me_place_13: -5207792797229202369
+      Me_place_14: 604573424517818747
+      Me_place_15: 4310874260406980324
+      Me_place_16: -1811811770428763921
+      Me_place_17: 3060768285429949021
+      Me_place_18: -417869739977928145
+      Me_place_19: 4251006692338515308
+      Me_place_2: 5820426991793232446
+      Me_place_20: 5021237281312458012
+      Me_place_21: -6193824776603252402
+      Me_place_22: 3702193974353099056
+      Me_place_23: -1840048635935609581
+      Me_place_24: 4506504846833301120
+      Me_place_25: 113971650663156843
+      Me_place_26: -8366133982534247756
+      Me_place_27: -9070808923388582620
+      Me_place_28: -9189531137664209556
+      Me_place_29: 3310334737092775388
+      Me_place_3: 6791349544361375055
+      Me_place_30: -603572311152158244
+      Me_place_31: 6483553766412483005
+      Me_place_32: -1788777838752145176
+      Me_place_33: 3451143826569797781
+      Me_place_34: 284335500998031507
+      Me_place_35: 791297411037706168
+      Me_place_36: 5455049841593197540
+      Me_place_37: 6021364236927167878
+      Me_place_38: -1441999505413388062
+      Me_place_39: 703980508833204137
+      Me_place_4: 3711911312245888405
+      Me_place_40: -6377780640327681953
+      Me_place_41: -6907390563672495730
+      Me_place_42: -5475099320884863756
+      Me_place_43: -2694941755225800187
+      Me_place_44: 2452641758849235669
+      Me_place_45: -7433504294235809205
+      Me_place_46: 8268510953750356600
+      Me_place_47: -7780956735516697937
+      Me_place_48: -7899630104967782364
+      Me_place_49: 3414736863480391993
+      Me_place_5: 4541655431977956190
+      Me_place_50: -1275609230519990002
+      Me_place_51: 6603748915586745010
+      Me_place_52: -376931337169132825
+      Me_place_53: 5879699281188928320
+      Me_place_54: 5814065401507708384
+      Me_place_55: 3511546531690002366
+      Me_place_56: -4512773224702101040
+      Me_place_57: -5049456918182714643
+      Me_place_58: -1372537087147318626
+      Me_place_59: -8223329901934670052
+      Me_place_6: -7768334524340002455
+      Me_place_60: 2844652701560083658
+      Me_place_61: -6158127453508371338
+      Me_place_62: 8235426561989166700
+      Me_place_63: -2763992755363705016
+      Me_place_64: -5573758686522065522
+      Me_place_65: -5689690846071552946
+      Me_place_66: -92947513010576203
+      Me_place_67: 434343218955336896
+      Me_place_68: 2120518819166226514
+      Me_place_69: -5312745828964188719
+      Me_place_7: 9105908234047947758
+      Me_place_70: -9119268404722995931
+      Me_place_71: 7998207163507227991
+      Me_place_8: 4104934005818762165
+      Me_place_9: 5141966758409895454
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

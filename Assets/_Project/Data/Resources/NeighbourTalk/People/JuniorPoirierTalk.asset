@@ -177,6 +177,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d67db55e06c15985de492c98f89ec6dd, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: junior.clam_licence
     Text: 'You got the paper for clams. I framed mine, and then I needed the frame.'
     When:
@@ -301,6 +302,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ff5ba7f82890837f659261b23191a820, type: 2}
     Unless: []
     AgainAfterDays: 0
+    SmallTalk: 1
   - Id: junior.muddy
     Text: 'You''re muddier than me, and I do it for money.'
     When:
